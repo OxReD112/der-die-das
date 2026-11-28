@@ -138,8 +138,8 @@
  },
  {
   "en": "konnte — ability or possibility in the past.",
-  "ru": "konnte — возможность в прошлом.",
-  "pl": "konnte — możliwość w przeszłości.",
+  "ru": "konnte — умение или возможность в прошлом.",
+  "pl": "konnte — umiejętność albo możliwość w przeszłości.",
   "at": [
    "d9903b00"
   ]
@@ -1926,11 +1926,11 @@
   ]
  },
  {
-  "en": "That should never have happened.",
-  "ru": "Этого не должно было случиться.",
-  "pl": "To nie powinno się było zdarzyć.",
+  "en": "will — a directly expressed current wish.",
+  "ru": "will — прямо выраженное желание сейчас.",
+  "pl": "will — życzenie teraz, wyrażone wprost.",
   "at": [
-   "f6e34e91"
+   "364b4391"
   ]
  },
  {
@@ -2495,19 +2495,51 @@
   ]
  },
  {
+  "en": "willst — a directly expressed current wish.",
+  "ru": "willst — прямо выраженное желание сейчас.",
+  "pl": "willst — życzenie teraz, wyrażone wprost.",
+  "at": [
+   "bd29cf6b"
+  ]
+ },
+ {
+  "en": "wollen — a directly expressed current wish.",
+  "ru": "wollen — прямо выраженное желание сейчас.",
+  "pl": "wollen — życzenie teraz, wyrażone wprost.",
+  "at": [
+   "3f71a1f0"
+  ]
+ },
+ {
+  "en": "wollt — a directly expressed current wish.",
+  "ru": "wollt — прямо выраженное желание сейчас.",
+  "pl": "wollt — życzenie teraz, wyrażone wprost.",
+  "at": [
+   "4a5e5fb5"
+  ]
+ },
+ {
   "en": "mögen — also polite, but less common; heard mainly in southern Germany and Austria.",
-  "ru": "mögen — тоже вежливо, но реже; так говорят скорее на юге Германии (например, в Баварии) и в Австрии.",
-  "pl": "mögen — też grzecznie, ale rzadziej; tak mówi się raczej w południowych Niemczech (np. w Bawarii) i w Austrii.",
+  "ru": "mögen — тоже вежливо, но реже; так говорят скорее на юге Германии и в Австрии.",
+  "pl": "mögen — też grzecznie, ale rzadziej; tak mówi się raczej w południowych Niemczech i w Austrii.",
   "at": [
    "3f9cbd15"
   ]
  },
  {
   "en": "magst — also polite, but less common; heard mainly in southern Germany and Austria.",
-  "ru": "magst — тоже вежливо, но реже; так говорят скорее на юге Германии (например, в Баварии) и в Австрии.",
-  "pl": "magst — też grzecznie, ale rzadziej; tak mówi się raczej w południowych Niemczech (np. w Bawarii) i w Austrii.",
+  "ru": "magst — тоже вежливо, но реже; так говорят скорее на юге Германии и в Австрии.",
+  "pl": "magst — też grzecznie, ale rzadziej; tak mówi się raczej w południowych Niemczech i w Austrii.",
   "at": [
    "16769ffd"
+  ]
+ },
+ {
+  "en": "That shouldn't have happened.",
+  "ru": "Этого не должно было случиться.",
+  "pl": "To nie powinno się było zdarzyć.",
+  "at": [
+   "f6e34e91"
   ]
  }
 ]

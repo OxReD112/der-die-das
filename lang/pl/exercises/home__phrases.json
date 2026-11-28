@@ -57,8 +57,8 @@
  },
  {
   "en": "To get out of a tricky situation, to solve the problem.",
-  "ru": "Вытащить ситуацию из неприятного положения, решить проблему (≈ «разрулить ситуацию»).",
-  "pl": "Wybrnąć z trudnej sytuacji, rozwiązać problem (≈ „uratować sytuację”).",
+  "ru": "Спасти положение, решить проблему (≈ «разрулить ситуацию»).",
+  "pl": "Uratować sytuację, rozwiązać problem (≈ „ogarnąć sytuację”).",
   "at": [
    "fe43ae4c"
   ]
@@ -88,9 +88,9 @@
   ]
  },
  {
-  "en": "To say or do something embarrassing by accident (≈ “to put your foot in it”).",
-  "ru": "Ляпнуть или сделать что-то неловкое, попасть в неудобную ситуацию (≈ «сесть в лужу», «попасть впросак»).",
-  "pl": "Palnąć albo zrobić coś niezręcznego, wpakować się w kłopotliwą sytuację (≈ „strzelić gafę”, „dać plamę”).",
+  "en": "To say or do something tactless by accident (≈ “to put your foot in it”).",
+  "ru": "Нечаянно ляпнуть или сделать что-то бестактное (≈ «попасть впросак»).",
+  "pl": "Niechcący palnąć albo zrobić coś nietaktownego (≈ „strzelić gafę”).",
   "at": [
    "2d431568"
   ]

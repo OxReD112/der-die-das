@@ -121,14 +121,6 @@
   ]
  },
  {
-  "en": "konnte — ability or possibility in the past.",
-  "ru": "konnte — возможность в прошлом.",
-  "tr": "konnte — geçmişteki imkân.",
-  "at": [
-   "d9903b00"
-  ]
- },
- {
   "en": "könnte — hypothetical: 'could'.",
   "ru": "könnte — условно: «мог бы».",
   "tr": "könnte — koşullu: “-ebilirdi”.",
@@ -1934,14 +1926,6 @@
   ]
  },
  {
-  "en": "That should never have happened.",
-  "ru": "Этого не должно было случиться.",
-  "tr": "Bu olmamalıydı.",
-  "at": [
-   "f6e34e91"
-  ]
- },
- {
   "en": "wollte — an earlier intention; in a suitable context, a tentative wish.",
   "ru": "wollte — прошлое намерение; в подходящем контексте — смягчённое желание.",
   "tr": "wollte — geçmişteki bir niyet; uygun bağlamda yumuşatılmış bir istek.",
@@ -2413,14 +2397,6 @@
   ]
  },
  {
-  "en": "mögen — also polite, but less common; heard mainly in southern Germany and Austria.",
-  "ru": "mögen — тоже вежливо, но реже; так говорят скорее на юге Германии (например, в Баварии) и в Австрии.",
-  "tr": "mögen — bu da kibar, ama daha seyrek; daha çok Güney Almanya'da (örneğin Bavyera'da) ve Avusturya'da kullanılır.",
-  "at": [
-   "3f9cbd15"
-  ]
- },
- {
   "en": "wollen — expresses the wish more directly; möchten — polite and tentative.",
   "ru": "wollen — то же желание выражено прямее; möchten — вежливо и мягко.",
   "tr": "wollen — aynı istek daha doğrudan; möchten — kibar ve yumuşak.",
@@ -2452,14 +2428,6 @@
   "tr": "Ne içmek istersiniz?",
   "at": [
    "98343660"
-  ]
- },
- {
-  "en": "magst — also polite, but less common; heard mainly in southern Germany and Austria.",
-  "ru": "magst — тоже вежливо, но реже; так говорят скорее на юге Германии (например, в Баварии) и в Австрии.",
-  "tr": "magst — bu da kibar, ama daha seyrek; daha çok Güney Almanya'da (örneğin Bavyera'da) ve Avusturya'da kullanılır.",
-  "at": [
-   "16769ffd"
   ]
  },
  {
@@ -2508,6 +2476,70 @@
   "tr": "Çocuklar dondurma istiyor.",
   "at": [
    "815f3d3a"
+  ]
+ },
+ {
+  "en": "konnte — ability or possibility in the past.",
+  "ru": "konnte — умение или возможность в прошлом.",
+  "tr": "konnte — geçmişteki beceri ya da imkân.",
+  "at": [
+   "d9903b00"
+  ]
+ },
+ {
+  "en": "will — a directly expressed current wish.",
+  "ru": "will — прямо выраженное желание сейчас.",
+  "tr": "will — doğrudan söylenmiş şimdiki istek.",
+  "at": [
+   "364b4391"
+  ]
+ },
+ {
+  "en": "willst — a directly expressed current wish.",
+  "ru": "willst — прямо выраженное желание сейчас.",
+  "tr": "willst — doğrudan söylenmiş şimdiki istek.",
+  "at": [
+   "bd29cf6b"
+  ]
+ },
+ {
+  "en": "wollen — a directly expressed current wish.",
+  "ru": "wollen — прямо выраженное желание сейчас.",
+  "tr": "wollen — doğrudan söylenmiş şimdiki istek.",
+  "at": [
+   "3f71a1f0"
+  ]
+ },
+ {
+  "en": "wollt — a directly expressed current wish.",
+  "ru": "wollt — прямо выраженное желание сейчас.",
+  "tr": "wollt — doğrudan söylenmiş şimdiki istek.",
+  "at": [
+   "4a5e5fb5"
+  ]
+ },
+ {
+  "en": "mögen — also polite, but less common; heard mainly in southern Germany and Austria.",
+  "ru": "mögen — тоже вежливо, но реже; так говорят скорее на юге Германии и в Австрии.",
+  "tr": "mögen — bu da kibar, ama daha seyrek; daha çok Güney Almanya'da ve Avusturya'da kullanılır.",
+  "at": [
+   "3f9cbd15"
+  ]
+ },
+ {
+  "en": "magst — also polite, but less common; heard mainly in southern Germany and Austria.",
+  "ru": "magst — тоже вежливо, но реже; так говорят скорее на юге Германии и в Австрии.",
+  "tr": "magst — bu da kibar, ama daha seyrek; daha çok Güney Almanya'da ve Avusturya'da kullanılır.",
+  "at": [
+   "16769ffd"
+  ]
+ },
+ {
+  "en": "That shouldn't have happened.",
+  "ru": "Этого не должно было случиться.",
+  "tr": "Bu olmamalıydı.",
+  "at": [
+   "f6e34e91"
   ]
  }
 ]

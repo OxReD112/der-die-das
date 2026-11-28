@@ -558,14 +558,6 @@
   ]
  },
  {
-  "en": "Dativ is also possible, but less common.",
-  "ru": "Dativ также возможен, но реже.",
-  "tr": "Dativ de olur, ama daha nadir.",
-  "at": [
-   "cde469f4"
-  ]
- },
- {
   "en": "Thanks to your tip, I got the job.",
   "ru": "Благодаря твоему совету я получил(а) работу.",
   "tr": "Tavsiyen sayesinde işe girdim.",
@@ -683,6 +675,14 @@
   "tr": "Ayrıca: außerhalb von + Dativ.",
   "at": [
    "d334630a"
+  ]
+ },
+ {
+  "en": "Dativ is also possible, but less common.",
+  "ru": "Dativ тоже возможен, но реже.",
+  "tr": "Dativ de olur, ama daha nadir.",
+  "at": [
+   "cde469f4"
   ]
  }
 ]

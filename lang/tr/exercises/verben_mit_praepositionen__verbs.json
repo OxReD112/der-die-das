@@ -1120,14 +1120,6 @@
   ]
  },
  {
-  "en": "it's a matter of, it concerns",
-  "ru": "речь идёт о (книжнее, чем es geht um)",
-  "tr": "söz konusu olmak (es geht um ifadesine göre daha çok yazı dilinde)",
-  "at": [
-   "96f50f81"
-  ]
- },
- {
   "en": "It's a mistake.",
   "ru": "Речь идёт об ошибке.",
   "tr": "Bir hata söz konusu.",
@@ -1149,6 +1141,14 @@
   "tr": "Birçok kişi yeni kuralları protesto ediyor.",
   "at": [
    "5fff0c8a"
+  ]
+ },
+ {
+  "en": "it's a matter of, it concerns (more formal than es geht um)",
+  "ru": "речь идёт о (книжнее, чем es geht um)",
+  "tr": "söz konusu olmak (es geht um ifadesine göre daha çok yazı dilinde)",
+  "at": [
+   "96f50f81"
   ]
  }
 ]

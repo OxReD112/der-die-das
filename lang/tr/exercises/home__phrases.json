@@ -56,14 +56,6 @@
   ]
  },
  {
-  "en": "To get out of a tricky situation, to solve the problem.",
-  "ru": "Вытащить ситуацию из неприятного положения, решить проблему (≈ «разрулить ситуацию»).",
-  "tr": "Zor bir durumu kurtarmak, sorunu çözmek (≈ “işin içinden çıkmak”).",
-  "at": [
-   "fe43ae4c"
-  ]
- },
- {
   "en": "“to have pig”",
   "ru": "«иметь свинью»",
   "tr": "“domuzu olmak”",
@@ -85,14 +77,6 @@
   "tr": "“küçük yağ kabının içine basmak”",
   "at": [
    "56abb560"
-  ]
- },
- {
-  "en": "To say or do something embarrassing by accident (≈ “to put your foot in it”).",
-  "ru": "Ляпнуть или сделать что-то неловкое, попасть в неудобную ситуацию (≈ «сесть в лужу», «попасть впросак»).",
-  "tr": "Farkında olmadan yersiz bir şey söylemek ya da yapmak, mahcup duruma düşmek (≈ “pot kırmak”, “çam devirmek”).",
-  "at": [
-   "2d431568"
   ]
  },
  {
@@ -237,6 +221,22 @@
   "tr": "Sonu iyi biten her şey iyidir.",
   "at": [
    "5869223a"
+  ]
+ },
+ {
+  "en": "To get out of a tricky situation, to solve the problem.",
+  "ru": "Спасти положение, решить проблему (≈ «разрулить ситуацию»).",
+  "tr": "Durumu kurtarmak, sorunu çözmek (≈ “işin içinden çıkmak”).",
+  "at": [
+   "fe43ae4c"
+  ]
+ },
+ {
+  "en": "To say or do something tactless by accident (≈ “to put your foot in it”).",
+  "ru": "Нечаянно ляпнуть или сделать что-то бестактное (≈ «попасть впросак»).",
+  "tr": "Farkında olmadan düşüncesizce bir şey söylemek ya da yapmak (≈ “pot kırmak”).",
+  "at": [
+   "2d431568"
   ]
  }
 ]

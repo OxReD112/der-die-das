@@ -480,14 +480,6 @@
   ]
  },
  {
-  "en": "IKEA (shop)",
-  "ru": "Ikea (магазин)",
-  "tr": "Ikea (mağaza)",
-  "at": [
-   "f72a7fb5"
-  ]
- },
- {
   "en": "exam",
   "ru": "экзамен",
   "tr": "sınav",
@@ -613,6 +605,14 @@
   "tr": "kasa",
   "at": [
    "7f1fd4f8"
+  ]
+ },
+ {
+  "en": "IKEA (shop)",
+  "ru": "IKEA (магазин)",
+  "tr": "IKEA (mağaza)",
+  "at": [
+   "b4b98bd5"
   ]
  }
 ]

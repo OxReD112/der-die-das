@@ -2,7 +2,7 @@
  "lang": "tr",
  "name": "Türkçe",
  "format_version": 1,
- "version": "ba64cc8d0bc1",
+ "version": "33c13d9ece1e",
  "source_commit": "dc73eb0623e4b3efa638752fb2ec583a55f492a2",
  "exercise_files": {
   "partikeln__sentences": {
@@ -32,7 +32,7 @@
    ],
    "de": "поле sentence записи с подставленным answer",
    "pairs": 296,
-   "done": 292
+   "done": 296
   },
   "vielseitige_verben__sentences": {
    "source": "deutsch-home/verbformen/vielseitige_verben/sentences.js",
@@ -175,7 +175,7 @@
   },
   "exercises/modalverben__special_verbs.json": {
    "items": 296,
-   "done": 292
+   "done": 296
   },
   "exercises/vielseitige_verben__sentences.json": {
    "items": 155,
@@ -303,7 +303,7 @@
    "done": 2800
   },
   "ui.json": {
-   "items": 358,
+   "items": 356,
    "done": 357
   },
   "reader.json": {

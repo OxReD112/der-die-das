@@ -2,7 +2,7 @@
  "lang": "pl",
  "name": "Polski",
  "format_version": 1,
- "version": "54805531c21b",
+ "version": "affaddf9300a",
  "source_commit": "cb3b6449b2b1c4ba35cd3c7f4e438d956b21943e",
  "exercise_files": {
   "partikeln__sentences": {
@@ -32,7 +32,7 @@
    ],
    "de": "поле sentence записи с подставленным answer",
    "pairs": 296,
-   "done": 292
+   "done": 296
   },
   "vielseitige_verben__sentences": {
    "source": "deutsch-home/verbformen/vielseitige_verben/sentences.js",
@@ -175,7 +175,7 @@
   },
   "exercises/modalverben__special_verbs.json": {
    "items": 296,
-   "done": 292
+   "done": 296
   },
   "exercises/vielseitige_verben__sentences.json": {
    "items": 155,
@@ -303,7 +303,7 @@
    "done": 2800
   },
   "ui.json": {
-   "items": 358,
+   "items": 356,
    "done": 357
   },
   "reader.json": {
