@@ -42,7 +42,7 @@
  "verb-006": {
   "translation_pl": "robić",
   "example_pl": "Po pracy idę na spacer.",
-  "usage_note_pl": "Zwroty z sich: es sich bequem machen — usadowić się wygodnie; (pot.) sich (Dat.) nichts aus etwas machen — być obojętnym na coś.",
+  "usage_note_pl": "Zwroty z sich: es sich bequem machen — usadowić się wygodnie; (pot.) sich (Dativ) nichts aus etwas machen — być obojętnym na coś.",
   "_src": "fae77c7f",
   "_src_reader": "e9f8b45b"
  },
@@ -650,7 +650,7 @@
  },
  "verb-2737": {
   "translation_pl": "interesować",
-  "usage_note_pl": "Kogo — Akkusativ: Das interessiert mich nicht. — Nie interesuje mnie to. Nie mylić: sich interessieren (für + Akk.) — interesować się.",
+  "usage_note_pl": "Kogo — w Akkusativie: Das interessiert mich nicht. — Nie interesuje mnie to. Nie mylić: sich interessieren (für + Akkusativ) — interesować się.",
   "example_pl": "Bardzo interesuje mnie dawna historia miasta.",
   "complements": [
    {
@@ -672,7 +672,7 @@
   "reflexive": {
    "translation_pl": "wypadać, być stosownym; (przestarz.) pogodzić się (z czymś)",
    "example_pl": "Tak nie wypada.",
-   "note_pl": "sich in etwas (A) schicken — pogodzić się z czymś: Sie schickte sich in ihr Schicksal. — Pogodziła się ze swoim losem."
+   "note_pl": "sich in etwas (Akkusativ) schicken — pogodzić się z czymś: Sie schickte sich in ihr Schicksal. — Pogodziła się ze swoim losem."
   },
   "_src": "8244475f",
   "_src_reader": "bb3b0047"
@@ -723,7 +723,7 @@
   "reflexive": {
    "translation_pl": "wyobrazić sobie; domyślać się, myśleć (w duchu)",
    "example_pl": "To mogę sobie wyobrazić.",
-   "note_pl": "sich (D) etwas denken: Denk dir nur! — Wyobraź sobie! Ich habe mir schon gedacht, dass du kommst. — Tak myślałem, że przyjdziesz. Was hast du dir dabei gedacht? — Co ty sobie (w ogóle) myślałeś?"
+   "note_pl": "sich (Dativ) etwas denken: Denk dir nur! — Wyobraź sobie! Ich habe mir schon gedacht, dass du kommst. — Tak myślałem, że przyjdziesz. Was hast du dir dabei gedacht? — Co ty sobie (w ogóle) myślałeś?"
   },
   "_src": "ea21b286",
   "_src_reader": "13a140b7"
@@ -745,7 +745,7 @@
  },
  "verb-2738": {
   "translation_pl": "rozstrzygać, rozwiązywać (kwestię, spór); przesądzać o wyniku (czegoś)",
-  "usage_note_pl": "Co — Akkusativ: einen Streit entscheiden; często w stronie biernej: Das muss noch entschieden werden. — To jeszcze trzeba rozstrzygnąć. über etwas entscheiden — decydować (o czymś): Das Gericht entscheidet über den Fall. Nie mylić: sich entscheiden (für / gegen + Akk.) — podjąć decyzję, wybrać.",
+  "usage_note_pl": "Co — w Akkusativie: einen Streit entscheiden; często w stronie biernej: Das muss noch entschieden werden. — To jeszcze trzeba rozstrzygnąć. über etwas entscheiden — decydować (o czymś): Das Gericht entscheidet über den Fall. Nie mylić: sich entscheiden (für / gegen + Akkusativ) — podjąć decyzję, wybrać.",
   "example_pl": "Gol w ostatniej minucie rozstrzygnął mecz.",
   "complements": [
    {
@@ -908,7 +908,7 @@
  },
  "verb-2577": {
   "translation_pl": "dobrze się rozumieć (z kimś); rozumieć się samo przez się; znać się (na czymś), umieć",
-  "usage_note_pl": "Das versteht sich von selbst. — To rozumie się samo przez się. sich auf etwas (Akk.) verstehen — znać się na czymś, umieć: Er versteht sich aufs Kochen. — Umie gotować. Bez sich: verstehen — rozumieć.",
+  "usage_note_pl": "Das versteht sich von selbst. — To rozumie się samo przez się. sich auf etwas (Akkusativ) verstehen — znać się na czymś, umieć: Er versteht sich aufs Kochen. — Umie gotować. Bez sich: verstehen — rozumieć.",
   "example_pl": "Dobrze się rozumiem z kolegami.",
   "complements": [
    {
@@ -1018,7 +1018,7 @@
   "reflexive": {
    "translation_pl": "spróbować swoich sił (w czymś)",
    "example_pl": "Spróbowała swoich sił jako malarka.",
-   "note_pl": "sich in / an etwas (D) versuchen: Er versuchte sich an einem Roman. — Spróbował napisać powieść."
+   "note_pl": "sich in / an etwas (Dativ) versuchen: Er versuchte sich an einem Roman. — Spróbował napisać powieść."
   },
   "_src": "ef0088c0",
   "_src_reader": "80b3082e"
@@ -1461,7 +1461,7 @@
   "reflexive": {
    "translation_pl": "przywierać (do czegoś); przemykać się, prześlizgiwać się; (pot.) wymigiwać się, wykręcać się (od czegoś)",
    "example_pl": "Zawsze wymiguje się od zmywania.",
-   "note_pl": "do czego — an / gegen + Akk.: sich an die Wand drücken; od czego — vor + Dativ: sich vor der Arbeit drücken.",
+   "note_pl": "do czego — an / gegen + Akkusativ: sich an die Wand drücken; od czego — vor + Dativ: sich vor der Arbeit drücken.",
    "complements": [
     {
      "meaning_pl": "(pot.) wymigiwać się, wykręcać się (od czegoś)",
@@ -1530,7 +1530,7 @@
   "example_pl": "Jesienią z drzew spadają liście.",
   "complements": [
    {
-    "note_pl": "spaść na coś, do czegoś (dokąd? — Akk.); spaść z czegoś (skąd? — Dat.): Das Buch fiel auf den Boden. Die Blätter fallen von den Bäumen."
+    "note_pl": "spaść na coś, do czegoś (dokąd? — Akkusativ); spaść z czegoś (skąd? — Dativ): Das Buch fiel auf den Boden. Die Blätter fallen von den Bäumen."
    },
    {
     "note_pl": "przychodzić (komuś łatwo, z trudem): Das fällt mir schwer."
@@ -1603,7 +1603,7 @@
  },
  "verb-146": {
   "translation_pl": "trzymać; dotrzymywać (słowa, obietnicy), utrzymywać (porządek); urządzać, odprawiać (uroczystość, nabożeństwo); wygłaszać (przemowę)",
-  "usage_note_pl": "sich halten (an + Akk.) — trzymać się (zasad, faktów): Halt dich an die Regeln! sich halten — nie psuć się (o żywności): Die Milch hält sich zwei Wochen. Zatrzymywać się (o pojazdach), nie psuć się bez sich — również halten.",
+  "usage_note_pl": "sich halten (an + Akkusativ) — trzymać się (zasad, faktów): Halt dich an die Regeln! sich halten — nie psuć się (o żywności): Die Milch hält sich zwei Wochen. Zatrzymywać się (o pojazdach), nie psuć się bez sich — również halten.",
   "example_pl": "Możesz chwilę potrzymać moją torbę?",
   "complements": [
    {
@@ -1625,7 +1625,7 @@
   ],
   "reflexive": {
    "translation_pl": "trzymać się (dzielnie, czegoś), utrzymywać się; trzymać się (zasad, faktów); nie psuć się (o żywności)",
-   "note_pl": "sich halten an + Akk. — trzymać się (zasad, faktów)",
+   "note_pl": "sich halten an + Akkusativ — trzymać się (zasad, faktów)",
    "complements": [
     {
      "meaning_pl": "trzymać się (zasad, faktów)",
@@ -1710,7 +1710,7 @@
   "reflexive": {
    "translation_pl": "wziąć sobie, pójść po; nabawić się (choroby, zadrapania)",
    "example_pl": "Pójdę po kawę (wezmę sobie kawę).",
-   "note_pl": "sich (D) etwas holen: Er hat sich eine Erkältung geholt. — Nabawił się przeziębienia."
+   "note_pl": "sich (Dativ) etwas holen: Er hat sich eine Erkältung geholt. — Nabawił się przeziębienia."
   },
   "_src": "2478ec6e",
   "_src_reader": "16654868"
@@ -2098,7 +2098,7 @@
   "example_pl": "Możesz, proszę, pokroić chleb?",
   "reflexive": {
    "translation_pl": "skaleczyć się; ukroić sobie (kawałek)",
-   "note_pl": "sich (D) etwas schneiden — ukroić sobie (kawałek)"
+   "note_pl": "sich (Dativ) etwas schneiden — ukroić sobie (kawałek)"
   },
   "_src": "bde93128",
   "_src_reader": "85cb5750"
@@ -2261,7 +2261,7 @@
     "note_pl": "robić (to) tak samo jak ktoś"
    },
    {
-    "note_pl": "to, coś (es / das / was) — zrobić tak samo (komuś — Dat., nieobowiązkowo)"
+    "note_pl": "to, coś (es / das / was) — zrobić tak samo (komuś — Dativ, nieobowiązkowo)"
    }
   ],
   "_src": "393cc83a",
@@ -2320,7 +2320,7 @@
   "reflexive": {
    "translation_pl": "sprzedawać się (o towarze); sprzedawać się (komuś); (pot.) prezentować się, pokazywać się (z dobrej strony)",
    "example_pl": "Ta książka bardzo dobrze się sprzedaje.",
-   "note_pl": "Sprzedawać się komuś — Dativ lub an + Akk.: Er hat sich an die Konkurrenz verkauft.",
+   "note_pl": "Sprzedawać się komuś — Dativ lub an + Akkusativ: Er hat sich an die Konkurrenz verkauft.",
    "complements": [
     {
      "meaning_pl": "sprzedawać się (komuś)",
@@ -2683,7 +2683,7 @@
   "reflexive": {
    "translation_pl": "podawać się (za kogoś)",
    "example_pl": "Podawał się za lekarza.",
-   "note_pl": "za kogo — als + Nominativ lub für + Akk.: sich für einen Polizisten ausgeben.",
+   "note_pl": "za kogo — als + Nominativ lub für + Akkusativ: sich für einen Polizisten ausgeben.",
    "complements": [
     {
      "meaning_pl": "podawać się (za kogoś)",
@@ -2724,7 +2724,7 @@
   "reflexive": {
    "translation_pl": "opowiadać się (za czymś lub przeciw czemuś); wygadać się, rozmówić się (z kimś)",
    "example_pl": "Większość opowiedziała się za tą propozycją.",
-   "note_pl": "za czym — für + Akk., przeciw czemu — gegen + Akk.; z kim — mit + Dativ: Wir haben uns endlich ausgesprochen. — Wreszcie się rozmówiliśmy.",
+   "note_pl": "za czym — für + Akkusativ, przeciw czemu — gegen + Akkusativ; z kim — mit + Dativ: Wir haben uns endlich ausgesprochen. — Wreszcie się rozmówiliśmy.",
    "complements": [
     {
      "meaning_pl": "opowiadać się (za czymś lub przeciw czemuś)",
@@ -2862,7 +2862,7 @@
   "reflexive": {
    "translation_pl": "naradzać się (z kimś)",
    "example_pl": "Najpierw muszę się naradzić z żoną.",
-   "note_pl": "z kim — mit + Dativ; o czym — über + Akk."
+   "note_pl": "z kim — mit + Dativ; o czym — über + Akkusativ."
   },
   "_src": "b628e959",
   "_src_reader": "6c8ccd0b"
@@ -3345,7 +3345,7 @@
   "example_pl": "Lekarka wystawiła mi zwolnienie na trzy dni.",
   "complements": [
    {
-    "note_pl": "wystawiać komuś zwolnienie lekarskie (kogoś — Akk)"
+    "note_pl": "wystawiać komuś zwolnienie lekarskie (kogoś — Akkusativ)"
    }
   ],
   "_src": "24a0be14",
@@ -3607,7 +3607,7 @@
  },
  "verb-312": {
   "translation_pl": "dawać radę; zdążać; (pot.) dostarczać, zanosić, zabierać (dokądś)",
-  "usage_note_pl": "W znaczeniu „tworzyć” — czasownik mocny: schuf, geschaffen. Dostarczyć, zabrać: Schafft mir den Kerl aus dem Haus! — Zabierzcie mi tego faceta z domu! jdn. aus dem Weg schaffen — usunąć z drogi, zlikwidować; sich (D) jdn. / etw. vom Hals schaffen — pozbyć się kogoś / czegoś; etw. aus der Welt schaffen — rozwiązać raz na zawsze (problem, spór).",
+  "usage_note_pl": "W znaczeniu „tworzyć” — czasownik mocny: schuf, geschaffen. Dostarczyć, zabrać: Schafft mir den Kerl aus dem Haus! — Zabierzcie mi tego faceta z domu! jdn. aus dem Weg schaffen — usunąć z drogi, zlikwidować; sich (Dativ) jdn. / etw. vom Hals schaffen — pozbyć się kogoś / czegoś; etw. aus der Welt schaffen — rozwiązać raz na zawsze (problem, spór).",
   "example_pl": "Dasz radę sam / sama?",
   "complements": [
    {
@@ -3742,7 +3742,7 @@
   "reflexive": {
    "translation_pl": "oszczędzić sobie, nie fatygować się; oszczędzać, odkładać (sobie)",
    "example_pl": "Możesz się nie fatygować.",
-   "note_pl": "sich (D) etwas sparen: Den Weg kannst du dir sparen. — Możesz sobie oszczędzić drogi. Odkładać sobie: Ich habe mir das Geld für ein Fahrrad gespart. — Odłożyłem sobie na rower."
+   "note_pl": "sich (Dativ) etwas sparen: Den Weg kannst du dir sparen. — Możesz sobie oszczędzić drogi. Odkładać sobie: Ich habe mir das Geld für ein Fahrrad gespart. — Odłożyłem sobie na rower."
   },
   "_src": "1fe16cfb",
   "_src_reader": "a4b691eb"
@@ -3857,7 +3857,7 @@
   "reflexive": {
    "translation_pl": "rozdzielić się",
    "example_pl": "Za mostem droga się rozdziela.",
-   "note_pl": "na co — in + Akk.: Die Klasse teilte sich in zwei Gruppen. — Klasa podzieliła się na dwie grupy. Nie mylić: sich (Dativ) etwas teilen — dzielić coś z kimś (zob. uwagę przy czasowniku)."
+   "note_pl": "na co — in + Akkusativ: Die Klasse teilte sich in zwei Gruppen. — Klasa podzieliła się na dwie grupy. Nie mylić: sich (Dativ) etwas teilen — dzielić coś z kimś (zob. uwagę przy czasowniku)."
   },
   "_src": "1b5dc6fd",
   "_src_reader": "461021be"
@@ -4458,7 +4458,7 @@
   "reflexive": {
    "translation_pl": "przyłączać się (do kogoś, czegoś); następować (po czymś), przylegać (do czegoś)",
    "example_pl": "Mogę się do was przyłączyć?",
-   "note_pl": "po czym, do czego — an + Akk.: An den Film schließt sich ein Gespräch an. Do kogo, czego — Dativ: sich einer Gruppe anschließen; sich einer Meinung anschließen — przyłączyć się do zdania.",
+   "note_pl": "po czym, do czego — an + Akkusativ: An den Film schließt sich ein Gespräch an. Do kogo, czego — w Dativie: sich einer Gruppe anschließen; sich einer Meinung anschließen — przyłączyć się do zdania.",
    "complements": [
     {
      "meaning_pl": "przyłączać się (do kogoś, czegoś)",
@@ -4799,7 +4799,7 @@
   "reflexive": {
    "translation_pl": "częstować się, brać samemu",
    "example_pl": "Proszę się częstować!",
-   "note_pl": "(książk.) sich einer Sache (Gen.) bedienen — posługiwać się czymś."
+   "note_pl": "(książk.) sich einer Sache (Genitiv) bedienen — posługiwać się czymś."
   },
   "_src": "6d17e8ca",
   "_src_reader": "f3b788e9"
@@ -4981,7 +4981,7 @@
   "reflexive": {
    "translation_pl": "ograniczać się (do czegoś)",
    "example_pl": "Ograniczę się do tego, co najważniejsze.",
-   "note_pl": "do czego — auf + Akk.",
+   "note_pl": "do czego — auf + Akkusativ.",
    "complements": [
     {
      "meaning_pl": "ograniczać się (do czegoś)",
@@ -5365,7 +5365,7 @@
   "reflexive": {
    "translation_pl": "urządzać się; nastawiać się, przygotowywać się (na coś)",
    "example_pl": "Dobrze urządziliśmy się w nowym mieszkaniu.",
-   "note_pl": "na co — auf + Akk.: sich auf einen langen Winter einrichten.",
+   "note_pl": "na co — auf + Akkusativ: sich auf einen langen Winter einrichten.",
    "complements": [
     {
      "meaning_pl": "nastawiać się, przygotowywać się (na coś)",
@@ -5768,7 +5768,7 @@
   "reflexive": {
    "translation_pl": "dojść do siebie, utrzymać się na nogach; złapać się, zaplątać się (w coś)",
    "example_pl": "Po przestrachu szybko doszła do siebie.",
-   "note_pl": "Er stolperte, fing sich aber im letzten Moment. — Potknął się, ale w ostatniej chwili utrzymał się na nogach. Der Vogel hatte sich im Netz gefangen. — Ptak zaplątał się w sieć. Sich (D) etwas fangen (pot.) — złapać, nabawić się: Ich habe mir eine Erkältung gefangen. — Złapałem przeziębienie."
+   "note_pl": "Er stolperte, fing sich aber im letzten Moment. — Potknął się, ale w ostatniej chwili utrzymał się na nogach. Der Vogel hatte sich im Netz gefangen. — Ptak zaplątał się w sieć. Sich (Dativ) etwas fangen (pot.) — złapać, nabawić się: Ich habe mir eine Erkältung gefangen. — Złapałem przeziębienie."
   },
   "_src": "dfaeec33",
   "_src_reader": "deee5ead"
@@ -6107,7 +6107,7 @@
   "example_pl": "Szef zatwierdził mój urlop.",
   "reflexive": {
    "translation_pl": "pozwolić sobie (na coś smacznego)",
-   "note_pl": "sich (D) etwas genehmigen"
+   "note_pl": "sich (Dativ) etwas genehmigen"
   },
   "_src": "37c4ae01",
   "_src_reader": "0a95fff5"
@@ -6200,7 +6200,7 @@
   ],
   "reflexive": {
    "translation_pl": "opierać się (na czymś)",
-   "note_pl": "na czym — auf + Akk.: Ihr Urteil gründet sich auf genaue Beobachtungen.",
+   "note_pl": "na czym — auf + Akkusativ: Ihr Urteil gründet sich auf genaue Beobachtungen.",
    "complements": [
     {
      "meaning_pl": "opierać się (na czymś)",
@@ -6567,11 +6567,14 @@
   "example_pl": "Nauczyciel chwali uczniów za ich pracę.",
   "complements": [
    {
+    "note_pl": "chwalić kogoś, coś"
+   },
+   {
     "note_pl": "chwalić za coś"
    }
   ],
-  "_src": "dda17fdd",
-  "_src_reader": "c4441f8e"
+  "_src": "206b4a9c",
+  "_src_reader": "b2bf1819"
  },
  "verb-590": {
   "translation_pl": "być wartym zachodu; opłacać się",
@@ -6656,7 +6659,7 @@
   "reflexive": {
    "translation_pl": "mieszać się; wtrącać się (do czegoś)",
    "example_pl": "Olej nie miesza się z wodą.",
-   "note_pl": "do czego — in + Akk.: sich in fremde Angelegenheiten mischen — wtrącać się do cudzych spraw. sich unter die Leute mischen — wmieszać się w tłum."
+   "note_pl": "do czego — in + Akkusativ: sich in fremde Angelegenheiten mischen — wtrącać się do cudzych spraw. sich unter die Leute mischen — wmieszać się w tłum."
   },
   "_src": "47564fcf",
   "_src_reader": "248725a6"
@@ -7278,7 +7281,7 @@
  },
  "verb-2559": {
   "translation_pl": "popychać, szturchać; uderzać (nogą, łokciem); wbijać, wtykać",
-  "usage_note_pl": "Natknąć się (auf + Akk.), uderzyć, stuknąć (gegen + Akk.) — Perfekt z sein. Uderzyć się — sich stoßen.",
+  "usage_note_pl": "Natknąć się (auf + Akkusativ), uderzyć, stuknąć (gegen + Akkusativ) — Perfekt z sein. Uderzyć się — sich stoßen.",
   "example_pl": "W tłoku na peronie ktoś popchnął mnie od tyłu.",
   "complements": [
    {
@@ -7299,7 +7302,7 @@
  },
  "verb-2560": {
   "translation_pl": "natykać się, natrafiać (na coś); niespodziewanie spotykać (kogoś); uderzyć, stuknąć (o coś); graniczyć (z czymś)",
-  "usage_note_pl": "Popychać (kogoś) — Perfekt z haben. Stałe wyrażenia: auf Kritik / auf Ablehnung stoßen — spotkać się z krytyką / odmową; zu jemandem stoßen — dołączyć do kogoś. Graniczyć (an + Akk.) — Perfekt z haben.",
+  "usage_note_pl": "Popychać (kogoś) — Perfekt z haben. Stałe wyrażenia: auf Kritik / auf Ablehnung stoßen — spotkać się z krytyką / odmową; zu jemandem stoßen — dołączyć do kogoś. Graniczyć (an + Akkusativ) — Perfekt z haben.",
   "example_pl": "Podczas wędrówki natknęliśmy się w środku lasu na stare ruiny.",
   "complements": [
    {
@@ -7368,7 +7371,7 @@
   "example_pl": "Na urlopie nurkujemy w Morzu Czerwonym.",
   "complements": [
    {
-    "note_pl": "zanurzać, maczać coś (in + Akk.): den Pinsel in die Farbe tauchen (hat getaucht)"
+    "note_pl": "zanurzać, maczać coś (in + Akkusativ): den Pinsel in die Farbe tauchen (hat getaucht)"
    }
   ],
   "_src": "3bd7bdf6",
@@ -7509,7 +7512,7 @@
   "example_pl": "Muszę się najpierw zastanowić.",
   "reflexive": {
    "translation_pl": "przemyśleć, zdecydować",
-   "note_pl": "sich (D) etwas überlegen"
+   "note_pl": "sich (Dativ) etwas überlegen"
   },
   "_src": "191f6a09",
   "_src_reader": "13bf035f"
@@ -8862,7 +8865,7 @@
  },
  "verb-785": {
   "translation_pl": "zauważać (po kimś); (książk.) zaznaczać, zauważać (w wypowiedzi)",
-  "usage_note_pl": "sich (D) nichts anmerken lassen — nie dawać nic po sobie poznać.",
+  "usage_note_pl": "sich (Dativ) nichts anmerken lassen — nie dawać nic po sobie poznać.",
   "example_pl": "Wyraźnie widać po niej zdenerwowanie przed egzaminem.",
   "complements": [
    {
@@ -8871,7 +8874,7 @@
   ],
   "reflexive": {
    "translation_pl": "nie dawać nic po sobie poznać",
-   "note_pl": "sich (D) nichts anmerken lassen"
+   "note_pl": "sich (Dativ) nichts anmerken lassen"
   },
   "_src": "440ce49e",
   "_src_reader": "eefcdd09"
@@ -9371,7 +9374,7 @@
     "meaning_pl": "przywiązywać (do czegoś)"
    }
   ],
-  "usage_note_pl": "Przywiązywać — an + Akk. Także oprawiać (książkę): ein in Leder gebundenes Buch — książka oprawiona w skórę.",
+  "usage_note_pl": "Przywiązywać — an + Akkusativ. Także oprawiać (książkę): ein in Leder gebundenes Buch — książka oprawiona w skórę.",
   "_src": "57565c30",
   "_src_reader": "ba7e66f8"
  },
@@ -9491,7 +9494,7 @@
  },
  "verb-2779": {
   "translation_pl": "wędrować po (czymś), przemierzać; przeczesywać, patrolować",
-  "usage_note_pl": "Nierozdzielny: durchstreifte, hat durchstreift. Zawsze z Akkusativem: den Wald, die Stadt durchstreifen. Por. streifen (sein) durch + Akk: Er ist durch den Wald gestreift.",
+  "usage_note_pl": "Nierozdzielny: durchstreifte, hat durchstreift. Zawsze z Akkusativem: den Wald, die Stadt durchstreifen. Por. streifen (sein) durch + Akkusativ: Er ist durch den Wald gestreift.",
   "example_pl": "Dzieci przez całe popołudnie wędrowały po lesie za wsią.",
   "complements": [
    {
@@ -10175,7 +10178,7 @@
   ],
   "reflexive": {
    "translation_pl": "uświadomić sobie coś",
-   "note_pl": "sich (D) etwas klarmachen"
+   "note_pl": "sich (Dativ) etwas klarmachen"
   },
   "_src": "26a4c2d5",
   "_src_reader": "26fecd45"
@@ -10205,7 +10208,7 @@
   ],
   "reflexive": {
    "translation_pl": "przytrzasnąć sobie palec; wziąć pod pachę",
-   "note_pl": "sich (D) den Finger klemmen — przytrzasnąć sobie palec; sich (D) etwas unter den Arm klemmen — wziąć pod pachę"
+   "note_pl": "sich (Dativ) den Finger klemmen — przytrzasnąć sobie palec; sich (Dativ) etwas unter den Arm klemmen — wziąć pod pachę"
   },
   "_src": "a01a3b01",
   "_src_reader": "a7141493"
@@ -10497,7 +10500,7 @@
   "example_pl": "Nowa instalacja co godzinę pompuje do zbiornika tysiąc litrów wody.",
   "reflexive": {
    "translation_pl": "pożyczyć (od kogoś)",
-   "note_pl": "sich (D) etwas pumpen"
+   "note_pl": "sich (Dativ) etwas pumpen"
   },
   "_src": "e63a275d",
   "_src_reader": "fb563f41"
@@ -10861,7 +10864,7 @@
   "example_pl": "Tuż przed zamknięciem sklepu złapałem ostatni chleb.",
   "reflexive": {
    "translation_pl": "złapać, chwycić (dla siebie)",
-   "note_pl": "sich (D) etwas schnappen"
+   "note_pl": "sich (Dativ) etwas schnappen"
   },
   "_src": "b2fcb66c",
   "_src_reader": "8b020f9d"
@@ -11069,7 +11072,7 @@
   "reflexive": {
    "translation_pl": "wspierać się (na czymś); opierać się (na czymś)",
    "example_pl": "Staruszka wspierała się na kuli.",
-   "note_pl": "na czym — auf + Akk.: Das Urteil stützt sich auf Zeugenaussagen. — Wyrok opiera się na zeznaniach świadków.",
+   "note_pl": "na czym — auf + Akkusativ: Das Urteil stützt sich auf Zeugenaussagen. — Wyrok opiera się na zeznaniach świadków.",
    "complements": [
     {
      "note_pl": "opierać się na czymś: Die Theorie stützt sich auf neue Daten.",
@@ -12256,7 +12259,7 @@
   "reflexive": {
    "translation_pl": "wypowiadać się, rozprawiać (o kimś, czymś)",
    "example_pl": "Długo i szeroko rozprawiał o swoich sąsiadach.",
-   "note_pl": "o czym — über + Akk.",
+   "note_pl": "o czym — über + Akkusativ.",
    "complements": [
     {
      "note_pl": "wypowiadać się o kimś, czymś: Sie ließ sich über das Essen aus."
@@ -12996,7 +12999,7 @@
   "example_pl": "Weterynarz potrzebował dwudziestu minut, żeby złapać zbiegłą kozę.",
   "reflexive": {
    "translation_pl": "(pot.) złapać (przeziębienie)",
-   "note_pl": "sich (D) etwas einfangen"
+   "note_pl": "sich (Dativ) etwas einfangen"
   },
   "_src": "d8971008",
   "_src_reader": "6a9e223a"
@@ -13033,7 +13036,7 @@
   "_src_reader": "c2142476"
  },
  "verb-1178": {
-  "translation_pl": "napuszczać (wody do wanny); wpuszczać; osadzać, wbudowywać (in + Akk)",
+  "translation_pl": "napuszczać (wody do wanny); wpuszczać; osadzać, wbudowywać (in + Akkusativ)",
   "usage_note_pl": "Wpuszczać: Ab 19 Uhr werden die Gäste eingelassen. Osadzać: In den Boden waren Gleise eingelassen. — W podłodze były osadzone szyny; in die Wand eingelassene Lampen — lampy wbudowane w ścianę. Wdawać się — sich einlassen.",
   "example_pl": "Po treningu napuszczam sobie do wanny gorącej wody.",
   "_src": "b313d5e7",
@@ -13212,18 +13215,18 @@
  },
  "verb-1196": {
   "translation_pl": "opracowywać, przygotowywać (wspólnie); osiągać (pracą)",
-  "usage_note_pl": "sich (Dat.) etwas erarbeiten — dopracować się czegoś (pozycji, szacunku).",
+  "usage_note_pl": "sich (Dativ) etwas erarbeiten — dopracować się czegoś (pozycji, szacunku).",
   "example_pl": "W małych grupach uczniowie przygotowują prezentację o odnawialnych źródłach energii.",
   "reflexive": {
    "translation_pl": "dopracować się czegoś (pozycji, szacunku)",
-   "note_pl": "sich (D) etwas erarbeiten"
+   "note_pl": "sich (Dativ) etwas erarbeiten"
   },
   "_src": "a103d4f8",
   "_src_reader": "f7570a8b"
  },
  "verb-1197": {
   "translation_pl": "(książk.) zlitować się (nad kimś)",
-  "usage_note_pl": "Żartobliwie: sich einer Sache (Gen.) erbarmen — zabrać się do czegoś, „uratować” coś (ostatni kawałek, górę naczyń).",
+  "usage_note_pl": "Żartobliwie: sich einer Sache (Genitiv) erbarmen — zabrać się do czegoś, „uratować” coś (ostatni kawałek, górę naczyń).",
   "example_pl": "Po długich prośbach kierowca autobusu zlitował się i jednak nas wpuścił.",
   "complements": [
    {
@@ -13246,11 +13249,11 @@
  },
  "verb-1199": {
   "translation_pl": "cieszyć",
-  "usage_note_pl": "sich an etwas (Dat.) erfreuen — cieszyć się z czegoś; (książk.) sich einer Sache (Gen.) erfreuen — cieszyć się czymś (popularnością, zdrowiem).",
+  "usage_note_pl": "sich an etwas (Dativ) erfreuen — cieszyć się z czegoś; (książk.) sich einer Sache (Genitiv) erfreuen — cieszyć się czymś (popularnością, zdrowiem).",
   "example_pl": "Pierwsze przebiśniegi w ogrodzie co roku na nowo mnie cieszą.",
   "reflexive": {
    "translation_pl": "cieszyć się z czegoś; (książk.) cieszyć się czymś (popularnością, zdrowiem)",
-   "note_pl": "sich an etwas (Dat.) erfreuen — cieszyć się z czegoś; sich einer Sache (Gen.) erfreuen — (książk.) cieszyć się czymś (popularnością, zdrowiem)",
+   "note_pl": "sich an etwas (Dativ) erfreuen — cieszyć się z czegoś; sich einer Sache (Genitiv) erfreuen — (książk.) cieszyć się czymś (popularnością, zdrowiem)",
    "complements": [
     {
      "meaning_pl": "cieszyć się z czegoś",
@@ -13270,7 +13273,7 @@
  },
  "verb-1201": {
   "translation_pl": "pojawiać się, nadarzać się (o okazji); wynikać (z czegoś); poddawać się",
-  "usage_note_pl": "Poddawać się: Nach langen Verhandlungen ergaben sich die Rebellen. (Ergib dich! — Poddaj się!) sich in etwas (Akk.) ergeben — pogodzić się z czymś; sich einer Sache (Dat.) ergeben — oddać się czemuś.",
+  "usage_note_pl": "Poddawać się: Nach langen Verhandlungen ergaben sich die Rebellen. (Ergib dich! — Poddaj się!) sich in etwas (Akkusativ) ergeben — pogodzić się z czymś; sich einer Sache (Dativ) ergeben — oddać się czemuś.",
   "example_pl": "Podczas stażu nadarzyła mi się szansa na stałą pracę.",
   "complements": [
    {
@@ -13398,11 +13401,11 @@
  },
  "verb-1216": {
   "translation_pl": "nabywać, kupować; zdobywać (wiedzę, doświadczenie)",
-  "usage_note_pl": "Wiedza, doświadczenie: In dem Praktikum habe ich viel praktische Erfahrung erworben. sich (Dat.) etwas erwerben — zdobyć (szacunek, zaufanie).",
+  "usage_note_pl": "Wiedza, doświadczenie: In dem Praktikum habe ich viel praktische Erfahrung erworben. sich (Dativ) etwas erwerben — zdobyć (szacunek, zaufanie).",
   "example_pl": "Bilet można nabyć przez aplikację bezpośrednio w autobusie.",
   "reflexive": {
    "translation_pl": "uzyskać (wiedzę, obywatelstwo, stopień); zdobyć (szacunek, zaufanie)",
-   "note_pl": "sich (D) etwas erwerben — uzyskać (wiedzę, obywatelstwo, stopień)"
+   "note_pl": "sich (Dativ) etwas erwerben — uzyskać (wiedzę, obywatelstwo, stopień)"
   },
   "_src": "370a4524",
   "_src_reader": "bb85a459"
@@ -15137,7 +15140,7 @@
  },
  "verb-1400": {
   "translation_pl": "transmitować; przekazywać (dane, uprawnienia, chorobę); przenosić; (książk.) przekładać (tekst literacki)",
-  "usage_note_pl": "Nierozdzielny: überträgt, übertrug, hat übertragen. Powierzać: jemandem eine Aufgabe übertragen. Przenosić, przekazywać na coś (auf + Akk.). sich übertragen (auf + Akk.) — udzielać się, przenosić się (o nastroju, chorobie).",
+  "usage_note_pl": "Nierozdzielny: überträgt, übertrug, hat übertragen. Powierzać: jemandem eine Aufgabe übertragen. Przenosić, przekazywać na coś (auf + Akkusativ). sich übertragen (auf + Akkusativ) — udzielać się, przenosić się (o nastroju, chorobie).",
   "example_pl": "Ślub księcia transmitowano do ponad czterdziestu krajów.",
   "complements": [
    {
@@ -15151,7 +15154,7 @@
   ],
   "reflexive": {
    "translation_pl": "udzielać się, przenosić się (o nastroju, chorobie)",
-   "note_pl": "sich übertragen (auf + Akk.)",
+   "note_pl": "sich übertragen (auf + Akkusativ)",
    "complements": [
     {
      "meaning_pl": "udzielać się, przenosić się (o nastroju, chorobie)",
@@ -15285,11 +15288,11 @@
  },
  "verb-1416": {
   "translation_pl": "odpowiadać (za coś), brać na siebie odpowiedzialność",
-  "usage_note_pl": "sich verantworten (für + Akk., wegen + Gen.) — odpowiadać, tłumaczyć się (zwłaszcza przed sądem).",
+  "usage_note_pl": "sich verantworten (für + Akkusativ, wegen + Genitiv) — odpowiadać, tłumaczyć się (zwłaszcza przed sądem).",
   "example_pl": "Kto jeździ tak ryzykownie, ten w końcu sam musi odpowiadać za skutki.",
   "reflexive": {
    "translation_pl": "odpowiadać, tłumaczyć się (zwłaszcza przed sądem)",
-   "note_pl": "sich verantworten (für + Akk., wegen + Gen.)"
+   "note_pl": "sich verantworten (für + Akkusativ, wegen + Genitiv)"
   },
   "_src": "0cef45cd",
   "_src_reader": "2e5712cf"
@@ -15305,7 +15308,7 @@
   ],
   "reflexive": {
    "translation_pl": "rozstroić sobie żołądek; popsuć sobie stosunki z kimś",
-   "note_pl": "sich (D) den Magen verderben — rozstroić sobie żołądek; es sich (D) mit jemandem verderben — popsuć sobie stosunki z kimś"
+   "note_pl": "sich (Dativ) den Magen verderben — rozstroić sobie żołądek; es sich (Dativ) mit jemandem verderben — popsuć sobie stosunki z kimś"
   },
   "_src": "57021b5d",
   "_src_reader": "232b24f4"
@@ -15407,7 +15410,7 @@
  },
  "verb-1428": {
   "translation_pl": "dysponować, mieć (do dyspozycji); rozporządzać",
-  "usage_note_pl": "(urz.) bez przyimka + Akk. — postanawiać, zarządzać.",
+  "usage_note_pl": "(urz.) bez przyimka + Akkusativ — postanawiać, zarządzać.",
   "example_pl": "Nowy hotel dysponuje strefą spa i tarasem na dachu.",
   "complements": [
    {
@@ -15469,7 +15472,7 @@
  },
  "verb-1434": {
   "translation_pl": "przenosić (termin, miejsce); zapodziewać; układać (kable, podłogi)",
-  "usage_note_pl": "Także: wydawać (książki). sich auf etwas (Akk.) verlegen — przerzucić się na coś (jako sposób działania). Przymiotnik verlegen — zakłopotany.",
+  "usage_note_pl": "Także: wydawać (książki). sich auf etwas (Akkusativ) verlegen — przerzucić się na coś (jako sposób działania). Przymiotnik verlegen — zakłopotany.",
   "example_pl": "Z powodu strajku kolejarzy bez namysłu przenieśliśmy spotkanie do kawiarni przy dworcu głównym.",
   "complements": [
    {
@@ -15478,7 +15481,7 @@
   ],
   "reflexive": {
    "translation_pl": "przerzucić się na coś (jako sposób działania)",
-   "note_pl": "sich auf etwas (Akk.) verlegen"
+   "note_pl": "sich auf etwas (Akkusativ) verlegen"
   },
   "_src": "9f0e353c",
   "_src_reader": "a53f0e61"
@@ -15616,7 +15619,7 @@
  },
  "verb-1449": {
   "translation_pl": "odmawiać (komuś czegoś); odmawiać (zrobienia czegoś)",
-  "usage_note_pl": "Odmawiać komuś czegoś — Dativ + Akk.: Der Türsteher hat meinem Freund den Zutritt zum Club verweigert. sich verweigern — nie iść na rękę, odmawiać udziału.",
+  "usage_note_pl": "Odmawiać komuś czegoś — Dativ + Akkusativ: Der Türsteher hat meinem Freund den Zutritt zum Club verweigert. sich verweigern — nie iść na rękę, odmawiać udziału.",
   "example_pl": "Świadek odmówił składania zeznań w sądzie.",
   "complements": [
    {
@@ -15659,11 +15662,11 @@
  },
  "verb-1453": {
   "translation_pl": "zniekształcać",
-  "usage_note_pl": "Przeinaczać (fakty): Die Statistik verzerrt das Bild, weil nur Großstädte befragt wurden. sich verzerren — wykrzywiać się (o twarzy). sich (Dat.) einen Muskel verzerren — naciągnąć mięsień.",
+  "usage_note_pl": "Przeinaczać (fakty): Die Statistik verzerrt das Bild, weil nur Großstädte befragt wurden. sich verzerren — wykrzywiać się (o twarzy). sich (Dativ) einen Muskel verzerren — naciągnąć mięsień.",
   "example_pl": "Tanie głośniki tak mocno zniekształcają bas, że prawie nie da się cieszyć muzyką.",
   "reflexive": {
    "translation_pl": "wykrzywiać się (o twarzy); naciągnąć mięsień",
-   "note_pl": "sich (D) einen Muskel verzerren — naciągnąć mięsień"
+   "note_pl": "sich (Dativ) einen Muskel verzerren — naciągnąć mięsień"
   },
   "_src": "b6502496",
   "_src_reader": "a50e9689"
@@ -15831,7 +15834,7 @@
  },
  "verb-1467": {
   "translation_pl": "zarzucać, wyrzucać (komuś coś)",
-  "usage_note_pl": "sich (Dat.) nichts vorzuwerfen haben — nie mieć sobie nic do zarzucenia. Także rzucać (karmę zwierzętom); jemanden den Löwen vorwerfen — rzucić kogoś na pożarcie. der Vorwurf — wyrzut.",
+  "usage_note_pl": "sich (Dativ) nichts vorzuwerfen haben — nie mieć sobie nic do zarzucenia. Także rzucać (karmę zwierzętom); jemanden den Löwen vorwerfen — rzucić kogoś na pożarcie. der Vorwurf — wyrzut.",
   "example_pl": "Siostra zawsze mi zarzuca, że za rzadko odzywam się do rodziców.",
   "complements": [
    {
@@ -16057,7 +16060,7 @@
  },
  "verb-2751": {
   "translation_pl": "prowadzić z powrotem, odprowadzać; zwracać",
-  "usage_note_pl": "Z kierunkiem: in / zu / durch / nach + …: jemanden ins Haus zurückführen — odprowadzić kogoś z powrotem do domu. Wywodzić (od czegoś), tłumaczyć (czymś) — auf + Akk.",
+  "usage_note_pl": "Z kierunkiem: in / zu / durch / nach + …: jemanden ins Haus zurückführen — odprowadzić kogoś z powrotem do domu. Wywodzić (od czegoś), tłumaczyć (czymś) — auf + Akkusativ.",
   "example_pl": "Po wycieczce wychowawczyni odprowadziła dzieci z powrotem do przedszkola.",
   "complements": [
    {
@@ -16829,7 +16832,7 @@
  },
  "verb-1564": {
   "translation_pl": "zaszczekać (ostrzegawczo); zadziałać; wywieszać (ogłoszenie)",
-  "usage_note_pl": "Uderzyć się (o coś) — z sein. sich (Dat.) das Knie anschlagen — uderzyć się w kolano. Także przybijać (deskę, podkowę). einen anderen Ton anschlagen — zmienić ton. angeschlagen — sfatygowany, osłabiony; wyszczerbiony (o naczyniach).",
+  "usage_note_pl": "Uderzyć się (o coś) — z sein. sich (Dativ) das Knie anschlagen — uderzyć się w kolano. Także przybijać (deskę, podkowę). einen anderen Ton anschlagen — zmienić ton. angeschlagen — sfatygowany, osłabiony; wyszczerbiony (o naczyniach).",
   "example_pl": "Nasz pies szczeka, gdy tylko ktoś wejdzie na posesję.",
   "complements": [
    {
@@ -16839,7 +16842,7 @@
   ],
   "reflexive": {
    "translation_pl": "uderzyć się w kolano",
-   "note_pl": "sich (D) das Knie anschlagen"
+   "note_pl": "sich (Dativ) das Knie anschlagen"
   },
   "_src": "d43d03bd",
   "_src_reader": "450797d2"
@@ -16935,11 +16938,11 @@
  },
  "verb-1573": {
   "translation_pl": "zapalać; podpalać",
-  "usage_note_pl": "Podpalać (dom, samochód). sich (Dat.) eine Zigarette anzünden — zapalić papierosa.",
+  "usage_note_pl": "Podpalać (dom, samochód). sich (Dativ) eine Zigarette anzünden — zapalić papierosa.",
   "example_pl": "W każdą niedzielę Adwentu zapalamy na wieńcu kolejną świecę.",
   "reflexive": {
    "translation_pl": "zapalić papierosa",
-   "note_pl": "sich (D) eine Zigarette anzünden"
+   "note_pl": "sich (Dativ) eine Zigarette anzünden"
   },
   "_src": "6f55c063",
   "_src_reader": "3e57b6a8"
@@ -17207,7 +17210,7 @@
  },
  "verb-1600": {
   "translation_pl": "otwierać (książkę, oczy); rozbijać (jajko); rozbijać (obóz, namiot); (sport.) serwować (piłkę); podnosić (ceny)",
-  "usage_note_pl": "sich (Dat.) das Knie aufschlagen — rozbić kolano. Uderzyć się przy upadku — z sein.",
+  "usage_note_pl": "sich (Dativ) das Knie aufschlagen — rozbić kolano. Uderzyć się przy upadku — z sein.",
   "example_pl": "Otwórzcie, proszę, książki na stronie 54.",
   "complements": [
    {
@@ -17229,7 +17232,7 @@
   ],
   "reflexive": {
    "translation_pl": "rozbić kolano",
-   "note_pl": "sich (D) das Knie aufschlagen"
+   "note_pl": "sich (Dativ) das Knie aufschlagen"
   },
   "_src": "f4decc01",
   "_src_reader": "491e9a7e"
@@ -17517,7 +17520,7 @@
  },
  "verb-1637": {
   "translation_pl": "wyrywać (z korzeniami)",
-  "usage_note_pl": "sich (Dat.) kein Bein ausreißen (pot.) — nie przemęczać się, nie wysilać się zbytnio. Uciekać — z sein.",
+  "usage_note_pl": "sich (Dativ) kein Bein ausreißen (pot.) — nie przemęczać się, nie wysilać się zbytnio. Uciekać — z sein.",
   "example_pl": "W sobotę godzinami wyrywałem mlecze w ogrodzie.",
   "complements": [
    {
@@ -17526,7 +17529,7 @@
   ],
   "reflexive": {
    "translation_pl": "(pot.) nie przemęczać się, nie wysilać się zbytnio",
-   "note_pl": "sich (D) kein Bein ausreißen"
+   "note_pl": "sich (Dativ) kein Bein ausreißen"
   },
   "_src": "5709c716",
   "_src_reader": "b3f7ee46"
@@ -17824,7 +17827,7 @@
   "example_pl": "Zleciliśmy firmie położenie nowego pokrycia dachu.",
   "complements": [
    {
-    "note_pl": "zlecić komuś (Akk.!) zrobienie czegoś"
+    "note_pl": "zlecić komuś (Akkusativ!) zrobienie czegoś"
    },
    {
     "note_pl": "zlecić komuś coś"
@@ -17849,7 +17852,7 @@
  },
  "verb-1672": {
   "translation_pl": "(książk.) potrzebować, wymagać (czegoś)",
-  "usage_note_pl": "Bezosobowo: es bedarf + Gen. — potrzeba: Es bedarf großer Geduld. das Bedürfnis — potrzeba.",
+  "usage_note_pl": "Bezosobowo: es bedarf + Genitiv — potrzeba: Es bedarf großer Geduld. das Bedürfnis — potrzeba.",
   "example_pl": "Ta decyzja wymaga zgody całego zarządu.",
   "complements": [
    {
@@ -17936,7 +17939,7 @@
  },
  "verb-1682": {
   "translation_pl": "gratulować",
-  "usage_note_pl": "Bardziej neutralne i częstsze — gratulieren (+ Dat.). sich zu etwas beglückwünschen können — mieć wszelkie powody do dumy z czegoś.",
+  "usage_note_pl": "Bardziej neutralne i częstsze — gratulieren (+ Dativ). sich zu etwas beglückwünschen können — mieć wszelkie powody do dumy z czegoś.",
   "example_pl": "Po premierze reżyser osobiście pogratulował całemu zespołowi.",
   "complements": [
    {
@@ -18012,7 +18015,7 @@
   "example_pl": "Sąsiad nauczył mnie łatać dętkę rowerową.",
   "complements": [
    {
-    "note_pl": "nauczyć kogoś (Dat.!) czegoś"
+    "note_pl": "nauczyć kogoś (Dativ!) czegoś"
    }
   ],
   "_src": "667f2dd5",
@@ -18024,7 +18027,7 @@
   "example_pl": "Kiedy mama leżała w szpitalu, sąsiedzi wiernie nas wspierali.",
   "complements": [
    {
-    "note_pl": "pomagać komuś (Dat.!)"
+    "note_pl": "pomagać komuś (Dativ!)"
    }
   ],
   "_src": "71654bbe",
@@ -18047,7 +18050,7 @@
   "example_pl": "W otwarciu nowej sali koncertowej uczestniczyło około trzystu gości.",
   "complements": [
    {
-    "note_pl": "być obecnym przy czymś (Dat.!)"
+    "note_pl": "być obecnym przy czymś (Dativ!)"
    }
   ],
   "_src": "5e24b239",
@@ -18186,11 +18189,11 @@
  },
  "verb-1706": {
   "translation_pl": "okłamywać (kogoś), oszukiwać",
-  "usage_note_pl": "W odróżnieniu od lügen — z dopełnieniem bliższym (Akk.): jemanden belügen. sich selbst belügen — oszukiwać samego siebie. Odmiana jak lügen: belog, hat belogen.",
+  "usage_note_pl": "W odróżnieniu od lügen — z dopełnieniem bliższym (Akkusativ): jemanden belügen. sich selbst belügen — oszukiwać samego siebie. Odmiana jak lügen: belog, hat belogen.",
   "example_pl": "Latami okłamywał rodzinę co do swoich długów hazardowych.",
   "complements": [
    {
-    "note_pl": "okłamywać kogoś (Akk.!)"
+    "note_pl": "okłamywać kogoś (Akkusativ!)"
    }
   ],
   "reflexive": {
@@ -18231,7 +18234,7 @@
   "example_pl": "W drodze do domu emeryta obrabowało dwóch nastolatków.",
   "complements": [
    {
-    "note_pl": "pozbawić kogoś czegoś (Gen.)"
+    "note_pl": "pozbawić kogoś czegoś (Genitiv)"
    }
   ],
   "_src": "151f3780",
@@ -18376,7 +18379,7 @@
   "example_pl": "Na przeprowadzkę musimy jeszcze załatwić kilka mocnych kartonów.",
   "reflexive": {
    "translation_pl": "załatwić (sobie) coś",
-   "note_pl": "sich (D) etwas beschaffen"
+   "note_pl": "sich (Dativ) etwas beschaffen"
   },
   "_src": "cdfa859f",
   "_src_reader": "3cf9325f"
@@ -18526,7 +18529,7 @@
  },
  "verb-1739": {
   "translation_pl": "wchodzić, wkraczać (do pomieszczenia, na teren)",
-  "usage_note_pl": "Z dopełnieniem bliższym (Akk.): ein Zimmer betreten. Betreten verboten! — wstęp wzbroniony. Neuland betreten — wkraczać na nowy teren, robić coś po raz pierwszy. betreten — (przym.) zmieszany: betretenes Schweigen. Odmiana jak treten: betritt, betrat, hat betreten.",
+  "usage_note_pl": "Z dopełnieniem bliższym (Akkusativ): ein Zimmer betreten. Betreten verboten! — wstęp wzbroniony. Neuland betreten — wkraczać na nowy teren, robić coś po raz pierwszy. betreten — (przym.) zmieszany: betretenes Schweigen. Odmiana jak treten: betritt, betrat, hat betreten.",
   "example_pl": "Kiedy pani minister weszła do sali, nagle zapadła cisza.",
   "_src": "b8c9a496",
   "_src_reader": "9a28b95b"
@@ -18537,7 +18540,7 @@
   "example_pl": "Uczniów czeka wyczerpujący tydzień egzaminów.",
   "complements": [
    {
-    "note_pl": "czekać kogoś (Dat.)"
+    "note_pl": "czekać kogoś (Dativ)"
    }
   ],
   "_src": "ecdcd1df",
@@ -18679,7 +18682,7 @@
   ],
   "reflexive": {
    "translation_pl": "pożyczać (od kogoś)",
-   "note_pl": "sich (D) etwas (von jemandem) borgen"
+   "note_pl": "sich (Dativ) etwas (von jemandem) borgen"
   },
   "_src": "6729c949",
   "_src_reader": "73af6739"
@@ -18815,7 +18818,7 @@
   "example_pl": "Po każdym kliencie fryzjerka dezynfekuje grzebień i nożyczki.",
   "reflexive": {
    "translation_pl": "zdezynfekować ręce",
-   "note_pl": "sich (D) die Hände desinfizieren"
+   "note_pl": "sich (Dativ) die Hände desinfizieren"
   },
   "_src": "0a9d5bc6",
   "_src_reader": "d19fa104"
@@ -18895,11 +18898,11 @@
  },
  "verb-1772": {
   "translation_pl": "grozić",
-  "usage_note_pl": "Komu — w Dativie (jemandem drohen), w odróżnieniu od bedrohen (Akk.). Z zu + Infinitiv — grozić (o czymś niepożądanym): Der Damm droht zu brechen — tama lada chwila pęknie. die Drohung — groźba.",
+  "usage_note_pl": "Komu — w Dativie (jemandem drohen), w odróżnieniu od bedrohen (Akkusativ). Z zu + Infinitiv — grozić (o czymś niepożądanym): Der Damm droht zu brechen — tama lada chwila pęknie. die Drohung — groźba.",
   "example_pl": "Właściciel mieszkania zagroził nam, że zatrzyma kaucję, jeśli nie pomalujemy ścian.",
   "complements": [
    {
-    "note_pl": "grozić komuś (Dat.!)"
+    "note_pl": "grozić komuś (Dativ!)"
    },
    {
     "note_pl": "grozić czymś"
@@ -19054,7 +19057,7 @@
  },
  "verb-1787": {
   "translation_pl": "przeczytać (w całości, do końca)",
-  "usage_note_pl": "Często z sich (Dat.): sich (dat.) etwas durchlesen. Odmiana jak lesen: liest durch, las durch, hat durchgelesen; Lies durch!",
+  "usage_note_pl": "Często z sich (Dativ): sich (dat.) etwas durchlesen. Odmiana jak lesen: liest durch, las durch, hat durchgelesen; Lies durch!",
   "example_pl": "Przeczytaj dokładnie umowę, zanim ją podpiszesz!",
   "_src": "9fc7bb90",
   "_src_reader": "35dadbf9"
@@ -19256,7 +19259,7 @@
   "example_pl": "Reklama chce nam wmówić, że bez najnowszego telefonu nie możemy być szczęśliwi.",
   "complements": [
    {
-    "note_pl": "wmówić komuś (Dat.) coś"
+    "note_pl": "wmówić komuś (Dativ) coś"
    },
    {
     "meaning_pl": "naciskać (na kogoś), zamęczać (kogoś) gadaniem",
@@ -19265,7 +19268,7 @@
   ],
   "reflexive": {
    "translation_pl": "wmawiać sobie, przekonywać samego siebie",
-   "note_pl": "sich (D) etwas einreden"
+   "note_pl": "sich (Dativ) etwas einreden"
   },
   "_src": "82390f70",
   "_src_reader": "a27b521b"
@@ -19538,7 +19541,7 @@
   "example_pl": "Z powodu upału ostatnia lekcja jest dziś odwołana.",
   "complements": [
    {
-    "note_pl": "wylecieć komuś (Dat.) z głowy"
+    "note_pl": "wylecieć komuś (Dativ) z głowy"
    },
    {
     "note_pl": "przypadać na kogoś",
@@ -19561,7 +19564,7 @@
   "example_pl": "Każdego lata uciekamy przed miejskim upałem do domku w górach.",
   "complements": [
    {
-    "note_pl": "uciec od kogoś, czegoś (Dat.)"
+    "note_pl": "uciec od kogoś, czegoś (Dativ)"
    }
   ],
   "_src": "c262f086",
@@ -19592,12 +19595,12 @@
   "example_pl": "Rowerzysta tylko o włos uniknął zderzenia z ciężarówką.",
   "complements": [
    {
-    "note_pl": "uniknąć czegoś; umknąć komuś (Dat.)"
+    "note_pl": "uniknąć czegoś; umknąć komuś (Dativ)"
    }
   ],
   "reflexive": {
    "translation_pl": "przepuścić coś (szansę, przyjemność)",
-   "note_pl": "sich (D) etwas entgehen lassen"
+   "note_pl": "sich (Dativ) etwas entgehen lassen"
   },
   "_src": "cf6e3931",
   "_src_reader": "82ae9356"
@@ -19615,7 +19618,7 @@
   "example_pl": "Zarząd ze skutkiem natychmiastowym zwolnił trenera z jego obowiązków.",
   "complements": [
    {
-    "note_pl": "zwolnić kogoś z czegoś (Gen.)"
+    "note_pl": "zwolnić kogoś z czegoś (Genitiv)"
    }
   ],
   "_src": "c7930cbd",
@@ -19653,7 +19656,7 @@
   "example_pl": "Koncern pozbył się starych obciążeń, sprzedając dział chemiczny.",
   "complements": [
    {
-    "note_pl": "pozbyć się czegoś (Gen.)"
+    "note_pl": "pozbyć się czegoś (Genitiv)"
    }
   ],
   "_src": "7404148f",
@@ -19668,7 +19671,7 @@
  },
  "verb-1843": {
   "translation_pl": "dowiadywać się, wnioskować (z tekstu, słów); brać, pobierać (z czegoś)",
-  "usage_note_pl": "Odmiana jak nehmen: entnimmt, entnahm, hat entnommen. Skąd — aus + Dat. albo sam Dat.: dem Brief entnehmen. eine Blutprobe entnehmen — pobrać krew do badania. Weitere Informationen entnehmen Sie bitte der Broschüre — szczegóły w broszurze.",
+  "usage_note_pl": "Odmiana jak nehmen: entnimmt, entnahm, hat entnommen. Skąd — aus + Dativ albo sam Dativ: dem Brief entnehmen. eine Blutprobe entnehmen — pobrać krew do badania. Weitere Informationen entnehmen Sie bitte der Broschüre — szczegóły w broszurze.",
   "example_pl": "Z jego krótkiej odpowiedzi mogłam wywnioskować, że nie miał ochoty na to spotkanie.",
   "complements": [
    {
@@ -19684,7 +19687,7 @@
   "example_pl": "Mały chłopiec wyrwał siostrze pilota i uciekł z nim do pokoju dziecięcego.",
   "complements": [
    {
-    "note_pl": "wyrwać komuś (Dat.) coś"
+    "note_pl": "wyrwać komuś (Dativ) coś"
    }
   ],
   "_src": "ae854a52",
@@ -19761,7 +19764,7 @@
   "example_pl": "U weterynarza kot zwiał nam z transportera.",
   "complements": [
    {
-    "note_pl": "zwiać komuś (Dat.)"
+    "note_pl": "zwiać komuś (Dativ)"
    }
   ],
   "_src": "a793ecf9",
@@ -19769,16 +19772,16 @@
  },
  "verb-1852": {
   "translation_pl": "pozbawiać (czegoś), odbierać, cofać (prawa, licencję)",
-  "usage_note_pl": "Odmiana jak ziehen: entzog, hat entzogen. Komu — w Dativie. sich einer Sache (D) entziehen — uchylać się od czegoś (od odpowiedzialności, obowiązków). der Entzug — pozbawienie; odwyk (od narkotyków).",
+  "usage_note_pl": "Odmiana jak ziehen: entzog, hat entzogen. Komu — w Dativie. sich einer Sache (Dativ) entziehen — uchylać się od czegoś (od odpowiedzialności, obowiązków). der Entzug — pozbawienie; odwyk (od narkotyków).",
   "example_pl": "Po kilku naruszeniach przepisów sanitarnych urząd odebrał barowi zezwolenie.",
   "complements": [
    {
-    "note_pl": "odebrać komuś (Dat.) coś (Akk.)"
+    "note_pl": "odebrać komuś (Dativ) coś (Akkusativ)"
    }
   ],
   "reflexive": {
    "translation_pl": "uchylać się od czegoś (od odpowiedzialności, obowiązków)",
-   "note_pl": "sich einer Sache (D) entziehen"
+   "note_pl": "sich einer Sache (Dativ) entziehen"
   },
   "_src": "755b0c48",
   "_src_reader": "85d5fa54"
@@ -19864,7 +19867,7 @@
   "example_pl": "Bezdomny zamarzł na śmierć lodowatej nocy na ławce w parku.",
   "reflexive": {
    "translation_pl": "odmrozić sobie palce",
-   "note_pl": "sich (D) die Finger erfrieren"
+   "note_pl": "sich (Dativ) die Finger erfrieren"
   },
   "_src": "24ad1989",
   "_src_reader": "03be8444"
@@ -19885,7 +19888,7 @@
   "example_pl": "Jak wam się właściwie wiodło przez pierwsze miesiące w Kanadzie?",
   "complements": [
    {
-    "note_pl": "komuś (Dat.)"
+    "note_pl": "komuś (Dativ)"
    }
   ],
   "reflexive": {
@@ -19934,7 +19937,7 @@
  },
  "verb-1870": {
   "translation_pl": "mieć nadzieję (na coś), oczekiwać (od czegoś)",
-  "usage_note_pl": "Zaimek zwrotny w Dativie: ich erhoffe mir, du erhoffst dir. Częściej od czego — von + Dat.",
+  "usage_note_pl": "Zaimek zwrotny w Dativie: ich erhoffe mir, du erhoffst dir. Częściej od czego — von + Dativ.",
   "example_pl": "Od nowej pracy oczekuje przede wszystkim więcej czasu dla rodziny.",
   "complements": [
    {
@@ -19949,7 +19952,7 @@
  },
  "verb-1871": {
   "translation_pl": "(drogo) zapłacić, okupić (czymś); kupować (milczenie, przychylność)",
-  "usage_note_pl": "Często z sich (Dat.): sich etwas teuer erkaufen — drogo za coś zapłacić. jemandes Schweigen erkaufen — kupić czyjeś milczenie. Por. kaufen — kupować (w sklepie).",
+  "usage_note_pl": "Często z sich (Dativ): sich etwas teuer erkaufen — drogo za coś zapłacić. jemandes Schweigen erkaufen — kupić czyjeś milczenie. Por. kaufen — kupować (w sklepie).",
   "example_pl": "Awans do pierwszej ligi klub okupił wysokimi długami.",
   "complements": [
    {
@@ -19958,7 +19961,7 @@
   ],
   "reflexive": {
    "translation_pl": "drogo za coś zapłacić",
-   "note_pl": "sich (D) etwas teuer erkaufen"
+   "note_pl": "sich (Dativ) etwas teuer erkaufen"
   },
   "_src": "23920966",
   "_src_reader": "0c9d0634"
@@ -19990,7 +19993,7 @@
   "example_pl": "Z powodu suszy gmina wydała zakaz podlewania trawników.",
   "complements": [
    {
-    "note_pl": "zwolnić kogoś (Dat.) z czegoś"
+    "note_pl": "zwolnić kogoś (Dativ) z czegoś"
    }
   ],
   "_src": "12e7984f",
@@ -20077,11 +20080,11 @@
  },
  "verb-1885": {
   "translation_pl": "wzbudzać (uwagę, podejrzenia, zainteresowanie); pobudzać, wzburzać",
-  "usage_note_pl": "Aufsehen erregen — wywoływać sensację, zwracać na siebie uwagę. sich erregen — denerwować się, oburzać się (über + Akk.). erregt — wzburzony; der Erreger — czynnik chorobotwórczy.",
+  "usage_note_pl": "Aufsehen erregen — wywoływać sensację, zwracać na siebie uwagę. sich erregen — denerwować się, oburzać się (über + Akkusativ). erregt — wzburzony; der Erreger — czynnik chorobotwórczy.",
   "example_pl": "Mężczyzna z dużą walizką od razu wzbudził na dworcu podejrzenia policji.",
   "reflexive": {
    "translation_pl": "denerwować się, oburzać się",
-   "note_pl": "sich erregen über + Akk."
+   "note_pl": "sich erregen über + Akkusativ."
   },
   "_src": "3f11e47b",
   "_src_reader": "b7ee4b5b"
@@ -20113,7 +20116,7 @@
   "example_pl": "Oszczędź mi, proszę, szczegółów, chcę tylko wiedzieć, czy wszyscy są zdrowi.",
   "complements": [
    {
-    "note_pl": "oszczędzić komuś (Dat.) czegoś"
+    "note_pl": "oszczędzić komuś (Dativ) czegoś"
    }
   ],
   "_src": "fd53f4fa",
@@ -20267,7 +20270,7 @@
   "example_pl": "Na znak protestu kilku posłów nie pojawiło się na posiedzeniu.",
   "complements": [
    {
-    "note_pl": "nie stawiać się gdzieś (Dat.)"
+    "note_pl": "nie stawiać się gdzieś (Dativ)"
    }
   ],
   "_src": "394c1fb4",
@@ -20427,7 +20430,7 @@
  },
  "verb-1921": {
   "translation_pl": "kontynuować (dzieło, tradycję), prowadzić dalej",
-  "usage_note_pl": "Por. fortfahren — kontynuować (bez dopełnienia bliższego, mit + Dat.); fortführen — kontynuować coś (Akk.). die Fortführung — kontynuacja.",
+  "usage_note_pl": "Por. fortfahren — kontynuować (bez dopełnienia bliższego, mit + Dativ); fortführen — kontynuować coś (Akkusativ). die Fortführung — kontynuacja.",
   "example_pl": "Nowy rząd chce kontynuować reformy swoich poprzedników.",
   "complements": [
    {
@@ -20568,7 +20571,7 @@
   "example_pl": "Tego wieczoru największe brawa należały się młodemu pianiście.",
   "complements": [
    {
-    "note_pl": "należeć się komuś (Dat.)"
+    "note_pl": "należeć się komuś (Dativ)"
    }
   ],
   "reflexive": {
@@ -20583,7 +20586,7 @@
   "example_pl": "Moi rodzice początkowo negatywnie odnosili się do mojego pragnienia, żeby zostać aktorką.",
   "complements": [
    {
-    "note_pl": "odnosić się do kogoś, czegoś (Dat.)"
+    "note_pl": "odnosić się do kogoś, czegoś (Dativ)"
    }
   ],
   "_src": "fd5b0f59",
@@ -20595,7 +20598,7 @@
   "example_pl": "Po raz pierwszy pani świadek stanęła twarzą w twarz z oskarżonym na sali sądowej.",
   "complements": [
    {
-    "note_pl": "stanąć przed kimś (Dat.)"
+    "note_pl": "stanąć przed kimś (Dativ)"
    }
   ],
   "_src": "f1c69356",
@@ -20607,7 +20610,7 @@
   "example_pl": "Uczniowie od pierwszego dnia słuchali się nowej nauczycielki.",
   "complements": [
    {
-    "note_pl": "słuchać się kogoś (Dat.!)"
+    "note_pl": "słuchać się kogoś (Dativ!)"
    }
   ],
   "_src": "d385c086",
@@ -20660,7 +20663,7 @@
  },
  "verb-1944": {
   "translation_pl": "zezwalać, pozwalać (grzecznie, urzędowo)",
-  "usage_note_pl": "Formuły grzecznościowe: Gestatten Sie? — Pozwoli Pan? Gestatten, Müller — pozwolę sobie się przedstawić: Müller. (książk.) sich (D) etwas gestatten — pozwolić sobie na coś. Także: pozwalać, umożliwiać (o pieniądzach, okolicznościach). Komu — w Dativie.",
+  "usage_note_pl": "Formuły grzecznościowe: Gestatten Sie? — Pozwoli Pan? Gestatten, Müller — pozwolę sobie się przedstawić: Müller. (książk.) sich (Dativ) etwas gestatten — pozwolić sobie na coś. Także: pozwalać, umożliwiać (o pieniądzach, okolicznościach). Komu — w Dativie.",
   "example_pl": "Fotografowanie na wystawie jest dozwolone tylko bez lampy błyskowej.",
   "complements": [
    {
@@ -20669,7 +20672,7 @@
   ],
   "reflexive": {
    "translation_pl": "(książk.) pozwolić sobie na coś",
-   "note_pl": "sich (D) etwas gestatten"
+   "note_pl": "sich (Dativ) etwas gestatten"
   },
   "_src": "8d205fbd",
   "_src_reader": "59403275"
@@ -20763,7 +20766,7 @@
   "example_pl": "Zagraniczny dyplom nie jest automatycznie równoważny niemieckiemu.",
   "complements": [
    {
-    "note_pl": "być równym komuś, czemuś (Dat.)"
+    "note_pl": "być równym komuś, czemuś (Dativ)"
    }
   ],
   "_src": "db6aa062",
@@ -20799,7 +20802,7 @@
   "example_pl": "Nowy podatek jest dla wielu rodzin równoznaczny z wywłaszczeniem.",
   "complements": [
    {
-    "note_pl": "równać się czemuś, być równoznacznym z czymś; dorównywać komuś (an + Dat — w czymś)"
+    "note_pl": "równać się czemuś, być równoznacznym z czymś; dorównywać komuś (an + Dativ — w czymś)"
    }
   ],
   "_src": "f0067edb",
@@ -20818,7 +20821,7 @@
   "example_pl": "Pobić rekord udało jej się dopiero za trzecim podejściem.",
   "complements": [
    {
-    "note_pl": "udać się komuś (Dat.)"
+    "note_pl": "udać się komuś (Dativ)"
    }
   ],
   "_src": "3387938d",
@@ -21059,7 +21062,7 @@
  },
  "verb-1976": {
   "translation_pl": "wskazywać (na coś), świadczyć (o czymś)",
-  "usage_note_pl": "Zwykle z auf + Akk. lub darauf, dass … Alles deutet darauf hin — wszystko na to wskazuje. Także dosłownie: wskazywać (palcem) w kierunku czegoś.",
+  "usage_note_pl": "Zwykle z auf + Akkusativ lub darauf, dass … Alles deutet darauf hin — wszystko na to wskazuje. Także dosłownie: wskazywać (palcem) w kierunku czegoś.",
   "example_pl": "Ślady na oknie wskazują na to, że sprawca przyszedł przez ogród.",
   "complements": [
    {
@@ -21075,7 +21078,7 @@
   "example_pl": "Na urlopie całkowicie oddaje się nicnierobieniu.",
   "complements": [
    {
-    "note_pl": "oddawać się czemuś (Dat.)"
+    "note_pl": "oddawać się czemuś (Dativ)"
    }
   ],
   "_src": "a3499c56",
@@ -21148,7 +21151,7 @@
  },
  "verb-1984": {
   "translation_pl": "pogodzić się, uporać się (ze stratą, rozczarowaniem)",
-  "usage_note_pl": "Zawsze z über + Akk. Odmiana jak kommen: kam hinweg, ist hinweggekommen. Synonim: verschmerzen, überwinden.",
+  "usage_note_pl": "Zawsze z über + Akkusativ. Odmiana jak kommen: kam hinweg, ist hinweggekommen. Synonim: verschmerzen, überwinden.",
   "example_pl": "Jak przeboleć rozstanie po dwudziestu latach małżeństwa?",
   "complements": [
    {
@@ -21247,11 +21250,11 @@
  },
  "verb-1993": {
   "translation_pl": "imponować, robić wrażenie",
-  "usage_note_pl": "Komu — w Dativie (jemandem imponieren), w odróżnieniu od beeindrucken (Akk.). imponierend — imponujący.",
+  "usage_note_pl": "Komu — w Dativie (jemandem imponieren), w odróżnieniu od beeindrucken (Akkusativ). imponierend — imponujący.",
   "example_pl": "Imponuje mi, jak spokojna pozostaje w stresujących sytuacjach.",
   "complements": [
    {
-    "note_pl": "imponować komuś (Dat.!)"
+    "note_pl": "imponować komuś (Dativ!)"
    }
   ],
   "_src": "58eae769",
@@ -21266,7 +21269,7 @@
  },
  "verb-1995": {
   "translation_pl": "przenikać, wnikać (do organizacji); (med.) infiltrować",
-  "usage_note_pl": "Z dopełnieniem bliższym (Akk.): eine Organisation infiltrieren. die Infiltration — przenikanie, infiltracja.",
+  "usage_note_pl": "Z dopełnieniem bliższym (Akkusativ): eine Organisation infiltrieren. die Infiltration — przenikanie, infiltracja.",
   "example_pl": "Policjantowi działającemu pod przykrywką udało się przeniknąć do gangu narkotykowego.",
   "_src": "f6032ddf",
   "_src_reader": "05c827a9"
@@ -21353,7 +21356,7 @@
   "example_pl": "Nieznani sprawcy przejęli konto muzeum na Instagramie i opublikowali reklamy.",
   "reflexive": {
    "translation_pl": "(pot.) zdobyć coś",
-   "note_pl": "sich (D) etwas kapern"
+   "note_pl": "sich (Dativ) etwas kapern"
   },
   "_src": "01ef369c",
   "_src_reader": "ce7d89ef"
@@ -21421,7 +21424,7 @@
   "example_pl": "Podczas drugiej wojny światowej jej dziadek dowodził okrętem podwodnym.",
   "complements": [
    {
-    "note_pl": "dowodzić kimś, czymś (po niemiecku — Akk.!)"
+    "note_pl": "dowodzić kimś, czymś (po niemiecku — Akkusativ!)"
    }
   ],
   "_src": "299bcbf5",
@@ -21490,7 +21493,7 @@
  },
  "verb-2017": {
   "translation_pl": "konsultować się (z kimś), zwracać się (do lekarza), zaglądać (do słownika)",
-  "usage_note_pl": "Z dopełnieniem bliższym (Akk.): einen Anwalt / ein Wörterbuch konsultieren. Wyraz książkowy; w języku potocznym — fragen, nachschlagen. die Konsultation — konsultacja.",
+  "usage_note_pl": "Z dopełnieniem bliższym (Akkusativ): einen Anwalt / ein Wörterbuch konsultieren. Wyraz książkowy; w języku potocznym — fragen, nachschlagen. die Konsultation — konsultacja.",
   "example_pl": "Przed odstawieniem leku należy skonsultować się ze swoim lekarzem.",
   "_src": "feb53cf0",
   "_src_reader": "46ca6fa2"
@@ -21615,7 +21618,7 @@
   "example_pl": "Dzieci z zapartym tchem słuchały historii, którą opowiadał dziadek.",
   "complements": [
    {
-    "note_pl": "słuchać czegoś (Dat.)"
+    "note_pl": "słuchać czegoś (Dativ)"
    }
   ],
   "_src": "e26e1c0a",
@@ -21810,12 +21813,12 @@
  },
  "verb-2048": {
   "translation_pl": "dociekać, zasięgać informacji, wyjaśniać; (książk.) badać (coś)",
-  "usage_note_pl": "Często ze zdaniem podrzędnym: nachforschen, ob / wer / wie … — wyjaśniać, czy / kto / jak … (książk.) einer Sache nachforschen (Dat.) — badać coś. die Nachforschung — poszukiwanie, dochodzenie: Nachforschungen anstellen — zasięgać informacji.",
+  "usage_note_pl": "Często ze zdaniem podrzędnym: nachforschen, ob / wer / wie … — wyjaśniać, czy / kto / jak … (książk.) einer Sache nachforschen (Dativ) — badać coś. die Nachforschung — poszukiwanie, dochodzenie: Nachforschungen anstellen — zasięgać informacji.",
   "example_pl": "Dziennikarka poszperała w starych archiwach i natrafiła na zapomnianą korespondencję.",
   "complements": [
    {
     "meaning_pl": "(książk.) badać (coś)",
-    "note_pl": "czemuś (Dat.): einem Geheimnis nachforschen — dociekać tajemnicy"
+    "note_pl": "czemuś (Dativ): einem Geheimnis nachforschen — dociekać tajemnicy"
    }
   ],
   "_src": "defc7c16",
@@ -21890,7 +21893,7 @@
  },
  "verb-2054": {
   "translation_pl": "zazdrościć, żałować (komuś czegoś)",
-  "usage_note_pl": "Konstrukcja: jemandem etwas neiden (komu — Dat., co — Akk.). W mowie codziennej częściej jemanden um etwas beneiden lub jemandem etwas missgönnen. der Neid — zazdrość.",
+  "usage_note_pl": "Konstrukcja: jemandem etwas neiden (komu — Dativ, co — Akkusativ). W mowie codziennej częściej jemanden um etwas beneiden lub jemandem etwas missgönnen. der Neid — zazdrość.",
   "example_pl": "Wielu kolegów zazdrościło jej szybkiego awansu do kierownictwa firmy.",
   "complements": [
    {
@@ -21916,7 +21919,7 @@
  },
  "verb-2057": {
   "translation_pl": "powalać (ciosem); tłumić (powstanie, protest)",
-  "usage_note_pl": "einen Aufstand / Streik niederschlagen — stłumić powstanie / strajk. die Augen niederschlagen — spuścić wzrok. sich in etwas (Dat.) niederschlagen — odzwierciedlać się w czymś; sich auf etwas (Dat.) niederschlagen — osiadać (o parze, wilgoci). (praw.) umarzać (sprawę). niedergeschlagen (przym.) — przygnębiony.",
+  "usage_note_pl": "einen Aufstand / Streik niederschlagen — stłumić powstanie / strajk. die Augen niederschlagen — spuścić wzrok. sich in etwas (Dativ) niederschlagen — odzwierciedlać się w czymś; sich auf etwas (Dativ) niederschlagen — osiadać (o parze, wilgoci). (praw.) umarzać (sprawę). niedergeschlagen (przym.) — przygnębiony.",
   "example_pl": "Nieznany sprawca powalił kasjera ciosem i uciekł z pieniędzmi.",
   "complements": [
    {
@@ -21974,7 +21977,7 @@
  },
  "verb-2062": {
   "translation_pl": "(książk.) wyjawiać, odkrywać (tajemnicę, uczucia), ujawniać",
-  "usage_note_pl": "Nierozdzielny, bez ge-: offenbarte, hat offenbart (rzadko, zwłaszcza w religii: geoffenbart). sich offenbaren — ujawnić się, wyjść na jaw; zwierzyć się (komuś, Dat.). Por. offenbar — najwyraźniej; die Offenbarung — objawienie.",
+  "usage_note_pl": "Nierozdzielny, bez ge-: offenbarte, hat offenbart (rzadko, zwłaszcza w religii: geoffenbart). sich offenbaren — ujawnić się, wyjść na jaw; zwierzyć się (komuś, Dativ). Por. offenbar — najwyraźniej; die Offenbarung — objawienie.",
   "example_pl": "Dopiero w swoim testamencie fabrykant wyjawił, że ma syna w Argentynie.",
   "reflexive": {
    "translation_pl": "ujawnić się, wyjść na jaw; zwierzyć się komuś",
@@ -21985,7 +21988,7 @@
  },
  "verb-2063": {
   "translation_pl": "poświęcać (coś); składać w ofierze",
-  "usage_note_pl": "sich opfern (für + Akk.) — poświęcać się (dla kogoś); (pot., żart.) wziąć na siebie coś nieprzyjemnego: Gut, dann opfere ich mich eben und esse das letzte Stück Kuchen. W religii: składać ofiarę (bogom). das Opfer — ofiara.",
+  "usage_note_pl": "sich opfern (für + Akkusativ) — poświęcać się (dla kogoś); (pot., żart.) wziąć na siebie coś nieprzyjemnego: Gut, dann opfere ich mich eben und esse das letzte Stück Kuchen. W religii: składać ofiarę (bogom). das Opfer — ofiara.",
   "example_pl": "Aby ratować firmę, założyciel poświęcił większą część swojego majątku.",
   "complements": [
    {
@@ -21995,7 +21998,7 @@
   ],
   "reflexive": {
    "translation_pl": "poświęcać się (dla kogoś); (pot., żart.) brać na siebie coś nieprzyjemnego",
-   "note_pl": "sich opfern (für + Akk.) — poświęcać się (dla kogoś)",
+   "note_pl": "sich opfern (für + Akkusativ) — poświęcać się (dla kogoś)",
    "complements": [
     {
      "meaning_pl": "poświęcać się (dla kogoś)",
@@ -22057,11 +22060,11 @@
  },
  "verb-2069": {
   "translation_pl": "męczyć, nękać, nie dawać spokoju",
-  "usage_note_pl": "sich plagen (mit + Dat.) — męczyć się, borykać się (z czymś): Warum plagst du dich allein damit? Ich helfe dir doch! — Czemu męczysz się z tym sam? Przecież ci pomogę! Często w stronie biernej: von etwas geplagt sein. die Plage — udręka, plaga.",
+  "usage_note_pl": "sich plagen (mit + Dativ) — męczyć się, borykać się (z czymś): Warum plagst du dich allein damit? Ich helfe dir doch! — Czemu męczysz się z tym sam? Przecież ci pomogę! Często w stronie biernej: von etwas geplagt sein. die Plage — udręka, plaga.",
   "example_pl": "Krótko przed egzaminem nagle zaczęły go dręczyć wątpliwości, czy naprawdę dość się nauczył.",
   "reflexive": {
    "translation_pl": "męczyć się, borykać się (z czymś)",
-   "note_pl": "sich plagen (mit + Dat.)"
+   "note_pl": "sich plagen (mit + Dativ)"
   },
   "_src": "6c7ef96a",
   "_src_reader": "5c095515"
@@ -22145,7 +22148,7 @@
  },
  "verb-2077": {
   "translation_pl": "(książk.) zdradzać, ujawniać (tajemnicę); wydawać (na pastwę czegoś); rezygnować (z czegoś)",
-  "usage_note_pl": "jemanden / etwas einer Sache (Dat.) preisgeben — wydać kogoś / coś na pastwę czegoś: der Lächerlichkeit preisgegeben sein — stać się pośmiewiskiem. Odmiana jak geben: gibt preis, gab preis, hat preisgegeben.",
+  "usage_note_pl": "jemanden / etwas einer Sache (Dativ) preisgeben — wydać kogoś / coś na pastwę czegoś: der Lächerlichkeit preisgegeben sein — stać się pośmiewiskiem. Odmiana jak geben: gibt preis, gab preis, hat preisgegeben.",
   "example_pl": "Dziennikarz odmówił ujawnienia w sądzie nazwiska swojej informatorki.",
   "_src": "ff861e5e",
   "_src_reader": "515ed000"
@@ -22341,11 +22344,11 @@
  },
  "verb-2096": {
   "translation_pl": "rymować, układać wiersze (rymowane)",
-  "usage_note_pl": "sich reimen (auf + Akk.) — rymować się (z czymś). (pot.) Das reimt sich nicht — to się nie klei, coś tu się nie zgadza. der Reim — rym.",
+  "usage_note_pl": "sich reimen (auf + Akkusativ) — rymować się (z czymś). (pot.) Das reimt sich nicht — to się nie klei, coś tu się nie zgadza. der Reim — rym.",
   "example_pl": "Do gazetki weselnej dziadek ułożył długi rymowany wiersz o parze młodej.",
   "reflexive": {
    "translation_pl": "rymować się (z czymś)",
-   "note_pl": "sich reimen (auf + Akk.)"
+   "note_pl": "sich reimen (auf + Akkusativ)"
   },
   "_src": "87e07645",
   "_src_reader": "d6c14e8d"
@@ -22449,7 +22452,7 @@
  },
  "verb-2106": {
   "translation_pl": "oddawać honory, salutować",
-  "usage_note_pl": "Komu — vor + Dat.: vor jemandem salutieren. (przestarz.) oddawać salwę honorową. der Salut — salut.",
+  "usage_note_pl": "Komu — vor + Dativ: vor jemandem salutieren. (przestarz.) oddawać salwę honorową. der Salut — salut.",
   "example_pl": "Kiedy generał wszedł do sali, wszyscy oficerowie wstali i zasalutowali.",
   "complements": [
    {
@@ -22461,7 +22464,7 @@
  },
  "verb-2107": {
   "translation_pl": "szkodzić, uszkadzać; przynosić straty (komuś)",
-  "usage_note_pl": "Czasownik przechodni (Akk.), w odróżnieniu od schaden (Dat.): Rauchen schadet der Gesundheit. der / die Geschädigte — poszkodowany, poszkodowana. die Schädigung — uszkodzenie, szkoda.",
+  "usage_note_pl": "Czasownik przechodni (Akkusativ), w odróżnieniu od schaden (Dativ): Rauchen schadet der Gesundheit. der / die Geschädigte — poszkodowany, poszkodowana. die Schädigung — uszkodzenie, szkoda.",
   "example_pl": "Wieloletnie palenie poważnie uszkodziło mu płuca.",
   "_src": "7096ff8e",
   "_src_reader": "076761a8"
@@ -22499,7 +22502,7 @@
  },
  "verb-2112": {
   "translation_pl": "przejmować się, martwić się (czymś)",
-  "usage_note_pl": "Zwykle z przeczeniem: sich nicht um etwas scheren — nie zwracać uwagi na coś, mieć coś gdzieś. Czasownik słaby: scherte sich, hat sich geschert (nie mylić z scheren — strzyc: schor, geschoren). Bez sich (coś obchodzi kogoś, Akk.): Was schert mich das? — co mnie to obchodzi? (pot.) sich irgendwohin scheren — wynosić się: Scher dich ins Bett!",
+  "usage_note_pl": "Zwykle z przeczeniem: sich nicht um etwas scheren — nie zwracać uwagi na coś, mieć coś gdzieś. Czasownik słaby: scherte sich, hat sich geschert (nie mylić z scheren — strzyc: schor, geschoren). Bez sich (coś obchodzi kogoś, Akkusativ): Was schert mich das? — co mnie to obchodzi? (pot.) sich irgendwohin scheren — wynosić się: Scher dich ins Bett!",
   "example_pl": "Koncern prawie nie przejmuje się skargami mieszkańców na nocny hałas.",
   "complements": [
    {
@@ -22635,7 +22638,7 @@
  },
  "verb-2125": {
   "translation_pl": "szokować, oburzać",
-  "usage_note_pl": "Bez ge-: schockierte, hat schockiert. schockiert sein (über + Akk.) — być zszokowanym (czymś). schockierend — szokujący. Por. der Schock — szok.",
+  "usage_note_pl": "Bez ge-: schockierte, hat schockiert. schockiert sein (über + Akkusativ) — być zszokowanym (czymś). schockierend — szokujący. Por. der Schock — szok.",
   "example_pl": "Swoją wytatuowaną twarzą piosenkarka zszokowała konserwatywną publiczność.",
   "_src": "4993df75",
   "_src_reader": "d58919c4"
@@ -22763,7 +22766,7 @@
  },
  "verb-2139": {
   "translation_pl": "tęsknić (za kimś, czymś), gorąco pragnąć",
-  "usage_note_pl": "Tylko zwrotny, z nach + Dat.; także z bezokolicznikiem: sich danach sehnen, etwas zu tun. die Sehnsucht — tęsknota, gorące pragnienie. Nie mylić z die Sehne — ścięgno.",
+  "usage_note_pl": "Tylko zwrotny, z nach + Dativ; także z bezokolicznikiem: sich danach sehnen, etwas zu tun. die Sehnsucht — tęsknota, gorące pragnienie. Nie mylić z die Sehne — ścięgno.",
   "example_pl": "Po trzech miesiącach w Azji tęskniłem za kromką ciemnego chleba z masłem.",
   "complements": [
    {
@@ -22895,7 +22898,7 @@
  },
  "verb-2150": {
   "translation_pl": "zamykać, odcinać (drogę, dostęp); blokować (konto, kartę); dyskwalifikować (sportowca)",
-  "usage_note_pl": "Także zamykać (w klatce, w pomieszczeniu): jemanden in etwas (Akk.) sperren. (reg. płd. Niemcy, austr.) zamykać na klucz (drzwi). gesperrt (przym.) — zamknięty (dla ruchu); (poligr.) rozstrzelony.",
+  "usage_note_pl": "Także zamykać (w klatce, w pomieszczeniu): jemanden in etwas (Akkusativ) sperren. (reg. płd. Niemcy, austr.) zamykać na klucz (drzwi). gesperrt (przym.) — zamknięty (dla ruchu); (poligr.) rozstrzelony.",
   "example_pl": "Na czas niedzielnego wyścigu kolarskiego całe śródmieście zostanie zamknięte od ósmej do osiemnastej.",
   "complements": [
    {
@@ -23212,7 +23215,7 @@
  },
  "verb-2182": {
   "translation_pl": "udowadniać (komuś) winę, demaskować; przewozić, transportować",
-  "usage_note_pl": "jemanden einer Sache (Gen.) überführen — udowodnić komuś coś: jemanden des Betrugs überführen. Przewozić (zwłoki, samochód) — tu możliwe są obie formy: führte über / überführte, hat übergeführt / überführt.",
+  "usage_note_pl": "jemanden einer Sache (Genitiv) überführen — udowodnić komuś coś: jemanden des Betrugs überführen. Przewozić (zwłoki, samochód) — tu możliwe są obie formy: führte über / überführte, hat übergeführt / überführt.",
   "example_pl": "Dopiero ślad DNA na filiżance pozwolił udowodnić sprawcy winę dwadzieścia lat po przestępstwie.",
   "complements": [
    {
@@ -23224,7 +23227,7 @@
  },
  "verb-2183": {
   "translation_pl": "przekazywać, wręczać (coś komuś); poddawać (miasto, twierdzę)",
-  "usage_note_pl": "Nierozdzielny: übergibt, übergab, hat übergeben (Partizip ma taką samą formę jak bezokolicznik). Komu — w Dativie lub an + Akk.: etwas an jemanden übergeben. die Übergabe — przekazanie.",
+  "usage_note_pl": "Nierozdzielny: übergibt, übergab, hat übergeben (Partizip ma taką samą formę jak bezokolicznik). Komu — w Dativie lub an + Akkusativ: etwas an jemanden übergeben. die Übergabe — przekazanie.",
   "example_pl": "Krótko przed śmiercią kompozytor przekazał swoje nieopublikowane nuty młodemu uczniowi.",
   "complements": [
    {
@@ -23417,7 +23420,7 @@
  },
  "verb-2203": {
   "translation_pl": "przewyższać, przekraczać",
-  "usage_note_pl": "Nierozdzielny, mocny: übertrifft, übertraf, hat übertroffen. alle Erwartungen übertreffen — przejść wszelkie oczekiwania; sich selbst übertreffen — przejść samego siebie. jemanden an etwas (Dat.) übertreffen — przewyższać kogoś w czymś.",
+  "usage_note_pl": "Nierozdzielny, mocny: übertrifft, übertraf, hat übertroffen. alle Erwartungen übertreffen — przejść wszelkie oczekiwania; sich selbst übertreffen — przejść samego siebie. jemanden an etwas (Dativ) übertreffen — przewyższać kogoś w czymś.",
   "example_pl": "Nowy akumulator przewyższa poprzedni model pod względem czasu pracy o prawie połowę.",
   "complements": [
    {
@@ -23458,7 +23461,7 @@
   ],
   "reflexive": {
    "translation_pl": "(reg.) skręcić kostkę (zwykle: sich den Fuß vertreten)",
-   "note_pl": "sich (D) den Fuß übertreten"
+   "note_pl": "sich (Dativ) den Fuß übertreten"
   },
   "_src": "3324b580",
   "_src_reader": "e1752d21"
@@ -23472,7 +23475,7 @@
  },
  "verb-2207": {
   "translation_pl": "zakładać (na wierzch, naprędce — ubranie)",
-  "usage_note_pl": "Rozdzielny: zieht über, zog über, hat übergezogen; często z Dat.: sich (Dativ) etwas überziehen. (pot.) jemandem eins überziehen — przywalić komuś. Por. nierozdzielne überziehen (hat überzogen) — przekraczać, pokrywać.",
+  "usage_note_pl": "Rozdzielny: zieht über, zog über, hat übergezogen; często z Dativem: sich (Dativ) etwas überziehen. (pot.) jemandem eins überziehen — przywalić komuś. Por. nierozdzielne überziehen (hat überzogen) — przekraczać, pokrywać.",
   "example_pl": "Żeby nikt go nie rozpoznał przed występem, piosenkarz narzucił na siebie długi czarny płaszcz.",
   "complements": [
    {
@@ -23925,7 +23928,7 @@
  },
  "verb-2246": {
   "translation_pl": "podejrzewać (kogoś o coś)",
-  "usage_note_pl": "jemanden einer Sache (Gen.) verdächtigen. Także z bezokolicznikiem: jemanden verdächtigen, etwas getan zu haben. Bez ge-: verdächtigte, hat verdächtigt. der Verdacht — podejrzenie; verdächtig — podejrzany.",
+  "usage_note_pl": "jemanden einer Sache (Genitiv) verdächtigen. Także z bezokolicznikiem: jemanden verdächtigen, etwas getan zu haben. Bez ge-: verdächtigte, hat verdächtigt. der Verdacht — podejrzenie; verdächtig — podejrzany.",
   "example_pl": "Przez wiele miesięcy niesłusznie podejrzewano ogrodnika o zabójstwo jego pracodawczyni.",
   "complements": [
    {
@@ -24130,7 +24133,7 @@
  },
  "verb-2267": {
   "translation_pl": "pomóc (komuś osiągnąć, zdobyć coś)",
-  "usage_note_pl": "Konstrukcja: jemandem (Dat.) zu etwas verhelfen. Odmiana jak helfen: verhilft, verhalf, hat verholfen. einer Sache zum Durchbruch verhelfen — pomóc czemuś się przebić.",
+  "usage_note_pl": "Konstrukcja: jemandem (Dativ) zu etwas verhelfen. Odmiana jak helfen: verhilft, verhalf, hat verholfen. einer Sache zum Durchbruch verhelfen — pomóc czemuś się przebić.",
   "example_pl": "Szczęśliwy przypadek pomógł młodemu aktorowi zdobyć pierwszą dużą rolę.",
   "complements": [
    {
@@ -24172,7 +24175,7 @@
  },
  "verb-2271": {
   "translation_pl": "pozywać (kogoś do sądu)",
-  "usage_note_pl": "jemanden auf etwas (Akk.) verklagen — wnieść pozew o coś (o odszkodowanie); wegen + Gen. — za coś. (reg.) skarżyć (na kogoś). Bez ge-: verklagte, hat verklagt.",
+  "usage_note_pl": "jemanden auf etwas (Akkusativ) verklagen — wnieść pozew o coś (o odszkodowanie); wegen + Genitiv — za coś. (reg.) skarżyć (na kogoś). Bez ge-: verklagte, hat verklagt.",
   "example_pl": "Lokatorzy pozwali wynajmującego do sądu, ponieważ ogrzewanie miesiącami nie działało.",
   "complements": [
    {
@@ -24403,7 +24406,7 @@
   ],
   "reflexive": {
    "translation_pl": "odmówić sobie czegoś",
-   "note_pl": "sich (D) etwas versagen"
+   "note_pl": "sich (Dativ) etwas versagen"
   },
   "_src": "074b10c7",
   "_src_reader": "e1b02320"
@@ -24419,7 +24422,7 @@
   ],
   "reflexive": {
    "translation_pl": "zyskać, zapewnić sobie (szacunek, jasność, przewagę)",
-   "note_pl": "sich (D) etwas verschaffen"
+   "note_pl": "sich (Dativ) etwas verschaffen"
   },
   "_src": "d06c981d",
   "_src_reader": "393556b1"
@@ -24581,7 +24584,7 @@
  },
  "verb-2310": {
   "translation_pl": "pogodzić się (z kimś); pogodzić się (z czymś)",
-  "usage_note_pl": "Z kim — mit + Dat. Bez sich — godzić (kogoś z kimś); łagodzić, udobruchiwać. Słaby: versöhnte sich, hat sich versöhnt. die Versöhnung — pojednanie; versöhnlich — pojednawczy.",
+  "usage_note_pl": "Z kim — mit + Dativ. Bez sich — godzić (kogoś z kimś); łagodzić, udobruchiwać. Słaby: versöhnte sich, hat sich versöhnt. die Versöhnung — pojednanie; versöhnlich — pojednawczy.",
   "example_pl": "Po trzech tygodniach milczenia obie siostry w końcu pogodziły się przy kawie.",
   "complements": [
    {
@@ -24593,7 +24596,7 @@
  },
  "verb-2311": {
   "translation_pl": "zaopatrywać (w coś); utrzymywać (rodzinę); opiekować się (chorym), opatrywać (ranę)",
-  "usage_note_pl": "W co — mit + Dat. Także utrzymywać (rodzinę, dzieci); udzielać pomocy (rannym), opatrywać (ranę). Słaby: versorgte, hat versorgt. die Versorgung — zaopatrzenie, zabezpieczenie; opieka.",
+  "usage_note_pl": "W co — mit + Dativ. Także utrzymywać (rodzinę, dzieci); udzielać pomocy (rannym), opatrywać (ranę). Słaby: versorgte, hat versorgt. die Versorgung — zaopatrzenie, zabezpieczenie; opieka.",
   "example_pl": "Od czasu powodzi Czerwony Krzyż zaopatruje wsie w wodę pitną za pomocą śmigłowców.",
   "complements": [
    {
@@ -24620,7 +24623,7 @@
  },
  "verb-2314": {
   "translation_pl": "wyśmiewać, wykpiwać (kogoś, coś)",
-  "usage_note_pl": "Dopełnienie bliższe w Akkusativie (por. pol. „naśmiewać się z kogoś”). Słaby: verspottete, hat verspottet. Por. spotten über + Akk. — naśmiewać się z.",
+  "usage_note_pl": "Dopełnienie bliższe w Akkusativie (por. pol. „naśmiewać się z kogoś”). Słaby: verspottete, hat verspottet. Por. spotten über + Akkusativ — naśmiewać się z.",
   "example_pl": "W szkole często wyśmiewano go z powodu staromodnego ubrania.",
   "_src": "245dab0f",
   "_src_reader": "d5432e96"
@@ -24634,7 +24637,7 @@
  },
  "verb-2316": {
   "translation_pl": "zawiadamiać, powiadamiać, informować (kogoś)",
-  "usage_note_pl": "O czym — von + Dat. / über + Akk. Słaby: verständigte, hat verständigt. sich verständigen — porozumiewać się; dochodzić do porozumienia.",
+  "usage_note_pl": "O czym — von + Dativ / über + Akkusativ. Słaby: verständigte, hat verständigt. sich verständigen — porozumiewać się; dochodzić do porozumienia.",
   "example_pl": "Sąsiad zauważył dym i od razu zawiadomił straż pożarną.",
   "complements": [
    {
@@ -24649,7 +24652,7 @@
  },
  "verb-2317": {
   "translation_pl": "porozumiewać się, rozumieć się nawzajem; dochodzić do porozumienia (co do czegoś)",
-  "usage_note_pl": "mit + Dat. — z kim; auf + Akk. / über + Akk. — dojść do porozumienia co do czego: sich auf einen Kompromiss verständigen. Słaby: verständigte sich, hat sich verständigt. die Verständigung — porozumiewanie się, wzajemne zrozumienie; porozumienie.",
+  "usage_note_pl": "mit + Dativ — z kim; auf + Akkusativ / über + Akkusativ — dojść do porozumienia co do czego: sich auf einen Kompromiss verständigen. Słaby: verständigte sich, hat sich verständigt. die Verständigung — porozumiewanie się, wzajemne zrozumienie; porozumienie.",
   "example_pl": "Na początku uczniowie z wymiany porozumiewali się na migi i paroma słowami po angielsku.",
   "complements": [
    {
@@ -24664,14 +24667,14 @@
  },
  "verb-2318": {
   "translation_pl": "układać, pakować, upychać (rzeczy w ciasnym miejscu)",
-  "usage_note_pl": "Dokąd — in + Dat. (częściej) lub in + Akk. Słaby: verstaute, hat verstaut.",
+  "usage_note_pl": "Dokąd — in + Dativ (częściej) lub in + Akkusativ. Słaby: verstaute, hat verstaut.",
   "example_pl": "Namioty i śpiwory z trudem udało się upchnąć w bagażniku.",
   "_src": "c241e41e",
   "_src_reader": "aeded729"
  },
  "verb-2319": {
   "translation_pl": "naruszać (przepis, prawo); wypędzać, wyrzekać się (kogoś)",
-  "usage_note_pl": "Naruszać — gegen + Akk. Z dopełnieniem bliższym — wypędzać, odtrącać (kogoś z rodziny, wspólnoty). Mocny: verstößt, verstieß, hat verstoßen (Partizip ma taką samą formę jak bezokolicznik). der Verstoß — naruszenie.",
+  "usage_note_pl": "Naruszać — gegen + Akkusativ. Z dopełnieniem bliższym — wypędzać, odtrącać (kogoś z rodziny, wspólnoty). Mocny: verstößt, verstieß, hat verstoßen (Partizip ma taką samą formę jak bezokolicznik). der Verstoß — naruszenie.",
   "example_pl": "Ponieważ firma wielokrotnie naruszała przepisy dotyczące ochrony środowiska, musiała zapłacić wysoką karę.",
   "complements": [
    {
@@ -24688,7 +24691,7 @@
  },
  "verb-2320": {
   "translation_pl": "(książk.) wplątywać, wciągać (w coś nieprzyjemnego)",
-  "usage_note_pl": "W co — in + Akk. Często w stronie biernej: in etwas verstrickt sein — być w coś zamieszanym. Dosłowne znaczenie — zużyć na robótkę na drutach (włóczkę). Słaby: verstrickte, hat verstrickt.",
+  "usage_note_pl": "W co — in + Akkusativ. Często w stronie biernej: in etwas verstrickt sein — być w coś zamieszanym. Dosłowne znaczenie — zużyć na robótkę na drutach (włóczkę). Słaby: verstrickte, hat verstrickt.",
   "example_pl": "Wobec burmistrza toczy się śledztwo: jest rzekomo zamieszany w nielegalne transakcje.",
   "complements": [
    {
@@ -24710,7 +24713,7 @@
  },
  "verb-2321": {
   "translation_pl": "odraczać, przekładać (posiedzenie, decyzję) na inny termin",
-  "usage_note_pl": "Na kiedy — auf + Akk. sich vertagen — przerwać posiedzenie, wyznaczając nowe (o sądzie, komisji). Słaby: vertagte, hat vertagt. die Vertagung — odroczenie, przełożenie.",
+  "usage_note_pl": "Na kiedy — auf + Akkusativ. sich vertagen — przerwać posiedzenie, wyznaczając nowe (o sądzie, komisji). Słaby: vertagte, hat vertagt. die Vertagung — odroczenie, przełożenie.",
   "example_pl": "Ponieważ brakowało dwóch opinii biegłych, proces odroczono do końca listopada.",
   "complements": [
    {
@@ -24801,7 +24804,7 @@
  },
  "verb-2330": {
   "translation_pl": "wplątywać, wciągać (w coś)",
-  "usage_note_pl": "W co — in + Akk. verwickelt — skomplikowany, zawiły (o sprawie, sytuacji). Słaby: verwickelte, hat verwickelt.",
+  "usage_note_pl": "W co — in + Akkusativ. verwickelt — skomplikowany, zawiły (o sprawie, sytuacji). Słaby: verwickelte, hat verwickelt.",
   "example_pl": "Przez przypadek studentka została wciągnięta w śledztwo przeciwko siatce handlarzy narkotyków.",
   "complements": [
    {
@@ -24870,7 +24873,7 @@
  },
  "verb-2336": {
   "translation_pl": "tracić nadzieję, popadać w rozpacz",
-  "usage_note_pl": "Z powodu czego — an + Dat. Perfekt z ist: ist verzweifelt (z hat — przestarz.). Słaby: verzweifelte. Es ist zum Verzweifeln! — Nic, tylko się powiesić! verzweifelt — zrozpaczony; rozpaczliwy. die Verzweiflung — rozpacz.",
+  "usage_note_pl": "Z powodu czego — an + Dativ. Perfekt z ist: ist verzweifelt (z hat — przestarz.). Słaby: verzweifelte. Es ist zum Verzweifeln! — Nic, tylko się powiesić! verzweifelt — zrozpaczony; rozpaczliwy. die Verzweiflung — rozpacz.",
   "example_pl": "Rodzice prawie popadli w rozpacz, gdy ich syn przez dwa dni nie wracał do domu.",
   "complements": [
    {
@@ -24949,7 +24952,7 @@
  },
  "verb-2344": {
   "translation_pl": "przejeżdżać obok (kogoś, czegoś); (pot.) zajechać, wpaść (dokądś na chwilę)",
-  "usage_note_pl": "Obok czego — an + Dat.; zajechać do kogo — bei + Dat. Rozdzielny, mocny: fährt vorbei, fuhr vorbei, ist vorbeigefahren.",
+  "usage_note_pl": "Obok czego — an + Dativ; zajechać do kogo — bei + Dativ. Rozdzielny, mocny: fährt vorbei, fuhr vorbei, ist vorbeigefahren.",
   "example_pl": "Każdego ranka w drodze do pracy przejeżdżam obok twojego starego domu.",
   "complements": [
    {
@@ -24973,7 +24976,7 @@
  },
  "verb-2346": {
   "translation_pl": "posuwać się (naprzód), przenikać (dokądś); rozprzestrzeniać się",
-  "usage_note_pl": "Dokąd — in + Akk. / bis zu + Dat. Także o modzie, ideach — rozprzestrzeniać się. Rozdzielny, mocny: drang vor, ist vorgedrungen; Konjunktiv II dränge vor.",
+  "usage_note_pl": "Dokąd — in + Akkusativ / bis zu + Dativ. Także o modzie, ideach — rozprzestrzeniać się. Rozdzielny, mocny: drang vor, ist vorgedrungen; Konjunktiv II dränge vor.",
   "example_pl": "Za pomocą robota podwodnego badacze dotarli aż do wraku na głębokości 4000 metrów.",
   "complements": [
    {
@@ -25162,7 +25165,7 @@
  },
  "verb-2362": {
   "translation_pl": "przechodzić, mijać (o czasie, burzy, bólu); przechodzić obok (kogoś, czegoś)",
-  "usage_note_pl": "Przechodzić obok — an + Dat. etwas im Vorübergehen erledigen — załatwić coś mimochodem. Rozdzielny, mocny: ging vorüber, ist vorübergegangen. vorübergehend — tymczasowy.",
+  "usage_note_pl": "Przechodzić obok — an + Dativ. etwas im Vorübergehen erledigen — załatwić coś mimochodem. Rozdzielny, mocny: ging vorüber, ist vorübergegangen. vorübergehend — tymczasowy.",
   "example_pl": "Dopóki burza nie przeszła, czekaliśmy w schronisku górskim.",
   "complements": [
    {
@@ -25175,7 +25178,7 @@
  },
  "verb-2363": {
   "translation_pl": "przesuwać na wcześniejszy termin",
-  "usage_note_pl": "Na kiedy — auf + Akk. Także przesuwać do przodu (w przestrzeni). Rozdzielny, bez ge-: verlegte vor, hat vorverlegt. Przeciwieństwo — verschieben (odkładać).",
+  "usage_note_pl": "Na kiedy — auf + Akkusativ. Także przesuwać do przodu (w przestrzeni). Rozdzielny, bez ge-: verlegte vor, hat vorverlegt. Przeciwieństwo — verschieben (odkładać).",
   "example_pl": "Z powodu zapowiadanej burzy klub przesunął rozpoczęcie meczu wcześniej, na godzinę 14.",
   "complements": [
    {
@@ -25190,7 +25193,7 @@
  },
  "verb-2364": {
   "translation_pl": "zawczasu ostrzegać, uprzedzać",
-  "usage_note_pl": "Rozdzielny: warnte vor, hat vorgewarnt. Nie mylić z warnen vor + Dat. (ostrzegać przed): Er warnt vor dem Hund — to warnen, a nie vorwarnen. die Vorwarnung — wcześniejsze ostrzeżenie.",
+  "usage_note_pl": "Rozdzielny: warnte vor, hat vorgewarnt. Nie mylić z warnen vor + Dativ (ostrzegać przed): Er warnt vor dem Hund — to warnen, a nie vorwarnen. die Vorwarnung — wcześniejsze ostrzeżenie.",
   "example_pl": "Sąsiedzi uprzedzili nas, że właściciel mieszkania jest bardzo czepialski.",
   "complements": [
    {
@@ -25226,7 +25229,7 @@
  },
  "verb-2367": {
   "translation_pl": "chwiać się, chybotać się; (pot.) kiwać, kręcić (głową, biodrami); (pot.) kuśtykać",
-  "usage_note_pl": "(pot.) mit + Dat.: mit dem Schwanz wackeln — merdać ogonem. (pot.) o stanowisku, firmie — być zagrożonym. Kuśtykać (dokądś) — z ist. Słaby: wackelte, hat gewackelt. wackelig — chwiejny.",
+  "usage_note_pl": "(pot.) mit + Dativ: mit dem Schwanz wackeln — merdać ogonem. (pot.) o stanowisku, firmie — być zagrożonym. Kuśtykać (dokądś) — z ist. Słaby: wackelte, hat gewackelt. wackelig — chwiejny.",
   "example_pl": "Stary regał niepokojąco się chwiał, kiedy układałem na nim ciężkie książki.",
   "_src": "ab206586",
   "_src_reader": "539bd054"
@@ -25275,7 +25278,7 @@
  },
  "verb-2372": {
   "translation_pl": "(książk.) zmieniać się, przeobrażać się",
-  "usage_note_pl": "Bez sich — zmieniać, przemieniać (w coś: in + Akk.). wandeln (z ist) — (książk.) przechadzać się. Słaby: wandelte sich, hat sich gewandelt. der Wandel — zmiana; der Klimawandel — zmiana klimatu.",
+  "usage_note_pl": "Bez sich — zmieniać, przemieniać (w coś: in + Akkusativ). wandeln (z ist) — (książk.) przechadzać się. Słaby: wandelte sich, hat sich gewandelt. der Wandel — zmiana; der Klimawandel — zmiana klimatu.",
   "example_pl": "Wraz z narodzinami córki jej spojrzenie na własną karierę całkowicie się zmieniło.",
   "_src": "86ee43d7",
   "_src_reader": "a4adcd18"
@@ -25357,7 +25360,7 @@
  },
  "verb-2380": {
   "translation_pl": "pracować dalej",
-  "usage_note_pl": "Nad czym — an + Dat. sich weiterarbeiten — posuwać się (naprzód) z trudem. Rozdzielny: arbeitete weiter, hat weitergearbeitet.",
+  "usage_note_pl": "Nad czym — an + Dativ. sich weiterarbeiten — posuwać się (naprzód) z trudem. Rozdzielny: arbeitete weiter, hat weitergearbeitet.",
   "example_pl": "Mimo gorączki pracowała dalej przy laptopie aż do wieczora.",
   "reflexive": {
    "translation_pl": "posuwać się (naprzód) z trudem"
@@ -25379,7 +25382,7 @@
  },
  "verb-2382": {
   "translation_pl": "pomóc (komuś posunąć się naprzód, uporać się z problemem)",
-  "usage_note_pl": "Komu — w Dativie; w czym — bei + Dat. Rozdzielny, mocny: hilft weiter, half weiter, hat weitergeholfen.",
+  "usage_note_pl": "Komu — w Dativie; w czym — bei + Dativ. Rozdzielny, mocny: hilft weiter, half weiter, hat weitergeholfen.",
   "example_pl": "Jeśli nie radzisz sobie z zadaniem, twój brat na pewno ci pomoże.",
   "complements": [
    {
@@ -25394,14 +25397,14 @@
  },
  "verb-2383": {
   "translation_pl": "walczyć dalej",
-  "usage_note_pl": "O co — für + Akk. Rozdzielny: kämpfte weiter, hat weitergekämpft.",
+  "usage_note_pl": "O co — für + Akkusativ. Rozdzielny: kämpfte weiter, hat weitergekämpft.",
   "example_pl": "Mimo ciężkiej kontuzji sportsmenka chce walczyć dalej i latem znów wystartować.",
   "_src": "227ace36",
   "_src_reader": "c2a91ba7"
  },
  "verb-2384": {
   "translation_pl": "posuwać się (naprzód); odnieść sukces; przejść dalej (w turnieju)",
-  "usage_note_pl": "Z czym — mit + Dat. / bei + Dat. beruflich weiterkommen — awansować zawodowo. Rozdzielny, mocny: kommt weiter, kam weiter, ist weitergekommen.",
+  "usage_note_pl": "Z czym — mit + Dativ / bei + Dativ. beruflich weiterkommen — awansować zawodowo. Rozdzielny, mocny: kommt weiter, kam weiter, ist weitergekommen.",
   "example_pl": "Bez słownika mojej babci nigdy nie poradziłbym sobie z tym starym listem.",
   "_src": "89c8ed6d",
   "_src_reader": "bc48ee95"
@@ -25415,7 +25418,7 @@
  },
  "verb-2386": {
   "translation_pl": "reklamować (coś), agitować (za czymś); werbować, pozyskiwać (klientów, zwolenników); zabiegać (o czyjąś przychylność)",
-  "usage_note_pl": "Mocny, e → i: wirbst, wirbt, warb, hat geworben; Konjunktiv II würbe. Z dopełnieniem bliższym — pozyskiwać, werbować: Mitglieder werben. um + Akk. — zabiegać: um Wählerstimmen werben; (książk.) um eine Frau werben — starać się o rękę kobiety. die Werbung — reklama.",
+  "usage_note_pl": "Mocny, e → i: wirbst, wirbt, warb, hat geworben; Konjunktiv II würbe. Z dopełnieniem bliższym — pozyskiwać, werbować: Mitglieder werben. um + Akkusativ — zabiegać: um Wählerstimmen werben; (książk.) um eine Frau werben — starać się o rękę kobiety. die Werbung — reklama.",
   "example_pl": "Miasto od tygodni reklamuje swój nowy system wypożyczania rowerów plakatami w autobusach i pociągach.",
   "complements": [
    {
@@ -25447,7 +25450,7 @@
  },
  "verb-2388": {
   "translation_pl": "(pot.) psioczyć, głośno pomstować, ciskać gromy (na kogoś, coś)",
-  "usage_note_pl": "gegen / über + Akk. Przestarz. bezosobowe es wettert — grzmi, jest burza. Słaby: wetterte, hat gewettert.",
+  "usage_note_pl": "gegen / über + Akkusativ. Przestarz. bezosobowe es wettert — grzmi, jest burza. Słaby: wetterte, hat gewettert.",
   "example_pl": "Mój dziadek co wieczór przed telewizorem pomstuje na polityków w Berlinie.",
   "complements": [
    {
@@ -25584,7 +25587,7 @@
  },
  "verb-2400": {
   "translation_pl": "roić się, kłębić się; es wimmelt von … — aż się roi, aż się mrowi (od kogoś, czegoś)",
-  "usage_note_pl": "von + Dat. (ekspr.) Das Netz wimmelt von Falschmeldungen — w sieci roi się od fałszywych wiadomości. Słaby: wimmelte, hat gewimmelt. Nie mylić z wimmern — kwilić, skomleć.",
+  "usage_note_pl": "von + Dativ. (ekspr.) Das Netz wimmelt von Falschmeldungen — w sieci roi się od fałszywych wiadomości. Słaby: wimmelte, hat gewimmelt. Nie mylić z wimmern — kwilić, skomleć.",
   "example_pl": "Po deszczu na grządce aż się roiło od ślimaków.",
   "complements": [
    {
@@ -25615,16 +25618,16 @@
  },
  "verb-2403": {
   "translation_pl": "obcierać (do rany, do krwi)",
-  "usage_note_pl": "Zwykle: sich (Dat.) etwas wundreiben — obetrzeć sobie coś. Pisze się też rozdzielnie: wund reiben (Duden dopuszcza obie pisownie; osobnego hasła nie ma). Rozdzielny, mocny (jak reiben): rieb wund, hat wundgerieben. Por. sich wundlaufen — obetrzeć sobie nogi (chodząc).",
+  "usage_note_pl": "Zwykle: sich (Dativ) etwas wundreiben — obetrzeć sobie coś. Pisze się też rozdzielnie: wund reiben (Duden dopuszcza obie pisownie; osobnego hasła nie ma). Rozdzielny, mocny (jak reiben): rieb wund, hat wundgerieben. Por. sich wundlaufen — obetrzeć sobie nogi (chodząc).",
   "example_pl": "Nowe buty trekkingowe już pierwszego dnia obtarły mi obie pięty.",
   "complements": [
    {
-    "note_pl": "coś (część ciała): sich (Dat) die Füße wundreiben; sich wundreiben — obetrzeć sobie (skórę)"
+    "note_pl": "coś (część ciała): sich (Dativ) die Füße wundreiben; sich wundreiben — obetrzeć sobie (skórę)"
    }
   ],
   "reflexive": {
    "translation_pl": "obetrzeć sobie coś",
-   "note_pl": "sich (D) etwas wundreiben"
+   "note_pl": "sich (Dativ) etwas wundreiben"
   },
   "_src": "61976005",
   "_src_reader": "40294681"
@@ -25638,7 +25641,7 @@
  },
  "verb-2405": {
   "translation_pl": "szaleć, siać spustoszenie",
-  "usage_note_pl": "Także o żywiołach, chorobach, wojnie — szaleć. gegen + Akk. — zaciekle występować przeciwko. Słaby: wütete, hat gewütet. die Wut — wściekłość; wütend — zły, wściekły.",
+  "usage_note_pl": "Także o żywiołach, chorobach, wojnie — szaleć. gegen + Akkusativ — zaciekle występować przeciwko. Słaby: wütete, hat gewütet. die Wut — wściekłość; wütend — zły, wściekły.",
   "example_pl": "Po przegranym finale pijani kibice szaleli w centrum miasta i wybijali witryny sklepów.",
   "_src": "5139ded8",
   "_src_reader": "4097ee05"
@@ -25661,7 +25664,7 @@
  },
  "verb-2407": {
   "translation_pl": "rozpadać się, niszczeć, rozsypywać się; (na części) dzielić się",
-  "usage_note_pl": "Także rozpadać się (o państwie, sojuszu); (fiz.) rozpadać się (o jądrach); in + Akk. — dzielić się na części (o tekście, procesie). Mocny: zerfällt, zerfiel, ist zerfallen (Partizip ma taką samą formę jak bezokolicznik i przymiotnik zerfallen — zrujnowany). der Zerfall — rozpad.",
+  "usage_note_pl": "Także rozpadać się (o państwie, sojuszu); (fiz.) rozpadać się (o jądrach); in + Akkusativ — dzielić się na części (o tekście, procesie). Mocny: zerfällt, zerfiel, ist zerfallen (Partizip ma taką samą formę jak bezokolicznik i przymiotnik zerfallen — zrujnowany). der Zerfall — rozpad.",
   "example_pl": "Liście na kompostowniku w ciągu roku niemal całkowicie się rozłożyły.",
   "_src": "b7a47b5c",
   "_src_reader": "f14a0acb"
@@ -25735,11 +25738,11 @@
  },
  "verb-2416": {
   "translation_pl": "rozcinać (na części); pociąć",
-  "usage_note_pl": "Czasownik mocny: zerschnitt, hat zerschnitten. Także pokaleczyć, pociąć (uszkadzając): sich (Dat.) die Hand an einer Scherbe zerschneiden — skaleczyć sobie rękę odłamkiem.",
+  "usage_note_pl": "Czasownik mocny: zerschnitt, hat zerschnitten. Także pokaleczyć, pociąć (uszkadzając): sich (Dativ) die Hand an einer Scherbe zerschneiden — skaleczyć sobie rękę odłamkiem.",
   "example_pl": "Kiedy rozmawiałam przez telefon, córka pocięła nożyczkami nową firankę.",
   "reflexive": {
    "translation_pl": "skaleczyć sobie (rękę itp.)",
-   "note_pl": "sich (D) etwas zerschneiden"
+   "note_pl": "sich (Dativ) etwas zerschneiden"
   },
   "_src": "de289ced",
   "_src_reader": "450bf439"
@@ -25773,7 +25776,7 @@
  },
  "verb-2420": {
   "translation_pl": "cytować; wzywać (do przełożonego, do sądu — w celu złożenia wyjaśnień)",
-  "usage_note_pl": "Skąd — aus + Dat. Także wzywać (kogoś, żeby zażądać wyjaśnień). Słaby, bez ge-: zitierte, hat zitiert. das Zitat — cytat.",
+  "usage_note_pl": "Skąd — aus + Dativ. Także wzywać (kogoś, żeby zażądać wyjaśnień). Słaby, bez ge-: zitierte, hat zitiert. das Zitat — cytat.",
   "example_pl": "W swoim przemówieniu pani minister zacytowała zdanie Hannah Arendt.",
   "complements": [
    {
@@ -25831,18 +25834,18 @@
  },
  "verb-2426": {
   "translation_pl": "(pot.) przybierać (na wadze); przyspieszać; rosnąć (o zyskach, głosach)",
-  "usage_note_pl": "(pot.) sich (Dat.) etwas zulegen — sprawić sobie, kupić: sich ein neues Fahrrad zulegen. einen Zahn zulegen — dodać gazu. (reg., pot.) dokładać, dopłacać. Rozdzielny: legte zu, hat zugelegt.",
+  "usage_note_pl": "(pot.) sich (Dativ) etwas zulegen — sprawić sobie, kupić: sich ein neues Fahrrad zulegen. einen Zahn zulegen — dodać gazu. (reg., pot.) dokładać, dopłacać. Rozdzielny: legte zu, hat zugelegt.",
   "example_pl": "Przez święta przybrałem co najmniej trzy kilo.",
   "reflexive": {
    "translation_pl": "(pot.) sprawić sobie, kupić",
-   "note_pl": "sich (D) etwas zulegen"
+   "note_pl": "sich (Dativ) etwas zulegen"
   },
   "_src": "0dd2e982",
   "_src_reader": "cb9ef36d"
  },
  "verb-2427": {
   "translation_pl": "wymagać (od kogoś czegoś ponad miarę), obarczać",
-  "usage_note_pl": "Komu — w Dativie, co — w Akkusativie. sich (Dat.) zu viel zumuten — brać na siebie zbyt wiele. Rozdzielny: mutete zu, hat zugemutet. die Zumutung — bezczelność, nierozsądne żądanie; (un)zumutbar — (nie)akceptowalny.",
+  "usage_note_pl": "Komu — w Dativie, co — w Akkusativie. sich (Dativ) zu viel zumuten — brać na siebie zbyt wiele. Rozdzielny: mutete zu, hat zugemutet. die Zumutung — bezczelność, nierozsądne żądanie; (un)zumutbar — (nie)akceptowalny.",
   "example_pl": "Od małych dzieci trudno wymagać, żeby wytrzymały dziesięć godzin jazdy samochodem.",
   "complements": [
    {
@@ -25851,7 +25854,7 @@
   ],
   "reflexive": {
    "translation_pl": "brać na siebie zbyt wiele",
-   "note_pl": "sich (D) zu viel zumuten"
+   "note_pl": "sich (Dativ) zu viel zumuten"
   },
   "_src": "d0466e08",
   "_src_reader": "6bc60d16"
@@ -25865,7 +25868,7 @@
  },
  "verb-2429": {
   "translation_pl": "oglądać się (za siebie); (przen.) spoglądać wstecz",
-  "usage_note_pl": "Na co — auf + Akk.: auf zwanzig Jahre Ehe zurückblicken (können) — mieć za sobą dwadzieścia lat małżeństwa. Rozdzielny: blickte zurück, hat zurückgeblickt. der Rückblick — retrospektywa.",
+  "usage_note_pl": "Na co — auf + Akkusativ: auf zwanzig Jahre Ehe zurückblicken (können) — mieć za sobą dwadzieścia lat małżeństwa. Rozdzielny: blickte zurück, hat zurückgeblickt. der Rückblick — retrospektywa.",
   "example_pl": "Na szczycie obejrzeliśmy się na dolinę, z której wyruszyliśmy rano.",
   "complements": [
    {
@@ -25921,7 +25924,7 @@
  },
  "verb-2434": {
   "translation_pl": "uciekać się (do czegoś), sięgać (po zapasy, pomoc)",
-  "usage_note_pl": "Do czego — auf + Akk. Rozdzielny, mocny: griff zurück, hat zurückgegriffen. der Rückgriff — sięgnięcie (po coś).",
+  "usage_note_pl": "Do czego — auf + Akkusativ. Rozdzielny, mocny: griff zurück, hat zurückgegriffen. der Rückgriff — sięgnięcie (po coś).",
   "example_pl": "Do przetłumaczenia umowy agencja zwróciła się do doświadczonej prawniczki.",
   "complements": [
    {
@@ -25933,7 +25936,7 @@
  },
  "verb-2435": {
   "translation_pl": "sprowadzać, zabierać z powrotem; wzywać (kogoś) z powrotem",
-  "usage_note_pl": "sich (Dat.) etwas zurückholen — odzyskać coś (pieniądze, tytuł). Rozdzielny: holte zurück, hat zurückgeholt.",
+  "usage_note_pl": "sich (Dativ) etwas zurückholen — odzyskać coś (pieniądze, tytuł). Rozdzielny: holte zurück, hat zurückgeholt.",
   "example_pl": "Po gwałtownym spadku sprzedaży firma sprowadziła z powrotem z emerytury swojego dawnego dyrektora.",
   "complements": [
    {
@@ -25942,7 +25945,7 @@
   ],
   "reflexive": {
    "translation_pl": "odzyskać coś (pieniądze, tytuł)",
-   "note_pl": "sich (D) etwas zurückholen"
+   "note_pl": "sich (Dativ) etwas zurückholen"
   },
   "_src": "f33cf0de",
   "_src_reader": "32e415ed"
@@ -25988,7 +25991,7 @@
  },
  "verb-2439": {
   "translation_pl": "ustępować (ze stanowiska); cofać się (do tyłu); odstępować (od umowy, prawa)",
-  "usage_note_pl": "W tych znaczeniach — z ist. Od czego odstąpić — von + Dat. (od zakupu, wyjazdu). Także schodzić na dalszy plan: hinter etwas zurücktreten. Z hat — kopnąć w odpowiedzi. Rozdzielny, mocny: tritt zurück, trat zurück, ist zurückgetreten. der Rücktritt — dymisja; odstąpienie.",
+  "usage_note_pl": "W tych znaczeniach — z ist. Od czego odstąpić — von + Dativ (od zakupu, wyjazdu). Także schodzić na dalszy plan: hinter etwas zurücktreten. Z hat — kopnąć w odpowiedzi. Rozdzielny, mocny: tritt zurück, trat zurück, ist zurückgetreten. der Rücktritt — dymisja; odstąpienie.",
   "example_pl": "Po zaledwie czterech miesiącach urzędowania pani minister zdrowia niespodziewanie ustąpiła ze stanowiska.",
   "complements": [
    {
@@ -26005,7 +26008,7 @@
  },
  "verb-2440": {
   "translation_pl": "śledzić wstecz (do źródeł, w przeszłość)",
-  "usage_note_pl": "Do czego — bis zu + Dat. / bis in + Akk. Rozdzielny: verfolgte zurück, hat zurückverfolgt (bez ge-: ver- to przedrostek nierozdzielny).",
+  "usage_note_pl": "Do czego — bis zu + Dativ / bis in + Akkusativ. Rozdzielny: verfolgte zurück, hat zurückverfolgt (bez ge-: ver- to przedrostek nierozdzielny).",
   "example_pl": "Śledczym udało się prześledzić anonimowe połączenie aż do budki telefonicznej w Hamburgu.",
   "complements": [
    {
@@ -26032,7 +26035,7 @@
  },
  "verb-2442": {
   "translation_pl": "oddalać się, odchodzić, zaszywać się; cofać się (o wojskach); wycofywać się (z interesów, życia publicznego)",
-  "usage_note_pl": "Skąd — aus + Dat.; dokąd — in + Akk. zurückgezogen leben — żyć w odosobnieniu. Rozdzielny, mocny: zog sich zurück, hat sich zurückgezogen. der Rückzug — odwrót; wycofanie się.",
+  "usage_note_pl": "Skąd — aus + Dativ; dokąd — in + Akkusativ. zurückgezogen leben — żyć w odosobnieniu. Rozdzielny, mocny: zog sich zurück, hat sich zurückgezogen. der Rückzug — odwrót; wycofanie się.",
   "example_pl": "W wieku siedemdziesięciu lat aktorka ostatecznie wycofała się z życia publicznego.",
   "complements": [
    {
@@ -26089,7 +26092,7 @@
  },
  "verb-2448": {
   "translation_pl": "składać się (z czegoś); zebrać się razem (przy stole), usiąść (do rozmowy)",
-  "usage_note_pl": "Z czego — aus + Dat. Także zebrać się, żeby coś omówić: Setzen wir uns morgen in Ruhe zusammen. Rozdzielny: setzte sich zusammen, hat sich zusammengesetzt. die Zusammensetzung — skład.",
+  "usage_note_pl": "Z czego — aus + Dativ. Także zebrać się, żeby coś omówić: Setzen wir uns morgen in Ruhe zusammen. Rozdzielny: setzte sich zusammen, hat sich zusammengesetzt. die Zusammensetzung — skład.",
   "example_pl": "Cena prądu składa się z wielu osobnych pozycji, w tym podatków i opłat sieciowych.",
   "complements": [
    {
@@ -26254,7 +26257,7 @@
  },
  "verb-2462": {
   "translation_pl": "bawić, śmieszyć, rozweselać",
-  "usage_note_pl": "sich amüsieren — bawić się, weselić się; über + Akk. — podśmiewać się z kogoś, czegoś. Słaby, bez ge-: amüsierte, hat amüsiert. amüsiert — rozbawiony, wesoły; amüsant — zabawny.",
+  "usage_note_pl": "sich amüsieren — bawić się, weselić się; über + Akkusativ — podśmiewać się z kogoś, czegoś. Słaby, bez ge-: amüsierte, hat amüsiert. amüsiert — rozbawiony, wesoły; amüsant — zabawny.",
   "example_pl": "Przy kolacji dziadek bawił całą rodzinę swoimi historiami z urlopu.",
   "_src": "6a3108f9",
   "_src_reader": "a3408f00"
@@ -26268,14 +26271,14 @@
  },
  "verb-2464": {
   "translation_pl": "pozwalać sobie (oceniać, decydować), przywłaszczać sobie (bezprawnie)",
-  "usage_note_pl": "Zaimek zwrotny w Dativie: ich maße mir … an. Co — Akk. lub zu + Infinitiv: sich ein Recht anmaßen — przywłaszczyć sobie prawo. Rozdzielny, słaby: maßte sich an, hat sich angemaßt. anmaßend — wyniosły, zarozumiały; die Anmaßung — zarozumiałość, zuchwałość.",
+  "usage_note_pl": "Zaimek zwrotny w Dativie: ich maße mir … an. Co — Akkusativ lub zu + Infinitiv: sich ein Recht anmaßen — przywłaszczyć sobie prawo. Rozdzielny, słaby: maßte sich an, hat sich angemaßt. anmaßend — wyniosły, zarozumiały; die Anmaßung — zarozumiałość, zuchwałość.",
   "example_pl": "Jako laik nigdy nie pozwoliłbym sobie podważać diagnozy lekarki.",
   "_src": "5d491b02",
   "_src_reader": "2d0a2fee"
  },
  "verb-2465": {
   "translation_pl": "zarażać; przypinać (znaczek, broszkę), wkładać (pierścionek); (reg.) zapalać, podpalać",
-  "usage_note_pl": "Czym — mit + Dat. Przen.: zarażać (śmiechem, nastrojem): Ihre Begeisterung hat das ganze Team angesteckt. (reg.) sich (Dat.) eine Zigarette anstecken — zapalić papierosa. sich anstecken — zarazić się. Rozdzielny: steckte an, hat angesteckt. ansteckend — zakaźny; zaraźliwy.",
+  "usage_note_pl": "Czym — mit + Dativ. Przen.: zarażać (śmiechem, nastrojem): Ihre Begeisterung hat das ganze Team angesteckt. (reg.) sich (Dativ) eine Zigarette anstecken — zapalić papierosa. sich anstecken — zarazić się. Rozdzielny: steckte an, hat angesteckt. ansteckend — zakaźny; zaraźliwy.",
   "example_pl": "Uważaj, żebyś swoim kaszlem nie zaraził / nie zaraziła całej klasy!",
   "complements": [
    {
@@ -26291,7 +26294,7 @@
  },
  "verb-2466": {
   "translation_pl": "zarazić się",
-  "usage_note_pl": "Od kogo — bei + Dat.; czym — mit + Dat. (mit Grippe, mit Corona). Rozdzielny: steckte sich an, hat sich angesteckt. die Ansteckung — zarażenie; anstecken — zarażać.",
+  "usage_note_pl": "Od kogo — bei + Dativ; czym — mit + Dativ (mit Grippe, mit Corona). Rozdzielny: steckte sich an, hat sich angesteckt. die Ansteckung — zarażenie; anstecken — zarażać.",
   "example_pl": "Mój syn prawdopodobnie zaraził się od innego dziecka w poczekalni.",
   "complements": [
    {
@@ -26333,7 +26336,7 @@
  },
  "verb-2469": {
   "translation_pl": "kształtować się, formować się (o cechach charakteru, zdolnościach); przejawiać się (w czymś)",
-  "usage_note_pl": "Przejawiać się w czym — in + Dat. Bez sich — bić (monety); rozwijać (zdolności). ausgeprägt — wyraźny, silnie zaznaczony: ein ausgeprägtes Interesse für Musik. Rozdzielny: prägte sich aus, hat sich ausgeprägt. die Ausprägung — przejaw; stopień nasilenia.",
+  "usage_note_pl": "Przejawiać się w czym — in + Dativ. Bez sich — bić (monety); rozwijać (zdolności). ausgeprägt — wyraźny, silnie zaznaczony: ein ausgeprägtes Interesse für Musik. Rozdzielny: prägte sich aus, hat sich ausgeprägt. die Ausprägung — przejaw; stopień nasilenia.",
   "example_pl": "Jego poczucie sprawiedliwości ukształtowało się już w szkole podstawowej.",
   "_src": "00a4854e",
   "_src_reader": "1a0c489a"
@@ -26375,7 +26378,7 @@
  },
  "verb-2475": {
   "translation_pl": "(książk.) odurzać; (przen.) upajać, zachwycać",
-  "usage_note_pl": "sich berauschen — odurzać się; an + Dat. — upajać się (sukcesem, ideami). (pot.) nicht berauschend — takie sobie, nic szczególnego. Słaby, bez ge-: berauschte, hat berauscht. der Rausch — upojenie; berauscht — odurzony; berauschend — upajający.",
+  "usage_note_pl": "sich berauschen — odurzać się; an + Dativ — upajać się (sukcesem, ideami). (pot.) nicht berauschend — takie sobie, nic szczególnego. Słaby, bez ge-: berauschte, hat berauscht. der Rausch — upojenie; berauscht — odurzony; berauschend — upajający.",
   "example_pl": "Podczas wieczornego spaceru upajał nas zapach kwitnących lip.",
   "reflexive": {
    "translation_pl": "odurzać się; upajać się czymś",
@@ -26400,14 +26403,14 @@
  },
  "verb-2478": {
   "translation_pl": "wstrząsać, wprawiać w konsternację, oszałamiać",
-  "usage_note_pl": "Częściej imiesłów: über + Akk. bestürzt sein — być wstrząśniętym (czymś); bestürzend — wstrząsający. die Bestürzung — konsternacja, wstrząs. Słaby, bez ge-: bestürzte, hat bestürzt.",
+  "usage_note_pl": "Częściej imiesłów: über + Akkusativ bestürzt sein — być wstrząśniętym (czymś); bestürzend — wstrząsający. die Bestürzung — konsternacja, wstrząs. Słaby, bez ge-: bestürzte, hat bestürzt.",
   "example_pl": "Wiadomość o nagłej śmierci trenera wstrząsnęła całą drużyną.",
   "_src": "d2518471",
   "_src_reader": "421f5eb6"
  },
  "verb-2479": {
   "translation_pl": "sprawdzać się, dobrze się spisywać, wytrzymywać próbę",
-  "usage_note_pl": "Kim, czym — als + Nom.: sich als Teamleiterin bewähren — sprawdzić się jako kierowniczka zespołu. bewährt — wypróbowany, sprawdzony; die Bewährung — próba; (praw.) auf Bewährung — w zawieszeniu. Bez sich (przestarz.) — wykazywać, okazywać (odwagę). Słaby, bez ge-: bewährte sich, hat sich bewährt.",
+  "usage_note_pl": "Kim, czym — als + Nominativ: sich als Teamleiterin bewähren — sprawdzić się jako kierowniczka zespołu. bewährt — wypróbowany, sprawdzony; die Bewährung — próba; (praw.) auf Bewährung — w zawieszeniu. Bez sich (przestarz.) — wykazywać, okazywać (odwagę). Słaby, bez ge-: bewährte sich, hat sich bewährt.",
   "example_pl": "Stary domowy sposób z miodem i cytryną wielokrotnie sprawdził się przy przeziębieniach.",
   "complements": [
    {
@@ -26419,7 +26422,7 @@
  },
  "verb-2480": {
   "translation_pl": "oczarowywać, urzekać",
-  "usage_note_pl": "Czym — mit + Dat. / durch + Akk. bezaubernd — czarujący; der Zauber — magia, urok. Słaby, bez ge-: bezauberte, hat bezaubert.",
+  "usage_note_pl": "Czym — mit + Dativ / durch + Akkusativ. bezaubernd — czarujący; der Zauber — magia, urok. Słaby, bez ge-: bezauberte, hat bezaubert.",
   "example_pl": "Małe nadmorskie miasteczko oczarowało nas już pierwszego wieczoru.",
   "_src": "8e23578c",
   "_src_reader": "a509befb"
@@ -26437,7 +26440,7 @@
  },
  "verb-2482": {
   "translation_pl": "datować (określać czas powstania); opatrywać datą; pochodzić (z jakiegoś okresu)",
-  "usage_note_pl": "Na jaki czas — auf + Akk. Także opatrywać datą (list, umowę): ein Schreiben falsch datieren. Bez dopełnienia — aus + Dat. / von + Dat.: pochodzić z jakiegoś okresu, datować się. Słaby, bez ge-: datierte, hat datiert. das Datum — data.",
+  "usage_note_pl": "Na jaki czas — auf + Akkusativ. Także opatrywać datą (list, umowę): ein Schreiben falsch datieren. Bez dopełnienia — aus + Dativ / von + Dativ: pochodzić z jakiegoś okresu, datować się. Słaby, bez ge-: datierte, hat datiert. das Datum — data.",
   "example_pl": "Na podstawie drewnianych belek badacze zdołali datować wiejski dom na rok 1612.",
   "complements": [
    {
@@ -26542,7 +26545,7 @@
   "reflexive": {
    "translation_pl": "(książk.) przerazić się",
    "example_pl": "Wszyscy przerazili się tą wiadomością.",
-   "note_pl": "przerazić się czymś — über + Akk.; przerazić się czegoś — vor + Dat."
+   "note_pl": "przerazić się czymś — über + Akkusativ; przerazić się czegoś — vor + Dativ."
   },
   "see_also_pl": [
    {
@@ -26583,7 +26586,7 @@
  },
  "verb-2493": {
   "translation_pl": "dziwić, zdumiewać",
-  "usage_note_pl": "Z ist (rzadziej) — dziwić się, zdumiewać się (über + Akk.): Jedermann erstaunte über ihre Schönheit. — Wszyscy zdumiewali się jej urodą. W tym znaczeniu także sich erstaunen (hat); na co dzień częściej staunen, sich wundern. erstaunt — zdziwiony: ich bin erstaunt — jestem zdziwiony. erstaunlich — zdumiewający; das Erstaunen — zdziwienie. Słaby, bez ge-: erstaunte, hat / ist erstaunt.",
+  "usage_note_pl": "Z ist (rzadziej) — dziwić się, zdumiewać się (über + Akkusativ): Jedermann erstaunte über ihre Schönheit. — Wszyscy zdumiewali się jej urodą. W tym znaczeniu także sich erstaunen (hat); na co dzień częściej staunen, sich wundern. erstaunt — zdziwiony: ich bin erstaunt — jestem zdziwiony. erstaunlich — zdumiewający; das Erstaunen — zdziwienie. Słaby, bez ge-: erstaunte, hat / ist erstaunt.",
   "example_pl": "Bezbłędnym japońskim uczennica z wymiany zdumiała całą swoją rodzinę goszczącą.",
   "see_also_pl": [
    {
@@ -26608,7 +26611,7 @@
  },
  "verb-2495": {
   "translation_pl": "obawiać się, bać się (kogoś, czegoś)",
-  "usage_note_pl": "Odczuwać strach — sich fürchten (vor + Dat.). Ich fürchte, … — Obawiam się, że … (uprzejmie, z żalem): Ich fürchte, wir haben den letzten Bus verpasst. (przestarz.) czcić: Gott fürchten — bać się Boga. gefürchtet — groźny, budzący strach. Słaby: fürchtete, hat gefürchtet.",
+  "usage_note_pl": "Odczuwać strach — sich fürchten (vor + Dativ). Ich fürchte, … — Obawiam się, że … (uprzejmie, z żalem): Ich fürchte, wir haben den letzten Bus verpasst. (przestarz.) czcić: Gott fürchten — bać się Boga. gefürchtet — groźny, budzący strach. Słaby: fürchtete, hat gefürchtet.",
   "example_pl": "Po suchej wiośnie wielu rolników obawia się słabych zbiorów.",
   "complements": [
    {
@@ -26702,7 +26705,7 @@
  },
  "verb-2502": {
   "translation_pl": "zarażać, zakażać",
-  "usage_note_pl": "Przede wszystkim termin medyczny; na co dzień częściej anstecken. sich infizieren (mit + Dat., bei + Dat.) — zarazić się: Sie hat sich bei ihrem Bruder infiziert. Także o komputerach: mit einem Virus infiziert — zainfekowany wirusem. die Infektion — infekcja. Słaby, bez ge-: infizierte, hat infiziert.",
+  "usage_note_pl": "Przede wszystkim termin medyczny; na co dzień częściej anstecken. sich infizieren (mit + Dativ, bei + Dativ) — zarazić się: Sie hat sich bei ihrem Bruder infiziert. Także o komputerach: mit einem Virus infiziert — zainfekowany wirusem. die Infektion — infekcja. Słaby, bez ge-: infizierte, hat infiziert.",
   "example_pl": "Jeden jedyny chory pracownik w ciągu tygodnia zaraził pół zespołu.",
   "complements": [
    {
@@ -26711,7 +26714,7 @@
   ],
   "reflexive": {
    "translation_pl": "zarazić się",
-   "note_pl": "sich infizieren (mit + Dat., bei + Dat.)",
+   "note_pl": "sich infizieren (mit + Dativ, bei + Dativ)",
    "complements": [
     {
      "meaning_pl": "zarazić się",
@@ -26997,7 +27000,7 @@
  },
  "verb-2529": {
   "translation_pl": "wpijać się zębami (w coś); (przen., pot.) wgryzać się (w zadanie), uparcie nie odpuszczać (czegoś)",
-  "usage_note_pl": "Przen.: sich in eine Idee verbeißen — uparcie trzymać się jakiegoś pomysłu. sich (Dat.) etwas verbeißen — powstrzymywać (śmiech, ból): Sie konnte sich ein Lächeln kaum verbeißen. Bez sich (łow.) — ogryzać, uszkadzać (o zwierzynie: młode drzewa). Mocny (jak beißen): verbiss sich, hat sich verbissen; Konjunktiv II verbisse. verbissen — zawzięty, zaciekły.",
+  "usage_note_pl": "Przen.: sich in eine Idee verbeißen — uparcie trzymać się jakiegoś pomysłu. sich (Dativ) etwas verbeißen — powstrzymywać (śmiech, ból): Sie konnte sich ein Lächeln kaum verbeißen. Bez sich (łow.) — ogryzać, uszkadzać (o zwierzynie: młode drzewa). Mocny (jak beißen): verbiss sich, hat sich verbissen; Konjunktiv II verbisse. verbissen — zawzięty, zaciekły.",
   "example_pl": "Młody terier wpił się zębami w nogawkę listonosza i nie puszczał.",
   "complements": [
    {
@@ -27055,11 +27058,11 @@
  },
  "verb-2533": {
   "translation_pl": "mijać (o czasie); przechodzić, znikać (o uczuciu, bólu, apetycie)",
-  "usage_note_pl": "Mir ist der Appetit vergangen — przeszedł mi apetyt. (książk.) vor Angst / Sehnsucht vergehen — umierać ze strachu / z tęsknoty. sich vergehen (hat) — naruszać (prawo, normy) (gegen + Akk.); sięgać (po cudze), szkodzić (np. środowisku) (an + Dat.); dopuścić się przemocy wobec kogoś (an jemandem). Mocny (jak gehen): verging, ist vergangen. vergangen — miniony; das Vergehen — wykroczenie.",
+  "usage_note_pl": "Mir ist der Appetit vergangen — przeszedł mi apetyt. (książk.) vor Angst / Sehnsucht vergehen — umierać ze strachu / z tęsknoty. sich vergehen (hat) — naruszać (prawo, normy) (gegen + Akkusativ); sięgać (po cudze), szkodzić (np. środowisku) (an + Dativ); dopuścić się przemocy wobec kogoś (an jemandem). Mocny (jak gehen): verging, ist vergangen. vergangen — miniony; das Vergehen — wykroczenie.",
   "example_pl": "Od naszego ostatniego spotkania klasowego minęło już prawie dwadzieścia lat.",
   "reflexive": {
    "translation_pl": "naruszać (prawo, normy); dopuścić się przemocy wobec kogoś",
-   "note_pl": "sich vergehen gegen + Akk. — naruszać (prawo, normy); sich an jemandem vergehen — dopuścić się przemocy wobec kogoś"
+   "note_pl": "sich vergehen gegen + Akkusativ — naruszać (prawo, normy); sich an jemandem vergehen — dopuścić się przemocy wobec kogoś"
   },
   "see_also_pl": [
    {
@@ -27072,11 +27075,11 @@
  },
  "verb-2534": {
   "translation_pl": "(pot.) zepsuć, zawalić, zmarnować",
-  "usage_note_pl": "(pot.) sich (Dat.) den Magen verkorksen — rozstroić sobie żołądek. Słaby: verkorkste, hat verkorkst. verkorkst — zepsuty, nieudany.",
+  "usage_note_pl": "(pot.) sich (Dativ) den Magen verkorksen — rozstroić sobie żołądek. Słaby: verkorkste, hat verkorkst. verkorkst — zepsuty, nieudany.",
   "example_pl": "Zawaliłem prezentację, bo zabrałem ze sobą nie te slajdy.",
   "reflexive": {
    "translation_pl": "(pot.) rozstroić sobie żołądek",
-   "note_pl": "sich (D) den Magen verkorksen"
+   "note_pl": "sich (Dativ) den Magen verkorksen"
   },
   "see_also_pl": [
    {
@@ -27206,7 +27209,7 @@
  },
  "verb-2549": {
   "translation_pl": "(książk.) wędrować, przechadzać się, niespiesznie spacerować",
-  "usage_note_pl": "sich wandeln — zmieniać się. (pot., żart.) ein wandelndes Lexikon — chodząca encyklopedia; wandelnd — chodzący. Z hat (książk.) — zmieniać, przekształcać (in + Akk.). Słaby: wandelte, ist gewandelt; ich wandle.",
+  "usage_note_pl": "sich wandeln — zmieniać się. (pot., żart.) ein wandelndes Lexikon — chodząca encyklopedia; wandelnd — chodzący. Z hat (książk.) — zmieniać, przekształcać (in + Akkusativ). Słaby: wandelte, ist gewandelt; ich wandle.",
   "example_pl": "Po koncercie goście, gawędząc, przechadzali się po oświetlonym ogrodzie pałacowym.",
   "_src": "38a0dcc5",
   "_src_reader": "c33dbfe4"
@@ -27661,7 +27664,7 @@
  },
  "verb-2624": {
   "translation_pl": "pomyśleć, zastanowić się; przypomnieć sobie (coś); oprzytomnieć, opamiętać się",
-  "usage_note_pl": "Przypomnieć sobie — auf + Akk. (książk. + Gen.): Ich besinne mich nicht auf seinen Namen. sich anders besinnen — rozmyślić się. Czasownik mocny: besann, hat besonnen.",
+  "usage_note_pl": "Przypomnieć sobie — auf + Akkusativ (książk. + Genitiv): Ich besinne mich nicht auf seinen Namen. sich anders besinnen — rozmyślić się. Czasownik mocny: besann, hat besonnen.",
   "example_pl": "Zastanowił się chwilę i powiedział „tak”.",
   "complements": [
    {
@@ -27793,7 +27796,7 @@
   "reflexive": {
    "translation_pl": "odważyć się (pójść dokądś), zdecydować się (na coś)",
    "example_pl": "W taką wichurę nikt nie odważał się wyjść na ulicę.",
-   "note_pl": "Dokąd, na co — an / auf / in + Akk.: sich an eine schwierige Aufgabe wagen — zabrać się do trudnego zadania."
+   "note_pl": "Dokąd, na co — an / auf / in + Akkusativ: sich an eine schwierige Aufgabe wagen — zabrać się do trudnego zadania."
   },
   "_src": "a67e0460",
   "_src_reader": "f24e2a08"
@@ -27960,7 +27963,7 @@
   "reflexive": {
    "translation_pl": "(książk.) troszczyć się (o kogoś, o coś), martwić się (o kogoś, o coś)",
    "example_pl": "Nie dbał o zdanie innych.",
-   "note_pl": "O kogo, o co — um + Akk. Dziś zwykle sich kümmern um."
+   "note_pl": "O kogo, o co — um + Akkusativ. Dziś zwykle sich kümmern um."
   },
   "_src": "b1ca229c",
   "_src_reader": "4ab1d868"
@@ -27972,7 +27975,7 @@
   "reflexive": {
    "translation_pl": "opierać się (czemuś), zapierać się; stawać dęba (o włosach, sierści)",
    "example_pl": "Dziecko rękami i nogami broniło się przed kąpielą.",
-   "note_pl": "Przeciw czemu — gegen + Akk. Stawać dęba: Mir sträubten sich die Haare. — Włosy stanęły mi dęba.",
+   "note_pl": "Przeciw czemu — gegen + Akkusativ. Stawać dęba: Mir sträubten sich die Haare. — Włosy stanęły mi dęba.",
    "complements": [
     {
      "meaning_pl": "opierać się (czemuś), zapierać się",
@@ -28095,7 +28098,7 @@
  },
  "verb-2673": {
   "translation_pl": "pociągnąć do odpowiedzialności (za coś)",
-  "usage_note_pl": "Pisze się rozdzielnie: macht haftbar, hat haftbar gemacht. Za co — für + Akk.",
+  "usage_note_pl": "Pisze się rozdzielnie: macht haftbar, hat haftbar gemacht. Za co — für + Akkusativ.",
   "example_pl": "Wynajmującego pociągnięto do odpowiedzialności za szkodę.",
   "complements": [
    {
@@ -28140,7 +28143,7 @@
  },
  "verb-2679": {
   "translation_pl": "zrekompensować sobie szkodę (kosztem kogoś, czegoś); odbić sobie, odegrać się (na czymś)",
-  "usage_note_pl": "Pisze się rozdzielnie: hält sich schadlos, hat sich schadlos gehalten. Kosztem kogo, na czym — an + Dativ, za co — für + Akk. Odbić sobie: Nach der Diät hielt er sich am Buffet schadlos. — Po diecie odbił sobie przy szwedzkim stole.",
+  "usage_note_pl": "Pisze się rozdzielnie: hält sich schadlos, hat sich schadlos gehalten. Kosztem kogo, na czym — an + Dativ, za co — für + Akkusativ. Odbić sobie: Nach der Diät hielt er sich am Buffet schadlos. — Po diecie odbił sobie przy szwedzkim stole.",
   "example_pl": "Po awarii firma zrekompensowała sobie straty z ubezpieczenia.",
   "complements": [
    {
@@ -28230,14 +28233,14 @@
  },
  "verb-2690": {
   "translation_pl": "znaleźć drogę powrotną; wrócić (do czegoś)",
-  "usage_note_pl": "Rozdzielny: findet zurück, fand zurück, hat zurückgefunden. Dokąd — zu + Dat. / in + Akk.; także den Weg zurückfinden: zu sich selbst zurückfinden — na nowo odnaleźć siebie.",
+  "usage_note_pl": "Rozdzielny: findet zurück, fand zurück, hat zurückgefunden. Dokąd — zu + Dativ / in + Akkusativ; także den Weg zurückfinden: zu sich selbst zurückfinden — na nowo odnaleźć siebie.",
   "example_pl": "Bez mapy nigdy nie trafilibyśmy z powrotem do hotelu.",
   "_src": "e22fcab2",
   "_src_reader": "d4fc1ea1"
  },
  "verb-2691": {
   "translation_pl": "uwzględniać (w rozważaniach, w obliczeniach); angażować (do udziału)",
-  "usage_note_pl": "Rozdzielny: bezieht mit ein, bezog mit ein, hat miteinbezogen (także mit einbezogen). W co — in + Akk.: jemanden in die Planung miteinbeziehen. To samo co einbeziehen.",
+  "usage_note_pl": "Rozdzielny: bezieht mit ein, bezog mit ein, hat miteinbezogen (także mit einbezogen). W co — in + Akkusativ: jemanden in die Planung miteinbeziehen. To samo co einbeziehen.",
   "example_pl": "Powinniśmy włączyć dzieci w podejmowanie tej decyzji.",
   "_src": "14508475",
   "_src_reader": "b53f034a"
@@ -28347,7 +28350,7 @@
  },
  "verb-2703": {
   "translation_pl": "pozostać na miejscu (nie wstawać); (szk.) zostać na drugi rok",
-  "usage_note_pl": "Rozdzielny: bleibt sitzen, blieb sitzen, ist sitzengeblieben (w znaczeniu dosłownym pisze się rozdzielnie: sitzen bleiben; w znaczeniu „zostać na drugi rok” — łącznie lub rozdzielnie). (pot.) auf etwas (Dat.) sitzen bleiben — nie zdołać sprzedać: auf seiner Ware sitzen bleiben.",
+  "usage_note_pl": "Rozdzielny: bleibt sitzen, blieb sitzen, ist sitzengeblieben (w znaczeniu dosłownym pisze się rozdzielnie: sitzen bleiben; w znaczeniu „zostać na drugi rok” — łącznie lub rozdzielnie). (pot.) auf etwas (Dativ) sitzen bleiben — nie zdołać sprzedać: auf seiner Ware sitzen bleiben.",
   "example_pl": "Proszę pozostać na miejscach, dopóki samolot się nie zatrzyma.",
   "_src": "57c1fa72",
   "_src_reader": "7327680b"
@@ -28400,12 +28403,12 @@
  },
  "verb-2709": {
   "translation_pl": "nawijać, owijać; zawijać (w coś); przewijać (dziecko)",
-  "usage_note_pl": "W co — in + Akk.: in Papier wickeln; na co — um + Akk.: die Schnur um den Finger wickeln. jemanden um den (kleinen) Finger wickeln — owinąć sobie kogoś wokół (małego) palca.",
+  "usage_note_pl": "W co — in + Akkusativ: in Papier wickeln; na co — um + Akkusativ: die Schnur um den Finger wickeln. jemanden um den (kleinen) Finger wickeln — owinąć sobie kogoś wokół (małego) palca.",
   "example_pl": "Zawinęła prezent w kolorowy papier.",
   "reflexive": {
    "translation_pl": "owijać się (o linie, roślinie); otulać się (czymś)",
    "example_pl": "Wąż owinął się wokół gałęzi.",
-   "note_pl": "Wokół czego — um + Akk.; w co — in + Akk.: sich in eine Decke wickeln — otulić się kocem."
+   "note_pl": "Wokół czego — um + Akkusativ; w co — in + Akkusativ: sich in eine Decke wickeln — otulić się kocem."
   },
   "_src": "56b1fba6",
   "_src_reader": "c712e9a8"
@@ -28469,21 +28472,21 @@
  },
  "verb-2715": {
   "translation_pl": "iść z tyłu, obok, przodem (za kimś, z kimś); (bezosob.) es geht hoch her — trwa huczna zabawa; es geht hart her — jest ciężko",
-  "usage_note_pl": "Rozdzielny: geht her, ging her, ist hergegangen. Gdzie — hinter / neben / vor + Dat.: Er ging hinter ihr her. Bezosob.: Auf dem Fest ging es hoch her. Bei der Schlacht ist es hart hergegangen.",
+  "usage_note_pl": "Rozdzielny: geht her, ging her, ist hergegangen. Gdzie — hinter / neben / vor + Dativ: Er ging hinter ihr her. Bezosob.: Auf dem Fest ging es hoch her. Bei der Schlacht ist es hart hergegangen.",
   "example_pl": "Piesek przez całą drogę szedł za nami.",
   "_src": "35d8f53b",
   "_src_reader": "25a237e6"
  },
  "verb-2716": {
   "translation_pl": "biec z tyłu, obok, przodem (za kimś, czymś); przybiegać, podbiegać (tutaj)",
-  "usage_note_pl": "Rozdzielny: läuft her, lief her, ist hergelaufen. Za kim — hinter + Dat.: Der Hund lief hinter dem Ball her. Także neben / vor + Dat. — obok, z przodu. Pot.: hinter jemandem herlaufen — biegać za kimś (zabiegać o czyjeś względy).",
+  "usage_note_pl": "Rozdzielny: läuft her, lief her, ist hergelaufen. Za kim — hinter + Dativ: Der Hund lief hinter dem Ball her. Także neben / vor + Dativ — obok, z przodu. Pot.: hinter jemandem herlaufen — biegać za kimś (zabiegać o czyjeś względy).",
   "example_pl": "Dzieci ze śmiechem biegły za psem.",
   "_src": "34c83d08",
   "_src_reader": "a0157e39"
  },
  "verb-2717": {
   "translation_pl": "lecieć z tyłu, przodem, obok (za kimś, czymś); przylatywać (tutaj)",
-  "usage_note_pl": "Rozdzielny: fliegt her, flog her, ist hergeflogen. Gdzie — hinter / vor / neben + Dat.: Die Möwen flogen hinter dem Schiff her.",
+  "usage_note_pl": "Rozdzielny: fliegt her, flog her, ist hergeflogen. Gdzie — hinter / vor / neben + Dativ: Die Möwen flogen hinter dem Schiff her.",
   "example_pl": "Mewy leciały za łodzią rybacką.",
   "_src": "0bdcae44",
   "_src_reader": "8c858ea8"
@@ -28502,7 +28505,7 @@
  },
  "verb-2719": {
   "translation_pl": "uznawać, przyznawać (coś); przyznawać (prawo, zniżkę)",
-  "usage_note_pl": "Rozdzielny: gesteht zu, gestand zu, hat zugestanden (Partizip ma taką samą formę jak zustehen — należeć się). Komu co — Dativ + Akkusativ: jemandem ein Recht zugestehen. zugestehen, dass … — przyznać, że … sich (Dat.) etwas zugestehen — pozwolić sobie na coś: sich eine Pause zugestehen.",
+  "usage_note_pl": "Rozdzielny: gesteht zu, gestand zu, hat zugestanden (Partizip ma taką samą formę jak zustehen — należeć się). Komu co — Dativ + Akkusativ: jemandem ein Recht zugestehen. zugestehen, dass … — przyznać, że … sich (Dativ) etwas zugestehen — pozwolić sobie na coś: sich eine Pause zugestehen.",
   "example_pl": "Trzeba mu przyznać, że bardzo się starał.",
   "complements": [
    {
@@ -28514,7 +28517,7 @@
   ],
   "reflexive": {
    "translation_pl": "pozwolić sobie na coś",
-   "note_pl": "sich (D) etwas zugestehen"
+   "note_pl": "sich (Dativ) etwas zugestehen"
   },
   "_src": "9efa54a0",
   "_src_reader": "cab1a0f3"
@@ -28697,7 +28700,7 @@
   "_src_reader": "078f25d0"
  },
  "verb-2743": {
-  "translation_pl": "spuszczać, wypuszczać (wodę, powietrze, parę); opuszczać, schodzić (z ceny); (książk., von + Dat.) odstępować (od czegoś), dawać spokój (komuś)",
+  "translation_pl": "spuszczać, wypuszczać (wodę, powietrze, parę); opuszczać, schodzić (z ceny); (książk., von + Dativ) odstępować (od czegoś), dawać spokój (komuś)",
   "usage_note_pl": "Rozdzielny: lässt ab, ließ ab, hat abgelassen. Spuszczać — Akkusativ: das Wasser aus der Wanne ablassen. Z ceny: Er hat mir zehn Euro abgelassen. — Opuścił mi dziesięć euro. Dampf ablassen — wypuścić parę (także przen.: odreagować, wyładować złość). Dać spokój (książk.) — von + Dativ: Er ließ nicht von ihr ab. — Nie dawał jej spokoju.",
   "example_pl": "Zanim wyczyścisz wannę, musisz spuścić wodę.",
   "complements": [
@@ -28709,7 +28712,7 @@
    },
    {
     "note_pl": "(książk.) odstąpić od czegoś, dać komuś spokój",
-    "meaning_pl": "(książk., von + Dat.) odstępować (od czegoś), dawać spokój (komuś)"
+    "meaning_pl": "(książk., von + Dativ) odstępować (od czegoś), dawać spokój (komuś)"
    },
    {
     "meaning_pl": "spuszczać, wypuszczać (wodę, powietrze, parę)",
@@ -29054,7 +29057,7 @@
  },
  "verb-2800": {
   "translation_pl": "wycierać, przecierać (stół, podłogę); ścierać, ocierać (kurz, łzy); przesuwać (ręką po czymś); (z sein) czmychnąć, śmignąć (dokądś)",
-  "usage_note_pl": "Staub wischen — ścierać kurz; sich (D) den Schweiß von der Stirn wischen — otrzeć pot z czoła; (über den Bildschirm) wischen — przesunąć palcem (po ekranie). „Czmychnąć (dokądś)” — Perfekt z sein: Die Katze ist ins Zimmer gewischt. — Kot czmychnął do pokoju.",
+  "usage_note_pl": "Staub wischen — ścierać kurz; sich (Dativ) den Schweiß von der Stirn wischen — otrzeć pot z czoła; (über den Bildschirm) wischen — przesunąć palcem (po ekranie). „Czmychnąć (dokądś)” — Perfekt z sein: Die Katze ist ins Zimmer gewischt. — Kot czmychnął do pokoju.",
   "example_pl": "Po jedzeniu Paul zawsze przeciera stół.",
   "_src": "f50fee41",
   "_src_reader": "ca6bc0ca"

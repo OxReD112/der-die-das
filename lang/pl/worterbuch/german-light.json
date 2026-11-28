@@ -3677,5 +3677,16 @@
   ],
   "_src": "e1263cb4",
   "_src_reader": "e1263cb4"
+ },
+ "light-0466": {
+  "translation_pl": "pot. wystarczać, starczać; pot. sięgać (po coś)",
+  "complements": [
+   {
+    "meaning_pl": "pot. sięgać (po coś)",
+    "note_pl": "sięgać po coś: Er langte nach seiner Tasse."
+   }
+  ],
+  "_src": "0f2a313c",
+  "_src_reader": "0f2a313c"
  }
 }

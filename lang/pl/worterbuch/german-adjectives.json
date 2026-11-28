@@ -3710,7 +3710,7 @@
  "adjective-670": {
   "translation_pl": "pewien, określony; pewien, jakiś (o stopniu); niewątpliwy, pewny",
   "example_pl": "W pewnych sytuacjach mądrzej jest po prostu nic nie mówić.",
-  "usage_note_pl": "Stałe wyrażenie: sich einer Sache (Gen.) gewiss sein — być pewnym czegoś.",
+  "usage_note_pl": "Stałe wyrażenie: sich einer Sache (Genitiv) gewiss sein — być pewnym czegoś.",
   "_src": "0125e7a9",
   "_src_reader": "485efda4"
  },
@@ -6144,7 +6144,7 @@
  "adjective-1045": {
   "translation_pl": "odpowiedni, dany, (ten,) o którym mowa",
   "example_pl": "Proszę oddać odpowiedni formularz w sekretariacie do piątku.",
-  "usage_note_pl": "Zwykle jako przydawka. Także przyimek (+ Akk.): betreffend Ihre Anfrage — w sprawie Państwa zapytania (w korespondencji handlowej).",
+  "usage_note_pl": "Zwykle jako przydawka. Także przyimek (+ Akkusativ): betreffend Ihre Anfrage — w sprawie Państwa zapytania (w korespondencji handlowej).",
   "_src": "d47911f2",
   "_src_reader": "c2df8fa0"
  },
@@ -9836,7 +9836,7 @@
  "adjective-1617": {
   "translation_pl": "zjednoczony; zgodny, jednomyślny",
   "example_pl": "Po kłótni rodzeństwo wreszcie znów doszło do zgody.",
-  "usage_note_pl": "ein einiges Land — zjednoczony kraj; Wir sind uns in diesem Punkt einig. — W tej kwestii się zgadzamy. sich (D) einig sein — być jednomyślnymi; sich einig werden — dojść do porozumienia. Nie mylić z einige — kilka.",
+  "usage_note_pl": "ein einiges Land — zjednoczony kraj; Wir sind uns in diesem Punkt einig. — W tej kwestii się zgadzamy. sich (Dativ) einig sein — być jednomyślnymi; sich einig werden — dojść do porozumienia. Nie mylić z einige — kilka.",
   "_src": "02a19549",
   "_src_reader": "ce94823d"
  },

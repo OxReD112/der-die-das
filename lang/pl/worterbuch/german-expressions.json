@@ -462,7 +462,7 @@
   "translation_pl": "utorować sobie drogę, przebić się",
   "example_pl": "Utorował sobie drogę przez tłum.",
   "notes_pl": [
-   "Zaimek w Dativie. Także: sich den Weg bahnen. Przez co — durch + Akk.: sich einen Weg durch das Gestrüpp bahnen.",
+   "Zaimek w Dativie. Także: sich den Weg bahnen. Przez co — durch + Akkusativ: sich einen Weg durch das Gestrüpp bahnen.",
    "Nie mylić: jemandem den Weg bahnen — utorować komuś drogę."
   ],
   "_src": "470a7ee8",
@@ -523,7 +523,7 @@
   "translation_pl": "zastanawiać się; martwić się (o kogoś, coś)",
   "example_pl": "Zastanawiam się nad przyszłością.",
   "notes_pl": [
-   "Zaimek w Dativie. O czym — über + Akk.: Mach dir keine Gedanken! — Nie martw się! Nie przejmuj się!",
+   "Zaimek w Dativie. O czym — über + Akkusativ: Mach dir keine Gedanken! — Nie martw się! Nie przejmuj się!",
    "sich (Dativ) Sorgen machen — martwić się (osobne wyrażenie)."
   ],
   "_src": "fc7ccc81",
@@ -533,7 +533,7 @@
   "translation_pl": "naśmiewać się, drwić (z kogoś, czegoś); (przestarz.) weselić się",
   "example_pl": "Inne dzieci naśmiewały się z niego.",
   "notes_pl": [
-   "Z kogo, czego — über + Akk.: Mach dich nicht über mich lustig! — Nie śmiej się ze mnie!",
+   "Z kogo, czego — über + Akkusativ: Mach dich nicht über mich lustig! — Nie śmiej się ze mnie!",
    "(przestarz.) weselić się: Sie aßen, tranken und machten sich lustig bis in die Nacht."
   ],
   "complements": [
@@ -549,7 +549,7 @@
   "translation_pl": "mieć nadzieję (na coś), robić sobie nadzieje",
   "example_pl": "Nie rób sobie płonnych nadziei!",
   "notes_pl": [
-   "Zaimek w Dativie. Na co — auf + Akk.: Sie macht sich Hoffnungen auf die Stelle.",
+   "Zaimek w Dativie. Na co — auf + Akkusativ: Sie macht sich Hoffnungen auf die Stelle.",
    "Nie mylić: jemandem Hoffnungen machen — robić komuś nadzieję: Er hat mir Hoffnungen gemacht."
   ],
   "_src": "a139cba3",
@@ -615,7 +615,7 @@
   "translation_pl": "martwić się, niepokoić się (o kogoś, coś)",
   "example_pl": "Martwię się o brata.",
   "notes_pl": [
-   "Zaimek w Dativie. O kogo, o co — um + Akk.: Mach dir keine Sorgen! — Nie martw się!",
+   "Zaimek w Dativie. O kogo, o co — um + Akkusativ: Mach dir keine Sorgen! — Nie martw się!",
    "Nie mylić: jemandem Sorgen machen — niepokoić, martwić kogoś: Das macht mir Sorgen. — To mnie niepokoi."
   ],
   "complements": [
@@ -630,7 +630,7 @@
   "translation_pl": "wiedzieć, być poinformowanym (o czymś); orientować się (w czymś)",
   "example_pl": "Już wiesz? Imprezy nie będzie.",
   "notes_pl": [
-   "O czym — über + Akk.: Weißt du darüber Bescheid? W czym — in + Dat.: In der Stadt weiß ich am besten Bescheid. — W mieście orientuję się najlepiej ze wszystkich.",
+   "O czym — über + Akkusativ: Weißt du darüber Bescheid? W czym — in + Dativ: In der Stadt weiß ich am besten Bescheid. — W mieście orientuję się najlepiej ze wszystkich.",
    "Nie mylić: Bescheid sagen / geben — powiadomić, dać znać: Sag mir Bescheid! der Bescheid — oficjalna odpowiedź, zawiadomienie."
   ],
   "complements": [
@@ -788,7 +788,7 @@
   "translation_pl": "podjąć decyzję",
   "example_pl": "Musimy jeszcze dziś podjąć decyzję.",
   "notes_pl": [
-   "Także: die Entscheidung treffen, keine Entscheidung treffen, Entscheidungen treffen; książk. eine Entscheidung fällen. O czym — über + Akk.",
+   "Także: die Entscheidung treffen, keine Entscheidung treffen, Entscheidungen treffen; książk. eine Entscheidung fällen. O czym — über + Akkusativ.",
    "Nie mylić: Die Entscheidung traf ihn hart. — Decyzja mocno go dotknęła (treffen „dotknąć”)."
   ],
   "_src": "24a76574",
@@ -808,7 +808,7 @@
   "translation_pl": "podjąć działania",
   "example_pl": "Szkoła podjęła działania przeciwko nękaniu.",
   "notes_pl": [
-   "Przeciwko czemu — gegen + Akk.: Maßnahmen gegen den Lärm treffen. Także: eine Maßnahme treffen; Maßnahmen ergreifen.",
+   "Przeciwko czemu — gegen + Akkusativ: Maßnahmen gegen den Lärm treffen. Także: eine Maßnahme treffen; Maßnahmen ergreifen.",
    "Nie mylić: Die Maßnahmen treffen vor allem Familien. — Działania dotykają przede wszystkim rodziny (treffen „dotknąć”)."
   ],
   "_src": "198783c9",
@@ -1121,7 +1121,7 @@
   "translation_pl": "(komuś) jest … na duszy, (ktoś) czuje się …; (nach etwas) mieć ochotę (na coś), być w nastroju (do czegoś)",
   "example_pl": "Przed egzaminem było mi jakoś dziwnie na duszy.",
   "notes_pl": [
-   "Komu — Dativ: mir ist …, ihm war … Na co ma się ochotę — nach + Dat.: Mir ist nicht nach Feiern zumute. Pisze się też: zu Mute. Czasownik zumuten („wymagać zbyt wiele”) — inne słowo."
+   "Komu — w Dativie: mir ist …, ihm war … Na co ma się ochotę — nach + Dativ: Mir ist nicht nach Feiern zumute. Pisze się też: zu Mute. Czasownik zumuten („wymagać zbyt wiele”) — inne słowo."
   ],
   "_src": "2fbc59f5",
   "_src_reader": "7f930dc1"
@@ -1157,7 +1157,7 @@
   "translation_pl": "wydać wyrok, ogłosić orzeczenie (sądu)",
   "example_pl": "Jutro sąd wyda wyrok.",
   "notes_pl": [
-   "Książk., praw. Na kogo — über + Akk.: das Urteil über jemanden sprechen. Strona bierna: Das Urteil wurde gesprochen. Podobnie: ein Urteil fällen."
+   "Książk., praw. Na kogo — über + Akkusativ: das Urteil über jemanden sprechen. Strona bierna: Das Urteil wurde gesprochen. Podobnie: ein Urteil fällen."
   ],
   "_src": "e7b52d49",
   "_src_reader": "11341fee"
@@ -1184,7 +1184,7 @@
   "translation_pl": "dać (komuś) nadzieję, wlać nadzieję (w kogoś)",
   "example_pl": "Lekarka dała mu nadzieję na szybki powrót do zdrowia.",
   "notes_pl": [
-   "Komu — Dativ; na co — auf + Akk. jemandem falsche Hoffnungen machen — robić komuś złudne nadzieje. Nie mylić: sich (Dativ) Hoffnungen machen — mieć nadzieję."
+   "Komu — w Dativie; na co — auf + Akkusativ. jemandem falsche Hoffnungen machen — robić komuś złudne nadzieje. Nie mylić: sich (Dativ) Hoffnungen machen — mieć nadzieję."
   ],
   "_src": "a4ebe462",
   "_src_reader": "9de78d13"
@@ -1239,7 +1239,7 @@
   "translation_pl": "zwrócić (czyjąś) uwagę (na coś); (auf sich aufmerksam machen) zwrócić na siebie uwagę",
   "example_pl": "Zwróciła moją uwagę na błąd w tekście.",
   "notes_pl": [
-   "Kogo — Akk., na co — auf + Akk.: jemanden auf etwas aufmerksam machen; na siebie — auf sich aufmerksam machen. Bez auf — przymiotnik: Sie hörte aufmerksam zu. — Uważnie słuchała."
+   "Kogo — w Akkusativie, na co — auf + Akkusativ: jemanden auf etwas aufmerksam machen; na siebie — auf sich aufmerksam machen. Bez auf — przymiotnik: Sie hörte aufmerksam zu. — Uważnie słuchała."
   ],
   "complements": [
    {
@@ -1272,7 +1272,7 @@
   "translation_pl": "nie posiadać się (z radości, z wrażenia); (geraten) wpaść w zachwyt, rozemocjonować się",
   "example_pl": "Kiedy usłyszała wynik, nie posiadała się z radości.",
   "notes_pl": [
-   "Pot. Częściej z ganz, völlig: ganz aus dem Häuschen sein. Z czego — vor + Dat.: vor Freude aus dem Häuschen sein. aus dem Häuschen geraten — wpaść w zachwyt, rozemocjonować się; jemanden aus dem Häuschen bringen — wprawić kogoś w zachwyt. Dosłownie „z domku”: Er trat aus dem Häuschen — to nie jest wyrażenie."
+   "Pot. Częściej z ganz, völlig: ganz aus dem Häuschen sein. Z czego — vor + Dativ: vor Freude aus dem Häuschen sein. aus dem Häuschen geraten — wpaść w zachwyt, rozemocjonować się; jemanden aus dem Häuschen bringen — wprawić kogoś w zachwyt. Dosłownie „z domku”: Er trat aus dem Häuschen — to nie jest wyrażenie."
   ],
   "_src": "e188e8d9",
   "_src_reader": "34b7a356"
@@ -1844,7 +1844,7 @@
   "translation_pl": "(pot.) mieć po dziurki w nosie",
   "example_pl": "Zaczynam mieć dość tego deszczu.",
   "notes_pl": [
-   "Czego — von + Dat.: Ich habe die Nase voll von dir."
+   "Czego — von + Dativ: Ich habe die Nase voll von dir."
   ],
   "_src": "4d02f67e",
   "_src_reader": "c6624cd5"
@@ -1937,7 +1937,7 @@
   "translation_pl": "stanąć po (czyjejś) stronie",
   "example_pl": "W kłótni od razu stanęła po stronie brata.",
   "notes_pl": [
-   "Po czyjej stronie — für + Akk., przeciw komu — gegen."
+   "Po czyjej stronie — für + Akkusativ, przeciw komu — gegen."
   ],
   "_src": "b1c39947",
   "_src_reader": "749dd63f"
@@ -1964,7 +1964,7 @@
   "translation_pl": "łamać sobie głowę (nad czymś)",
   "example_pl": "Od kilku dni łamię sobie głowę nad tym zadaniem.",
   "notes_pl": [
-   "Nad czym — über + Akk. lub darüber, … (Er zerbrach sich den Kopf darüber, wie …). Lm: sie zerbrachen sich die Köpfe."
+   "Nad czym — über + Akkusativ lub darüber, … (Er zerbrach sich den Kopf darüber, wie …). Lm: sie zerbrachen sich die Köpfe."
   ],
   "complements": [
    {
@@ -1984,11 +1984,11 @@
   "_src_reader": "70e7a87b"
  },
  "expression-206": {
-  "translation_pl": "być jednomyślnym, zgadzać się (über + Akk / darin)",
+  "translation_pl": "być jednomyślnym, zgadzać się (über + Akkusativ / darin)",
   "example_pl": "Po długiej dyskusji wszyscy byli zgodni, że uroczystość zostanie przełożona.",
   "notes_pl": [
    "Wir sind uns einig. — Jesteśmy zgodni. Die Experten sind sich nicht einig, ob … — Eksperci są podzieleni co do tego, czy …",
-   "Co do czego — über + Akk. lub darin: Wir sind uns über den Preis einig. Zaimek zwrotny — w Dativie (uns, euch, sich), zwykle o kilku osobach. Dojść do porozumienia — sich einig werden."
+   "Co do czego — über + Akkusativ lub darin: Wir sind uns über den Preis einig. Zaimek zwrotny — w Dativie (uns, euch, sich), zwykle o kilku osobach. Dojść do porozumienia — sich einig werden."
   ],
   "_src": "caaa0f55",
   "_src_reader": "16a60c6d"
@@ -1997,7 +1997,7 @@
   "translation_pl": "porozumieć się, dojść do porozumienia",
   "example_pl": "Po dwóch godzinach negocjacji kupujący i sprzedający wreszcie doszli do porozumienia.",
   "notes_pl": [
-   "Die Parteien wurden sich schnell einig. — Strony szybko doszły do porozumienia. Co do czego — über + Akk.: Wir sind uns über den Preis einig geworden.",
+   "Die Parteien wurden sich schnell einig. — Strony szybko doszły do porozumienia. Co do czego — über + Akkusativ: Wir sind uns über den Preis einig geworden.",
    "Zaimek zwrotny — w Dativie (uns, euch, sich). Być jednomyślnym — sich einig sein."
   ],
   "_src": "3ea76031",
@@ -2121,7 +2121,7 @@
   "translation_pl": "wzruszyć, poruszyć; zmartwić (kogoś)",
   "example_pl": "Historia małego pieska wzruszyła wszystkich.",
   "notes_pl": [
-   "Kogo — Dativ. Podobnie: sich (D) etw. zu Herzen nehmen — wziąć sobie do serca."
+   "Kogo — w Dativie. Podobnie: sich (Dativ) etw. zu Herzen nehmen — wziąć sobie do serca."
   ],
   "_src": "d0707a4e",
   "_src_reader": "c36a84e8"
@@ -2370,7 +2370,7 @@
   "translation_pl": "(przestarz.) nie posiadać się (z radości itp.)",
   "example_pl": "Kiedy syn wrócił do domu, matka nie posiadała się z radości.",
   "notes_pl": [
-   "Zwykle z vor + Dat.: vor Freude, vor Angst, vor Zorn. Dziś: außer sich sein (vor Freude). W Dudenie tego wyrażenia nie ma (wissen 4: „in der Lage sein, etwas zu tun” + zu-Infinitiv — sich zu helfen wissen); występuje u Grimmów."
+   "Zwykle z vor + Dativ: vor Freude, vor Angst, vor Zorn. Dziś: außer sich sein (vor Freude). W Dudenie tego wyrażenia nie ma (wissen 4: „in der Lage sein, etwas zu tun” + zu-Infinitiv — sich zu helfen wissen); występuje u Grimmów."
   ],
   "_src": "b9dba791",
   "_src_reader": "796e2fe7"
@@ -3495,7 +3495,7 @@
   "translation_pl": "co w ciebie / niego wstąpiło?",
   "example_pl": "Co też w ciebie wstąpiło?",
   "notes_pl": [
-   "Pot. Ze zdziwieniem lub wyrzutem. Osoba — in + Akk: in dich, in ihn (jak po polsku: w ciebie, w niego)."
+   "Pot. Ze zdziwieniem lub wyrzutem. Osoba — in + Akkusativ: in dich, in ihn (jak po polsku: w ciebie, w niego)."
   ],
   "_src": "b0e08855",
   "_src_reader": "487eb0e8"
@@ -3639,7 +3639,7 @@
   "translation_pl": "spojrzeć, rzucić okiem (na coś)",
   "example_pl": "Rzucił okiem na zegarek.",
   "notes_pl": [
-   "auf + Akk: einen Blick auf etw. werfen. Między einen a Blick mogą stać przymiotniki: einen kurzen / langen Blick werfen. Podobnie: jdm. einen Blick zuwerfen — rzucić komuś spojrzenie."
+   "auf + Akkusativ: einen Blick auf etw. werfen. Między einen a Blick mogą stać przymiotniki: einen kurzen / langen Blick werfen. Podobnie: jdm. einen Blick zuwerfen — rzucić komuś spojrzenie."
   ],
   "_src": "0dd75000",
   "_src_reader": "7afeb6ad"
@@ -3756,7 +3756,7 @@
   "translation_pl": "na to wygląda, wygląda na to, że tak",
   "example_pl": "Będzie dziś padać? — Bardzo na to wygląda.",
   "notes_pl": [
-   "Pot. Także ze zdaniem podrzędnym: Es sieht danach aus, dass / als ob … — wygląda na to, że … Tak samo z rzeczownikiem: Es sieht nach Regen aus — zanosi się na deszcz (aussehen nach + Dat.). Nie mylić: Danach sah er aus dem Fenster. — Potem wyjrzał przez okno (danach „potem”); Er sieht danach müde aus — potem wygląda na zmęczonego."
+   "Pot. Także ze zdaniem podrzędnym: Es sieht danach aus, dass / als ob … — wygląda na to, że … Tak samo z rzeczownikiem: Es sieht nach Regen aus — zanosi się na deszcz (aussehen nach + Dativ). Nie mylić: Danach sah er aus dem Fenster. — Potem wyjrzał przez okno (danach „potem”); Er sieht danach müde aus — potem wygląda na zmęczonego."
   ],
   "_src": "0d1853ed",
   "_src_reader": "c1965792"
@@ -3765,7 +3765,7 @@
   "translation_pl": "na to wygląda",
   "example_pl": "Złożył wypowiedzenie? — Na to wygląda.",
   "notes_pl": [
-   "Pot. O tym, co słychać albo co ktoś powiedział. Z rzeczownikiem: Das klingt nach einer guten Idee — brzmi jak dobry pomysł (klingen nach + Dat.). Nie mylić: Es klingt danach, als ob … — danach wprowadza tu zdanie podrzędne („brzmi tak, jakby …”); Danach klang die Musik anders. — Potem muzyka brzmiała inaczej."
+   "Pot. O tym, co słychać albo co ktoś powiedział. Z rzeczownikiem: Das klingt nach einer guten Idee — brzmi jak dobry pomysł (klingen nach + Dativ). Nie mylić: Es klingt danach, als ob … — danach wprowadza tu zdanie podrzędne („brzmi tak, jakby …”); Danach klang die Musik anders. — Potem muzyka brzmiała inaczej."
   ],
   "_src": "ca8b2c70",
   "_src_reader": "293b9c16"
@@ -4196,7 +4196,7 @@
   "example_pl": "Lepiej będzie omówić to twarzą w twarz.",
   "notes_pl": [
    "Angesicht — książk. „twarz” (Duden: gehoben); często jdm. von Angesicht zu Angesicht gegenüberstehen — stać z kimś twarzą w twarz.",
-   "Nie mylić: jdn. von Angesicht kennen — znać kogoś z widzenia; im Angesicht (+ Gen.) — w obliczu (czegoś), wobec."
+   "Nie mylić: jdn. von Angesicht kennen — znać kogoś z widzenia; im Angesicht (+ Genitiv) — w obliczu (czegoś), wobec."
   ],
   "_src": "89d4fef6",
   "_src_reader": "8adf0935"
@@ -4273,7 +4273,7 @@
   "translation_pl": "(pot.) być bardzo zajętym, mieć pełne ręce roboty; (pot.) z trudem dawać sobie radę (z czymś)",
   "example_pl": "Przed Bożym Narodzeniem mamy w piekarni pełne ręce roboty.",
   "notes_pl": [
-   "Także: beide Hände voll zu tun haben. Z czym — mit + Dat.: Mit den Zwillingen hat sie alle Hände voll zu tun. — Z bliźniakami nie ma lekko."
+   "Także: beide Hände voll zu tun haben. Z czym — mit + Dativ: Mit den Zwillingen hat sie alle Hände voll zu tun. — Z bliźniakami nie ma lekko."
   ],
   "_src": "4ae36de1",
   "_src_reader": "40446ee0"
