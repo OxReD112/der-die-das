@@ -1,13 +1,5 @@
 [
  {
-  "en": "haben im Präsens + Partizip II = Perfekt (most verbs; no movement, no change)",
-  "ru": "haben im Präsens + Partizip II = Perfekt (большинство глаголов: нет движения, нет изменения)",
-  "pl": "haben im Präsens + Partizip II = Perfekt (większość czasowników: brak ruchu, brak zmiany)",
-  "at": [
-   "ee7f76bc"
-  ]
- },
- {
   "en": "werden = become",
   "ru": "werden = становиться",
   "pl": "werden = stawać się",
@@ -56,14 +48,6 @@
   ]
  },
  {
-  "en": "time in the past + werden im Präteritum + adjective = became, got",
-  "ru": "время в прошлом + werden im Präteritum + прилагательное = стали",
-  "pl": "czas w przeszłości + werden im Präteritum + przymiotnik = stały się",
-  "at": [
-   "d1d3ee7f"
-  ]
- },
- {
   "en": "Med school: finally conquered. His family can relax.",
   "ru": "Медфак наконец покорён. Родные могут выдохнуть.",
   "pl": "Dyplom lekarski wreszcie zdobyty. Rodzina może odetchnąć.",
@@ -72,27 +56,11 @@
   ]
  },
  {
-  "en": "a year in the past + werden im Präteritum + noun = became",
-  "ru": "год в прошлом + werden im Präteritum + существительное = стал",
-  "pl": "rok w przeszłości + werden im Präteritum + rzeczownik = został",
-  "at": [
-   "51072515"
-  ]
- },
- {
   "en": "She traded lecture halls for the staff room. Share the news.",
   "ru": "Сменила аудитории на учительскую. Поделись новостью.",
   "pl": "Zamieniła sale wykładowe na pokój nauczycielski. Podziel się nowiną.",
   "at": [
    "c7a8b522"
-  ]
- },
- {
-  "en": "sein im Präsens + Partizip II von werden, no second verb = became",
-  "ru": "sein im Präsens + Partizip II von werden, без второго глагола = стала",
-  "pl": "sein im Präsens + Partizip II von werden, bez drugiego czasownika = została",
-  "at": [
-   "b5206a0c"
   ]
  },
  {
@@ -120,15 +88,6 @@
   ]
  },
  {
-  "en": "thing + sein im Präsens + Partizip II + worden = Passiv, it has been done",
-  "ru": "вещь + sein im Präsens + Partizip II + worden = Passiv, это уже сделали",
-  "pl": "rzecz + sein im Präsens + Partizip II + worden = Passiv, to już zrobiono",
-  "at": [
-   "16632861",
-   "eed502f1"
-  ]
- },
- {
   "en": "it was done",
   "ru": "это сделали",
   "pl": "to zrobiono",
@@ -146,28 +105,11 @@
   ]
  },
  {
-  "en": "werden im Präsens + infinitive = future",
-  "ru": "werden im Präsens + Infinitiv = будущее",
-  "pl": "werden im Präsens + Infinitiv = przyszłość",
-  "at": [
-   "08c75846",
-   "551e936c"
-  ]
- },
- {
   "en": "Your friend is nervous before a job interview. Reassure her: it'll work out.",
   "ru": "Подруга нервничает перед собеседованием. Успокой её: всё получится.",
   "pl": "Przyjaciółka denerwuje się przed rozmową o pracę. Uspokój ją: wszystko się uda.",
   "at": [
    "00ec8e0f"
-  ]
- },
- {
-  "en": "werden im Präsens + schon + infinitive = a confident guess: it'll be fine",
-  "ru": "werden im Präsens + schon + Infinitiv = уверенное предположение: всё будет хорошо",
-  "pl": "werden im Präsens + schon + Infinitiv = pewne przypuszczenie: wszystko będzie dobrze",
-  "at": [
-   "c7b0ff33"
   ]
  },
  {
@@ -199,27 +141,11 @@
   ]
  },
  {
-  "en": "thing + werden im Präsens + Partizip II = Passiv, it's being done right now",
-  "ru": "вещь + werden im Präsens + Partizip II = Passiv, это делают прямо сейчас",
-  "pl": "rzecz + werden im Präsens + Partizip II = Passiv, to się robi właśnie teraz",
-  "at": [
-   "97a7ef13"
-  ]
- },
- {
   "en": "Say when the Berlin Wall was built.",
   "ru": "Скажи, когда построили Берлинскую стену.",
   "pl": "Powiedz, kiedy zbudowano mur berliński.",
   "at": [
    "a20bcff0"
-  ]
- },
- {
-  "en": "time in the past + werden im Präteritum + Partizip II = Passiv, it was done",
-  "ru": "время в прошлом + werden im Präteritum + Partizip II = Passiv, это сделали",
-  "pl": "czas w przeszłości + werden im Präteritum + Partizip II = Passiv, to zrobiono",
-  "at": [
-   "ba67d12e"
   ]
  },
  {
@@ -247,27 +173,11 @@
   ]
  },
  {
-  "en": "werden im Konjunktiv II + infinitive = would (not real: you can't come)",
-  "ru": "werden im Konjunktiv II + Infinitiv = бы (не на самом деле: ты не можешь пойти)",
-  "pl": "werden im Konjunktiv II + Infinitiv = -by (tak naprawdę nie: nie możesz pójść)",
-  "at": [
-   "06ddc099"
-  ]
- },
- {
   "en": "On the train, you're cold. Politely ask the person next to you to close the window.",
   "ru": "В электричке как в холодильнике. Вежливо попроси соседа закрыть окно.",
   "pl": "W pociągu jest zimno jak w lodówce. Grzecznie poproś pasażera obok, żeby zamknął okno.",
   "at": [
    "8a380642"
-  ]
- },
- {
-  "en": "werden im Konjunktiv II + infinitive = would (a polite request)",
-  "ru": "werden im Konjunktiv II + Infinitiv = бы (вежливая просьба)",
-  "pl": "werden im Konjunktiv II + Infinitiv = -by (grzeczna prośba)",
-  "at": [
-   "741d9fac"
   ]
  },
  {
@@ -279,27 +189,11 @@
   ]
  },
  {
-  "en": "werden im Konjunktiv II + infinitive = would (not real)",
-  "ru": "werden im Konjunktiv II + Infinitiv = бы (нереально)",
-  "pl": "werden im Konjunktiv II + Infinitiv = -by (nierealnie)",
-  "at": [
-   "59523acd"
-  ]
- },
- {
   "en": "Exam tomorrow. Confidence is leaving the group chat.",
   "ru": "Экзамен завтра. Уверенность уже выходит из чата.",
   "pl": "Egzamin jutro. Pewność siebie właśnie opuszcza czat.",
   "at": [
    "4683722a"
-  ]
- },
- {
-  "en": "werden im Präsens + adjective = become, get",
-  "ru": "werden im Präsens + прилагательное = становиться",
-  "pl": "werden im Präsens + przymiotnik = stawać się",
-  "at": [
-   "b5f38c14"
   ]
  },
  {
@@ -319,14 +213,6 @@
   ]
  },
  {
-  "en": "person + werden im Präsens + Partizip II = Passiv, it's done to us",
-  "ru": "человек + werden im Präsens + Partizip II = Passiv, это делают с нами",
-  "pl": "osoba + werden im Präsens + Partizip II = Passiv, ktoś coś z nami robi",
-  "at": [
-   "83f9ac8b"
-  ]
- },
- {
   "en": "No rain expected. One less thing to carry.",
   "ru": "Дождя не обещают — одной вещью меньше в сумке.",
   "pl": "Deszczu nie zapowiadają — o jedną rzecz mniej w torbie.",
@@ -335,27 +221,11 @@
   ]
  },
  {
-  "en": "lassen im Präsens + thing + place, no second verb = leave",
-  "ru": "lassen im Präsens + вещь + место, без второго глагола = оставить",
-  "pl": "lassen im Präsens + rzecz + miejsce, bez drugiego czasownika = zostawić",
-  "at": [
-   "4dcbe6ad"
-  ]
- },
- {
   "en": "Your friend is out all night. What about the dog?",
   "ru": "Подруга гуляет всю ночь. А собака?",
   "pl": "Przyjaciółka imprezuje całą noc. A pies?",
   "at": [
    "12783dc3"
-  ]
- },
- {
-  "en": "haben im Präsens + Partizip II von lassen, no second verb = left",
-  "ru": "haben im Präsens + Partizip II von lassen, без второго глагола = оставила",
-  "pl": "haben im Präsens + Partizip II von lassen, bez drugiego czasownika = zostawiłaś",
-  "at": [
-   "09ee4d5f"
   ]
  },
  {
@@ -402,15 +272,6 @@
   ]
  },
  {
-  "en": "person + haben im Präsens + thing + infinitive + lassen im Infinitiv = had it done",
-  "ru": "человек + haben im Präsens + вещь + Infinitiv + lassen im Infinitiv = поручила сделать",
-  "pl": "osoba + haben im Präsens + rzecz + Infinitiv + lassen im Infinitiv = zleciłam to komuś",
-  "at": [
-   "9c1a98bd",
-   "ada8d7d6"
-  ]
- },
- {
   "en": "had it done",
   "ru": "мне это сделали",
   "pl": "zrobiono to dla mnie",
@@ -425,15 +286,6 @@
   "pl": "Przyjaciółka umówiła się do salonu. Zapytaj ją o to.",
   "at": [
    "3f40be3b"
-  ]
- },
- {
-  "en": "person + lassen im Präsens + thing + infinitive = have someone do it",
-  "ru": "человек + lassen im Präsens + вещь + Infinitiv = поручить кому-то",
-  "pl": "osoba + lassen im Präsens + rzecz + Infinitiv = zlecić komuś",
-  "at": [
-   "50c36171",
-   "5ebe5017"
   ]
  },
  {
@@ -461,27 +313,11 @@
   ]
  },
  {
-  "en": "lassen im Imperativ + person + infinitive = let someone do it",
-  "ru": "lassen im Imperativ + кто-то + Infinitiv = дай кому-то сделать",
-  "pl": "lassen im Imperativ + ktoś + Infinitiv = pozwól komuś coś zrobić",
-  "at": [
-   "97c40f37"
-  ]
- },
- {
   "en": "Suggest to your friend that you go for a walk.",
   "ru": "Предложи подруге пойти погулять.",
   "pl": "Zaproponuj przyjaciółce spacer.",
   "at": [
    "59736fcc"
-  ]
- },
- {
-  "en": "lassen im Imperativ (du) + uns + infinitive = let's (to one person)",
-  "ru": "lassen im Imperativ (du) + uns + Infinitiv = давай (одному)",
-  "pl": "lassen im Imperativ (du) + uns + Infinitiv = chodź, zróbmy… (do jednej osoby)",
-  "at": [
-   "b0591692"
   ]
  },
  {
@@ -493,27 +329,11 @@
   ]
  },
  {
-  "en": "lassen im Imperativ (ihr) + uns + infinitive = let's (to several people)",
-  "ru": "lassen im Imperativ (ihr) + uns + Infinitiv = давайте (нескольким)",
-  "pl": "lassen im Imperativ (ihr) + uns + Infinitiv = chodźcie, zróbmy… (do kilku osób)",
-  "at": [
-   "1ef7d0dc"
-  ]
- },
- {
   "en": "Your little brother keeps poking you. Tell him to stop.",
   "ru": "Младший брат всё время тебя тыкает. Скажи ему прекратить.",
   "pl": "Młodszy brat ciągle cię szturcha. Powiedz mu, żeby przestał.",
   "at": [
    "e8576254"
-  ]
- },
- {
-  "en": "Lass das! = stop it (fixed phrase)",
-  "ru": "Lass das! = прекрати (устойчивое выражение)",
-  "pl": "Lass das! = przestań (stałe wyrażenie)",
-  "at": [
-   "c65f935a"
   ]
  },
  {
@@ -525,15 +345,6 @@
   ]
  },
  {
-  "en": "thing + lassen im Präsens + sich + infinitive = can be done",
-  "ru": "вещь + lassen im Präsens + sich + Infinitiv = можно сделать",
-  "pl": "rzecz + lassen im Präsens + sich + Infinitiv = da się zrobić",
-  "at": [
-   "7c13fb2d",
-   "805dc915"
-  ]
- },
- {
   "en": "Yesterday's train trip: you left your umbrella behind on the train.",
   "ru": "Вчерашняя поездка: ты забыла зонт в поезде и оставила его там.",
   "pl": "Wczorajsza podróż: zapomniałaś parasola w pociągu i został tam.",
@@ -542,27 +353,11 @@
   ]
  },
  {
-  "en": "lassen im Präteritum + thing + zurück = left it behind",
-  "ru": "lassen im Präteritum + вещь + zurück = оставила (забыла)",
-  "pl": "lassen im Präteritum + rzecz + zurück = zostawiłam (zapomniałam)",
-  "at": [
-   "4a661716"
-  ]
- },
- {
   "en": "Your friend asks: “You were at the cinema yesterday, but what about the kids?”",
   "ru": "Подруга спрашивает: «Вы вчера были в кино, а как же дети?»",
   "pl": "Przyjaciółka pyta: „Byliście wczoraj w kinie, a co z dziećmi?”",
   "at": [
    "f2e2a840"
-  ]
- },
- {
-  "en": "haben im Präsens + Partizip II von lassen, no second verb = left",
-  "ru": "haben im Präsens + Partizip II von lassen, без второго глагола = оставили",
-  "pl": "haben im Präsens + Partizip II von lassen, bez drugiego czasownika = zostawiliśmy",
-  "at": [
-   "07941e1e"
   ]
  },
  {
@@ -582,14 +377,6 @@
   ]
  },
  {
-  "en": "haben im Präsens + liegen + lassen im Infinitiv = left (forgot) something",
-  "ru": "haben im Präsens + liegen + lassen im Infinitiv = забыла, оставила",
-  "pl": "haben im Präsens + liegen + lassen im Infinitiv = zapomniałam, zostawiłam",
-  "at": [
-   "04621bde"
-  ]
- },
- {
   "en": "left behind (forgot)",
   "ru": "забыла",
   "pl": "zapomniałam",
@@ -606,28 +393,11 @@
   ]
  },
  {
-  "en": "thing + sein im Präsens + Partizip II = already done, a state",
-  "ru": "вещь + sein im Präsens + Partizip II = уже сделано, состояние",
-  "pl": "rzecz + sein im Präsens + Partizip II = już zrobione, stan",
-  "at": [
-   "1dcf04f6",
-   "3fbcdd76"
-  ]
- },
- {
   "en": "The exam's over. Your friend asks how it went.",
   "ru": "Экзамен позади. Друг спрашивает, как всё прошло.",
   "pl": "Egzamin za tobą. Przyjaciel pyta, jak poszło.",
   "at": [
    "78a4daa1"
-  ]
- },
- {
-  "en": "time in the past + sein im Präteritum + zu + infinitive = could be done",
-  "ru": "время в прошлом + sein im Präteritum + zu + Infinitiv = можно было сделать",
-  "pl": "czas w przeszłości + sein im Präteritum + zu + Infinitiv = dało się zrobić",
-  "at": [
-   "85d4ac71"
   ]
  },
  {
@@ -639,28 +409,11 @@
   ]
  },
  {
-  "en": "going from A to B → sein im Präsens + Partizip II = Perfekt",
-  "ru": "движение из А в Б → sein im Präsens + Partizip II = Perfekt",
-  "pl": "ruch z A do B → sein im Präsens + Partizip II = Perfekt",
-  "at": [
-   "1fcc242c",
-   "fe4d4298"
-  ]
- },
- {
   "en": "Yesterday's museum trip ended at a locked door.",
   "ru": "Вчера поход в музей закончился у закрытой двери.",
   "pl": "Wczorajsze wyjście do muzeum skończyło się pod zamkniętymi drzwiami.",
   "at": [
    "0a886cb6"
-  ]
- },
- {
-  "en": "thing + sein im Präteritum + Partizip II = a state in the past",
-  "ru": "вещь + sein im Präteritum + Partizip II = состояние в прошлом",
-  "pl": "rzecz + sein im Präteritum + Partizip II = stan w przeszłości",
-  "at": [
-   "bb684648"
   ]
  },
  {
@@ -688,27 +441,11 @@
   ]
  },
  {
-  "en": "thing + sein im Präsens + zu + infinitive = can be done",
-  "ru": "вещь + sein im Präsens + zu + Infinitiv = можно сделать",
-  "pl": "rzecz + sein im Präsens + zu + Infinitiv = da się zrobić",
-  "at": [
-   "2f466b75"
-  ]
- },
- {
   "en": "When you got to the centre on Sunday, all the streets were already closed off.",
   "ru": "Когда вы в воскресенье приехали в центр, все улицы уже были перекрыты.",
   "pl": "Kiedy w niedzielę dojechaliście do centrum, wszystkie ulice były już zamknięte.",
   "at": [
    "d211e6fe"
-  ]
- },
- {
-  "en": "time in the past + sein im Präteritum + Partizip II = a state in the past",
-  "ru": "время в прошлом + sein im Präteritum + Partizip II = состояние в прошлом",
-  "pl": "czas w przeszłości + sein im Präteritum + Partizip II = stan w przeszłości",
-  "at": [
-   "dcb9bad0"
   ]
  },
  {
@@ -720,28 +457,11 @@
   ]
  },
  {
-  "en": "haben im Präsens + Partizip II = Perfekt",
-  "ru": "haben im Präsens + Partizip II = Perfekt",
-  "pl": "haben im Präsens + Partizip II = Perfekt",
-  "at": [
-   "24fd9ff4"
-  ]
- },
- {
   "en": "Friends invite you to a bar tonight, but your to-do list has other plans. Say no.",
   "ru": "Друзья зовут тебя вечером в бар, а у тебя ещё куча дел. Откажись.",
   "pl": "Przyjaciele zapraszają cię wieczorem do baru, a ty masz jeszcze mnóstwo spraw. Odmów.",
   "at": [
    "a01a4399"
-  ]
- },
- {
-  "en": "haben im Präsens + zu + infinitive = have to",
-  "ru": "haben im Präsens + zu + Infinitiv = нужно",
-  "pl": "haben im Präsens + zu + Infinitiv = trzeba",
-  "at": [
-   "16cf1c69",
-   "26d09b08"
   ]
  },
  {
@@ -753,27 +473,11 @@
   ]
  },
  {
-  "en": "time in the past + haben im Präteritum + zu + infinitive = had to",
-  "ru": "время в прошлом + haben im Präteritum + zu + Infinitiv = нужно было",
-  "pl": "czas w przeszłości + haben im Präteritum + zu + Infinitiv = trzeba było",
-  "at": [
-   "765611a3"
-  ]
- },
- {
   "en": "Your friend says the train leaves at 8. You check the timetable.",
   "ru": "Подруга говорит, что поезд в восемь. Ты сверяешься с расписанием.",
   "pl": "Przyjaciółka mówi, że pociąg jest o ósmej. Sprawdzasz rozkład.",
   "at": [
    "67f59621"
-  ]
- },
- {
-  "en": "recht haben = to be right (fixed phrase)",
-  "ru": "recht haben = быть правым (устойчивое выражение)",
-  "pl": "recht haben = mieć rację (stałe wyrażenie)",
-  "at": [
-   "2f40caf1"
   ]
  },
  {
@@ -793,14 +497,6 @@
   ]
  },
  {
-  "en": "es eilig haben = to be in a hurry (fixed phrase)",
-  "ru": "es eilig haben = торопиться (устойчивое выражение)",
-  "pl": "es eilig haben = spieszyć się (stałe wyrażenie)",
-  "at": [
-   "f3652e1e"
-  ]
- },
- {
   "en": "be in a hurry",
   "ru": "спешить",
   "pl": "spieszyć się",
@@ -817,27 +513,11 @@
   ]
  },
  {
-  "en": "haben im Präsens + Angst = already feel it, a state",
-  "ru": "haben im Präsens + Angst = уже чувствовать, состояние",
-  "pl": "haben im Präsens + Angst = już czuć, stan",
-  "at": [
-   "50de0840"
-  ]
- },
- {
   "en": "Grandma calls: “What are you cooking tonight?” Be honest.",
   "ru": "Бабушка звонит: «Что готовите на ужин?» Ответь честно.",
   "pl": "Babcia dzwoni: „Co gotujecie na kolację?” Odpowiedz szczerze.",
   "at": [
    "1974c588"
-  ]
- },
- {
-  "en": "haben im Präsens + Lust = feel like doing it",
-  "ru": "haben im Präsens + Lust = хотеться",
-  "pl": "haben im Präsens + Lust = mieć ochotę",
-  "at": [
-   "d85d1da6"
   ]
  },
  {
@@ -857,14 +537,6 @@
   ]
  },
  {
-  "en": "haben im Präsens + thing + Partizip II von bekommen = got, received",
-  "ru": "haben im Präsens + вещь + Partizip II von bekommen = получила",
-  "pl": "haben im Präsens + rzecz + Partizip II von bekommen = dostałam",
-  "at": [
-   "f08be6c9"
-  ]
- },
- {
   "en": "got, received",
   "ru": "получила",
   "pl": "dostałam",
@@ -878,23 +550,6 @@
   "pl": "Tydzień temu zamówiłaś buty. Zadzwoń do sklepu i zapytaj.",
   "at": [
    "1ffee9af"
-  ]
- },
- {
-  "en": "bekommen im Präsens + thing = get, receive",
-  "ru": "bekommen im Präsens + вещь = получать",
-  "pl": "bekommen im Präsens + rzecz = dostawać",
-  "at": [
-   "91a7db53"
-  ]
- },
- {
-  "en": "person + haben im Präsens + thing + Partizip II + Partizip II von bekommen = given / sent to you",
-  "ru": "человек + haben im Präsens + вещь + Partizip II + Partizip II von bekommen = тебе подарили / прислали",
-  "pl": "osoba + haben im Präsens + rzecz + Partizip II + Partizip II von bekommen = podarowano ci / przysłano ci",
-  "at": [
-   "462aaf52",
-   "478e5e9f"
   ]
  },
  {
@@ -914,27 +569,11 @@
   ]
  },
  {
-  "en": "haben + noun (a feeling) + bekommen = started to feel it",
-  "ru": "haben + существительное (чувство) + bekommen = стало (страшно)",
-  "pl": "haben + rzeczownik (uczucie) + bekommen = zrobiło się (straszno)",
-  "at": [
-   "8e4e4267"
-  ]
- },
- {
   "en": "Call your boss and explain why you won't come in today.",
   "ru": "Позвони начальнику и объясни, почему не придёшь сегодня.",
   "pl": "Zadzwoń do szefa i wyjaśnij, dlaczego dziś nie przyjdziesz.",
   "at": [
    "7c0cd062"
-  ]
- },
- {
-  "en": "haben im Präsens + illness + Partizip II von bekommen = got ill",
-  "ru": "haben im Präsens + болезнь + Partizip II von bekommen = заболела",
-  "pl": "haben im Präsens + choroba + Partizip II von bekommen = zachorowałam",
-  "at": [
-   "36d1e74c"
   ]
  },
  {
@@ -946,14 +585,6 @@
   ]
  },
  {
-  "en": "bekommen im Präsens + noun (a feeling) = start to feel",
-  "ru": "bekommen im Präsens + существительное (чувство) = начать чувствовать",
-  "pl": "bekommen im Präsens + rzeczownik (uczucie) = zacząć czuć",
-  "at": [
-   "753887b6"
-  ]
- },
- {
   "en": "A friend asks why you look so tired. The neighbours' new baby kept you awake.",
   "ru": "Друг спрашивает, почему у тебя такой уставший вид. Тебе не давал спать новорождённый ребёнок соседей.",
   "pl": "Przyjaciel pyta, czemu masz taką zmęczoną minę. Nie dawał ci spać noworodek sąsiadów.",
@@ -962,27 +593,11 @@
   ]
  },
  {
-  "en": "haben im Präsens + ein Baby + Partizip II von bekommen = had a baby",
-  "ru": "haben im Präsens + ein Baby + Partizip II von bekommen = родили ребёнка",
-  "pl": "haben im Präsens + ein Baby + Partizip II von bekommen = urodziło im się dziecko",
-  "at": [
-   "a47efe92"
-  ]
- },
- {
   "en": "You and your friend are late. Hurry her up.",
   "ru": "Вы с подругой опаздываете. Поторопи её.",
   "pl": "Ty i przyjaciółka spóźniacie się. Pospiesz ją.",
   "at": [
    "97678954"
-  ]
- },
- {
-  "en": "bekommen im Präsens + den Zug = catch the train",
-  "ru": "bekommen im Präsens + den Zug = успеть на поезд",
-  "pl": "bekommen im Präsens + den Zug = zdążyć na pociąg",
-  "at": [
-   "70d3605a"
   ]
  },
  {
@@ -1026,14 +641,6 @@
   ]
  },
  {
-  "en": "lassen im Präsens + person + infinitive = let, allow",
-  "ru": "lassen im Präsens + человек + Infinitiv = разрешать",
-  "pl": "lassen im Präsens + osoba + Infinitiv = pozwalać",
-  "at": [
-   "29c3ae61"
-  ]
- },
- {
   "en": "A colleague is panicking. Reassure him: the problem is easy to solve.",
   "ru": "Коллега паникует. Успокой его: проблема легко решается.",
   "pl": "Kolega z pracy panikuje. Uspokój go: problem da się łatwo rozwiązać.",
@@ -1055,14 +662,6 @@
   "pl": "Po dniu na plaży rozbolała cię głowa od słońca. Ponarzekaj.",
   "at": [
    "c9eb7e48"
-  ]
- },
- {
-  "en": "haben + pain / illness + bekommen = got it",
-  "ru": "haben + боль / болезнь + bekommen = получил(а)",
-  "pl": "haben + ból / choroba + bekommen = dostał(a)",
-  "at": [
-   "bec8b366"
   ]
  },
  {
@@ -1637,43 +1236,11 @@
   ]
  },
  {
-  "en": "modal verb + Partizip II + werden = Passiv with a modal verb: it has to be done",
-  "ru": "модальный глагол + Partizip II + werden = Passiv с модальным глаголом: это нужно сделать",
-  "pl": "czasownik modalny + Partizip II + werden = Passiv z czasownikiem modalnym: to trzeba zrobić",
-  "at": [
-   "014600a9"
-  ]
- },
- {
   "en": "left behind (forgot)",
   "ru": "оставила (забыла)",
   "pl": "zostawiłam (zapomniałam)",
   "at": [
    "b101470e"
-  ]
- },
- {
-  "en": "time in the past + haben im Präsens + thing + Partizip II + Partizip II von bekommen = I was given (as presents)",
-  "ru": "время в прошлом + haben im Präsens + вещь + Partizip II + Partizip II von bekommen = мне дарили",
-  "pl": "czas w przeszłości + haben im Präsens + rzecz + Partizip II + Partizip II von bekommen = dawano mi w prezencie",
-  "at": [
-   "c4e826e1"
-  ]
- },
- {
-  "en": "time in the past + haben im Präsens + something / someone + Partizip II von bekommen = got, received",
-  "ru": "время в прошлом + haben im Präsens + что / кого + Partizip II von bekommen = получила",
-  "pl": "czas w przeszłości + haben im Präsens + co / kogo + Partizip II von bekommen = dostała",
-  "at": [
-   "44dddc70"
-  ]
- },
- {
-  "en": "werden im Präsens + schon + infinitive = reassurance: surely it's not that bad",
-  "ru": "werden im Präsens + schon + Infinitiv = успокаиваю: наверняка всё не так страшно",
-  "pl": "werden im Präsens + schon + Infinitiv = uspokajam: na pewno nie jest tak źle",
-  "at": [
-   "fc17d3e1"
   ]
  },
  {

@@ -2,7 +2,7 @@
  "lang": "pl",
  "name": "Polski",
  "format_version": 1,
- "version": "79608156553c",
+ "version": "a56109259bc8",
  "source_commit": "cb3b6449b2b1c4ba35cd3c7f4e438d956b21943e",
  "exercise_files": {
   "partikeln__sentences": {
@@ -48,8 +48,8 @@
     "VV_HINTS"
    ],
    "de": "поле sentence записи с подставленным answer; VV_FORM_MEANINGS, VV_HINTS, VV_OTHER_WORDS — пусто",
-   "pairs": 208,
-   "done": 208
+   "pairs": 155,
+   "done": 155
   },
   "vielseitige_verben__forms_table": {
    "source": "deutsch-home/verbformen/vielseitige_verben/forms_table.js",
@@ -178,8 +178,8 @@
    "done": 292
   },
   "exercises/vielseitige_verben__sentences.json": {
-   "items": 208,
-   "done": 208
+   "items": 155,
+   "done": 155
   },
   "exercises/vielseitige_verben__forms_table.json": {
    "items": 77,

@@ -2,7 +2,7 @@
  "lang": "tr",
  "name": "Türkçe",
  "format_version": 1,
- "version": "accad0f4826f",
+ "version": "663bfa6fbb67",
  "source_commit": "dc73eb0623e4b3efa638752fb2ec583a55f492a2",
  "exercise_files": {
   "partikeln__sentences": {
@@ -48,8 +48,8 @@
     "VV_HINTS"
    ],
    "de": "поле sentence записи с подставленным answer; VV_FORM_MEANINGS, VV_HINTS, VV_OTHER_WORDS — пусто",
-   "pairs": 208,
-   "done": 208
+   "pairs": 155,
+   "done": 155
   },
   "vielseitige_verben__forms_table": {
    "source": "deutsch-home/verbformen/vielseitige_verben/forms_table.js",
@@ -178,8 +178,8 @@
    "done": 292
   },
   "exercises/vielseitige_verben__sentences.json": {
-   "items": 208,
-   "done": 208
+   "items": 155,
+   "done": 155
   },
   "exercises/vielseitige_verben__forms_table.json": {
    "items": 77,

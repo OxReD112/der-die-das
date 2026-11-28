@@ -1,13 +1,5 @@
 [
  {
-  "en": "haben im Präsens + Partizip II = Perfekt (most verbs; no movement, no change)",
-  "ru": "haben im Präsens + Partizip II = Perfekt (большинство глаголов: нет движения, нет изменения)",
-  "tr": "haben im Präsens + Partizip II = Perfekt (çoğu fiil: hareket yok, değişim yok)",
-  "at": [
-   "ee7f76bc"
-  ]
- },
- {
   "en": "werden = become",
   "ru": "werden = становиться",
   "tr": "werden = (bir şey) olmak",
@@ -48,27 +40,11 @@
   ]
  },
  {
-  "en": "lassen im Imperativ (ihr) + uns + infinitive = let's (to several people)",
-  "ru": "lassen im Imperativ (ihr) + uns + Infinitiv = давайте (нескольким)",
-  "tr": "lassen im Imperativ (ihr) + uns + Infinitiv = hadi …-elim / …-alım (birkaç kişiye)",
-  "at": [
-   "1ef7d0dc"
-  ]
- },
- {
   "en": "The kids got tired quickly on the way home. Tell their parents.",
   "ru": "По дороге домой дети быстро устали. Расскажи родителям.",
   "tr": "Dün dönüş yolunda çocuklar çabucak yoruldu. Anne babalarına anlat.",
   "at": [
    "e2221663"
-  ]
- },
- {
-  "en": "time in the past + werden im Präteritum + adjective = became, got",
-  "ru": "время в прошлом + werden im Präteritum + прилагательное = стали",
-  "tr": "geçmiş bir zaman + werden im Präteritum + sıfat = oldu, oldular",
-  "at": [
-   "d1d3ee7f"
   ]
  },
  {
@@ -80,27 +56,11 @@
   ]
  },
  {
-  "en": "a year in the past + werden im Präteritum + noun = became",
-  "ru": "год в прошлом + werden im Präteritum + существительное = стал",
-  "tr": "geçmiş bir yıl + werden im Präteritum + isim = oldu",
-  "at": [
-   "51072515"
-  ]
- },
- {
   "en": "She traded lecture halls for the staff room. Share the news.",
   "ru": "Сменила аудитории на учительскую. Поделись новостью.",
   "tr": "Amfileri öğretmenler odasıyla değiştirdi. Haberi paylaş.",
   "at": [
    "c7a8b522"
-  ]
- },
- {
-  "en": "sein im Präsens + Partizip II von werden, no second verb = became",
-  "ru": "sein im Präsens + Partizip II von werden, без второго глагола = стала",
-  "tr": "sein im Präsens + Partizip II von werden, ikinci fiil yok = oldu",
-  "at": [
-   "b5206a0c"
   ]
  },
  {
@@ -128,15 +88,6 @@
   ]
  },
  {
-  "en": "thing + sein im Präsens + Partizip II + worden = Passiv, it has been done",
-  "ru": "вещь + sein im Präsens + Partizip II + worden = Passiv, это уже сделали",
-  "tr": "nesne + sein im Präsens + Partizip II + worden = Passiv, bu yapıldı (iş bitti)",
-  "at": [
-   "16632861",
-   "eed502f1"
-  ]
- },
- {
   "en": "it was done",
   "ru": "это сделали",
   "tr": "bu yapıldı",
@@ -154,28 +105,11 @@
   ]
  },
  {
-  "en": "werden im Präsens + infinitive = future",
-  "ru": "werden im Präsens + Infinitiv = будущее",
-  "tr": "werden im Präsens + Infinitiv = gelecek zaman",
-  "at": [
-   "08c75846",
-   "551e936c"
-  ]
- },
- {
   "en": "Your friend is nervous before a job interview. Reassure her: it'll work out.",
   "ru": "Подруга нервничает перед собеседованием. Успокой её: всё получится.",
   "tr": "Arkadaşın iş görüşmesinden önce gergin. Onu rahatlat: her şey yolunda gidecek.",
   "at": [
    "00ec8e0f"
-  ]
- },
- {
-  "en": "werden im Präsens + schon + infinitive = a confident guess: it'll be fine",
-  "ru": "werden im Präsens + schon + Infinitiv = уверенное предположение: всё будет хорошо",
-  "tr": "werden im Präsens + schon + Infinitiv = emin bir tahmin: her şey iyi olacak",
-  "at": [
-   "c7b0ff33"
   ]
  },
  {
@@ -207,14 +141,6 @@
   ]
  },
  {
-  "en": "thing + werden im Präsens + Partizip II = Passiv, it's being done right now",
-  "ru": "вещь + werden im Präsens + Partizip II = Passiv, это делают прямо сейчас",
-  "tr": "nesne + werden im Präsens + Partizip II = Passiv, bu şu anda yapılıyor",
-  "at": [
-   "97a7ef13"
-  ]
- },
- {
   "en": "Say when the Berlin Wall was built.",
   "ru": "Скажи, когда построили Берлинскую стену.",
   "tr": "Berlin Duvarı'nın ne zaman inşa edildiğini söyle.",
@@ -223,27 +149,11 @@
   ]
  },
  {
-  "en": "time in the past + werden im Präteritum + Partizip II = Passiv, it was done",
-  "ru": "время в прошлом + werden im Präteritum + Partizip II = Passiv, это сделали",
-  "tr": "geçmiş bir zaman + werden im Präteritum + Partizip II = Passiv, bu yapıldı",
-  "at": [
-   "ba67d12e"
-  ]
- },
- {
   "en": "You're going away and leave the neighbour your key. Say the cat has to be fed every day.",
   "ru": "Ты уезжаешь и оставляешь соседке ключ. Скажи, что кошку нужно кормить каждый день.",
   "tr": "Bir yere gidiyorsun ve anahtarı komşuna bırakıyorsun. Kedinin her gün beslenmesi gerektiğini söyle.",
   "at": [
    "b967a9d9"
-  ]
- },
- {
-  "en": "modal verb + Partizip II + werden = Passiv with a modal verb: it has to be done",
-  "ru": "модальный глагол + Partizip II + werden = Passiv с модальным глаголом: это нужно сделать",
-  "tr": "modal fiil + Partizip II + werden = modal fiilli Passiv: bunun yapılması gerekiyor",
-  "at": [
-   "014600a9"
   ]
  },
  {
@@ -263,27 +173,11 @@
   ]
  },
  {
-  "en": "werden im Konjunktiv II + infinitive = would (not real: you can't come)",
-  "ru": "werden im Konjunktiv II + Infinitiv = бы (не на самом деле: ты не можешь пойти)",
-  "tr": "werden im Konjunktiv II + Infinitiv = -erdi / -ardı (gerçek değil: gelemiyorsun)",
-  "at": [
-   "06ddc099"
-  ]
- },
- {
   "en": "On the train, you're cold. Politely ask the person next to you to close the window.",
   "ru": "В электричке как в холодильнике. Вежливо попроси соседа закрыть окно.",
   "tr": "Trende hava buzdolabı gibi. Yanındaki kişiden kibarca pencereyi kapatmasını rica et.",
   "at": [
    "8a380642"
-  ]
- },
- {
-  "en": "werden im Konjunktiv II + infinitive = would (a polite request)",
-  "ru": "werden im Konjunktiv II + Infinitiv = бы (вежливая просьба)",
-  "tr": "werden im Konjunktiv II + Infinitiv = -erdi / -ardı (kibar bir rica)",
-  "at": [
-   "741d9fac"
   ]
  },
  {
@@ -295,27 +189,11 @@
   ]
  },
  {
-  "en": "werden im Konjunktiv II + infinitive = would (not real)",
-  "ru": "werden im Konjunktiv II + Infinitiv = бы (нереально)",
-  "tr": "werden im Konjunktiv II + Infinitiv = -erdi / -ardı (gerçek dışı)",
-  "at": [
-   "59523acd"
-  ]
- },
- {
   "en": "Exam tomorrow. Confidence is leaving the group chat.",
   "ru": "Экзамен завтра. Уверенность уже выходит из чата.",
   "tr": "Sınav yarın. Özgüven gruptan çıkmak üzere.",
   "at": [
    "4683722a"
-  ]
- },
- {
-  "en": "werden im Präsens + adjective = become, get",
-  "ru": "werden im Präsens + прилагательное = становиться",
-  "tr": "werden im Präsens + sıfat = (bir şey) olmak",
-  "at": [
-   "b5f38c14"
   ]
  },
  {
@@ -335,14 +213,6 @@
   ]
  },
  {
-  "en": "person + werden im Präsens + Partizip II = Passiv, it's done to us",
-  "ru": "человек + werden im Präsens + Partizip II = Passiv, это делают с нами",
-  "tr": "kişi + werden im Präsens + Partizip II = Passiv, bu bize yapılıyor",
-  "at": [
-   "83f9ac8b"
-  ]
- },
- {
   "en": "No rain expected. One less thing to carry.",
   "ru": "Дождя не обещают — одной вещью меньше в сумке.",
   "tr": "Yağmur beklenmiyor — taşınacak bir eşya eksildi.",
@@ -351,27 +221,11 @@
   ]
  },
  {
-  "en": "lassen im Präsens + thing + place, no second verb = leave",
-  "ru": "lassen im Präsens + вещь + место, без второго глагола = оставить",
-  "tr": "lassen im Präsens + nesne + yer, ikinci fiil yok = bırakmak",
-  "at": [
-   "4dcbe6ad"
-  ]
- },
- {
   "en": "Your friend is out all night. What about the dog?",
   "ru": "Подруга гуляет всю ночь. А собака?",
   "tr": "Arkadaşın bütün gece dışarıda. Peki ya köpek?",
   "at": [
    "12783dc3"
-  ]
- },
- {
-  "en": "haben im Präsens + Partizip II von lassen, no second verb = left",
-  "ru": "haben im Präsens + Partizip II von lassen, без второго глагола = оставила",
-  "tr": "haben im Präsens + Partizip II von lassen, ikinci fiil yok = bıraktın",
-  "at": [
-   "09ee4d5f"
   ]
  },
  {
@@ -418,15 +272,6 @@
   ]
  },
  {
-  "en": "person + haben im Präsens + thing + infinitive + lassen im Infinitiv = had it done",
-  "ru": "человек + haben im Präsens + вещь + Infinitiv + lassen im Infinitiv = поручила сделать",
-  "tr": "kişi + haben im Präsens + nesne + Infinitiv + lassen im Infinitiv = yaptırdım",
-  "at": [
-   "9c1a98bd",
-   "ada8d7d6"
-  ]
- },
- {
   "en": "had it done",
   "ru": "мне это сделали",
   "tr": "yaptırdım",
@@ -441,15 +286,6 @@
   "tr": "Arkadaşın kuaföre randevu aldı. Ona bunu sor.",
   "at": [
    "3f40be3b"
-  ]
- },
- {
-  "en": "person + lassen im Präsens + thing + infinitive = have someone do it",
-  "ru": "человек + lassen im Präsens + вещь + Infinitiv = поручить кому-то",
-  "tr": "kişi + lassen im Präsens + nesne + Infinitiv = birine yaptırmak",
-  "at": [
-   "50c36171",
-   "5ebe5017"
   ]
  },
  {
@@ -477,27 +313,11 @@
   ]
  },
  {
-  "en": "lassen im Imperativ + person + infinitive = let someone do it",
-  "ru": "lassen im Imperativ + кто-то + Infinitiv = дай кому-то сделать",
-  "tr": "lassen im Imperativ + kişi + Infinitiv = birinin bir şey yapmasına izin ver",
-  "at": [
-   "97c40f37"
-  ]
- },
- {
   "en": "Suggest to your friend that you go for a walk.",
   "ru": "Предложи подруге пойти погулять.",
   "tr": "Arkadaşına yürüyüşe çıkmayı öner.",
   "at": [
    "59736fcc"
-  ]
- },
- {
-  "en": "lassen im Imperativ (du) + uns + infinitive = let's (to one person)",
-  "ru": "lassen im Imperativ (du) + uns + Infinitiv = давай (одному)",
-  "tr": "lassen im Imperativ (du) + uns + Infinitiv = hadi …-elim / …-alım (bir kişiye)",
-  "at": [
-   "b0591692"
   ]
  },
  {
@@ -517,14 +337,6 @@
   ]
  },
  {
-  "en": "Lass das! = stop it (fixed phrase)",
-  "ru": "Lass das! = прекрати (устойчивое выражение)",
-  "tr": "Lass das! = kes şunu! (kalıp ifade)",
-  "at": [
-   "c65f935a"
-  ]
- },
- {
   "en": "Your friend's lamp is broken. Tell her it can be fixed.",
   "ru": "У подруги сломалась лампа. Скажи ей, что её можно починить.",
   "tr": "Arkadaşının lambası bozuldu. Ona lambanın tamir edilebileceğini söyle.",
@@ -533,28 +345,11 @@
   ]
  },
  {
-  "en": "thing + lassen im Präsens + sich + infinitive = can be done",
-  "ru": "вещь + lassen im Präsens + sich + Infinitiv = можно сделать",
-  "tr": "nesne + lassen im Präsens + sich + Infinitiv = yapılabilir",
-  "at": [
-   "7c13fb2d",
-   "805dc915"
-  ]
- },
- {
   "en": "Yesterday's train trip: you left your umbrella behind on the train.",
   "ru": "Вчерашняя поездка: ты забыла зонт в поезде и оставила его там.",
   "tr": "Dünkü tren yolculuğu: şemsiyeni trende unuttun ve orada bıraktın.",
   "at": [
    "ac994298"
-  ]
- },
- {
-  "en": "lassen im Präteritum + thing + zurück = left it behind",
-  "ru": "lassen im Präteritum + вещь + zurück = оставила (забыла)",
-  "tr": "lassen im Präteritum + nesne + zurück = bıraktım (unuttum)",
-  "at": [
-   "4a661716"
   ]
  },
  {
@@ -574,14 +369,6 @@
   ]
  },
  {
-  "en": "haben im Präsens + Partizip II von lassen, no second verb = left",
-  "ru": "haben im Präsens + Partizip II von lassen, без второго глагола = оставили",
-  "tr": "haben im Präsens + Partizip II von lassen, ikinci fiil yok = bıraktık",
-  "at": [
-   "07941e1e"
-  ]
- },
- {
   "en": "left",
   "ru": "оставили",
   "tr": "bıraktık",
@@ -595,14 +382,6 @@
   "tr": "Evdesin ama anahtarın çantanda yok.",
   "at": [
    "25b41800"
-  ]
- },
- {
-  "en": "haben im Präsens + liegen + lassen im Infinitiv = left (forgot) something",
-  "ru": "haben im Präsens + liegen + lassen im Infinitiv = забыла, оставила",
-  "tr": "haben im Präsens + liegen + lassen im Infinitiv = unuttum, bıraktım",
-  "at": [
-   "04621bde"
   ]
  },
  {
@@ -622,28 +401,11 @@
   ]
  },
  {
-  "en": "thing + sein im Präsens + Partizip II = already done, a state",
-  "ru": "вещь + sein im Präsens + Partizip II = уже сделано, состояние",
-  "tr": "nesne + sein im Präsens + Partizip II = çoktan yapılmış, bir durum",
-  "at": [
-   "1dcf04f6",
-   "3fbcdd76"
-  ]
- },
- {
   "en": "The exam's over. Your friend asks how it went.",
   "ru": "Экзамен позади. Друг спрашивает, как всё прошло.",
   "tr": "Sınav bitti. Arkadaşın nasıl geçtiğini soruyor.",
   "at": [
    "78a4daa1"
-  ]
- },
- {
-  "en": "time in the past + sein im Präteritum + zu + infinitive = could be done",
-  "ru": "время в прошлом + sein im Präteritum + zu + Infinitiv = можно было сделать",
-  "tr": "geçmiş bir zaman + sein im Präteritum + zu + Infinitiv = yapılabilirdi",
-  "at": [
-   "85d4ac71"
   ]
  },
  {
@@ -655,28 +417,11 @@
   ]
  },
  {
-  "en": "going from A to B → sein im Präsens + Partizip II = Perfekt",
-  "ru": "движение из А в Б → sein im Präsens + Partizip II = Perfekt",
-  "tr": "A'dan B'ye hareket → sein im Präsens + Partizip II = Perfekt",
-  "at": [
-   "1fcc242c",
-   "fe4d4298"
-  ]
- },
- {
   "en": "Yesterday's museum trip ended at a locked door.",
   "ru": "Вчера поход в музей закончился у закрытой двери.",
   "tr": "Dünkü müze gezisi kilitli bir kapının önünde bitti.",
   "at": [
    "0a886cb6"
-  ]
- },
- {
-  "en": "thing + sein im Präteritum + Partizip II = a state in the past",
-  "ru": "вещь + sein im Präteritum + Partizip II = состояние в прошлом",
-  "tr": "nesne + sein im Präteritum + Partizip II = geçmişteki bir durum",
-  "at": [
-   "bb684648"
   ]
  },
  {
@@ -704,27 +449,11 @@
   ]
  },
  {
-  "en": "thing + sein im Präsens + zu + infinitive = can be done",
-  "ru": "вещь + sein im Präsens + zu + Infinitiv = можно сделать",
-  "tr": "nesne + sein im Präsens + zu + Infinitiv = yapılabilir",
-  "at": [
-   "2f466b75"
-  ]
- },
- {
   "en": "When you got to the centre on Sunday, all the streets were already closed off.",
   "ru": "Когда вы в воскресенье приехали в центр, все улицы уже были перекрыты.",
   "tr": "Pazar günü merkeze vardığınızda bütün sokaklar çoktan kapatılmıştı.",
   "at": [
    "d211e6fe"
-  ]
- },
- {
-  "en": "time in the past + sein im Präteritum + Partizip II = a state in the past",
-  "ru": "время в прошлом + sein im Präteritum + Partizip II = состояние в прошлом",
-  "tr": "geçmiş bir zaman + sein im Präteritum + Partizip II = geçmişteki bir durum",
-  "at": [
-   "dcb9bad0"
   ]
  },
  {
@@ -736,28 +465,11 @@
   ]
  },
  {
-  "en": "haben im Präsens + Partizip II = Perfekt",
-  "ru": "haben im Präsens + Partizip II = Perfekt",
-  "tr": "haben im Präsens + Partizip II = Perfekt",
-  "at": [
-   "24fd9ff4"
-  ]
- },
- {
   "en": "Friends invite you to a bar tonight, but your to-do list has other plans. Say no.",
   "ru": "Друзья зовут тебя вечером в бар, а у тебя ещё куча дел. Откажись.",
   "tr": "Arkadaşların akşam seni bara çağırıyor, ama daha bir sürü işin var. Reddet.",
   "at": [
    "a01a4399"
-  ]
- },
- {
-  "en": "haben im Präsens + zu + infinitive = have to",
-  "ru": "haben im Präsens + zu + Infinitiv = нужно",
-  "tr": "haben im Präsens + zu + Infinitiv = gerekiyor",
-  "at": [
-   "16cf1c69",
-   "26d09b08"
   ]
  },
  {
@@ -769,27 +481,11 @@
   ]
  },
  {
-  "en": "time in the past + haben im Präteritum + zu + infinitive = had to",
-  "ru": "время в прошлом + haben im Präteritum + zu + Infinitiv = нужно было",
-  "tr": "geçmiş bir zaman + haben im Präteritum + zu + Infinitiv = gerekiyordu",
-  "at": [
-   "765611a3"
-  ]
- },
- {
   "en": "Your friend says the train leaves at 8. You check the timetable.",
   "ru": "Подруга говорит, что поезд в восемь. Ты сверяешься с расписанием.",
   "tr": "Arkadaşın trenin sekizde kalktığını söylüyor. Tarifeye bakıyorsun.",
   "at": [
    "67f59621"
-  ]
- },
- {
-  "en": "recht haben = to be right (fixed phrase)",
-  "ru": "recht haben = быть правым (устойчивое выражение)",
-  "tr": "recht haben = haklı olmak (kalıp ifade)",
-  "at": [
-   "2f40caf1"
   ]
  },
  {
@@ -809,14 +505,6 @@
   ]
  },
  {
-  "en": "es eilig haben = to be in a hurry (fixed phrase)",
-  "ru": "es eilig haben = торопиться (устойчивое выражение)",
-  "tr": "es eilig haben = acelesi olmak (kalıp ifade)",
-  "at": [
-   "f3652e1e"
-  ]
- },
- {
   "en": "be in a hurry",
   "ru": "спешить",
   "tr": "acelesi olmak",
@@ -833,27 +521,11 @@
   ]
  },
  {
-  "en": "haben im Präsens + Angst = already feel it, a state",
-  "ru": "haben im Präsens + Angst = уже чувствовать, состояние",
-  "tr": "haben im Präsens + Angst = zaten hissetmek, bir durum",
-  "at": [
-   "50de0840"
-  ]
- },
- {
   "en": "Grandma calls: “What are you cooking tonight?” Be honest.",
   "ru": "Бабушка звонит: «Что готовите на ужин?» Ответь честно.",
   "tr": "Büyükannen arıyor: “Akşama ne pişiriyorsunuz?” Dürüstçe cevap ver.",
   "at": [
    "1974c588"
-  ]
- },
- {
-  "en": "haben im Präsens + Lust = feel like doing it",
-  "ru": "haben im Präsens + Lust = хотеться",
-  "tr": "haben im Präsens + Lust = canı istemek",
-  "at": [
-   "d85d1da6"
   ]
  },
  {
@@ -873,14 +545,6 @@
   ]
  },
  {
-  "en": "haben im Präsens + thing + Partizip II von bekommen = got, received",
-  "ru": "haben im Präsens + вещь + Partizip II von bekommen = получила",
-  "tr": "haben im Präsens + nesne + Partizip II von bekommen = aldım",
-  "at": [
-   "f08be6c9"
-  ]
- },
- {
   "en": "got, received",
   "ru": "получила",
   "tr": "aldım",
@@ -894,23 +558,6 @@
   "tr": "Bir hafta önce internetten ayakkabı sipariş ettin. Mağazayı ara ve sor.",
   "at": [
    "1ffee9af"
-  ]
- },
- {
-  "en": "bekommen im Präsens + thing = get, receive",
-  "ru": "bekommen im Präsens + вещь = получать",
-  "tr": "bekommen im Präsens + nesne = almak",
-  "at": [
-   "91a7db53"
-  ]
- },
- {
-  "en": "person + haben im Präsens + thing + Partizip II + Partizip II von bekommen = given / sent to you",
-  "ru": "человек + haben im Präsens + вещь + Partizip II + Partizip II von bekommen = тебе подарили / прислали",
-  "tr": "kişi + haben im Präsens + nesne + Partizip II + Partizip II von bekommen = hediye edildi / gönderildi",
-  "at": [
-   "462aaf52",
-   "478e5e9f"
   ]
  },
  {
@@ -930,35 +577,11 @@
   ]
  },
  {
-  "en": "time in the past + haben im Präsens + thing + Partizip II + Partizip II von bekommen = I was given (as presents)",
-  "ru": "время в прошлом + haben im Präsens + вещь + Partizip II + Partizip II von bekommen = мне дарили",
-  "tr": "geçmiş bir zaman + haben im Präsens + nesne + Partizip II + Partizip II von bekommen = bana hediye edilirdi",
-  "at": [
-   "c4e826e1"
-  ]
- },
- {
-  "en": "haben + noun (a feeling) + bekommen = started to feel it",
-  "ru": "haben + существительное (чувство) + bekommen = стало (страшно)",
-  "tr": "haben + isim (bir duygu) + bekommen = (korku) hissetmeye başladım",
-  "at": [
-   "8e4e4267"
-  ]
- },
- {
   "en": "Call your boss and explain why you won't come in today.",
   "ru": "Позвони начальнику и объясни, почему не придёшь сегодня.",
   "tr": "Patronunu ara ve bugün neden gelemeyeceğini açıkla.",
   "at": [
    "7c0cd062"
-  ]
- },
- {
-  "en": "haben im Präsens + illness + Partizip II von bekommen = got ill",
-  "ru": "haben im Präsens + болезнь + Partizip II von bekommen = заболела",
-  "tr": "haben im Präsens + hastalık + Partizip II von bekommen = hastalandım",
-  "at": [
-   "36d1e74c"
   ]
  },
  {
@@ -970,27 +593,11 @@
   ]
  },
  {
-  "en": "bekommen im Präsens + noun (a feeling) = start to feel",
-  "ru": "bekommen im Präsens + существительное (чувство) = начать чувствовать",
-  "tr": "bekommen im Präsens + isim (bir duygu) = hissetmeye başlamak",
-  "at": [
-   "753887b6"
-  ]
- },
- {
   "en": "A friend asks why you look so tired. The neighbours' new baby kept you awake.",
   "ru": "Друг спрашивает, почему у тебя такой уставший вид. Тебе не давал спать новорождённый ребёнок соседей.",
   "tr": "Bir arkadaşın neden bu kadar yorgun göründüğünü soruyor. Komşuların yeni doğan bebeği seni uyutmadı.",
   "at": [
    "2dab27cc"
-  ]
- },
- {
-  "en": "haben im Präsens + ein Baby + Partizip II von bekommen = had a baby",
-  "ru": "haben im Präsens + ein Baby + Partizip II von bekommen = родили ребёнка",
-  "tr": "haben im Präsens + ein Baby + Partizip II von bekommen = bebekleri oldu",
-  "at": [
-   "a47efe92"
   ]
  },
  {
@@ -1002,27 +609,11 @@
   ]
  },
  {
-  "en": "bekommen im Präsens + den Zug = catch the train",
-  "ru": "bekommen im Präsens + den Zug = успеть на поезд",
-  "tr": "bekommen im Präsens + den Zug = trene yetişmek",
-  "at": [
-   "70d3605a"
-  ]
- },
- {
   "en": "Explain where your sister's dog came from: she got it for her birthday last year.",
   "ru": "Объясни, откуда у сестры собака: ей подарили её на день рождения в прошлом году.",
   "tr": "Kız kardeşinin köpeğinin nereden geldiğini açıkla: geçen yıl doğum gününde ona hediye edildi.",
   "at": [
    "0115561e"
-  ]
- },
- {
-  "en": "time in the past + haben im Präsens + something / someone + Partizip II von bekommen = got, received",
-  "ru": "время в прошлом + haben im Präsens + что / кого + Partizip II von bekommen = получила",
-  "tr": "geçmiş bir zaman + haben im Präsens + neyi / kimi + Partizip II von bekommen = aldı",
-  "at": [
-   "44dddc70"
   ]
  },
  {
@@ -1050,14 +641,6 @@
   ]
  },
  {
-  "en": "werden im Präsens + schon + infinitive = reassurance: surely it's not that bad",
-  "ru": "werden im Präsens + schon + Infinitiv = успокаиваю: наверняка всё не так страшно",
-  "tr": "werden im Präsens + schon + Infinitiv = rahatlatıyorum: eminim o kadar kötü değildir",
-  "at": [
-   "fc17d3e1"
-  ]
- },
- {
   "en": "surely not that bad (reassuring)",
   "ru": "наверняка не так страшно (успокаиваю)",
   "tr": "eminim o kadar kötü değildir (rahatlatıyorum)",
@@ -1071,14 +654,6 @@
   "tr": "On altı yaşındasın. Annenle babanın tatile yalnız gitmene izin vermediğinden şikâyet et.",
   "at": [
    "36ddfc31"
-  ]
- },
- {
-  "en": "lassen im Präsens + person + infinitive = let, allow",
-  "ru": "lassen im Präsens + человек + Infinitiv = разрешать",
-  "tr": "lassen im Präsens + kişi + Infinitiv = izin vermek",
-  "at": [
-   "29c3ae61"
   ]
  },
  {
@@ -1103,14 +678,6 @@
   "tr": "Plajda geçen bir günden sonra güneş yüzünden başın ağrıdı. Şikâyet et.",
   "at": [
    "c9eb7e48"
-  ]
- },
- {
-  "en": "haben + pain / illness + bekommen = got it",
-  "ru": "haben + боль / болезнь + bekommen = получил(а)",
-  "tr": "haben + ağrı / hastalık + bekommen = başım ağrımaya başladı",
-  "at": [
-   "bec8b366"
   ]
  },
  {
