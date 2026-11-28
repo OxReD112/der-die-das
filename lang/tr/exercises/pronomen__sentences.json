@@ -48,14 +48,6 @@
   ]
  },
  {
-  "en": "I'm giving you a present.",
-  "ru": "Я дам тебе подарок.",
-  "tr": "Sana bir hediye vereceğim.",
-  "at": [
-   "fe324a1f"
-  ]
- },
- {
   "en": "I'll show you the way.",
   "ru": "Я покажу тебе дорогу.",
   "tr": "Sana yolu göstereceğim.",
@@ -93,14 +85,6 @@
   "tr": "Bugün ona yardım ediyorum.",
   "at": [
    "925954f8"
-  ]
- },
- {
-  "en": "I'll pay for his coffee.",
-  "ru": "Я оплачу ему кофе.",
-  "tr": "Kahveyi ona ben ısmarlayacağım.",
-  "at": [
-   "4e1e63ab"
   ]
  },
  {
@@ -712,14 +696,6 @@
   ]
  },
  {
-  "en": "Are you going out to eat with your colleagues?",
-  "ru": "Вы идёте есть со своими коллегами?",
-  "tr": "İş arkadaşlarınızla yemeğe gidiyor musunuz?",
-  "at": [
-   "d988e3b5"
-  ]
- },
- {
   "en": "This is your daughter's bike.",
   "ru": "Это велосипед вашей дочери.",
   "tr": "Bu, kızınızın bisikleti.",
@@ -837,6 +813,30 @@
   "tr": "Bu, oğlunuzun odası.",
   "at": [
    "49ceba4e"
+  ]
+ },
+ {
+  "en": "I'm going to give you something.",
+  "ru": "Я тебе кое-что подарю.",
+  "tr": "Sana bir şey hediye edeceğim.",
+  "at": [
+   "98ccc4bb"
+  ]
+ },
+ {
+  "en": "I'll pay for the coffee for him.",
+  "ru": "Я оплачу ему кофе.",
+  "tr": "Kahveyi ona ben ısmarlayacağım.",
+  "at": [
+   "4e1e63ab"
+  ]
+ },
+ {
+  "en": "Are you going out to eat with your colleagues?",
+  "ru": "Вы идёте есть с вашими коллегами?",
+  "tr": "İş arkadaşlarınızla yemeğe gidiyor musunuz?",
+  "at": [
+   "d988e3b5"
   ]
  }
 ]

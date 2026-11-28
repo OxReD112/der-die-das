@@ -265,9 +265,9 @@
   "tr": "ne için, neyin karşılığında"
  },
  {
-  "en": "with / to whom",
-  "ru": "у кого, перед кем",
-  "tr": "kime (teşekkür); hangi işte (yardım)"
+  "en": "who you turn to; in what task",
+  "ru": "к кому обращаешься; в каком деле",
+  "tr": "kime başvurduğun; hangi işte"
  },
  {
   "en": "„from“ or „about“",
@@ -1070,24 +1070,24 @@
   "tr": "Kelime"
  },
  {
-  "en": "Add New Words",
-  "ru": "Куда добавить новые слова",
-  "tr": "Yeni Kelimeler Nereye Eklensin"
+  "en": "When to Learn These Words",
+  "ru": "Когда учить эти слова",
+  "tr": "Bu Kelimeler Ne Zaman Öğrenilsin"
  },
  {
-  "en": "At the End of the List",
-  "ru": "В конец списка",
-  "tr": "Listenin Sonuna"
+  "en": "Right Away",
+  "ru": "Сразу",
+  "tr": "Hemen"
  },
  {
-  "en": "As the Next New Words",
-  "ru": "Следующими новыми словами",
-  "tr": "Bir Sonraki Yeni Kelimeler Olarak"
+  "en": "Later, at the End of the List",
+  "ru": "Потом, в конце списка",
+  "tr": "Sonra, Listenin Sonunda"
  },
  {
-  "en": "Next new words: before the words you haven't started. Your current reviews stay unchanged.",
-  "ru": "Следующими новыми — перед словами, которые ты ещё не начинал. Текущие повторения не меняются.",
-  "tr": "Bir sonraki yeni kelimeler: henüz başlamadığın kelimelerden önce. Şu anki tekrarların değişmez."
+  "en": "Right away: they come with your next new words (+ 5). Your current reviews stay unchanged.",
+  "ru": "Сразу — слова придут со следующими новыми словами (+ 5). Текущие повторения не меняются.",
+  "tr": "Hemen: kelimeler bir sonraki yeni kelimelerle gelir (+ 5). Şu anki tekrarların değişmez."
  },
  {
   "en": "Create Collection with ",
@@ -1145,19 +1145,14 @@
   "tr": "Hiç kelime eklenmedi."
  },
  {
-  "en": "{0} words added",
+  "en": "{0} {0|word|words} added",
   "ru": "Добавлено: {1}",
   "tr": "{0} {0|kelime|kelime|kelime} eklendi"
  },
  {
-  "en": " as the next new words",
-  "ru": " — следующими новыми",
-  "tr": " — bir sonraki yeni kelimeler olarak"
- },
- {
-  "en": " {0} already in your collection.",
-  "ru": " Уже были в коллекции: {0}.",
-  "tr": " {0} {0|kelime|kelime|kelime} zaten koleksiyonundaydı."
+  "en": " Already in your collection: {0}.",
+  "ru": " Уже в коллекции: {0}.",
+  "tr": " Zaten koleksiyonunda olan: {0}."
  },
  {
   "en": "The words could not be saved. Your review is kept; please try again.",
@@ -1165,12 +1160,12 @@
   "tr": "Kelimeler kaydedilemedi. Seçimin saklandı; tekrar dene."
  },
  {
-  "en": "{0} already in your collection.",
+  "en": "{0} {0|word was|words were} already in your collection.",
   "ru": "{0} {0|слово уже было|слова уже были|слов уже были} в коллекции.",
   "tr": "{0} {0|kelime|kelime|kelime} zaten koleksiyonundaydı."
  },
  {
-  "en": "{0} without learning cards stay in Meine Wörter.",
+  "en": "{0} {0|word without a learning card stays|words without learning cards stay} in Meine Wörter.",
   "ru": "{0} {0|слово без карточки осталось|слова без карточек остались|слов без карточек остались} в Meine Wörter.",
   "tr": "Kartı olmayan {0} {0|kelime|kelime|kelime} Meine Wörter'de kalıyor."
  },

@@ -48,11 +48,11 @@
   ]
  },
  {
-  "en": "I'm giving you a present.",
-  "ru": "Я дам тебе подарок.",
-  "pl": "Dam ci prezent.",
+  "en": "I'm going to give you something.",
+  "ru": "Я тебе кое-что подарю.",
+  "pl": "Coś ci podaruję.",
   "at": [
-   "fe324a1f"
+   "98ccc4bb"
   ]
  },
  {
@@ -96,7 +96,7 @@
   ]
  },
  {
-  "en": "I'll pay for his coffee.",
+  "en": "I'll pay for the coffee for him.",
   "ru": "Я оплачу ему кофе.",
   "pl": "Postawię mu kawę.",
   "at": [
@@ -713,8 +713,8 @@
  },
  {
   "en": "Are you going out to eat with your colleagues?",
-  "ru": "Вы идёте есть со своими коллегами?",
-  "pl": "Idziecie coś zjeść ze swoimi kolegami?",
+  "ru": "Вы идёте есть с вашими коллегами?",
+  "pl": "Idziecie coś zjeść z waszymi kolegami?",
   "at": [
    "d988e3b5"
   ]

@@ -265,9 +265,9 @@
   "pl": "za co"
  },
  {
-  "en": "with / to whom",
-  "ru": "у кого, перед кем",
-  "pl": "u kogo; komu"
+  "en": "who you turn to; in what task",
+  "ru": "к кому обращаешься; в каком деле",
+  "pl": "do kogo się zwracasz; przy czym"
  },
  {
   "en": "„from“ or „about“",
@@ -1015,12 +1015,12 @@
   "pl": "dodano do Wortschatz, kolekcja „{1}”"
  },
  {
-  "en": "{0} already in your collection.",
+  "en": "{0} {0|word was|words were} already in your collection.",
   "ru": "{0} {0|слово уже было|слова уже были|слов уже были} в коллекции.",
   "pl": "{0} {0|słowo już było|słowa już były|słów już było} w kolekcji."
  },
  {
-  "en": "{0} without learning cards stay in Meine Wörter.",
+  "en": "{0} {0|word without a learning card stays|words without learning cards stay} in Meine Wörter.",
   "ru": "{0} {0|слово без карточки осталось|слова без карточек остались|слов без карточек остались} в Meine Wörter.",
   "pl": "{0} {0|słowo bez fiszki zostało|słowa bez fiszek zostały|słów bez fiszek zostało} w Meine Wörter."
  },
@@ -1075,24 +1075,24 @@
   "pl": "Słowo"
  },
  {
-  "en": "Add New Words",
-  "ru": "Куда добавить новые слова",
-  "pl": "Gdzie dodać nowe słowa"
+  "en": "When to Learn These Words",
+  "ru": "Когда учить эти слова",
+  "pl": "Kiedy uczyć się tych słów"
  },
  {
-  "en": "At the End of the List",
-  "ru": "В конец списка",
-  "pl": "Na koniec listy"
+  "en": "Later, at the End of the List",
+  "ru": "Потом, в конце списка",
+  "pl": "Później, na końcu listy"
  },
  {
-  "en": "As the Next New Words",
-  "ru": "Следующими новыми словами",
-  "pl": "Jako następne nowe słowa"
+  "en": "Right Away",
+  "ru": "Сразу",
+  "pl": "Od razu"
  },
  {
-  "en": "Next new words: before the words you haven't started. Your current reviews stay unchanged.",
-  "ru": "Следующими новыми — перед словами, которые ты ещё не начинал. Текущие повторения не меняются.",
-  "pl": "Jako następne nowe — przed słowami, których jeszcze nie zacząłeś. Bieżące powtórki się nie zmieniają."
+  "en": "Right away: they come with your next new words (+ 5). Your current reviews stay unchanged.",
+  "ru": "Сразу — слова придут со следующими новыми словами (+ 5). Текущие повторения не меняются.",
+  "pl": "Od razu — słowa pojawią się z następnymi nowymi słowami (+ 5). Bieżące powtórki się nie zmieniają."
  },
  {
   "en": "These words are already in your collection.",
@@ -1105,19 +1105,14 @@
   "pl": "Nie dodano słów."
  },
  {
-  "en": "{0} words added",
+  "en": "{0} {0|word|words} added",
   "ru": "Добавлено: {1}",
   "pl": "Dodano: {0} {0|słowo|słowa|słów}"
  },
  {
-  "en": " as the next new words",
-  "ru": " — следующими новыми",
-  "pl": " — jako następne nowe"
- },
- {
-  "en": " {0} already in your collection.",
-  "ru": " Уже были в коллекции: {0}.",
-  "pl": " Już w kolekcji: {0} {0|słowo|słowa|słów}."
+  "en": " Already in your collection: {0}.",
+  "ru": " Уже в коллекции: {0}.",
+  "pl": " Już w kolekcji: {0}."
  },
  {
   "en": "The words could not be saved. Your review is kept; please try again.",

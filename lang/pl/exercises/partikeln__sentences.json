@@ -96,38 +96,6 @@
   ]
  },
  {
-  "en": "She insists you didn't call. Contradict sharply.",
-  "ru": "Она настаивает, что ты не звонил. Возрази резко.",
-  "pl": "Upiera się, że nie dzwoniłeś. Zaprzecz ostro.",
-  "at": [
-   "c419bbb1"
-  ]
- },
- {
-  "en": "Tease your brother: so big, and scared!",
-  "ru": "Поддразни брата: большой, а боится!",
-  "pl": "Podrocz się z bratem: taki duży, a się boi!",
-  "at": [
-   "643ecc9a"
-  ]
- },
- {
-  "en": "She thinks it's required. Gently correct her.",
-  "ru": "Она думает, что так положено. Мягко поправь.",
-  "pl": "Ona myśli, że tak trzeba. Łagodnie ją popraw.",
-  "at": [
-   "5ecd3275"
-  ]
- },
- {
-  "en": "Turn your colleague down politely, leaving him a little hope.",
-  "ru": "Откажи коллеге вежливо, оставив ему маленькую надежду.",
-  "pl": "Odmów koledze uprzejmie, zostawiając mu odrobinę nadziei.",
-  "at": [
-   "b2f1b78c"
-  ]
- },
- {
   "en": "Don't tell anyone!",
   "ru": "Никому ничего не говори!",
   "pl": "Nikomu nic nie mów!",
@@ -857,22 +825,6 @@
   ]
  },
  {
-  "en": "Your friend is shy about coming in. Reassure him he's not intruding.",
-  "ru": "Друг стесняется зайти. Успокой его — всё в порядке, он не мешает.",
-  "pl": "Przyjaciel krępuje się wejść. Uspokój go — wszystko w porządku, nie przeszkadza.",
-  "at": [
-   "d77c0966"
-  ]
- },
- {
-  "en": "He's been dithering for a minute. Hurry him up.",
-  "ru": "Он мнётся уже минуту. Поторопи его.",
-  "pl": "Waha się już od minuty. Popędź go.",
-  "at": [
-   "303ff36e"
-  ]
- },
- {
   "en": "Call me!",
   "ru": "Позвони мне!",
   "pl": "Zadzwoń do mnie!",
@@ -1033,22 +985,6 @@
   ]
  },
  {
-  "en": "Your friend is leaving. Tell her she can call any time — you'll be glad.",
-  "ru": "Подруга уезжает. Скажи, что она может звонить в любое время — ты будешь рад.",
-  "pl": "Przyjaciółka wyjeżdża. Powiedz, że może dzwonić o każdej porze — będzie ci miło.",
-  "at": [
-   "2b1e379d"
-  ]
- },
- {
-  "en": "You're worried. Tell her firmly she must not forget to call.",
-  "ru": "Ты переживаешь. Строго скажи, чтобы она непременно позвонила.",
-  "pl": "Martwisz się. Powiedz stanowczo, żeby koniecznie zadzwoniła.",
-  "at": [
-   "d36ae80d"
-  ]
- },
- {
   "en": "Give me the salt!",
   "ru": "Дай мне соль!",
   "pl": "Podaj mi sól!",
@@ -1158,22 +1094,6 @@
   "pl": "„Po prostu podaj sól” — dziwne, nie ma się tu nad czym zastanawiać. einfach pasuje, gdy ktoś się waha: Nimm dir einfach!",
   "at": [
    "bee0237f"
-  ]
- },
- {
-  "en": "An ordinary request at the table, light and polite.",
-  "ru": "Обычная просьба за столом, вежливо и легко.",
-  "pl": "Zwykła prośba przy stole, uprzejmie i lekko.",
-  "at": [
-   "96fb65c2"
-  ]
- },
- {
-  "en": "You've asked twice already. Show impatience.",
-  "ru": "Ты уже дважды просил. Покажи нетерпение.",
-  "pl": "Prosiłeś już dwa razy. Okaż zniecierpliwienie.",
-  "at": [
-   "336e740a"
   ]
  },
  {
@@ -1313,22 +1233,6 @@
   ]
  },
  {
-  "en": "The guest is shy. Make clear it's fine to help himself.",
-  "ru": "Гость стесняется. Дай понять, что можно смело брать.",
-  "pl": "Gość się krępuje. Daj mu do zrozumienia, że może śmiało brać.",
-  "at": [
-   "7f6bf1b6"
-  ]
- },
- {
-  "en": "He's said no twice but clearly wants it. Talk him round.",
-  "ru": "Он отказывается уже второй раз, но явно хочет. Переубеди.",
-  "pl": "Odmawia już drugi raz, ale widać, że ma ochotę. Przekonaj go.",
-  "at": [
-   "5ea16a87"
-  ]
- },
- {
   "en": "Listen!",
   "ru": "Слушай!",
   "pl": "Słuchaj!",
@@ -1361,9 +1265,9 @@
   ]
  },
  {
-  "en": "mal grabs attention: 'listen a sec' before something important.",
-  "ru": "mal привлекает внимание: «послушай-ка» перед важным.",
-  "pl": "mal przyciąga uwagę: „posłuchaj no” przed czymś ważnym.",
+  "en": "mal makes the request light and casual: 'listen a sec' — I want to read you something.",
+  "ru": "mal делает просьбу лёгкой, будничной: «послушай-ка» — хочу тебе кое-что прочитать.",
+  "pl": "mal sprawia, że prośba jest lekka i codzienna: „posłuchaj no” — chcę ci coś przeczytać.",
   "at": [
    "35880586"
   ]
@@ -1454,22 +1358,6 @@
   "pl": "Akcentowane DOCH — wbrew jego „nie chcę tego słuchać”: a ty jednak posłuchaj!",
   "at": [
    "a3fb95c4"
-  ]
- },
- {
-  "en": "Your brother interrupts again. Reproach him — he should listen.",
-  "ru": "Брат опять перебивает. Упрекни его — пусть послушает.",
-  "pl": "Brat znowu przerywa. Zrób mu wyrzut — niech posłucha.",
-  "at": [
-   "6401c83e"
-  ]
- },
- {
-  "en": "You want to say something important. Get his attention in a friendly way.",
-  "ru": "Ты хочешь сказать что-то важное. Привлеки внимание дружелюбно.",
-  "pl": "Chcesz powiedzieć coś ważnego. Życzliwie zwróć na siebie jego uwagę.",
-  "at": [
-   "4fd963c0"
   ]
  },
  {
@@ -1609,22 +1497,6 @@
   ]
  },
  {
-  "en": "Your colleague stands awkwardly. Invite him to sit, warmly and politely.",
-  "ru": "Коллега неловко стоит. Пригласи его сесть тепло и вежливо.",
-  "pl": "Kolega z pracy niezręcznie stoi. Zaproś go, żeby usiadł, ciepło i uprzejmie.",
-  "at": [
-   "8badfd7b"
-  ]
- },
- {
-  "en": "He said 'I'll stand'. Insist.",
-  "ru": "Он сказал «я постою». Настаивай.",
-  "pl": "Powiedział „postoję”. Nalegaj.",
-  "at": [
-   "31ed531f"
-  ]
- },
- {
   "en": "Don't worry!",
   "ru": "Не волнуйся!",
   "pl": "Nie martw się!",
@@ -1742,22 +1614,6 @@
   "pl": "einfach: przestań o tym myśleć i tyle.",
   "at": [
    "de1547bb"
-  ]
- },
- {
-  "en": "Your friend is nervous before the exam. Reassure her it'll be fine.",
-  "ru": "Подруга нервничает перед экзаменом. Успокой её: всё будет хорошо.",
-  "pl": "Przyjaciółka denerwuje się przed egzaminem. Uspokój ją: wszystko będzie dobrze.",
-  "at": [
-   "b9fbbc9b"
-  ]
- },
- {
-  "en": "Say it casually, like a friend: don't sweat it.",
-  "ru": "Скажи небрежно, по-дружески: не парься.",
-  "pl": "Powiedz na luzie, po przyjacielsku: nie stresuj się.",
-  "at": [
-   "264a95a1"
   ]
  },
  {
@@ -1911,22 +1767,6 @@
   ]
  },
  {
-  "en": "Your son always forgets his key. Warn him sternly.",
-  "ru": "Сын вечно забывает ключ. Строго предупреди: иначе не попадёт домой.",
-  "pl": "Syn ciągle zapomina klucza. Surowo go ostrzeż: inaczej nie wejdzie do domu.",
-  "at": [
-   "f089345c"
-  ]
- },
- {
-  "en": "Remind him with a slight reproach — he always forgets it.",
-  "ru": "Напомни с лёгким упрёком — он ведь всегда его забывает.",
-  "pl": "Przypomnij z lekkim wyrzutem — przecież zawsze go zapomina.",
-  "at": [
-   "cf634684"
-  ]
- },
- {
   "en": "Don't touch the stove!",
   "ru": "Не трогай плиту!",
   "pl": "Nie dotykaj kuchenki!",
@@ -2047,22 +1887,6 @@
   ]
  },
  {
-  "en": "The stove is hot and the child reaches for it. Warn sharply.",
-  "ru": "Плита горячая, ребёнок тянется. Резко предупреди.",
-  "pl": "Kuchenka jest gorąca, dziecko po nią sięga. Ostro ostrzeż.",
-  "at": [
-   "1b0910d3"
-  ]
- },
- {
-  "en": "Say it with caring anxiety — anything but that!",
-  "ru": "Скажи заботливо, с тревогой — только не это!",
-  "pl": "Powiedz troskliwie, z niepokojem — tylko nie to!",
-  "at": [
-   "9ba418b6"
-  ]
- },
- {
   "en": "Come in!",
   "ru": "Входите!",
   "pl": "Proszę wejść!",
@@ -2180,22 +2004,6 @@
   "pl": "Akcentowane DOCH — wbrew jej „ja na chwilkę, postoję tu”: proszę jednak wejść.",
   "at": [
    "1faefdee"
-  ]
- },
- {
-  "en": "Your neighbour hesitates at the door. Politely reassure her.",
-  "ru": "Соседка робко стоит у двери. Вежливо успокой — она не мешает.",
-  "pl": "Sąsiadka nieśmiało stoi w drzwiach. Uprzejmie ją uspokój — nie przeszkadza.",
-  "at": [
-   "8379e54b"
-  ]
- },
- {
-  "en": "She says: 'No, no, I'll stay out here.' Contradict her and insist she comes in.",
-  "ru": "Она говорит: «Нет-нет, я постою снаружи». Возрази и настаивай, чтобы всё-таки вошла.",
-  "pl": "Mówi: „Nie, nie, postoję na zewnątrz”. Zaprotestuj i nalegaj, żeby jednak weszła.",
-  "at": [
-   "0c6d0c38"
   ]
  },
  {
@@ -2327,22 +2135,6 @@
   ]
  },
  {
-  "en": "The kids complain they're cold. Shrug: well, close it then, what's the problem?",
-  "ru": "Дети жалуются, что им холодно. Пожми плечами: ну так закройте, в чём проблема.",
-  "pl": "Dzieci skarżą się, że im zimno. Wzrusz ramionami: no to zamknijcie, w czym problem.",
-  "at": [
-   "63775194"
-  ]
- },
- {
-  "en": "A simple everyday request, no irritation.",
-  "ru": "Простая будничная просьба, без раздражения.",
-  "pl": "Zwykła codzienna prośba, bez irytacji.",
-  "at": [
-   "238dcb05"
-  ]
- },
- {
   "en": "Ask your dad!",
   "ru": "Спроси папу!",
   "pl": "Zapytaj tatę!",
@@ -2468,22 +2260,6 @@
   "pl": "einfach: rozwiązanie jest proste — zapytaj kogoś, kto wie.",
   "at": [
    "13c6dd82"
-  ]
- },
- {
-  "en": "You don't know. Shrug: nothing to be done, ask Dad.",
-  "ru": "Ты не знаешь ответа. Пожми плечами: что поделаешь, спроси папу.",
-  "pl": "Nie znasz odpowiedzi. Wzrusz ramionami: trudno, zapytaj tatę.",
-  "at": [
-   "de7d7412"
-  ]
- },
- {
-  "en": "Suggest it in a friendly way, as a good idea.",
-  "ru": "Предложи по-дружески, как хорошую идею.",
-  "pl": "Zaproponuj to po przyjacielsku, jako dobry pomysł.",
-  "at": [
-   "e45da9b5"
   ]
  },
  {
@@ -2623,22 +2399,6 @@
   ]
  },
  {
-  "en": "The baby is finally asleep. Whisper a stern threat to your brother.",
-  "ru": "Ребёнок наконец уснул. Шёпотом, но очень строго пригрози брату.",
-  "pl": "Dziecko wreszcie zasnęło. Szeptem, ale bardzo surowo postrasz brata.",
-  "at": [
-   "ec69e752"
-  ]
- },
- {
-  "en": "Reproach your brother: he can see the baby's asleep.",
-  "ru": "Упрекни брата: он же видит, что ребёнок спит.",
-  "pl": "Zrób bratu wyrzut: przecież widzi, że dziecko śpi.",
-  "at": [
-   "14044926"
-  ]
- },
- {
   "en": "Try the soup!",
   "ru": "Попробуй суп!",
   "pl": "Spróbuj zupy!",
@@ -2772,22 +2532,6 @@
   "pl": "Akcentowane DOCH — wbrew „nie lubię zupy”: i tak spróbuj.",
   "at": [
    "7bf1e31d"
-  ]
- },
- {
-  "en": "Your friend wrinkles his nose. Talk him round.",
-  "ru": "Друг морщится и не хочет пробовать. Переубеди его.",
-  "pl": "Przyjaciel się krzywi i nie chce spróbować. Przekonaj go.",
-  "at": [
-   "96f14d7f"
-  ]
- },
- {
-  "en": "An ordinary offer to taste.",
-  "ru": "Будничное предложение попробовать.",
-  "pl": "Codzienna propozycja, żeby spróbować.",
-  "at": [
-   "a1e8d128"
   ]
  },
  {
@@ -2935,22 +2679,6 @@
   ]
  },
  {
-  "en": "Your friends are always late. Warn them: the train won't wait.",
-  "ru": "Друзья всегда опаздывают. Предупреди: поезд ждать не будет.",
-  "pl": "Przyjaciele zawsze się spóźniają. Ostrzeż ich: pociąg nie będzie czekał.",
-  "at": [
-   "145f1e59"
-  ]
- },
- {
-  "en": "Wish them a good trip and add one important condition.",
-  "ru": "Пожелай хорошей поездки и добавь важное условие.",
-  "pl": "Życz im udanej podróży i dodaj ważny warunek.",
-  "at": [
-   "d1182f8b"
-  ]
- },
- {
   "en": "Wait a sec!",
   "ru": "Подожди секунду!",
   "pl": "Poczekaj chwilę!",
@@ -3079,22 +2807,6 @@
   ]
  },
  {
-  "en": "Your friend is at the door. Ask him to wait, casually.",
-  "ru": "Друг уже у двери. Попроси подождать, по-будничному.",
-  "pl": "Przyjaciel jest już przy drzwiach. Poproś, żeby poczekał, zwyczajnie.",
-  "at": [
-   "9e5de20e"
-  ]
- },
- {
-  "en": "He says 'I'm off'. Insist.",
-  "ru": "Он говорит «я пошёл». Настаивай.",
-  "pl": "Mówi „to ja idę”. Nalegaj.",
-  "at": [
-   "78e6b46b"
-  ]
- },
- {
   "en": "Say something!",
   "ru": "Скажи что-нибудь!",
   "pl": "Powiedz coś!",
@@ -3215,27 +2927,11 @@
   ]
  },
  {
-  "en": "Stressed DOCH against 'I've nothing to say': say something anyway.",
-  "ru": "Ударное DOCH — против «мне нечего сказать»: всё-таки скажи.",
-  "pl": "Akcentowane DOCH — wbrew „nie mam nic do powiedzenia”: powiedz jednak.",
+  "en": "Stressed DOCH pushes back against his 'I'm not saying anything more today': say something anyway.",
+  "ru": "Ударное DOCH — против его «я сегодня больше ничего не скажу»: всё-таки скажи что-нибудь.",
+  "pl": "Akcentowane DOCH — wbrew jego „dziś już nic nie powiem”: powiedz jednak coś.",
   "at": [
    "c9e5aa51"
-  ]
- },
- {
-  "en": "Your friend has been silent for ten minutes. Show impatience.",
-  "ru": "Друг молчит уже десять минут. Покажи нетерпение.",
-  "pl": "Przyjaciel milczy już dziesięć minut. Okaż zniecierpliwienie.",
-  "at": [
-   "d224959a"
-  ]
- },
- {
-  "en": "Let him know he can safely voice criticism.",
-  "ru": "Дай понять, что он может спокойно высказать критику.",
-  "pl": "Daj mu do zrozumienia, że może spokojnie powiedzieć, co mu się nie podoba.",
-  "at": [
-   "1d837512"
   ]
  },
  {
@@ -3372,22 +3068,6 @@
   "pl": "Akcentowane JA — najsurowsze ostrzeżenie: nawet nie myśl, żeby się do mnie przyczepiać!",
   "at": [
    "31e50765"
-  ]
- },
- {
-  "en": "Your brother bothers you for the fifth time. Show impatience.",
-  "ru": "Брат мешает в пятый раз. Покажи нетерпение.",
-  "pl": "Brat przeszkadza już piąty raz. Okaż zniecierpliwienie.",
-  "at": [
-   "db09325b"
-  ]
- },
- {
-  "en": "Threaten: if he doesn't stop, he'll be sorry.",
-  "ru": "Пригрози: если не отстанет — пожалеет.",
-  "pl": "Postrasz go: jak się nie odczepi — pożałuje.",
-  "at": [
-   "8b2a70a8"
   ]
  },
  {
@@ -3532,22 +3212,6 @@
   ]
  },
  {
-  "en": "Warn your sister sternly: it's a big secret.",
-  "ru": "Строго предупреди сестру: это большая тайна.",
-  "pl": "Surowo ostrzeż siostrę: to wielka tajemnica.",
-  "at": [
-   "dbd5be75"
-  ]
- },
- {
-  "en": "You've told her everything and add at the end: but it's a secret.",
-  "ru": "Ты всё рассказал и в конце напоминаешь: но это секрет.",
-  "pl": "Wszystko opowiedziałeś i na koniec przypominasz: ale to tajemnica.",
-  "at": [
-   "852c28f3"
-  ]
- },
- {
   "en": "Finish it!",
   "ru": "Доедай!",
   "pl": "Dojedz!",
@@ -3684,22 +3348,6 @@
   ]
  },
  {
-  "en": "The guest is shy about finishing. Make clear it's fine.",
-  "ru": "Гость стесняется доесть. Дай понять, что можно.",
-  "pl": "Gość krępuje się dojeść. Daj do zrozumienia, że może.",
-  "at": [
-   "bee3e66d"
-  ]
- },
- {
-  "en": "He keeps saying no but clearly wants to. Talk him round.",
-  "ru": "Он всё отнекивается, но явно хочет. Переубеди.",
-  "pl": "Ciągle się wymawia, ale widać, że ma ochotę. Przekonaj go.",
-  "at": [
-   "d414b9db"
-  ]
- },
- {
   "en": "Go over to him!",
   "ru": "Подойди к нему!",
   "pl": "Podejdź do niego!",
@@ -3825,22 +3473,6 @@
   "pl": "einfach: nie zastanawiaj się za dużo — po prostu podejdź.",
   "at": [
    "f1aa635e"
-  ]
- },
- {
-  "en": "Your child is scared. Reassure him: the dog is friendly.",
-  "ru": "Ребёнок боится. Успокой: собака добрая.",
-  "pl": "Dziecko się boi. Uspokój je: pies jest łagodny.",
-  "at": [
-   "3fcb97bf"
-  ]
- },
- {
-  "en": "He's been standing there for five minutes. Spur him on, a bit impatiently.",
-  "ru": "Он стоит уже пять минут. Подбодри с лёгким нетерпением.",
-  "pl": "Stoi już pięć minut. Dodaj mu otuchy z lekkim zniecierpliwieniem.",
-  "at": [
-   "e3a48335"
   ]
  },
  {
@@ -3988,22 +3620,6 @@
   ]
  },
  {
-  "en": "Warn your friend sternly: wake the parents and there'll be trouble.",
-  "ru": "Строго предупреди друга: разбудит родителей — будет беда.",
-  "pl": "Surowo ostrzeż przyjaciela: jak obudzi rodziców, będą kłopoty.",
-  "at": [
-   "d58957f5"
-  ]
- },
- {
-  "en": "He's already rattling his keys. Urge him to be quiet, with a nudge.",
-  "ru": "Он уже гремит ключами. Призови к тишине с упрёком.",
-  "pl": "Już dzwoni kluczami. Upomnij go z wyrzutem, żeby był cicho.",
-  "at": [
-   "3400f1fd"
-  ]
- },
- {
   "en": "Stay seated!",
   "ru": "Сиди!",
   "pl": "Siedź!",
@@ -4145,22 +3761,6 @@
   "pl": "Akcentowane JA — surowy nakaz, np. do dziecka w autobusie; do gościa — tylko żartem.",
   "at": [
    "e7d07317"
-  ]
- },
- {
-  "en": "The guest jumps up anyway. Mock-stern: don't you dare get up!",
-  "ru": "Гость всё-таки вскакивает. Шутливо-строго: не вздумай вставать!",
-  "pl": "Gość jednak zrywa się z miejsca. Półżartem, półserio: ani mi się waż wstawać!",
-  "at": [
-   "03c0e91a"
-  ]
- },
- {
-  "en": "Your guest wants to help. Politely say there's no need.",
-  "ru": "Гость хочет помочь. Вежливо скажи, что не нужно.",
-  "pl": "Gość chce pomóc. Uprzejmie powiedz, że nie trzeba.",
-  "at": [
-   "5b97957b"
   ]
  },
  {
@@ -4316,22 +3916,6 @@
   ]
  },
  {
-  "en": "Firmly tell your daughter: you must text!",
-  "ru": "Строго скажи дочери: обязательно напиши!",
-  "pl": "Powiedz córce surowo: koniecznie napisz!",
-  "at": [
-   "9e0d7b12"
-  ]
- },
- {
-  "en": "Add a reminder as you say goodbye.",
-  "ru": "На прощание добавь напоминание.",
-  "pl": "Na pożegnanie dodaj przypomnienie.",
-  "at": [
-   "1a794cb9"
-  ]
- },
- {
   "en": "Do drive carefully!",
   "ru": "Да езжай ты осторожно!",
   "pl": "No jedźże ostrożnie!",
@@ -4457,22 +4041,6 @@
   "pl": "Akcentowane JA — najbardziej stanowcze: koniecznie ostrożnie!",
   "at": [
    "13e42291"
-  ]
- },
- {
-  "en": "There's snow on the roads. Warn your husband firmly.",
-  "ru": "На дорогах снег. Строго предупреди мужа.",
-  "pl": "Na drogach jest śnieg. Surowo ostrzeż męża.",
-  "at": [
-   "4be3b8ba"
-  ]
- },
- {
-  "en": "He always speeds. Ask with a light reproach.",
-  "ru": "Он всегда гонит. Попроси с лёгким упрёком.",
-  "pl": "Zawsze pędzi. Poproś z lekkim wyrzutem.",
-  "at": [
-   "59188c92"
   ]
  },
  {
@@ -4931,22 +4499,6 @@
   ]
  },
  {
-  "en": "Your friend looks sad. Ask calmly and warmly what's wrong.",
-  "ru": "Подруга грустит. Спокойно и тепло спроси, что случилось.",
-  "pl": "Przyjaciółka jest smutna. Spokojnie i ciepło zapytaj, co się stało.",
-  "at": [
-   "f083485b"
-  ]
- },
- {
-  "en": "You've gone through every option and she says no to each. Press her.",
-  "ru": "Ты перебрал все варианты, она на всё отвечает «нет». Надави на неё.",
-  "pl": "Sprawdziłeś po kolei wszystkie możliwości, a ona na wszystko odpowiada „nie”. Przyciśnij ją.",
-  "at": [
-   "f7213d1b"
-  ]
- },
- {
   "en": "Where's my phone?",
   "ru": "Где мой телефон?",
   "pl": "Gdzie jest mój telefon?",
@@ -5059,22 +4611,6 @@
   ]
  },
  {
-  "en": "You've searched everywhere and the phone is nowhere. Sound desperate.",
-  "ru": "Ты всё перерыл, телефона нигде нет. Вырази отчаяние.",
-  "pl": "Przekopałeś wszystko, telefonu nigdzie nie ma. Wyraź rozpacz.",
-  "at": [
-   "e0a1b916"
-  ]
- },
- {
-  "en": "You're told: 'Not on the table, not in your bag.' Press: so where then?",
-  "ru": "Тебе говорят: «На столе нет, в сумке тоже». Надави: где же тогда?",
-  "pl": "Mówią ci: „Na stole nie ma, w torbie też nie”. Przyciśnij ich: no to gdzie?",
-  "at": [
-   "b06080c7"
-  ]
- },
- {
   "en": "What time is it?",
   "ru": "Сколько времени?",
   "pl": "Która godzina?",
@@ -5168,22 +4704,6 @@
   "pl": "„Wie spät ist es etwa?” — normalne zdanie, ale etwa znaczy „około” („która mniej więcej godzina?”), to nie partykuła.",
   "at": [
    "13d7e7d4"
-  ]
- },
- {
-  "en": "Mid-conversation you suddenly wonder about the time.",
-  "ru": "Посреди разговора вдруг спохватился о времени.",
-  "pl": "W środku rozmowy nagle przypominasz sobie o godzinie.",
-  "at": [
-   "e125f7b7"
-  ]
- },
- {
-  "en": "Nobody has a watch — ask your friends to estimate the time.",
-  "ru": "Ни у кого нет часов — попроси друзей прикинуть время.",
-  "pl": "Nikt nie ma zegarka — poproś przyjaciół, żeby oszacowali godzinę.",
-  "at": [
-   "bc2cf3c1"
   ]
  },
  {
@@ -5307,22 +4827,6 @@
   ]
  },
  {
-  "en": "The kids have rejected everything; you're at your wits' end.",
-  "ru": "Дети всё отвергли, ты в отчаянии и не знаешь, что готовить.",
-  "pl": "Dzieci wszystko odrzuciły, jesteś w rozpaczy i nie wiesz, co ugotować.",
-  "at": [
-   "505597f6"
-  ]
- },
- {
-  "en": "You sigh: there's no real choice, it'll be pasta again.",
-  "ru": "Вздыхаешь: выбора всё равно нет, опять будут макароны.",
-  "pl": "Wzdychasz: i tak nie ma wyboru, znowu będzie makaron.",
-  "at": [
-   "4a23702f"
-  ]
- },
- {
   "en": "Who said that?",
   "ru": "Кто это сказал?",
   "pl": "Kto to powiedział?",
@@ -5443,22 +4947,6 @@
   ]
  },
  {
-  "en": "You're surprised by the rumour — ask with interest where it came from.",
-  "ru": "Ты удивлён слухом — спроси с интересом, откуда он.",
-  "pl": "Dziwi cię plotka — zapytaj z zainteresowaniem, skąd się wzięła.",
-  "at": [
-   "5638dade"
-  ]
- },
- {
-  "en": "You know perfectly well who the gossip is. Ask ironically.",
-  "ru": "Ты отлично знаешь, кто болтун. Спроси с иронией.",
-  "pl": "Świetnie wiesz, kto jest plotkarzem. Zapytaj z ironią.",
-  "at": [
-   "326524b9"
-  ]
- },
- {
   "en": "Who has time for that?",
   "ru": "У кого есть на это время?",
   "pl": "Kto ma na to czas?",
@@ -5536,14 +5024,6 @@
   "pl": "Jak bloß: możliwe jako zdumione wykrzyknienie, ale na retoryczne „nikt” mówi się schon.",
   "at": [
    "8223f44c"
-  ]
- },
- {
-  "en": "Mum suggests baking bread daily. Make clear nobody has time for that.",
-  "ru": "Мама предлагает печь хлеб каждый день. Дай понять, что времени на это нет ни у кого.",
-  "pl": "Mama proponuje codziennie piec chleb. Daj do zrozumienia, że nikt nie ma na to czasu.",
-  "at": [
-   "d7c8d068"
   ]
  },
  {
@@ -5667,22 +5147,6 @@
   ]
  },
  {
-  "en": "Gently, without reproach, nudge your friend towards calling his sister.",
-  "ru": "Мягко, без упрёка подтолкни друга к мысли позвонить сестре.",
-  "pl": "Łagodnie, bez wyrzutu podsuń przyjacielowi myśl, żeby zadzwonił do siostry.",
-  "at": [
-   "2d246a96"
-  ]
- },
- {
-  "en": "He's been complaining for months and never calls. You're exasperated.",
-  "ru": "Он месяцами жалуется и не звонит. Ты уже раздражён.",
-  "pl": "Narzeka od miesięcy i nie dzwoni. Jesteś już zirytowany.",
-  "at": [
-   "3abc1506"
-  ]
- },
- {
   "en": "What was your name?",
   "ru": "Как ваша фамилия?",
   "pl": "Jak się Pan nazywa?",
@@ -5779,14 +5243,6 @@
   ]
  },
  {
-  "en": "A customer introduced himself but you forgot the name. Ask again politely.",
-  "ru": "Клиент представился, но ты забыл имя. Вежливо переспроси.",
-  "pl": "Klient się przedstawił, ale zapomniałeś nazwiska. Uprzejmie zapytaj jeszcze raz.",
-  "at": [
-   "3a01795c"
-  ]
- },
- {
   "en": "What do you know about it?",
   "ru": "Что ты об этом знаешь?",
   "pl": "Co o tym wiesz?",
@@ -5864,14 +5320,6 @@
   "pl": "Jak bloß: nur czytałoby się jako „tylko”.",
   "at": [
    "25cbd76c"
-  ]
- },
- {
-  "en": "Your little brother is lecturing you. Make clear he knows nothing about it.",
-  "ru": "Младший брат учит тебя жить. Дай понять, что он ничего в этом не смыслит.",
-  "pl": "Młodszy brat poucza cię, jak żyć. Daj mu do zrozumienia, że nic się na tym nie zna.",
-  "at": [
-   "d171d564"
   ]
  },
  {
@@ -6023,22 +5471,6 @@
   ]
  },
  {
-  "en": "Ask your neighbour for help as politely and tentatively as you can.",
-  "ru": "Попроси соседа помочь как можно вежливее и осторожнее.",
-  "pl": "Poproś sąsiada o pomoc jak najuprzejmiej i najostrożniej.",
-  "at": [
-   "9fa93a0e"
-  ]
- },
- {
-  "en": "Casually ask your brother to give you a hand for a moment.",
-  "ru": "Просто, по-будничному попроси брата помочь на минутку.",
-  "pl": "Zwyczajnie, bez ceregieli poproś brata o pomoc na chwilę.",
-  "at": [
-   "a7f8eb56"
-  ]
- },
- {
   "en": "Do you have a moment?",
   "ru": "У тебя есть минутка?",
   "pl": "Masz chwilę?",
@@ -6161,14 +5593,6 @@
   ]
  },
  {
-  "en": "Ask your colleague if she has a minute — very tactfully.",
-  "ru": "Спроси коллегу, найдётся ли у неё минутка, — очень деликатно.",
-  "pl": "Zapytaj koleżankę z pracy, czy znajdzie chwilę — bardzo delikatnie.",
-  "at": [
-   "4213b654"
-  ]
- },
- {
   "en": "Do you have a pen?",
   "ru": "У вас есть ручка?",
   "pl": "Ma Pan długopis?",
@@ -6273,14 +5697,6 @@
   ]
  },
  {
-  "en": "Politely ask the clerk for a pen.",
-  "ru": "Вежливо попроси у служащего ручку.",
-  "pl": "Uprzejmie poproś pracownika poczty o długopis.",
-  "at": [
-   "3ab6fb3f"
-  ]
- },
- {
   "en": "Can you be quieter?",
   "ru": "Можешь потише?",
   "pl": "Możesz ciszej?",
@@ -6382,22 +5798,6 @@
   "pl": "einfach — „po prostu zrób to, bez gadania”: masz dość jego tłumaczeń.",
   "at": [
    "2690aa9e"
-  ]
- },
- {
-  "en": "1 a.m., you're asking for the third time and you're angry, though the form is polite.",
-  "ru": "Час ночи, ты просишь в третий раз и злишься, хотя форма вежливая.",
-  "pl": "Pierwsza w nocy, prosisz już trzeci raz i się złościsz, choć forma jest grzeczna.",
-  "at": [
-   "42963d43"
-  ]
- },
- {
-  "en": "Ask your flatmate casually and in a friendly way to turn it down.",
-  "ru": "Дружелюбно и по-будничному попроси соседа сделать тише.",
-  "pl": "Życzliwie i zwyczajnie poproś współlokatora, żeby ściszył muzykę.",
-  "at": [
-   "4312fd24"
   ]
  },
  {
@@ -6543,22 +5943,6 @@
   ]
  },
  {
-  "en": "You suspect something's wrong: he hasn't eaten all day.",
-  "ru": "Ты подозреваешь неладное: он весь день ничего не ел.",
-  "pl": "Podejrzewasz, że coś jest nie tak: cały dzień nic nie jadł.",
-  "at": [
-   "6784cbf6"
-  ]
- },
- {
-  "en": "You're surprised and ask kindly, without suspicion.",
-  "ru": "Ты удивлён и спрашиваешь с участием, без подозрений.",
-  "pl": "Dziwisz się i pytasz z troską, bez podejrzeń.",
-  "at": [
-   "dfc9cda8"
-  ]
- },
- {
   "en": "Are you ill?",
   "ru": "Ты заболела?",
   "pl": "Jesteś chora?",
@@ -6636,22 +6020,6 @@
   "pl": "etwa — boisz się, że prawdą jest to, czego nie chcesz: „tylko nie mów, że jesteś chora” (jutro ważne spotkanie).",
   "at": [
    "2cb4480e"
-  ]
- },
- {
-  "en": "Your colleague is coughing. Ask with concern.",
-  "ru": "Коллега кашляет. Спроси с участием, что с ней.",
-  "pl": "Koleżanka z pracy kaszle. Zapytaj z troską, co jej jest.",
-  "at": [
-   "9aa97b96"
-  ]
- },
- {
-  "en": "You dread hearing 'yes' — there's a big meeting tomorrow.",
-  "ru": "Ты боишься услышать «да» — завтра важная встреча.",
-  "pl": "Boisz się usłyszeć „tak” — jutro ważne spotkanie.",
-  "at": [
-   "c2187a58"
   ]
  },
  {
@@ -6759,22 +6127,6 @@
   ]
  },
  {
-  "en": "You're surprised and not very pleased that he's coming too.",
-  "ru": "Ты удивлён и не очень рад, что он тоже собрался идти.",
-  "pl": "Dziwisz się i nie bardzo się cieszysz, że on też się wybiera.",
-  "at": [
-   "791d3a94"
-  ]
- },
- {
-  "en": "In passing, check your friend's plans for tonight.",
-  "ru": "Между делом уточни у подруги планы на вечер.",
-  "pl": "Mimochodem dopytaj przyjaciółkę o plany na wieczór.",
-  "at": [
-   "8c5a7f89"
-  ]
- },
- {
   "en": "Are you serious?",
   "ru": "Ты серьёзно?",
   "pl": "Mówisz poważnie?",
@@ -6868,14 +6220,6 @@
   "pl": "etwa — bardzo częste: masz nadzieję, że to żart, i boisz się, że nie.",
   "at": [
    "c0e83ee2"
-  ]
- },
- {
-  "en": "You hope he's joking: a tent in winter?!",
-  "ru": "Ты надеешься, что он шутит: зимой в палатке?!",
-  "pl": "Masz nadzieję, że żartuje: zimą w namiocie?!",
-  "at": [
-   "946c48e4"
   ]
  },
  {
@@ -6980,14 +6324,6 @@
   "pl": "etwa — podejrzenie i wyrzut: jesteś prawie pewny i niezadowolony.",
   "at": [
    "53022e24"
-  ]
- },
- {
-  "en": "You're nearly sure your brother took the bike without asking, and you're cross.",
-  "ru": "Ты почти уверен, что брат без спроса взял велосипед, и злишься.",
-  "pl": "Jesteś prawie pewny, że brat bez pytania wziął rower, i się złościsz.",
-  "at": [
-   "3e4e395e"
   ]
  },
  {
@@ -7129,22 +6465,6 @@
   ]
  },
  {
-  "en": "You agreed yesterday. You expect him to confirm.",
-  "ru": "Вы вчера договорились. Ты ждёшь подтверждения.",
-  "pl": "Wczoraj się umówiliście. Czekasz na potwierdzenie.",
-  "at": [
-   "7b0f91ef"
-  ]
- },
- {
-  "en": "You weren't counting on him coming and aren't too pleased.",
-  "ru": "Ты не рассчитывал, что он пойдёт, и не очень этому рад.",
-  "pl": "Nie liczyłeś, że on pójdzie, i nie bardzo się z tego cieszysz.",
-  "at": [
-   "4a65afe8"
-  ]
- },
- {
   "en": "You'll manage on your own?",
   "ru": "Ты справишься одна?",
   "pl": "Poradzisz sobie sama?",
@@ -7270,22 +6590,6 @@
   "pl": "Potocznie „Du kommst eh allein zurecht?” = „i tak sobie poradzisz sama?” — regionalne i brzmi niedbale.",
   "at": [
    "1ffce940"
-  ]
- },
- {
-  "en": "Reassure your grandma (and yourself): it'll definitely be fine.",
-  "ru": "Успокой бабушку (и себя): всё точно будет хорошо.",
-  "pl": "Uspokój babcię (i siebie): na pewno wszystko będzie dobrze.",
-  "at": [
-   "f1dd2462"
-  ]
- },
- {
-  "en": "She always shops alone — you expect a 'yes'.",
-  "ru": "Она всегда ходит одна — ты ждёшь от неё «да».",
-  "pl": "Ona zawsze chodzi sama — oczekujesz od niej „tak”.",
-  "at": [
-   "21b692af"
   ]
  },
  {
@@ -7457,22 +6761,6 @@
   ]
  },
  {
-  "en": "Ask your colleague to open the window, simply and in a friendly way.",
-  "ru": "Попроси коллегу открыть окно — просто и по-дружески.",
-  "pl": "Poproś kolegę z pracy, żeby otworzył okno — zwyczajnie i po przyjacielsku.",
-  "at": [
-   "0ed0912a"
-  ]
- },
- {
-  "en": "It's minus ten outside and he reaches for the window. You're alarmed.",
-  "ru": "На улице минус десять, а он тянется к окну. Ты в ужасе.",
-  "pl": "Na dworze minus dziesięć, a on wyciąga rękę do okna. Ogarnia cię przerażenie.",
-  "at": [
-   "9fe064aa"
-  ]
- },
- {
   "en": "Where have you been all this time?",
   "ru": "Где ты был всё это время?",
   "pl": "Gdzie byłeś przez cały ten czas?",
@@ -7574,22 +6862,6 @@
   "pl": "Akcentowane DENN — po wymówkach („nie u Maxa, nie w klubie…”): no to gdzie w takim razie?",
   "at": [
    "fd2a8799"
-  ]
- },
- {
-  "en": "Your son is back at midnight. You've been worried sick — ask anxiously.",
-  "ru": "Сын вернулся в полночь. Ты весь вечер волновался — спроси с тревогой.",
-  "pl": "Syn wrócił o północy. Cały wieczór się martwiłeś — zapytaj z niepokojem.",
-  "at": [
-   "d5eda6da"
-  ]
- },
- {
-  "en": "He only says where he WASN'T. Press him: so where, then?",
-  "ru": "Он говорит только, где его НЕ было. Надави: а где тогда?",
-  "pl": "Mówi tylko, gdzie go NIE było. Przyciśnij go: no to gdzie w takim razie?",
-  "at": [
-   "c426f19f"
   ]
  },
  {
@@ -7697,22 +6969,6 @@
   ]
  },
  {
-  "en": "You're desperate — you see no way out.",
-  "ru": "Ты в отчаянии: выхода не видно.",
-  "pl": "Jesteś w rozpaczy: nie widać wyjścia.",
-  "at": [
-   "03300760"
-  ]
- },
- {
-  "en": "Challenge your boss: the plan is unrealistic.",
-  "ru": "Спроси шефа с претензией: план нереальный.",
-  "pl": "Zapytaj szefa z pretensją: plan jest nierealny.",
-  "at": [
-   "01dce21a"
-  ]
- },
- {
   "en": "Who's that?",
   "ru": "Кто это?",
   "pl": "Kto to jest?",
@@ -7806,22 +7062,6 @@
   "pl": "Akcentowane DENN — ona mówi „nie kolega z pracy, nie brat…”, a ty naciskasz: no to kto w takim razie?",
   "at": [
    "cf343e0a"
-  ]
- },
- {
-  "en": "You wonder to yourself who it could be.",
-  "ru": "Ты гадаешь про себя, кто бы это мог быть.",
-  "pl": "Zgadujesz w myślach, kto to może być.",
-  "at": [
-   "b2cdc675"
-  ]
- },
- {
-  "en": "She says he's not a colleague, not her brother, not a cousin. Press her: so who, then?",
-  "ru": "Она говорит: «не коллега, не брат, не двоюродный брат». Надави: ну кто же тогда?",
-  "pl": "Mówi: „nie kolega z pracy, nie brat, nie kuzyn”. Przyciśnij ją: no to kto w takim razie?",
-  "at": [
-   "51d1a9fc"
   ]
  },
  {
@@ -7929,22 +7169,6 @@
   ]
  },
  {
-  "en": "Ask with concern and a light reproach — you'd have helped.",
-  "ru": "Спроси с участием и лёгким упрёком: ты бы ведь помог.",
-  "pl": "Zapytaj z troską i lekkim wyrzutem: przecież byś pomógł.",
-  "at": [
-   "e04127c9"
-  ]
- },
- {
-  "en": "You're upset and sad that she kept quiet.",
-  "ru": "Тебе обидно и горько, что она молчала.",
-  "pl": "Jest ci przykro i żal, że milczała.",
-  "at": [
-   "e3a8f8dc"
-  ]
- },
- {
   "en": "Aren't you cold?",
   "ru": "Тебе не холодно?",
   "pl": "Nie jest ci zimno?",
@@ -8014,22 +7238,6 @@
   "pl": "etwa — zdumione niedowierzanie z nutą dezaprobaty: wygląda na to, że naprawdę nie jest mu zimno, a ty nie możesz w to uwierzyć (w taki mróz?).",
   "at": [
    "bca02357"
-  ]
- },
- {
-  "en": "You're surprised: it's winter and he's in a T-shirt. Ask.",
-  "ru": "Ты удивлён: зима, а он в футболке. Спроси.",
-  "pl": "Dziwisz się: zima, a on w koszulce. Zapytaj.",
-  "at": [
-   "de7d8eef"
-  ]
- },
- {
-  "en": "It looks like he really isn't cold — you can hardly believe it.",
-  "ru": "Похоже, ему и правда не холодно — ты не можешь в это поверить.",
-  "pl": "Wygląda na to, że naprawdę nie jest mu zimno — nie możesz w to uwierzyć.",
-  "at": [
-   "3b249f3d"
   ]
  },
  {
@@ -8113,22 +7321,6 @@
   ]
  },
  {
-  "en": "He promised to quit. Ask with suspicion and disapproval.",
-  "ru": "Он обещал бросить. Спроси с подозрением и упрёком.",
-  "pl": "Obiecał, że rzuci. Zapytaj podejrzliwie i z wyrzutem.",
-  "at": [
-   "9f0c0eaa"
-  ]
- },
- {
-  "en": "Bring it up as if in passing.",
-  "ru": "Заведи разговор как бы невзначай.",
-  "pl": "Porusz temat niby mimochodem.",
-  "at": [
-   "3adff913"
-  ]
- },
- {
   "en": "Can't you swim?",
   "ru": "Ты не умеешь плавать?",
   "pl": "Nie umiesz pływać?",
@@ -8209,22 +7401,6 @@
   ]
  },
  {
-  "en": "He's the only one not swimming. Ask, surprised.",
-  "ru": "Он единственный не купается. Удивись и спроси.",
-  "pl": "Tylko on jeden się nie kąpie. Wyraź zdziwienie i zapytaj.",
-  "at": [
-   "7903f739"
-  ]
- },
- {
-  "en": "You can't believe it — and tease him a bit.",
-  "ru": "Ты не можешь поверить — и чуть подтруниваешь.",
-  "pl": "Nie możesz uwierzyć — i trochę się z nim droczysz.",
-  "at": [
-   "f06ea507"
-  ]
- },
- {
   "en": "Are you scared?",
   "ru": "Ты боишься?",
   "pl": "Boisz się?",
@@ -8302,14 +7478,6 @@
   "pl": "etwa — kpiące niedowierzanie: duży brat — i się boi? Klasyczne droczenie się.",
   "at": [
    "a9e257e8"
-  ]
- },
- {
-  "en": "Ask without mocking — you just see him hesitating.",
-  "ru": "Спроси без насмешки — просто видишь, что он мнётся.",
-  "pl": "Zapytaj bez kpiny — po prostu widzisz, że się ociąga.",
-  "at": [
-   "0ac75bf8"
   ]
  },
  {
@@ -8417,22 +7585,6 @@
   ]
  },
  {
-  "en": "You've been looking for half an hour and are almost desperate.",
-  "ru": "Ищешь очки уже полчаса и почти в отчаянии.",
-  "pl": "Szukasz okularów od pół godziny i jesteś na skraju rozpaczy.",
-  "at": [
-   "43129e82"
-  ]
- },
- {
-  "en": "Calmly wonder aloud where they could be.",
-  "ru": "Спокойно гадаешь вслух, где они могут быть.",
-  "pl": "Spokojnie zgadujesz na głos, gdzie mogą być.",
-  "at": [
-   "5f21341c"
-  ]
- },
- {
   "en": "Do you have a table free?",
   "ru": "У вас есть свободный столик?",
   "pl": "Czy mają Państwo wolny stolik?",
@@ -8510,14 +7662,6 @@
   "pl": "etwa zakłada odpowiedź, której się nie chce usłyszeć: „Haben Sie etwa noch einen Tisch frei?” = „czyżby był?” — najwyżej jako radosne zdziwienie.",
   "at": [
    "43d0ccf1"
-  ]
- },
- {
-  "en": "Ask the waiter politely and modestly.",
-  "ru": "Вежливо и скромно спроси официанта.",
-  "pl": "Grzecznie i skromnie zapytaj kelnera.",
-  "at": [
-   "c196b6bd"
   ]
  },
  {
@@ -8601,22 +7745,6 @@
   ]
  },
  {
-  "en": "Be indignant: that price, and an almost empty plate!",
-  "ru": "Возмутись: за такие деньги почти пустая тарелка!",
-  "pl": "Okaż oburzenie: za takie pieniądze prawie pusty talerz!",
-  "at": [
-   "865a4c6b"
-  ]
- },
- {
-  "en": "Calmly check with the waiter, no complaint.",
-  "ru": "Спокойно уточни у официанта, без претензии.",
-  "pl": "Spokojnie dopytaj kelnera, bez pretensji.",
-  "at": [
-   "ed5bef56"
-  ]
- },
- {
   "en": "Are you angry with me?",
   "ru": "Ты на меня злишься?",
   "pl": "Złościsz się na mnie?",
@@ -8686,22 +7814,6 @@
   "pl": "etwa — boisz się odpowiedzi „tak” i masz nadzieję, że tak nie jest.",
   "at": [
    "ca456336"
-  ]
- },
- {
-  "en": "You fear she's upset and hope she isn't.",
-  "ru": "Ты боишься, что она обиделась, и надеешься, что нет.",
-  "pl": "Boisz się, że się obraziła, i masz nadzieję, że nie.",
-  "at": [
-   "70db58d0"
-  ]
- },
- {
-  "en": "Ask directly but calmly, to clear things up.",
-  "ru": "Спроси прямо, но спокойно, чтобы прояснить.",
-  "pl": "Zapytaj wprost, ale spokojnie, żeby to wyjaśnić.",
-  "at": [
-   "914b47d7"
   ]
  },
  {
@@ -8809,22 +7921,6 @@
   ]
  },
  {
-  "en": "You're shocked by her green hair.",
-  "ru": "Ты в шоке от её зелёных волос.",
-  "pl": "Jesteś w szoku na widok jej zielonych włosów.",
-  "at": [
-   "8ac15854"
-  ]
- },
- {
-  "en": "She says she did nothing. Press her.",
-  "ru": "Она говорит, что ничего не делала. Надави.",
-  "pl": "Mówi, że nic nie robiła. Przyciśnij ją.",
-  "at": [
-   "4a6d0c07"
-  ]
- },
- {
   "en": "Why are you crying?",
   "ru": "Почему ты плачешь?",
   "pl": "Dlaczego płaczesz?",
@@ -8926,22 +8022,6 @@
   "pl": "Akcentowane DENN — „Uderzyłeś się? — Nie. Zepsułeś coś? — Nie.” — no to dlaczego w takim razie?",
   "at": [
    "333bfd85"
-  ]
- },
- {
-  "en": "Your son is crying. Ask warmly and kindly.",
-  "ru": "Сын плачет. Спроси тепло и участливо.",
-  "pl": "Syn płacze. Zapytaj ciepło i z troską.",
-  "at": [
-   "6bef3e63"
-  ]
- },
- {
-  "en": "You've tried every reason and he says no to all.",
-  "ru": "Ты перебрал все причины, он на всё говорит «нет».",
-  "pl": "Sprawdziłeś wszystkie możliwe przyczyny, a on na wszystko odpowiada „nie”.",
-  "at": [
-   "aeabb8a3"
   ]
  },
  {
@@ -9264,22 +8344,6 @@
   ]
  },
  {
-  "en": "Your friend argues with an obvious rule. Shrug: nothing to be done.",
-  "ru": "Друг спорит с очевидным правилом. Пожми плечами: ничего не поделаешь.",
-  "pl": "Przyjaciel podważa oczywistą zasadę. Wzrusz ramionami: nic się nie poradzi.",
-  "at": [
-   "8325dfaa"
-  ]
- },
- {
-  "en": "He says 'no, it isn't' for the third time. Insist.",
-  "ru": "Он в третий раз говорит «нет, это не так». Настой на своём.",
-  "pl": "Po raz trzeci mówi „nie, tak nie jest”. Obstawaj przy swoim.",
-  "at": [
-   "d1de06b9"
-  ]
- },
- {
   "en": "I don't have time.",
   "ru": "У меня нет времени.",
   "pl": "Nie mam czasu.",
@@ -9448,14 +8512,6 @@
   ]
  },
  {
-  "en": "You already told him you're busy. Refuse, irritated.",
-  "ru": "Ты уже говорил ему, что занят. Откажи с раздражением.",
-  "pl": "Już mu mówiłeś, że jesteś zajęty. Odmów z irytacją.",
-  "at": [
-   "47fba7fa"
-  ]
- },
- {
   "en": "You know that.",
   "ru": "Ты это знаешь.",
   "pl": "Wiesz o tym.",
@@ -9589,22 +8645,6 @@
   "pl": "W stwierdzeniu vielleicht to przysłówek „może”, a nie partykuła. Partykuła — w prośbach (Kannst du vielleicht…?) i wykrzyknieniach.",
   "at": [
    "aeee8ebe"
-  ]
- },
- {
-  "en": "Reassure her warmly: she knows the answer already.",
-  "ru": "Успокой её тепло: ответ ей и так известен.",
-  "pl": "Uspokój ją ciepło: i tak zna odpowiedź.",
-  "at": [
-   "c138e24c"
-  ]
- },
- {
-  "en": "She replies 'no, I don't'. Contradict firmly.",
-  "ru": "Она отвечает «нет, не знаю». Возрази настойчиво.",
-  "pl": "Odpowiada „nie, nie wiem”. Zaprzecz stanowczo.",
-  "at": [
-   "54fb1fe9"
   ]
  },
  {
@@ -9776,22 +8816,6 @@
   ]
  },
  {
-  "en": "The child is whining. Reassure him it'll be fine.",
-  "ru": "Ребёнок хнычет. Успокой его: всё будет хорошо.",
-  "pl": "Dziecko marudzi. Uspokój je: wszystko będzie dobrze.",
-  "at": [
-   "50998322"
-  ]
- },
- {
-  "en": "You're not sure, but you think it'll be soon.",
-  "ru": "Ты не уверен, но думаешь, что скоро.",
-  "pl": "Nie jesteś pewny, ale myślisz, że niedługo przyjedzie.",
-  "at": [
-   "cd4d84c7"
-  ]
- },
- {
   "en": "It doesn't matter.",
   "ru": "Это неважно.",
   "pl": "To nieważne.",
@@ -9949,22 +8973,6 @@
   "pl": "W zwykłym stwierdzeniu vielleicht to przysłówek „może”, a nie partykuła. „Das ist vielleicht egal” = „może to nieważne”.",
   "at": [
    "047fd190"
-  ]
- },
- {
-  "en": "She's been agonising for ten minutes. Talk her round, friendly.",
-  "ru": "Она мучается уже десять минут. Переубеди её дружески.",
-  "pl": "Męczy się już od dziesięciu minut. Przekonaj ją po przyjacielsku.",
-  "at": [
-   "751fdf79"
-  ]
- },
- {
-  "en": "Say it makes no difference at all, a bit indifferently.",
-  "ru": "Скажи, что разницы нет никакой, с лёгким безразличием.",
-  "pl": "Powiedz, że nie ma żadnej różnicy, z lekką obojętnością.",
-  "at": [
-   "3f5f2a94"
   ]
  },
  {
@@ -10141,22 +9149,6 @@
   "pl": "Jako przysłówek „może jesteś zmęczony” — możliwe, ale to nie partykuła. Partykuła vielleicht — tylko w wykrzyknieniu: „Du bist vielleicht müde!” („Ale jesteś zmęczony!”).",
   "at": [
    "be805c74"
-  ]
- },
- {
-  "en": "He's been yawning all evening and doesn't get why he's off. Calmly explain what it is.",
-  "ru": "Он весь вечер зевает и не понимает, что с ним. Спокойно объясни, в чём дело.",
-  "pl": "Cały wieczór ziewa i nie rozumie, co się z nim dzieje. Spokojnie wyjaśnij, w czym rzecz.",
-  "at": [
-   "0e800ba9"
-  ]
- },
- {
-  "en": "He denies being tired. Insist.",
-  "ru": "Он отрицает, что устал. Настой.",
-  "pl": "Zaprzecza, że jest zmęczony. Obstawaj przy swoim.",
-  "at": [
-   "5461fc51"
   ]
  },
  {
@@ -10352,22 +9344,6 @@
   ]
  },
  {
-  "en": "The guest feels awkward. Make clear he's welcome and it's no trouble.",
-  "ru": "Гость стесняется. Дай понять, что ему тут рады и это не трудно.",
-  "pl": "Gość się krępuje. Daj mu do zrozumienia, że jest tu mile widziany i to żaden kłopot.",
-  "at": [
-   "77ad9226"
-  ]
- },
- {
-  "en": "He says 'no, I can't'. Contradict.",
-  "ru": "Он говорит «нет, не могу». Возрази.",
-  "pl": "Mówi „nie, nie mogę”. Zaprotestuj.",
-  "at": [
-   "f8412221"
-  ]
- },
- {
   "en": "He's ill.",
   "ru": "Он болен.",
   "pl": "On jest chory.",
@@ -10536,22 +9512,6 @@
   ]
  },
  {
-  "en": "You don't know exactly why he's away, but you have a guess.",
-  "ru": "Ты не знаешь точно, почему его нет, но догадываешься.",
-  "pl": "Nie wiesz dokładnie, dlaczego go nie ma, ale się domyślasz.",
-  "at": [
-   "633aa6b2"
-  ]
- },
- {
-  "en": "A colleague asks where he is again, though she knows. Remind her, reproachfully.",
-  "ru": "Коллега опять спрашивает, где он, хотя знает. Напомни с упрёком.",
-  "pl": "Koleżanka znowu pyta, gdzie on jest, choć wie. Przypomnij jej z wyrzutem.",
-  "at": [
-   "16cdc202"
-  ]
- },
- {
   "en": "I didn't mean it like that.",
   "ru": "Я это не так имел в виду.",
   "pl": "Nie to miałem na myśli.",
@@ -10701,22 +9661,6 @@
   "pl": "W stwierdzeniu vielleicht to przysłówek: „może zostało to powiedziane nie tak”, a nie partykuła.",
   "at": [
    "1893c928"
-  ]
- },
- {
-  "en": "Make up with her, softly and warmly.",
-  "ru": "Помирись с ней, мягко и тепло.",
-  "pl": "Pogódź się z nią, łagodnie i ciepło.",
-  "at": [
-   "c265cd59"
-  ]
- },
- {
-  "en": "You're defending yourself: she misunderstood.",
-  "ru": "Ты защищаешься: она тебя неправильно поняла.",
-  "pl": "Bronisz się: źle cię zrozumiała.",
-  "at": [
-   "b9df9c5b"
   ]
  },
  {
@@ -10912,22 +9856,6 @@
   ]
  },
  {
-  "en": "Your child is upset about the rain. Suggest postponing, lightly.",
-  "ru": "Ребёнок расстроен из-за дождя. Предложи перенос легко и без давления.",
-  "pl": "Dziecko jest smutne z powodu deszczu. Zaproponuj przełożenie lekko i bez nacisku.",
-  "at": [
-   "05d45084"
-  ]
- },
- {
-  "en": "Accept the weather: oh well, tomorrow then.",
-  "ru": "Смирись с погодой: ну что поделаешь, завтра.",
-  "pl": "Pogódź się z pogodą: no trudno, jutro.",
-  "at": [
-   "3cc9eefd"
-  ]
- },
- {
   "en": "That can happen.",
   "ru": "Такое может случиться.",
   "pl": "To się może zdarzyć.",
@@ -11104,22 +10032,6 @@
   ]
  },
  {
-  "en": "Your colleague is very upset. Comfort him as gently as possible.",
-  "ru": "Коллега очень расстроен. Утешь его как можно мягче.",
-  "pl": "Kolega jest bardzo przybity. Pociesz go jak najłagodniej.",
-  "at": [
-   "0f3aa48d"
-  ]
- },
- {
-  "en": "The boss is scolding. Contradict him: this can happen.",
-  "ru": "Начальник ругается. Возрази ему: такое вполне может случиться.",
-  "pl": "Szef krzyczy. Zaprzecz mu: to się naprawdę może zdarzyć.",
-  "at": [
-   "174e80c4"
-  ]
- },
- {
   "en": "You're right.",
   "ru": "Ты прав.",
   "pl": "Masz rację.",
@@ -11288,22 +10200,6 @@
   ]
  },
  {
-  "en": "Admit he's right, but signal a 'but' is coming.",
-  "ru": "Признай правоту, но дай понять, что сейчас будет «но».",
-  "pl": "Przyznaj rację, ale daj do zrozumienia, że zaraz będzie „ale”.",
-  "at": [
-   "8f14ce22"
-  ]
- },
- {
-  "en": "You suddenly realise he's right. Admit it, slightly surprised.",
-  "ru": "Ты вдруг понял, что он прав. Признай это с лёгким удивлением.",
-  "pl": "Nagle zrozumiałeś, że on ma rację. Przyznaj to z lekkim zdziwieniem.",
-  "at": [
-   "ed84aaf3"
-  ]
- },
- {
   "en": "I called.",
   "ru": "Я звонил.",
   "pl": "Dzwoniłem.",
@@ -11440,14 +10336,6 @@
   ]
  },
  {
-  "en": "Correct your mother, politely and calmly.",
-  "ru": "Поправь маму вежливо и спокойно.",
-  "pl": "Popraw mamę grzecznie i spokojnie.",
-  "at": [
-   "cd378119"
-  ]
- },
- {
   "en": "It'll work out.",
   "ru": "Всё получится.",
   "pl": "Wszystko się uda.",
@@ -11581,22 +10469,6 @@
   "pl": "W zwykłym stwierdzeniu vielleicht to przysłówek „może”, a nie partykuła. „Das wird vielleicht klappen” = „może się uda”.",
   "at": [
    "e48ea254"
-  ]
- },
- {
-  "en": "Reassure her as confidently and warmly as you can.",
-  "ru": "Успокой её как можно увереннее и теплее.",
-  "pl": "Uspokój ją jak najcieplej, z pełnym przekonaniem.",
-  "at": [
-   "613ef71c"
-  ]
- },
- {
-  "en": "She keeps saying 'I'll fail'. Contradict her.",
-  "ru": "Она повторяет «я провалюсь». Возрази.",
-  "pl": "Powtarza „obleję”. Zaprzecz.",
-  "at": [
-   "ac3e59df"
   ]
  },
  {
@@ -11792,14 +10664,6 @@
   ]
  },
  {
-  "en": "Decline with a sigh: nothing you can do.",
-  "ru": "Откажись со вздохом: ничего не поделаешь.",
-  "pl": "Odmów z westchnieniem: nic się nie poradzi.",
-  "at": [
-   "7ba31422"
-  ]
- },
- {
   "en": "You can take a seat.",
   "ru": "Можете присесть.",
   "pl": "Może Pan usiąść.",
@@ -11933,14 +10797,6 @@
   "pl": "Tu vielleicht to przysłówek, a nie partykuła: „może Pan usiądzie?” — ostrożna propozycja.",
   "at": [
    "9fd7f86a"
-  ]
- },
- {
-  "en": "The client stands awkwardly. Let him know he can sit, no need to be shy.",
-  "ru": "Клиент стоит неловко. Дай понять, что сесть можно без стеснения.",
-  "pl": "Klient stoi i nie wie, co ze sobą zrobić. Daj do zrozumienia, że może śmiało usiąść.",
-  "at": [
-   "1f938390"
   ]
  },
  {
@@ -12088,14 +10944,6 @@
   ]
  },
  {
-  "en": "Praise it in a restrained way, hinting at criticism.",
-  "ru": "Похвали сдержанно, но с намёком на критику.",
-  "pl": "Pochwal powściągliwie, ale z nutką krytyki.",
-  "at": [
-   "736a284d"
-  ]
- },
- {
   "en": "I'll be ready in a moment.",
   "ru": "Я сейчас буду готов.",
   "pl": "Zaraz będę gotowy.",
@@ -12229,22 +11077,6 @@
   "pl": "W zwykłym stwierdzeniu vielleicht to przysłówek „może”, a nie partykuła. „Ich bin vielleicht gleich fertig” = „może zaraz skończę”.",
   "at": [
    "b62b4e6f"
-  ]
- },
- {
-  "en": "Your friend is getting nervous. Reassure him.",
-  "ru": "Друг нервничает. Успокой его.",
-  "pl": "Przyjaciel się denerwuje. Uspokój go.",
-  "at": [
-   "a9122b05"
-  ]
- },
- {
-  "en": "He's rushing you for the third time. Answer, irritated.",
-  "ru": "Он торопит тебя уже третий раз. Ответь с раздражением.",
-  "pl": "Pogania cię już po raz trzeci. Odpowiedz z irytacją.",
-  "at": [
-   "4d7e5bb4"
   ]
  },
  {
@@ -12408,22 +11240,6 @@
   ]
  },
  {
-  "en": "The guest feels awkward. Make clear he's welcome to smoke.",
-  "ru": "Гость стесняется. Дай понять, что можно смело курить.",
-  "pl": "Gość się krępuje. Daj do zrozumienia, że może śmiało palić.",
-  "at": [
-   "e4b97b0f"
-  ]
- },
- {
-  "en": "Allow it, but with a reservation — a 'but' is coming.",
-  "ru": "Разреши, но с оговоркой — дальше будет «но».",
-  "pl": "Pozwól, ale z zastrzeżeniem — zaraz będzie „ale”.",
-  "at": [
-   "61e1b5f7"
-  ]
- },
- {
   "en": "He forgot about it.",
   "ru": "Он об этом забыл.",
   "pl": "Zapomniał o tym.",
@@ -12573,22 +11389,6 @@
   "pl": "eh = „i tak, tak czy inaczej”: na przypomnienie było za późno — i tak zapomniał. Potoczne, południowe/austriackie.",
   "at": [
    "f0a4f2c5"
-  ]
- },
- {
-  "en": "You don't know for sure but suppose he forgot.",
-  "ru": "Ты не знаешь точно, но предполагаешь, что он забыл.",
-  "pl": "Nie wiesz na pewno, ale przypuszczasz, że zapomniał.",
-  "at": [
-   "eed577b0"
-  ]
- },
- {
-  "en": "Shrug: he forgot, what can you do.",
-  "ru": "Пожми плечами: забыл, что поделаешь.",
-  "pl": "Wzrusz ramionami: zapomniał, trudno.",
-  "at": [
-   "dde1098e"
   ]
  },
  {
@@ -12760,22 +11560,6 @@
   ]
  },
  {
-  "en": "Reassure your friend: it's no trouble, you're coming by anyway.",
-  "ru": "Успокой подругу: тебе не трудно, ты всё равно будешь рядом.",
-  "pl": "Uspokój przyjaciółkę: to żaden kłopot, i tak będziesz w pobliżu.",
-  "at": [
-   "790e86b9"
-  ]
- },
- {
-  "en": "Today didn't work out. Shrug: you'll come tomorrow.",
-  "ru": "Сегодня не получилось. Пожми плечами: зайдёшь завтра.",
-  "pl": "Dziś się nie udało. Wzrusz ramionami: wpadniesz jutro.",
-  "at": [
-   "25495b18"
-  ]
- },
- {
   "en": "You can call me 'du'.",
   "ru": "Можете говорить мне «ты».",
   "pl": "Może mi Pani mówić na ty.",
@@ -12941,14 +11725,6 @@
   "pl": "Akcentowane DOCH — wbrew jej „nie, głupio mi”: można, można!",
   "at": [
    "1c9b2b29"
-  ]
- },
- {
-  "en": "Your colleague feels awkward. Make clear she's welcome to use du.",
-  "ru": "Коллега стесняется. Дай понять, что можно смело на ты.",
-  "pl": "Koleżanka się krępuje. Daj do zrozumienia, że śmiało może ci mówić na ty.",
-  "at": [
-   "a2d6a1a2"
   ]
  },
  {
@@ -13206,22 +11982,6 @@
   ]
  },
  {
-  "en": "You look at the price tag and can't believe it. Express surprise, no reproach.",
-  "ru": "Ты смотришь на ценник и не веришь глазам. Вырази удивление, без упрёка.",
-  "pl": "Patrzysz na metkę i nie wierzysz własnym oczom. Wyraź zdziwienie, bez wyrzutu.",
-  "at": [
-   "aafe097b"
-  ]
- },
- {
-  "en": "Your friend wants to buy this jacket. Remind him, slightly reproachfully, how pricey it is.",
-  "ru": "Друг хочет купить эту куртку. Напомни ему с лёгким упрёком, сколько она стоит.",
-  "pl": "Przyjaciel chce kupić tę kurtkę. Przypomnij mu z lekkim wyrzutem, ile kosztuje.",
-  "at": [
-   "2d6aed28"
-  ]
- },
- {
   "en": "You've grown!",
   "ru": "Ты выросла!",
   "pl": "Urosłaś!",
@@ -13382,27 +12142,11 @@
   ]
  },
  {
-  "en": "Stressed DOCH contradicts an earlier 'I'll never grow': 'you did grow after all!'.",
-  "ru": "Ударное DOCH возражает прежнему «я никогда не вырасту»: «а вот и выросла!».",
-  "pl": "Akcentowane DOCH sprzeciwia się dawnemu „nigdy nie urosnę”: „właśnie że urosłaś!”.",
+  "en": "Stressed DOCH contradicts her 'I'm not growing at all': you did grow after all!",
+  "ru": "Ударное DOCH возражает на её «я совсем не расту»: а ты всё-таки выросла!",
+  "pl": "Akcentowane DOCH sprzeciwia się jej „w ogóle nie rosnę”: „właśnie że urosłaś!”.",
   "at": [
    "6a353118"
-  ]
- },
- {
-  "en": "You meet your niece and warmly marvel at how tall she is.",
-  "ru": "Ты встречаешь племянницу и тепло восхищаешься тем, как она вытянулась.",
-  "pl": "Spotykasz siostrzenicę i ciepło zachwycasz się tym, jak wyrosła.",
-  "at": [
-   "69212e3a"
-  ]
- },
- {
-  "en": "Your niece asks you to tie her shoes. Remind her, as an obvious argument, that she's big now.",
-  "ru": "Племянница просит завязать ей шнурки. Напомни как очевидный довод: она ведь уже большая.",
-  "pl": "Siostrzenica prosi cię o zawiązanie sznurówek. Przypomnij jej, powołując się na oczywistość: przecież jest już duża.",
-  "at": [
-   "4bdb5dea"
   ]
  },
  {
@@ -13606,22 +12350,6 @@
   ]
  },
  {
-  "en": "Praise Grandma's soup — warmly and sincerely.",
-  "ru": "Похвали бабушкин суп — тепло и искренне.",
-  "pl": "Pochwal zupę babci — ciepło i szczerze.",
-  "at": [
-   "91fa9551"
-  ]
- },
- {
-  "en": "The child won't try it. Coax him: it's good, really!",
-  "ru": "Ребёнок не хочет пробовать. Уговори его: вкусно ведь!",
-  "pl": "Dziecko nie chce spróbować. Namów je: przecież to pyszne!",
-  "at": [
-   "237b47ed"
-  ]
- },
- {
   "en": "That was a day!",
   "ru": "Это был день!",
   "pl": "To był dzień!",
@@ -13790,22 +12518,6 @@
   ]
  },
  {
-  "en": "You collapse on the sofa after an awful day. Sigh about it.",
-  "ru": "Ты падаешь на диван после ужасного дня. Вздохни, оценивая этот день.",
-  "pl": "Padasz na kanapę po okropnym dniu. Westchnij, oceniając ten dzień.",
-  "at": [
-   "9e9c73c8"
-  ]
- },
- {
-  "en": "Evening after your friend's wedding — a wonderful day. Say that this was a real day to remember.",
-  "ru": "Вечер после свадьбы друга — день был чудесный. Скажи, что вот это был день так день!",
-  "pl": "Wieczór po weselu przyjaciela — dzień był cudowny. Powiedz, że to dopiero był dzień!",
-  "at": [
-   "53a0fd1d"
-  ]
- },
- {
   "en": "It's so cold today!",
   "ru": "Как сегодня холодно!",
   "pl": "Jak dziś zimno!",
@@ -13955,14 +12667,6 @@
   "pl": "eh („i tak”) to partykuła stwierdzeń; „Es ist eh kalt” jest możliwe, ale nie w tym wykrzyknieniu.",
   "at": [
    "a6a88e71"
-  ]
- },
- {
-  "en": "You step outside and the frost hits you. Exclaim about it.",
-  "ru": "Ты выходишь на улицу, и тебя обжигает мороз. Воскликни об этом.",
-  "pl": "Wychodzisz na dwór i uderza cię mróz. Wyraź to okrzykiem.",
-  "at": [
-   "981af358"
   ]
  },
  {
@@ -14158,22 +12862,6 @@
   ]
  },
  {
-  "en": "You reach the lake and marvel at the view.",
-  "ru": "Ты выходишь к озеру и восхищаешься видом.",
-  "pl": "Wychodzisz nad jezioro i zachwycasz się widokiem.",
-  "at": [
-   "d70d3bc8"
-  ]
- },
- {
-  "en": "Your friend wants to drive on. Coax him to stay a bit longer: it's lovely here!",
-  "ru": "Друг хочет ехать дальше. Уговори его побыть ещё: здесь же красиво!",
-  "pl": "Przyjaciel chce jechać dalej. Namów go, żeby jeszcze został: przecież tu jest pięknie!",
-  "at": [
-   "5f3b830b"
-  ]
- },
- {
   "en": "That's great!",
   "ru": "Здорово!",
   "pl": "Super!",
@@ -14358,22 +13046,6 @@
   ]
  },
  {
-  "en": "Your friend shows you her painting. Praise it warmly.",
-  "ru": "Подруга показывает картину. Похвали её искренне и тепло.",
-  "pl": "Przyjaciółka pokazuje obraz. Pochwal go szczerze i ciepło.",
-  "at": [
-   "732e6fd4"
-  ]
- },
- {
-  "en": "Your friend thinks the painting failed. Warmly coax her that it's good.",
-  "ru": "Подруга считает картину неудачной. Тепло уговори её, что картина хорошая.",
-  "pl": "Przyjaciółka uważa obraz za nieudany. Ciepło ją przekonaj, że obraz jest dobry.",
-  "at": [
-   "3dfeb7e2"
-  ]
- },
- {
   "en": "You've got lots of books!",
   "ru": "У тебя много книг!",
   "pl": "Masz dużo książek!",
@@ -14555,22 +13227,6 @@
   "pl": "Akcentowane DOCH sprzeciwia się: zapewniał „prawie nie mam książek” — a jednak masz!",
   "at": [
    "e3ecb3cb"
-  ]
- },
- {
-  "en": "You see shelves up to the ceiling and are amazed.",
-  "ru": "Ты видишь полки до потолка и удивляешься.",
-  "pl": "Widzisz półki aż do sufitu i się dziwisz.",
-  "at": [
-   "d0a5e312"
-  ]
- },
- {
-  "en": "You want to borrow a book from your colleague. Point to the obvious: he's got plenty.",
-  "ru": "Ты хочешь взять у коллеги книгу почитать. Сошлись на очевидном: книг у него ведь полно.",
-  "pl": "Chcesz pożyczyć od kolegi książkę. Powołaj się na oczywistość: przecież ma ich mnóstwo.",
-  "at": [
-   "22348f49"
   ]
  },
  {
@@ -14798,22 +13454,6 @@
   ]
  },
  {
-  "en": "Your friend jumped on in the last second. Marvel at his luck.",
-  "ru": "Друг вскочил в вагон в последнюю секунду. Восхитись его удачей.",
-  "pl": "Przyjaciel wskoczył do wagonu w ostatniej sekundzie. Okaż zachwyt jego szczęściem.",
-  "at": [
-   "3bf56491"
-  ]
- },
- {
-  "en": "Your friend feared all the way he'd miss it, but made it. Say with relief: see, it worked out.",
-  "ru": "Друг всю дорогу боялся опоздать, но успел. Скажи с облегчением: ну вот, всё обошлось.",
-  "pl": "Przyjaciel przez całą drogę bał się, że się spóźni, ale zdążył. Powiedz z ulgą: no widzisz, wszystko dobrze się skończyło.",
-  "at": [
-   "24637192"
-  ]
- },
- {
   "en": "You've got nerve!",
   "ru": "Ну ты даёшь!",
   "pl": "No, ty to dajesz!",
@@ -14963,22 +13603,6 @@
   "pl": "eh = „i tak”: „i tak masz nerwy” — niezrozumiałe.",
   "at": [
    "4e14d7d7"
-  ]
- },
- {
-  "en": "Your colleague shares his cheeky plan. React: 'you've got some cheek!' — half joking.",
-  "ru": "Коллега рассказывает о своём наглом плане. Отреагируй: «ну ты и наглец!» — полушутя.",
-  "pl": "Kolega opowiada o swoim bezczelnym planie. Zareaguj: „ty to masz tupet!” — pół żartem.",
-  "at": [
-   "40323439"
-  ]
- },
- {
-  "en": "Admit he's brave — with a reservation.",
-  "ru": "Признай, что он смелый, но с оговоркой.",
-  "pl": "Przyznaj, że jest odważny, ale z zastrzeżeniem.",
-  "at": [
-   "a07e177f"
   ]
  },
  {
@@ -15146,14 +13770,6 @@
   ]
  },
  {
-  "en": "You miss your friend at a dull party. Wish he were there.",
-  "ru": "Ты скучаешь по другу на скучной вечеринке. Выскажи желание, чтобы он был рядом.",
-  "pl": "Tęsknisz za przyjacielem na nudnej imprezie. Wyraź życzenie, żeby był obok.",
-  "at": [
-   "b8cee562"
-  ]
- },
- {
   "en": "If I hadn't said anything!",
   "ru": "Если бы я ничего не сказал!",
   "pl": "Gdybym nic nie powiedział!",
@@ -15234,14 +13850,6 @@
   ]
  },
  {
-  "en": "Your friend is offended. Say aloud you regret not keeping quiet.",
-  "ru": "Подруга обиделась. Пожалей вслух, что ты не промолчал.",
-  "pl": "Przyjaciółka się obraziła. Wyraź na głos żal, że się odezwałeś.",
-  "at": [
-   "c80da7e2"
-  ]
- },
- {
   "en": "If the rain would stop!",
   "ru": "Если бы дождь прекратился!",
   "pl": "Gdyby deszcz przestał padać!",
@@ -15319,22 +13927,6 @@
   "pl": "nur — mocniejsze niż doch i mal: „niczego więcej nie trzeba — byle przestało”.",
   "at": [
    "e7d57e15"
-  ]
- },
- {
-  "en": "It's rained all week. Wish it would stop — casually, no drama.",
-  "ru": "Неделю льёт дождь. Вырази желание, чтобы он кончился — легко, без драмы.",
-  "pl": "Od tygodnia leje. Wyraź życzenie, żeby przestało — lekko, bez dramatu.",
-  "at": [
-   "42df6b37"
-  ]
- },
- {
-  "en": "Same, but now exasperated and desperate.",
-  "ru": "То же, но уже с раздражением и отчаянием.",
-  "pl": "To samo, ale już z irytacją i rozpaczą.",
-  "at": [
-   "73e11322"
   ]
  },
  {
@@ -15530,22 +14122,6 @@
   ]
  },
  {
-  "en": "Your colleague usually suggests nonsense, but this is good. Praise with a light tease.",
-  "ru": "Коллега обычно предлагает ерунду, но сейчас — дельное. Похвали с лёгкой подколкой.",
-  "pl": "Kolega zwykle proponuje bzdury, ale teraz — coś sensownego. Pochwal go z lekką szpilą.",
-  "at": [
-   "93c3a878"
-  ]
- },
- {
-  "en": "The others hesitate. Coax them to go along.",
-  "ru": "Остальные сомневаются. Уговори их поддержать идею.",
-  "pl": "Pozostali mają wątpliwości. Namów ich, żeby poparli pomysł.",
-  "at": [
-   "c5e2a3fa"
-  ]
- },
- {
   "en": "The train's on time!",
   "ru": "Поезд вовремя!",
   "pl": "Pociąg jest o czasie!",
@@ -15703,14 +14279,6 @@
   "pl": "Akcentowane DOCH: wszyscy byli pewni, że się spóźni — a jednak jest o czasie!",
   "at": [
    "34d06865"
-  ]
- },
- {
-  "en": "The always-late train is on time today. Say it out loud, surprised.",
-  "ru": "Поезд, который всегда опаздывает, сегодня пришёл вовремя. Удивись вслух.",
-  "pl": "Pociąg, który zawsze się spóźnia, dziś przyjechał o czasie. Wyraź na głos zdziwienie.",
-  "at": [
-   "1b0e66f3"
   ]
  },
  {
@@ -15895,22 +14463,6 @@
   "pl": "Akcentowane DOCH sprzeciwia się mamie, która mówi „tu wcale nie jest dużo”: „nie, jednak dużo!”.",
   "at": [
    "9684e0cc"
-  ]
- },
- {
-  "en": "Mum is piling on more. Ask her to stop — with a slight reproach.",
-  "ru": "Мама снова накладывает. Попроси остановиться — с лёгким упрёком.",
-  "pl": "Mama znowu nakłada. Poproś, żeby przestała — z lekkim wyrzutem.",
-  "at": [
-   "11865056"
-  ]
- },
- {
-  "en": "Mum says the portion is small. Contradict her.",
-  "ru": "Мама говорит, что порция маленькая. Возрази ей.",
-  "pl": "Mama mówi, że porcja jest mała. Zaprzecz jej.",
-  "at": [
-   "cc02a516"
   ]
  },
  {
@@ -16114,22 +14666,6 @@
   ]
  },
  {
-  "en": "Your friend complains about the noise. Say it's normal for a café — resignedly.",
-  "ru": "Друг недоволен шумом. Скажи, что это нормально для кафе, — смиренно.",
-  "pl": "Przyjaciel narzeka na hałas. Powiedz z rezygnacją, że w kawiarni to normalne.",
-  "at": [
-   "86c68d96"
-  ]
- },
- {
-  "en": "You want to leave and point out the obvious.",
-  "ru": "Ты хочешь уйти и взываешь к очевидному.",
-  "pl": "Chcesz wyjść i odwołujesz się do oczywistości.",
-  "at": [
-   "529f99ad"
-  ]
- },
- {
   "en": "You're a treasure!",
   "ru": "Ты сокровище!",
   "pl": "Jesteś skarbem!",
@@ -16298,22 +14834,6 @@
   ]
  },
  {
-  "en": "Your neighbour brought soup. Thank her warmly, with admiration.",
-  "ru": "Соседка принесла суп. Поблагодари тепло, с восхищением.",
-  "pl": "Sąsiadka przyniosła zupę. Podziękuj ciepło, z zachwytem.",
-  "at": [
-   "c51678c1"
-  ]
- },
- {
-  "en": "You used to underrate her — admit it.",
-  "ru": "Раньше ты её недооценивал — признай это.",
-  "pl": "Wcześniej jej nie doceniałeś — przyznaj to.",
-  "at": [
-   "69037b71"
-  ]
- },
- {
   "en": "encouraging: come on!",
   "ru": "подбадриваю: да ладно тебе!",
   "pl": "dodaję otuchy: no weź!",
@@ -16362,27 +14882,11 @@
   ]
  },
  {
-  "en": "Decline, but leave room for them to talk you round.",
-  "ru": "Откажись, но так, чтобы тебя ещё можно было уговорить.",
-  "pl": "Odmów, ale tak, żeby jeszcze można cię było namówić.",
-  "at": [
-   "d27a9e1c"
-  ]
- },
- {
   "en": "doch talks your sister round when she criticises her cake: 'come on, it's not bad!'.",
   "ru": "doch переубеждает сестру, которая ругает свой пирог: «да это же неплохо!».",
   "pl": "doch przekonuje siostrę, która krytykuje swoje ciasto: „ależ skąd, to jest niezłe!”.",
   "at": [
    "c61db8a6"
-  ]
- },
- {
-  "en": "You expected worse, but the cake is good. Admit it, surprised.",
-  "ru": "Ты ждал худшего, а пирог оказался вкусным. Признай это с удивлением.",
-  "pl": "Spodziewałeś się najgorszego, a ciasto okazało się smaczne. Przyznaj to ze zdziwieniem.",
-  "at": [
-   "77cf26cc"
   ]
  },
  {
@@ -16455,14 +14959,6 @@
   "pl": "Tu nur czyta się tylko jako „tylko”: „to tylko dobry pomysł (na razie nie plan)”. Jako partykuła nur występuje na przykład w życzeniach („Wäre er nur hier!”).",
   "at": [
    "25d2edf7"
-  ]
- },
- {
-  "en": "The train has come on time, but your friend still fears being late for the meeting. Reassure her.",
-  "ru": "Поезд пришёл вовремя, а подруга всё равно боится опоздать на встречу. Успокой её.",
-  "pl": "Pociąg przyjechał o czasie, a przyjaciółka mimo to boi się, że się spóźni na spotkanie. Uspokój ją.",
-  "at": [
-   "c54b7143"
   ]
  },
  {

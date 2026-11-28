@@ -96,38 +96,6 @@
   ]
  },
  {
-  "en": "She insists you didn't call. Contradict sharply.",
-  "ru": "Она настаивает, что ты не звонил. Возрази резко.",
-  "tr": "Aramadığını söyleyip duruyor. Sertçe itiraz et.",
-  "at": [
-   "c419bbb1"
-  ]
- },
- {
-  "en": "Tease your brother: so big, and scared!",
-  "ru": "Поддразни брата: большой, а боится!",
-  "tr": "Ağabeyine takıl: koca adam olmuş, hâlâ korkuyor!",
-  "at": [
-   "643ecc9a"
-  ]
- },
- {
-  "en": "She thinks it's required. Gently correct her.",
-  "ru": "Она думает, что так положено. Мягко поправь.",
-  "tr": "Ona “siz” demek zorunda olduğunu sanıyor. Nazikçe düzelt.",
-  "at": [
-   "5ecd3275"
-  ]
- },
- {
-  "en": "Turn your colleague down politely, leaving him a little hope.",
-  "ru": "Откажи коллеге вежливо, оставив ему маленькую надежду.",
-  "tr": "İş arkadaşını kibarca geri çevir, ama kapıyı tamamen kapatma.",
-  "at": [
-   "b2f1b78c"
-  ]
- },
- {
   "en": "Don't tell anyone!",
   "ru": "Никому ничего не говори!",
   "tr": "Kimseye bir şey söyleme!",
@@ -865,22 +833,6 @@
   ]
  },
  {
-  "en": "Your friend is shy about coming in. Reassure him he's not intruding.",
-  "ru": "Друг стесняется зайти. Успокой его — всё в порядке, он не мешает.",
-  "tr": "Arkadaşın içeri girmeye utanıyor. Onu rahatlat: her şey yolunda, kimseyi rahatsız etmiyor.",
-  "at": [
-   "d77c0966"
-  ]
- },
- {
-  "en": "He's been dithering for a minute. Hurry him up.",
-  "ru": "Он мнётся уже минуту. Поторопи его.",
-  "tr": "Bir dakikadır kapıda oyalanıyor. Onu acele ettir.",
-  "at": [
-   "303ff36e"
-  ]
- },
- {
   "en": "Call me!",
   "ru": "Позвони мне!",
   "tr": "Beni ara!",
@@ -1041,22 +993,6 @@
   ]
  },
  {
-  "en": "Your friend is leaving. Tell her she can call any time — you'll be glad.",
-  "ru": "Подруга уезжает. Скажи, что она может звонить в любое время — ты будешь рад.",
-  "tr": "Arkadaşın gidiyor. Ona istediği zaman arayabileceğini söyle — sevinirsin.",
-  "at": [
-   "2b1e379d"
-  ]
- },
- {
-  "en": "You're worried. Tell her firmly she must not forget to call.",
-  "ru": "Ты переживаешь. Строго скажи, чтобы она непременно позвонила.",
-  "tr": "Endişelisin. Ona, seni kesinlikle araması gerektiğini sertçe söyle.",
-  "at": [
-   "d36ae80d"
-  ]
- },
- {
   "en": "Give me the salt!",
   "ru": "Дай мне соль!",
   "tr": "Tuzu ver!",
@@ -1166,22 +1102,6 @@
   "tr": "“Sadece tuzu ver” tuhaf; burada düşünülecek bir şey yok. einfach, kişi tereddüt ettiğinde uyar: Nimm dir einfach!",
   "at": [
    "bee0237f"
-  ]
- },
- {
-  "en": "An ordinary request at the table, light and polite.",
-  "ru": "Обычная просьба за столом, вежливо и легко.",
-  "tr": "Sofrada sıradan bir rica, hafif ve kibar.",
-  "at": [
-   "96fb65c2"
-  ]
- },
- {
-  "en": "You've asked twice already. Show impatience.",
-  "ru": "Ты уже дважды просил. Покажи нетерпение.",
-  "tr": "İki kez istedin bile. Sabırsızlığını göster.",
-  "at": [
-   "336e740a"
   ]
  },
  {
@@ -1321,22 +1241,6 @@
   ]
  },
  {
-  "en": "The guest is shy. Make clear it's fine to help himself.",
-  "ru": "Гость стесняется. Дай понять, что можно смело брать.",
-  "tr": "Misafir çekingen. Rahatça alabileceğini belli et.",
-  "at": [
-   "7f6bf1b6"
-  ]
- },
- {
-  "en": "He's said no twice but clearly wants it. Talk him round.",
-  "ru": "Он отказывается уже второй раз, но явно хочет. Переубеди.",
-  "tr": "İki kez “istemem” dedi, ama belli ki istiyor. Onu ikna et.",
-  "at": [
-   "5ea16a87"
-  ]
- },
- {
   "en": "Listen!",
   "ru": "Слушай!",
   "tr": "Dinle!",
@@ -1366,14 +1270,6 @@
   "tr": "Bir dinle.",
   "at": [
    "8e740065"
-  ]
- },
- {
-  "en": "mal grabs attention: 'listen a sec' before something important.",
-  "ru": "mal привлекает внимание: «послушай-ка» перед важным.",
-  "tr": "mal dikkat çeker: önemli bir şeyden önce “bir dinle”.",
-  "at": [
-   "35880586"
   ]
  },
  {
@@ -1462,22 +1358,6 @@
   "tr": "Vurgulu DOCH, onun “bunu dinlemek istemiyorum” demesine karşı çıkar: sen yine de dinle!",
   "at": [
    "a3fb95c4"
-  ]
- },
- {
-  "en": "Your brother interrupts again. Reproach him — he should listen.",
-  "ru": "Брат опять перебивает. Упрекни его — пусть послушает.",
-  "tr": "Kardeşin yine sözünü kesiyor. Ona sitem et — dinlesin.",
-  "at": [
-   "6401c83e"
-  ]
- },
- {
-  "en": "You want to say something important. Get his attention in a friendly way.",
-  "ru": "Ты хочешь сказать что-то важное. Привлеки внимание дружелюбно.",
-  "tr": "Önemli bir şey söylemek istiyorsun. Dostça dikkatini çek.",
-  "at": [
-   "4fd963c0"
   ]
  },
  {
@@ -1617,22 +1497,6 @@
   ]
  },
  {
-  "en": "Your colleague stands awkwardly. Invite him to sit, warmly and politely.",
-  "ru": "Коллега неловко стоит. Пригласи его сесть тепло и вежливо.",
-  "tr": "İş arkadaşın mahcup bir şekilde ayakta duruyor. Onu sıcak ve kibar bir şekilde oturmaya davet et.",
-  "at": [
-   "8badfd7b"
-  ]
- },
- {
-  "en": "He said 'I'll stand'. Insist.",
-  "ru": "Он сказал «я постою». Настаивай.",
-  "tr": "“Ben ayakta durayım” dedi. Israr et.",
-  "at": [
-   "31ed531f"
-  ]
- },
- {
   "en": "Don't worry!",
   "ru": "Не волнуйся!",
   "tr": "Merak etme!",
@@ -1750,22 +1614,6 @@
   "tr": "einfach: bunu düşünmeyi bırak, yeter.",
   "at": [
    "de1547bb"
-  ]
- },
- {
-  "en": "Your friend is nervous before the exam. Reassure her it'll be fine.",
-  "ru": "Подруга нервничает перед экзаменом. Успокой её: всё будет хорошо.",
-  "tr": "Arkadaşın sınavdan önce gergin. Onu rahatlat: her şey yolunda gidecek.",
-  "at": [
-   "b9fbbc9b"
-  ]
- },
- {
-  "en": "Say it casually, like a friend: don't sweat it.",
-  "ru": "Скажи небрежно, по-дружески: не парься.",
-  "tr": "Rahat bir tavırla, dostça söyle: kafana takma.",
-  "at": [
-   "264a95a1"
   ]
  },
  {
@@ -1919,22 +1767,6 @@
   ]
  },
  {
-  "en": "Your son always forgets his key. Warn him sternly.",
-  "ru": "Сын вечно забывает ключ. Строго предупреди: иначе не попадёт домой.",
-  "tr": "Oğlun anahtarını hep unutuyor. Onu sertçe uyar: aksi hâlde eve giremez.",
-  "at": [
-   "f089345c"
-  ]
- },
- {
-  "en": "Remind him with a slight reproach — he always forgets it.",
-  "ru": "Напомни с лёгким упрёком — он ведь всегда его забывает.",
-  "tr": "Hafif bir sitemle hatırlat — o hep unutur.",
-  "at": [
-   "cf634684"
-  ]
- },
- {
   "en": "Don't touch the stove!",
   "ru": "Не трогай плиту!",
   "tr": "Ocağa dokunma!",
@@ -2055,22 +1887,6 @@
   ]
  },
  {
-  "en": "The stove is hot and the child reaches for it. Warn sharply.",
-  "ru": "Плита горячая, ребёнок тянется. Резко предупреди.",
-  "tr": "Ocak sıcak, çocuk uzanıyor. Sertçe uyar.",
-  "at": [
-   "1b0910d3"
-  ]
- },
- {
-  "en": "Say it with caring anxiety — anything but that!",
-  "ru": "Скажи заботливо, с тревогой — только не это!",
-  "tr": "Şefkatle, endişeyle söyle — yeter ki bu olmasın!",
-  "at": [
-   "9ba418b6"
-  ]
- },
- {
   "en": "Come in!",
   "ru": "Входите!",
   "tr": "Girin!",
@@ -2188,22 +2004,6 @@
   "tr": "Vurgulu DOCH, onun “bir dakikalığına geldim, burada durayım” demesine karşı çıkar: yine de girin.",
   "at": [
    "1faefdee"
-  ]
- },
- {
-  "en": "Your neighbour hesitates at the door. Politely reassure her.",
-  "ru": "Соседка робко стоит у двери. Вежливо успокой — она не мешает.",
-  "tr": "Komşun kapıda mahcup bir şekilde duruyor. Onu kibarca rahatlat — rahatsız etmiyor.",
-  "at": [
-   "8379e54b"
-  ]
- },
- {
-  "en": "She says: 'No, no, I'll stay out here.' Contradict her and insist she comes in.",
-  "ru": "Она говорит: «Нет-нет, я постою снаружи». Возрази и настаивай, чтобы всё-таки вошла.",
-  "tr": "“Ben dışarıda durayım, zahmet etmeyin” diyor. İtiraz et ve yine de içeri girmesinde ısrar et.",
-  "at": [
-   "0c6d0c38"
   ]
  },
  {
@@ -2335,22 +2135,6 @@
   ]
  },
  {
-  "en": "The kids complain they're cold. Shrug: well, close it then, what's the problem?",
-  "ru": "Дети жалуются, что им холодно. Пожми плечами: ну так закройте, в чём проблема.",
-  "tr": "Çocuklar üşüdüklerinden şikâyet ediyor. Omuz silk: üşüyorsanız kapatın, ne var bunda?",
-  "at": [
-   "63775194"
-  ]
- },
- {
-  "en": "A simple everyday request, no irritation.",
-  "ru": "Простая будничная просьба, без раздражения.",
-  "tr": "Basit, gündelik bir rica, sinirlenmeden.",
-  "at": [
-   "238dcb05"
-  ]
- },
- {
   "en": "Ask your dad!",
   "ru": "Спроси папу!",
   "tr": "Babana sor!",
@@ -2476,22 +2260,6 @@
   "tr": "einfach: çözüm basit — bilen birine sor.",
   "at": [
    "13c6dd82"
-  ]
- },
- {
-  "en": "You don't know. Shrug: nothing to be done, ask Dad.",
-  "ru": "Ты не знаешь ответа. Пожми плечами: что поделаешь, спроси папу.",
-  "tr": "Cevabı bilmiyorsun. Omuz silk: ne yapalım, babana sor.",
-  "at": [
-   "de7d7412"
-  ]
- },
- {
-  "en": "Suggest it in a friendly way, as a good idea.",
-  "ru": "Предложи по-дружески, как хорошую идею.",
-  "tr": "Dostça, iyi bir fikir gibi öner.",
-  "at": [
-   "e45da9b5"
   ]
  },
  {
@@ -2631,22 +2399,6 @@
   ]
  },
  {
-  "en": "The baby is finally asleep. Whisper a stern threat to your brother.",
-  "ru": "Ребёнок наконец уснул. Шёпотом, но очень строго пригрози брату.",
-  "tr": "Bebek sonunda uyudu. Fısıltıyla, ama çok sert bir şekilde kardeşini tehdit et.",
-  "at": [
-   "ec69e752"
-  ]
- },
- {
-  "en": "Reproach your brother: he can see the baby's asleep.",
-  "ru": "Упрекни брата: он же видит, что ребёнок спит.",
-  "tr": "Kardeşine sitem et: bebeğin uyuduğunu görüyor.",
-  "at": [
-   "14044926"
-  ]
- },
- {
   "en": "Try the soup!",
   "ru": "Попробуй суп!",
   "tr": "Çorbanın tadına bak!",
@@ -2780,22 +2532,6 @@
   "tr": "Vurgulu DOCH, “çorba sevmem” demesine karşı çıkar: yine de tadına bak.",
   "at": [
    "7bf1e31d"
-  ]
- },
- {
-  "en": "Your friend wrinkles his nose. Talk him round.",
-  "ru": "Друг морщится и не хочет пробовать. Переубеди его.",
-  "tr": "Arkadaşın burun kıvırıyor, tadına bakmak istemiyor. Onu ikna et.",
-  "at": [
-   "96f14d7f"
-  ]
- },
- {
-  "en": "An ordinary offer to taste.",
-  "ru": "Будничное предложение попробовать.",
-  "tr": "Tadına bakmak için gündelik bir öneri.",
-  "at": [
-   "a1e8d128"
   ]
  },
  {
@@ -2943,22 +2679,6 @@
   ]
  },
  {
-  "en": "Your friends are always late. Warn them: the train won't wait.",
-  "ru": "Друзья всегда опаздывают. Предупреди: поезд ждать не будет.",
-  "tr": "Arkadaşların hep geç kalıyor. Uyar: tren beklemez.",
-  "at": [
-   "145f1e59"
-  ]
- },
- {
-  "en": "Wish them a good trip and add one important condition.",
-  "ru": "Пожелай хорошей поездки и добавь важное условие.",
-  "tr": "İyi yolculuklar dile ve önemli bir şart ekle.",
-  "at": [
-   "d1182f8b"
-  ]
- },
- {
   "en": "Wait a sec!",
   "ru": "Подожди секунду!",
   "tr": "Bir saniye bekle!",
@@ -3087,22 +2807,6 @@
   ]
  },
  {
-  "en": "Your friend is at the door. Ask him to wait, casually.",
-  "ru": "Друг уже у двери. Попроси подождать, по-будничному.",
-  "tr": "Arkadaşın kapıda. Gündelik bir şekilde beklemesini rica et.",
-  "at": [
-   "9e5de20e"
-  ]
- },
- {
-  "en": "He says 'I'm off'. Insist.",
-  "ru": "Он говорит «я пошёл». Настаивай.",
-  "tr": "“Ben gidiyorum” diyor. Israr et.",
-  "at": [
-   "78e6b46b"
-  ]
- },
- {
   "en": "Say something!",
   "ru": "Скажи что-нибудь!",
   "tr": "Bir şey söyle!",
@@ -3220,30 +2924,6 @@
   "tr": "Yok yok, sen yine de söyle!",
   "at": [
    "0021e5b8"
-  ]
- },
- {
-  "en": "Stressed DOCH against 'I've nothing to say': say something anyway.",
-  "ru": "Ударное DOCH — против «мне нечего сказать»: всё-таки скажи.",
-  "tr": "Vurgulu DOCH, “söyleyecek bir şeyim yok” demesine karşı çıkar: yine de söyle.",
-  "at": [
-   "c9e5aa51"
-  ]
- },
- {
-  "en": "Your friend has been silent for ten minutes. Show impatience.",
-  "ru": "Друг молчит уже десять минут. Покажи нетерпение.",
-  "tr": "Arkadaşın on dakikadır susuyor. Sabırsızlığını göster.",
-  "at": [
-   "d224959a"
-  ]
- },
- {
-  "en": "Let him know he can safely voice criticism.",
-  "ru": "Дай понять, что он может спокойно высказать критику.",
-  "tr": "Eleştirisini rahatça söyleyebileceğini belli et.",
-  "at": [
-   "1d837512"
   ]
  },
  {
@@ -3380,22 +3060,6 @@
   "tr": "Vurgulu JA en sert uyarıdır: bana bulaşmayı aklından bile geçirme!",
   "at": [
    "31e50765"
-  ]
- },
- {
-  "en": "Your brother bothers you for the fifth time. Show impatience.",
-  "ru": "Брат мешает в пятый раз. Покажи нетерпение.",
-  "tr": "Kardeşin beşinci kez rahatsız ediyor. Sabırsızlığını göster.",
-  "at": [
-   "db09325b"
-  ]
- },
- {
-  "en": "Threaten: if he doesn't stop, he'll be sorry.",
-  "ru": "Пригрози: если не отстанет — пожалеет.",
-  "tr": "Tehdit et: rahat bırakmazsa pişman olacak.",
-  "at": [
-   "8b2a70a8"
   ]
  },
  {
@@ -3540,22 +3204,6 @@
   ]
  },
  {
-  "en": "Warn your sister sternly: it's a big secret.",
-  "ru": "Строго предупреди сестру: это большая тайна.",
-  "tr": "Kız kardeşini sertçe uyar: bu büyük bir sır.",
-  "at": [
-   "dbd5be75"
-  ]
- },
- {
-  "en": "You've told her everything and add at the end: but it's a secret.",
-  "ru": "Ты всё рассказал и в конце напоминаешь: но это секрет.",
-  "tr": "Her şeyi anlattın, sonunda hatırlatıyorsun: ama bu bir sır.",
-  "at": [
-   "852c28f3"
-  ]
- },
- {
   "en": "Finish it!",
   "ru": "Доедай!",
   "tr": "Yemeğini bitir!",
@@ -3692,22 +3340,6 @@
   ]
  },
  {
-  "en": "The guest is shy about finishing. Make clear it's fine.",
-  "ru": "Гость стесняется доесть. Дай понять, что можно.",
-  "tr": "Misafir bitirmeye utanıyor. Bitirebileceğini belli et.",
-  "at": [
-   "bee3e66d"
-  ]
- },
- {
-  "en": "He keeps saying no but clearly wants to. Talk him round.",
-  "ru": "Он всё отнекивается, но явно хочет. Переубеди.",
-  "tr": "Hep “istemem” diyor, ama belli ki istiyor. Onu ikna et.",
-  "at": [
-   "d414b9db"
-  ]
- },
- {
   "en": "Go over to him!",
   "ru": "Подойди к нему!",
   "tr": "Yanına git!",
@@ -3833,22 +3465,6 @@
   "tr": "einfach: fazla düşünme — git yanına, yeter.",
   "at": [
    "f1aa635e"
-  ]
- },
- {
-  "en": "Your child is scared. Reassure him: the dog is friendly.",
-  "ru": "Ребёнок боится. Успокой: собака добрая.",
-  "tr": "Çocuğun korkuyor. Onu rahatlat: köpek uysal.",
-  "at": [
-   "3fcb97bf"
-  ]
- },
- {
-  "en": "He's been standing there for five minutes. Spur him on, a bit impatiently.",
-  "ru": "Он стоит уже пять минут. Подбодри с лёгким нетерпением.",
-  "tr": "Beş dakikadır orada duruyor. Biraz sabırsızlıkla cesaret ver.",
-  "at": [
-   "e3a48335"
   ]
  },
  {
@@ -3996,22 +3612,6 @@
   ]
  },
  {
-  "en": "Warn your friend sternly: wake the parents and there'll be trouble.",
-  "ru": "Строго предупреди друга: разбудит родителей — будет беда.",
-  "tr": "Arkadaşını sertçe uyar: anne babayı uyandırırsa başı belaya girer.",
-  "at": [
-   "d58957f5"
-  ]
- },
- {
-  "en": "He's already rattling his keys. Urge him to be quiet, with a nudge.",
-  "ru": "Он уже гремит ключами. Призови к тишине с упрёком.",
-  "tr": "Şimdiden anahtarlarını şıngırdatıyor. Sitemle sessiz olmasını iste.",
-  "at": [
-   "3400f1fd"
-  ]
- },
- {
   "en": "Stay seated!",
   "ru": "Сиди!",
   "tr": "Kalkma, otur!",
@@ -4153,22 +3753,6 @@
   "tr": "Vurgulu JA sert bir emirdir, örneğin otobüste çocuğa; misafire yalnızca şaka olarak.",
   "at": [
    "e7d07317"
-  ]
- },
- {
-  "en": "The guest jumps up anyway. Mock-stern: don't you dare get up!",
-  "ru": "Гость всё-таки вскакивает. Шутливо-строго: не вздумай вставать!",
-  "tr": "Misafir gene fırlıyor. Şaka yollu sert ol: kalkmasın!",
-  "at": [
-   "03c0e91a"
-  ]
- },
- {
-  "en": "Your guest wants to help. Politely say there's no need.",
-  "ru": "Гость хочет помочь. Вежливо скажи, что не нужно.",
-  "tr": "Misafirin yardım etmek istiyor. Gerek olmadığını kibarca söyle.",
-  "at": [
-   "5b97957b"
   ]
  },
  {
@@ -4324,22 +3908,6 @@
   ]
  },
  {
-  "en": "Firmly tell your daughter: you must text!",
-  "ru": "Строго скажи дочери: обязательно напиши!",
-  "tr": "Kızına sertçe söyle: kesinlikle yazmalı!",
-  "at": [
-   "9e0d7b12"
-  ]
- },
- {
-  "en": "Add a reminder as you say goodbye.",
-  "ru": "На прощание добавь напоминание.",
-  "tr": "Vedalaşırken bir hatırlatma ekle.",
-  "at": [
-   "1a794cb9"
-  ]
- },
- {
   "en": "Do drive carefully!",
   "ru": "Да езжай ты осторожно!",
   "tr": "Dikkatli kullansana!",
@@ -4465,22 +4033,6 @@
   "tr": "Vurgulu JA en ısrarcı olanıdır: mutlaka dikkatli!",
   "at": [
    "13e42291"
-  ]
- },
- {
-  "en": "There's snow on the roads. Warn your husband firmly.",
-  "ru": "На дорогах снег. Строго предупреди мужа.",
-  "tr": "Yollar karlı. Kocanı sertçe uyar.",
-  "at": [
-   "4be3b8ba"
-  ]
- },
- {
-  "en": "He always speeds. Ask with a light reproach.",
-  "ru": "Он всегда гонит. Попроси с лёгким упрёком.",
-  "tr": "Hep hızlı sürüyor. Hafif bir sitemle rica et.",
-  "at": [
-   "59188c92"
   ]
  },
  {
@@ -4939,22 +4491,6 @@
   ]
  },
  {
-  "en": "Your friend looks sad. Ask calmly and warmly what's wrong.",
-  "ru": "Подруга грустит. Спокойно и тепло спроси, что случилось.",
-  "tr": "Arkadaşın üzgün görünüyor. Sakin ve sıcak bir şekilde ne olduğunu sor.",
-  "at": [
-   "f083485b"
-  ]
- },
- {
-  "en": "You've gone through every option and she says no to each. Press her.",
-  "ru": "Ты перебрал все варианты, она на всё отвечает «нет». Надави на неё.",
-  "tr": "Bütün seçenekleri saydın, hepsine “hayır” diyor. Üstele.",
-  "at": [
-   "f7213d1b"
-  ]
- },
- {
   "en": "Where's my phone?",
   "ru": "Где мой телефон?",
   "tr": "Telefonum nerede?",
@@ -5067,22 +4603,6 @@
   ]
  },
  {
-  "en": "You've searched everywhere and the phone is nowhere. Sound desperate.",
-  "ru": "Ты всё перерыл, телефона нигде нет. Вырази отчаяние.",
-  "tr": "Her yeri aradın, telefon hiçbir yerde yok. Çaresizliğini göster.",
-  "at": [
-   "e0a1b916"
-  ]
- },
- {
-  "en": "You're told: 'Not on the table, not in your bag.' Press: so where then?",
-  "ru": "Тебе говорят: «На столе нет, в сумке тоже». Надави: где же тогда?",
-  "tr": "Sana “Masada yok, çantanda da yok” diyorlar. Üstele: o hâlde nerede?",
-  "at": [
-   "b06080c7"
-  ]
- },
- {
   "en": "What time is it?",
   "ru": "Сколько времени?",
   "tr": "Saat kaç?",
@@ -5176,22 +4696,6 @@
   "tr": "“Wie spät ist es etwa?” düzgün bir cümle, ama etwa burada “aşağı yukarı” demektir (“saat aşağı yukarı kaç?”) — parçacık değil.",
   "at": [
    "13d7e7d4"
-  ]
- },
- {
-  "en": "Mid-conversation you suddenly wonder about the time.",
-  "ru": "Посреди разговора вдруг спохватился о времени.",
-  "tr": "Konuşmanın ortasında birden saat aklına geliyor.",
-  "at": [
-   "e125f7b7"
-  ]
- },
- {
-  "en": "Nobody has a watch — ask your friends to estimate the time.",
-  "ru": "Ни у кого нет часов — попроси друзей прикинуть время.",
-  "tr": "Kimsede saat yok — arkadaşlarından saati tahmin etmelerini iste.",
-  "at": [
-   "bc2cf3c1"
   ]
  },
  {
@@ -5315,22 +4819,6 @@
   ]
  },
  {
-  "en": "The kids have rejected everything; you're at your wits' end.",
-  "ru": "Дети всё отвергли, ты в отчаянии и не знаешь, что готовить.",
-  "tr": "Çocuklar her şeyi reddetti; çaresizsin ve ne pişireceğini bilmiyorsun.",
-  "at": [
-   "505597f6"
-  ]
- },
- {
-  "en": "You sigh: there's no real choice, it'll be pasta again.",
-  "ru": "Вздыхаешь: выбора всё равно нет, опять будут макароны.",
-  "tr": "İç çekiyorsun: nasılsa başka seçenek yok, yine makarna olacak.",
-  "at": [
-   "4a23702f"
-  ]
- },
- {
   "en": "Who said that?",
   "ru": "Кто это сказал?",
   "tr": "Bunu kim söyledi?",
@@ -5451,22 +4939,6 @@
   ]
  },
  {
-  "en": "You're surprised by the rumour — ask with interest where it came from.",
-  "ru": "Ты удивлён слухом — спроси с интересом, откуда он.",
-  "tr": "Söylentiye şaşırdın — nereden çıktığını ilgiyle sor.",
-  "at": [
-   "5638dade"
-  ]
- },
- {
-  "en": "You know perfectly well who the gossip is. Ask ironically.",
-  "ru": "Ты отлично знаешь, кто болтун. Спроси с иронией.",
-  "tr": "Gevezenin kim olduğunu çok iyi biliyorsun. İronik bir şekilde sor.",
-  "at": [
-   "326524b9"
-  ]
- },
- {
   "en": "Who has time for that?",
   "ru": "У кого есть на это время?",
   "tr": "Buna kimin vakti var?",
@@ -5544,14 +5016,6 @@
   "tr": "bloß gibi: şaşkın bir ünlem olarak mümkün, ama retorik “hiç kimse” için schon denir.",
   "at": [
    "8223f44c"
-  ]
- },
- {
-  "en": "Mum suggests baking bread daily. Make clear nobody has time for that.",
-  "ru": "Мама предлагает печь хлеб каждый день. Дай понять, что времени на это нет ни у кого.",
-  "tr": "Annen her gün ekmek yapmayı öneriyor. Buna kimsenin vakti olmadığını belli et.",
-  "at": [
-   "d7c8d068"
   ]
  },
  {
@@ -5675,22 +5139,6 @@
   ]
  },
  {
-  "en": "Gently, without reproach, nudge your friend towards calling his sister.",
-  "ru": "Мягко, без упрёка подтолкни друга к мысли позвонить сестре.",
-  "tr": "Yumuşakça, sitem etmeden arkadaşını kız kardeşini aramaya yönlendir.",
-  "at": [
-   "2d246a96"
-  ]
- },
- {
-  "en": "He's been complaining for months and never calls. You're exasperated.",
-  "ru": "Он месяцами жалуется и не звонит. Ты уже раздражён.",
-  "tr": "Aylardır yakınıyor ve aramıyor. Sabrın taşmak üzere.",
-  "at": [
-   "3abc1506"
-  ]
- },
- {
   "en": "What was your name?",
   "ru": "Как ваша фамилия?",
   "tr": "Adınız nedir?",
@@ -5787,14 +5235,6 @@
   ]
  },
  {
-  "en": "A customer introduced himself but you forgot the name. Ask again politely.",
-  "ru": "Клиент представился, но ты забыл имя. Вежливо переспроси.",
-  "tr": "Müşteri adını söyledi, ama unuttun. Kibarca yeniden sor.",
-  "at": [
-   "3a01795c"
-  ]
- },
- {
   "en": "What do you know about it?",
   "ru": "Что ты об этом знаешь?",
   "tr": "Bu konuda ne biliyorsun?",
@@ -5872,14 +5312,6 @@
   "tr": "bloß gibi: nur “yalnızca” diye anlaşılırdı.",
   "at": [
    "25cbd76c"
-  ]
- },
- {
-  "en": "Your little brother is lecturing you. Make clear he knows nothing about it.",
-  "ru": "Младший брат учит тебя жить. Дай понять, что он ничего в этом не смыслит.",
-  "tr": "Küçük kardeşin sana akıl veriyor. Bu işten hiç anlamadığını belli et.",
-  "at": [
-   "d171d564"
   ]
  },
  {
@@ -6031,22 +5463,6 @@
   ]
  },
  {
-  "en": "Ask your neighbour for help as politely and tentatively as you can.",
-  "ru": "Попроси соседа помочь как можно вежливее и осторожнее.",
-  "tr": "Komşundan olabildiğince kibar ve temkinli bir şekilde yardım iste.",
-  "at": [
-   "9fa93a0e"
-  ]
- },
- {
-  "en": "Casually ask your brother to give you a hand for a moment.",
-  "ru": "Просто, по-будничному попроси брата помочь на минутку.",
-  "tr": "Kardeşinden gündelik bir şekilde biraz yardım iste.",
-  "at": [
-   "a7f8eb56"
-  ]
- },
- {
   "en": "Do you have a moment?",
   "ru": "У тебя есть минутка?",
   "tr": "Biraz vaktin var mı?",
@@ -6169,14 +5585,6 @@
   ]
  },
  {
-  "en": "Ask your colleague if she has a minute — very tactfully.",
-  "ru": "Спроси коллегу, найдётся ли у неё минутка, — очень деликатно.",
-  "tr": "İş arkadaşına biraz vakti olup olmadığını sor — çok nazikçe.",
-  "at": [
-   "4213b654"
-  ]
- },
- {
   "en": "Do you have a pen?",
   "ru": "У вас есть ручка?",
   "tr": "Kaleminiz var mı?",
@@ -6281,14 +5689,6 @@
   ]
  },
  {
-  "en": "Politely ask the clerk for a pen.",
-  "ru": "Вежливо попроси у служащего ручку.",
-  "tr": "Görevliden kibarca bir kalem iste.",
-  "at": [
-   "3ab6fb3f"
-  ]
- },
- {
   "en": "Can you be quieter?",
   "ru": "Можешь потише?",
   "tr": "Biraz daha sessiz olabilir misin?",
@@ -6390,22 +5790,6 @@
   "tr": "einfach — “sadece yap, tartışma”: açıklamalarından bıktın.",
   "at": [
    "2690aa9e"
-  ]
- },
- {
-  "en": "1 a.m., you're asking for the third time and you're angry, though the form is polite.",
-  "ru": "Час ночи, ты просишь в третий раз и злишься, хотя форма вежливая.",
-  "tr": "Gece saat bir, üçüncü kez rica ediyorsun ve kızgınsın, ama biçim kibar.",
-  "at": [
-   "42963d43"
-  ]
- },
- {
-  "en": "Ask your flatmate casually and in a friendly way to turn it down.",
-  "ru": "Дружелюбно и по-будничному попроси соседа сделать тише.",
-  "tr": "Ev arkadaşından dostça ve gündelik bir şekilde sesi kısmasını iste.",
-  "at": [
-   "4312fd24"
   ]
  },
  {
@@ -6551,22 +5935,6 @@
   ]
  },
  {
-  "en": "You suspect something's wrong: he hasn't eaten all day.",
-  "ru": "Ты подозреваешь неладное: он весь день ничего не ел.",
-  "tr": "Bir terslikten şüpheleniyorsun: bütün gün hiçbir şey yemedi.",
-  "at": [
-   "6784cbf6"
-  ]
- },
- {
-  "en": "You're surprised and ask kindly, without suspicion.",
-  "ru": "Ты удивлён и спрашиваешь с участием, без подозрений.",
-  "tr": "Şaşırdın ve şüphelenmeden, ilgiyle soruyorsun.",
-  "at": [
-   "dfc9cda8"
-  ]
- },
- {
   "en": "Are you ill?",
   "ru": "Ты заболела?",
   "tr": "Hasta mısın?",
@@ -6644,22 +6012,6 @@
   "tr": "etwa: istemediğin cevabın doğru olmasından korkuyorsun — “sakın hasta olduğunu söyleme” (yarın önemli bir toplantı var).",
   "at": [
    "2cb4480e"
-  ]
- },
- {
-  "en": "Your colleague is coughing. Ask with concern.",
-  "ru": "Коллега кашляет. Спроси с участием, что с ней.",
-  "tr": "İş arkadaşın öksürüyor. Ona ne olduğunu ilgiyle sor.",
-  "at": [
-   "9aa97b96"
-  ]
- },
- {
-  "en": "You dread hearing 'yes' — there's a big meeting tomorrow.",
-  "ru": "Ты боишься услышать «да» — завтра важная встреча.",
-  "tr": "“Evet” duymaktan korkuyorsun — yarın önemli bir toplantı var.",
-  "at": [
-   "c2187a58"
   ]
  },
  {
@@ -6767,22 +6119,6 @@
   ]
  },
  {
-  "en": "You're surprised and not very pleased that he's coming too.",
-  "ru": "Ты удивлён и не очень рад, что он тоже собрался идти.",
-  "tr": "Onun da gelmeye karar vermesine şaşırdın ve pek sevinmedin.",
-  "at": [
-   "791d3a94"
-  ]
- },
- {
-  "en": "In passing, check your friend's plans for tonight.",
-  "ru": "Между делом уточни у подруги планы на вечер.",
-  "tr": "Laf arasında arkadaşınla bu akşamki planları netleştir.",
-  "at": [
-   "8c5a7f89"
-  ]
- },
- {
   "en": "Are you serious?",
   "ru": "Ты серьёзно?",
   "tr": "Ciddi misin?",
@@ -6876,14 +6212,6 @@
   "tr": "etwa çok sık kullanılır: şaka olmasını umuyor ve olmamasından korkuyorsun.",
   "at": [
    "c0e83ee2"
-  ]
- },
- {
-  "en": "You hope he's joking: a tent in winter?!",
-  "ru": "Ты надеешься, что он шутит: зимой в палатке?!",
-  "tr": "Şaka yaptığını umuyorsun: kışın çadırda mı?!",
-  "at": [
-   "946c48e4"
   ]
  },
  {
@@ -6988,14 +6316,6 @@
   "tr": "etwa kuşku ve sitemdir: neredeyse eminsin ve memnun değilsin.",
   "at": [
    "53022e24"
-  ]
- },
- {
-  "en": "You're nearly sure your brother took the bike without asking, and you're cross.",
-  "ru": "Ты почти уверен, что брат без спроса взял велосипед, и злишься.",
-  "tr": "Kardeşinin bisikleti sormadan aldığından neredeyse eminsin ve kızgınsın.",
-  "at": [
-   "3e4e395e"
   ]
  },
  {
@@ -7137,22 +6457,6 @@
   ]
  },
  {
-  "en": "You agreed yesterday. You expect him to confirm.",
-  "ru": "Вы вчера договорились. Ты ждёшь подтверждения.",
-  "tr": "Dün anlaşmıştınız. Onaylamasını bekliyorsun.",
-  "at": [
-   "7b0f91ef"
-  ]
- },
- {
-  "en": "You weren't counting on him coming and aren't too pleased.",
-  "ru": "Ты не рассчитывал, что он пойдёт, и не очень этому рад.",
-  "tr": "Onun geleceğini hesaba katmamıştın ve buna pek sevinmedin.",
-  "at": [
-   "4a65afe8"
-  ]
- },
- {
   "en": "You'll manage on your own?",
   "ru": "Ты справишься одна?",
   "tr": "Tek başına halledebilecek misin?",
@@ -7278,22 +6582,6 @@
   "tr": "Konuşma dilinde “Du kommst eh allein zurecht?” = “nasılsa tek başına halledersin?” — yöresel ve baştan savma gelir.",
   "at": [
    "1ffce940"
-  ]
- },
- {
-  "en": "Reassure your grandma (and yourself): it'll definitely be fine.",
-  "ru": "Успокой бабушку (и себя): всё точно будет хорошо.",
-  "tr": "Büyükanneni (ve kendini) rahatlat: her şey kesinlikle yolunda gidecek.",
-  "at": [
-   "f1dd2462"
-  ]
- },
- {
-  "en": "She always shops alone — you expect a 'yes'.",
-  "ru": "Она всегда ходит одна — ты ждёшь от неё «да».",
-  "tr": "O hep tek başına alışveriş yapar — ondan “evet” bekliyorsun.",
-  "at": [
-   "21b692af"
   ]
  },
  {
@@ -7465,22 +6753,6 @@
   ]
  },
  {
-  "en": "Ask your colleague to open the window, simply and in a friendly way.",
-  "ru": "Попроси коллегу открыть окно — просто и по-дружески.",
-  "tr": "İş arkadaşından pencereyi açmasını iste — sade ve dostça.",
-  "at": [
-   "0ed0912a"
-  ]
- },
- {
-  "en": "It's minus ten outside and he reaches for the window. You're alarmed.",
-  "ru": "На улице минус десять, а он тянется к окну. Ты в ужасе.",
-  "tr": "Dışarısı eksi on derece, o ise pencereye uzanıyor. Dehşet içindesin.",
-  "at": [
-   "9fe064aa"
-  ]
- },
- {
   "en": "Where have you been all this time?",
   "ru": "Где ты был всё это время?",
   "tr": "Bunca zaman neredeydin?",
@@ -7582,22 +6854,6 @@
   "tr": "Vurgulu DENN bahanelerden sonra gelir (“Max'ta değildim, kulüpte değildim…”): o hâlde neredeydin?",
   "at": [
    "fd2a8799"
-  ]
- },
- {
-  "en": "Your son is back at midnight. You've been worried sick — ask anxiously.",
-  "ru": "Сын вернулся в полночь. Ты весь вечер волновался — спроси с тревогой.",
-  "tr": "Oğlun gece yarısı döndü. Bütün akşam endişelendin — endişeyle sor.",
-  "at": [
-   "d5eda6da"
-  ]
- },
- {
-  "en": "He only says where he WASN'T. Press him: so where, then?",
-  "ru": "Он говорит только, где его НЕ было. Надави: а где тогда?",
-  "tr": "Yalnızca nerede olmadığını söylüyor. Üstele: o hâlde nerede?",
-  "at": [
-   "c426f19f"
   ]
  },
  {
@@ -7705,22 +6961,6 @@
   ]
  },
  {
-  "en": "You're desperate — you see no way out.",
-  "ru": "Ты в отчаянии: выхода не видно.",
-  "tr": "Çaresizsin — çıkış yolu görmüyorsun.",
-  "at": [
-   "03300760"
-  ]
- },
- {
-  "en": "Challenge your boss: the plan is unrealistic.",
-  "ru": "Спроси шефа с претензией: план нереальный.",
-  "tr": "Şefe itiraz ederek sor: plan gerçekçi değil.",
-  "at": [
-   "01dce21a"
-  ]
- },
- {
   "en": "Who's that?",
   "ru": "Кто это?",
   "tr": "Bu kim?",
@@ -7814,22 +7054,6 @@
   "tr": "Vurgulu DENN: “iş arkadaşım değil, kardeşim değil…” diyor, sen de üsteliyorsun: o hâlde kim?",
   "at": [
    "cf343e0a"
-  ]
- },
- {
-  "en": "You wonder to yourself who it could be.",
-  "ru": "Ты гадаешь про себя, кто бы это мог быть.",
-  "tr": "Bunun kim olabileceğini kendi kendine tahmin etmeye çalışıyorsun.",
-  "at": [
-   "b2cdc675"
-  ]
- },
- {
-  "en": "She says he's not a colleague, not her brother, not a cousin. Press her: so who, then?",
-  "ru": "Она говорит: «не коллега, не брат, не двоюродный брат». Надави: ну кто же тогда?",
-  "tr": "“İş arkadaşım değil, kardeşim değil, kuzenim değil” diyor. Üstele: o hâlde kim?",
-  "at": [
-   "51d1a9fc"
   ]
  },
  {
@@ -7937,22 +7161,6 @@
   ]
  },
  {
-  "en": "Ask with concern and a light reproach — you'd have helped.",
-  "ru": "Спроси с участием и лёгким упрёком: ты бы ведь помог.",
-  "tr": "İlgiyle ve hafif bir sitemle sor: yardım ederdin.",
-  "at": [
-   "e04127c9"
-  ]
- },
- {
-  "en": "You're upset and sad that she kept quiet.",
-  "ru": "Тебе обидно и горько, что она молчала.",
-  "tr": "Sustuğu için kırgın ve üzgünsün.",
-  "at": [
-   "e3a8f8dc"
-  ]
- },
- {
   "en": "Aren't you cold?",
   "ru": "Тебе не холодно?",
   "tr": "Üşümüyor musun?",
@@ -8030,22 +7238,6 @@
   "tr": "etwa hayret dolu bir inanamamadır, biraz da hoşnutsuzluk: gerçekten üşümüyor gibi ve buna inanamıyorsun (bu soğukta mı?).",
   "at": [
    "bca02357"
-  ]
- },
- {
-  "en": "You're surprised: it's winter and he's in a T-shirt. Ask.",
-  "ru": "Ты удивлён: зима, а он в футболке. Спроси.",
-  "tr": "Şaşırdın: kış ve o tişörtle. Sor.",
-  "at": [
-   "de7d8eef"
-  ]
- },
- {
-  "en": "It looks like he really isn't cold — you can hardly believe it.",
-  "ru": "Похоже, ему и правда не холодно — ты не можешь в это поверить.",
-  "tr": "Gerçekten üşümüyor gibi — buna inanamıyorsun.",
-  "at": [
-   "3b249f3d"
   ]
  },
  {
@@ -8129,22 +7321,6 @@
   ]
  },
  {
-  "en": "He promised to quit. Ask with suspicion and disapproval.",
-  "ru": "Он обещал бросить. Спроси с подозрением и упрёком.",
-  "tr": "Bırakacağına söz vermişti. Kuşkuyla ve sitemle sor.",
-  "at": [
-   "9f0c0eaa"
-  ]
- },
- {
-  "en": "Bring it up as if in passing.",
-  "ru": "Заведи разговор как бы невзначай.",
-  "tr": "Konuyu laf arasındaymış gibi aç.",
-  "at": [
-   "3adff913"
-  ]
- },
- {
   "en": "Can't you swim?",
   "ru": "Ты не умеешь плавать?",
   "tr": "Yüzme bilmiyor musun?",
@@ -8225,22 +7401,6 @@
   ]
  },
  {
-  "en": "He's the only one not swimming. Ask, surprised.",
-  "ru": "Он единственный не купается. Удивись и спроси.",
-  "tr": "Yüzmeyen tek kişi o. Şaşır ve sor.",
-  "at": [
-   "7903f739"
-  ]
- },
- {
-  "en": "You can't believe it — and tease him a bit.",
-  "ru": "Ты не можешь поверить — и чуть подтруниваешь.",
-  "tr": "İnanamıyorsun — ve ona biraz takılıyorsun.",
-  "at": [
-   "f06ea507"
-  ]
- },
- {
   "en": "Are you scared?",
   "ru": "Ты боишься?",
   "tr": "Korkuyor musun?",
@@ -8318,14 +7478,6 @@
   "tr": "etwa alaycı bir inanamamadır: koca ağabey korkuyor mu? Klasik bir takılma.",
   "at": [
    "a9e257e8"
-  ]
- },
- {
-  "en": "Ask without mocking — you just see him hesitating.",
-  "ru": "Спроси без насмешки — просто видишь, что он мнётся.",
-  "tr": "Alay etmeden sor — sadece tereddüt ettiğini görüyorsun.",
-  "at": [
-   "0ac75bf8"
   ]
  },
  {
@@ -8433,22 +7585,6 @@
   ]
  },
  {
-  "en": "You've been looking for half an hour and are almost desperate.",
-  "ru": "Ищешь очки уже полчаса и почти в отчаянии.",
-  "tr": "Yarım saattir gözlüğünü arıyorsun ve neredeyse çaresizsin.",
-  "at": [
-   "43129e82"
-  ]
- },
- {
-  "en": "Calmly wonder aloud where they could be.",
-  "ru": "Спокойно гадаешь вслух, где они могут быть.",
-  "tr": "Nerede olabileceklerini sakince, yüksek sesle tahmin et.",
-  "at": [
-   "5f21341c"
-  ]
- },
- {
   "en": "Do you have a table free?",
   "ru": "У вас есть свободный столик?",
   "tr": "Boş masanız kaldı mı?",
@@ -8526,14 +7662,6 @@
   "tr": "etwa istenmeyen bir cevap bekler: “Haben Sie etwa noch einen Tisch frei?” = “yoksa masanız mı var?” — ancak sevinçli bir şaşkınlık olarak.",
   "at": [
    "43d0ccf1"
-  ]
- },
- {
-  "en": "Ask the waiter politely and modestly.",
-  "ru": "Вежливо и скромно спроси официанта.",
-  "tr": "Garsona kibar ve alçakgönüllü bir şekilde sor.",
-  "at": [
-   "c196b6bd"
   ]
  },
  {
@@ -8617,22 +7745,6 @@
   ]
  },
  {
-  "en": "Be indignant: that price, and an almost empty plate!",
-  "ru": "Возмутись: за такие деньги почти пустая тарелка!",
-  "tr": "Öfkelen: bu fiyata neredeyse boş bir tabak!",
-  "at": [
-   "865a4c6b"
-  ]
- },
- {
-  "en": "Calmly check with the waiter, no complaint.",
-  "ru": "Спокойно уточни у официанта, без претензии.",
-  "tr": "Garsonla sakince, şikâyet etmeden netleştir.",
-  "at": [
-   "ed5bef56"
-  ]
- },
- {
   "en": "Are you angry with me?",
   "ru": "Ты на меня злишься?",
   "tr": "Bana kızgın mısın?",
@@ -8710,22 +7822,6 @@
   "tr": "etwa: “evet” cevabından korkuyor ve öyle olmamasını umuyorsun.",
   "at": [
    "ca456336"
-  ]
- },
- {
-  "en": "You fear she's upset and hope she isn't.",
-  "ru": "Ты боишься, что она обиделась, и надеешься, что нет.",
-  "tr": "Kırıldığından korkuyor ve kırılmamış olmasını umuyorsun.",
-  "at": [
-   "70db58d0"
-  ]
- },
- {
-  "en": "Ask directly but calmly, to clear things up.",
-  "ru": "Спроси прямо, но спокойно, чтобы прояснить.",
-  "tr": "Açıkça ama sakince sor, durumu netleştirmek için.",
-  "at": [
-   "914b47d7"
   ]
  },
  {
@@ -8833,22 +7929,6 @@
   ]
  },
  {
-  "en": "You're shocked by her green hair.",
-  "ru": "Ты в шоке от её зелёных волос.",
-  "tr": "Yeşil saçları karşısında şoktasın.",
-  "at": [
-   "8ac15854"
-  ]
- },
- {
-  "en": "She says she did nothing. Press her.",
-  "ru": "Она говорит, что ничего не делала. Надави.",
-  "tr": "Hiçbir şey yapmadığını söylüyor. Üstele.",
-  "at": [
-   "4a6d0c07"
-  ]
- },
- {
   "en": "Why are you crying?",
   "ru": "Почему ты плачешь?",
   "tr": "Neden ağlıyorsun?",
@@ -8950,22 +8030,6 @@
   "tr": "Vurgulu DENN: “Bir yere mi çarptın? — Hayır. Bir şey mi kırdın? — Hayır.” — o hâlde neden?",
   "at": [
    "333bfd85"
-  ]
- },
- {
-  "en": "Your son is crying. Ask warmly and kindly.",
-  "ru": "Сын плачет. Спроси тепло и участливо.",
-  "tr": "Oğlun ağlıyor. Sıcak ve ilgiyle sor.",
-  "at": [
-   "6bef3e63"
-  ]
- },
- {
-  "en": "You've tried every reason and he says no to all.",
-  "ru": "Ты перебрал все причины, он на всё говорит «нет».",
-  "tr": "Bütün nedenleri saydın, hepsine “hayır” diyor.",
-  "at": [
-   "aeabb8a3"
   ]
  },
  {
@@ -9288,22 +8352,6 @@
   ]
  },
  {
-  "en": "Your friend argues with an obvious rule. Shrug: nothing to be done.",
-  "ru": "Друг спорит с очевидным правилом. Пожми плечами: ничего не поделаешь.",
-  "tr": "Arkadaşın apaçık bir kurala itiraz ediyor. Omuz silk: yapacak bir şey yok.",
-  "at": [
-   "8325dfaa"
-  ]
- },
- {
-  "en": "He says 'no, it isn't' for the third time. Insist.",
-  "ru": "Он в третий раз говорит «нет, это не так». Настой на своём.",
-  "tr": "Üçüncü kez “hayır, öyle değil” diyor. Üstele.",
-  "at": [
-   "d1de06b9"
-  ]
- },
- {
   "en": "I don't have time.",
   "ru": "У меня нет времени.",
   "tr": "Vaktim yok.",
@@ -9472,14 +8520,6 @@
   ]
  },
  {
-  "en": "You already told him you're busy. Refuse, irritated.",
-  "ru": "Ты уже говорил ему, что занят. Откажи с раздражением.",
-  "tr": "Ona meşgul olduğunu daha önce söylemiştin. Sinirle reddet.",
-  "at": [
-   "47fba7fa"
-  ]
- },
- {
   "en": "You know that.",
   "ru": "Ты это знаешь.",
   "tr": "Bunu biliyorsun.",
@@ -9621,22 +8661,6 @@
   "tr": "İfade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. Parçacık olarak ricalarda (Kannst du vielleicht…?) ve ünlemlerde olur.",
   "at": [
    "aeee8ebe"
-  ]
- },
- {
-  "en": "Reassure her warmly: she knows the answer already.",
-  "ru": "Успокой её тепло: ответ ей и так известен.",
-  "tr": "Onu sıcak bir şekilde rahatlat: cevabı zaten biliyor.",
-  "at": [
-   "c138e24c"
-  ]
- },
- {
-  "en": "She replies 'no, I don't'. Contradict firmly.",
-  "ru": "Она отвечает «нет, не знаю». Возрази настойчиво.",
-  "tr": "“Hayır, bilmiyorum” diyor. Israrla itiraz et.",
-  "at": [
-   "54fb1fe9"
   ]
  },
  {
@@ -9808,22 +8832,6 @@
   ]
  },
  {
-  "en": "The child is whining. Reassure him it'll be fine.",
-  "ru": "Ребёнок хнычет. Успокой его: всё будет хорошо.",
-  "tr": "Çocuk mızıldanıyor. Onu rahatlat: her şey yoluna girecek.",
-  "at": [
-   "50998322"
-  ]
- },
- {
-  "en": "You're not sure, but you think it'll be soon.",
-  "ru": "Ты не уверен, но думаешь, что скоро.",
-  "tr": "Emin değilsin, ama yakında geleceğini düşünüyorsun.",
-  "at": [
-   "cd4d84c7"
-  ]
- },
- {
   "en": "It doesn't matter.",
   "ru": "Это неважно.",
   "tr": "Fark etmez.",
@@ -9981,22 +8989,6 @@
   "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Das ist vielleicht egal” = “belki fark etmez”.",
   "at": [
    "047fd190"
-  ]
- },
- {
-  "en": "She's been agonising for ten minutes. Talk her round, friendly.",
-  "ru": "Она мучается уже десять минут. Переубеди её дружески.",
-  "tr": "On dakikadır karar veremiyor. Onu dostça ikna et.",
-  "at": [
-   "751fdf79"
-  ]
- },
- {
-  "en": "Say it makes no difference at all, a bit indifferently.",
-  "ru": "Скажи, что разницы нет никакой, с лёгким безразличием.",
-  "tr": "Hiç fark etmediğini söyle, hafif bir umursamazlıkla.",
-  "at": [
-   "3f5f2a94"
   ]
  },
  {
@@ -10173,22 +9165,6 @@
   "tr": "Zarf olarak “belki yorgunsun” mümkündür, ama bu parçacık değil. Parçacık olarak vielleicht yalnızca ünlemde olur: “Du bist vielleicht müde!” (“Amma da yorgunsun!”).",
   "at": [
    "be805c74"
-  ]
- },
- {
-  "en": "He's been yawning all evening and doesn't get why he's off. Calmly explain what it is.",
-  "ru": "Он весь вечер зевает и не понимает, что с ним. Спокойно объясни, в чём дело.",
-  "tr": "Bütün akşam esniyor ve ona ne olduğunu anlamıyor. Sakince sebebini açıkla.",
-  "at": [
-   "0e800ba9"
-  ]
- },
- {
-  "en": "He denies being tired. Insist.",
-  "ru": "Он отрицает, что устал. Настой.",
-  "tr": "Yorgun olduğunu inkâr ediyor. Üstele.",
-  "at": [
-   "5461fc51"
   ]
  },
  {
@@ -10392,22 +9368,6 @@
   ]
  },
  {
-  "en": "The guest feels awkward. Make clear he's welcome and it's no trouble.",
-  "ru": "Гость стесняется. Дай понять, что ему тут рады и это не трудно.",
-  "tr": "Misafir mahcup. Burada hoş karşılandığını ve bunun zahmet olmadığını belli et.",
-  "at": [
-   "77ad9226"
-  ]
- },
- {
-  "en": "He says 'no, I can't'. Contradict.",
-  "ru": "Он говорит «нет, не могу». Возрази.",
-  "tr": "“Hayır, kalamam” diyor. İtiraz et.",
-  "at": [
-   "f8412221"
-  ]
- },
- {
   "en": "He's ill.",
   "ru": "Он болен.",
   "tr": "Hasta.",
@@ -10584,22 +9544,6 @@
   ]
  },
  {
-  "en": "You don't know exactly why he's away, but you have a guess.",
-  "ru": "Ты не знаешь точно, почему его нет, но догадываешься.",
-  "tr": "Neden gelmediğini tam bilmiyorsun, ama tahmin ediyorsun.",
-  "at": [
-   "633aa6b2"
-  ]
- },
- {
-  "en": "A colleague asks where he is again, though she knows. Remind her, reproachfully.",
-  "ru": "Коллега опять спрашивает, где он, хотя знает. Напомни с упрёком.",
-  "tr": "İş arkadaşın, bildiği hâlde yine nerede olduğunu soruyor. Sitemle hatırlat.",
-  "at": [
-   "16cdc202"
-  ]
- },
- {
   "en": "I didn't mean it like that.",
   "ru": "Я это не так имел в виду.",
   "tr": "Öyle demek istemedim.",
@@ -10749,22 +9693,6 @@
   "tr": "İfade cümlesinde vielleicht parçacık değil, zarftır: “belki öyle söylenmemişti”.",
   "at": [
    "1893c928"
-  ]
- },
- {
-  "en": "Make up with her, softly and warmly.",
-  "ru": "Помирись с ней, мягко и тепло.",
-  "tr": "Onunla barış, yumuşak ve sıcak bir şekilde.",
-  "at": [
-   "c265cd59"
-  ]
- },
- {
-  "en": "You're defending yourself: she misunderstood.",
-  "ru": "Ты защищаешься: она тебя неправильно поняла.",
-  "tr": "Kendini savunuyorsun: seni yanlış anladı.",
-  "at": [
-   "b9df9c5b"
   ]
  },
  {
@@ -10968,22 +9896,6 @@
   ]
  },
  {
-  "en": "Your child is upset about the rain. Suggest postponing, lightly.",
-  "ru": "Ребёнок расстроен из-за дождя. Предложи перенос легко и без давления.",
-  "tr": "Çocuğun yağmur yüzünden üzgün. Ertelemeyi baskısız, hafifçe öner.",
-  "at": [
-   "05d45084"
-  ]
- },
- {
-  "en": "Accept the weather: oh well, tomorrow then.",
-  "ru": "Смирись с погодой: ну что поделаешь, завтра.",
-  "tr": "Havaya boyun eğ: ne yapalım, yarına kaldı.",
-  "at": [
-   "3cc9eefd"
-  ]
- },
- {
   "en": "That can happen.",
   "ru": "Такое может случиться.",
   "tr": "Böyle şeyler olabilir.",
@@ -11157,22 +10069,6 @@
   "tr": "“Das kann ruhig passieren” = “olursa olsun, önemli değil” — mümkün, ama olup bitmiş bir şeyden sonra teselli değil, gelecekle ilgili.",
   "at": [
    "f63886c5"
-  ]
- },
- {
-  "en": "Your colleague is very upset. Comfort him as gently as possible.",
-  "ru": "Коллега очень расстроен. Утешь его как можно мягче.",
-  "tr": "İş arkadaşın çok üzgün. Onu olabildiğince yumuşak bir şekilde teselli et.",
-  "at": [
-   "0f3aa48d"
-  ]
- },
- {
-  "en": "The boss is scolding. Contradict him: this can happen.",
-  "ru": "Начальник ругается. Возрази ему: такое вполне может случиться.",
-  "tr": "Şef azarlıyor. Ona itiraz et: böyle şeyler pekâlâ olabilir.",
-  "at": [
-   "174e80c4"
   ]
  },
  {
@@ -11352,22 +10248,6 @@
   ]
  },
  {
-  "en": "Admit he's right, but signal a 'but' is coming.",
-  "ru": "Признай правоту, но дай понять, что сейчас будет «но».",
-  "tr": "Haklı olduğunu kabul et, ama bir “ama” geleceğini belli et.",
-  "at": [
-   "8f14ce22"
-  ]
- },
- {
-  "en": "You suddenly realise he's right. Admit it, slightly surprised.",
-  "ru": "Ты вдруг понял, что он прав. Признай это с лёгким удивлением.",
-  "tr": "Birden haklı olduğunu anladın. Bunu hafif bir şaşkınlıkla kabul et.",
-  "at": [
-   "ed84aaf3"
-  ]
- },
- {
   "en": "I called.",
   "ru": "Я звонил.",
   "tr": "Aradım.",
@@ -11520,14 +10400,6 @@
   ]
  },
  {
-  "en": "Correct your mother, politely and calmly.",
-  "ru": "Поправь маму вежливо и спокойно.",
-  "tr": "Anneni kibarca ve sakince düzelt.",
-  "at": [
-   "cd378119"
-  ]
- },
- {
   "en": "It'll work out.",
   "ru": "Всё получится.",
   "tr": "Her şey yolunda gidecek.",
@@ -11661,22 +10533,6 @@
   "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Das wird vielleicht klappen” = “belki olur”.",
   "at": [
    "e48ea254"
-  ]
- },
- {
-  "en": "Reassure her as confidently and warmly as you can.",
-  "ru": "Успокой её как можно увереннее и теплее.",
-  "tr": "Onu olabildiğince emin ve sıcak bir şekilde rahatlat.",
-  "at": [
-   "613ef71c"
-  ]
- },
- {
-  "en": "She keeps saying 'I'll fail'. Contradict her.",
-  "ru": "Она повторяет «я провалюсь». Возрази.",
-  "tr": "“Sınavda kalacağım” deyip duruyor. Ona itiraz et.",
-  "at": [
-   "ac3e59df"
   ]
  },
  {
@@ -11872,22 +10728,6 @@
   ]
  },
  {
-  "en": "Decline with a sigh: nothing you can do.",
-  "ru": "Откажись со вздохом: ничего не поделаешь.",
-  "tr": "İçini çekerek reddet: yapacak bir şey yok.",
-  "at": [
-   "7ba31422"
-  ]
- },
- {
-  "en": "Decline, but leave room for them to talk you round.",
-  "ru": "Откажись, но так, чтобы тебя ещё можно было уговорить.",
-  "tr": "Reddet, ama ikna edilebileceğini belli et.",
-  "at": [
-   "d27a9e1c"
-  ]
- },
- {
   "en": "You can take a seat.",
   "ru": "Можете присесть.",
   "tr": "Oturabilirsiniz.",
@@ -12021,14 +10861,6 @@
   "tr": "Burada vielleicht parçacık değil, zarftır: “belki oturursunuz?” — temkinli bir öneri.",
   "at": [
    "9fd7f86a"
-  ]
- },
- {
-  "en": "The client stands awkwardly. Let him know he can sit, no need to be shy.",
-  "ru": "Клиент стоит неловко. Дай понять, что сесть можно без стеснения.",
-  "tr": "Müşteri mahcup bir şekilde ayakta duruyor. Çekinmeden oturabileceğini belli et.",
-  "at": [
-   "1f938390"
   ]
  },
  {
@@ -12184,22 +11016,6 @@
   ]
  },
  {
-  "en": "You expected worse, but the cake is good. Admit it, surprised.",
-  "ru": "Ты ждал худшего, а пирог оказался вкусным. Признай это с удивлением.",
-  "tr": "Daha kötüsünü bekliyordun, ama pasta lezzetli çıktı. Bunu şaşkınlıkla kabul et.",
-  "at": [
-   "77cf26cc"
-  ]
- },
- {
-  "en": "Praise it in a restrained way, hinting at criticism.",
-  "ru": "Похвали сдержанно, но с намёком на критику.",
-  "tr": "Ölçülü bir şekilde öv, ama eleştiriyi de sezdir.",
-  "at": [
-   "736a284d"
-  ]
- },
- {
   "en": "I'll be ready in a moment.",
   "ru": "Я сейчас буду готов.",
   "tr": "Birazdan hazırım.",
@@ -12333,22 +11149,6 @@
   "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Ich bin vielleicht gleich fertig” = “belki birazdan bitiririm”.",
   "at": [
    "b62b4e6f"
-  ]
- },
- {
-  "en": "Your friend is getting nervous. Reassure him.",
-  "ru": "Друг нервничает. Успокой его.",
-  "tr": "Arkadaşın gerginleşiyor. Onu rahatlat.",
-  "at": [
-   "a9122b05"
-  ]
- },
- {
-  "en": "He's rushing you for the third time. Answer, irritated.",
-  "ru": "Он торопит тебя уже третий раз. Ответь с раздражением.",
-  "tr": "Seni üçüncü kez acele ettiriyor. Sinirle cevap ver.",
-  "at": [
-   "4d7e5bb4"
   ]
  },
  {
@@ -12512,22 +11312,6 @@
   ]
  },
  {
-  "en": "The guest feels awkward. Make clear he's welcome to smoke.",
-  "ru": "Гость стесняется. Дай понять, что можно смело курить.",
-  "tr": "Misafir mahcup. Gönül rahatlığıyla sigara içebileceğini belli et.",
-  "at": [
-   "e4b97b0f"
-  ]
- },
- {
-  "en": "Allow it, but with a reservation — a 'but' is coming.",
-  "ru": "Разреши, но с оговоркой — дальше будет «но».",
-  "tr": "İzin ver, ama bir şartla — ardından bir “ama” gelecek.",
-  "at": [
-   "61e1b5f7"
-  ]
- },
- {
   "en": "He forgot about it.",
   "ru": "Он об этом забыл.",
   "tr": "Unuttu.",
@@ -12677,22 +11461,6 @@
   "tr": "eh = “zaten, nasılsa”: hatırlatmak için çok geçti — zaten unutmuştu. Konuşma dilinde, Güney Almanya'da ve Avusturya'da.",
   "at": [
    "f0a4f2c5"
-  ]
- },
- {
-  "en": "You don't know for sure but suppose he forgot.",
-  "ru": "Ты не знаешь точно, но предполагаешь, что он забыл.",
-  "tr": "Kesin bilmiyorsun, ama unuttuğunu tahmin ediyorsun.",
-  "at": [
-   "eed577b0"
-  ]
- },
- {
-  "en": "Shrug: he forgot, what can you do.",
-  "ru": "Пожми плечами: забыл, что поделаешь.",
-  "tr": "Omuz silk: unuttu, ne yapalım.",
-  "at": [
-   "dde1098e"
   ]
  },
  {
@@ -12864,22 +11632,6 @@
   ]
  },
  {
-  "en": "Reassure your friend: it's no trouble, you're coming by anyway.",
-  "ru": "Успокой подругу: тебе не трудно, ты всё равно будешь рядом.",
-  "tr": "Arkadaşını rahatlat: senin için zahmet değil, nasılsa oralarda olacaksın.",
-  "at": [
-   "790e86b9"
-  ]
- },
- {
-  "en": "Today didn't work out. Shrug: you'll come tomorrow.",
-  "ru": "Сегодня не получилось. Пожми плечами: зайдёшь завтра.",
-  "tr": "Bugün olmadı. Omuz silk: yarın uğrarsın.",
-  "at": [
-   "25495b18"
-  ]
- },
- {
   "en": "You can call me 'du'.",
   "ru": "Можете говорить мне «ты».",
   "tr": "Bana “sen” diyebilirsiniz.",
@@ -13045,14 +11797,6 @@
   "tr": "Vurgulu DOCH onun “hayır, olmaz” sözüne karşıdır: diyebilirsiniz, diyebilirsiniz!",
   "at": [
    "1c9b2b29"
-  ]
- },
- {
-  "en": "Your colleague feels awkward. Make clear she's welcome to use du.",
-  "ru": "Коллега стесняется. Дай понять, что можно смело на ты.",
-  "tr": "İş arkadaşın mahcup. Gönül rahatlığıyla “sen” diyebileceğini belli et.",
-  "at": [
-   "a2d6a1a2"
   ]
  },
  {
@@ -13326,22 +12070,6 @@
   ]
  },
  {
-  "en": "You look at the price tag and can't believe it. Express surprise, no reproach.",
-  "ru": "Ты смотришь на ценник и не веришь глазам. Вырази удивление, без упрёка.",
-  "tr": "Etikete bakıyorsun ve gözlerine inanamıyorsun. Şaşkınlığını belirt, sitem etmeden.",
-  "at": [
-   "aafe097b"
-  ]
- },
- {
-  "en": "Your friend wants to buy this jacket. Remind him, slightly reproachfully, how pricey it is.",
-  "ru": "Друг хочет купить эту куртку. Напомни ему с лёгким упрёком, сколько она стоит.",
-  "tr": "Arkadaşın bu ceketi almak istiyor. Ona hafif bir sitemle ne kadar tuttuğunu hatırlat.",
-  "at": [
-   "2d6aed28"
-  ]
- },
- {
   "en": "You've grown!",
   "ru": "Ты выросла!",
   "tr": "Büyüdün!",
@@ -13507,30 +12235,6 @@
   "tr": "eh = “nasılsa, zaten”: yalnızca bir tartışmada gerekçe olarak mümkündür (“nasılsa büyüdün”), sevinçli bir ünlem olarak değil.",
   "at": [
    "1d9c0307"
-  ]
- },
- {
-  "en": "Stressed DOCH contradicts an earlier 'I'll never grow': 'you did grow after all!'.",
-  "ru": "Ударное DOCH возражает прежнему «я никогда не вырасту»: «а вот и выросла!».",
-  "tr": "Vurgulu DOCH eski “hiç büyümeyeceğim” sözüne itiraz eder: “yok canım, büyüdün!”.",
-  "at": [
-   "6a353118"
-  ]
- },
- {
-  "en": "You meet your niece and warmly marvel at how tall she is.",
-  "ru": "Ты встречаешь племянницу и тепло восхищаешься тем, как она вытянулась.",
-  "tr": "Yeğeninle karşılaşıyorsun ve ne kadar uzadığına sıcak bir şekilde hayran kalıyorsun.",
-  "at": [
-   "69212e3a"
-  ]
- },
- {
-  "en": "Your niece asks you to tie her shoes. Remind her, as an obvious argument, that she's big now.",
-  "ru": "Племянница просит завязать ей шнурки. Напомни как очевидный довод: она ведь уже большая.",
-  "tr": "Yeğenin ayakkabı bağlarını bağlamanı istiyor. Ona apaçık bir gerekçe olarak hatırlat: kocaman oldu.",
-  "at": [
-   "4bdb5dea"
   ]
  },
  {
@@ -13742,22 +12446,6 @@
   ]
  },
  {
-  "en": "Praise Grandma's soup — warmly and sincerely.",
-  "ru": "Похвали бабушкин суп — тепло и искренне.",
-  "tr": "Büyükannenin çorbasını öv — sıcak ve içten bir şekilde.",
-  "at": [
-   "91fa9551"
-  ]
- },
- {
-  "en": "The child won't try it. Coax him: it's good, really!",
-  "ru": "Ребёнок не хочет пробовать. Уговори его: вкусно ведь!",
-  "tr": "Çocuk tatmak istemiyor. Onu ikna et: lezzetli ya!",
-  "at": [
-   "237b47ed"
-  ]
- },
- {
   "en": "That was a day!",
   "ru": "Это был день!",
   "tr": "Ne gün geçirdik!",
@@ -13926,22 +12614,6 @@
   ]
  },
  {
-  "en": "You collapse on the sofa after an awful day. Sigh about it.",
-  "ru": "Ты падаешь на диван после ужасного дня. Вздохни, оценивая этот день.",
-  "tr": "Berbat bir günün ardından kanepeye yığılıyorsun. İç çekerek bu günü değerlendir.",
-  "at": [
-   "9e9c73c8"
-  ]
- },
- {
-  "en": "Evening after your friend's wedding — a wonderful day. Say that this was a real day to remember.",
-  "ru": "Вечер после свадьбы друга — день был чудесный. Скажи, что вот это был день так день!",
-  "tr": "Arkadaşının düğününden sonraki akşam — gün harikaydı. Bunun gerçekten unutulmaz bir gün olduğunu söyle!",
-  "at": [
-   "53a0fd1d"
-  ]
- },
- {
   "en": "It's so cold today!",
   "ru": "Как сегодня холодно!",
   "tr": "Bugün ne soğuk!",
@@ -14091,14 +12763,6 @@
   "tr": "eh (“nasılsa”) ifade cümlelerinin parçacığıdır; “Es ist eh kalt” mümkün, ama bu ünlemde değil.",
   "at": [
    "a6a88e71"
-  ]
- },
- {
-  "en": "You step outside and the frost hits you. Exclaim about it.",
-  "ru": "Ты выходишь на улицу, и тебя обжигает мороз. Воскликни об этом.",
-  "tr": "Dışarı çıkıyorsun ve ayaz yüzüne çarpıyor. Bunu ünlemle söyle.",
-  "at": [
-   "981af358"
   ]
  },
  {
@@ -14302,22 +12966,6 @@
   ]
  },
  {
-  "en": "You reach the lake and marvel at the view.",
-  "ru": "Ты выходишь к озеру и восхищаешься видом.",
-  "tr": "Göle varıyorsun ve manzaraya hayran kalıyorsun.",
-  "at": [
-   "d70d3bc8"
-  ]
- },
- {
-  "en": "Your friend wants to drive on. Coax him to stay a bit longer: it's lovely here!",
-  "ru": "Друг хочет ехать дальше. Уговори его побыть ещё: здесь же красиво!",
-  "tr": "Arkadaşın yola devam etmek istiyor. Onu biraz daha kalmaya ikna et: burası güzel ya!",
-  "at": [
-   "5f3b830b"
-  ]
- },
- {
   "en": "That's great!",
   "ru": "Здорово!",
   "tr": "Harika!",
@@ -14518,22 +13166,6 @@
   ]
  },
  {
-  "en": "Your friend shows you her painting. Praise it warmly.",
-  "ru": "Подруга показывает картину. Похвали её искренне и тепло.",
-  "tr": "Arkadaşın resmini gösteriyor. Onu içtenlikle ve sıcak bir şekilde öv.",
-  "at": [
-   "732e6fd4"
-  ]
- },
- {
-  "en": "Your friend thinks the painting failed. Warmly coax her that it's good.",
-  "ru": "Подруга считает картину неудачной. Тепло уговори её, что картина хорошая.",
-  "tr": "Arkadaşın resmi başarısız buluyor. Resmin iyi olduğuna onu sıcak bir şekilde ikna et.",
-  "at": [
-   "3dfeb7e2"
-  ]
- },
- {
   "en": "You've got lots of books!",
   "ru": "У тебя много книг!",
   "tr": "Çok kitabın var!",
@@ -14715,22 +13347,6 @@
   "tr": "Vurgulu DOCH itiraz eder: “neredeyse hiç kitabım yok” diyordu — oysa çok kitabı var!",
   "at": [
    "e3ecb3cb"
-  ]
- },
- {
-  "en": "You see shelves up to the ceiling and are amazed.",
-  "ru": "Ты видишь полки до потолка и удивляешься.",
-  "tr": "Tavana kadar rafları görüyorsun ve şaşırıyorsun.",
-  "at": [
-   "d0a5e312"
-  ]
- },
- {
-  "en": "You want to borrow a book from your colleague. Point to the obvious: he's got plenty.",
-  "ru": "Ты хочешь взять у коллеги книгу почитать. Сошлись на очевидном: книг у него ведь полно.",
-  "tr": "İş arkadaşından okumak için bir kitap almak istiyorsun. Apaçık olana dayan: çok kitabı var ya.",
-  "at": [
-   "22348f49"
   ]
  },
  {
@@ -14958,22 +13574,6 @@
   ]
  },
  {
-  "en": "Your friend jumped on in the last second. Marvel at his luck.",
-  "ru": "Друг вскочил в вагон в последнюю секунду. Восхитись его удачей.",
-  "tr": "Arkadaşın son saniyede vagona atladı. Şansına hayran kal.",
-  "at": [
-   "3bf56491"
-  ]
- },
- {
-  "en": "Your friend feared all the way he'd miss it, but made it. Say with relief: see, it worked out.",
-  "ru": "Друг всю дорогу боялся опоздать, но успел. Скажи с облегчением: ну вот, всё обошлось.",
-  "tr": "Arkadaşın yol boyunca geç kalmaktan korktu, ama yetişti. Rahatlayarak söyle: bak, her şey yolunda gitti.",
-  "at": [
-   "24637192"
-  ]
- },
- {
   "en": "You've got nerve!",
   "ru": "Ну ты даёшь!",
   "tr": "Cesaretin var!",
@@ -15131,22 +13731,6 @@
   "tr": "eh = “nasılsa”: “nasılsa cesaretin var” — anlaşılmaz.",
   "at": [
    "4e14d7d7"
-  ]
- },
- {
-  "en": "Your colleague shares his cheeky plan. React: 'you've got some cheek!' — half joking.",
-  "ru": "Коллега рассказывает о своём наглом плане. Отреагируй: «ну ты и наглец!» — полушутя.",
-  "tr": "İş arkadaşın yüzsüz planını anlatıyor. Tepki ver: “amma da yüzsüzsün!” — yarı şaka.",
-  "at": [
-   "40323439"
-  ]
- },
- {
-  "en": "Admit he's brave — with a reservation.",
-  "ru": "Признай, что он смелый, но с оговоркой.",
-  "tr": "Cesur olduğunu kabul et, ama bir çekinceyle.",
-  "at": [
-   "a07e177f"
   ]
  },
  {
@@ -15314,14 +13898,6 @@
   ]
  },
  {
-  "en": "You miss your friend at a dull party. Wish he were there.",
-  "ru": "Ты скучаешь по другу на скучной вечеринке. Выскажи желание, чтобы он был рядом.",
-  "tr": "Sıkıcı bir partide arkadaşını özlüyorsun. Yanında olmasını dile.",
-  "at": [
-   "b8cee562"
-  ]
- },
- {
   "en": "If I hadn't said anything!",
   "ru": "Если бы я ничего не сказал!",
   "tr": "Hiçbir şey söylemeseydim!",
@@ -15402,14 +13978,6 @@
   ]
  },
  {
-  "en": "Your friend is offended. Say aloud you regret not keeping quiet.",
-  "ru": "Подруга обиделась. Пожалей вслух, что ты не промолчал.",
-  "tr": "Arkadaşın gücendi. Susmadığın için yüksek sesle hayıflan.",
-  "at": [
-   "c80da7e2"
-  ]
- },
- {
   "en": "If the rain would stop!",
   "ru": "Если бы дождь прекратился!",
   "tr": "Yağmur dinse!",
@@ -15487,22 +14055,6 @@
   "tr": "nur doch ve mal kelimelerinden güçlüdür: “başka bir şey istemem — yeter ki dinsin”.",
   "at": [
    "e7d57e15"
-  ]
- },
- {
-  "en": "It's rained all week. Wish it would stop — casually, no drama.",
-  "ru": "Неделю льёт дождь. Вырази желание, чтобы он кончился — легко, без драмы.",
-  "tr": "Bir haftadır yağmur yağıyor. Dinmesini dile — hafifçe, dramsız.",
-  "at": [
-   "42df6b37"
-  ]
- },
- {
-  "en": "Same, but now exasperated and desperate.",
-  "ru": "То же, но уже с раздражением и отчаянием.",
-  "tr": "Aynısını, ama bu sefer sinirle ve çaresizlikle.",
-  "at": [
-   "73e11322"
   ]
  },
  {
@@ -15706,22 +14258,6 @@
   ]
  },
  {
-  "en": "Your colleague usually suggests nonsense, but this is good. Praise with a light tease.",
-  "ru": "Коллега обычно предлагает ерунду, но сейчас — дельное. Похвали с лёгкой подколкой.",
-  "tr": "İş arkadaşın genellikle saçma şeyler öneriyor, ama bu sefer işe yarar bir şey. Hafif bir iğnelemeyle öv.",
-  "at": [
-   "93c3a878"
-  ]
- },
- {
-  "en": "The others hesitate. Coax them to go along.",
-  "ru": "Остальные сомневаются. Уговори их поддержать идею.",
-  "tr": "Diğerleri tereddüt ediyor. Onları fikri desteklemeye ikna et.",
-  "at": [
-   "c5e2a3fa"
-  ]
- },
- {
   "en": "The train's on time!",
   "ru": "Поезд вовремя!",
   "tr": "Tren zamanında!",
@@ -15879,22 +14415,6 @@
   "tr": "Vurgulu DOCH: herkes geç kalacağından emindi — oysa tren zamanında!",
   "at": [
    "34d06865"
-  ]
- },
- {
-  "en": "The always-late train is on time today. Say it out loud, surprised.",
-  "ru": "Поезд, который всегда опаздывает, сегодня пришёл вовремя. Удивись вслух.",
-  "tr": "Hep geciken tren bugün zamanında geldi. Şaşkınlığını yüksek sesle söyle.",
-  "at": [
-   "1b0e66f3"
-  ]
- },
- {
-  "en": "The train has come on time, but your friend still fears being late for the meeting. Reassure her.",
-  "ru": "Поезд пришёл вовремя, а подруга всё равно боится опоздать на встречу. Успокой её.",
-  "tr": "Tren zamanında geldi, ama arkadaşın hâlâ randevuya geç kalmaktan korkuyor. Onu rahatlat.",
-  "at": [
-   "c54b7143"
   ]
  },
  {
@@ -16087,22 +14607,6 @@
   "tr": "Vurgulu DOCH “bu az bir şey” diyen anneye itiraz eder: “hayır, çok!”.",
   "at": [
    "9684e0cc"
-  ]
- },
- {
-  "en": "Mum is piling on more. Ask her to stop — with a slight reproach.",
-  "ru": "Мама снова накладывает. Попроси остановиться — с лёгким упрёком.",
-  "tr": "Annen yine tabağını dolduruyor. Durmasını iste — hafif bir sitemle.",
-  "at": [
-   "11865056"
-  ]
- },
- {
-  "en": "Mum says the portion is small. Contradict her.",
-  "ru": "Мама говорит, что порция маленькая. Возрази ей.",
-  "tr": "Annen porsiyonun küçük olduğunu söylüyor. Ona itiraz et.",
-  "at": [
-   "cc02a516"
   ]
  },
  {
@@ -16314,22 +14818,6 @@
   ]
  },
  {
-  "en": "Your friend complains about the noise. Say it's normal for a café — resignedly.",
-  "ru": "Друг недоволен шумом. Скажи, что это нормально для кафе, — смиренно.",
-  "tr": "Arkadaşın gürültüden şikâyetçi. Bunun kafe için normal olduğunu söyle — kabullenerek.",
-  "at": [
-   "86c68d96"
-  ]
- },
- {
-  "en": "You want to leave and point out the obvious.",
-  "ru": "Ты хочешь уйти и взываешь к очевидному.",
-  "tr": "Gitmek istiyorsun ve apaçık olana dikkat çekiyorsun.",
-  "at": [
-   "529f99ad"
-  ]
- },
- {
   "en": "You're a treasure!",
   "ru": "Ты сокровище!",
   "tr": "Sen bir tanesin!",
@@ -16506,19 +14994,27 @@
   ]
  },
  {
-  "en": "Your neighbour brought soup. Thank her warmly, with admiration.",
-  "ru": "Соседка принесла суп. Поблагодари тепло, с восхищением.",
-  "tr": "Komşun çorba getirdi. Sıcak bir şekilde, hayranlıkla teşekkür et.",
+  "en": "Stressed DOCH pushes back against his 'I'm not saying anything more today': say something anyway.",
+  "ru": "Ударное DOCH — против его «я сегодня больше ничего не скажу»: всё-таки скажи что-нибудь.",
+  "tr": "Vurgulu DOCH, onun “bugün başka hiçbir şey söylemeyeceğim” sözüne karşı çıkar: “yok yok, sen yine de bir şey söyle”.",
   "at": [
-   "c51678c1"
+   "c9e5aa51"
   ]
  },
  {
-  "en": "You used to underrate her — admit it.",
-  "ru": "Раньше ты её недооценивал — признай это.",
-  "tr": "Eskiden onu hafife alıyordun — bunu kabul et.",
+  "en": "mal makes the request light and casual: 'listen a sec' — I want to read you something.",
+  "ru": "mal делает просьбу лёгкой, будничной: «послушай-ка» — хочу тебе кое-что прочитать.",
+  "tr": "mal ricayı hafif ve gündelik yapar: “bir dinle” — sana bir şey okumak istiyorum.",
   "at": [
-   "69037b71"
+   "35880586"
+  ]
+ },
+ {
+  "en": "Stressed DOCH contradicts her 'I'm not growing at all': you did grow after all!",
+  "ru": "Ударное DOCH возражает на её «я совсем не расту»: а ты всё-таки выросла!",
+  "tr": "Vurgulu DOCH onun “hiç büyümüyorum” sözüne itiraz eder: “yok canım, büyüdün!”.",
+  "at": [
+   "6a353118"
   ]
  }
 ]

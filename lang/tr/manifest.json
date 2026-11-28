@@ -2,7 +2,7 @@
  "lang": "tr",
  "name": "Türkçe",
  "format_version": 1,
- "version": "0e08cea5ad5c",
+ "version": "4d11be9054bf",
  "source_commit": "dc73eb0623e4b3efa638752fb2ec583a55f492a2",
  "exercise_files": {
   "partikeln__sentences": {
@@ -13,8 +13,8 @@
     "PARTIKELN_SENTENCES"
    ],
    "de": "поле sentence записи-предка с «___»: в particles.<частица>.… — с подставленной частицей (как записан ключ: DOCH — ударное); в tasks[i] — с accept[0] (+ остальные accept в «  [+ …]»); в base.… — без пропуска; подписи PARTIKELN_FUNCTIONS — пусто",
-   "pairs": 1982,
-   "done": 1982
+   "pairs": 1794,
+   "done": 1794
   },
   "artikel__words": {
    "source": "deutsch-home/Artikel/words.js",
@@ -31,7 +31,7 @@
     "SPECIAL_VERB_EXERCISES"
    ],
    "de": "поле sentence записи с подставленным answer",
-   "pairs": 527,
+   "pairs": 292,
    "done": 527
   },
   "vielseitige_verben__sentences": {
@@ -166,15 +166,15 @@
  },
  "files": {
   "exercises/partikeln__sentences.json": {
-   "items": 1982,
-   "done": 1982
+   "items": 1794,
+   "done": 1794
   },
   "exercises/artikel__words.json": {
    "items": 430,
    "done": 429
   },
   "exercises/modalverben__special_verbs.json": {
-   "items": 527,
+   "items": 292,
    "done": 527
   },
   "exercises/vielseitige_verben__sentences.json": {
@@ -303,8 +303,8 @@
    "done": 2800
   },
   "ui.json": {
-   "items": 359,
-   "done": 358
+   "items": 358,
+   "done": 357
   },
   "reader.json": {
    "items": 306,
