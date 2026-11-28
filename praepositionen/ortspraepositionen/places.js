@@ -657,10 +657,10 @@ window.ORTSPRAEPOSITIONEN = [
   },
   {
     id: "ikea",
-    noun: "Ikea",
+    noun: "IKEA",
     article: "",
     gender: null,
-    translation: { ru: "Ikea (магазин)", en: "IKEA (shop)" },
+    translation: { ru: "IKEA (магазин)", en: "IKEA (shop)" },
     cat: "person",
     wo: "bei",
     wohin: "zu",

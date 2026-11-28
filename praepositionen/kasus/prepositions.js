@@ -308,7 +308,7 @@ window.PRAEPOSITIONEN = [
       { case: "Genitiv", status: "standard" },
       { case: "Dativ", status: "also_correct" }
     ],
-    note: { ru: "Dativ также возможен, но реже.", en: "Dativ is also possible, but less common." },
+    note: { ru: "Dativ тоже возможен, но реже.", en: "Dativ is also possible, but less common." },
     variantNote: {
       ru: "Dativ тоже возможен, но Genitiv встречается чаще.",
       en: "Dativ is also possible, but Genitiv is more common."
