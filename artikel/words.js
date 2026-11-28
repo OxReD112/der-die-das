@@ -22,8 +22,8 @@ window.WORDS = [
       "die Meinung"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Sprung (короткое слово, -ung не окончание).",
-      "en": "Very reliable. Exception: der Sprung (short word, -ung is not an ending here)."
+      "ru": "всегда. Короткие слова не считаются: der Sprung.",
+      "en": "Always. Short words do not count: der Sprung."
     }
   },
   {
@@ -49,8 +49,8 @@ window.WORDS = [
       "die Meinung"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Sprung (короткое слово, -ung не окончание).",
-      "en": "Very reliable. Exception: der Sprung (short word, -ung is not an ending here)."
+      "ru": "всегда. Короткие слова не считаются: der Sprung.",
+      "en": "Always. Short words do not count: der Sprung."
     }
   },
   {
@@ -76,8 +76,8 @@ window.WORDS = [
       "die Meinung"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Sprung (короткое слово, -ung не окончание).",
-      "en": "Very reliable. Exception: der Sprung (short word, -ung is not an ending here)."
+      "ru": "всегда. Короткие слова не считаются: der Sprung.",
+      "en": "Always. Short words do not count: der Sprung."
     }
   },
   {
@@ -103,8 +103,8 @@ window.WORDS = [
       "die Meinung"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Sprung (короткое слово, -ung не окончание).",
-      "en": "Very reliable. Exception: der Sprung (short word, -ung is not an ending here)."
+      "ru": "всегда. Короткие слова не считаются: der Sprung.",
+      "en": "Always. Short words do not count: der Sprung."
     }
   },
   {
@@ -130,8 +130,8 @@ window.WORDS = [
       "die Meinung"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Sprung (короткое слово, -ung не окончание).",
-      "en": "Very reliable. Exception: der Sprung (short word, -ung is not an ending here)."
+      "ru": "всегда. Короткие слова не считаются: der Sprung.",
+      "en": "Always. Short words do not count: der Sprung."
     }
   },
   {
@@ -157,8 +157,8 @@ window.WORDS = [
       "die Meinung"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Sprung (короткое слово, -ung не окончание).",
-      "en": "Very reliable. Exception: der Sprung (short word, -ung is not an ending here)."
+      "ru": "всегда. Короткие слова не считаются: der Sprung.",
+      "en": "Always. Short words do not count: der Sprung."
     }
   },
   {
@@ -184,8 +184,8 @@ window.WORDS = [
       "die Krankheit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -211,8 +211,8 @@ window.WORDS = [
       "die Krankheit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -238,8 +238,8 @@ window.WORDS = [
       "die Krankheit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -265,8 +265,8 @@ window.WORDS = [
       "die Krankheit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -292,8 +292,8 @@ window.WORDS = [
       "die Schwierigkeit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -319,8 +319,8 @@ window.WORDS = [
       "die Schwierigkeit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -346,8 +346,8 @@ window.WORDS = [
       "die Schwierigkeit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -373,8 +373,8 @@ window.WORDS = [
       "die Schwierigkeit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -400,8 +400,8 @@ window.WORDS = [
       "die Landschaft"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -427,8 +427,8 @@ window.WORDS = [
       "die Landschaft"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -454,8 +454,8 @@ window.WORDS = [
       "die Landschaft"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -481,8 +481,8 @@ window.WORDS = [
       "die Landschaft"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -508,8 +508,8 @@ window.WORDS = [
       "die Diskussion"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -535,8 +535,8 @@ window.WORDS = [
       "die Diskussion"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -562,8 +562,8 @@ window.WORDS = [
       "die Diskussion"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -589,8 +589,8 @@ window.WORDS = [
       "die Aktivität"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -616,8 +616,8 @@ window.WORDS = [
       "die Aktivität"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -643,8 +643,8 @@ window.WORDS = [
       "die Aktivität"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -670,8 +670,8 @@ window.WORDS = [
       "die Technik"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Atlantik.",
-      "en": "Reliable. Exception: der Atlantik."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -697,8 +697,8 @@ window.WORDS = [
       "die Technik"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Atlantik.",
-      "en": "Reliable. Exception: der Atlantik."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -724,8 +724,8 @@ window.WORDS = [
       "die Technik"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Atlantik.",
-      "en": "Reliable. Exception: der Atlantik."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -751,8 +751,8 @@ window.WORDS = [
       "die Bücherei"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: das Ei.",
-      "en": "Very reliable. Exception: das Ei."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -778,8 +778,8 @@ window.WORDS = [
       "die Bücherei"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: das Ei.",
-      "en": "Very reliable. Exception: das Ei."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -805,8 +805,8 @@ window.WORDS = [
       "das Büchlein"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -chen без уменьшения не считается: der Kuchen.",
-      "en": "Very reliable. But -chen that is not a diminutive does not count: der Kuchen."
+      "ru": "всегда. Но -chen без уменьшения не считается: der Kuchen.",
+      "en": "Always. But -chen that is not a diminutive does not count: der Kuchen."
     }
   },
   {
@@ -832,8 +832,8 @@ window.WORDS = [
       "das Büchlein"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -chen без уменьшения не считается: der Kuchen.",
-      "en": "Very reliable. But -chen that is not a diminutive does not count: der Kuchen."
+      "ru": "всегда. Но -chen без уменьшения не считается: der Kuchen.",
+      "en": "Always. But -chen that is not a diminutive does not count: der Kuchen."
     }
   },
   {
@@ -859,8 +859,8 @@ window.WORDS = [
       "das Büchlein"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -chen без уменьшения не считается: der Kuchen.",
-      "en": "Very reliable. But -chen that is not a diminutive does not count: der Kuchen."
+      "ru": "всегда. Но -chen без уменьшения не считается: der Kuchen.",
+      "en": "Always. But -chen that is not a diminutive does not count: der Kuchen."
     }
   },
   {
@@ -886,8 +886,8 @@ window.WORDS = [
       "das Argument"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Moment.",
-      "en": "Reliable. Exception: der Moment."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -913,8 +913,8 @@ window.WORDS = [
       "das Argument"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Moment.",
-      "en": "Reliable. Exception: der Moment."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -940,8 +940,8 @@ window.WORDS = [
       "das Argument"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Moment.",
-      "en": "Reliable. Exception: der Moment."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -967,8 +967,8 @@ window.WORDS = [
       "das Argument"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Moment.",
-      "en": "Reliable. Exception: der Moment."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -994,8 +994,8 @@ window.WORDS = [
       "das Museum"
     ],
     "reliability": {
-      "ru": "надёжно. Короткие немецкие слова не считаются: der Baum, der Raum.",
-      "en": "Reliable. Short native words do not count: der Baum, der Raum."
+      "ru": "почти всегда. Короткие немецкие слова не считаются: der Baum, der Raum.",
+      "en": "Almost always. Short native words do not count: der Baum, der Raum."
     }
   },
   {
@@ -1021,8 +1021,8 @@ window.WORDS = [
       "das Museum"
     ],
     "reliability": {
-      "ru": "надёжно. Короткие немецкие слова не считаются: der Baum, der Raum.",
-      "en": "Reliable. Short native words do not count: der Baum, der Raum."
+      "ru": "почти всегда. Короткие немецкие слова не считаются: der Baum, der Raum.",
+      "en": "Almost always. Short native words do not count: der Baum, der Raum."
     }
   },
   {
@@ -1048,8 +1048,8 @@ window.WORDS = [
       "das Museum"
     ],
     "reliability": {
-      "ru": "надёжно. Короткие немецкие слова не считаются: der Baum, der Raum.",
-      "en": "Reliable. Short native words do not count: der Baum, der Raum."
+      "ru": "почти всегда. Короткие немецкие слова не считаются: der Baum, der Raum.",
+      "en": "Almost always. Short native words do not count: der Baum, der Raum."
     }
   },
   {
@@ -1075,8 +1075,8 @@ window.WORDS = [
       "das Ministerium"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -1102,8 +1102,8 @@ window.WORDS = [
       "das Ministerium"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -1129,8 +1129,8 @@ window.WORDS = [
       "das Drama"
     ],
     "reliability": {
-      "ru": "надёжно. Не греческие — нет: die Firma, die Oma.",
-      "en": "Reliable. Non-Greek words do not count: die Firma, die Oma."
+      "ru": "почти всегда. Не греческие — нет: die Firma, die Oma.",
+      "en": "Almost always. Non-Greek words do not count: die Firma, die Oma."
     }
   },
   {
@@ -1156,8 +1156,8 @@ window.WORDS = [
       "das Drama"
     ],
     "reliability": {
-      "ru": "надёжно. Не греческие — нет: die Firma, die Oma.",
-      "en": "Reliable. Non-Greek words do not count: die Firma, die Oma."
+      "ru": "почти всегда. Не греческие — нет: die Firma, die Oma.",
+      "en": "Almost always. Non-Greek words do not count: die Firma, die Oma."
     }
   },
   {
@@ -1183,8 +1183,8 @@ window.WORDS = [
       "das Lernen"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -1210,8 +1210,8 @@ window.WORDS = [
       "das Lernen"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -1237,8 +1237,8 @@ window.WORDS = [
       "das Lernen"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -1264,8 +1264,8 @@ window.WORDS = [
       "der Zwilling"
     ],
     "reliability": {
-      "ru": "очень надёжно. Английское -ing — другое: das Training.",
-      "en": "Very reliable. English -ing is different: das Training."
+      "ru": "всегда. Английское -ing — другое: das Training.",
+      "en": "Always. English -ing is different: das Training."
     }
   },
   {
@@ -1291,8 +1291,8 @@ window.WORDS = [
       "der Zwilling"
     ],
     "reliability": {
-      "ru": "очень надёжно. Английское -ing — другое: das Training.",
-      "en": "Very reliable. English -ing is different: das Training."
+      "ru": "всегда. Английское -ing — другое: das Training.",
+      "en": "Always. English -ing is different: das Training."
     }
   },
   {
@@ -1318,8 +1318,8 @@ window.WORDS = [
       "der Zwilling"
     ],
     "reliability": {
-      "ru": "очень надёжно. Английское -ing — другое: das Training.",
-      "en": "Very reliable. English -ing is different: das Training."
+      "ru": "всегда. Английское -ing — другое: das Training.",
+      "en": "Always. English -ing is different: das Training."
     }
   },
   {
@@ -1345,8 +1345,8 @@ window.WORDS = [
       "der Zwilling"
     ],
     "reliability": {
-      "ru": "очень надёжно. Английское -ing — другое: das Training.",
-      "en": "Very reliable. English -ing is different: das Training."
+      "ru": "всегда. Английское -ing — другое: das Training.",
+      "en": "Always. English -ing is different: das Training."
     }
   },
   {
@@ -1372,8 +1372,8 @@ window.WORDS = [
       "der Realismus"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -1399,8 +1399,8 @@ window.WORDS = [
       "der Realismus"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -1426,8 +1426,8 @@ window.WORDS = [
       "der Realismus"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -1453,8 +1453,8 @@ window.WORDS = [
       "der Autor"
     ],
     "reliability": {
-      "ru": "очень надёжно. Окончания -ent, -or у людей тоже der; у предметов на -ent часто das: das Talent.",
-      "en": "Very reliable. -ent and -or for people are der too; things in -ent are often das: das Talent."
+      "ru": "всегда. Окончания -ent, -or у людей тоже der; у предметов на -ent род разный: das Talent.",
+      "en": "Always. -ent and -or for people are der too; things in -ent vary in gender: das Talent."
     }
   },
   {
@@ -1480,8 +1480,8 @@ window.WORDS = [
       "der Autor"
     ],
     "reliability": {
-      "ru": "очень надёжно. Окончания -ent, -or у людей тоже der; у предметов на -ent часто das: das Talent.",
-      "en": "Very reliable. -ent and -or for people are der too; things in -ent are often das: das Talent."
+      "ru": "всегда. Окончания -ent, -or у людей тоже der; у предметов на -ent род разный: das Talent.",
+      "en": "Always. -ent and -or for people are der too; things in -ent vary in gender: das Talent."
     }
   },
   {
@@ -1507,8 +1507,8 @@ window.WORDS = [
       "der Autor"
     ],
     "reliability": {
-      "ru": "очень надёжно. Окончания -ent, -or у людей тоже der; у предметов на -ent часто das: das Talent.",
-      "en": "Very reliable. -ent and -or for people are der too; things in -ent are often das: das Talent."
+      "ru": "всегда. Окончания -ent, -or у людей тоже der; у предметов на -ent род разный: das Talent.",
+      "en": "Always. -ent and -or for people are der too; things in -ent vary in gender: das Talent."
     }
   },
   {
@@ -1534,8 +1534,8 @@ window.WORDS = [
       "der Autor"
     ],
     "reliability": {
-      "ru": "очень надёжно. Окончания -ent, -or у людей тоже der; у предметов на -ent часто das: das Talent.",
-      "en": "Very reliable. -ent and -or for people are der too; things in -ent are often das: das Talent."
+      "ru": "всегда. Окончания -ent, -or у людей тоже der; у предметов на -ent род разный: das Talent.",
+      "en": "Always. -ent and -or for people are der too; things in -ent vary in gender: das Talent."
     }
   },
   {
@@ -1561,8 +1561,8 @@ window.WORDS = [
       "der Faktor"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Labor.",
-      "en": "Reliable. Exception: das Labor."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -1831,8 +1831,8 @@ window.WORDS = [
       "die Sprache"
     ],
     "reliability": {
-      "ru": "работает примерно в 9 случаях из 10. Исключение: der Name.",
-      "en": "Works about 9 times in 10. Exception: der Name."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -1858,8 +1858,8 @@ window.WORDS = [
       "die Sprache"
     ],
     "reliability": {
-      "ru": "работает примерно в 9 случаях из 10. Исключение: der Name.",
-      "en": "Works about 9 times in 10. Exception: der Name."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -1885,8 +1885,8 @@ window.WORDS = [
       "die Sprache"
     ],
     "reliability": {
-      "ru": "работает примерно в 9 случаях из 10. Исключение: der Name.",
-      "en": "Works about 9 times in 10. Exception: der Name."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -1912,8 +1912,8 @@ window.WORDS = [
       "die Sprache"
     ],
     "reliability": {
-      "ru": "работает примерно в 9 случаях из 10. Исключение: der Name.",
-      "en": "Works about 9 times in 10. Exception: der Name."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -1939,8 +1939,8 @@ window.WORDS = [
       "die Sprache"
     ],
     "reliability": {
-      "ru": "работает примерно в 9 случаях из 10. Исключение: der Name.",
-      "en": "Works about 9 times in 10. Exception: der Name."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -2074,8 +2074,8 @@ window.WORDS = [
       "der Bahnhof"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -2101,8 +2101,8 @@ window.WORDS = [
       "der Bahnhof"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -2128,8 +2128,8 @@ window.WORDS = [
       "der Bahnhof"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -2155,8 +2155,8 @@ window.WORDS = [
       "der Bahnhof"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -2182,8 +2182,8 @@ window.WORDS = [
       "der Bahnhof"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -2209,8 +2209,8 @@ window.WORDS = [
       "der Bahnhof"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -2328,8 +2328,8 @@ window.WORDS = [
       "der Flug"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Spiel.",
-      "en": "Reliable. Exception: das Spiel."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -2355,8 +2355,8 @@ window.WORDS = [
       "der Tee"
     ],
     "reliability": {
-      "ru": "надёжно для алкоголя и горячих напитков. Исключения: das Bier, das Wasser, die Milch.",
-      "en": "Reliable for alcohol and hot drinks. Exceptions: das Bier, das Wasser, die Milch."
+      "ru": "почти всегда у алкоголя и горячих напитков.",
+      "en": "Almost always for alcohol and hot drinks."
     }
   },
   {
@@ -2520,8 +2520,8 @@ window.WORDS = [
       "das Kalb"
     ],
     "reliability": {
-      "ru": "надёжно. То же объясняет das Mädchen.",
-      "en": "Reliable. It also explains das Mädchen."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -2570,8 +2570,8 @@ window.WORDS = [
       "die Meinung"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Sprung (короткое слово, -ung не окончание).",
-      "en": "Very reliable. Exception: der Sprung (short word, -ung is not an ending here)."
+      "ru": "всегда. Короткие слова не считаются: der Sprung.",
+      "en": "Always. Short words do not count: der Sprung."
     }
   },
   {
@@ -2597,8 +2597,8 @@ window.WORDS = [
       "die Meinung"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Sprung (короткое слово, -ung не окончание).",
-      "en": "Very reliable. Exception: der Sprung (short word, -ung is not an ending here)."
+      "ru": "всегда. Короткие слова не считаются: der Sprung.",
+      "en": "Always. Short words do not count: der Sprung."
     }
   },
   {
@@ -2624,8 +2624,8 @@ window.WORDS = [
       "die Meinung"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Sprung (короткое слово, -ung не окончание).",
-      "en": "Very reliable. Exception: der Sprung (short word, -ung is not an ending here)."
+      "ru": "всегда. Короткие слова не считаются: der Sprung.",
+      "en": "Always. Short words do not count: der Sprung."
     }
   },
   {
@@ -2651,8 +2651,8 @@ window.WORDS = [
       "die Meinung"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Sprung (короткое слово, -ung не окончание).",
-      "en": "Very reliable. Exception: der Sprung (short word, -ung is not an ending here)."
+      "ru": "всегда. Короткие слова не считаются: der Sprung.",
+      "en": "Always. Short words do not count: der Sprung."
     }
   },
   {
@@ -2678,8 +2678,8 @@ window.WORDS = [
       "die Krankheit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -2705,8 +2705,8 @@ window.WORDS = [
       "die Krankheit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -2732,8 +2732,8 @@ window.WORDS = [
       "die Schwierigkeit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -2759,8 +2759,8 @@ window.WORDS = [
       "die Schwierigkeit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -2786,8 +2786,8 @@ window.WORDS = [
       "die Schwierigkeit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -2813,8 +2813,8 @@ window.WORDS = [
       "die Schwierigkeit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -2840,8 +2840,8 @@ window.WORDS = [
       "die Schwierigkeit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -2867,8 +2867,8 @@ window.WORDS = [
       "die Schwierigkeit"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -2894,8 +2894,8 @@ window.WORDS = [
       "die Landschaft"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -2921,8 +2921,8 @@ window.WORDS = [
       "die Landschaft"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -2948,8 +2948,8 @@ window.WORDS = [
       "die Landschaft"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -2975,8 +2975,8 @@ window.WORDS = [
       "die Diskussion"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3002,8 +3002,8 @@ window.WORDS = [
       "die Diskussion"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3029,8 +3029,8 @@ window.WORDS = [
       "die Diskussion"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3056,8 +3056,8 @@ window.WORDS = [
       "die Diskussion"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3083,8 +3083,8 @@ window.WORDS = [
       "die Diskussion"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3110,8 +3110,8 @@ window.WORDS = [
       "die Aktivität"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3137,8 +3137,8 @@ window.WORDS = [
       "die Aktivität"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3164,8 +3164,8 @@ window.WORDS = [
       "die Aktivität"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3191,8 +3191,8 @@ window.WORDS = [
       "die Technik"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Atlantik.",
-      "en": "Reliable. Exception: der Atlantik."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3218,8 +3218,8 @@ window.WORDS = [
       "die Technik"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Atlantik.",
-      "en": "Reliable. Exception: der Atlantik."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3245,8 +3245,8 @@ window.WORDS = [
       "die Technik"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Atlantik.",
-      "en": "Reliable. Exception: der Atlantik."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3272,8 +3272,8 @@ window.WORDS = [
       "die Technik"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Atlantik.",
-      "en": "Reliable. Exception: der Atlantik."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3299,8 +3299,8 @@ window.WORDS = [
       "die Technik"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Atlantik.",
-      "en": "Reliable. Exception: der Atlantik."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3326,8 +3326,8 @@ window.WORDS = [
       "die Technik"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Atlantik.",
-      "en": "Reliable. Exception: der Atlantik."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3353,8 +3353,8 @@ window.WORDS = [
       "die Bücherei"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: das Ei.",
-      "en": "Very reliable. Exception: das Ei."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3380,8 +3380,8 @@ window.WORDS = [
       "die Bücherei"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: das Ei.",
-      "en": "Very reliable. Exception: das Ei."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3407,8 +3407,8 @@ window.WORDS = [
       "die Bücherei"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: das Ei.",
-      "en": "Very reliable. Exception: das Ei."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3434,8 +3434,8 @@ window.WORDS = [
       "das Büchlein"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -chen без уменьшения не считается: der Kuchen.",
-      "en": "Very reliable. But -chen that is not a diminutive does not count: der Kuchen."
+      "ru": "всегда. Но -chen без уменьшения не считается: der Kuchen.",
+      "en": "Always. But -chen that is not a diminutive does not count: der Kuchen."
     }
   },
   {
@@ -3461,8 +3461,8 @@ window.WORDS = [
       "das Büchlein"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -chen без уменьшения не считается: der Kuchen.",
-      "en": "Very reliable. But -chen that is not a diminutive does not count: der Kuchen."
+      "ru": "всегда. Но -chen без уменьшения не считается: der Kuchen.",
+      "en": "Always. But -chen that is not a diminutive does not count: der Kuchen."
     }
   },
   {
@@ -3488,8 +3488,8 @@ window.WORDS = [
       "das Büchlein"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -chen без уменьшения не считается: der Kuchen.",
-      "en": "Very reliable. But -chen that is not a diminutive does not count: der Kuchen."
+      "ru": "всегда. Но -chen без уменьшения не считается: der Kuchen.",
+      "en": "Always. But -chen that is not a diminutive does not count: der Kuchen."
     }
   },
   {
@@ -3515,8 +3515,8 @@ window.WORDS = [
       "das Büchlein"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -chen без уменьшения не считается: der Kuchen.",
-      "en": "Very reliable. But -chen that is not a diminutive does not count: der Kuchen."
+      "ru": "всегда. Но -chen без уменьшения не считается: der Kuchen.",
+      "en": "Always. But -chen that is not a diminutive does not count: der Kuchen."
     }
   },
   {
@@ -3542,8 +3542,8 @@ window.WORDS = [
       "das Argument"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Moment.",
-      "en": "Reliable. Exception: der Moment."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3569,8 +3569,8 @@ window.WORDS = [
       "das Argument"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Moment.",
-      "en": "Reliable. Exception: der Moment."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3596,8 +3596,8 @@ window.WORDS = [
       "das Museum"
     ],
     "reliability": {
-      "ru": "надёжно. Короткие немецкие слова не считаются: der Baum, der Raum.",
-      "en": "Reliable. Short native words do not count: der Baum, der Raum."
+      "ru": "почти всегда. Короткие немецкие слова не считаются: der Baum, der Raum.",
+      "en": "Almost always. Short native words do not count: der Baum, der Raum."
     }
   },
   {
@@ -3623,8 +3623,8 @@ window.WORDS = [
       "das Ministerium"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3650,8 +3650,8 @@ window.WORDS = [
       "das Ministerium"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3677,8 +3677,8 @@ window.WORDS = [
       "das Museum"
     ],
     "reliability": {
-      "ru": "надёжно. Короткие немецкие слова не считаются: der Baum, der Raum.",
-      "en": "Reliable. Short native words do not count: der Baum, der Raum."
+      "ru": "почти всегда. Короткие немецкие слова не считаются: der Baum, der Raum.",
+      "en": "Almost always. Short native words do not count: der Baum, der Raum."
     }
   },
   {
@@ -3704,8 +3704,8 @@ window.WORDS = [
       "das Lernen"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3731,8 +3731,8 @@ window.WORDS = [
       "das Lernen"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3758,8 +3758,8 @@ window.WORDS = [
       "das Lernen"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -3785,8 +3785,8 @@ window.WORDS = [
       "der Zwilling"
     ],
     "reliability": {
-      "ru": "очень надёжно. Английское -ing — другое: das Training.",
-      "en": "Very reliable. English -ing is different: das Training."
+      "ru": "всегда. Английское -ing — другое: das Training.",
+      "en": "Always. English -ing is different: das Training."
     }
   },
   {
@@ -3812,8 +3812,8 @@ window.WORDS = [
       "der Zwilling"
     ],
     "reliability": {
-      "ru": "очень надёжно. Английское -ing — другое: das Training.",
-      "en": "Very reliable. English -ing is different: das Training."
+      "ru": "всегда. Английское -ing — другое: das Training.",
+      "en": "Always. English -ing is different: das Training."
     }
   },
   {
@@ -3839,8 +3839,8 @@ window.WORDS = [
       "der Autor"
     ],
     "reliability": {
-      "ru": "очень надёжно. Окончания -ent, -or у людей тоже der; у предметов на -ent часто das: das Talent.",
-      "en": "Very reliable. -ent and -or for people are der too; things in -ent are often das: das Talent."
+      "ru": "всегда. Окончания -ent, -or у людей тоже der; у предметов на -ent род разный: das Talent.",
+      "en": "Always. -ent and -or for people are der too; things in -ent vary in gender: das Talent."
     }
   },
   {
@@ -3866,8 +3866,8 @@ window.WORDS = [
       "der Autor"
     ],
     "reliability": {
-      "ru": "очень надёжно. Окончания -ent, -or у людей тоже der; у предметов на -ent часто das: das Talent.",
-      "en": "Very reliable. -ent and -or for people are der too; things in -ent are often das: das Talent."
+      "ru": "всегда. Окончания -ent, -or у людей тоже der; у предметов на -ent род разный: das Talent.",
+      "en": "Always. -ent and -or for people are der too; things in -ent vary in gender: das Talent."
     }
   },
   {
@@ -3893,8 +3893,8 @@ window.WORDS = [
       "der Faktor"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Labor.",
-      "en": "Reliable. Exception: das Labor."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3920,8 +3920,8 @@ window.WORDS = [
       "die Sprache"
     ],
     "reliability": {
-      "ru": "работает примерно в 9 случаях из 10. Исключение: der Name.",
-      "en": "Works about 9 times in 10. Exception: der Name."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3947,8 +3947,8 @@ window.WORDS = [
       "die Sprache"
     ],
     "reliability": {
-      "ru": "работает примерно в 9 случаях из 10. Исключение: der Name.",
-      "en": "Works about 9 times in 10. Exception: der Name."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -3974,8 +3974,8 @@ window.WORDS = [
       "die Sprache"
     ],
     "reliability": {
-      "ru": "работает примерно в 9 случаях из 10. Исключение: der Name.",
-      "en": "Works about 9 times in 10. Exception: der Name."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4001,8 +4001,8 @@ window.WORDS = [
       "die Sprache"
     ],
     "reliability": {
-      "ru": "работает примерно в 9 случаях из 10. Исключение: der Name.",
-      "en": "Works about 9 times in 10. Exception: der Name."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4028,8 +4028,8 @@ window.WORDS = [
       "die Sprache"
     ],
     "reliability": {
-      "ru": "работает примерно в 9 случаях из 10. Исключение: der Name.",
-      "en": "Works about 9 times in 10. Exception: der Name."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4078,8 +4078,8 @@ window.WORDS = [
       "der Löwe"
     ],
     "reliability": {
-      "ru": "надёжно, исключений нет.",
-      "en": "Reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -4105,8 +4105,8 @@ window.WORDS = [
       "der Löwe"
     ],
     "reliability": {
-      "ru": "надёжно, исключений нет.",
-      "en": "Reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -4132,8 +4132,8 @@ window.WORDS = [
       "die Toleranz"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Tanz (короткое слово).",
-      "en": "Very reliable. Exception: der Tanz (short word)."
+      "ru": "всегда. Короткие слова не считаются: der Tanz.",
+      "en": "Always. Short words do not count: der Tanz."
     }
   },
   {
@@ -4159,8 +4159,8 @@ window.WORDS = [
       "die Toleranz"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Tanz (короткое слово).",
-      "en": "Very reliable. Exception: der Tanz (short word)."
+      "ru": "всегда. Короткие слова не считаются: der Tanz.",
+      "en": "Always. Short words do not count: der Tanz."
     }
   },
   {
@@ -4186,8 +4186,8 @@ window.WORDS = [
       "die Toleranz"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Tanz (короткое слово).",
-      "en": "Very reliable. Exception: der Tanz (short word)."
+      "ru": "всегда. Короткие слова не считаются: der Tanz.",
+      "en": "Always. Short words do not count: der Tanz."
     }
   },
   {
@@ -4213,8 +4213,8 @@ window.WORDS = [
       "die Toleranz"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Tanz (короткое слово).",
-      "en": "Very reliable. Exception: der Tanz (short word)."
+      "ru": "всегда. Короткие слова не считаются: der Tanz.",
+      "en": "Always. Short words do not count: der Tanz."
     }
   },
   {
@@ -4240,8 +4240,8 @@ window.WORDS = [
       "die Toleranz"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Tanz (короткое слово).",
-      "en": "Very reliable. Exception: der Tanz (short word)."
+      "ru": "всегда. Короткие слова не считаются: der Tanz.",
+      "en": "Always. Short words do not count: der Tanz."
     }
   },
   {
@@ -4267,8 +4267,8 @@ window.WORDS = [
       "die Toleranz"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: der Tanz (короткое слово).",
-      "en": "Very reliable. Exception: der Tanz (short word)."
+      "ru": "всегда. Короткие слова не считаются: der Tanz.",
+      "en": "Always. Short words do not count: der Tanz."
     }
   },
   {
@@ -4294,8 +4294,8 @@ window.WORDS = [
       "die Technologie"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Knie.",
-      "en": "Reliable. Exception: das Knie."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4321,8 +4321,8 @@ window.WORDS = [
       "die Technologie"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Knie.",
-      "en": "Reliable. Exception: das Knie."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4348,8 +4348,8 @@ window.WORDS = [
       "die Technologie"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Knie.",
-      "en": "Reliable. Exception: das Knie."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4375,8 +4375,8 @@ window.WORDS = [
       "die Technologie"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Knie.",
-      "en": "Reliable. Exception: das Knie."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4402,8 +4402,8 @@ window.WORDS = [
       "die Technologie"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Knie.",
-      "en": "Reliable. Exception: das Knie."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4429,8 +4429,8 @@ window.WORDS = [
       "die Technologie"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Knie.",
-      "en": "Reliable. Exception: das Knie."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4456,8 +4456,8 @@ window.WORDS = [
       "die Technologie"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Knie.",
-      "en": "Reliable. Exception: das Knie."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4483,8 +4483,8 @@ window.WORDS = [
       "die Technologie"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Knie.",
-      "en": "Reliable. Exception: das Knie."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4510,8 +4510,8 @@ window.WORDS = [
       "die Temperatur"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Flur.",
-      "en": "Reliable. Exception: der Flur."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4537,8 +4537,8 @@ window.WORDS = [
       "die Temperatur"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Flur.",
-      "en": "Reliable. Exception: der Flur."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4564,8 +4564,8 @@ window.WORDS = [
       "die Temperatur"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Flur.",
-      "en": "Reliable. Exception: der Flur."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4591,8 +4591,8 @@ window.WORDS = [
       "die Temperatur"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Flur.",
-      "en": "Reliable. Exception: der Flur."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4618,8 +4618,8 @@ window.WORDS = [
       "die Temperatur"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Flur.",
-      "en": "Reliable. Exception: der Flur."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4645,8 +4645,8 @@ window.WORDS = [
       "die Temperatur"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Flur.",
-      "en": "Reliable. Exception: der Flur."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4672,8 +4672,8 @@ window.WORDS = [
       "die Temperatur"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Flur.",
-      "en": "Reliable. Exception: der Flur."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4699,8 +4699,8 @@ window.WORDS = [
       "die Massage"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Image (английское).",
-      "en": "Reliable. Exception: das Image (English)."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4726,8 +4726,8 @@ window.WORDS = [
       "die Massage"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Image (английское).",
-      "en": "Reliable. Exception: das Image (English)."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4753,8 +4753,8 @@ window.WORDS = [
       "die Massage"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Image (английское).",
-      "en": "Reliable. Exception: das Image (English)."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4780,8 +4780,8 @@ window.WORDS = [
       "die Massage"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Image (английское).",
-      "en": "Reliable. Exception: das Image (English)."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4807,8 +4807,8 @@ window.WORDS = [
       "die Massage"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Image (английское).",
-      "en": "Reliable. Exception: das Image (English)."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -4834,8 +4834,8 @@ window.WORDS = [
       "die Tablette"
     ],
     "reliability": {
-      "ru": "очень надёжно. Не путать с -ett: das Bett.",
-      "en": "Very reliable. Not the same as -ett: das Bett."
+      "ru": "всегда. Не путать с -ett: das Bett.",
+      "en": "Always. Not the same as -ett: das Bett."
     }
   },
   {
@@ -4861,8 +4861,8 @@ window.WORDS = [
       "die Tablette"
     ],
     "reliability": {
-      "ru": "очень надёжно. Не путать с -ett: das Bett.",
-      "en": "Very reliable. Not the same as -ett: das Bett."
+      "ru": "всегда. Не путать с -ett: das Bett.",
+      "en": "Always. Not the same as -ett: das Bett."
     }
   },
   {
@@ -4888,8 +4888,8 @@ window.WORDS = [
       "die Tablette"
     ],
     "reliability": {
-      "ru": "очень надёжно. Не путать с -ett: das Bett.",
-      "en": "Very reliable. Not the same as -ett: das Bett."
+      "ru": "всегда. Не путать с -ett: das Bett.",
+      "en": "Always. Not the same as -ett: das Bett."
     }
   },
   {
@@ -4915,8 +4915,8 @@ window.WORDS = [
       "die Tablette"
     ],
     "reliability": {
-      "ru": "очень надёжно. Не путать с -ett: das Bett.",
-      "en": "Very reliable. Not the same as -ett: das Bett."
+      "ru": "всегда. Не путать с -ett: das Bett.",
+      "en": "Always. Not the same as -ett: das Bett."
     }
   },
   {
@@ -4942,8 +4942,8 @@ window.WORDS = [
       "die Limonade"
     ],
     "reliability": {
-      "ru": "надёжно для предметов. Люди на -ade могут быть der: der Nomade.",
-      "en": "Reliable for things. People in -ade can be der: der Nomade."
+      "ru": "всегда для предметов. Люди на -ade могут быть der: der Nomade.",
+      "en": "Always for things. People in -ade can be der: der Nomade."
     }
   },
   {
@@ -4969,8 +4969,8 @@ window.WORDS = [
       "die Limonade"
     ],
     "reliability": {
-      "ru": "надёжно для предметов. Люди на -ade могут быть der: der Nomade.",
-      "en": "Reliable for things. People in -ade can be der: der Nomade."
+      "ru": "всегда для предметов. Люди на -ade могут быть der: der Nomade.",
+      "en": "Always for things. People in -ade can be der: der Nomade."
     }
   },
   {
@@ -4996,8 +4996,8 @@ window.WORDS = [
       "die Limonade"
     ],
     "reliability": {
-      "ru": "надёжно для предметов. Люди на -ade могут быть der: der Nomade.",
-      "en": "Reliable for things. People in -ade can be der: der Nomade."
+      "ru": "всегда для предметов. Люди на -ade могут быть der: der Nomade.",
+      "en": "Always for things. People in -ade can be der: der Nomade."
     }
   },
   {
@@ -5023,8 +5023,8 @@ window.WORDS = [
       "das Büchlein"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -chen без уменьшения не считается: der Kuchen.",
-      "en": "Very reliable. But -chen that is not a diminutive does not count: der Kuchen."
+      "ru": "всегда. Но -chen без уменьшения не считается: der Kuchen.",
+      "en": "Always. But -chen that is not a diminutive does not count: der Kuchen."
     }
   },
   {
@@ -5050,8 +5050,8 @@ window.WORDS = [
       "das Büchlein"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -chen без уменьшения не считается: der Kuchen.",
-      "en": "Very reliable. But -chen that is not a diminutive does not count: der Kuchen."
+      "ru": "всегда. Но -chen без уменьшения не считается: der Kuchen.",
+      "en": "Always. But -chen that is not a diminutive does not count: der Kuchen."
     }
   },
   {
@@ -5185,8 +5185,8 @@ window.WORDS = [
       "der Tee"
     ],
     "reliability": {
-      "ru": "надёжно для алкоголя и горячих напитков. Исключения: das Bier, das Wasser, die Milch.",
-      "en": "Reliable for alcohol and hot drinks. Exceptions: das Bier, das Wasser, die Milch."
+      "ru": "почти всегда у алкоголя и горячих напитков.",
+      "en": "Almost always for alcohol and hot drinks."
     }
   },
   {
@@ -5212,8 +5212,8 @@ window.WORDS = [
       "der Tee"
     ],
     "reliability": {
-      "ru": "надёжно для алкоголя и горячих напитков. Исключения: das Bier, das Wasser, die Milch.",
-      "en": "Reliable for alcohol and hot drinks. Exceptions: das Bier, das Wasser, die Milch."
+      "ru": "почти всегда у алкоголя и горячих напитков.",
+      "en": "Almost always for alcohol and hot drinks."
     }
   },
   {
@@ -5239,8 +5239,8 @@ window.WORDS = [
       "der Tee"
     ],
     "reliability": {
-      "ru": "надёжно для алкоголя и горячих напитков. Исключения: das Bier, das Wasser, die Milch.",
-      "en": "Reliable for alcohol and hot drinks. Exceptions: das Bier, das Wasser, die Milch."
+      "ru": "почти всегда у алкоголя и горячих напитков.",
+      "en": "Almost always for alcohol and hot drinks."
     }
   },
   {
@@ -5266,8 +5266,8 @@ window.WORDS = [
       "der Tee"
     ],
     "reliability": {
-      "ru": "надёжно для алкоголя и горячих напитков. Исключения: das Bier, das Wasser, die Milch.",
-      "en": "Reliable for alcohol and hot drinks. Exceptions: das Bier, das Wasser, die Milch."
+      "ru": "почти всегда у алкоголя и горячих напитков.",
+      "en": "Almost always for alcohol and hot drinks."
     }
   },
   {
@@ -5343,8 +5343,8 @@ window.WORDS = [
       "das Drama"
     ],
     "reliability": {
-      "ru": "надёжно. Не греческие — нет: die Firma, die Oma.",
-      "en": "Reliable. Non-Greek words do not count: die Firma, die Oma."
+      "ru": "почти всегда. Не греческие — нет: die Firma, die Oma.",
+      "en": "Almost always. Non-Greek words do not count: die Firma, die Oma."
     }
   },
   {
@@ -5370,8 +5370,8 @@ window.WORDS = [
       "das Drama"
     ],
     "reliability": {
-      "ru": "надёжно. Не греческие — нет: die Firma, die Oma.",
-      "en": "Reliable. Non-Greek words do not count: die Firma, die Oma."
+      "ru": "почти всегда. Не греческие — нет: die Firma, die Oma.",
+      "en": "Almost always. Non-Greek words do not count: die Firma, die Oma."
     }
   },
   {
@@ -5397,8 +5397,8 @@ window.WORDS = [
       "das Drama"
     ],
     "reliability": {
-      "ru": "надёжно. Не греческие — нет: die Firma, die Oma.",
-      "en": "Reliable. Non-Greek words do not count: die Firma, die Oma."
+      "ru": "почти всегда. Не греческие — нет: die Firma, die Oma.",
+      "en": "Almost always. Non-Greek words do not count: die Firma, die Oma."
     }
   },
   {
@@ -5586,8 +5586,8 @@ window.WORDS = [
       "die Ärztin"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -in с ударением — другое окончание: der Termin.",
-      "en": "Very reliable. Stressed -in is a different ending: der Termin."
+      "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
+      "en": "Always. Stressed -in is a different ending: der Termin."
     }
   },
   {
@@ -5613,8 +5613,8 @@ window.WORDS = [
       "die Ärztin"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -in с ударением — другое окончание: der Termin.",
-      "en": "Very reliable. Stressed -in is a different ending: der Termin."
+      "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
+      "en": "Always. Stressed -in is a different ending: der Termin."
     }
   },
   {
@@ -5640,8 +5640,8 @@ window.WORDS = [
       "die Ärztin"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -in с ударением — другое окончание: der Termin.",
-      "en": "Very reliable. Stressed -in is a different ending: der Termin."
+      "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
+      "en": "Always. Stressed -in is a different ending: der Termin."
     }
   },
   {
@@ -5667,8 +5667,8 @@ window.WORDS = [
       "die Ärztin"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -in с ударением — другое окончание: der Termin.",
-      "en": "Very reliable. Stressed -in is a different ending: der Termin."
+      "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
+      "en": "Always. Stressed -in is a different ending: der Termin."
     }
   },
   {
@@ -5694,8 +5694,8 @@ window.WORDS = [
       "die Ärztin"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -in с ударением — другое окончание: der Termin.",
-      "en": "Very reliable. Stressed -in is a different ending: der Termin."
+      "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
+      "en": "Always. Stressed -in is a different ending: der Termin."
     }
   },
   {
@@ -5721,8 +5721,8 @@ window.WORDS = [
       "das Geschenk"
     ],
     "reliability": {
-      "ru": "надёжно, но окончание сильнее приставки: die Gesundheit (-heit). Исключение: die Geschichte.",
-      "en": "Reliable, but an ending beats the prefix: die Gesundheit (-heit). Exception: die Geschichte."
+      "ru": "часто. Окончание сильнее приставки: die Gesundheit (-heit).",
+      "en": "Often. An ending beats the prefix: die Gesundheit (-heit)."
     }
   },
   {
@@ -5748,8 +5748,8 @@ window.WORDS = [
       "das Geschenk"
     ],
     "reliability": {
-      "ru": "надёжно, но окончание сильнее приставки: die Gesundheit (-heit). Исключение: die Geschichte.",
-      "en": "Reliable, but an ending beats the prefix: die Gesundheit (-heit). Exception: die Geschichte."
+      "ru": "часто. Окончание сильнее приставки: die Gesundheit (-heit).",
+      "en": "Often. An ending beats the prefix: die Gesundheit (-heit)."
     }
   },
   {
@@ -5775,8 +5775,8 @@ window.WORDS = [
       "das Geschenk"
     ],
     "reliability": {
-      "ru": "надёжно, но окончание сильнее приставки: die Gesundheit (-heit). Исключение: die Geschichte.",
-      "en": "Reliable, but an ending beats the prefix: die Gesundheit (-heit). Exception: die Geschichte."
+      "ru": "часто. Окончание сильнее приставки: die Gesundheit (-heit).",
+      "en": "Often. An ending beats the prefix: die Gesundheit (-heit)."
     }
   },
   {
@@ -5802,8 +5802,8 @@ window.WORDS = [
       "das Geschenk"
     ],
     "reliability": {
-      "ru": "надёжно, но окончание сильнее приставки: die Gesundheit (-heit). Исключение: die Geschichte.",
-      "en": "Reliable, but an ending beats the prefix: die Gesundheit (-heit). Exception: die Geschichte."
+      "ru": "часто. Окончание сильнее приставки: die Gesundheit (-heit).",
+      "en": "Often. An ending beats the prefix: die Gesundheit (-heit)."
     }
   },
   {
@@ -5829,8 +5829,8 @@ window.WORDS = [
       "das Geschenk"
     ],
     "reliability": {
-      "ru": "надёжно, но окончание сильнее приставки: die Gesundheit (-heit). Исключение: die Geschichte.",
-      "en": "Reliable, but an ending beats the prefix: die Gesundheit (-heit). Exception: die Geschichte."
+      "ru": "часто. Окончание сильнее приставки: die Gesundheit (-heit).",
+      "en": "Often. An ending beats the prefix: die Gesundheit (-heit)."
     }
   },
   {
@@ -5856,8 +5856,8 @@ window.WORDS = [
       "das Geschenk"
     ],
     "reliability": {
-      "ru": "надёжно, но окончание сильнее приставки: die Gesundheit (-heit). Исключение: die Geschichte.",
-      "en": "Reliable, but an ending beats the prefix: die Gesundheit (-heit). Exception: die Geschichte."
+      "ru": "часто. Окончание сильнее приставки: die Gesundheit (-heit).",
+      "en": "Often. An ending beats the prefix: die Gesundheit (-heit)."
     }
   },
   {
@@ -5883,8 +5883,8 @@ window.WORDS = [
       "das Erlebnis"
     ],
     "reliability": {
-      "ru": "примерно 2 из 3. Частые исключения: die Erlaubnis, die Kenntnis.",
-      "en": "About 2 in 3. Common exceptions: die Erlaubnis, die Kenntnis."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -5910,8 +5910,8 @@ window.WORDS = [
       "das Erlebnis"
     ],
     "reliability": {
-      "ru": "примерно 2 из 3. Частые исключения: die Erlaubnis, die Kenntnis.",
-      "en": "About 2 in 3. Common exceptions: die Erlaubnis, die Kenntnis."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -5937,8 +5937,8 @@ window.WORDS = [
       "das Erlebnis"
     ],
     "reliability": {
-      "ru": "примерно 2 из 3. Частые исключения: die Erlaubnis, die Kenntnis.",
-      "en": "About 2 in 3. Common exceptions: die Erlaubnis, die Kenntnis."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -5964,8 +5964,8 @@ window.WORDS = [
       "das Erlebnis"
     ],
     "reliability": {
-      "ru": "примерно 2 из 3. Частые исключения: die Erlaubnis, die Kenntnis.",
-      "en": "About 2 in 3. Common exceptions: die Erlaubnis, die Kenntnis."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -5991,8 +5991,8 @@ window.WORDS = [
       "der Wecker"
     ],
     "reliability": {
-      "ru": "очень надёжно, если слово от глагола. Иначе — нет: die Butter, das Zimmer.",
-      "en": "Very reliable when the noun comes from a verb. Otherwise no: die Butter, das Zimmer."
+      "ru": "почти всегда, если слово от глагола. Иначе род любой: die Butter, das Zimmer.",
+      "en": "Almost always when the noun comes from a verb. Otherwise any gender: die Butter, das Zimmer."
     }
   },
   {
@@ -6018,8 +6018,8 @@ window.WORDS = [
       "der Wecker"
     ],
     "reliability": {
-      "ru": "очень надёжно, если слово от глагола. Иначе — нет: die Butter, das Zimmer.",
-      "en": "Very reliable when the noun comes from a verb. Otherwise no: die Butter, das Zimmer."
+      "ru": "почти всегда, если слово от глагола. Иначе род любой: die Butter, das Zimmer.",
+      "en": "Almost always when the noun comes from a verb. Otherwise any gender: die Butter, das Zimmer."
     }
   },
   {
@@ -6045,8 +6045,8 @@ window.WORDS = [
       "der Wecker"
     ],
     "reliability": {
-      "ru": "очень надёжно, если слово от глагола. Иначе — нет: die Butter, das Zimmer.",
-      "en": "Very reliable when the noun comes from a verb. Otherwise no: die Butter, das Zimmer."
+      "ru": "почти всегда, если слово от глагола. Иначе род любой: die Butter, das Zimmer.",
+      "en": "Almost always when the noun comes from a verb. Otherwise any gender: die Butter, das Zimmer."
     }
   },
   {
@@ -6072,8 +6072,8 @@ window.WORDS = [
       "der Wecker"
     ],
     "reliability": {
-      "ru": "очень надёжно, если слово от глагола. Иначе — нет: die Butter, das Zimmer.",
-      "en": "Very reliable when the noun comes from a verb. Otherwise no: die Butter, das Zimmer."
+      "ru": "почти всегда, если слово от глагола. Иначе род любой: die Butter, das Zimmer.",
+      "en": "Almost always when the noun comes from a verb. Otherwise any gender: die Butter, das Zimmer."
     }
   },
   {
@@ -6099,8 +6099,8 @@ window.WORDS = [
       "der Wecker"
     ],
     "reliability": {
-      "ru": "очень надёжно, если слово от глагола. Иначе — нет: die Butter, das Zimmer.",
-      "en": "Very reliable when the noun comes from a verb. Otherwise no: die Butter, das Zimmer."
+      "ru": "почти всегда, если слово от глагола. Иначе род любой: die Butter, das Zimmer.",
+      "en": "Almost always when the noun comes from a verb. Otherwise any gender: die Butter, das Zimmer."
     }
   },
   {
@@ -6126,8 +6126,8 @@ window.WORDS = [
       "das Lernen"
     ],
     "reliability": {
-      "ru": "всегда, исключений нет.",
-      "en": "Always, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -6153,8 +6153,8 @@ window.WORDS = [
       "das Büro"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Euro.",
-      "en": "Reliable. Exception: der Euro."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -6180,8 +6180,8 @@ window.WORDS = [
       "das Büro"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Euro.",
-      "en": "Reliable. Exception: der Euro."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -6207,8 +6207,8 @@ window.WORDS = [
       "das Büro"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Euro.",
-      "en": "Reliable. Exception: der Euro."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -6234,8 +6234,8 @@ window.WORDS = [
       "das Büro"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Euro.",
-      "en": "Reliable. Exception: der Euro."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -6261,8 +6261,8 @@ window.WORDS = [
       "das Büro"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Euro.",
-      "en": "Reliable. Exception: der Euro."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -6288,8 +6288,8 @@ window.WORDS = [
       "das Büro"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: der Euro.",
-      "en": "Reliable. Exception: der Euro."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -6315,8 +6315,8 @@ window.WORDS = [
       "der Flug"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Spiel.",
-      "en": "Reliable. Exception: das Spiel."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -6342,8 +6342,8 @@ window.WORDS = [
       "der Flug"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Spiel.",
-      "en": "Reliable. Exception: das Spiel."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -6369,8 +6369,8 @@ window.WORDS = [
       "der Flug"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Spiel.",
-      "en": "Reliable. Exception: das Spiel."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -6396,8 +6396,8 @@ window.WORDS = [
       "der Flug"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Spiel.",
-      "en": "Reliable. Exception: das Spiel."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -6423,8 +6423,8 @@ window.WORDS = [
       "der Flug"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Spiel.",
-      "en": "Reliable. Exception: das Spiel."
+      "ru": "часто.",
+      "en": "Often."
     }
   },
   {
@@ -6450,8 +6450,8 @@ window.WORDS = [
       "der Teppich"
     ],
     "reliability": {
-      "ru": "надёжно, исключений почти нет.",
-      "en": "Reliable, almost no exceptions."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -6477,8 +6477,8 @@ window.WORDS = [
       "der Teppich"
     ],
     "reliability": {
-      "ru": "надёжно, исключений почти нет.",
-      "en": "Reliable, almost no exceptions."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -6504,8 +6504,8 @@ window.WORDS = [
       "der Teppich"
     ],
     "reliability": {
-      "ru": "надёжно, исключений почти нет.",
-      "en": "Reliable, almost no exceptions."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -6531,8 +6531,8 @@ window.WORDS = [
       "der Teppich"
     ],
     "reliability": {
-      "ru": "надёжно, исключений почти нет.",
-      "en": "Reliable, almost no exceptions."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -6558,8 +6558,8 @@ window.WORDS = [
       "der Teppich"
     ],
     "reliability": {
-      "ru": "надёжно, исключений почти нет.",
-      "en": "Reliable, almost no exceptions."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -6585,8 +6585,8 @@ window.WORDS = [
       "der Tourist"
     ],
     "reliability": {
-      "ru": "очень надёжно. Женщина — с -in: die Polizistin.",
-      "en": "Very reliable. A woman gets -in: die Polizistin."
+      "ru": "всегда. Женщина — с -in: die Polizistin.",
+      "en": "Always. A woman gets -in: die Polizistin."
     }
   },
   {
@@ -6612,8 +6612,8 @@ window.WORDS = [
       "der Tourist"
     ],
     "reliability": {
-      "ru": "очень надёжно. Женщина — с -in: die Polizistin.",
-      "en": "Very reliable. A woman gets -in: die Polizistin."
+      "ru": "всегда. Женщина — с -in: die Polizistin.",
+      "en": "Always. A woman gets -in: die Polizistin."
     }
   },
   {
@@ -6639,8 +6639,8 @@ window.WORDS = [
       "der Tourist"
     ],
     "reliability": {
-      "ru": "очень надёжно. Женщина — с -in: die Polizistin.",
-      "en": "Very reliable. A woman gets -in: die Polizistin."
+      "ru": "всегда. Женщина — с -in: die Polizistin.",
+      "en": "Always. A woman gets -in: die Polizistin."
     }
   },
   {
@@ -6666,8 +6666,8 @@ window.WORDS = [
       "der Tourist"
     ],
     "reliability": {
-      "ru": "очень надёжно. Женщина — с -in: die Polizistin.",
-      "en": "Very reliable. A woman gets -in: die Polizistin."
+      "ru": "всегда. Женщина — с -in: die Polizistin.",
+      "en": "Always. A woman gets -in: die Polizistin."
     }
   },
   {
@@ -6693,8 +6693,8 @@ window.WORDS = [
       "der Tourist"
     ],
     "reliability": {
-      "ru": "очень надёжно. Женщина — с -in: die Polizistin.",
-      "en": "Very reliable. A woman gets -in: die Polizistin."
+      "ru": "всегда. Женщина — с -in: die Polizistin.",
+      "en": "Always. A woman gets -in: die Polizistin."
     }
   },
   {
@@ -6720,8 +6720,8 @@ window.WORDS = [
       "das Kalb"
     ],
     "reliability": {
-      "ru": "надёжно. То же объясняет das Mädchen.",
-      "en": "Reliable. It also explains das Mädchen."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -6747,8 +6747,8 @@ window.WORDS = [
       "das Kalb"
     ],
     "reliability": {
-      "ru": "надёжно. То же объясняет das Mädchen.",
-      "en": "Reliable. It also explains das Mädchen."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -6774,8 +6774,8 @@ window.WORDS = [
       "das Kalb"
     ],
     "reliability": {
-      "ru": "надёжно. То же объясняет das Mädchen.",
-      "en": "Reliable. It also explains das Mädchen."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -6801,8 +6801,8 @@ window.WORDS = [
       "das Kalb"
     ],
     "reliability": {
-      "ru": "надёжно. То же объясняет das Mädchen.",
-      "en": "Reliable. It also explains das Mädchen."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -6828,8 +6828,8 @@ window.WORDS = [
       "das Tablett"
     ],
     "reliability": {
-      "ru": "надёжно. Не путать с -ette: die Toilette.",
-      "en": "Reliable. Not the same as -ette: die Toilette."
+      "ru": "почти всегда. Не путать с -ette: die Toilette.",
+      "en": "Almost always. Not the same as -ette: die Toilette."
     }
   },
   {
@@ -6855,8 +6855,8 @@ window.WORDS = [
       "das Tablett"
     ],
     "reliability": {
-      "ru": "надёжно. Не путать с -ette: die Toilette.",
-      "en": "Reliable. Not the same as -ette: die Toilette."
+      "ru": "почти всегда. Не путать с -ette: die Toilette.",
+      "en": "Almost always. Not the same as -ette: die Toilette."
     }
   },
   {
@@ -6882,8 +6882,8 @@ window.WORDS = [
       "das Tablett"
     ],
     "reliability": {
-      "ru": "надёжно. Не путать с -ette: die Toilette.",
-      "en": "Reliable. Not the same as -ette: die Toilette."
+      "ru": "почти всегда. Не путать с -ette: die Toilette.",
+      "en": "Almost always. Not the same as -ette: die Toilette."
     }
   },
   {
@@ -6909,8 +6909,8 @@ window.WORDS = [
       "das Tablett"
     ],
     "reliability": {
-      "ru": "надёжно. Не путать с -ette: die Toilette.",
-      "en": "Reliable. Not the same as -ette: die Toilette."
+      "ru": "почти всегда. Не путать с -ette: die Toilette.",
+      "en": "Almost always. Not the same as -ette: die Toilette."
     }
   },
   {
@@ -6936,8 +6936,8 @@ window.WORDS = [
       "der Faktor"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Labor.",
-      "en": "Reliable. Exception: das Labor."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -6963,8 +6963,8 @@ window.WORDS = [
       "der Faktor"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Labor.",
-      "en": "Reliable. Exception: das Labor."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -6990,8 +6990,8 @@ window.WORDS = [
       "der Faktor"
     ],
     "reliability": {
-      "ru": "надёжно. Исключение: das Labor.",
-      "en": "Reliable. Exception: das Labor."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -7017,8 +7017,8 @@ window.WORDS = [
       "der Realismus"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -7044,8 +7044,8 @@ window.WORDS = [
       "der Realismus"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -7071,8 +7071,8 @@ window.WORDS = [
       "der Realismus"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -7098,8 +7098,8 @@ window.WORDS = [
       "das Drama"
     ],
     "reliability": {
-      "ru": "надёжно. Не греческие — нет: die Firma, die Oma.",
-      "en": "Reliable. Non-Greek words do not count: die Firma, die Oma."
+      "ru": "почти всегда. Не греческие — нет: die Firma, die Oma.",
+      "en": "Almost always. Non-Greek words do not count: die Firma, die Oma."
     }
   },
   {
@@ -7125,8 +7125,8 @@ window.WORDS = [
       "das Drama"
     ],
     "reliability": {
-      "ru": "надёжно. Не греческие — нет: die Firma, die Oma.",
-      "en": "Reliable. Non-Greek words do not count: die Firma, die Oma."
+      "ru": "почти всегда. Не греческие — нет: die Firma, die Oma.",
+      "en": "Almost always. Non-Greek words do not count: die Firma, die Oma."
     }
   },
   {
@@ -7152,8 +7152,8 @@ window.WORDS = [
       "die Limonade"
     ],
     "reliability": {
-      "ru": "надёжно для предметов. Люди на -ade могут быть der: der Nomade.",
-      "en": "Reliable for things. People in -ade can be der: der Nomade."
+      "ru": "всегда для предметов. Люди на -ade могут быть der: der Nomade.",
+      "en": "Always for things. People in -ade can be der: der Nomade."
     }
   },
   {
@@ -7179,8 +7179,8 @@ window.WORDS = [
       "die Limonade"
     ],
     "reliability": {
-      "ru": "надёжно для предметов. Люди на -ade могут быть der: der Nomade.",
-      "en": "Reliable for things. People in -ade can be der: der Nomade."
+      "ru": "всегда для предметов. Люди на -ade могут быть der: der Nomade.",
+      "en": "Always for things. People in -ade can be der: der Nomade."
     }
   },
   {
@@ -7206,8 +7206,8 @@ window.WORDS = [
       "das Museum"
     ],
     "reliability": {
-      "ru": "надёжно. Короткие немецкие слова не считаются: der Baum, der Raum.",
-      "en": "Reliable. Short native words do not count: der Baum, der Raum."
+      "ru": "почти всегда. Короткие немецкие слова не считаются: der Baum, der Raum.",
+      "en": "Almost always. Short native words do not count: der Baum, der Raum."
     }
   },
   {
@@ -7233,8 +7233,8 @@ window.WORDS = [
       "das Museum"
     ],
     "reliability": {
-      "ru": "надёжно. Короткие немецкие слова не считаются: der Baum, der Raum.",
-      "en": "Reliable. Short native words do not count: der Baum, der Raum."
+      "ru": "почти всегда. Короткие немецкие слова не считаются: der Baum, der Raum.",
+      "en": "Almost always. Short native words do not count: der Baum, der Raum."
     }
   },
   {
@@ -7260,8 +7260,8 @@ window.WORDS = [
       "das Ministerium"
     ],
     "reliability": {
-      "ru": "очень надёжно, исключений нет.",
-      "en": "Very reliable, no exceptions."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -7287,8 +7287,8 @@ window.WORDS = [
       "die Bücherei"
     ],
     "reliability": {
-      "ru": "очень надёжно. Исключение: das Ei.",
-      "en": "Very reliable. Exception: das Ei."
+      "ru": "почти всегда.",
+      "en": "Almost always."
     }
   },
   {
@@ -7314,8 +7314,8 @@ window.WORDS = [
       "die Tablette"
     ],
     "reliability": {
-      "ru": "очень надёжно. Не путать с -ett: das Bett.",
-      "en": "Very reliable. Not the same as -ett: das Bett."
+      "ru": "всегда. Не путать с -ett: das Bett.",
+      "en": "Always. Not the same as -ett: das Bett."
     }
   },
   {
@@ -7341,8 +7341,8 @@ window.WORDS = [
       "das Büchlein"
     ],
     "reliability": {
-      "ru": "очень надёжно. Но -chen без уменьшения не считается: der Kuchen.",
-      "en": "Very reliable. But -chen that is not a diminutive does not count: der Kuchen."
+      "ru": "всегда. Но -chen без уменьшения не считается: der Kuchen.",
+      "en": "Always. But -chen that is not a diminutive does not count: der Kuchen."
     }
   }
 ];
