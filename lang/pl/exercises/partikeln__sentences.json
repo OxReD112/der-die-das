@@ -24,9 +24,9 @@
   ]
  },
  {
-  "en": "eigentlich steers the talk to the real point: you've been chatting about trivia and finally ask straight out.",
-  "ru": "eigentlich переводит разговор на главное: вы говорили о пустяках, и ты наконец спрашиваешь прямо.",
-  "pl": "eigentlich sprowadza rozmowę do sedna: rozmawialiście o drobiazgach, a ty w końcu pytasz wprost.",
+  "en": "eigentlich — a question that suddenly comes up mid-conversation: you were talking about films and notice she's quiet.",
+  "ru": "eigentlich — вопрос, который вдруг пришёл в голову посреди разговора: вы говорили о фильмах, и тут ты замечаешь, что она молчит.",
+  "pl": "eigentlich — pytanie, które nagle przychodzi do głowy w środku rozmowy: rozmawialiście o filmach, a ty zauważasz, że ona milczy.",
   "at": [
    "4f885632"
   ]
@@ -168,9 +168,9 @@
   ]
  },
  {
-  "en": "guessing, wondering aloud",
-  "ru": "гадаю, думаю вслух",
-  "pl": "zgaduję, myślę na głos",
+  "en": "guessing, supposing",
+  "ru": "гадаю, предполагаю",
+  "pl": "zgaduję, przypuszczam",
   "at": [
    "60ddbb44"
   ]
@@ -1562,8 +1562,8 @@
  },
  {
   "en": "Really, don't worry!",
-  "ru": "Только не переживай, слышишь!",
-  "pl": "Tylko się nie przejmuj, słyszysz?",
+  "ru": "Только не переживай!",
+  "pl": "Tylko się nie przejmuj!",
   "at": [
    "3f515af6"
   ]
@@ -3453,8 +3453,8 @@
  },
  {
   "en": "ruhig gives permission: it's fine to go over, the owner doesn't mind.",
-  "ru": "ruhig разрешает: подходить можно, хозяин не против.",
-  "pl": "ruhig pozwala: można podejść, właściciel nie ma nic przeciwko.",
+  "ru": "ruhig разрешает: подходить можно, хозяйка не против.",
+  "pl": "ruhig pozwala: można podejść, właścicielka nie ma nic przeciwko.",
   "at": [
    "5beccc3f"
   ]
@@ -4230,8 +4230,8 @@
  },
  {
   "en": "So what's actually going on?",
-  "ru": "А что, собственно, случилось?",
-  "pl": "Co się właściwie stało?",
+  "ru": "Слушай, а что случилось?",
+  "pl": "Słuchaj, a co się właściwie stało?",
   "at": [
    "8f38b3f9"
   ]
@@ -4245,9 +4245,9 @@
   ]
  },
  {
-  "en": "wohl turns it into wondering aloud — said to yourself or a third person, e.g. on seeing a crowd: 'Was ist da wohl los?'",
-  "ru": "wohl — гадание вслух, скорее себе или третьему, например при виде толпы на улице: «Was ist da wohl los?»",
-  "pl": "wohl — zgadywanie na głos, raczej do siebie albo do kogoś trzeciego, np. na widok tłumu na ulicy: „Was ist da wohl los?”",
+  "en": "wohl — wondering aloud: neither of you knows, you don't expect an answer.",
+  "ru": "wohl — гадание вслух: никто из вас не знает, ответа ты не ждёшь.",
+  "pl": "wohl — zgadywanie na głos: nikt z was nie wie, nie oczekujesz odpowiedzi.",
   "at": [
    "f6894538"
   ]
@@ -4756,18 +4756,18 @@
  },
  {
   "en": "What should I actually cook?",
-  "ru": "А что мне, собственно, приготовить?",
-  "pl": "Co ja właściwie mam ugotować?",
+  "ru": "А что мне, кстати, приготовить?",
+  "pl": "A właśnie, co mam ugotować?",
   "at": [
    "1b942717"
   ]
  },
  {
-  "en": "eigentlich brings you back to the real question, e.g. after chatting about everyone's day.",
-  "ru": "eigentlich возвращает к главному вопросу, например, после разговора о том, как прошёл день.",
-  "pl": "eigentlich wraca do głównego pytania, np. po rozmowie o tym, jak minął dzień.",
+  "en": "eigentlich — a question that comes up mid-conversation about the drawing: you calmly ask why.",
+  "ru": "eigentlich — вопрос, который вдруг приходит посреди разговора о рисунке: ты спокойно спрашиваешь о причине.",
+  "pl": "eigentlich — pytanie, które nagle przychodzi ci do głowy w środku rozmowy o rysunku: spokojnie pytasz, dlaczego płacze.",
   "at": [
-   "c3f5c538"
+   "d684c36e"
   ]
  },
  {
@@ -4988,16 +4988,16 @@
  },
  {
   "en": "Who actually has time for that?",
-  "ru": "У кого, собственно, есть на это время?",
-  "pl": "Kto właściwie ma na to czas?",
+  "ru": "Слушай, а у кого вообще есть на такое время?",
+  "pl": "Słuchaj, a kto właściwie ma czas na takie rzeczy?",
   "at": [
    "b5d7c74c"
   ]
  },
  {
-  "en": "eigentlich asks 'who, actually, has time for that?', a calmer question than with denn, without indignation.",
-  "ru": "eigentlich — вопрос «по сути»: «а у кого, собственно, на такое есть время?» — спокойнее, чем denn, без возмущения.",
-  "pl": "eigentlich — pytanie o sedno: „kto właściwie ma czas na takie rzeczy?” — spokojniej niż denn, bez oburzenia.",
+  "en": "eigentlich — a thought that suddenly comes up: who has time for that? Calmer than denn, without indignation.",
+  "ru": "eigentlich — мысль, которая вдруг пришла в голову: а у кого на такое есть время? Спокойнее, чем denn, без возмущения.",
+  "pl": "eigentlich — myśl, która nagle przychodzi do głowy: kto właściwie ma na to czas? Spokojniej niż denn, bez oburzenia.",
   "at": [
    "b4f9bcdd"
   ]
@@ -6506,7 +6506,7 @@
  },
  {
   "en": "You'll be fine on your own, won't you?",
-  "ru": "Ты ведь справишься одна, да?",
+  "ru": "Справишься одна, всё будет хорошо?",
   "pl": "Na pewno poradzisz sobie sama, tak?",
   "at": [
    "f4f9507f"
@@ -6537,9 +6537,9 @@
   ]
  },
  {
-  "en": "wohl draws a conclusion from her 'go on, go'; it can sound a bit huffy or ironic.",
-  "ru": "wohl — вывод из её слов «иди, иди»; может прозвучать чуть обиженно или иронично.",
-  "pl": "wohl — wniosek z jej słów „idź, idź”; może zabrzmieć z lekką urazą albo ironicznie.",
+  "en": "wohl draws a conclusion from her words 'I don't need you. Go!'; it can sound a bit huffy or ironic.",
+  "ru": "wohl — вывод из её слов «Я без тебя обойдусь, иди!»; может прозвучать чуть обиженно или иронично.",
+  "pl": "wohl — wniosek z jej słów „Obejdę się bez ciebie, idź!”; może zabrzmieć z lekką urazą albo ironicznie.",
   "at": [
    "04447759"
   ]
@@ -6794,16 +6794,16 @@
  },
  {
   "en": "Where were you all this time, actually?",
-  "ru": "Где ты, собственно, был так долго?",
-  "pl": "Gdzie właściwie byłeś tak długo?",
+  "ru": "Слушай, а где ты был так долго?",
+  "pl": "Słuchaj, a gdzie byłeś tak długo?",
   "at": [
    "395e4a77"
   ]
  },
  {
-  "en": "eigentlich asks calmly about the point: you're past scolding and just want to know.",
-  "ru": "eigentlich — спокойный вопрос по сути: ругаться уже поздно, ты просто хочешь знать.",
-  "pl": "eigentlich — spokojne pytanie o sedno: na awanturę już za późno, po prostu chcesz wiedzieć.",
+  "en": "eigentlich — a question that comes back to you at breakfast: you're past scolding and just want to know.",
+  "ru": "eigentlich — вопрос, который вспомнился за завтраком: ругаться уже поздно, ты просто хочешь знать.",
+  "pl": "eigentlich — pytanie, które przypomina ci się przy śniadaniu: na awanturę już za późno, zwyczajnie chcesz wiedzieć.",
   "at": [
    "34955f18"
   ]
@@ -7097,19 +7097,19 @@
   ]
  },
  {
-  "en": "Why didn't you say anything, actually?",
-  "ru": "А почему ты, собственно, промолчала?",
-  "pl": "Dlaczego właściwie nic nie powiedziałaś?",
+  "en": "Why are you actually crying?",
+  "ru": "Слушай, а почему ты плачешь?",
+  "pl": "Słuchaj, a dlaczego płaczesz?",
   "at": [
-   "17cb7cb7"
+   "f6654c8d"
   ]
  },
  {
-  "en": "eigentlich — a calm question about the point, once the first surprise has passed.",
-  "ru": "eigentlich — спокойный вопрос по сути, когда первое удивление прошло.",
-  "pl": "eigentlich — spokojne pytanie o sedno, kiedy pierwsze zdziwienie minęło.",
+  "en": "eigentlich — a new question that suddenly comes to mind: everyone's talking about their day, and you remember dinner.",
+  "ru": "eigentlich — новый вопрос, который вдруг пришёл в голову: все рассказывают про день, а ты вспоминаешь об ужине.",
+  "pl": "eigentlich — nowe pytanie, które nagle przychodzi do głowy: wszyscy opowiadają o swoim dniu, a ty przypominasz sobie o kolacji.",
   "at": [
-   "81ef9458"
+   "c3f5c538"
   ]
  },
  {
@@ -7442,16 +7442,16 @@
  },
  {
   "en": "Are you actually scared?",
-  "ru": "Слушай, а ты, собственно, боишься?",
-  "pl": "Słuchaj, a ty się właściwie boisz?",
+  "ru": "Слушай, а ты что, боишься?",
+  "pl": "Słuchaj, a ty się boisz?",
   "at": [
    "d607d320"
   ]
  },
  {
-  "en": "eigentlich — a calm check: 'are you actually scared, or just can't be bothered?'",
-  "ru": "eigentlich — спокойное уточнение: «ты правда боишься или просто лень идти?»",
-  "pl": "eigentlich — spokojne dopytanie: „naprawdę się boisz czy po prostu nie chce ci się iść?”",
+  "en": "eigentlich — at dinner it suddenly occurs to you: maybe he's scared himself? Calmly, no mockery.",
+  "ru": "eigentlich — за ужином вдруг приходит мысль: а может, он сам боится? Спокойно, без насмешки.",
+  "pl": "eigentlich — przy kolacji nagle przychodzi ci do głowy: a może on sam się boi? Spokojnie, bez kpiny.",
   "at": [
    "54bc25f9"
   ]
@@ -7706,8 +7706,8 @@
  },
  {
   "en": "Is that actually all?",
-  "ru": "А это, собственно, всё?",
-  "pl": "Przepraszam, czy to właściwie wszystko?",
+  "ru": "Слушай, а это всё?",
+  "pl": "Słuchaj, a to właściwie wszystko?",
   "at": [
    "4cc174c3"
   ]
@@ -7953,19 +7953,19 @@
   ]
  },
  {
-  "en": "Why are you actually crying?",
-  "ru": "А почему ты, собственно, плачешь?",
-  "pl": "Słuchaj, a dlaczego właściwie płaczesz?",
+  "en": "Why didn't you say anything, actually?",
+  "ru": "Слушай, а почему ты ничего не сказала?",
+  "pl": "Słuchaj, a dlaczego nic nie powiedziałaś?",
   "at": [
-   "f6654c8d"
+   "17cb7cb7"
   ]
  },
  {
-  "en": "eigentlich — once the first tears have eased and you calmly find out the reason.",
-  "ru": "eigentlich — когда первые слёзы утихли и ты спокойно выясняешь причину.",
-  "pl": "eigentlich — gdy pierwsze łzy obeschły i spokojnie dopytujesz o przyczynę.",
+  "en": "eigentlich — the thought of her illness suddenly pops up mid-conversation, and you ask calmly, without reproach.",
+  "ru": "eigentlich — мысль о её болезни вдруг всплывает посреди разговора, и ты спрашиваешь спокойно, без упрёка.",
+  "pl": "eigentlich — myśl o jej chorobie nagle wraca w środku rozmowy i pytasz spokojnie, bez wyrzutu.",
   "at": [
-   "d684c36e"
+   "81ef9458"
   ]
  },
  {

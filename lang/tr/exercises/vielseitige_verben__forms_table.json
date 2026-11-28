@@ -32,15 +32,6 @@
   ]
  },
  {
-  "en": "Passiv",
-  "ru": "пассив",
-  "tr": "Passiv",
-  "at": [
-   "6ab58987",
-   "9db085d8"
-  ]
- },
- {
   "en": "become, get",
   "ru": "становиться",
   "tr": "(bir şey) olmak",
@@ -628,6 +619,15 @@
   "tr": "sen alıyorsun: hediye edildi, gönderildi",
   "at": [
    "e01d9877"
+  ]
+ },
+ {
+  "en": "Passiv",
+  "ru": "Passiv",
+  "tr": "Passiv",
+  "at": [
+   "6ab58987",
+   "9db085d8"
   ]
  }
 ]

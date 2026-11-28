@@ -5,6 +5,11 @@
   "tr": "Almanca artikellerin ardındaki düzenleri fark etmene yardım eder: bunlar sayesinde yeni bir kelimenin artikelini de sıklıkla tahmin edebilirsin."
  },
  {
+  "en": "Heads up:",
+  "ru": "Обрати внимание:",
+  "tr": "Dikkat:"
+ },
+ {
   "en": "English",
   "ru": "Русский",
   "tr": "Türkçe"
@@ -615,9 +620,9 @@
   "tr": "-en eki, ünlü sıklıkla değişir"
  },
  {
-  "en": "in the passive — worden: Das Haus ist gebaut worden.",
-  "ru": "в пассиве — worden: Das Haus ist gebaut worden.",
-  "tr": "edilgen çatıda — worden: Das Haus ist gebaut worden."
+  "en": "in Passiv — worden: Das Haus ist gebaut worden.",
+  "ru": "в Passiv — worden: Das Haus ist gebaut worden.",
+  "tr": "Passiv'de — worden: Das Haus ist gebaut worden."
  },
  {
   "en": "and the other way round: bitten → gebeten",
@@ -1778,10 +1783,5 @@
   "en": "Open iPhone Settings",
   "ru": "Открыть настройки iPhone",
   "tr": "iPhone ayarlarını aç"
- },
- {
-  "en": "Heads up:",
-  "ru": "Обрати внимание:",
-  "tr": "Dikkat:"
  }
 ]

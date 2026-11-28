@@ -24,14 +24,6 @@
   ]
  },
  {
-  "en": "eigentlich steers the talk to the real point: you've been chatting about trivia and finally ask straight out.",
-  "ru": "eigentlich переводит разговор на главное: вы говорили о пустяках, и ты наконец спрашиваешь прямо.",
-  "tr": "eigentlich konuşmayı asıl meseleye getirir: havadan sudan konuşuyordunuz, sonunda açıkça soruyorsun.",
-  "at": [
-   "4f885632"
-  ]
- },
- {
   "en": "etwa would give 'don't tell me you can be quieter?' — ironic doubt, not a request.",
   "ru": "etwa дало бы «неужели ты умеешь тише?» — ироничное сомнение, не просьба.",
   "tr": "etwa “yoksa sessiz durmayı da mı biliyorsun?” anlamı verirdi — ironik bir şüphe, rica değil.",
@@ -171,14 +163,6 @@
   "en": "as we both know",
   "ru": "как мы оба знаем",
   "tr": "ikimizin de bildiği gibi",
-  "at": [
-   "60ddbb44"
-  ]
- },
- {
-  "en": "guessing, wondering aloud",
-  "ru": "гадаю, думаю вслух",
-  "tr": "tahmin ediyorum, sesli düşünüyorum",
   "at": [
    "60ddbb44"
   ]
@@ -1558,14 +1542,6 @@
   "tr": "eben de halt gibi (“madem öyle”) soğuk gelir; “çabucak” anlamı “merak etme”ye uymaz.",
   "at": [
    "eb6798f3"
-  ]
- },
- {
-  "en": "Really, don't worry!",
-  "ru": "Только не переживай, слышишь!",
-  "tr": "Sakın dert etme!",
-  "at": [
-   "3f515af6"
   ]
  },
  {
@@ -3444,14 +3420,6 @@
   ]
  },
  {
-  "en": "ruhig gives permission: it's fine to go over, the owner doesn't mind.",
-  "ru": "ruhig разрешает: подходить можно, хозяин не против.",
-  "tr": "ruhig izin verir: yanına gidebilirsin, sahibi bir şey demez.",
-  "at": [
-   "5beccc3f"
-  ]
- },
- {
   "en": "Just go over to him.",
   "ru": "Просто подойди к нему.",
   "tr": "Git yanına, yeter.",
@@ -4221,27 +4189,11 @@
   ]
  },
  {
-  "en": "So what's actually going on?",
-  "ru": "А что, собственно, случилось?",
-  "tr": "Bu arada, ne oldu?",
-  "at": [
-   "8f38b3f9"
-  ]
- },
- {
   "en": "What's going on, I wonder?",
   "ru": "Что там, интересно, случилось?",
   "tr": "Ne oldu acaba?",
   "at": [
    "3432a717"
-  ]
- },
- {
-  "en": "wohl turns it into wondering aloud — said to yourself or a third person, e.g. on seeing a crowd: 'Was ist da wohl los?'",
-  "ru": "wohl — гадание вслух, скорее себе или третьему, например при виде толпы на улице: «Was ist da wohl los?»",
-  "tr": "wohl yüksek sesle tahmin yürütmedir — daha çok kendine ya da üçüncü birine, örneğin sokakta bir kalabalık görünce: “Was ist da wohl los?”",
-  "at": [
-   "f6894538"
   ]
  },
  {
@@ -4747,22 +4699,6 @@
   ]
  },
  {
-  "en": "What should I actually cook?",
-  "ru": "А что мне, собственно, приготовить?",
-  "tr": "Bu arada, ne pişireyim?",
-  "at": [
-   "1b942717"
-  ]
- },
- {
-  "en": "eigentlich brings you back to the real question, e.g. after chatting about everyone's day.",
-  "ru": "eigentlich возвращает к главному вопросу, например, после разговора о том, как прошёл день.",
-  "tr": "eigentlich asıl soruya döndürür, örneğin herkesin günü nasıl geçti diye konuştuktan sonra.",
-  "at": [
-   "c3f5c538"
-  ]
- },
- {
   "en": "'Was soll ich wohl kochen?' sounds like teasing — 'guess what I'll cook' — possible, but not in this situation.",
   "ru": "«Was soll ich wohl kochen?» звучит как поддразнивание «угадай, что я приготовлю» — возможно, но не в этой ситуации.",
   "tr": "“Was soll ich wohl kochen?” takılma gibi gelir: “bil bakalım ne pişireceğim” — olabilir, ama bu durumda değil.",
@@ -4976,22 +4912,6 @@
   "tr": "schon soruyu retorik yapar: cevap “hiç kimse”; biraz küçümseyici.",
   "at": [
    "0cf47c3e"
-  ]
- },
- {
-  "en": "Who actually has time for that?",
-  "ru": "У кого, собственно, есть на это время?",
-  "tr": "Bu arada, buna kimin vakti var?",
-  "at": [
-   "b5d7c74c"
-  ]
- },
- {
-  "en": "eigentlich asks 'who, actually, has time for that?', a calmer question than with denn, without indignation.",
-  "ru": "eigentlich — вопрос «по сути»: «а у кого, собственно, на такое есть время?» — спокойнее, чем denn, без возмущения.",
-  "tr": "eigentlich “aslında buna kimin vakti var?” diye özü sorar — denn ile sorulduğundan daha sakin, öfkesiz.",
-  "at": [
-   "b4f9bcdd"
   ]
  },
  {
@@ -6497,14 +6417,6 @@
   ]
  },
  {
-  "en": "You'll be fine on your own, won't you?",
-  "ru": "Ты ведь справишься одна, да?",
-  "tr": "Tek başına halledersin, eminim.",
-  "at": [
-   "f4f9507f"
-  ]
- },
- {
   "en": "schon conveys confidence it'll be fine: you reassure her and yourself; often with 'oder?'.",
   "ru": "schon — уверенность, что всё будет хорошо: ты успокаиваешь и себя, и её; часто с «oder?».",
   "tr": "schon her şeyin yolunda gideceğine dair bir güvendir: hem onu hem kendini rahatlatıyorsun; sıklıkla “oder?” ile.",
@@ -6526,14 +6438,6 @@
   "tr": "Galiba tek başına halledeceksin?",
   "at": [
    "481dda00"
-  ]
- },
- {
-  "en": "wohl draws a conclusion from her 'go on, go'; it can sound a bit huffy or ironic.",
-  "ru": "wohl — вывод из её слов «иди, иди»; может прозвучать чуть обиженно или иронично.",
-  "tr": "wohl onun “sen git” demesinden bir sonuç çıkarır; biraz alıngan ya da ironik duyulabilir.",
-  "at": [
-   "04447759"
   ]
  },
  {
@@ -6782,22 +6686,6 @@
   "tr": "schon = “şimdiden” (“şimdiden nerede bulundun?”) anlamsız; retorik schon (“özel bir yerde değil”) endişeye uymaz.",
   "at": [
    "65ad9e7f"
-  ]
- },
- {
-  "en": "Where were you all this time, actually?",
-  "ru": "Где ты, собственно, был так долго?",
-  "tr": "Bu arada, bunca zaman neredeydin?",
-  "at": [
-   "395e4a77"
-  ]
- },
- {
-  "en": "eigentlich asks calmly about the point: you're past scolding and just want to know.",
-  "ru": "eigentlich — спокойный вопрос по сути: ругаться уже поздно, ты просто хочешь знать.",
-  "tr": "eigentlich sakin bir şekilde özü sorar: azarlamak için geç, sadece bilmek istiyorsun.",
-  "at": [
-   "34955f18"
   ]
  },
  {
@@ -7086,22 +6974,6 @@
   "tr": "schon burada “şimdiden” demektir: “neden şimdiden hiçbir şey söylemedin?” — anlamsız.",
   "at": [
    "d6cb498b"
-  ]
- },
- {
-  "en": "Why didn't you say anything, actually?",
-  "ru": "А почему ты, собственно, промолчала?",
-  "tr": "Bu arada, neden hiçbir şey söylemedin?",
-  "at": [
-   "17cb7cb7"
-  ]
- },
- {
-  "en": "eigentlich — a calm question about the point, once the first surprise has passed.",
-  "ru": "eigentlich — спокойный вопрос по сути, когда первое удивление прошло.",
-  "tr": "eigentlich ilk şaşkınlık geçince sakince özü sorar.",
-  "at": [
-   "81ef9458"
   ]
  },
  {
@@ -7441,22 +7313,6 @@
   ]
  },
  {
-  "en": "Are you actually scared?",
-  "ru": "Слушай, а ты, собственно, боишься?",
-  "tr": "Bu arada, korkuyor musun?",
-  "at": [
-   "d607d320"
-  ]
- },
- {
-  "en": "eigentlich — a calm check: 'are you actually scared, or just can't be bothered?'",
-  "ru": "eigentlich — спокойное уточнение: «ты правда боишься или просто лень идти?»",
-  "tr": "eigentlich sakin bir netleştirmedir: “gerçekten korkuyor musun, gitmeye mi üşeniyorsun?”",
-  "at": [
-   "54bc25f9"
-  ]
- },
- {
   "en": "'Hast du vielleicht Angst?' uses the adverb: 'maybe you're scared?' — a cautious guess, not the particle.",
   "ru": "«Hast du vielleicht Angst?» — наречие: «может, ты боишься?» — осторожная догадка, не частица.",
   "tr": "“Hast du vielleicht Angst?” zarfı kullanır: “belki korkuyorsundur?” — temkinli bir tahmin, parçacık değil.",
@@ -7705,14 +7561,6 @@
   ]
  },
  {
-  "en": "Is that actually all?",
-  "ru": "А это, собственно, всё?",
-  "tr": "Bu arada, bu kadar mı?",
-  "at": [
-   "4cc174c3"
-  ]
- },
- {
   "en": "eigentlich — a restrained check: calm, no complaint yet.",
   "ru": "eigentlich — сдержанное уточнение: спокойно, без претензии, проверяешь.",
   "tr": "eigentlich ölçülü bir netleştirmedir: sakin, henüz şikâyet yok, kontrol ediyorsun.",
@@ -7958,22 +7806,6 @@
   "tr": "schon = “şimdiden”; “Warum weinst du schon wieder?” = “yine mi ağlıyorsun?” — zarf, parçacık değil.",
   "at": [
    "6390a2e5"
-  ]
- },
- {
-  "en": "Why are you actually crying?",
-  "ru": "А почему ты, собственно, плачешь?",
-  "tr": "Bu arada, neden ağlıyorsun?",
-  "at": [
-   "f6654c8d"
-  ]
- },
- {
-  "en": "eigentlich — once the first tears have eased and you calmly find out the reason.",
-  "ru": "eigentlich — когда первые слёзы утихли и ты спокойно выясняешь причину.",
-  "tr": "eigentlich: ilk gözyaşları dinince nedenini sakince öğrenmeye çalışıyorsun.",
-  "at": [
-   "d684c36e"
   ]
  },
  {
@@ -15015,6 +14847,174 @@
   "tr": "Vurgulu DOCH onun “hiç büyümüyorum” sözüne itiraz eder: “yok canım, büyüdün!”.",
   "at": [
    "6a353118"
+  ]
+ },
+ {
+  "en": "guessing, supposing",
+  "ru": "гадаю, предполагаю",
+  "tr": "tahmin ediyorum, varsayıyorum",
+  "at": [
+   "60ddbb44"
+  ]
+ },
+ {
+  "en": "Really, don't worry!",
+  "ru": "Только не переживай!",
+  "tr": "Sakın dert etme!",
+  "at": [
+   "3f515af6"
+  ]
+ },
+ {
+  "en": "ruhig gives permission: it's fine to go over, the owner doesn't mind.",
+  "ru": "ruhig разрешает: подходить можно, хозяйка не против.",
+  "tr": "ruhig izin verir: yanına gidebilirsin, köpeğin sahibi bir şey demez.",
+  "at": [
+   "5beccc3f"
+  ]
+ },
+ {
+  "en": "So what's actually going on?",
+  "ru": "Слушай, а что случилось?",
+  "tr": "Bu arada, ne oldu?",
+  "at": [
+   "8f38b3f9"
+  ]
+ },
+ {
+  "en": "eigentlich — a question that suddenly comes up mid-conversation: you were talking about films and notice she's quiet.",
+  "ru": "eigentlich — вопрос, который вдруг пришёл в голову посреди разговора: вы говорили о фильмах, и тут ты замечаешь, что она молчит.",
+  "tr": "eigentlich, konuşmanın ortasında aklına birden gelen bir sorudur: filmlerden konuşuyordunuz ve onun sustuğunu fark ediyorsun.",
+  "at": [
+   "4f885632"
+  ]
+ },
+ {
+  "en": "wohl — wondering aloud: neither of you knows, you don't expect an answer.",
+  "ru": "wohl — гадание вслух: никто из вас не знает, ответа ты не ждёшь.",
+  "tr": "wohl yüksek sesle tahmin yürütmedir: ikiniz de bilmiyorsunuz, cevap beklemiyorsun.",
+  "at": [
+   "f6894538"
+  ]
+ },
+ {
+  "en": "What should I actually cook?",
+  "ru": "А что мне, кстати, приготовить?",
+  "tr": "Bu arada, ne pişireyim?",
+  "at": [
+   "1b942717"
+  ]
+ },
+ {
+  "en": "eigentlich — a new question that suddenly comes to mind: everyone's talking about their day, and you remember dinner.",
+  "ru": "eigentlich — новый вопрос, который вдруг пришёл в голову: все рассказывают про день, а ты вспоминаешь об ужине.",
+  "tr": "eigentlich aklına birden gelen yeni bir sorudur: herkes gününü anlatıyor, sen de akşam yemeğini hatırlıyorsun.",
+  "at": [
+   "c3f5c538"
+  ]
+ },
+ {
+  "en": "Who actually has time for that?",
+  "ru": "Слушай, а у кого вообще есть на такое время?",
+  "tr": "Bu arada, böyle bir şeye kimin vakti var?",
+  "at": [
+   "b5d7c74c"
+  ]
+ },
+ {
+  "en": "eigentlich — a thought that suddenly comes up: who has time for that? Calmer than denn, without indignation.",
+  "ru": "eigentlich — мысль, которая вдруг пришла в голову: а у кого на такое есть время? Спокойнее, чем denn, без возмущения.",
+  "tr": "eigentlich aklına birden gelen bir düşüncedir: böyle bir şeye kimin vakti var? denn ile sorulduğundan daha sakin, öfkesiz.",
+  "at": [
+   "b4f9bcdd"
+  ]
+ },
+ {
+  "en": "You'll be fine on your own, won't you?",
+  "ru": "Справишься одна, всё будет хорошо?",
+  "tr": "Tek başına halledersin, eminim.",
+  "at": [
+   "f4f9507f"
+  ]
+ },
+ {
+  "en": "wohl draws a conclusion from her words 'I don't need you. Go!'; it can sound a bit huffy or ironic.",
+  "ru": "wohl — вывод из её слов «Я без тебя обойдусь, иди!»; может прозвучать чуть обиженно или иронично.",
+  "tr": "wohl onun “Sana ihtiyacım yok. Git!” sözünden bir sonuç çıkarır; kulağa biraz alıngan ya da ironik gelebilir.",
+  "at": [
+   "04447759"
+  ]
+ },
+ {
+  "en": "Where were you all this time, actually?",
+  "ru": "Слушай, а где ты был так долго?",
+  "tr": "Bu arada, bunca zaman neredeydin?",
+  "at": [
+   "395e4a77"
+  ]
+ },
+ {
+  "en": "eigentlich — a question that comes back to you at breakfast: you're past scolding and just want to know.",
+  "ru": "eigentlich — вопрос, который вспомнился за завтраком: ругаться уже поздно, ты просто хочешь знать.",
+  "tr": "eigentlich kahvaltıda aklına gelen bir sorudur: azarlamak için geç, sadece bilmek istiyorsun.",
+  "at": [
+   "34955f18"
+  ]
+ },
+ {
+  "en": "Why didn't you say anything, actually?",
+  "ru": "Слушай, а почему ты ничего не сказала?",
+  "tr": "Bu arada, neden hiçbir şey söylemedin?",
+  "at": [
+   "17cb7cb7"
+  ]
+ },
+ {
+  "en": "eigentlich — the thought of her illness suddenly pops up mid-conversation, and you ask calmly, without reproach.",
+  "ru": "eigentlich — мысль о её болезни вдруг всплывает посреди разговора, и ты спрашиваешь спокойно, без упрёка.",
+  "tr": "eigentlich: hastalığı konuşmanın ortasında birden aklına gelir ve sitem etmeden, sakince sorarsın.",
+  "at": [
+   "81ef9458"
+  ]
+ },
+ {
+  "en": "Are you actually scared?",
+  "ru": "Слушай, а ты что, боишься?",
+  "tr": "Bu arada, korkuyor musun?",
+  "at": [
+   "d607d320"
+  ]
+ },
+ {
+  "en": "eigentlich — at dinner it suddenly occurs to you: maybe he's scared himself? Calmly, no mockery.",
+  "ru": "eigentlich — за ужином вдруг приходит мысль: а может, он сам боится? Спокойно, без насмешки.",
+  "tr": "eigentlich: akşam yemeğinde birden aklına gelir — belki o da korkuyordur? Sakince, alay etmeden.",
+  "at": [
+   "54bc25f9"
+  ]
+ },
+ {
+  "en": "Is that actually all?",
+  "ru": "Слушай, а это всё?",
+  "tr": "Bu arada, bu kadar mı?",
+  "at": [
+   "4cc174c3"
+  ]
+ },
+ {
+  "en": "Why are you actually crying?",
+  "ru": "Слушай, а почему ты плачешь?",
+  "tr": "Bu arada, neden ağlıyorsun?",
+  "at": [
+   "f6654c8d"
+  ]
+ },
+ {
+  "en": "eigentlich — a question that comes up mid-conversation about the drawing: you calmly ask why.",
+  "ru": "eigentlich — вопрос, который вдруг приходит посреди разговора о рисунке: ты спокойно спрашиваешь о причине.",
+  "tr": "eigentlich: resim hakkındaki konuşmanın ortasında aklına gelen bir sorudur; nedenini sakince soruyorsun.",
+  "at": [
+   "d684c36e"
   ]
  }
 ]

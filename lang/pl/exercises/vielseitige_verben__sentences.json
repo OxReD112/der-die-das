@@ -689,9 +689,9 @@
   ]
  },
  {
-  "en": "passive",
-  "ru": "пассив",
-  "pl": "strona bierna",
+  "en": "Passiv",
+  "ru": "Passiv",
+  "pl": "Passiv",
   "at": [
    "1f4cb765",
    "f4490469"
@@ -859,9 +859,9 @@
   ]
  },
  {
-  "en": "for Perfekt and passive",
-  "ru": "для Perfekt и пассива",
-  "pl": "do Perfekt i strony biernej",
+  "en": "for Perfekt and Passiv",
+  "ru": "для Perfekt и Passiv",
+  "pl": "do Perfekt i Passiv",
   "at": [
    "f99fb1f5"
   ]
@@ -987,9 +987,9 @@
   ]
  },
  {
-  "en": "Past tense, passive:",
-  "ru": "Прошлое в пассиве:",
-  "pl": "Przeszłość w stronie biernej:",
+  "en": "Passiv in the past:",
+  "ru": "Passiv в прошлом:",
+  "pl": "Passiv w przeszłości:",
   "at": [
    "828fd724"
   ]

@@ -2,7 +2,7 @@
  "lang": "pl",
  "name": "Polski",
  "format_version": 1,
- "version": "a56109259bc8",
+ "version": "54805531c21b",
  "source_commit": "cb3b6449b2b1c4ba35cd3c7f4e438d956b21943e",
  "exercise_files": {
   "partikeln__sentences": {
@@ -31,7 +31,7 @@
     "SPECIAL_VERB_EXERCISES"
    ],
    "de": "поле sentence записи с подставленным answer",
-   "pairs": 292,
+   "pairs": 296,
    "done": 292
   },
   "vielseitige_verben__sentences": {
@@ -174,7 +174,7 @@
    "done": 414
   },
   "exercises/modalverben__special_verbs.json": {
-   "items": 292,
+   "items": 296,
    "done": 292
   },
   "exercises/vielseitige_verben__sentences.json": {

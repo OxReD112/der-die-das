@@ -705,15 +705,6 @@
   ]
  },
  {
-  "en": "passive",
-  "ru": "пассив",
-  "tr": "Passiv",
-  "at": [
-   "1f4cb765",
-   "f4490469"
-  ]
- },
- {
   "en": "would",
   "ru": "бы",
   "tr": "-erdi / -ardı",
@@ -883,14 +874,6 @@
   ]
  },
  {
-  "en": "for Perfekt and passive",
-  "ru": "для Perfekt и пассива",
-  "tr": "Perfekt ve Passiv için",
-  "at": [
-   "f99fb1f5"
-  ]
- },
- {
   "en": "basic form",
   "ru": "начальная форма",
   "tr": "temel biçim",
@@ -1008,14 +991,6 @@
   "tr": "*liegen gelassen* de doğru ama daha seyrek kullanılır. Burada *liegen lassen* çalışıyoruz.",
   "at": [
    "50b5f6b8"
-  ]
- },
- {
-  "en": "Past tense, passive:",
-  "ru": "Прошлое в пассиве:",
-  "tr": "Passiv'de geçmiş:",
-  "at": [
-   "828fd724"
   ]
  },
  {
@@ -1265,6 +1240,31 @@
   "tr": "haben + zu: harekete geçmesi gereken kişi — *Ich habe zu tun*",
   "at": [
    "27228e55"
+  ]
+ },
+ {
+  "en": "Passiv",
+  "ru": "Passiv",
+  "tr": "Passiv",
+  "at": [
+   "1f4cb765",
+   "f4490469"
+  ]
+ },
+ {
+  "en": "for Perfekt and Passiv",
+  "ru": "для Perfekt и Passiv",
+  "tr": "Perfekt ve Passiv için",
+  "at": [
+   "f99fb1f5"
+  ]
+ },
+ {
+  "en": "Passiv in the past:",
+  "ru": "Passiv в прошлом:",
+  "tr": "Passiv'de geçmiş:",
+  "at": [
+   "828fd724"
   ]
  }
 ]
