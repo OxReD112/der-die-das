@@ -280,7 +280,7 @@
     try {
       if (opts.validate) {
         const problems = await opts.validate();
-        if (problems.length) return { error: problems.map(root.WortschatzDictionaryImport.describe).join("; ") };
+        if (problems.length) return { error: problems.map(root.WortschatzDictionaryImport.describe).join(" ") };
       }
       if (opts.draft) {
         const normalized = C.normalize(fields);
@@ -431,20 +431,15 @@
     };
   }
   function dictionaryError(error) {
-    const reasons = {
-      DICTIONARY_ENTRY_MISSING: L("The dictionary entry is missing.", "В словаре нет этой статьи."),
-      DICTIONARY_ENTRY_EXCLUDED: L("This word has no learning card.", "У этого слова нет учебной карточки."), // 08.11: not only pronouns
-      DICTIONARY_CLOZE_INVALID: L("The dictionary example has invalid answer markup and needs correction.", "В примере из словаря неверно отмечено слово — его нужно исправить."),
-      DICTIONARY_DUPLICATE: L("You're already learning this word in Wortschatz.", "Ты уже учишь это слово в Wortschatz.")
-    };
     const duplicate = error.code === "DICTIONARY_DUPLICATE";
     return {
       view: "dictionaryError",
       // 21.11.2026 (Alena, site variant A): a word already in the collection says so at once, no form
       title: duplicate ? L("Already in Your Collection", "Слово уже в коллекции") : L("Word Cannot Be Added", "Слово нельзя добавить"),
       word: error.base || L("Unknown word", "Неизвестное слово"), // 08.11 (Alena): no record number
-      error: reasons[error.code] || L("The word could not be prepared. Please try again.", "Не удалось подготовить слово. Попробуй ещё раз."),
-      hint: error.code === "DICTIONARY_CLOZE_INVALID" ? error.reason : null,
+      error: duplicate ? L("You're already learning this word in Wortschatz.", "Ты уже учишь это слово в Wortschatz.")
+        : error.code ? root.WortschatzDictionaryImport.reasonText(error)
+        : L("The word could not be prepared. Please try again.", "Не удалось подготовить слово. Попробуй ещё раз."),
       // 21.11.2026 (Alena, variant A2): not an error — the word with the mint tick in its ring, then a grey line
       already: duplicate,
       close: T.close()
@@ -504,10 +499,10 @@
     try {
       const selection = readingSelected(request), rows = selection.map(({ row }) => row);
       const dictionary = await I.load(), issues = I.validate(rows, dictionary);
-      if (issues.length) return { error: issues.map(issue => I.describe({ ...issue, n: selection[issue.n - 1].index + 1 })).join("; ") };
+      if (issues.length) return { error: issues.map(issue => I.describe({ ...issue, n: selection[issue.n - 1].index + 1 })).join(" ") };
       if (persist) persist();
       const items = rows.map(row => ({ ...row.card, dictionaryId: dictionary.get(row.dictionaryId)?.id || row.dictionaryId })), prepared = C.prepare(items, own() ? C.cards() : []);
-      if (prepared.skipped.length) return { error: prepared.skipped.map(issue => I.describe({ ...issue, n: selection[issue.n - 1].index + 1, dictionaryId: rows[issue.n - 1].dictionaryId, base: rows[issue.n - 1].card.base })).join("; ") };
+      if (prepared.skipped.length) return { error: prepared.skipped.map(issue => I.describe({ ...issue, n: selection[issue.n - 1].index + 1, dictionaryId: rows[issue.n - 1].dictionaryId, base: rows[issue.n - 1].card.base })).join(" ") };
       if (!prepared.cards.length) return { error: L("These words are already in your collection.", "Эти слова уже есть в коллекции.") };
       const result = own() ? C.add(items, { placement: request.placement }) : C.create(request.name.trim() || MY_WORDS(), items);
       if (!result.added) return { error: L("No words were added.", "Слова не добавлены.") };

@@ -506,7 +506,6 @@
     }
     card.appendChild(el("p", "coll-text", v.word));
     card.appendChild(el("p", "coll-error", v.error, { role: "alert" }));
-    if (v.hint !== null) card.appendChild(el("p", "coll-hint", v.hint));
     card.appendChild(button("coll-main", v.close, close));
   }
   async function addDictionaryWord(request, onSaved) {
@@ -640,7 +639,7 @@
     }
     try {
       const issues = I.validate(request.rows, await I.load());
-      persist(); open(() => review(issues.map(I.describe).join("; ")));
+      persist(); open(() => review(issues.map(I.describe).join(" ")));
     } catch (error) {
       console.error("Could not restore the reading draft", error);
       open(() => review(R.restoreError));

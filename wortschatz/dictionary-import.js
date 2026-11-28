@@ -33,9 +33,21 @@
     });
     return errors;
   }
-  function describe(error) {
-    const D = window.DeutschTranslation, tx = (en, ru) => (D ? D.t(en, ru) : en); // 02.11.2026: in the user's language
-    return `${error.n ? tx('Row ', 'Строка ')+error.n+' · ' : ''}${error.base || tx('Unknown word', 'Неизвестное слово')}${error.dictionaryId ? ' ('+error.dictionaryId+')' : ''}: ${error.reason}`;
+  const tx = (en, ru) => (window.DeutschTranslation ? window.DeutschTranslation.t(en, ru) : en); // in the user's language
+  // why a word cannot be added, for the learner: by the error code; the technical reason stays in error.reason
+  function reasonText(error) {
+    switch (error.code) {
+      case 'DICTIONARY_ENTRY_MISSING': return tx('The dictionary entry is missing.', 'В словаре нет этой статьи.');
+      case 'DICTIONARY_ENTRY_EXCLUDED': return tx('This word has no learning card.', 'У этого слова нет учебной карточки.');
+      case 'DICTIONARY_CLOZE_INVALID': return tx('The dictionary example has invalid answer markup and needs correction.', 'В примере из словаря неверно отмечено слово — его нужно исправить.');
+      case 'IMPORT_ROW_INVALID': return tx('The word could not be prepared. Please try again.', 'Не удалось подготовить слово. Попробуй ещё раз.');
+      default: return error.reason; // card checks (WortschatzCollection normalize / prepare) are already in the user's language
+    }
   }
-  window.WortschatzDictionaryImport=Object.freeze({VERSION,READING,DIRECT,load,row,validate,describe});
+  // one sentence per word: «Haus: В словаре нет этой статьи.» — no row or record number; several are joined with a space
+  function describe(error) {
+    const text = String(reasonText(error) || '').trim();
+    return `${error.base || tx('Unknown word', 'Неизвестное слово')}: ${/[.!?]$/.test(text) ? text : text + '.'}`;
+  }
+  window.WortschatzDictionaryImport=Object.freeze({VERSION,READING,DIRECT,load,row,validate,reasonText,describe});
 })();
