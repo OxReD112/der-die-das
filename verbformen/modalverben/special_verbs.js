@@ -1490,7 +1490,7 @@ window.SPECIAL_VERB_EXERCISES = [
     meaningContrast: {"ru": "Das darf nicht passieren — недопустимо сейчас или в будущем; hätte … nicht … dürfen — оценка случившегося.", "en": "Das darf nicht passieren — unacceptable now or in the future; hätte … nicht … dürfen — a judgment about what happened."},
     sentence: "Das hätte nicht passieren ___.",
     answer: "dürfen",
-    translation: {"ru": "Этого не должно было случиться.", "en": "That should never have happened."},
+    translation: {"ru": "Этого не должно было случиться.", "en": "That shouldn't have happened."},
     grammarPerson: "es"
   }
 ];
