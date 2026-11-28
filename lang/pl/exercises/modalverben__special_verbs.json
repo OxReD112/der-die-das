@@ -1,21 +1,5 @@
 [
  {
-  "en": "mögen → sie mag",
-  "ru": "mögen → sie mag",
-  "pl": "mögen → sie mag",
-  "at": [
-   "ef0b0d77"
-  ]
- },
- {
-  "en": "dürfen → durfte → er durfte",
-  "ru": "dürfen → durfte → er durfte",
-  "pl": "dürfen → durfte → er durfte",
-  "at": [
-   "ae453c18"
-  ]
- },
- {
   "en": "dürfen — a direct permission request; dürften — more tentative.",
   "ru": "dürfen — прямой вопрос о разрешении; dürften — более мягкий.",
   "pl": "dürfen — pytanie wprost o pozwolenie; dürften — łagodniejsze.",
@@ -24,51 +8,11 @@
   ]
  },
  {
-  "en": "wollen → wollte → er wollte",
-  "ru": "wollen → wollte → er wollte",
-  "pl": "wollen → wollte → er wollte",
-  "at": [
-   "be664f85"
-  ]
- },
- {
-  "en": "mochtet — a question about liking the hotel food during that stay.",
-  "ru": "mochtet — вопрос о впечатлении от еды в гостинице.",
-  "pl": "mochtet — pytanie, jak smakowało jedzenie w hotelu.",
-  "at": [
-   "a68dff3d"
-  ]
- },
- {
-  "en": "müsst — getting up so early is not necessary.",
-  "ru": "müsst — вставать так рано необязательно.",
-  "pl": "müsst — nie trzeba wstawać tak wcześnie.",
-  "at": [
-   "54231938"
-  ]
- },
- {
   "en": "Could you send me the file, please?",
   "ru": "Не мог(ла) бы ты прислать мне файл?",
   "pl": "Mógłbyś / Mogłabyś przysłać mi plik?",
   "at": [
    "0a06ee83"
-  ]
- },
- {
-  "en": "können → er kann",
-  "ru": "können → er kann",
-  "pl": "können → er kann",
-  "at": [
-   "c19818b4"
-  ]
- },
- {
-  "en": "wollen → er will",
-  "ru": "wollen → er will",
-  "pl": "wollen → er will",
-  "at": [
-   "31583463"
   ]
  },
  {
@@ -113,27 +57,11 @@
   ]
  },
  {
-  "en": "kann — coming today is not possible.",
-  "ru": "kann — сегодня прийти не получается.",
-  "pl": "kann — dziś nie uda się przyjść.",
-  "at": [
-   "c179bb5c"
-  ]
- },
- {
   "en": "könnte — softer or conditional ('could'); kann — direct: I can't come today.",
   "ru": "könnte — мягче или условно («мог бы»); kann — прямо: сегодня не могу.",
   "pl": "könnte — łagodniej albo warunkowo („mógłbym”); kann — wprost: dziś nie mogę.",
   "at": [
    "fdb5bd3e"
-  ]
- },
- {
-  "en": "können → ich kann",
-  "ru": "können → ich kann",
-  "pl": "können → ich kann",
-  "at": [
-   "648c45a8"
   ]
  },
  {
@@ -177,27 +105,11 @@
   ]
  },
  {
-  "en": "kannst — a direct request for help.",
-  "ru": "kannst — прямая просьба о помощи.",
-  "pl": "kannst — bezpośrednia prośba o pomoc.",
-  "at": [
-   "5c3a4ab4"
-  ]
- },
- {
   "en": "könntest — a more tentative request; kannst — direct, and can also be polite.",
   "ru": "könntest — более мягкая просьба; kannst — прямая, тоже может быть вежливой.",
   "pl": "könntest — łagodniejsza prośba; kannst — bezpośrednia, też może być grzeczna.",
   "at": [
    "e523af96"
-  ]
- },
- {
-  "en": "können → du kannst",
-  "ru": "können → du kannst",
-  "pl": "können → du kannst",
-  "at": [
-   "7b4a0d60"
   ]
  },
  {
@@ -214,14 +126,6 @@
   "pl": "On umie bardzo dobrze gotować.",
   "at": [
    "93a543e0"
-  ]
- },
- {
-  "en": "kann — he has good cooking skills.",
-  "ru": "kann — он умеет хорошо готовить.",
-  "pl": "kann — umie dobrze gotować.",
-  "at": [
-   "d9903b00"
   ]
  },
  {
@@ -257,27 +161,11 @@
   ]
  },
  {
-  "en": "könnt — a direct question about coming tomorrow.",
-  "ru": "könnt — прямой вопрос о возможности прийти завтра.",
-  "pl": "könnt — pytanie wprost, czy możecie przyjść jutro.",
-  "at": [
-   "e8d56776"
-  ]
- },
- {
   "en": "könntet — a more tentative request; könnt — direct, and can also be polite.",
   "ru": "könntet — более мягкая просьба; könnt — прямая, тоже может быть вежливой.",
   "pl": "könntet — łagodniejsza prośba; könnt — bezpośrednia, też może być grzeczna.",
   "at": [
    "09652984"
-  ]
- },
- {
-  "en": "können → ihr könnt",
-  "ru": "können → ihr könnt",
-  "pl": "können → ihr könnt",
-  "at": [
-   "6eaa226a"
   ]
  },
  {
@@ -345,14 +233,6 @@
   ]
  },
  {
-  "en": "konnte — coming yesterday was not possible.",
-  "ru": "konnte — вчера прийти не получилось.",
-  "pl": "konnte — wczoraj nie udało się przyjść.",
-  "at": [
-   "c88d4983"
-  ]
- },
- {
   "en": "kann — ability or possibility now; konnte — ability or possibility in the past.",
   "ru": "kann — возможность сейчас; konnte — возможность в прошлом.",
   "pl": "kann — możliwość teraz; konnte — możliwość w przeszłości.",
@@ -364,28 +244,11 @@
   ]
  },
  {
-  "en": "können → konnte → ich konnte",
-  "ru": "können → konnte → ich konnte",
-  "pl": "können → konnte → ich konnte",
-  "at": [
-   "31668f5f",
-   "5ac74284"
-  ]
- },
- {
   "en": "As a child I could run very fast.",
   "ru": "В детстве я могла очень быстро бегать.",
   "pl": "Jako dziecko potrafiłam biegać bardzo szybko.",
   "at": [
    "d4183610"
-  ]
- },
- {
-  "en": "konnte — had the ability to run fast as a child.",
-  "ru": "konnte — в детстве умела быстро бегать.",
-  "pl": "konnte — w dzieciństwie potrafiła szybko biegać.",
-  "at": [
-   "e7ebb530"
   ]
  },
  {
@@ -397,28 +260,12 @@
   ]
  },
  {
-  "en": "konnten — the weather prevented staying outside.",
-  "ru": "konnten — погода не позволила остаться на улице.",
-  "pl": "konnten — pogoda nie pozwoliła zostać na dworze.",
-  "at": [
-   "982cbb4b"
-  ]
- },
- {
   "en": "können — ability or possibility now; konnten — ability or possibility in the past.",
   "ru": "können — возможность сейчас; konnten — возможность в прошлом.",
   "pl": "können — możliwość teraz; konnten — możliwość w przeszłości.",
   "at": [
    "7348fc85",
    "dc7a6c3f"
-  ]
- },
- {
-  "en": "können → konnte → wir konnten",
-  "ru": "können → konnte → wir konnten",
-  "pl": "können → konnte → wir konnten",
-  "at": [
-   "e11dbd07"
   ]
  },
  {
@@ -437,22 +284,6 @@
   "pl": "Nie mógł otworzyć drzwi.",
   "at": [
    "8a5a12e6"
-  ]
- },
- {
-  "en": "konnte — opening the door was not possible.",
-  "ru": "konnte — открыть дверь не удалось.",
-  "pl": "konnte — nie udało się otworzyć drzwi.",
-  "at": [
-   "670e91ee"
-  ]
- },
- {
-  "en": "können → konnte → er konnte",
-  "ru": "können → konnte → er konnte",
-  "pl": "können → konnte → er konnte",
-  "at": [
-   "9e61c8c2"
   ]
  },
  {
@@ -475,27 +306,11 @@
   ]
  },
  {
-  "en": "konntest — a question about being able to sleep well yesterday.",
-  "ru": "konntest — вопрос о возможности выспаться вчера.",
-  "pl": "konntest — pytanie, czy wczoraj udało się wyspać.",
-  "at": [
-   "c81b3897"
-  ]
- },
- {
   "en": "kannst — ability or possibility now; konntest — ability or possibility in the past.",
   "ru": "kannst — возможность сейчас; konntest — возможность в прошлом.",
   "pl": "kannst — możliwość teraz; konntest — możliwość w przeszłości.",
   "at": [
    "17ff0681"
-  ]
- },
- {
-  "en": "können → konnte → du konntest",
-  "ru": "können → konnte → du konntest",
-  "pl": "können → konnte → du konntest",
-  "at": [
-   "58814f3b"
   ]
  },
  {
@@ -507,27 +322,11 @@
   ]
  },
  {
-  "en": "konntet — a question about why coming earlier was not possible.",
-  "ru": "konntet — вопрос о причине прошлой невозможности.",
-  "pl": "konntet — pytanie, dlaczego wtedy się nie dało.",
-  "at": [
-   "5f6981be"
-  ]
- },
- {
   "en": "könnt — ability or possibility now; konntet — ability or possibility in the past.",
   "ru": "könnt — возможность сейчас; konntet — возможность в прошлом.",
   "pl": "könnt — możliwość teraz; konntet — możliwość w przeszłości.",
   "at": [
    "790dcb2c"
-  ]
- },
- {
-  "en": "können → konnte → ihr konntet",
-  "ru": "können → konnte → ihr konntet",
-  "pl": "können → konnte → ihr konntet",
-  "at": [
-   "47c90f32"
   ]
  },
  {
@@ -547,43 +346,11 @@
   ]
  },
  {
-  "en": "konnte — answering the question was not possible.",
-  "ru": "konnte — ответить на вопрос не удалось.",
-  "pl": "konnte — nie udało się odpowiedzieć na pytanie.",
-  "at": [
-   "310f6c9c"
-  ]
- },
- {
-  "en": "können → konnte → die Schülerin konnte",
-  "ru": "können → konnte → die Schülerin konnte",
-  "pl": "können → konnte → die Schülerin konnte",
-  "at": [
-   "c0474be8"
-  ]
- },
- {
   "en": "At the weekend the children could finally sleep in.",
   "ru": "На выходных дети наконец смогли выспаться.",
   "pl": "W weekend dzieci wreszcie mogły się wyspać.",
   "at": [
    "1be15dd5"
-  ]
- },
- {
-  "en": "konnten — those days off allowed the children to sleep in.",
-  "ru": "konnten — в те выходные появилась возможность выспаться.",
-  "pl": "konnten — w tamten weekend była możliwość, żeby się wyspać.",
-  "at": [
-   "7eaf5271"
-  ]
- },
- {
-  "en": "können → konnte → sie konnten",
-  "ru": "können → konnte → sie konnten",
-  "pl": "können → konnte → sie konnten",
-  "at": [
-   "afb0fb65"
   ]
  },
  {
@@ -621,28 +388,12 @@
   ]
  },
  {
-  "en": "könnten — a tentative request for help.",
-  "ru": "könnten — смягчённая просьба о помощи.",
-  "pl": "könnten — złagodzona prośba o pomoc.",
-  "at": [
-   "bc98b213"
-  ]
- },
- {
   "en": "können — a more direct question or request; könnten — more tentative.",
   "ru": "können — более прямой вопрос или просьба; könnten — мягче.",
   "pl": "können — bardziej bezpośrednie pytanie albo prośba; könnten — łagodniej.",
   "at": [
    "5a271a4d",
    "be2638ac"
-  ]
- },
- {
-  "en": "konnte → könnte → Sie könnten",
-  "ru": "konnte → könnte → Sie könnten",
-  "pl": "konnte → könnte → Sie könnten",
-  "at": [
-   "aee49b8f"
   ]
  },
  {
@@ -663,27 +414,11 @@
   ]
  },
  {
-  "en": "könntet — a tentative request to be quieter.",
-  "ru": "könntet — смягчённая просьба вести себя потише.",
-  "pl": "könntet — złagodzona prośba, żeby być ciszej.",
-  "at": [
-   "3abe40e6"
-  ]
- },
- {
   "en": "könnt — a more direct question or request; könntet — more tentative.",
   "ru": "könnt — более прямой вопрос или просьба; könntet — мягче.",
   "pl": "könnt — bardziej bezpośrednie pytanie albo prośba; könntet — łagodniej.",
   "at": [
    "e10ed4f4"
-  ]
- },
- {
-  "en": "konnte → könnte → ihr könntet",
-  "ru": "konnte → könnte → ihr könntet",
-  "pl": "konnte → könnte → ihr könntet",
-  "at": [
-   "0593087a"
   ]
  },
  {
@@ -703,44 +438,11 @@
   ]
  },
  {
-  "en": "könnten — a tentative suggestion to talk tomorrow.",
-  "ru": "könnten — мягкое предложение поговорить завтра.",
-  "pl": "könnten — łagodna propozycja, żeby porozmawiać jutro.",
-  "at": [
-   "9e67bf3e"
-  ]
- },
- {
-  "en": "konnte → könnte → wir könnten",
-  "ru": "konnte → könnte → wir könnten",
-  "pl": "konnte → könnte → wir könnten",
-  "at": [
-   "99cda4b2",
-   "b2efa4d1"
-  ]
- },
- {
-  "en": "könntest — a tentative request to send the file.",
-  "ru": "könntest — смягчённая просьба прислать файл.",
-  "pl": "könntest — złagodzona prośba o przysłanie pliku.",
-  "at": [
-   "b3b27fef"
-  ]
- },
- {
   "en": "kannst — a more direct question or request; könntest — more tentative.",
   "ru": "kannst — более прямой вопрос или просьба; könntest — мягче.",
   "pl": "kannst — bardziej bezpośrednie pytanie albo prośba; könntest — łagodniej.",
   "at": [
    "fc60eb39"
-  ]
- },
- {
-  "en": "konnte → könnte → du könntest",
-  "ru": "konnte → könnte → du könntest",
-  "pl": "konnte → könnte → du könntest",
-  "at": [
-   "1efa33d3"
   ]
  },
  {
@@ -770,14 +472,6 @@
   ]
  },
  {
-  "en": "könnte — staying longer would be possible if needed.",
-  "ru": "könnte — можно было бы остаться, если понадобится.",
-  "pl": "könnte — można by zostać, gdyby była potrzeba.",
-  "at": [
-   "39879021"
-  ]
- },
- {
   "en": "kann — states possibility directly; könnte — considers an option or depends on a condition.",
   "ru": "kann — возможность утверждается прямо; könnte — рассматривается как вариант или зависит от условия.",
   "pl": "kann — możliwość stwierdzona wprost; könnte — rozważana jako jedna z opcji albo zależna od warunku.",
@@ -787,28 +481,11 @@
   ]
  },
  {
-  "en": "konnte → könnte → ich könnte",
-  "ru": "konnte → könnte → ich könnte",
-  "pl": "konnte → könnte → ich könnte",
-  "at": [
-   "ced79b35",
-   "df8ceb92"
-  ]
- },
- {
   "en": "We could go by car, but the train is more comfortable.",
   "ru": "Мы могли бы поехать на машине, но поезд удобнее.",
   "pl": "Moglibyśmy pojechać samochodem, ale pociąg jest wygodniejszy.",
   "at": [
    "cc92b651"
-  ]
- },
- {
-  "en": "könnten — travelling by car is one possible option.",
-  "ru": "könnten — поездка на машине — один из вариантов.",
-  "pl": "könnten — jazda samochodem to jedna z opcji.",
-  "at": [
-   "e41aef05"
   ]
  },
  {
@@ -828,14 +505,6 @@
   ]
  },
  {
-  "en": "könnte — considering a possible action now.",
-  "ru": "könnte — поиск возможного действия сейчас.",
-  "pl": "könnte — szukanie możliwego działania teraz.",
-  "at": [
-   "4fe8151e"
-  ]
- },
- {
   "en": "tentative possibility",
   "ru": "осторожное предположение",
   "pl": "ostrożne przypuszczenie",
@@ -852,27 +521,11 @@
   ]
  },
  {
-  "en": "könnte — a possibility: this might be a good solution.",
-  "ru": "könnte — предположение: это может оказаться решением.",
-  "pl": "könnte — przypuszczenie: to może okazać się rozwiązaniem.",
-  "at": [
-   "5da8f5dd"
-  ]
- },
- {
   "en": "kann — also expresses possibility; könnte makes the assumption more tentative.",
   "ru": "kann — тоже выражает возможность; könnte делает предположение осторожнее.",
   "pl": "kann — też wyraża możliwość; könnte sprawia, że przypuszczenie jest ostrożniejsze.",
   "at": [
    "114e02ab"
-  ]
- },
- {
-  "en": "konnte → könnte → es könnte",
-  "ru": "konnte → könnte → es könnte",
-  "pl": "konnte → könnte → es könnte",
-  "at": [
-   "842c5609"
   ]
  },
  {
@@ -884,28 +537,12 @@
   ]
  },
  {
-  "en": "muss — leaving now is necessary.",
-  "ru": "muss — сейчас необходимо уходить.",
-  "pl": "muss — teraz trzeba wychodzić.",
-  "at": [
-   "dd2fc70b"
-  ]
- },
- {
   "en": "müsste — less categorical or conditional necessity; muss — direct necessity.",
   "ru": "müsste — менее категоричная или условная необходимость; muss — прямая необходимость.",
   "pl": "müsste — mniej kategoryczna albo warunkowa konieczność; muss — konieczność wyrażona wprost.",
   "at": [
    "1de0eda3",
    "90e2cc45"
-  ]
- },
- {
-  "en": "müssen → ich muss",
-  "ru": "müssen → ich muss",
-  "pl": "müssen → ich muss",
-  "at": [
-   "b57e70c7"
   ]
  },
  {
@@ -926,28 +563,11 @@
   ]
  },
  {
-  "en": "musst — a question about needing to work tomorrow.",
-  "ru": "musst — вопрос о необходимости работать завтра.",
-  "pl": "musst — pytanie, czy jutro trzeba pracować.",
-  "at": [
-   "a9d6d04b"
-  ]
- },
- {
   "en": "müsstest — less categorical or conditional necessity; musst — direct necessity.",
   "ru": "müsstest — менее категоричная или условная необходимость; musst — прямая необходимость.",
   "pl": "müsstest — mniej kategoryczna albo warunkowa konieczność; musst — konieczność wyrażona wprost.",
   "at": [
    "cd00b185"
-  ]
- },
- {
-  "en": "müssen → du musst",
-  "ru": "müssen → du musst",
-  "pl": "müssen → du musst",
-  "at": [
-   "84942207",
-   "bafb544a"
   ]
  },
  {
@@ -964,22 +584,6 @@
   "pl": "Anna musi dziś zostać dłużej.",
   "at": [
    "04ad6721"
-  ]
- },
- {
-  "en": "muss — staying longer today is necessary.",
-  "ru": "muss — сегодня необходимо остаться дольше.",
-  "pl": "muss — dziś trzeba zostać dłużej.",
-  "at": [
-   "971a3515"
-  ]
- },
- {
-  "en": "müssen → sie muss",
-  "ru": "müssen → sie muss",
-  "pl": "müssen → sie muss",
-  "at": [
-   "661eb701"
   ]
  },
  {
@@ -1007,14 +611,6 @@
   ]
  },
  {
-  "en": "müssen → ihr müsst",
-  "ru": "müssen → ihr müsst",
-  "pl": "müssen → ihr müsst",
-  "at": [
-   "f65d4e8c"
-  ]
- },
- {
   "en": "müsstet — a conditional absence of a need to get up early.",
   "ru": "müsstet — условное отсутствие необходимости вставать рано.",
   "pl": "müsstet — warunkowo nie byłoby potrzeby wstawać wcześnie.",
@@ -1039,14 +635,6 @@
   ]
  },
  {
-  "en": "musste — working long hours yesterday was necessary.",
-  "ru": "musste — вчера пришлось долго работать.",
-  "pl": "musste — wczoraj trzeba było długo pracować.",
-  "at": [
-   "616d7c9d"
-  ]
- },
- {
   "en": "muss — necessity now; musste — necessity in the past.",
   "ru": "muss — необходимость сейчас; musste — необходимость в прошлом.",
   "pl": "muss — konieczność teraz; musste — konieczność w przeszłości.",
@@ -1058,28 +646,11 @@
   ]
  },
  {
-  "en": "müssen → musste → ich musste",
-  "ru": "müssen → musste → ich musste",
-  "pl": "müssen → musste → ich musste",
-  "at": [
-   "a0a21571",
-   "a9403cc9"
-  ]
- },
- {
   "en": "We had to postpone the appointment.",
   "ru": "Нам пришлось перенести встречу.",
   "pl": "Musieliśmy przełożyć spotkanie.",
   "at": [
    "233a0368"
-  ]
- },
- {
-  "en": "mussten — rescheduling the appointment was necessary.",
-  "ru": "mussten — перенести встречу было необходимо.",
-  "pl": "mussten — trzeba było przełożyć spotkanie.",
-  "at": [
-   "2fcbb658"
   ]
  },
  {
@@ -1089,14 +660,6 @@
   "at": [
    "be68d7fa",
    "e28d04b5"
-  ]
- },
- {
-  "en": "müssen → musste → wir mussten",
-  "ru": "müssen → musste → wir mussten",
-  "pl": "müssen → musste → wir mussten",
-  "at": [
-   "d4bed7ac"
   ]
  },
  {
@@ -1116,22 +679,6 @@
   "pl": "Musiał wcześnie wstać.",
   "at": [
    "a8aea5e4"
-  ]
- },
- {
-  "en": "musste — he had to get up early.",
-  "ru": "musste — ему пришлось рано встать.",
-  "pl": "musste — musiał wcześnie wstać.",
-  "at": [
-   "946215ec"
-  ]
- },
- {
-  "en": "müssen → musste → er musste",
-  "ru": "müssen → musste → er musste",
-  "pl": "müssen → musste → er musste",
-  "at": [
-   "a83a4ad8"
   ]
  },
  {
@@ -1156,14 +703,6 @@
   ]
  },
  {
-  "en": "musste — taking the bus used to be necessary.",
-  "ru": "musste — раньше приходилось ездить на автобусе.",
-  "pl": "musste — kiedyś trzeba było jeździć autobusem.",
-  "at": [
-   "ab13fda5"
-  ]
- },
- {
   "en": "Did you have to wait long for the bus?",
   "ru": "Вам пришлось долго ждать автобус?",
   "pl": "Musieliście długo czekać na autobus?",
@@ -1172,27 +711,11 @@
   ]
  },
  {
-  "en": "musstet — a question about whether waiting long was necessary.",
-  "ru": "musstet — вопрос о том, пришлось ли долго ждать.",
-  "pl": "musstet — pytanie, czy trzeba było długo czekać.",
-  "at": [
-   "de2bd0e7"
-  ]
- },
- {
   "en": "müsst — necessity now; musstet — necessity in the past.",
   "ru": "müsst — необходимость сейчас; musstet — необходимость в прошлом.",
   "pl": "müsst — konieczność teraz; musstet — konieczność w przeszłości.",
   "at": [
    "3a48ef91"
-  ]
- },
- {
-  "en": "müssen → musste → ihr musstet",
-  "ru": "müssen → musste → ihr musstet",
-  "pl": "müssen → musste → ihr musstet",
-  "at": [
-   "f0723b2b"
   ]
  },
  {
@@ -1213,22 +736,6 @@
   ]
  },
  {
-  "en": "musste — she had to stay at home.",
-  "ru": "musste — ей пришлось остаться дома.",
-  "pl": "musste — musiała zostać w domu.",
-  "at": [
-   "325039e0"
-  ]
- },
- {
-  "en": "müssen → musste → meine Schwester musste",
-  "ru": "müssen → musste → meine Schwester musste",
-  "pl": "müssen → musste → meine Schwester musste",
-  "at": [
-   "1e43d994"
-  ]
- },
- {
   "en": "müsste — 'ought to', a less categorical necessity.",
   "ru": "müsste — «надо бы», менее категоричная необходимость.",
   "pl": "müsste — „trzeba by”, mniej kategoryczna konieczność.",
@@ -1245,14 +752,6 @@
   ]
  },
  {
-  "en": "musstest — a question about needing to work yesterday.",
-  "ru": "musstest — вопрос о необходимости работать вчера.",
-  "pl": "musstest — pytanie, czy wczoraj trzeba było pracować.",
-  "at": [
-   "e0a13bc7"
-  ]
- },
- {
   "en": "musst — necessity now; musstest — necessity in the past.",
   "ru": "musst — необходимость сейчас; musstest — необходимость в прошлом.",
   "pl": "musst — konieczność teraz; musstest — konieczność w przeszłości.",
@@ -1261,35 +760,11 @@
   ]
  },
  {
-  "en": "müssen → musste → du musstest",
-  "ru": "müssen → musste → du musstest",
-  "pl": "müssen → musste → du musstest",
-  "at": [
-   "9e89cb0b"
-  ]
- },
- {
   "en": "The guests had to wait a long time.",
   "ru": "Гостям пришлось долго ждать.",
   "pl": "Goście musieli długo czekać.",
   "at": [
    "26c6e967"
-  ]
- },
- {
-  "en": "mussten — the guests had to wait a long time.",
-  "ru": "mussten — гостям пришлось долго ждать.",
-  "pl": "mussten — goście musieli długo czekać.",
-  "at": [
-   "179403bb"
-  ]
- },
- {
-  "en": "müssen → musste → sie mussten",
-  "ru": "müssen → musste → sie mussten",
-  "pl": "müssen → musste → sie mussten",
-  "at": [
-   "5abe0357"
   ]
  },
  {
@@ -1316,14 +791,6 @@
   ]
  },
  {
-  "en": "müsste — leaving earlier would be necessary, but is not settled.",
-  "ru": "müsste — уйти раньше было бы нужно, но это не решено.",
-  "pl": "müsste — trzeba by wyjść wcześniej, ale to nie jest przesądzone.",
-  "at": [
-   "69a692aa"
-  ]
- },
- {
   "en": "muss — states necessity directly; müsste — less categorical or conditional.",
   "ru": "muss — необходимость выражена прямо; müsste — менее категорично или при некотором условии.",
   "pl": "muss — konieczność wyrażona wprost; müsste — mniej kategorycznie albo pod pewnym warunkiem.",
@@ -1335,15 +802,6 @@
   ]
  },
  {
-  "en": "musste → müsste → ich müsste",
-  "ru": "musste → müsste → ich müsste",
-  "pl": "musste → müsste → ich müsste",
-  "at": [
-   "203d4be6",
-   "c509cb16"
-  ]
- },
- {
   "en": "You really ought to sleep more.",
   "ru": "Тебе надо бы больше спать.",
   "pl": "Musiałbyś / Musiałabyś więcej spać.",
@@ -1352,27 +810,11 @@
   ]
  },
  {
-  "en": "müsstest — more sleep would be necessary.",
-  "ru": "müsstest — больше сна было бы необходимо.",
-  "pl": "müsstest — więcej snu byłoby potrzebne.",
-  "at": [
-   "934ddb8f"
-  ]
- },
- {
   "en": "musst — states necessity directly; müsstest — less categorical or conditional.",
   "ru": "musst — необходимость выражена прямо; müsstest — менее категорично или при некотором условии.",
   "pl": "musst — konieczność wyrażona wprost; müsstest — mniej kategorycznie albo pod pewnym warunkiem.",
   "at": [
    "b172ac19"
-  ]
- },
- {
-  "en": "musste → müsste → du müsstest",
-  "ru": "musste → müsste → du müsstest",
-  "pl": "musste → müsste → du müsstest",
-  "at": [
-   "cfde2573"
   ]
  },
  {
@@ -1392,28 +834,12 @@
   ]
  },
  {
-  "en": "müssten — discussing the problem first would be necessary.",
-  "ru": "müssten — сначала было бы нужно обсудить проблему.",
-  "pl": "müssten — najpierw trzeba by omówić problem.",
-  "at": [
-   "5319a44a"
-  ]
- },
- {
   "en": "müssen — states necessity directly; müssten — less categorical or conditional.",
   "ru": "müssen — необходимость выражена прямо; müssten — менее категорично или при некотором условии.",
   "pl": "müssen — konieczność wyrażona wprost; müssten — mniej kategorycznie albo pod pewnym warunkiem.",
   "at": [
    "554ff2c8",
    "61227d79"
-  ]
- },
- {
-  "en": "musste → müsste → wir müssten",
-  "ru": "musste → müsste → wir müssten",
-  "pl": "musste → müsste → wir müssten",
-  "at": [
-   "0c8cb8b6"
   ]
  },
  {
@@ -1425,43 +851,11 @@
   ]
  },
  {
-  "en": "müsste — making an appointment would be necessary for this.",
-  "ru": "müsste — для этого понадобилось бы записаться.",
-  "pl": "müsste — w tym celu trzeba by się umówić.",
-  "at": [
-   "852554f6"
-  ]
- },
- {
-  "en": "musste → müsste → meine Kollegin müsste",
-  "ru": "musste → müsste → meine Kollegin müsste",
-  "pl": "musste → müsste → meine Kollegin müsste",
-  "at": [
-   "4d6b67ea"
-  ]
- },
- {
   "en": "One really ought to be more careful.",
   "ru": "Надо бы быть осторожнее.",
   "pl": "Trzeba by być ostrożniejszym.",
   "at": [
    "ed9bb4cb"
-  ]
- },
- {
-  "en": "müsste — one really ought to be more careful.",
-  "ru": "müsste — надо бы быть осторожнее.",
-  "pl": "müsste — trzeba by być ostrożniejszym.",
-  "at": [
-   "228d9247"
-  ]
- },
- {
-  "en": "musste → müsste → man müsste",
-  "ru": "musste → müsste → man müsste",
-  "pl": "musste → müsste → man müsste",
-  "at": [
-   "0685098b"
   ]
  },
  {
@@ -1473,27 +867,11 @@
   ]
  },
  {
-  "en": "müsstet — taking more breaks would be necessary.",
-  "ru": "müsstet — потребовалось бы делать больше перерывов.",
-  "pl": "müsstet — trzeba by robić więcej przerw.",
-  "at": [
-   "c3d6881a"
-  ]
- },
- {
   "en": "müsst — states necessity directly; müsstet — less categorical or conditional.",
   "ru": "müsst — необходимость выражена прямо; müsstet — менее категорично или при некотором условии.",
   "pl": "müsst — konieczność wyrażona wprost; müsstet — mniej kategorycznie albo pod pewnym warunkiem.",
   "at": [
    "899dc218"
-  ]
- },
- {
-  "en": "musste → müsste → ihr müsstet",
-  "ru": "musste → müsste → ihr müsstet",
-  "pl": "musste → müsste → ihr müsstet",
-  "at": [
-   "1a0f90a6"
   ]
  },
  {
@@ -1505,22 +883,6 @@
   ]
  },
  {
-  "en": "müssten — the children would really need to go to bed earlier.",
-  "ru": "müssten — детям надо бы ложиться раньше.",
-  "pl": "müssten — dzieci musiałyby wcześniej kłaść się spać.",
-  "at": [
-   "34e0192f"
-  ]
- },
- {
-  "en": "musste → müsste → sie müssten",
-  "ru": "musste → müsste → sie müssten",
-  "pl": "musste → müsste → sie müssten",
-  "at": [
-   "4e4e9313"
-  ]
- },
- {
   "en": "I really ought to ask again.",
   "ru": "Мне надо бы ещё раз уточнить.",
   "pl": "Musiałbym / Musiałabym jeszcze raz dopytać.",
@@ -1529,27 +891,11 @@
   ]
  },
  {
-  "en": "müsste — asking again would be necessary.",
-  "ru": "müsste — потребовалось бы уточнить ещё раз.",
-  "pl": "müsste — trzeba by jeszcze raz dopytać.",
-  "at": [
-   "62a7305a"
-  ]
- },
- {
   "en": "You don't have to come if you don't have time.",
   "ru": "Тебе не обязательно приходить, если у тебя нет времени.",
   "pl": "Nie musisz przychodzić, jeśli nie masz czasu.",
   "at": [
    "df43ff1e"
-  ]
- },
- {
-  "en": "musst nicht — not necessary, you can skip it.",
-  "ru": "musst nicht — не обязательно, можно и не делать.",
-  "pl": "musst nicht — nie trzeba, można tego nie robić.",
-  "at": [
-   "db9a0e56"
   ]
  },
  {
@@ -1569,27 +915,11 @@
   ]
  },
  {
-  "en": "nicht müssen — cooking today is not necessary.",
-  "ru": "nicht müssen — готовить сегодня не обязательно.",
-  "pl": "nicht müssen — dziś nie trzeba gotować.",
-  "at": [
-   "f60875bd"
-  ]
- },
- {
   "en": "nicht müssen = don't have to; nicht dürfen = mustn't.",
   "ru": "nicht müssen = не обязательно; nicht dürfen = нельзя.",
   "pl": "nicht müssen = nie trzeba; nicht dürfen = nie wolno.",
   "at": [
    "f7e7c14b"
-  ]
- },
- {
-  "en": "müssen → wir müssen",
-  "ru": "müssen → wir müssen",
-  "pl": "müssen → wir müssen",
-  "at": [
-   "c7f7c5e9"
   ]
  },
  {
@@ -1617,27 +947,11 @@
   ]
  },
  {
-  "en": "muss — the speaker is almost sure.",
-  "ru": "muss — говорящий почти уверен.",
-  "pl": "muss — mówiący jest prawie pewny.",
-  "at": [
-   "52d159fd"
-  ]
- },
- {
   "en": "muss — surely; müsste — should be; dürfte — probably; könnte — maybe.",
   "ru": "muss — наверняка; müsste — должно бы; dürfte — скорее всего; könnte — может быть.",
   "pl": "muss — na pewno; müsste — powinno; dürfte — najprawdopodobniej; könnte — może.",
   "at": [
    "668e7d8b"
-  ]
- },
- {
-  "en": "müssen → es muss",
-  "ru": "müssen → es muss",
-  "pl": "müssen → es muss",
-  "at": [
-   "c3e0c829"
   ]
  },
  {
@@ -1665,27 +979,11 @@
   ]
  },
  {
-  "en": "müsste — the speaker expects it, but isn't 100% sure.",
-  "ru": "müsste — говорящий этого ожидает, но не уверен на все сто.",
-  "pl": "müsste — mówiący tego oczekuje, ale nie jest pewny na sto procent.",
-  "at": [
-   "af668801"
-  ]
- },
- {
   "en": "muss — certain; müsste — an expectation, a bit less sure.",
   "ru": "muss — уверенно; müsste — ожидание, чуть осторожнее.",
   "pl": "muss — z pewnością; müsste — oczekiwanie, trochę ostrożniej.",
   "at": [
    "4d35b04f"
-  ]
- },
- {
-  "en": "musste → müsste → er müsste",
-  "ru": "musste → müsste → er müsste",
-  "pl": "musste → müsste → er müsste",
-  "at": [
-   "9ec18315"
   ]
  },
  {
@@ -1722,27 +1020,11 @@
   ]
  },
  {
-  "en": "können — there was a chance to call, but it was not taken.",
-  "ru": "können — была возможность позвонить, но ею не воспользовались.",
-  "pl": "können — była możliwość zadzwonienia, ale z niej nie skorzystano.",
-  "at": [
-   "9823f69c"
-  ]
- },
- {
   "en": "Du konntest mich anrufen — the chance existed; hättest … können here highlights a missed chance.",
   "ru": "Du konntest mich anrufen — возможность была; hättest … können здесь подчёркивает упущенную возможность.",
   "pl": "Du konntest mich anrufen — możliwość była; hättest … können podkreśla tu straconą okazję.",
   "at": [
    "c1a0027e"
-  ]
- },
- {
-  "en": "du hättest + anrufen + können — modal verb stays in the infinitive",
-  "ru": "du hättest + anrufen + können — модальный глагол в инфинитиве",
-  "pl": "du hättest + anrufen + können — czasownik modalny w bezokoliczniku",
-  "at": [
-   "5e9a75e8"
   ]
  },
  {
@@ -1754,27 +1036,11 @@
   ]
  },
  {
-  "en": "können — a worse outcome was possible, but did not happen.",
-  "ru": "können — допустимый худший исход, который не наступил.",
-  "pl": "können — możliwy gorszy wynik, który nie nastąpił.",
-  "at": [
-   "e85bcaaf"
-  ]
- },
- {
   "en": "Das könnte schlimmer sein — a possible outcome now; hätte … können — a possible outcome in the past.",
   "ru": "Das könnte schlimmer sein — возможный исход сейчас; hätte … können — возможный исход в прошлом.",
   "pl": "Das könnte schlimmer sein — możliwy wynik teraz; hätte … können — możliwy wynik w przeszłości.",
   "at": [
    "2c72def9"
-  ]
- },
- {
-  "en": "es hätte + sein + können — modal verb stays in the infinitive",
-  "ru": "es hätte + sein + können — модальный глагол в инфинитиве",
-  "pl": "es hätte + sein + können — czasownik modalny w bezokoliczniku",
-  "at": [
-   "2c33dc93"
   ]
  },
  {
@@ -1786,27 +1052,11 @@
   ]
  },
  {
-  "en": "können — there was a chance to help, but it was not taken.",
-  "ru": "können — была возможность помочь, но ею не воспользовались.",
-  "pl": "können — była możliwość pomocy, ale z niej nie skorzystano.",
-  "at": [
-   "3ad0f727"
-  ]
- },
- {
   "en": "Ich konnte dir helfen — help was possible; hätte … können here means the opportunity was not used.",
   "ru": "Ich konnte dir helfen — помощь была возможна; hätte … können здесь означает, что возможность осталась неиспользованной.",
   "pl": "Ich konnte dir helfen — pomoc była możliwa; hätte … können oznacza tu, że z tej możliwości nie skorzystano.",
   "at": [
    "9b1364d1"
-  ]
- },
- {
-  "en": "ich hätte + helfen + können — modal verb stays in the infinitive",
-  "ru": "ich hätte + helfen + können — модальный глагол в инфинитиве",
-  "pl": "ich hätte + helfen + können — czasownik modalny w bezokoliczniku",
-  "at": [
-   "d22c836b"
   ]
  },
  {
@@ -1818,27 +1068,11 @@
   ]
  },
  {
-  "en": "müssen — it was done although it was not necessary.",
-  "ru": "müssen — это сделали, хотя необходимости не было.",
-  "pl": "müssen — zrobiono to, choć nie było takiej potrzeby.",
-  "at": [
-   "6732ce5a"
-  ]
- },
- {
   "en": "Wir mussten das nicht machen — it was not necessary; hätten … nicht … müssen here adds: it was done anyway.",
   "ru": "Wir mussten das nicht machen — необходимости не было; hätten … nicht … müssen здесь добавляет: всё же сделали.",
   "pl": "Wir mussten das nicht machen — nie było potrzeby; hätten … nicht … müssen dodaje tu: a jednak to zrobiliśmy.",
   "at": [
    "f9e33758"
-  ]
- },
- {
-  "en": "wir hätten + machen + müssen — modal verb stays in the infinitive",
-  "ru": "wir hätten + machen + müssen — модальный глагол в инфинитиве",
-  "pl": "wir hätten + machen + müssen — czasownik modalny w bezokoliczniku",
-  "at": [
-   "f164c9e6"
   ]
  },
  {
@@ -1850,27 +1084,11 @@
   ]
  },
  {
-  "en": "müssen — you came early although it was not necessary.",
-  "ru": "müssen — ты пришёл (пришла) рано, хотя это было не нужно.",
-  "pl": "müssen — przyszedłeś / przyszłaś wcześnie, choć nie było takiej potrzeby.",
-  "at": [
-   "16de897f"
-  ]
- },
- {
   "en": "Du musstest nicht so früh kommen — coming early was not required; hättest … nicht … müssen here adds: you came anyway.",
   "ru": "Du musstest nicht so früh kommen — ранний приход не требовался; hättest … nicht … müssen здесь добавляет: всё же пришли.",
   "pl": "Du musstest nicht so früh kommen — wczesne przyjście nie było wymagane; hättest … nicht … müssen dodaje tu: a jednak przyszedłeś / przyszłaś.",
   "at": [
    "fa60c489"
-  ]
- },
- {
-  "en": "du hättest + kommen + müssen — modal verb stays in the infinitive",
-  "ru": "du hättest + kommen + müssen — модальный глагол в инфинитиве",
-  "pl": "du hättest + kommen + müssen — czasownik modalny w bezokoliczniku",
-  "at": [
-   "ab055c43"
   ]
  },
  {
@@ -1882,27 +1100,11 @@
   ]
  },
  {
-  "en": "darf — a direct question about permission to park.",
-  "ru": "darf — прямой вопрос о разрешении парковаться.",
-  "pl": "darf — pytanie wprost o pozwolenie na parkowanie.",
-  "at": [
-   "f77d144a"
-  ]
- },
- {
   "en": "dürfte — a more tentative permission request; darf — a direct question.",
   "ru": "dürfte — более мягкий вопрос о разрешении; darf — прямой вопрос.",
   "pl": "dürfte — łagodniejsze pytanie o pozwolenie; darf — pytanie wprost.",
   "at": [
    "dcb162c8"
-  ]
- },
- {
-  "en": "dürfen → ich darf",
-  "ru": "dürfen → ich darf",
-  "pl": "dürfen → ich darf",
-  "at": [
-   "afb728b6"
   ]
  },
  {
@@ -1922,27 +1124,11 @@
   ]
  },
  {
-  "en": "darfst — smoking here is prohibited.",
-  "ru": "darfst — курить здесь запрещено.",
-  "pl": "darfst — palenie jest tu zabronione.",
-  "at": [
-   "f2fd2832"
-  ]
- },
- {
   "en": "Du musst hier nicht rauchen — smoking is not necessary; darfst nicht — smoking is forbidden.",
   "ru": "Du musst hier nicht rauchen — курить необязательно; darfst nicht — курить запрещено.",
   "pl": "Du musst hier nicht rauchen — nie musisz palić; darfst nicht — palić nie wolno.",
   "at": [
    "c3419b10"
-  ]
- },
- {
-  "en": "dürfen → du darfst",
-  "ru": "dürfen → du darfst",
-  "pl": "dürfen → du darfst",
-  "at": [
-   "dfe74bfe"
   ]
  },
  {
@@ -1970,27 +1156,11 @@
   ]
  },
  {
-  "en": "darf — the son is allowed only an hour of TV in the evening.",
-  "ru": "darf — сыну разрешён только час телевизора вечером.",
-  "pl": "darf — syn ma pozwolenie tylko na godzinę telewizji wieczorem.",
-  "at": [
-   "04f2d477"
-  ]
- },
- {
   "en": "durfte — permission or prohibition in the past; darf — now.",
   "ru": "durfte — разрешение или запрет в прошлом; darf — сейчас.",
   "pl": "durfte — pozwolenie albo zakaz w przeszłości; darf — teraz.",
   "at": [
    "57d17d21"
-  ]
- },
- {
-  "en": "dürfen → er darf",
-  "ru": "dürfen → er darf",
-  "pl": "dürfen → er darf",
-  "at": [
-   "2d41dc1b"
   ]
  },
  {
@@ -2019,28 +1189,11 @@
   ]
  },
  {
-  "en": "dürft — you are welcome to stay overnight.",
-  "ru": "dürft — вы можете остаться у нас на ночь, мы рады.",
-  "pl": "dürft — możecie zostać u nas na noc, będzie nam miło.",
-  "at": [
-   "26afcae6"
-  ]
- },
- {
   "en": "durftet — permission in the past; dürft — permission now.",
   "ru": "durftet — разрешение в прошлом; dürft — разрешение сейчас.",
   "pl": "durftet — pozwolenie w przeszłości; dürft — pozwolenie teraz.",
   "at": [
    "37679ef4"
-  ]
- },
- {
-  "en": "dürfen → ihr dürft",
-  "ru": "dürfen → ihr dürft",
-  "pl": "dürfen → ihr dürft",
-  "at": [
-   "6d188e5f",
-   "d993327a"
   ]
  },
  {
@@ -2060,14 +1213,6 @@
   ]
  },
  {
-  "en": "durfte — staying out late was forbidden as a child.",
-  "ru": "durfte — в детстве поздно гулять было запрещено.",
-  "pl": "durfte — w dzieciństwie nie wolno było zostawać do późna na dworze.",
-  "at": [
-   "28047467"
-  ]
- },
- {
   "en": "darf — permission or prohibition now; durfte — in the past.",
   "ru": "darf — разрешение или запрет сейчас; durfte — в прошлом.",
   "pl": "darf — pozwolenie albo zakaz teraz; durfte — w przeszłości.",
@@ -2079,28 +1224,11 @@
   ]
  },
  {
-  "en": "dürfen → durfte → ich durfte",
-  "ru": "dürfen → durfte → ich durfte",
-  "pl": "dürfen → durfte → ich durfte",
-  "at": [
-   "1545b6ad",
-   "421196ab"
-  ]
- },
- {
   "en": "We weren't allowed to enter the room.",
   "ru": "Нам нельзя было входить в комнату.",
   "pl": "Nie wolno nam było wchodzić do pokoju.",
   "at": [
    "8924c818"
-  ]
- },
- {
-  "en": "durften — entering the room was forbidden.",
-  "ru": "durften — входить в комнату было запрещено.",
-  "pl": "durften — wchodzenie do pokoju było zabronione.",
-  "at": [
-   "efe7c008"
   ]
  },
  {
@@ -2110,14 +1238,6 @@
   "at": [
    "32610e32",
    "c613996a"
-  ]
- },
- {
-  "en": "dürfen → durfte → wir durften",
-  "ru": "dürfen → durfte → wir durften",
-  "pl": "dürfen → durfte → wir durften",
-  "at": [
-   "ed28787c"
   ]
  },
  {
@@ -2146,35 +1266,11 @@
   ]
  },
  {
-  "en": "durfte — he was allowed to leave earlier yesterday.",
-  "ru": "durfte — вчера ему разрешили уйти раньше.",
-  "pl": "durfte — wczoraj pozwolono mu wyjść wcześniej.",
-  "at": [
-   "af3b992c"
-  ]
- },
- {
   "en": "Lena was allowed to use her parents' car.",
   "ru": "Лене разрешали пользоваться машиной родителей.",
   "pl": "Lenie pozwalano korzystać z samochodu rodziców.",
   "at": [
    "7fb47d1d"
-  ]
- },
- {
-  "en": "durfte — she was allowed to use her parents' car.",
-  "ru": "durfte — ей разрешали пользоваться машиной родителей.",
-  "pl": "durfte — pozwalano jej korzystać z samochodu rodziców.",
-  "at": [
-   "1d4d50e9"
-  ]
- },
- {
-  "en": "dürfen → durfte → Lena durfte",
-  "ru": "dürfen → durfte → Lena durfte",
-  "pl": "dürfen → durfte → Lena durfte",
-  "at": [
-   "75729ffd"
   ]
  },
  {
@@ -2195,27 +1291,11 @@
   ]
  },
  {
-  "en": "durftest — a question about permission to travel at that time.",
-  "ru": "durftest — вопрос о разрешении путешествовать тогда.",
-  "pl": "durftest — pytanie, czy wtedy wolno było podróżować.",
-  "at": [
-   "3724833b"
-  ]
- },
- {
   "en": "darfst — permission or prohibition now; durftest — in the past.",
   "ru": "darfst — разрешение или запрет сейчас; durftest — в прошлом.",
   "pl": "darfst — pozwolenie albo zakaz teraz; durftest — w przeszłości.",
   "at": [
    "62fdf435"
-  ]
- },
- {
-  "en": "dürfen → durfte → du durftest",
-  "ru": "dürfen → durfte → du durftest",
-  "pl": "dürfen → durfte → du durftest",
-  "at": [
-   "ecb6fad7"
   ]
  },
  {
@@ -2227,35 +1307,11 @@
   ]
  },
  {
-  "en": "durfte — taking photos there was forbidden.",
-  "ru": "durfte — фотографировать там было запрещено.",
-  "pl": "durfte — robienie zdjęć było tam zabronione.",
-  "at": [
-   "72b61039"
-  ]
- },
- {
   "en": "The children were allowed to play for another hour.",
   "ru": "Детям разрешили играть ещё час.",
   "pl": "Dzieciom pozwolono bawić się jeszcze godzinę.",
   "at": [
    "210790d0"
-  ]
- },
- {
-  "en": "durften — the children were allowed another hour of play.",
-  "ru": "durften — детям разрешили играть ещё час.",
-  "pl": "durften — dzieciom pozwolono bawić się jeszcze godzinę.",
-  "at": [
-   "05bf67f0"
-  ]
- },
- {
-  "en": "dürfen → durfte → sie durften",
-  "ru": "dürfen → durfte → sie durften",
-  "pl": "dürfen → durfte → sie durften",
-  "at": [
-   "bb704244"
   ]
  },
  {
@@ -2267,27 +1323,11 @@
   ]
  },
  {
-  "en": "durftet — a question about permission to watch TV as children.",
-  "ru": "durftet — вопрос о разрешении смотреть телевизор в детстве.",
-  "pl": "durftet — pytanie, czy w dzieciństwie wolno było oglądać telewizję.",
-  "at": [
-   "ff816d9f"
-  ]
- },
- {
   "en": "dürft — permission or prohibition now; durftet — in the past.",
   "ru": "dürft — разрешение или запрет сейчас; durftet — в прошлом.",
   "pl": "dürft — pozwolenie albo zakaz teraz; durftet — w przeszłości.",
   "at": [
    "2ee0d4e9"
-  ]
- },
- {
-  "en": "dürfen → durfte → ihr durftet",
-  "ru": "dürfen → durfte → ihr durftet",
-  "pl": "dürfen → durfte → ihr durftet",
-  "at": [
-   "8bd61463"
   ]
  },
  {
@@ -2299,29 +1339,12 @@
   ]
  },
  {
-  "en": "dürfte — a tentative request for permission to ask a question.",
-  "ru": "dürfte — мягкий вопрос о разрешении задать вопрос.",
-  "pl": "dürfte — łagodne pytanie o pozwolenie na zadanie pytania.",
-  "at": [
-   "b5641a8f"
-  ]
- },
- {
   "en": "darf — a direct permission request; dürfte — more tentative.",
   "ru": "darf — прямой вопрос о разрешении; dürfte — более мягкий.",
   "pl": "darf — pytanie wprost o pozwolenie; dürfte — łagodniejsze.",
   "at": [
    "36b1cb19",
    "c4ba1ef3"
-  ]
- },
- {
-  "en": "durfte → dürfte → ich dürfte",
-  "ru": "durfte → dürfte → ich dürfte",
-  "pl": "durfte → dürfte → ich dürfte",
-  "at": [
-   "2db03631",
-   "60d95473"
   ]
  },
  {
@@ -2354,27 +1377,11 @@
   ]
  },
  {
-  "en": "dürftest — a probability: you are likely to be right.",
-  "ru": "dürftest — предположение: ты, скорее всего, прав(а).",
-  "pl": "dürftest — przypuszczenie: najprawdopodobniej masz rację.",
-  "at": [
-   "4ecd9e82"
-  ]
- },
- {
   "en": "könntest — only a possibility; dürftest here means “likely”.",
   "ru": "könntest — лишь возможное предположение; dürftest здесь означает «скорее всего».",
   "pl": "könntest — tylko możliwość; dürftest znaczy tu „najprawdopodobniej”.",
   "at": [
    "c370f060"
-  ]
- },
- {
-  "en": "durfte → dürfte → du dürftest",
-  "ru": "durfte → dürfte → du dürftest",
-  "pl": "durfte → dürfte → du dürftest",
-  "at": [
-   "a149ecee"
   ]
  },
  {
@@ -2386,35 +1393,11 @@
   ]
  },
  {
-  "en": "dürfte — a tentative request for permission to make a suggestion.",
-  "ru": "dürfte — мягкий вопрос о разрешении предложить идею.",
-  "pl": "dürfte — łagodne pytanie o pozwolenie na podsunięcie pomysłu.",
-  "at": [
-   "653d2b65"
-  ]
- },
- {
   "en": "Might we wait here for a moment?",
   "ru": "Нельзя ли нам здесь немного подождать?",
   "pl": "Czy można by tu chwilę poczekać?",
   "at": [
    "1113a5f8"
-  ]
- },
- {
-  "en": "dürften — a tentative request for permission to wait here.",
-  "ru": "dürften — мягкий вопрос о разрешении подождать здесь.",
-  "pl": "dürften — łagodne pytanie o pozwolenie, żeby tu poczekać.",
-  "at": [
-   "4d90fee8"
-  ]
- },
- {
-  "en": "durfte → dürfte → wir dürften",
-  "ru": "durfte → dürfte → wir dürften",
-  "pl": "durfte → dürfte → wir dürften",
-  "at": [
-   "d096ce5c"
   ]
  },
  {
@@ -2434,28 +1417,12 @@
   ]
  },
  {
-  "en": "dürfte — a probability: this is unlikely to be a problem.",
-  "ru": "dürfte — предположение: проблемы, скорее всего, не будет.",
-  "pl": "dürfte — przypuszczenie: problemu najprawdopodobniej nie będzie.",
-  "at": [
-   "71067cf9"
-  ]
- },
- {
   "en": "könnte — only a possibility; dürfte here means “likely”.",
   "ru": "könnte — лишь возможное предположение; dürfte здесь означает «скорее всего».",
   "pl": "könnte — tylko możliwość; dürfte znaczy tu „najprawdopodobniej”.",
   "at": [
    "975c31a8",
    "cd9eb527"
-  ]
- },
- {
-  "en": "durfte → dürfte → es dürfte",
-  "ru": "durfte → dürfte → es dürfte",
-  "pl": "durfte → dürfte → es dürfte",
-  "at": [
-   "6939716d"
   ]
  },
  {
@@ -2467,35 +1434,11 @@
   ]
  },
  {
-  "en": "dürfte — a probability: he is likely to be home already.",
-  "ru": "dürfte — предположение: он, скорее всего, уже дома.",
-  "pl": "dürfte — przypuszczenie: najprawdopodobniej jest już w domu.",
-  "at": [
-   "a188686a"
-  ]
- },
- {
-  "en": "durfte → dürfte → er dürfte",
-  "ru": "durfte → dürfte → er dürfte",
-  "pl": "durfte → dürfte → er dürfte",
-  "at": [
-   "a79f5bd6"
-  ]
- },
- {
   "en": "You're probably tired after the long journey.",
   "ru": "После долгой поездки вы, наверное, устали.",
   "pl": "Po długiej podróży pewnie jesteście zmęczeni.",
   "at": [
    "86e933e0"
-  ]
- },
- {
-  "en": "dürftet — a probability: you are likely to be tired.",
-  "ru": "dürftet — предположение: вы, скорее всего, устали.",
-  "pl": "dürftet — przypuszczenie: najprawdopodobniej jesteście zmęczeni.",
-  "at": [
-   "57752b00"
   ]
  },
  {
@@ -2507,27 +1450,11 @@
   ]
  },
  {
-  "en": "durfte → dürfte → ihr dürftet",
-  "ru": "durfte → dürfte → ihr dürftet",
-  "pl": "durfte → dürfte → ihr dürftet",
-  "at": [
-   "b4dc08b4"
-  ]
- },
- {
   "en": "The guests will probably arrive soon.",
   "ru": "Гости, скорее всего, скоро придут.",
   "pl": "Goście najprawdopodobniej niedługo przyjdą.",
   "at": [
    "4b692749"
-  ]
- },
- {
-  "en": "dürften — a probability: the guests are likely to arrive soon.",
-  "ru": "dürften — предположение: гости, скорее всего, скоро придут.",
-  "pl": "dürften — przypuszczenie: goście najprawdopodobniej niedługo przyjdą.",
-  "at": [
-   "eac95aad"
   ]
  },
  {
@@ -2539,27 +1466,11 @@
   ]
  },
  {
-  "en": "durfte → dürfte → sie dürften",
-  "ru": "durfte → dürfte → sie dürften",
-  "pl": "durfte → dürfte → sie dürften",
-  "at": [
-   "a4106679"
-  ]
- },
- {
   "en": "You mustn't swim here, it's dangerous.",
   "ru": "Вам здесь нельзя плавать, это опасно.",
   "pl": "Nie wolno wam tu pływać, to niebezpieczne.",
   "at": [
    "ed8abfff"
-  ]
- },
- {
-  "en": "dürft nicht — forbidden.",
-  "ru": "dürft nicht — запрещено.",
-  "pl": "dürft nicht — nie wolno.",
-  "at": [
-   "2c8d5883"
   ]
  },
  {
@@ -2579,27 +1490,11 @@
   ]
  },
  {
-  "en": "darf nicht — it is forbidden here.",
-  "ru": "darf nicht — здесь это запрещено.",
-  "pl": "darf nicht — tu jest to zabronione.",
-  "at": [
-   "4856aead"
-  ]
- },
- {
   "en": "nicht dürfen = mustn't; nicht müssen = don't have to.",
   "ru": "nicht dürfen = нельзя; nicht müssen = не обязательно.",
   "pl": "nicht dürfen = nie wolno; nicht müssen = nie trzeba.",
   "at": [
    "21042c7b"
-  ]
- },
- {
-  "en": "dürfen → man darf",
-  "ru": "dürfen → man darf",
-  "pl": "dürfen → man darf",
-  "at": [
-   "121efa79"
   ]
  },
  {
@@ -2627,27 +1522,11 @@
   ]
  },
  {
-  "en": "soll — a question about what I am expected to bring.",
-  "ru": "soll — вопрос о том, что от меня ожидают.",
-  "pl": "soll — pytanie, czego się ode mnie oczekuje.",
-  "at": [
-   "d3a76f26"
-  ]
- },
- {
   "en": "sollte — advice or an earlier instruction; soll here — a current instruction.",
   "ru": "sollte — совет либо прошлое поручение; soll здесь — текущее поручение.",
   "pl": "sollte — rada albo polecenie z przeszłości; soll — tu bieżące polecenie.",
   "at": [
    "66e49a34"
-  ]
- },
- {
-  "en": "sollen → ich soll",
-  "ru": "sollen → ich soll",
-  "pl": "sollen → ich soll",
-  "at": [
-   "1579b4ba"
   ]
  },
  {
@@ -2667,27 +1546,11 @@
   ]
  },
  {
-  "en": "sollst — you have been instructed to call the boss back.",
-  "ru": "sollst — тебе поручили перезвонить начальнику.",
-  "pl": "sollst — masz polecenie oddzwonić do szefa.",
-  "at": [
-   "f1e2fb35"
-  ]
- },
- {
   "en": "solltest — advice or an earlier instruction; sollst here — a current instruction.",
   "ru": "solltest — совет либо прошлое поручение; sollst здесь — текущее поручение.",
   "pl": "solltest — rada albo polecenie z przeszłości; sollst — tu bieżące polecenie.",
   "at": [
    "78b7d083"
-  ]
- },
- {
-  "en": "sollen → du sollst",
-  "ru": "sollen → du sollst",
-  "pl": "sollen → du sollst",
-  "at": [
-   "8a9acd21"
   ]
  },
  {
@@ -2716,27 +1579,11 @@
   ]
  },
  {
-  "en": "soll — reporting what others say about the film.",
-  "ru": "soll — передача чужого мнения о фильме.",
-  "pl": "soll — przekazanie cudzej opinii o filmie.",
-  "at": [
-   "bd5e3a51"
-  ]
- },
- {
   "en": "sollte — an expectation or assumption; soll here reports what others say.",
   "ru": "sollte — ожидание или предположение; soll здесь передаёт чужое мнение.",
   "pl": "sollte — oczekiwanie albo przypuszczenie; soll przekazuje tu cudzą opinię.",
   "at": [
    "bd6a155f"
-  ]
- },
- {
-  "en": "sollen → er soll",
-  "ru": "sollen → er soll",
-  "pl": "sollen → er soll",
-  "at": [
-   "df7fb445"
   ]
  },
  {
@@ -2756,27 +1603,11 @@
   ]
  },
  {
-  "en": "sollt — you are expected at the station at eight.",
-  "ru": "sollt — вам велели быть на вокзале к восьми.",
-  "pl": "sollt — kazano wam być na dworcu na ósmą.",
-  "at": [
-   "68445fa7"
-  ]
- },
- {
   "en": "solltet — advice or an earlier instruction; sollt here — a current instruction.",
   "ru": "solltet — совет либо прошлое поручение; sollt здесь — текущее поручение.",
   "pl": "solltet — rada albo polecenie z przeszłości; sollt — tu bieżące polecenie.",
   "at": [
    "633b5d51"
-  ]
- },
- {
-  "en": "sollen → ihr sollt",
-  "ru": "sollen → ihr sollt",
-  "pl": "sollen → ihr sollt",
-  "at": [
-   "338df3eb"
   ]
  },
  {
@@ -2796,14 +1627,6 @@
   ]
  },
  {
-  "en": "sollte — I was instructed to call the boss yesterday.",
-  "ru": "sollte — вчера мне было поручено позвонить начальнику.",
-  "pl": "sollte — wczoraj miałam polecenie zadzwonić do szefa.",
-  "at": [
-   "6f1e176e"
-  ]
- },
- {
   "en": "Without gestern, sollte can express advice now. Here gestern indicates an earlier instruction; soll — a current instruction.",
   "ru": "Без gestern: sollte может выражать совет сейчас. Здесь gestern задаёт прошлое поручение; soll — текущее поручение.",
   "pl": "Bez gestern: sollte może wyrażać radę teraz. Tu gestern wskazuje na polecenie z przeszłości; soll — bieżące polecenie.",
@@ -2812,27 +1635,11 @@
   ]
  },
  {
-  "en": "sollen → sollte → ich sollte",
-  "ru": "sollen → sollte → ich sollte",
-  "pl": "sollen → sollte → ich sollte",
-  "at": [
-   "eb442642"
-  ]
- },
- {
   "en": "Yesterday we were supposed to be there at eight.",
   "ru": "Вчера мы должны были быть там в восемь.",
   "pl": "Wczoraj mieliśmy tam być o ósmej.",
   "at": [
    "6013ed13"
-  ]
- },
- {
-  "en": "sollten — we were expected there at eight.",
-  "ru": "sollten — от нас ожидали прибытия к восьми.",
-  "pl": "sollten — oczekiwano, że będziemy tam na ósmą.",
-  "at": [
-   "671a6c7f"
   ]
  },
  {
@@ -2845,27 +1652,11 @@
   ]
  },
  {
-  "en": "sollen → sollte → wir sollten",
-  "ru": "sollen → sollte → wir sollten",
-  "pl": "sollen → sollte → wir sollten",
-  "at": [
-   "bfdc6f43"
-  ]
- },
- {
   "en": "He was supposed to bring the documents last week.",
   "ru": "На прошлой неделе он должен был принести документы.",
   "pl": "W zeszłym tygodniu miał przynieść dokumenty.",
   "at": [
    "776aea57"
-  ]
- },
- {
-  "en": "sollte — he was instructed to bring the documents.",
-  "ru": "sollte — ему было поручено принести документы.",
-  "pl": "sollte — miał polecenie przynieść dokumenty.",
-  "at": [
-   "956f332b"
   ]
  },
  {
@@ -2877,27 +1668,11 @@
   ]
  },
  {
-  "en": "sollen → sollte → er sollte",
-  "ru": "sollen → sollte → er sollte",
-  "pl": "sollen → sollte → er sollte",
-  "at": [
-   "fee413e7"
-  ]
- },
- {
   "en": "Were you supposed to let him know yesterday?",
   "ru": "Ты должен(на) был(а) вчера ему сообщить?",
   "pl": "Miałeś / Miałaś mu wczoraj dać znać?",
   "at": [
    "ae710010"
-  ]
- },
- {
-  "en": "solltest — a question about whether you were instructed to tell him.",
-  "ru": "solltest — вопрос о том, было ли поручено сообщить ему.",
-  "pl": "solltest — pytanie, czy polecono ci dać mu znać.",
-  "at": [
-   "ffebdf30"
   ]
  },
  {
@@ -2909,35 +1684,11 @@
   ]
  },
  {
-  "en": "sollen → sollte → du solltest",
-  "ru": "sollen → sollte → du solltest",
-  "pl": "sollen → sollte → du solltest",
-  "at": [
-   "35200c84"
-  ]
- },
- {
   "en": "In the past, the children were always supposed to wash their hands before eating.",
   "ru": "Раньше дети всегда должны были мыть руки перед едой.",
   "pl": "Kiedyś dzieci zawsze miały myć ręce przed jedzeniem.",
   "at": [
    "7fccb295"
-  ]
- },
- {
-  "en": "sollten — the children were expected to wash their hands before eating.",
-  "ru": "sollten — от детей ожидали мытья рук перед едой.",
-  "pl": "sollten — od dzieci oczekiwano mycia rąk przed jedzeniem.",
-  "at": [
-   "dd64da31"
-  ]
- },
- {
-  "en": "sollen → sollte → sie sollten",
-  "ru": "sollen → sollte → sie sollten",
-  "pl": "sollen → sollte → sie sollten",
-  "at": [
-   "bda5ea25"
   ]
  },
  {
@@ -2949,27 +1700,11 @@
   ]
  },
  {
-  "en": "solltet — a reminder of an earlier arrangement.",
-  "ru": "solltet — напоминание о прежней договорённости.",
-  "pl": "solltet — przypomnienie wcześniejszej umowy.",
-  "at": [
-   "a38b99ac"
-  ]
- },
- {
   "en": "solltet can also express advice now; sollt — a current instruction.",
   "ru": "solltet также может выражать совет сейчас; sollt — текущее поручение.",
   "pl": "solltet może też wyrażać radę teraz; sollt — bieżące polecenie.",
   "at": [
    "aa9c9e0e"
-  ]
- },
- {
-  "en": "sollen → sollte → ihr solltet",
-  "ru": "sollen → sollte → ihr solltet",
-  "pl": "sollen → sollte → ihr solltet",
-  "at": [
-   "adb4c498"
   ]
  },
  {
@@ -3003,27 +1738,11 @@
   ]
  },
  {
-  "en": "solltest — advice to talk to him.",
-  "ru": "solltest — совет поговорить с ним.",
-  "pl": "solltest — rada, żeby z nim porozmawiać.",
-  "at": [
-   "88d79d56"
-  ]
- },
- {
   "en": "sollst — an instruction or expectation; solltest here — advice.",
   "ru": "sollst — поручение или ожидание; solltest здесь — совет.",
   "pl": "sollst — polecenie albo oczekiwanie; solltest — tu rada.",
   "at": [
    "6f9feca4"
-  ]
- },
- {
-  "en": "sollte → du solltest",
-  "ru": "sollte → du solltest",
-  "pl": "sollte → du solltest",
-  "at": [
-   "f642d34a"
   ]
  },
  {
@@ -3043,27 +1762,11 @@
   ]
  },
  {
-  "en": "solltet — advice to give notice earlier.",
-  "ru": "solltet — совет сообщать заранее.",
-  "pl": "solltet — rada, żeby uprzedzać zawczasu.",
-  "at": [
-   "dba9fe93"
-  ]
- },
- {
   "en": "sollt — an instruction or expectation; solltet here — advice.",
   "ru": "sollt — поручение или ожидание; solltet здесь — совет.",
   "pl": "sollt — polecenie albo oczekiwanie; solltet — tu rada.",
   "at": [
    "434576cd"
-  ]
- },
- {
-  "en": "sollte → ihr solltet",
-  "ru": "sollte → ihr solltet",
-  "pl": "sollte → ihr solltet",
-  "at": [
-   "26de300f"
   ]
  },
  {
@@ -3075,28 +1778,12 @@
   ]
  },
  {
-  "en": "sollte — a thought: checking again would be advisable.",
-  "ru": "sollte — мысль: стоит проверить ещё раз.",
-  "pl": "sollte — myśl: warto sprawdzić jeszcze raz.",
-  "at": [
-   "7b60b21b"
-  ]
- },
- {
   "en": "soll — an instruction or expectation; sollte here — advice.",
   "ru": "soll — поручение или ожидание; sollte здесь — совет.",
   "pl": "soll — polecenie albo oczekiwanie; sollte — tu rada.",
   "at": [
    "49a8ac55",
    "7d75fa82"
-  ]
- },
- {
-  "en": "sollte → ich sollte",
-  "ru": "sollte → ich sollte",
-  "pl": "sollte → ich sollte",
-  "at": [
-   "2e12c6b7"
   ]
  },
  {
@@ -3117,28 +1804,12 @@
   ]
  },
  {
-  "en": "sollten — a suggestion to ask a doctor.",
-  "ru": "sollten — предложение обратиться к врачу за советом.",
-  "pl": "sollten — propozycja, żeby zwrócić się do lekarza po radę.",
-  "at": [
-   "ffa700d6"
-  ]
- },
- {
   "en": "sollen — an instruction or expectation; sollten here — advice.",
   "ru": "sollen — поручение или ожидание; sollten здесь — совет.",
   "pl": "sollen — polecenie albo oczekiwanie; sollten — tu rada.",
   "at": [
    "e9c84024",
    "fb741079"
-  ]
- },
- {
-  "en": "sollte → wir sollten",
-  "ru": "sollte → wir sollten",
-  "pl": "sollte → wir sollten",
-  "at": [
-   "fd84eeca"
   ]
  },
  {
@@ -3159,43 +1830,11 @@
   ]
  },
  {
-  "en": "sollte — advice to take a little more time.",
-  "ru": "sollte — совет не торопиться.",
-  "pl": "sollte — rada, żeby się nie spieszyć.",
-  "at": [
-   "903582c0"
-  ]
- },
- {
-  "en": "sollte → Anna sollte",
-  "ru": "sollte → Anna sollte",
-  "pl": "sollte → Anna sollte",
-  "at": [
-   "15b94b74"
-  ]
- },
- {
   "en": "The children should play outside more.",
   "ru": "Детям стоило бы больше играть на улице.",
   "pl": "Dzieci powinny się więcej bawić na dworze.",
   "at": [
    "ebd322c3"
-  ]
- },
- {
-  "en": "sollten — advice for the children to play outside more.",
-  "ru": "sollten — совет детям больше играть на улице.",
-  "pl": "sollten — rada dla dzieci, żeby się więcej bawiły na dworze.",
-  "at": [
-   "f37e4c2f"
-  ]
- },
- {
-  "en": "sollte → sie sollten",
-  "ru": "sollte → sie sollten",
-  "pl": "sollte → sie sollten",
-  "at": [
-   "a95cf613"
   ]
  },
  {
@@ -3207,27 +1846,11 @@
   ]
  },
  {
-  "en": "sollen — others say so; the speaker hasn't checked.",
-  "ru": "sollen — так говорят другие, сам говорящий не проверял.",
-  "pl": "sollen — tak mówią inni, mówiący sam tego nie sprawdzał.",
-  "at": [
-   "abb40e3a"
-  ]
- },
- {
   "en": "sollen = they say; sollten = should be (expectation or advice).",
   "ru": "sollen = говорят; sollten = должны бы быть (ожидание или совет).",
   "pl": "sollen = podobno; sollten = powinni być (oczekiwanie albo rada).",
   "at": [
    "c2bfbbf8"
-  ]
- },
- {
-  "en": "sollen → sie sollen",
-  "ru": "sollen → sie sollen",
-  "pl": "sollen → sie sollen",
-  "at": [
-   "e1e54ec6"
   ]
  },
  {
@@ -3247,27 +1870,11 @@
   ]
  },
  {
-  "en": "sollen — regret: coming earlier would have been better.",
-  "ru": "sollen — сожаление: лучше было прийти раньше.",
-  "pl": "sollen — żal: lepiej było przyjść wcześniej.",
-  "at": [
-   "ee091ba3"
-  ]
- },
- {
   "en": "Ich sollte früher kommen — an earlier instruction or current advice; hätte … sollen evaluates what was not done.",
   "ru": "Ich sollte früher kommen — прошлое поручение или нынешний совет; hätte … sollen — оценка несделанного.",
   "pl": "Ich sollte früher kommen — polecenie z przeszłości albo obecna rada; hätte … sollen — ocena tego, czego nie zrobiono.",
   "at": [
    "84e78bdd"
-  ]
- },
- {
-  "en": "ich hätte + kommen + sollen — modal verb stays in the infinitive",
-  "ru": "ich hätte + kommen + sollen — модальный глагол в инфинитиве",
-  "pl": "ich hätte + kommen + sollen — czasownik modalny w bezokoliczniku",
-  "at": [
-   "444c997f"
   ]
  },
  {
@@ -3279,27 +1886,11 @@
   ]
  },
  {
-  "en": "sollen — reproach: telling me would have been the right thing to do.",
-  "ru": "sollen — упрёк: стоило сообщить мне об этом.",
-  "pl": "sollen — wyrzut: należało mi o tym powiedzieć.",
-  "at": [
-   "6746f599"
-  ]
- },
- {
   "en": "Du solltest mir das sagen — an instruction or advice; hättest … sollen is reproach about the past.",
   "ru": "Du solltest mir das sagen — поручение или совет; hättest … sollen — упрёк о прошлом.",
   "pl": "Du solltest mir das sagen — polecenie albo rada; hättest … sollen — wyrzut dotyczący przeszłości.",
   "at": [
    "5803f607"
-  ]
- },
- {
-  "en": "du hättest + sagen + sollen — modal verb stays in the infinitive",
-  "ru": "du hättest + sagen + sollen — модальный глагол в инфинитиве",
-  "pl": "du hättest + sagen + sollen — czasownik modalny w bezokoliczniku",
-  "at": [
-   "8a9f270d"
   ]
  },
  {
@@ -3311,27 +1902,11 @@
   ]
  },
  {
-  "en": "sollen — regret: taking the train would have been better.",
-  "ru": "sollen — сожаление: лучше было ехать на поезде.",
-  "pl": "sollen — żal: lepiej było jechać pociągiem.",
-  "at": [
-   "ac8e2ebf"
-  ]
- },
- {
   "en": "Wir sollten den Zug nehmen — an instruction or advice; hätten … sollen regrets a past choice.",
   "ru": "Wir sollten den Zug nehmen — поручение или совет; hätten … sollen — сожаление о прошлом выборе.",
   "pl": "Wir sollten den Zug nehmen — polecenie albo rada; hätten … sollen — żal z powodu wcześniejszego wyboru.",
   "at": [
    "b90b9ac9"
-  ]
- },
- {
-  "en": "wir hätten + nehmen + sollen — modal verb stays in the infinitive",
-  "ru": "wir hätten + nehmen + sollen — модальный глагол в инфинитиве",
-  "pl": "wir hätten + nehmen + sollen — czasownik modalny w bezokoliczniku",
-  "at": [
-   "17bcc983"
   ]
  },
  {
@@ -3343,27 +1918,11 @@
   ]
  },
  {
-  "en": "dürfen — regret: those words should not have been said.",
-  "ru": "dürfen — сожаление: эти слова не следовало произносить.",
-  "pl": "dürfen — żal: nie należało tego mówić.",
-  "at": [
-   "453687b3"
-  ]
- },
- {
   "en": "Das durfte ich nicht sagen — it was forbidden; hätte … nicht … dürfen — regret about having said it.",
   "ru": "Das durfte ich nicht sagen — это было запрещено; hätte … nicht … dürfen — сожаление о сказанном.",
   "pl": "Das durfte ich nicht sagen — to było zabronione; hätte … nicht … dürfen — żal z powodu tego, co się powiedziało.",
   "at": [
    "20e1f3ad"
-  ]
- },
- {
-  "en": "ich hätte + sagen + dürfen — modal verb stays in the infinitive",
-  "ru": "ich hätte + sagen + dürfen — модальный глагол в инфинитиве",
-  "pl": "ich hätte + sagen + dürfen — czasownik modalny w bezokoliczniku",
-  "at": [
-   "e1fa7e2f"
   ]
  },
  {
@@ -3375,27 +1934,11 @@
   ]
  },
  {
-  "en": "dürfen — a judgment about the past: this should not have happened.",
-  "ru": "dürfen — оценка прошлого: это не должно было случиться.",
-  "pl": "dürfen — ocena przeszłości: to nie powinno się było zdarzyć.",
-  "at": [
-   "9d7a8445"
-  ]
- },
- {
   "en": "Das darf nicht passieren — unacceptable now or in the future; hätte … nicht … dürfen — a judgment about what happened.",
   "ru": "Das darf nicht passieren — недопустимо сейчас или в будущем; hätte … nicht … dürfen — оценка случившегося.",
   "pl": "Das darf nicht passieren — niedopuszczalne teraz albo w przyszłości; hätte … nicht … dürfen — ocena tego, co się stało.",
   "at": [
    "7b7af013"
-  ]
- },
- {
-  "en": "es hätte + passieren + dürfen — modal verb stays in the infinitive",
-  "ru": "es hätte + passieren + dürfen — модальный глагол в инфинитиве",
-  "pl": "es hätte + passieren + dürfen — czasownik modalny w bezokoliczniku",
-  "at": [
-   "329d3811"
   ]
  },
  {
@@ -3407,28 +1950,12 @@
   ]
  },
  {
-  "en": "will — a current intention to travel next year.",
-  "ru": "will — сейчас есть намерение поехать в следующем году.",
-  "pl": "will — obecny zamiar wyjazdu w przyszłym roku.",
-  "at": [
-   "e0fccae8"
-  ]
- },
- {
   "en": "wollte — an earlier intention, sometimes a softener; will — direct intention now.",
   "ru": "wollte — прошлое намерение, иногда смягчение; will — прямое намерение сейчас.",
   "pl": "wollte — zamiar z przeszłości, czasem złagodzenie; will — zamiar teraz, wprost.",
   "at": [
    "493fdd0a",
    "b264f4e9"
-  ]
- },
- {
-  "en": "wollen → ich will",
-  "ru": "wollen → ich will",
-  "pl": "wollen → ich will",
-  "at": [
-   "31f35a5c"
   ]
  },
  {
@@ -3449,27 +1976,11 @@
   ]
  },
  {
-  "en": "willst — a question about plans for this evening.",
-  "ru": "willst — вопрос о планах на сегодняшний вечер.",
-  "pl": "willst — pytanie o plany na dzisiejszy wieczór.",
-  "at": [
-   "64b8cb96"
-  ]
- },
- {
   "en": "wolltest — an earlier intention, sometimes a softener; willst — direct intention now.",
   "ru": "wolltest — прошлое намерение, иногда смягчение; willst — прямое намерение сейчас.",
   "pl": "wolltest — zamiar z przeszłości, czasem złagodzenie; willst — zamiar teraz, wprost.",
   "at": [
    "c2026ee4"
-  ]
- },
- {
-  "en": "wollen → du willst",
-  "ru": "wollen → du willst",
-  "pl": "wollen → du willst",
-  "at": [
-   "dd35a78a"
   ]
  },
  {
@@ -3489,14 +2000,6 @@
   ]
  },
  {
-  "en": "will — he intends to buy a new car.",
-  "ru": "will — он намерен купить новую машину.",
-  "pl": "will — zamierza kupić nowy samochód.",
-  "at": [
-   "83218d9f"
-  ]
- },
- {
   "en": "Do you want to come along?",
   "ru": "Вы хотите пойти с нами?",
   "pl": "Chcecie pójść z nami?",
@@ -3505,27 +2008,11 @@
   ]
  },
  {
-  "en": "wollt — a question about wanting to come along.",
-  "ru": "wollt — вопрос о желании пойти вместе.",
-  "pl": "wollt — pytanie, czy chcecie pójść razem.",
-  "at": [
-   "5fcfe8c2"
-  ]
- },
- {
   "en": "wolltet — an earlier intention, sometimes a softener; wollt — direct intention now.",
   "ru": "wolltet — прошлое намерение, иногда смягчение; wollt — прямое намерение сейчас.",
   "pl": "wolltet — zamiar z przeszłości, czasem złagodzenie; wollt — zamiar teraz, wprost.",
   "at": [
    "4ab285a0"
-  ]
- },
- {
-  "en": "wollen → ihr wollt",
-  "ru": "wollen → ihr wollt",
-  "pl": "wollen → ihr wollt",
-  "at": [
-   "c179052e"
   ]
  },
  {
@@ -3545,28 +2032,12 @@
   ]
  },
  {
-  "en": "wollten — there was an earlier plan to travel at the weekend.",
-  "ru": "wollten — раньше планировали поездку на выходных.",
-  "pl": "wollten — wcześniej planowaliśmy wyjazd na weekend.",
-  "at": [
-   "f839e464"
-  ]
- },
- {
   "en": "wollen — intention now; wollten here — intention in the past.",
   "ru": "wollen — намерение сейчас; wollten здесь — намерение в прошлом.",
   "pl": "wollen — zamiar teraz; wollten — tu zamiar w przeszłości.",
   "at": [
    "73816046",
    "fe7a6971"
-  ]
- },
- {
-  "en": "wollen → wollte → wir wollten",
-  "ru": "wollen → wollte → wir wollten",
-  "pl": "wollen → wollte → wir wollten",
-  "at": [
-   "1a7e89b0"
   ]
  },
  {
@@ -3588,14 +2059,6 @@
   ]
  },
  {
-  "en": "wollte — he intended to solve the problem himself.",
-  "ru": "wollte — он хотел решить проблему самостоятельно.",
-  "pl": "wollte — chciał rozwiązać problem samodzielnie.",
-  "at": [
-   "bd3ccc91"
-  ]
- },
- {
   "en": "will — a directly expressed current intention.",
   "ru": "will — прямо выраженное намерение сейчас.",
   "pl": "will — zamiar teraz, wyrażony wprost.",
@@ -3613,28 +2076,11 @@
   ]
  },
  {
-  "en": "wolltest — a question about an earlier intention to resign.",
-  "ru": "wolltest — вопрос о прошлом намерении уволиться.",
-  "pl": "wolltest — pytanie o wcześniejszy zamiar odejścia z pracy.",
-  "at": [
-   "d5793326"
-  ]
- },
- {
   "en": "willst — intention now; wolltest here — intention in the past.",
   "ru": "willst — намерение сейчас; wolltest здесь — намерение в прошлом.",
   "pl": "willst — zamiar teraz; wolltest — tu zamiar w przeszłości.",
   "at": [
    "beaade34"
-  ]
- },
- {
-  "en": "wollen → wollte → du wolltest",
-  "ru": "wollen → wollte → du wolltest",
-  "pl": "wollen → wollte → du wolltest",
-  "at": [
-   "83a3b8ba",
-   "9b3b6327"
   ]
  },
  {
@@ -3655,28 +2101,11 @@
   ]
  },
  {
-  "en": "wollte — there was an intention to call just before this moment.",
-  "ru": "wollte — намерение позвонить возникло перед этим моментом.",
-  "pl": "wollte — zamiar, żeby zadzwonić, pojawił się tuż przed tą chwilą.",
-  "at": [
-   "6bbcdbed"
-  ]
- },
- {
   "en": "will — intention now; wollte — 'was just about to', an intention before this moment.",
   "ru": "will — намерение сейчас; wollte — «как раз собирался», намерение до этого момента.",
   "pl": "will — zamiar teraz; wollte — „właśnie zamierzałem”, zamiar sprzed tej chwili.",
   "at": [
    "2a80b7bb"
-  ]
- },
- {
-  "en": "wollen → wollte → ich wollte",
-  "ru": "wollen → wollte → ich wollte",
-  "pl": "wollen → wollte → ich wollte",
-  "at": [
-   "cba53685",
-   "d20502b9"
   ]
  },
  {
@@ -3688,22 +2117,6 @@
   ]
  },
  {
-  "en": "wollten — the children wanted to keep playing outside.",
-  "ru": "wollten — дети хотели продолжить играть на улице.",
-  "pl": "wollten — dzieci chciały się dalej bawić na dworze.",
-  "at": [
-   "e5ae6287"
-  ]
- },
- {
-  "en": "wollen → wollte → sie wollten",
-  "ru": "wollen → wollte → sie wollten",
-  "pl": "wollen → wollte → sie wollten",
-  "at": [
-   "e12670cb"
-  ]
- },
- {
   "en": "You wanted to come along!",
   "ru": "Вы же хотели пойти с нами!",
   "pl": "Przecież chcieliście pójść z nami!",
@@ -3712,28 +2125,11 @@
   ]
  },
  {
-  "en": "wolltet — a reminder of an earlier wish to come along.",
-  "ru": "wolltet — напоминание о прежнем желании пойти вместе.",
-  "pl": "wolltet — przypomnienie wcześniejszej chęci, żeby pójść razem.",
-  "at": [
-   "99ada99b"
-  ]
- },
- {
   "en": "wollt — intention now; wolltet here — intention in the past.",
   "ru": "wollt — намерение сейчас; wolltet здесь — намерение в прошлом.",
   "pl": "wollt — zamiar teraz; wolltet — tu zamiar w przeszłości.",
   "at": [
    "08ed13d5"
-  ]
- },
- {
-  "en": "wollen → wollte → ihr wolltet",
-  "ru": "wollen → wollte → ihr wolltet",
-  "pl": "wollen → wollte → ihr wolltet",
-  "at": [
-   "0e87f9a1",
-   "ac17b637"
   ]
  },
  {
@@ -3754,14 +2150,6 @@
   ]
  },
  {
-  "en": "wollte — a tentative way to introduce a question now.",
-  "ru": "wollte — мягкое вступление к вопросу сейчас.",
-  "pl": "wollte — łagodny wstęp do pytania teraz.",
-  "at": [
-   "364b4391"
-  ]
- },
- {
   "en": "will — expresses a current wish directly; wollte softens the question but can also mean an earlier wish.",
   "ru": "will — текущее желание выражено прямо; wollte смягчает вопрос, но может означать и прошлое желание.",
   "pl": "will — obecne życzenie wyrażone wprost; wollte łagodzi pytanie, ale może też oznaczać życzenie z przeszłości.",
@@ -3775,14 +2163,6 @@
   "pl": "Chciałeś / Chciałaś jeszcze coś powiedzieć?",
   "at": [
    "481cd297"
-  ]
- },
- {
-  "en": "wolltest — a tentative question about wanting to add something.",
-  "ru": "wolltest — мягкий вопрос о желании что-то добавить.",
-  "pl": "wolltest — łagodne pytanie, czy chcesz coś dodać.",
-  "at": [
-   "bd29cf6b"
   ]
  },
  {
@@ -3802,14 +2182,6 @@
   ]
  },
  {
-  "en": "wollten — a tentative question whether you'd like to order anything else.",
-  "ru": "wollten — мягкое предложение заказать ещё что-нибудь.",
-  "pl": "wollten — łagodna propozycja, żeby zamówić coś jeszcze.",
-  "at": [
-   "3f71a1f0"
-  ]
- },
- {
   "en": "wollen — expresses a current wish directly; wollten softens the question but can also mean an earlier wish.",
   "ru": "wollen — текущее желание выражено прямо; wollten смягчает вопрос, но может означать и прошлое желание.",
   "pl": "wollen — obecne życzenie wyrażone wprost; wollten łagodzi pytanie, ale może też oznaczać życzenie z przeszłości.",
@@ -3818,27 +2190,11 @@
   ]
  },
  {
-  "en": "wollen → wollte → Sie wollten",
-  "ru": "wollen → wollte → Sie wollten",
-  "pl": "wollen → wollte → Sie wollten",
-  "at": [
-   "648c1c44"
-  ]
- },
- {
   "en": "Did you want to ask anything else?",
   "ru": "Вы хотели ещё что-то спросить?",
   "pl": "Chcieliście jeszcze o coś zapytać?",
   "at": [
    "c6bea7c1"
-  ]
- },
- {
-  "en": "wolltet — a tentative question whether you have more questions.",
-  "ru": "wolltet — мягкий вопрос, есть ли ещё вопросы.",
-  "pl": "wolltet — łagodne pytanie, czy są jeszcze pytania.",
-  "at": [
-   "4a5e5fb5"
   ]
  },
  {
@@ -3858,28 +2214,12 @@
   ]
  },
  {
-  "en": "mag — fish is not liked now.",
-  "ru": "mag — рыба сейчас не нравится.",
-  "pl": "mag — obecnie nie lubię ryb.",
-  "at": [
-   "fd38dab1"
-  ]
- },
- {
   "en": "mochte — liking in the past; mag — liking now.",
   "ru": "mochte — нравилось раньше; mag — нравится сейчас.",
   "pl": "mochte — upodobanie w przeszłości; mag — upodobanie teraz.",
   "at": [
    "236ef915",
    "281d1d7f"
-  ]
- },
- {
-  "en": "mögen → ich mag",
-  "ru": "mögen → ich mag",
-  "pl": "mögen → ich mag",
-  "at": [
-   "1cd972a5"
   ]
  },
  {
@@ -3908,27 +2248,11 @@
   ]
  },
  {
-  "en": "magst — a question about liking cats now.",
-  "ru": "magst — вопрос о нынешней симпатии к кошкам.",
-  "pl": "magst — pytanie, czy teraz lubisz koty.",
-  "at": [
-   "4a1fc9bc"
-  ]
- },
- {
   "en": "mochtest — liking in the past; magst — liking now.",
   "ru": "mochtest — нравилось раньше; magst — нравится сейчас.",
   "pl": "mochtest — upodobanie w przeszłości; magst — upodobanie teraz.",
   "at": [
    "ca34e25e"
-  ]
- },
- {
-  "en": "mögen → du magst",
-  "ru": "mögen → du magst",
-  "pl": "mögen → du magst",
-  "at": [
-   "3ebc8f08"
   ]
  },
  {
@@ -3948,14 +2272,6 @@
   ]
  },
  {
-  "en": "mag — the sister likes jazz.",
-  "ru": "mag — сестре нравится джаз.",
-  "pl": "mag — siostra lubi jazz.",
-  "at": [
-   "b01c62db"
-  ]
- },
- {
   "en": "Do you like spicy food?",
   "ru": "Вы любите острую еду?",
   "pl": "Lubicie ostre jedzenie?",
@@ -3964,27 +2280,11 @@
   ]
  },
  {
-  "en": "mögt — a question about liking spicy food now.",
-  "ru": "mögt — вопрос о нынешнем вкусе к острой еде.",
-  "pl": "mögt — pytanie, czy teraz lubicie ostre jedzenie.",
-  "at": [
-   "a98e1c50"
-  ]
- },
- {
   "en": "mochtet — liking in the past; mögt — liking now.",
   "ru": "mochtet — нравилось раньше; mögt — нравится сейчас.",
   "pl": "mochtet — upodobanie w przeszłości; mögt — upodobanie teraz.",
   "at": [
    "714e38d2"
-  ]
- },
- {
-  "en": "mögen → ihr mögt",
-  "ru": "mögen → ihr mögt",
-  "pl": "mögen → ihr mögt",
-  "at": [
-   "2fb599a4"
   ]
  },
  {
@@ -4012,14 +2312,6 @@
   ]
  },
  {
-  "en": "mochte — spinach was not liked in childhood.",
-  "ru": "mochte — в детстве шпинат не нравился.",
-  "pl": "mochte — w dzieciństwie szpinak nie smakował.",
-  "at": [
-   "bb2921cc"
-  ]
- },
- {
   "en": "mag — liking now; mochte — liking in the past.",
   "ru": "mag — нравится сейчас; mochte — нравилось в прошлом.",
   "pl": "mag — upodobanie teraz; mochte — upodobanie w przeszłości.",
@@ -4030,35 +2322,11 @@
   ]
  },
  {
-  "en": "mögen → mochte → ich mochte",
-  "ru": "mögen → mochte → ich mochte",
-  "pl": "mögen → mochte → ich mochte",
-  "at": [
-   "e91556b8"
-  ]
- },
- {
   "en": "He liked classical music.",
   "ru": "Он любил классическую музыку.",
   "pl": "Lubił muzykę klasyczną.",
   "at": [
    "30e0a007"
-  ]
- },
- {
-  "en": "mochte — he liked classical music.",
-  "ru": "mochte — ему нравилась классическая музыка.",
-  "pl": "mochte — lubił muzykę klasyczną.",
-  "at": [
-   "7b9ecf5b"
-  ]
- },
- {
-  "en": "mögen → mochte → er mochte",
-  "ru": "mögen → mochte → er mochte",
-  "pl": "mögen → mochte → er mochte",
-  "at": [
-   "3167c1f7"
   ]
  },
  {
@@ -4079,14 +2347,6 @@
   ]
  },
  {
-  "en": "mochtest — a question about liking chocolate in childhood.",
-  "ru": "mochtest — вопрос о любви к шоколаду в детстве.",
-  "pl": "mochtest — pytanie, czy w dzieciństwie lubiłaś czekoladę.",
-  "at": [
-   "d513f385"
-  ]
- },
- {
   "en": "magst — liking now; mochtest — liking in the past.",
   "ru": "magst — нравится сейчас; mochtest — нравилось в прошлом.",
   "pl": "magst — upodobanie teraz; mochtest — upodobanie w przeszłości.",
@@ -4095,35 +2355,11 @@
   ]
  },
  {
-  "en": "mögen → mochte → du mochtest",
-  "ru": "mögen → mochte → du mochtest",
-  "pl": "mögen → mochte → du mochtest",
-  "at": [
-   "c1947151"
-  ]
- },
- {
   "en": "The boss liked the new colleague straight away.",
   "ru": "Начальнице новый коллега сразу понравился.",
   "pl": "Szefowa od razu polubiła nowego kolegę z pracy.",
   "at": [
    "e0746b5a"
-  ]
- },
- {
-  "en": "mochte — she liked the new colleague straight away.",
-  "ru": "mochte — новый коллега сразу ей понравился.",
-  "pl": "mochte — od razu polubiła nowego kolegę z pracy.",
-  "at": [
-   "e4b8f40a"
-  ]
- },
- {
-  "en": "mögen → mochte → die Chefin mochte",
-  "ru": "mögen → mochte → die Chefin mochte",
-  "pl": "mögen → mochte → die Chefin mochte",
-  "at": [
-   "e2cd6076"
   ]
  },
  {
@@ -4140,14 +2376,6 @@
   "pl": "mögt — upodobanie teraz; mochtet — upodobanie w przeszłości.",
   "at": [
    "e0a4facb"
-  ]
- },
- {
-  "en": "mögen → mochte → ihr mochtet",
-  "ru": "mögen → mochte → ihr mochtet",
-  "pl": "mögen → mochte → ihr mochtet",
-  "at": [
-   "ffac6769"
   ]
  },
  {
@@ -4175,14 +2403,6 @@
   ]
  },
  {
-  "en": "möchte — a polite request for a coffee.",
-  "ru": "möchte — вежливый заказ кофе.",
-  "pl": "möchte — grzeczne zamówienie kawy.",
-  "at": [
-   "02feb917"
-  ]
- },
- {
   "en": "will — expresses the wish more directly; möchte — polite and tentative.",
   "ru": "will — то же желание выражено прямее; möchte — вежливо и мягко.",
   "pl": "will — to samo życzenie, ale bardziej wprost; möchte — grzecznie i łagodnie.",
@@ -4193,28 +2413,11 @@
   ]
  },
  {
-  "en": "mochte → möchte → ich möchte",
-  "ru": "mochte → möchte → ich möchte",
-  "pl": "mochte → möchte → ich möchte",
-  "at": [
-   "2aa50bad",
-   "543c57bb"
-  ]
- },
- {
   "en": "Would you like something to drink?",
   "ru": "Вы хотели бы что-нибудь выпить?",
   "pl": "Czy chciałby się Pan / chciałaby się Pani czegoś napić?",
   "at": [
    "b4d06f21"
-  ]
- },
- {
-  "en": "möchten — a polite offer of something to drink.",
-  "ru": "möchten — вежливое предложение что-нибудь выпить.",
-  "pl": "möchten — grzeczna propozycja, żeby się czegoś napić.",
-  "at": [
-   "3f9cbd15"
   ]
  },
  {
@@ -4228,27 +2431,11 @@
   ]
  },
  {
-  "en": "mochte → möchte → Sie möchten",
-  "ru": "mochte → möchte → Sie möchten",
-  "pl": "mochte → möchte → Sie möchten",
-  "at": [
-   "1641bf01"
-  ]
- },
- {
   "en": "What would you like to drink?",
   "ru": "Что вы хотели бы выпить?",
   "pl": "Czego chcielibyście się napić?",
   "at": [
    "98343660"
-  ]
- },
- {
-  "en": "möchtet — a polite question about the choice of drink.",
-  "ru": "möchtet — вежливый вопрос о выборе напитка.",
-  "pl": "möchtet — grzeczne pytanie o wybór napoju.",
-  "at": [
-   "ab7d0580"
   ]
  },
  {
@@ -4260,27 +2447,11 @@
   ]
  },
  {
-  "en": "mochte → möchte → ihr möchtet",
-  "ru": "mochte → möchte → ihr möchtet",
-  "pl": "mochte → möchte → ihr möchtet",
-  "at": [
-   "c6270b34"
-  ]
- },
- {
   "en": "Would you like to eat with us?",
   "ru": "Ты хотел(а) бы поесть с нами?",
   "pl": "Chciałbyś / Chciałabyś zjeść z nami?",
   "at": [
    "71927ad9"
-  ]
- },
- {
-  "en": "möchtest — a polite invitation to eat together.",
-  "ru": "möchtest — вежливое приглашение поесть вместе.",
-  "pl": "möchtest — grzeczne zaproszenie do wspólnego posiłku.",
-  "at": [
-   "16769ffd"
   ]
  },
  {
@@ -4292,35 +2463,11 @@
   ]
  },
  {
-  "en": "mochte → möchte → du möchtest",
-  "ru": "mochte → möchte → du möchtest",
-  "pl": "mochte → möchte → du möchtest",
-  "at": [
-   "76146e29"
-  ]
- },
- {
   "en": "We'd like to reserve a table for two.",
   "ru": "Мы хотели бы забронировать столик на двоих.",
   "pl": "Chcielibyśmy zarezerwować stolik dla dwóch osób.",
   "at": [
    "a6c4aa43"
-  ]
- },
- {
-  "en": "möchten — a polite request to reserve a table.",
-  "ru": "möchten — вежливая просьба забронировать столик.",
-  "pl": "möchten — grzeczna prośba o rezerwację stolika.",
-  "at": [
-   "6e9e5baf"
-  ]
- },
- {
-  "en": "mochte → möchte → wir möchten",
-  "ru": "mochte → möchte → wir möchten",
-  "pl": "mochte → möchte → wir möchten",
-  "at": [
-   "644e7d93"
   ]
  },
  {
@@ -4332,22 +2479,6 @@
   ]
  },
  {
-  "en": "möchte — a tentative wish for an appointment on Monday.",
-  "ru": "möchte — мягко выраженное желание записаться на понедельник.",
-  "pl": "möchte — łagodnie wyrażone życzenie, żeby się umówić na poniedziałek.",
-  "at": [
-   "c54cbfb5"
-  ]
- },
- {
-  "en": "mochte → möchte → er möchte",
-  "ru": "mochte → möchte → er möchte",
-  "pl": "mochte → möchte → er möchte",
-  "at": [
-   "61fc59a1"
-  ]
- },
- {
   "en": "I'd like to know more about it.",
   "ru": "Я хотела бы узнать об этом больше.",
   "pl": "Chciałabym się dowiedzieć o tym więcej.",
@@ -4356,35 +2487,11 @@
   ]
  },
  {
-  "en": "möchte — a tentative wish to learn more.",
-  "ru": "möchte — мягко выраженное желание узнать больше.",
-  "pl": "möchte — łagodnie wyrażone życzenie, żeby się dowiedzieć więcej.",
-  "at": [
-   "b09a1539"
-  ]
- },
- {
   "en": "The children would like an ice cream.",
   "ru": "Дети хотели бы мороженого.",
   "pl": "Dzieci chciałyby lodów.",
   "at": [
    "815f3d3a"
-  ]
- },
- {
-  "en": "möchten — the children would like some ice cream.",
-  "ru": "möchten — дети хотят мороженого (вежливое «хотят»).",
-  "pl": "möchten — dzieci chcą lodów (grzeczne „chcą”).",
-  "at": [
-   "ce494eea"
-  ]
- },
- {
-  "en": "mochte → möchte → sie möchten",
-  "ru": "mochte → möchte → sie möchten",
-  "pl": "mochte → möchte → sie möchten",
-  "at": [
-   "b7282a56"
   ]
  },
  {

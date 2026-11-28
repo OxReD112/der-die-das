@@ -1,21 +1,5 @@
 [
  {
-  "en": "mögen → sie mag",
-  "ru": "mögen → sie mag",
-  "tr": "mögen → sie mag",
-  "at": [
-   "ef0b0d77"
-  ]
- },
- {
-  "en": "dürfen → durfte → er durfte",
-  "ru": "dürfen → durfte → er durfte",
-  "tr": "dürfen → durfte → er durfte",
-  "at": [
-   "ae453c18"
-  ]
- },
- {
   "en": "dürfen — a direct permission request; dürften — more tentative.",
   "ru": "dürfen — прямой вопрос о разрешении; dürften — более мягкий.",
   "tr": "dürfen — doğrudan izin sorusu; dürften — daha yumuşak.",
@@ -24,51 +8,11 @@
   ]
  },
  {
-  "en": "wollen → wollte → er wollte",
-  "ru": "wollen → wollte → er wollte",
-  "tr": "wollen → wollte → er wollte",
-  "at": [
-   "be664f85"
-  ]
- },
- {
-  "en": "mochtet — a question about liking the hotel food during that stay.",
-  "ru": "mochtet — вопрос о впечатлении от еды в гостинице.",
-  "tr": "mochtet — oteldeki yemeği beğenip beğenmediğinizi soruyor.",
-  "at": [
-   "a68dff3d"
-  ]
- },
- {
-  "en": "müsst — getting up so early is not necessary.",
-  "ru": "müsst — вставать так рано необязательно.",
-  "tr": "müsst — bu kadar erken kalkmak gerekmiyor.",
-  "at": [
-   "54231938"
-  ]
- },
- {
   "en": "Could you send me the file, please?",
   "ru": "Не мог(ла) бы ты прислать мне файл?",
   "tr": "Dosyayı bana gönderebilir misin lütfen?",
   "at": [
    "0a06ee83"
-  ]
- },
- {
-  "en": "können → er kann",
-  "ru": "können → er kann",
-  "tr": "können → er kann",
-  "at": [
-   "c19818b4"
-  ]
- },
- {
-  "en": "wollen → er will",
-  "ru": "wollen → er will",
-  "tr": "wollen → er will",
-  "at": [
-   "31583463"
   ]
  },
  {
@@ -121,14 +65,6 @@
   ]
  },
  {
-  "en": "kann — coming today is not possible.",
-  "ru": "kann — сегодня прийти не получается.",
-  "tr": "kann — bugün gelmek mümkün değil.",
-  "at": [
-   "c179bb5c"
-  ]
- },
- {
   "en": "könnte — softer or conditional ('could'); kann — direct: I can't come today.",
   "ru": "könnte — мягче или условно («мог бы»); kann — прямо: сегодня не могу.",
   "tr": "könnte — daha yumuşak ya da koşullu (“-ebilirdim”); kann — doğrudan: bugün gelemiyorum.",
@@ -142,14 +78,6 @@
   "tr": "Bugün maalesef gelemiyorum.",
   "at": [
    "a716f654"
-  ]
- },
- {
-  "en": "können → ich kann",
-  "ru": "können → ich kann",
-  "tr": "können → ich kann",
-  "at": [
-   "648c45a8"
   ]
  },
  {
@@ -177,14 +105,6 @@
   ]
  },
  {
-  "en": "kannst — a direct request for help.",
-  "ru": "kannst — прямая просьба о помощи.",
-  "tr": "kannst — doğrudan yardım ricası.",
-  "at": [
-   "5c3a4ab4"
-  ]
- },
- {
   "en": "könntest — a more tentative request; kannst — direct, and can also be polite.",
   "ru": "könntest — более мягкая просьба; kannst — прямая, тоже может быть вежливой.",
   "tr": "könntest — daha yumuşak bir rica; kannst — doğrudan, ama yine de kibar olabilir.",
@@ -201,14 +121,6 @@
   ]
  },
  {
-  "en": "können → du kannst",
-  "ru": "können → du kannst",
-  "tr": "können → du kannst",
-  "at": [
-   "7b4a0d60"
-  ]
- },
- {
   "en": "konnte — ability or possibility in the past.",
   "ru": "konnte — возможность в прошлом.",
   "tr": "konnte — geçmişteki imkân.",
@@ -220,14 +132,6 @@
   "en": "könnte — hypothetical: 'could'.",
   "ru": "könnte — условно: «мог бы».",
   "tr": "könnte — koşullu: “-ebilirdi”.",
-  "at": [
-   "d9903b00"
-  ]
- },
- {
-  "en": "kann — he has good cooking skills.",
-  "ru": "kann — он умеет хорошо готовить.",
-  "tr": "kann — iyi yemek yapmayı biliyor.",
   "at": [
    "d9903b00"
   ]
@@ -257,14 +161,6 @@
   ]
  },
  {
-  "en": "könnt — a direct question about coming tomorrow.",
-  "ru": "könnt — прямой вопрос о возможности прийти завтра.",
-  "tr": "könnt — yarın gelebilmekle ilgili doğrudan soru.",
-  "at": [
-   "e8d56776"
-  ]
- },
- {
   "en": "könntet — a more tentative request; könnt — direct, and can also be polite.",
   "ru": "könntet — более мягкая просьба; könnt — прямая, тоже может быть вежливой.",
   "tr": "könntet — daha yumuşak bir rica; könnt — doğrudan, ama yine de kibar olabilir.",
@@ -278,14 +174,6 @@
   "tr": "Yarın daha erken gelebilir misiniz?",
   "at": [
    "5a17b43e"
-  ]
- },
- {
-  "en": "können → ihr könnt",
-  "ru": "können → ihr könnt",
-  "tr": "können → ihr könnt",
-  "at": [
-   "6eaa226a"
   ]
  },
  {
@@ -337,14 +225,6 @@
   ]
  },
  {
-  "en": "konnte — coming yesterday was not possible.",
-  "ru": "konnte — вчера прийти не получилось.",
-  "tr": "konnte — dün gelmek mümkün olmadı.",
-  "at": [
-   "c88d4983"
-  ]
- },
- {
   "en": "kann — ability or possibility now; konnte — ability or possibility in the past.",
   "ru": "kann — возможность сейчас; konnte — возможность в прошлом.",
   "tr": "kann — şimdiki imkân; konnte — geçmişteki imkân.",
@@ -361,23 +241,6 @@
   "tr": "Dün işe gelemedim.",
   "at": [
    "b1d8c0ff"
-  ]
- },
- {
-  "en": "können → konnte → ich konnte",
-  "ru": "können → konnte → ich konnte",
-  "tr": "können → konnte → ich konnte",
-  "at": [
-   "31668f5f",
-   "5ac74284"
-  ]
- },
- {
-  "en": "konnte — had the ability to run fast as a child.",
-  "ru": "konnte — в детстве умела быстро бегать.",
-  "tr": "konnte — çocukken hızlı koşabiliyordum.",
-  "at": [
-   "e7ebb530"
   ]
  },
  {
@@ -399,14 +262,6 @@
   ]
  },
  {
-  "en": "konnten — the weather prevented staying outside.",
-  "ru": "konnten — погода не позволила остаться на улице.",
-  "tr": "konnten — hava yüzünden dışarıda kalmak mümkün olmadı.",
-  "at": [
-   "982cbb4b"
-  ]
- },
- {
   "en": "können — ability or possibility now; konnten — ability or possibility in the past.",
   "ru": "können — возможность сейчас; konnten — возможность в прошлом.",
   "tr": "können — şimdiki imkân; konnten — geçmişteki imkân.",
@@ -424,14 +279,6 @@
   ]
  },
  {
-  "en": "können → konnte → wir konnten",
-  "ru": "können → konnte → wir konnten",
-  "tr": "können → konnte → wir konnten",
-  "at": [
-   "e11dbd07"
-  ]
- },
- {
   "en": "kann — ability or possibility stated directly in the present.",
   "ru": "kann — возможность сейчас, выраженная прямо.",
   "tr": "kann — şimdiki imkân, doğrudan söylenmiş.",
@@ -443,35 +290,11 @@
   ]
  },
  {
-  "en": "konnte — opening the door was not possible.",
-  "ru": "konnte — открыть дверь не удалось.",
-  "tr": "konnte — kapıyı açmak mümkün olmadı.",
-  "at": [
-   "670e91ee"
-  ]
- },
- {
   "en": "He couldn't open the door.",
   "ru": "Он не мог открыть дверь.",
   "tr": "Kapıyı açamadı.",
   "at": [
    "8a5a12e6"
-  ]
- },
- {
-  "en": "können → konnte → er konnte",
-  "ru": "können → konnte → er konnte",
-  "tr": "können → konnte → er konnte",
-  "at": [
-   "9e61c8c2"
-  ]
- },
- {
-  "en": "konntest — a question about being able to sleep well yesterday.",
-  "ru": "konntest — вопрос о возможности выспаться вчера.",
-  "tr": "konntest — dün iyi uyuyup uyuyamadığını soruyor.",
-  "at": [
-   "c81b3897"
   ]
  },
  {
@@ -491,25 +314,9 @@
   ]
  },
  {
-  "en": "können → konnte → du konntest",
-  "ru": "können → konnte → du konntest",
-  "tr": "können → konnte → du konntest",
-  "at": [
-   "58814f3b"
-  ]
- },
- {
   "en": "könnt — ability or possibility stated directly in the present.",
   "ru": "könnt — возможность сейчас, выраженная прямо.",
   "tr": "könnt — şimdiki imkân, doğrudan söylenmiş.",
-  "at": [
-   "5f6981be"
-  ]
- },
- {
-  "en": "konntet — a question about why coming earlier was not possible.",
-  "ru": "konntet — вопрос о причине прошлой невозможности.",
-  "tr": "konntet — geçmişte neden mümkün olmadığını soruyor.",
   "at": [
    "5f6981be"
   ]
@@ -531,22 +338,6 @@
   ]
  },
  {
-  "en": "können → konnte → ihr konntet",
-  "ru": "können → konnte → ihr konntet",
-  "tr": "können → konnte → ihr konntet",
-  "at": [
-   "47c90f32"
-  ]
- },
- {
-  "en": "konnte — answering the question was not possible.",
-  "ru": "konnte — ответить на вопрос не удалось.",
-  "tr": "konnte — soruyu cevaplamak mümkün olmadı.",
-  "at": [
-   "310f6c9c"
-  ]
- },
- {
   "en": "The pupil couldn't answer the question.",
   "ru": "Ученица не могла ответить на вопрос.",
   "tr": "Öğrenci soruyu cevaplayamadı.",
@@ -555,35 +346,11 @@
   ]
  },
  {
-  "en": "können → konnte → die Schülerin konnte",
-  "ru": "können → konnte → die Schülerin konnte",
-  "tr": "können → konnte → die Schülerin konnte",
-  "at": [
-   "c0474be8"
-  ]
- },
- {
-  "en": "konnten — those days off allowed the children to sleep in.",
-  "ru": "konnten — в те выходные появилась возможность выспаться.",
-  "tr": "konnten — o hafta sonu uzun uzun uyuma fırsatı oldu.",
-  "at": [
-   "7eaf5271"
-  ]
- },
- {
   "en": "At the weekend the children could finally sleep in.",
   "ru": "На выходных дети наконец смогли выспаться.",
   "tr": "Hafta sonu çocuklar sonunda doyasıya uyuyabildi.",
   "at": [
    "1be15dd5"
-  ]
- },
- {
-  "en": "können → konnte → sie konnten",
-  "ru": "können → konnte → sie konnten",
-  "tr": "können → konnte → sie konnten",
-  "at": [
-   "afb0fb65"
   ]
  },
  {
@@ -622,14 +389,6 @@
   ]
  },
  {
-  "en": "könnten — a tentative request for help.",
-  "ru": "könnten — смягчённая просьба о помощи.",
-  "tr": "könnten — yumuşatılmış yardım ricası.",
-  "at": [
-   "bc98b213"
-  ]
- },
- {
   "en": "können — a more direct question or request; könnten — more tentative.",
   "ru": "können — более прямой вопрос или просьба; könnten — мягче.",
   "tr": "können — daha doğrudan bir soru ya da rica; könnten — daha yumuşak.",
@@ -647,25 +406,9 @@
   ]
  },
  {
-  "en": "konnte → könnte → Sie könnten",
-  "ru": "konnte → könnte → Sie könnten",
-  "tr": "konnte → könnte → Sie könnten",
-  "at": [
-   "aee49b8f"
-  ]
- },
- {
   "en": "könnt — a directly expressed possibility; the question can still be polite.",
   "ru": "könnt — возможность выражена прямо; вопрос может оставаться вежливым.",
   "tr": "könnt — imkân doğrudan söylenmiş; soru yine de kibar olabilir.",
-  "at": [
-   "3abe40e6"
-  ]
- },
- {
-  "en": "könntet — a tentative request to be quieter.",
-  "ru": "könntet — смягчённая просьба вести себя потише.",
-  "tr": "könntet — biraz daha sessiz olma ricası, yumuşatılmış.",
   "at": [
    "3abe40e6"
   ]
@@ -687,22 +430,6 @@
   ]
  },
  {
-  "en": "konnte → könnte → ihr könntet",
-  "ru": "konnte → könnte → ihr könntet",
-  "tr": "konnte → könnte → ihr könntet",
-  "at": [
-   "0593087a"
-  ]
- },
- {
-  "en": "könnten — a tentative suggestion to talk tomorrow.",
-  "ru": "könnten — мягкое предложение поговорить завтра.",
-  "tr": "könnten — yarın konuşmak için yumuşak bir öneri.",
-  "at": [
-   "9e67bf3e"
-  ]
- },
- {
   "en": "Could we talk about it tomorrow?",
   "ru": "Могли бы мы поговорить об этом завтра?",
   "tr": "Yarın bunu konuşsak olur mu?",
@@ -711,26 +438,9 @@
   ]
  },
  {
-  "en": "konnte → könnte → wir könnten",
-  "ru": "konnte → könnte → wir könnten",
-  "tr": "konnte → könnte → wir könnten",
-  "at": [
-   "99cda4b2",
-   "b2efa4d1"
-  ]
- },
- {
   "en": "kannst — a directly expressed possibility; the question can still be polite.",
   "ru": "kannst — возможность выражена прямо; вопрос может оставаться вежливым.",
   "tr": "kannst — imkân doğrudan söylenmiş; soru yine de kibar olabilir.",
-  "at": [
-   "b3b27fef"
-  ]
- },
- {
-  "en": "könntest — a tentative request to send the file.",
-  "ru": "könntest — смягчённая просьба прислать файл.",
-  "tr": "könntest — dosyayı gönderme ricası, yumuşatılmış.",
   "at": [
    "b3b27fef"
   ]
@@ -744,14 +454,6 @@
   ]
  },
  {
-  "en": "konnte → könnte → du könntest",
-  "ru": "konnte → könnte → du könntest",
-  "tr": "konnte → könnte → du könntest",
-  "at": [
-   "1efa33d3"
-  ]
- },
- {
   "en": "hypothetical",
   "ru": "гипотетически",
   "tr": "varsayımsal",
@@ -759,14 +461,6 @@
    "1c96130a",
    "4b351c6d",
    "adc57506"
-  ]
- },
- {
-  "en": "könnte — staying longer would be possible if needed.",
-  "ru": "könnte — можно было бы остаться, если понадобится.",
-  "tr": "könnte — gerekse daha uzun kalabilirdim.",
-  "at": [
-   "39879021"
   ]
  },
  {
@@ -787,23 +481,6 @@
   ]
  },
  {
-  "en": "konnte → könnte → ich könnte",
-  "ru": "konnte → könnte → ich könnte",
-  "tr": "konnte → könnte → ich könnte",
-  "at": [
-   "ced79b35",
-   "df8ceb92"
-  ]
- },
- {
-  "en": "könnten — travelling by car is one possible option.",
-  "ru": "könnten — поездка на машине — один из вариантов.",
-  "tr": "könnten — arabayla gitmek seçeneklerden biri.",
-  "at": [
-   "e41aef05"
-  ]
- },
- {
   "en": "können — states possibility directly; könnten — considers an option or depends on a condition.",
   "ru": "können — возможность утверждается прямо; könnten — рассматривается как вариант или зависит от условия.",
   "tr": "können — imkân doğrudan söyleniyor; könnten — bir seçenek olarak düşünülüyor ya da bir koşula bağlı.",
@@ -817,14 +494,6 @@
   "tr": "Arabayla gidebilirdik, ama tren daha rahat.",
   "at": [
    "cc92b651"
-  ]
- },
- {
-  "en": "könnte — considering a possible action now.",
-  "ru": "könnte — поиск возможного действия сейчас.",
-  "tr": "könnte — şimdi ne yapılabileceği düşünülüyor.",
-  "at": [
-   "4fe8151e"
   ]
  },
  {
@@ -844,14 +513,6 @@
   ]
  },
  {
-  "en": "könnte — a possibility: this might be a good solution.",
-  "ru": "könnte — предположение: это может оказаться решением.",
-  "tr": "könnte — tahmin: bu iyi bir çözüm olabilir.",
-  "at": [
-   "5da8f5dd"
-  ]
- },
- {
   "en": "kann — also expresses possibility; könnte makes the assumption more tentative.",
   "ru": "kann — тоже выражает возможность; könnte делает предположение осторожнее.",
   "tr": "kann — o da olasılık bildirir; könnte tahmini daha temkinli kılar.",
@@ -868,27 +529,11 @@
   ]
  },
  {
-  "en": "konnte → könnte → es könnte",
-  "ru": "konnte → könnte → es könnte",
-  "tr": "konnte → könnte → es könnte",
-  "at": [
-   "842c5609"
-  ]
- },
- {
   "en": "müsste — a less categorical or conditional necessity.",
   "ru": "müsste — менее категоричная или условная необходимость.",
   "tr": "müsste — daha az kategorik ya da koşullu bir gereklilik.",
   "at": [
    "971a3515",
-   "dd2fc70b"
-  ]
- },
- {
-  "en": "muss — leaving now is necessary.",
-  "ru": "muss — сейчас необходимо уходить.",
-  "tr": "muss — şimdi gitmek gerekiyor.",
-  "at": [
    "dd2fc70b"
   ]
  },
@@ -910,25 +555,9 @@
   ]
  },
  {
-  "en": "müssen → ich muss",
-  "ru": "müssen → ich muss",
-  "tr": "müssen → ich muss",
-  "at": [
-   "b57e70c7"
-  ]
- },
- {
   "en": "müsstest — a less categorical or conditional necessity.",
   "ru": "müsstest — менее категоричная или условная необходимость.",
   "tr": "müsstest — daha az kategorik ya da koşullu bir gereklilik.",
-  "at": [
-   "a9d6d04b"
-  ]
- },
- {
-  "en": "musst — a question about needing to work tomorrow.",
-  "ru": "musst — вопрос о необходимости работать завтра.",
-  "tr": "musst — yarın çalışmanın gerekip gerekmediğini soruyor.",
   "at": [
    "a9d6d04b"
   ]
@@ -950,26 +579,9 @@
   ]
  },
  {
-  "en": "müssen → du musst",
-  "ru": "müssen → du musst",
-  "tr": "müssen → du musst",
-  "at": [
-   "84942207",
-   "bafb544a"
-  ]
- },
- {
   "en": "musste — necessity in the past.",
   "ru": "musste — необходимость в прошлом.",
   "tr": "musste — geçmişteki gereklilik.",
-  "at": [
-   "971a3515"
-  ]
- },
- {
-  "en": "muss — staying longer today is necessary.",
-  "ru": "muss — сегодня необходимо остаться дольше.",
-  "tr": "muss — bugün daha uzun kalmak gerekiyor.",
   "at": [
    "971a3515"
   ]
@@ -980,14 +592,6 @@
   "tr": "Anna'nın bugün daha uzun kalması gerekiyor.",
   "at": [
    "04ad6721"
-  ]
- },
- {
-  "en": "müssen → sie muss",
-  "ru": "müssen → sie muss",
-  "tr": "müssen → sie muss",
-  "at": [
-   "661eb701"
   ]
  },
  {
@@ -1023,22 +627,6 @@
   ]
  },
  {
-  "en": "müssen → ihr müsst",
-  "ru": "müssen → ihr müsst",
-  "tr": "müssen → ihr müsst",
-  "at": [
-   "f65d4e8c"
-  ]
- },
- {
-  "en": "musste — working long hours yesterday was necessary.",
-  "ru": "musste — вчера пришлось долго работать.",
-  "tr": "musste — dün uzun süre çalışmak zorunda kaldım.",
-  "at": [
-   "616d7c9d"
-  ]
- },
- {
   "en": "muss — necessity now; musste — necessity in the past.",
   "ru": "muss — необходимость сейчас; musste — необходимость в прошлом.",
   "tr": "muss — şimdiki gereklilik; musste — geçmişteki gereklilik.",
@@ -1058,15 +646,6 @@
   ]
  },
  {
-  "en": "müssen → musste → ich musste",
-  "ru": "müssen → musste → ich musste",
-  "tr": "müssen → musste → ich musste",
-  "at": [
-   "a0a21571",
-   "a9403cc9"
-  ]
- },
- {
   "en": "müssen — necessity now.",
   "ru": "müssen — необходимость сейчас.",
   "tr": "müssen — şimdiki gereklilik.",
@@ -1075,14 +654,6 @@
    "2fcbb658",
    "34e0192f",
    "5319a44a"
-  ]
- },
- {
-  "en": "mussten — rescheduling the appointment was necessary.",
-  "ru": "mussten — перенести встречу было необходимо.",
-  "tr": "mussten — randevuyu ertelemek gerekti.",
-  "at": [
-   "2fcbb658"
   ]
  },
  {
@@ -1103,14 +674,6 @@
   ]
  },
  {
-  "en": "müssen → musste → wir mussten",
-  "ru": "müssen → musste → wir mussten",
-  "tr": "müssen → musste → wir mussten",
-  "at": [
-   "d4bed7ac"
-  ]
- },
- {
   "en": "muss — necessity now.",
   "ru": "muss — необходимость сейчас.",
   "tr": "muss — şimdiki gereklilik.",
@@ -1124,35 +687,11 @@
   ]
  },
  {
-  "en": "musste — he had to get up early.",
-  "ru": "musste — ему пришлось рано встать.",
-  "tr": "musste — erken kalkmak zorunda kaldı.",
-  "at": [
-   "946215ec"
-  ]
- },
- {
   "en": "He had to get up early.",
   "ru": "Ему пришлось рано встать.",
   "tr": "Erken kalkmak zorunda kaldı.",
   "at": [
    "a8aea5e4"
-  ]
- },
- {
-  "en": "müssen → musste → er musste",
-  "ru": "müssen → musste → er musste",
-  "tr": "müssen → musste → er musste",
-  "at": [
-   "a83a4ad8"
-  ]
- },
- {
-  "en": "musste — taking the bus used to be necessary.",
-  "ru": "musste — раньше приходилось ездить на автобусе.",
-  "tr": "musste — eskiden otobüse binmek gerekiyordu.",
-  "at": [
-   "ab13fda5"
   ]
  },
  {
@@ -1173,14 +712,6 @@
   ]
  },
  {
-  "en": "musstet — a question about whether waiting long was necessary.",
-  "ru": "musstet — вопрос о том, пришлось ли долго ждать.",
-  "tr": "musstet — uzun süre beklemek zorunda kalıp kalmadığınızı soruyor.",
-  "at": [
-   "de2bd0e7"
-  ]
- },
- {
   "en": "müsst — necessity now; musstet — necessity in the past.",
   "ru": "müsst — необходимость сейчас; musstet — необходимость в прошлом.",
   "tr": "müsst — şimdiki gereklilik; musstet — geçmişteki gereklilik.",
@@ -1197,25 +728,9 @@
   ]
  },
  {
-  "en": "müssen → musste → ihr musstet",
-  "ru": "müssen → musste → ihr musstet",
-  "tr": "müssen → musste → ihr musstet",
-  "at": [
-   "f0723b2b"
-  ]
- },
- {
   "en": "müsste — 'ought to', a less categorical necessity.",
   "ru": "müsste — «надо бы», менее категоричная необходимость.",
   "tr": "müsste — “-mesi gerekirdi”, daha az kategorik bir gereklilik.",
-  "at": [
-   "325039e0"
-  ]
- },
- {
-  "en": "musste — she had to stay at home.",
-  "ru": "musste — ей пришлось остаться дома.",
-  "tr": "musste — evde kalmak zorunda kaldı.",
   "at": [
    "325039e0"
   ]
@@ -1226,22 +741,6 @@
   "tr": "Kız kardeşim evde kalmak zorunda kaldı.",
   "at": [
    "293bbfc0"
-  ]
- },
- {
-  "en": "müssen → musste → meine Schwester musste",
-  "ru": "müssen → musste → meine Schwester musste",
-  "tr": "müssen → musste → meine Schwester musste",
-  "at": [
-   "1e43d994"
-  ]
- },
- {
-  "en": "musstest — a question about needing to work yesterday.",
-  "ru": "musstest — вопрос о необходимости работать вчера.",
-  "tr": "musstest — dün çalışmak zorunda kalıp kalmadığını soruyor.",
-  "at": [
-   "e0a13bc7"
   ]
  },
  {
@@ -1261,35 +760,11 @@
   ]
  },
  {
-  "en": "müssen → musste → du musstest",
-  "ru": "müssen → musste → du musstest",
-  "tr": "müssen → musste → du musstest",
-  "at": [
-   "9e89cb0b"
-  ]
- },
- {
-  "en": "mussten — the guests had to wait a long time.",
-  "ru": "mussten — гостям пришлось долго ждать.",
-  "tr": "mussten — misafirler uzun süre beklemek zorunda kaldı.",
-  "at": [
-   "179403bb"
-  ]
- },
- {
   "en": "The guests had to wait a long time.",
   "ru": "Гостям пришлось долго ждать.",
   "tr": "Misafirler uzun süre beklemek zorunda kaldı.",
   "at": [
    "26c6e967"
-  ]
- },
- {
-  "en": "müssen → musste → sie mussten",
-  "ru": "müssen → musste → sie mussten",
-  "tr": "müssen → musste → sie mussten",
-  "at": [
-   "5abe0357"
   ]
  },
  {
@@ -1305,14 +780,6 @@
    "747193d9",
    "b06fe178",
    "b9d049c9"
-  ]
- },
- {
-  "en": "müsste — leaving earlier would be necessary, but is not settled.",
-  "ru": "müsste — уйти раньше было бы нужно, но это не решено.",
-  "tr": "müsste — daha erken çıkmak gerekirdi, ama karar verilmiş değil.",
-  "at": [
-   "69a692aa"
   ]
  },
  {
@@ -1335,26 +802,9 @@
   ]
  },
  {
-  "en": "musste → müsste → ich müsste",
-  "ru": "musste → müsste → ich müsste",
-  "tr": "musste → müsste → ich müsste",
-  "at": [
-   "203d4be6",
-   "c509cb16"
-  ]
- },
- {
   "en": "musst — necessity now.",
   "ru": "musst — необходимость сейчас.",
   "tr": "musst — şimdiki gereklilik.",
-  "at": [
-   "934ddb8f"
-  ]
- },
- {
-  "en": "müsstest — more sleep would be necessary.",
-  "ru": "müsstest — больше сна было бы необходимо.",
-  "tr": "müsstest — daha çok uyumak gerekirdi.",
   "at": [
    "934ddb8f"
   ]
@@ -1376,22 +826,6 @@
   ]
  },
  {
-  "en": "musste → müsste → du müsstest",
-  "ru": "musste → müsste → du müsstest",
-  "tr": "musste → müsste → du müsstest",
-  "at": [
-   "cfde2573"
-  ]
- },
- {
-  "en": "müssten — discussing the problem first would be necessary.",
-  "ru": "müssten — сначала было бы нужно обсудить проблему.",
-  "tr": "müssten — önce sorunu konuşmak gerekirdi.",
-  "at": [
-   "5319a44a"
-  ]
- },
- {
   "en": "müssen — states necessity directly; müssten — less categorical or conditional.",
   "ru": "müssen — необходимость выражена прямо; müssten — менее категорично или при некотором условии.",
   "tr": "müssen — gereklilik doğrudan söyleniyor; müssten — daha az kategorik ya da bir koşula bağlı.",
@@ -1409,22 +843,6 @@
   ]
  },
  {
-  "en": "musste → müsste → wir müssten",
-  "ru": "musste → müsste → wir müssten",
-  "tr": "musste → müsste → wir müssten",
-  "at": [
-   "0c8cb8b6"
-  ]
- },
- {
-  "en": "müsste — making an appointment would be necessary for this.",
-  "ru": "müsste — для этого понадобилось бы записаться.",
-  "tr": "müsste — bunun için randevu almak gerekirdi.",
-  "at": [
-   "852554f6"
-  ]
- },
- {
   "en": "My colleague really ought to make an appointment for that.",
   "ru": "Моей коллеге надо бы для этого записаться на приём.",
   "tr": "İş arkadaşımın bunun için aslında randevu alması gerekirdi.",
@@ -1433,43 +851,11 @@
   ]
  },
  {
-  "en": "musste → müsste → meine Kollegin müsste",
-  "ru": "musste → müsste → meine Kollegin müsste",
-  "tr": "musste → müsste → meine Kollegin müsste",
-  "at": [
-   "4d6b67ea"
-  ]
- },
- {
-  "en": "müsste — one really ought to be more careful.",
-  "ru": "müsste — надо бы быть осторожнее.",
-  "tr": "müsste — aslında daha dikkatli olmak gerekirdi.",
-  "at": [
-   "228d9247"
-  ]
- },
- {
   "en": "One really ought to be more careful.",
   "ru": "Надо бы быть осторожнее.",
   "tr": "Aslında daha dikkatli olmak gerekirdi.",
   "at": [
    "ed9bb4cb"
-  ]
- },
- {
-  "en": "musste → müsste → man müsste",
-  "ru": "musste → müsste → man müsste",
-  "tr": "musste → müsste → man müsste",
-  "at": [
-   "0685098b"
-  ]
- },
- {
-  "en": "müsstet — taking more breaks would be necessary.",
-  "ru": "müsstet — потребовалось бы делать больше перерывов.",
-  "tr": "müsstet — daha çok mola vermek gerekirdi.",
-  "at": [
-   "c3d6881a"
   ]
  },
  {
@@ -1489,22 +875,6 @@
   ]
  },
  {
-  "en": "musste → müsste → ihr müsstet",
-  "ru": "musste → müsste → ihr müsstet",
-  "tr": "musste → müsste → ihr müsstet",
-  "at": [
-   "1a0f90a6"
-  ]
- },
- {
-  "en": "müssten — the children would really need to go to bed earlier.",
-  "ru": "müssten — детям надо бы ложиться раньше.",
-  "tr": "müssten — çocukların aslında daha erken yatması gerekirdi.",
-  "at": [
-   "34e0192f"
-  ]
- },
- {
   "en": "The children really ought to go to bed earlier.",
   "ru": "Детям надо бы раньше ложиться спать.",
   "tr": "Çocukların aslında daha erken yatması gerekirdi.",
@@ -1513,35 +883,11 @@
   ]
  },
  {
-  "en": "musste → müsste → sie müssten",
-  "ru": "musste → müsste → sie müssten",
-  "tr": "musste → müsste → sie müssten",
-  "at": [
-   "4e4e9313"
-  ]
- },
- {
-  "en": "müsste — asking again would be necessary.",
-  "ru": "müsste — потребовалось бы уточнить ещё раз.",
-  "tr": "müsste — bir kez daha sormak gerekirdi.",
-  "at": [
-   "62a7305a"
-  ]
- },
- {
   "en": "I really ought to ask again.",
   "ru": "Мне надо бы ещё раз уточнить.",
   "tr": "Aslında bir kez daha sormam gerekirdi.",
   "at": [
    "b213006a"
-  ]
- },
- {
-  "en": "musst nicht — not necessary, you can skip it.",
-  "ru": "musst nicht — не обязательно, можно и не делать.",
-  "tr": "musst nicht — gerek yok, yapmayabilirsin.",
-  "at": [
-   "db9a0e56"
   ]
  },
  {
@@ -1569,14 +915,6 @@
   ]
  },
  {
-  "en": "nicht müssen — cooking today is not necessary.",
-  "ru": "nicht müssen — готовить сегодня не обязательно.",
-  "tr": "nicht müssen — bugün yemek yapmak gerekmiyor.",
-  "at": [
-   "f60875bd"
-  ]
- },
- {
   "en": "nicht müssen = don't have to; nicht dürfen = mustn't.",
   "ru": "nicht müssen = не обязательно; nicht dürfen = нельзя.",
   "tr": "nicht müssen = gerek yok; nicht dürfen = yasak.",
@@ -1593,14 +931,6 @@
   ]
  },
  {
-  "en": "müssen → wir müssen",
-  "ru": "müssen → wir müssen",
-  "tr": "müssen → wir müssen",
-  "at": [
-   "c7f7c5e9"
-  ]
- },
- {
   "en": "I'm sure",
   "ru": "наверняка",
   "tr": "kesin",
@@ -1612,14 +942,6 @@
   "en": "müsste — also an assumption, but a bit less sure ('should be').",
   "ru": "müsste — тоже предположение, но чуть осторожнее («должно бы»).",
   "tr": "müsste — o da bir tahmin, ama biraz daha temkinli (“-mesi beklenir”).",
-  "at": [
-   "52d159fd"
-  ]
- },
- {
-  "en": "muss — the speaker is almost sure.",
-  "ru": "muss — говорящий почти уверен.",
-  "tr": "muss — konuşan neredeyse emin.",
   "at": [
    "52d159fd"
   ]
@@ -1641,14 +963,6 @@
   ]
  },
  {
-  "en": "müssen → es muss",
-  "ru": "müssen → es muss",
-  "tr": "müssen → es muss",
-  "at": [
-   "c3e0c829"
-  ]
- },
- {
   "en": "should (I expect it)",
   "ru": "должно бы",
   "tr": "-mesi beklenir",
@@ -1660,14 +974,6 @@
   "en": "muss — certain ('must'), no hedging.",
   "ru": "muss — уверенно, без «бы».",
   "tr": "muss — kesin, yumuşatma yok.",
-  "at": [
-   "af668801"
-  ]
- },
- {
-  "en": "müsste — the speaker expects it, but isn't 100% sure.",
-  "ru": "müsste — говорящий этого ожидает, но не уверен на все сто.",
-  "tr": "müsste — konuşan bunu bekliyor, ama yüzde yüz emin değil.",
   "at": [
    "af668801"
   ]
@@ -1689,22 +995,6 @@
   ]
  },
  {
-  "en": "musste → müsste → er müsste",
-  "ru": "musste → müsste → er müsste",
-  "tr": "musste → müsste → er müsste",
-  "at": [
-   "9ec18315"
-  ]
- },
- {
-  "en": "können — there was a chance to call, but it was not taken.",
-  "ru": "können — была возможность позвонить, но ею не воспользовались.",
-  "tr": "können — arama fırsatı vardı, ama kullanılmadı.",
-  "at": [
-   "9823f69c"
-  ]
- },
- {
   "en": "Du konntest mich anrufen — the chance existed; hättest … können here highlights a missed chance.",
   "ru": "Du konntest mich anrufen — возможность была; hättest … können здесь подчёркивает упущенную возможность.",
   "tr": "Du konntest mich anrufen — fırsat vardı; hättest … können burada kaçırılmış bir fırsatı vurguluyor.",
@@ -1718,22 +1008,6 @@
   "tr": "Beni arayabilirdin.",
   "at": [
    "eb1ffc94"
-  ]
- },
- {
-  "en": "du hättest + anrufen + können — modal verb stays in the infinitive",
-  "ru": "du hättest + anrufen + können — модальный глагол в инфинитиве",
-  "tr": "du hättest + anrufen + können — modal fiil Infinitiv biçiminde kalır",
-  "at": [
-   "5e9a75e8"
-  ]
- },
- {
-  "en": "können — a worse outcome was possible, but did not happen.",
-  "ru": "können — допустимый худший исход, который не наступил.",
-  "tr": "können — daha kötü bir sonuç mümkündü, ama olmadı.",
-  "at": [
-   "e85bcaaf"
   ]
  },
  {
@@ -1753,22 +1027,6 @@
   ]
  },
  {
-  "en": "es hätte + sein + können — modal verb stays in the infinitive",
-  "ru": "es hätte + sein + können — модальный глагол в инфинитиве",
-  "tr": "es hätte + sein + können — modal fiil Infinitiv biçiminde kalır",
-  "at": [
-   "2c33dc93"
-  ]
- },
- {
-  "en": "können — there was a chance to help, but it was not taken.",
-  "ru": "können — была возможность помочь, но ею не воспользовались.",
-  "tr": "können — yardım etme fırsatı vardı, ama kullanılmadı.",
-  "at": [
-   "3ad0f727"
-  ]
- },
- {
   "en": "Ich konnte dir helfen — help was possible; hätte … können here means the opportunity was not used.",
   "ru": "Ich konnte dir helfen — помощь была возможна; hätte … können здесь означает, что возможность осталась неиспользованной.",
   "tr": "Ich konnte dir helfen — yardım mümkündü; hätte … können burada fırsatın kullanılmadığını anlatıyor.",
@@ -1782,22 +1040,6 @@
   "tr": "Sana yardım edebilirdim.",
   "at": [
    "6801dbab"
-  ]
- },
- {
-  "en": "ich hätte + helfen + können — modal verb stays in the infinitive",
-  "ru": "ich hätte + helfen + können — модальный глагол в инфинитиве",
-  "tr": "ich hätte + helfen + können — modal fiil Infinitiv biçiminde kalır",
-  "at": [
-   "d22c836b"
-  ]
- },
- {
-  "en": "müssen — it was done although it was not necessary.",
-  "ru": "müssen — это сделали, хотя необходимости не было.",
-  "tr": "müssen — gerek olmadığı hâlde yapıldı.",
-  "at": [
-   "6732ce5a"
   ]
  },
  {
@@ -1817,22 +1059,6 @@
   ]
  },
  {
-  "en": "wir hätten + machen + müssen — modal verb stays in the infinitive",
-  "ru": "wir hätten + machen + müssen — модальный глагол в инфинитиве",
-  "tr": "wir hätten + machen + müssen — modal fiil Infinitiv biçiminde kalır",
-  "at": [
-   "f164c9e6"
-  ]
- },
- {
-  "en": "müssen — you came early although it was not necessary.",
-  "ru": "müssen — ты пришёл (пришла) рано, хотя это было не нужно.",
-  "tr": "müssen — gerek olmadığı hâlde erken geldin.",
-  "at": [
-   "16de897f"
-  ]
- },
- {
   "en": "Du musstest nicht so früh kommen — coming early was not required; hättest … nicht … müssen here adds: you came anyway.",
   "ru": "Du musstest nicht so früh kommen — ранний приход не требовался; hättest … nicht … müssen здесь добавляет: всё же пришли.",
   "tr": "Du musstest nicht so früh kommen — erken gelmek gerekmiyordu; hättest … nicht … müssen burada şunu ekliyor: yine de geldin.",
@@ -1849,25 +1075,9 @@
   ]
  },
  {
-  "en": "du hättest + kommen + müssen — modal verb stays in the infinitive",
-  "ru": "du hättest + kommen + müssen — модальный глагол в инфинитиве",
-  "tr": "du hättest + kommen + müssen — modal fiil Infinitiv biçiminde kalır",
-  "at": [
-   "ab055c43"
-  ]
- },
- {
   "en": "dürfte — a more tentative request for permission.",
   "ru": "dürfte — более мягкий вопрос о разрешении.",
   "tr": "dürfte — izin için daha yumuşak bir soru.",
-  "at": [
-   "f77d144a"
-  ]
- },
- {
-  "en": "darf — a direct question about permission to park.",
-  "ru": "darf — прямой вопрос о разрешении парковаться.",
-  "tr": "darf — park etmek için doğrudan izin sorusu.",
   "at": [
    "f77d144a"
   ]
@@ -1889,14 +1099,6 @@
   ]
  },
  {
-  "en": "dürfen → ich darf",
-  "ru": "dürfen → ich darf",
-  "tr": "dürfen → ich darf",
-  "at": [
-   "afb728b6"
-  ]
- },
- {
   "en": "durftest — permission or prohibition in the past.",
   "ru": "durftest — разрешение или запрет в прошлом.",
   "tr": "durftest — geçmişteki izin ya da yasak.",
@@ -1908,14 +1110,6 @@
   "en": "dürftest — 'probably (not) allowed' (an assumption).",
   "ru": "dürftest — «скорее всего, (не) разрешено» (предположение).",
   "tr": "dürftest — “büyük ihtimalle izin var (yok)” (tahmin).",
-  "at": [
-   "f2fd2832"
-  ]
- },
- {
-  "en": "darfst — smoking here is prohibited.",
-  "ru": "darfst — курить здесь запрещено.",
-  "tr": "darfst — burada sigara içmek yasak.",
   "at": [
    "f2fd2832"
   ]
@@ -1937,14 +1131,6 @@
   ]
  },
  {
-  "en": "dürfen → du darfst",
-  "ru": "dürfen → du darfst",
-  "tr": "dürfen → du darfst",
-  "at": [
-   "dfe74bfe"
-  ]
- },
- {
   "en": "durfte — permission or prohibition in the past.",
   "ru": "durfte — разрешение или запрет в прошлом.",
   "tr": "durfte — geçmişteki izin ya da yasak.",
@@ -1959,14 +1145,6 @@
   "at": [
    "04f2d477",
    "72b61039"
-  ]
- },
- {
-  "en": "darf — the son is allowed only an hour of TV in the evening.",
-  "ru": "darf — сыну разрешён только час телевизора вечером.",
-  "tr": "darf — oğlumuzun akşamları yalnızca bir saat televizyon izleme izni var.",
-  "at": [
-   "04f2d477"
   ]
  },
  {
@@ -1986,25 +1164,9 @@
   ]
  },
  {
-  "en": "dürfen → er darf",
-  "ru": "dürfen → er darf",
-  "tr": "dürfen → er darf",
-  "at": [
-   "2d41dc1b"
-  ]
- },
- {
   "en": "durftet — permission in the past.",
   "ru": "durftet — разрешение в прошлом.",
   "tr": "durftet — geçmişteki izin.",
-  "at": [
-   "26afcae6"
-  ]
- },
- {
-  "en": "dürft — you are welcome to stay overnight.",
-  "ru": "dürft — вы можете остаться у нас на ночь, мы рады.",
-  "tr": "dürft — bizde kalabilirsiniz, memnun oluruz.",
   "at": [
    "26afcae6"
   ]
@@ -2023,23 +1185,6 @@
   "tr": "Bizde kalabilirsiniz, memnun oluruz.",
   "at": [
    "745368ae"
-  ]
- },
- {
-  "en": "dürfen → ihr dürft",
-  "ru": "dürfen → ihr dürft",
-  "tr": "dürfen → ihr dürft",
-  "at": [
-   "6d188e5f",
-   "d993327a"
-  ]
- },
- {
-  "en": "durfte — staying out late was forbidden as a child.",
-  "ru": "durfte — в детстве поздно гулять было запрещено.",
-  "tr": "durfte — çocukken geç saate kadar dışarıda kalmak yasaktı.",
-  "at": [
-   "28047467"
   ]
  },
  {
@@ -2062,15 +1207,6 @@
   ]
  },
  {
-  "en": "dürfen → durfte → ich durfte",
-  "ru": "dürfen → durfte → ich durfte",
-  "tr": "dürfen → durfte → ich durfte",
-  "at": [
-   "1545b6ad",
-   "421196ab"
-  ]
- },
- {
   "en": "dürfen — permission or prohibition now.",
   "ru": "dürfen — разрешение или запрет сейчас.",
   "tr": "dürfen — şimdiki izin ya da yasak.",
@@ -2083,14 +1219,6 @@
   "en": "dürften — 'probably (not) allowed' (an assumption).",
   "ru": "dürften — «скорее всего, (не) разрешено» (предположение).",
   "tr": "dürften — “büyük ihtimalle izin var (yok)” (tahmin).",
-  "at": [
-   "efe7c008"
-  ]
- },
- {
-  "en": "durften — entering the room was forbidden.",
-  "ru": "durften — входить в комнату было запрещено.",
-  "tr": "durften — odaya girmek yasaktı.",
   "at": [
    "efe7c008"
   ]
@@ -2113,22 +1241,6 @@
   ]
  },
  {
-  "en": "dürfen → durfte → wir durften",
-  "ru": "dürfen → durfte → wir durften",
-  "tr": "dürfen → durfte → wir durften",
-  "at": [
-   "ed28787c"
-  ]
- },
- {
-  "en": "durfte — he was allowed to leave earlier yesterday.",
-  "ru": "durfte — вчера ему разрешили уйти раньше.",
-  "tr": "durfte — dün eve daha erken gitmesine izin verildi.",
-  "at": [
-   "af3b992c"
-  ]
- },
- {
   "en": "He was allowed to go home early yesterday.",
   "ru": "Ему вчера разрешили уйти домой раньше.",
   "tr": "Dün eve daha erken gitmesine izin verildi.",
@@ -2146,35 +1258,11 @@
   ]
  },
  {
-  "en": "durfte — she was allowed to use her parents' car.",
-  "ru": "durfte — ей разрешали пользоваться машиной родителей.",
-  "tr": "durfte — annesiyle babasının arabasını kullanma izni vardı.",
-  "at": [
-   "1d4d50e9"
-  ]
- },
- {
   "en": "Lena was allowed to use her parents' car.",
   "ru": "Лене разрешали пользоваться машиной родителей.",
   "tr": "Lena'nın annesiyle babasının arabasını kullanma izni vardı.",
   "at": [
    "7fb47d1d"
-  ]
- },
- {
-  "en": "dürfen → durfte → Lena durfte",
-  "ru": "dürfen → durfte → Lena durfte",
-  "tr": "dürfen → durfte → Lena durfte",
-  "at": [
-   "75729ffd"
-  ]
- },
- {
-  "en": "durftest — a question about permission to travel at that time.",
-  "ru": "durftest — вопрос о разрешении путешествовать тогда.",
-  "tr": "durftest — o zamanlar yalnız seyahat etme izni olup olmadığını soruyor.",
-  "at": [
-   "3724833b"
   ]
  },
  {
@@ -2194,22 +1282,6 @@
   ]
  },
  {
-  "en": "dürfen → durfte → du durftest",
-  "ru": "dürfen → durfte → du durftest",
-  "tr": "dürfen → durfte → du durftest",
-  "at": [
-   "ecb6fad7"
-  ]
- },
- {
-  "en": "durfte — taking photos there was forbidden.",
-  "ru": "durfte — фотографировать там было запрещено.",
-  "tr": "durfte — orada fotoğraf çekmek yasaktı.",
-  "at": [
-   "72b61039"
-  ]
- },
- {
   "en": "I wasn't allowed to take photos there.",
   "ru": "Мне там нельзя было фотографировать.",
   "tr": "Orada fotoğraf çekmeme izin yoktu.",
@@ -2218,35 +1290,11 @@
   ]
  },
  {
-  "en": "durften — the children were allowed another hour of play.",
-  "ru": "durften — детям разрешили играть ещё час.",
-  "tr": "durften — çocuklara bir saat daha oynama izni verildi.",
-  "at": [
-   "05bf67f0"
-  ]
- },
- {
   "en": "The children were allowed to play for another hour.",
   "ru": "Детям разрешили играть ещё час.",
   "tr": "Çocukların bir saat daha oynamasına izin verildi.",
   "at": [
    "210790d0"
-  ]
- },
- {
-  "en": "dürfen → durfte → sie durften",
-  "ru": "dürfen → durfte → sie durften",
-  "tr": "dürfen → durfte → sie durften",
-  "at": [
-   "bb704244"
-  ]
- },
- {
-  "en": "durftet — a question about permission to watch TV as children.",
-  "ru": "durftet — вопрос о разрешении смотреть телевизор в детстве.",
-  "tr": "durftet — çocukken televizyon izleme iznini soruyor.",
-  "at": [
-   "ff816d9f"
   ]
  },
  {
@@ -2266,27 +1314,11 @@
   ]
  },
  {
-  "en": "dürfen → durfte → ihr durftet",
-  "ru": "dürfen → durfte → ihr durftet",
-  "tr": "dürfen → durfte → ihr durftet",
-  "at": [
-   "8bd61463"
-  ]
- },
- {
   "en": "darf — permission or prohibition now; a directly asked question.",
   "ru": "darf — разрешение или запрет сейчас; вопрос задан прямо.",
   "tr": "darf — şimdiki izin ya da yasak; soru doğrudan sorulmuş.",
   "at": [
    "653d2b65",
-   "b5641a8f"
-  ]
- },
- {
-  "en": "dürfte — a tentative request for permission to ask a question.",
-  "ru": "dürfte — мягкий вопрос о разрешении задать вопрос.",
-  "tr": "dürfte — soru sormak için yumuşak bir izin ricası.",
-  "at": [
    "b5641a8f"
   ]
  },
@@ -2308,15 +1340,6 @@
   ]
  },
  {
-  "en": "durfte → dürfte → ich dürfte",
-  "ru": "durfte → dürfte → ich dürfte",
-  "tr": "durfte → dürfte → ich dürfte",
-  "at": [
-   "2db03631",
-   "60d95473"
-  ]
- },
- {
   "en": "probability",
   "ru": "предположение: вероятно",
   "tr": "tahmin: büyük ihtimalle",
@@ -2326,14 +1349,6 @@
    "4b976899",
    "5190e67e",
    "838ae6db"
-  ]
- },
- {
-  "en": "dürftest — a probability: you are likely to be right.",
-  "ru": "dürftest — предположение: ты, скорее всего, прав(а).",
-  "tr": "dürftest — tahmin: büyük ihtimalle haklısın.",
-  "at": [
-   "4ecd9e82"
   ]
  },
  {
@@ -2353,22 +1368,6 @@
   ]
  },
  {
-  "en": "durfte → dürfte → du dürftest",
-  "ru": "durfte → dürfte → du dürftest",
-  "tr": "durfte → dürfte → du dürftest",
-  "at": [
-   "a149ecee"
-  ]
- },
- {
-  "en": "dürfte — a tentative request for permission to make a suggestion.",
-  "ru": "dürfte — мягкий вопрос о разрешении предложить идею.",
-  "tr": "dürfte — öneride bulunmak için yumuşak bir izin ricası.",
-  "at": [
-   "653d2b65"
-  ]
- },
- {
   "en": "Might I make a suggestion?",
   "ru": "Позвольте Вам кое-что предложить?",
   "tr": "Size bir öneride bulunabilir miyim acaba?",
@@ -2385,35 +1384,11 @@
   ]
  },
  {
-  "en": "dürften — a tentative request for permission to wait here.",
-  "ru": "dürften — мягкий вопрос о разрешении подождать здесь.",
-  "tr": "dürften — burada beklemek için yumuşak bir izin ricası.",
-  "at": [
-   "4d90fee8"
-  ]
- },
- {
   "en": "Might we wait here for a moment?",
   "ru": "Нельзя ли нам здесь немного подождать?",
   "tr": "Burada biraz bekleyebilir miyiz acaba?",
   "at": [
    "1113a5f8"
-  ]
- },
- {
-  "en": "durfte → dürfte → wir dürften",
-  "ru": "durfte → dürfte → wir dürften",
-  "tr": "durfte → dürfte → wir dürften",
-  "at": [
-   "d096ce5c"
-  ]
- },
- {
-  "en": "dürfte — a probability: this is unlikely to be a problem.",
-  "ru": "dürfte — предположение: проблемы, скорее всего, не будет.",
-  "tr": "dürfte — tahmin: büyük ihtimalle sorun olmayacak.",
-  "at": [
-   "71067cf9"
   ]
  },
  {
@@ -2434,43 +1409,11 @@
   ]
  },
  {
-  "en": "durfte → dürfte → es dürfte",
-  "ru": "durfte → dürfte → es dürfte",
-  "tr": "durfte → dürfte → es dürfte",
-  "at": [
-   "6939716d"
-  ]
- },
- {
-  "en": "dürfte — a probability: he is likely to be home already.",
-  "ru": "dürfte — предположение: он, скорее всего, уже дома.",
-  "tr": "dürfte — tahmin: büyük ihtimalle evde.",
-  "at": [
-   "a188686a"
-  ]
- },
- {
   "en": "He's probably already at home.",
   "ru": "Он, наверное, уже дома.",
   "tr": "Büyük ihtimalle çoktan evdedir.",
   "at": [
    "71d66eba"
-  ]
- },
- {
-  "en": "durfte → dürfte → er dürfte",
-  "ru": "durfte → dürfte → er dürfte",
-  "tr": "durfte → dürfte → er dürfte",
-  "at": [
-   "a79f5bd6"
-  ]
- },
- {
-  "en": "dürftet — a probability: you are likely to be tired.",
-  "ru": "dürftet — предположение: вы, скорее всего, устали.",
-  "tr": "dürftet — tahmin: büyük ihtimalle yorgunsunuz.",
-  "at": [
-   "57752b00"
   ]
  },
  {
@@ -2490,22 +1433,6 @@
   ]
  },
  {
-  "en": "durfte → dürfte → ihr dürftet",
-  "ru": "durfte → dürfte → ihr dürftet",
-  "tr": "durfte → dürfte → ihr dürftet",
-  "at": [
-   "b4dc08b4"
-  ]
- },
- {
-  "en": "dürften — a probability: the guests are likely to arrive soon.",
-  "ru": "dürften — предположение: гости, скорее всего, скоро придут.",
-  "tr": "dürften — tahmin: misafirler büyük ihtimalle birazdan gelir.",
-  "at": [
-   "eac95aad"
-  ]
- },
- {
   "en": "könnten — only a possibility; dürften here means “likely”.",
   "ru": "könnten — лишь возможное предположение; dürften здесь означает «скорее всего».",
   "tr": "könnten — yalnızca olası bir tahmin; dürften burada “büyük ihtimalle” demek.",
@@ -2519,22 +1446,6 @@
   "tr": "Misafirler büyük ihtimalle birazdan gelir.",
   "at": [
    "4b692749"
-  ]
- },
- {
-  "en": "durfte → dürfte → sie dürften",
-  "ru": "durfte → dürfte → sie dürften",
-  "tr": "durfte → dürfte → sie dürften",
-  "at": [
-   "a4106679"
-  ]
- },
- {
-  "en": "dürft nicht — forbidden.",
-  "ru": "dürft nicht — запрещено.",
-  "tr": "dürft nicht — yasak.",
-  "at": [
-   "2c8d5883"
   ]
  },
  {
@@ -2570,14 +1481,6 @@
   ]
  },
  {
-  "en": "darf nicht — it is forbidden here.",
-  "ru": "darf nicht — здесь это запрещено.",
-  "tr": "darf nicht — burada bu yasak.",
-  "at": [
-   "4856aead"
-  ]
- },
- {
   "en": "nicht dürfen = mustn't; nicht müssen = don't have to.",
   "ru": "nicht dürfen = нельзя; nicht müssen = не обязательно.",
   "tr": "nicht dürfen = yasak; nicht müssen = gerek yok.",
@@ -2594,25 +1497,9 @@
   ]
  },
  {
-  "en": "dürfen → man darf",
-  "ru": "dürfen → man darf",
-  "tr": "dürfen → man darf",
-  "at": [
-   "121efa79"
-  ]
- },
- {
   "en": "sollte — advice or an earlier instruction.",
   "ru": "sollte — совет или поручение в прошлом.",
   "tr": "sollte — tavsiye ya da geçmişteki bir görev.",
-  "at": [
-   "d3a76f26"
-  ]
- },
- {
-  "en": "soll — a question about what I am expected to bring.",
-  "ru": "soll — вопрос о том, что от меня ожидают.",
-  "tr": "soll — benden ne beklendiğini soruyor.",
   "at": [
    "d3a76f26"
   ]
@@ -2634,25 +1521,9 @@
   ]
  },
  {
-  "en": "sollen → ich soll",
-  "ru": "sollen → ich soll",
-  "tr": "sollen → ich soll",
-  "at": [
-   "1579b4ba"
-  ]
- },
- {
   "en": "solltest — advice or an earlier instruction.",
   "ru": "solltest — совет или поручение в прошлом.",
   "tr": "solltest — tavsiye ya da geçmişteki bir görev.",
-  "at": [
-   "f1e2fb35"
-  ]
- },
- {
-  "en": "sollst — you have been instructed to call the boss back.",
-  "ru": "sollst — тебе поручили перезвонить начальнику.",
-  "tr": "sollst — şefi geri araman isteniyor.",
   "at": [
    "f1e2fb35"
   ]
@@ -2674,14 +1545,6 @@
   ]
  },
  {
-  "en": "sollen → du sollst",
-  "ru": "sollen → du sollst",
-  "tr": "sollen → du sollst",
-  "at": [
-   "8a9acd21"
-  ]
- },
- {
   "en": "they say",
   "ru": "говорят",
   "tr": "diyorlar (-mış)",
@@ -2694,14 +1557,6 @@
   "en": "sollte — an expectation or assumption about the film.",
   "ru": "sollte — ожидание или предположение о качестве фильма.",
   "tr": "sollte — film hakkında bir beklenti ya da tahmin.",
-  "at": [
-   "bd5e3a51"
-  ]
- },
- {
-  "en": "soll — reporting what others say about the film.",
-  "ru": "soll — передача чужого мнения о фильме.",
-  "tr": "soll — başkalarının film hakkındaki görüşü aktarılıyor.",
   "at": [
    "bd5e3a51"
   ]
@@ -2723,25 +1578,9 @@
   ]
  },
  {
-  "en": "sollen → er soll",
-  "ru": "sollen → er soll",
-  "tr": "sollen → er soll",
-  "at": [
-   "df7fb445"
-  ]
- },
- {
   "en": "solltet — advice or an earlier instruction.",
   "ru": "solltet — совет или поручение в прошлом.",
   "tr": "solltet — tavsiye ya da geçmişteki bir görev.",
-  "at": [
-   "68445fa7"
-  ]
- },
- {
-  "en": "sollt — you are expected at the station at eight.",
-  "ru": "sollt — вам велели быть на вокзале к восьми.",
-  "tr": "sollt — sekizde garda olmanız isteniyor.",
   "at": [
    "68445fa7"
   ]
@@ -2763,22 +1602,6 @@
   ]
  },
  {
-  "en": "sollen → ihr sollt",
-  "ru": "sollen → ihr sollt",
-  "tr": "sollen → ihr sollt",
-  "at": [
-   "338df3eb"
-  ]
- },
- {
-  "en": "sollte — I was instructed to call the boss yesterday.",
-  "ru": "sollte — вчера мне было поручено позвонить начальнику.",
-  "tr": "sollte — dün şefi aramam gerekiyordu (bana söylenmişti).",
-  "at": [
-   "6f1e176e"
-  ]
- },
- {
   "en": "Without gestern, sollte can express advice now. Here gestern indicates an earlier instruction; soll — a current instruction.",
   "ru": "Без gestern: sollte может выражать совет сейчас. Здесь gestern задаёт прошлое поручение; soll — текущее поручение.",
   "tr": "gestern olmadan sollte şimdiki bir tavsiye de ifade edebilir. Burada gestern geçmişteki bir görevi gösteriyor; soll — şimdiki görev.",
@@ -2792,22 +1615,6 @@
   "tr": "Dün şefi aramam gerekiyordu.",
   "at": [
    "d73c7066"
-  ]
- },
- {
-  "en": "sollen → sollte → ich sollte",
-  "ru": "sollen → sollte → ich sollte",
-  "tr": "sollen → sollte → ich sollte",
-  "at": [
-   "eb442642"
-  ]
- },
- {
-  "en": "sollten — we were expected there at eight.",
-  "ru": "sollten — от нас ожидали прибытия к восьми.",
-  "tr": "sollten — bizden sekizde orada olmamız bekleniyordu.",
-  "at": [
-   "671a6c7f"
   ]
  },
  {
@@ -2828,22 +1635,6 @@
   ]
  },
  {
-  "en": "sollen → sollte → wir sollten",
-  "ru": "sollen → sollte → wir sollten",
-  "tr": "sollen → sollte → wir sollten",
-  "at": [
-   "bfdc6f43"
-  ]
- },
- {
-  "en": "sollte — he was instructed to bring the documents.",
-  "ru": "sollte — ему было поручено принести документы.",
-  "tr": "sollte — belgeleri getirmesi isteniyordu.",
-  "at": [
-   "956f332b"
-  ]
- },
- {
   "en": "sollte can also express advice now; soll — a current instruction.",
   "ru": "sollte также может выражать совет сейчас; soll — текущее поручение.",
   "tr": "sollte şimdiki bir tavsiye de ifade edebilir; soll — şimdiki görev.",
@@ -2857,22 +1648,6 @@
   "tr": "Geçen hafta belgeleri getirmesi gerekiyordu.",
   "at": [
    "776aea57"
-  ]
- },
- {
-  "en": "sollen → sollte → er sollte",
-  "ru": "sollen → sollte → er sollte",
-  "tr": "sollen → sollte → er sollte",
-  "at": [
-   "fee413e7"
-  ]
- },
- {
-  "en": "solltest — a question about whether you were instructed to tell him.",
-  "ru": "solltest — вопрос о том, было ли поручено сообщить ему.",
-  "tr": "solltest — ona haber vermenin senden istenip istenmediğini soruyor.",
-  "at": [
-   "ffebdf30"
   ]
  },
  {
@@ -2892,35 +1667,11 @@
   ]
  },
  {
-  "en": "sollen → sollte → du solltest",
-  "ru": "sollen → sollte → du solltest",
-  "tr": "sollen → sollte → du solltest",
-  "at": [
-   "35200c84"
-  ]
- },
- {
-  "en": "sollten — the children were expected to wash their hands before eating.",
-  "ru": "sollten — от детей ожидали мытья рук перед едой.",
-  "tr": "sollten — çocuklardan yemekten önce ellerini yıkamaları bekleniyordu.",
-  "at": [
-   "dd64da31"
-  ]
- },
- {
   "en": "In the past, the children were always supposed to wash their hands before eating.",
   "ru": "Раньше дети всегда должны были мыть руки перед едой.",
   "tr": "Eskiden çocukların yemekten önce her zaman ellerini yıkaması gerekiyordu.",
   "at": [
    "7fccb295"
-  ]
- },
- {
-  "en": "sollen → sollte → sie sollten",
-  "ru": "sollen → sollte → sie sollten",
-  "tr": "sollen → sollte → sie sollten",
-  "at": [
-   "bda5ea25"
   ]
  },
  {
@@ -2930,14 +1681,6 @@
   "at": [
    "a38b99ac",
    "dba9fe93"
-  ]
- },
- {
-  "en": "solltet — a reminder of an earlier arrangement.",
-  "ru": "solltet — напоминание о прежней договорённости.",
-  "tr": "solltet — daha önceki bir anlaşmayı hatırlatıyor.",
-  "at": [
-   "a38b99ac"
   ]
  },
  {
@@ -2954,14 +1697,6 @@
   "tr": "Sekizde evde olmanız gerekiyordu ya!",
   "at": [
    "8f9c59a4"
-  ]
- },
- {
-  "en": "sollen → sollte → ihr solltet",
-  "ru": "sollen → sollte → ihr solltet",
-  "tr": "sollen → sollte → ihr solltet",
-  "at": [
-   "adb4c498"
   ]
  },
  {
@@ -2986,14 +1721,6 @@
   ]
  },
  {
-  "en": "solltest — advice to talk to him.",
-  "ru": "solltest — совет поговорить с ним.",
-  "tr": "solltest — onunla konuşma tavsiyesi.",
-  "at": [
-   "88d79d56"
-  ]
- },
- {
   "en": "sollst — an instruction or expectation; solltest here — advice.",
   "ru": "sollst — поручение или ожидание; solltest здесь — совет.",
   "tr": "sollst — görev ya da beklenti; solltest burada — tavsiye.",
@@ -3007,22 +1734,6 @@
   "tr": "Onunla konuşsan iyi olur.",
   "at": [
    "1a8b7e1e"
-  ]
- },
- {
-  "en": "sollte → du solltest",
-  "ru": "sollte → du solltest",
-  "tr": "sollte → du solltest",
-  "at": [
-   "f642d34a"
-  ]
- },
- {
-  "en": "solltet — advice to give notice earlier.",
-  "ru": "solltet — совет сообщать заранее.",
-  "tr": "solltet — önceden haber verme tavsiyesi.",
-  "at": [
-   "dba9fe93"
   ]
  },
  {
@@ -3042,28 +1753,12 @@
   ]
  },
  {
-  "en": "sollte → ihr solltet",
-  "ru": "sollte → ihr solltet",
-  "tr": "sollte → ihr solltet",
-  "at": [
-   "26de300f"
-  ]
- },
- {
   "en": "soll — a current instruction or expectation.",
   "ru": "soll — текущее поручение или ожидание.",
   "tr": "soll — şimdiki görev ya da beklenti.",
   "at": [
    "7b60b21b",
    "903582c0"
-  ]
- },
- {
-  "en": "sollte — a thought: checking again would be advisable.",
-  "ru": "sollte — мысль: стоит проверить ещё раз.",
-  "tr": "sollte — bir düşünce: bir kez daha kontrol etmek iyi olur.",
-  "at": [
-   "7b60b21b"
   ]
  },
  {
@@ -3084,27 +1779,11 @@
   ]
  },
  {
-  "en": "sollte → ich sollte",
-  "ru": "sollte → ich sollte",
-  "tr": "sollte → ich sollte",
-  "at": [
-   "2e12c6b7"
-  ]
- },
- {
   "en": "sollen — a current instruction or expectation.",
   "ru": "sollen — текущее поручение или ожидание.",
   "tr": "sollen — şimdiki görev ya da beklenti.",
   "at": [
    "f37e4c2f",
-   "ffa700d6"
-  ]
- },
- {
-  "en": "sollten — a suggestion to ask a doctor.",
-  "ru": "sollten — предложение обратиться к врачу за советом.",
-  "tr": "sollten — bir doktora danışma önerisi.",
-  "at": [
    "ffa700d6"
   ]
  },
@@ -3126,43 +1805,11 @@
   ]
  },
  {
-  "en": "sollte → wir sollten",
-  "ru": "sollte → wir sollten",
-  "tr": "sollte → wir sollten",
-  "at": [
-   "fd84eeca"
-  ]
- },
- {
-  "en": "sollte — advice to take a little more time.",
-  "ru": "sollte — совет не торопиться.",
-  "tr": "sollte — kendine biraz daha zaman tanıma tavsiyesi.",
-  "at": [
-   "903582c0"
-  ]
- },
- {
   "en": "Anna should take a bit more time.",
   "ru": "Анне стоило бы не торопиться.",
   "tr": "Anna kendine biraz daha zaman tanımalı.",
   "at": [
    "c7f8f4a0"
-  ]
- },
- {
-  "en": "sollte → Anna sollte",
-  "ru": "sollte → Anna sollte",
-  "tr": "sollte → Anna sollte",
-  "at": [
-   "15b94b74"
-  ]
- },
- {
-  "en": "sollten — advice for the children to play outside more.",
-  "ru": "sollten — совет детям больше играть на улице.",
-  "tr": "sollten — çocuklara dışarıda daha çok oynama tavsiyesi.",
-  "at": [
-   "f37e4c2f"
   ]
  },
  {
@@ -3174,25 +1821,9 @@
   ]
  },
  {
-  "en": "sollte → sie sollten",
-  "ru": "sollte → sie sollten",
-  "tr": "sollte → sie sollten",
-  "at": [
-   "a95cf613"
-  ]
- },
- {
   "en": "sollten — 'should be' (an expectation), not 'they say'.",
   "ru": "sollten — «должны бы быть» (ожидание), а не «говорят».",
   "tr": "sollten — “-meli” (beklenti), “diyorlar” değil.",
-  "at": [
-   "abb40e3a"
-  ]
- },
- {
-  "en": "sollen — others say so; the speaker hasn't checked.",
-  "ru": "sollen — так говорят другие, сам говорящий не проверял.",
-  "tr": "sollen — başkaları böyle söylüyor, konuşan kendisi doğrulamadı.",
   "at": [
    "abb40e3a"
   ]
@@ -3214,14 +1845,6 @@
   ]
  },
  {
-  "en": "sollen → sie sollen",
-  "ru": "sollen → sie sollen",
-  "tr": "sollen → sie sollen",
-  "at": [
-   "e1e54ec6"
-  ]
- },
- {
   "en": "hypothetical past",
   "ru": "гипотетически: прошлое",
   "tr": "varsayımsal: geçmiş",
@@ -3236,14 +1859,6 @@
    "70b5bd50",
    "92b8e6b7",
    "cf79c028"
-  ]
- },
- {
-  "en": "sollen — regret: coming earlier would have been better.",
-  "ru": "sollen — сожаление: лучше было прийти раньше.",
-  "tr": "sollen — pişmanlık: daha erken gelmek daha iyi olurdu.",
-  "at": [
-   "ee091ba3"
   ]
  },
  {
@@ -3263,22 +1878,6 @@
   ]
  },
  {
-  "en": "ich hätte + kommen + sollen — modal verb stays in the infinitive",
-  "ru": "ich hätte + kommen + sollen — модальный глагол в инфинитиве",
-  "tr": "ich hätte + kommen + sollen — modal fiil Infinitiv biçiminde kalır",
-  "at": [
-   "444c997f"
-  ]
- },
- {
-  "en": "sollen — reproach: telling me would have been the right thing to do.",
-  "ru": "sollen — упрёк: стоило сообщить мне об этом.",
-  "tr": "sollen — sitem: bunu bana söylemen doğru olurdu.",
-  "at": [
-   "6746f599"
-  ]
- },
- {
   "en": "Du solltest mir das sagen — an instruction or advice; hättest … sollen is reproach about the past.",
   "ru": "Du solltest mir das sagen — поручение или совет; hättest … sollen — упрёк о прошлом.",
   "tr": "Du solltest mir das sagen — görev ya da tavsiye; hättest … sollen — geçmiş için sitem.",
@@ -3292,22 +1891,6 @@
   "tr": "Bunu bana söylemeliydin.",
   "at": [
    "c7b6a3cd"
-  ]
- },
- {
-  "en": "du hättest + sagen + sollen — modal verb stays in the infinitive",
-  "ru": "du hättest + sagen + sollen — модальный глагол в инфинитиве",
-  "tr": "du hättest + sagen + sollen — modal fiil Infinitiv biçiminde kalır",
-  "at": [
-   "8a9f270d"
-  ]
- },
- {
-  "en": "sollen — regret: taking the train would have been better.",
-  "ru": "sollen — сожаление: лучше было ехать на поезде.",
-  "tr": "sollen — pişmanlık: trenle gitmek daha iyi olurdu.",
-  "at": [
-   "ac8e2ebf"
   ]
  },
  {
@@ -3327,22 +1910,6 @@
   ]
  },
  {
-  "en": "wir hätten + nehmen + sollen — modal verb stays in the infinitive",
-  "ru": "wir hätten + nehmen + sollen — модальный глагол в инфинитиве",
-  "tr": "wir hätten + nehmen + sollen — modal fiil Infinitiv biçiminde kalır",
-  "at": [
-   "17bcc983"
-  ]
- },
- {
-  "en": "dürfen — regret: those words should not have been said.",
-  "ru": "dürfen — сожаление: эти слова не следовало произносить.",
-  "tr": "dürfen — pişmanlık: bu sözler söylenmemeliydi.",
-  "at": [
-   "453687b3"
-  ]
- },
- {
   "en": "Das durfte ich nicht sagen — it was forbidden; hätte … nicht … dürfen — regret about having said it.",
   "ru": "Das durfte ich nicht sagen — это было запрещено; hätte … nicht … dürfen — сожаление о сказанном.",
   "tr": "Das durfte ich nicht sagen — bu yasaktı; hätte … nicht … dürfen — söylenen şeyden pişmanlık.",
@@ -3356,22 +1923,6 @@
   "tr": "Bunu söylememeliydim.",
   "at": [
    "c8c1f16f"
-  ]
- },
- {
-  "en": "ich hätte + sagen + dürfen — modal verb stays in the infinitive",
-  "ru": "ich hätte + sagen + dürfen — модальный глагол в инфинитиве",
-  "tr": "ich hätte + sagen + dürfen — modal fiil Infinitiv biçiminde kalır",
-  "at": [
-   "e1fa7e2f"
-  ]
- },
- {
-  "en": "dürfen — a judgment about the past: this should not have happened.",
-  "ru": "dürfen — оценка прошлого: это не должно было случиться.",
-  "tr": "dürfen — geçmişe dair bir değerlendirme: bu olmamalıydı.",
-  "at": [
-   "9d7a8445"
   ]
  },
  {
@@ -3391,27 +1942,11 @@
   ]
  },
  {
-  "en": "es hätte + passieren + dürfen — modal verb stays in the infinitive",
-  "ru": "es hätte + passieren + dürfen — модальный глагол в инфинитиве",
-  "tr": "es hätte + passieren + dürfen — modal fiil Infinitiv biçiminde kalır",
-  "at": [
-   "329d3811"
-  ]
- },
- {
   "en": "wollte — an earlier intention; in a suitable context, a tentative wish.",
   "ru": "wollte — прошлое намерение; в подходящем контексте — смягчённое желание.",
   "tr": "wollte — geçmişteki bir niyet; uygun bağlamda yumuşatılmış bir istek.",
   "at": [
    "83218d9f",
-   "e0fccae8"
-  ]
- },
- {
-  "en": "will — a current intention to travel next year.",
-  "ru": "will — сейчас есть намерение поехать в следующем году.",
-  "tr": "will — şimdiki niyet: gelecek yıl gitmek.",
-  "at": [
    "e0fccae8"
   ]
  },
@@ -3433,25 +1968,9 @@
   ]
  },
  {
-  "en": "wollen → ich will",
-  "ru": "wollen → ich will",
-  "tr": "wollen → ich will",
-  "at": [
-   "31f35a5c"
-  ]
- },
- {
   "en": "wolltest — an earlier intention; in a suitable context, a tentative wish.",
   "ru": "wolltest — прошлое намерение; в подходящем контексте — смягчённое желание.",
   "tr": "wolltest — geçmişteki bir niyet; uygun bağlamda yumuşatılmış bir istek.",
-  "at": [
-   "64b8cb96"
-  ]
- },
- {
-  "en": "willst — a question about plans for this evening.",
-  "ru": "willst — вопрос о планах на сегодняшний вечер.",
-  "tr": "willst — bu akşam ne yapmak istediğini soruyor.",
   "at": [
    "64b8cb96"
   ]
@@ -3473,22 +1992,6 @@
   ]
  },
  {
-  "en": "wollen → du willst",
-  "ru": "wollen → du willst",
-  "tr": "wollen → du willst",
-  "at": [
-   "dd35a78a"
-  ]
- },
- {
-  "en": "will — he intends to buy a new car.",
-  "ru": "will — он намерен купить новую машину.",
-  "tr": "will — yeni bir araba almaya niyetli.",
-  "at": [
-   "83218d9f"
-  ]
- },
- {
   "en": "He wants to buy a new car.",
   "ru": "Он хочет купить новую машину.",
   "tr": "Yeni bir araba almak istiyor.",
@@ -3500,14 +2003,6 @@
   "en": "wolltet — an earlier intention; in a suitable context, a tentative wish.",
   "ru": "wolltet — прошлое намерение; в подходящем контексте — смягчённое желание.",
   "tr": "wolltet — geçmişteki bir niyet; uygun bağlamda yumuşatılmış bir istek.",
-  "at": [
-   "5fcfe8c2"
-  ]
- },
- {
-  "en": "wollt — a question about wanting to come along.",
-  "ru": "wollt — вопрос о желании пойти вместе.",
-  "tr": "wollt — birlikte gelmek isteyip istemediğinizi soruyor.",
   "at": [
    "5fcfe8c2"
   ]
@@ -3529,28 +2024,12 @@
   ]
  },
  {
-  "en": "wollen → ihr wollt",
-  "ru": "wollen → ihr wollt",
-  "tr": "wollen → ihr wollt",
-  "at": [
-   "c179052e"
-  ]
- },
- {
   "en": "wollen — a directly expressed current intention.",
   "ru": "wollen — прямо выраженное намерение сейчас.",
   "tr": "wollen — şimdiki niyet, doğrudan söylenmiş.",
   "at": [
    "3f71a1f0",
    "e5ae6287",
-   "f839e464"
-  ]
- },
- {
-  "en": "wollten — there was an earlier plan to travel at the weekend.",
-  "ru": "wollten — раньше планировали поездку на выходных.",
-  "tr": "wollten — daha önce hafta sonu için bir gezi planlanmıştı.",
-  "at": [
    "f839e464"
   ]
  },
@@ -3572,27 +2051,11 @@
   ]
  },
  {
-  "en": "wollen → wollte → wir wollten",
-  "ru": "wollen → wollte → wir wollten",
-  "tr": "wollen → wollte → wir wollten",
-  "at": [
-   "1a7e89b0"
-  ]
- },
- {
   "en": "will — a directly expressed current intention.",
   "ru": "will — прямо выраженное намерение сейчас.",
   "tr": "will — şimdiki niyet, doğrudan söylenmiş.",
   "at": [
    "364b4391",
-   "bd3ccc91"
-  ]
- },
- {
-  "en": "wollte — he intended to solve the problem himself.",
-  "ru": "wollte — он хотел решить проблему самостоятельно.",
-  "tr": "wollte — sorunu kendi başına çözmek istiyordu.",
-  "at": [
    "bd3ccc91"
   ]
  },
@@ -3614,14 +2077,6 @@
   ]
  },
  {
-  "en": "wolltest — a question about an earlier intention to resign.",
-  "ru": "wolltest — вопрос о прошлом намерении уволиться.",
-  "tr": "wolltest — daha önce işten ayrılmak isteyip istemediğini soruyor.",
-  "at": [
-   "d5793326"
-  ]
- },
- {
   "en": "willst — intention now; wolltest here — intention in the past.",
   "ru": "willst — намерение сейчас; wolltest здесь — намерение в прошлом.",
   "tr": "willst — şimdiki niyet; wolltest burada — geçmişteki niyet.",
@@ -3635,23 +2090,6 @@
   "tr": "Gerçekten işten ayrılmak mı istedin?",
   "at": [
    "2bd489ee"
-  ]
- },
- {
-  "en": "wollen → wollte → du wolltest",
-  "ru": "wollen → wollte → du wolltest",
-  "tr": "wollen → wollte → du wolltest",
-  "at": [
-   "83a3b8ba",
-   "9b3b6327"
-  ]
- },
- {
-  "en": "wollte — there was an intention to call just before this moment.",
-  "ru": "wollte — намерение позвонить возникло перед этим моментом.",
-  "tr": "wollte — arama niyeti bu andan hemen önce vardı.",
-  "at": [
-   "6bbcdbed"
   ]
  },
  {
@@ -3671,23 +2109,6 @@
   ]
  },
  {
-  "en": "wollen → wollte → ich wollte",
-  "ru": "wollen → wollte → ich wollte",
-  "tr": "wollen → wollte → ich wollte",
-  "at": [
-   "cba53685",
-   "d20502b9"
-  ]
- },
- {
-  "en": "wollten — the children wanted to keep playing outside.",
-  "ru": "wollten — дети хотели продолжить играть на улице.",
-  "tr": "wollten — çocuklar dışarıda oynamaya devam etmek istiyordu.",
-  "at": [
-   "e5ae6287"
-  ]
- },
- {
   "en": "The children wanted to keep playing outside.",
   "ru": "Дети хотели ещё поиграть на улице.",
   "tr": "Çocuklar biraz daha dışarıda oynamak istiyordu.",
@@ -3696,27 +2117,11 @@
   ]
  },
  {
-  "en": "wollen → wollte → sie wollten",
-  "ru": "wollen → wollte → sie wollten",
-  "tr": "wollen → wollte → sie wollten",
-  "at": [
-   "e12670cb"
-  ]
- },
- {
   "en": "wollt — a directly expressed current intention.",
   "ru": "wollt — прямо выраженное намерение сейчас.",
   "tr": "wollt — şimdiki niyet, doğrudan söylenmiş.",
   "at": [
    "4a5e5fb5",
-   "99ada99b"
-  ]
- },
- {
-  "en": "wolltet — a reminder of an earlier wish to come along.",
-  "ru": "wolltet — напоминание о прежнем желании пойти вместе.",
-  "tr": "wolltet — birlikte gelme konusundaki önceki isteği hatırlatıyor.",
-  "at": [
    "99ada99b"
   ]
  },
@@ -3737,23 +2142,6 @@
   ]
  },
  {
-  "en": "wollen → wollte → ihr wolltet",
-  "ru": "wollen → wollte → ihr wolltet",
-  "tr": "wollen → wollte → ihr wolltet",
-  "at": [
-   "0e87f9a1",
-   "ac17b637"
-  ]
- },
- {
-  "en": "wollte — a tentative way to introduce a question now.",
-  "ru": "wollte — мягкое вступление к вопросу сейчас.",
-  "tr": "wollte — şimdi sorulacak soruya yumuşak bir giriş.",
-  "at": [
-   "364b4391"
-  ]
- },
- {
   "en": "will — expresses a current wish directly; wollte softens the question but can also mean an earlier wish.",
   "ru": "will — текущее желание выражено прямо; wollte смягчает вопрос, но может означать и прошлое желание.",
   "tr": "will — şimdiki istek doğrudan söyleniyor; wollte soruyu yumuşatır, ama geçmişteki bir isteği de anlatabilir.",
@@ -3767,14 +2155,6 @@
   "tr": "Sana bir şey sormak istiyordum.",
   "at": [
    "d662eef5"
-  ]
- },
- {
-  "en": "wolltest — a tentative question about wanting to add something.",
-  "ru": "wolltest — мягкий вопрос о желании что-то добавить.",
-  "tr": "wolltest — bir şey eklemek isteyip istemediğine dair yumuşak bir soru.",
-  "at": [
-   "bd29cf6b"
   ]
  },
  {
@@ -3794,14 +2174,6 @@
   ]
  },
  {
-  "en": "wollten — a tentative question whether you'd like to order anything else.",
-  "ru": "wollten — мягкое предложение заказать ещё что-нибудь.",
-  "tr": "wollten — başka bir şey sipariş etmek isteyip istemediğinize dair yumuşak bir soru.",
-  "at": [
-   "3f71a1f0"
-  ]
- },
- {
   "en": "wollen — expresses a current wish directly; wollten softens the question but can also mean an earlier wish.",
   "ru": "wollen — текущее желание выражено прямо; wollten смягчает вопрос, но может означать и прошлое желание.",
   "tr": "wollen — şimdiki istek doğrudan söyleniyor; wollten soruyu yumuşatır, ama geçmişteki bir isteği de anlatabilir.",
@@ -3815,22 +2187,6 @@
   "tr": "Başka bir şey sipariş etmek istiyor muydunuz?",
   "at": [
    "ca236ad0"
-  ]
- },
- {
-  "en": "wollen → wollte → Sie wollten",
-  "ru": "wollen → wollte → Sie wollten",
-  "tr": "wollen → wollte → Sie wollten",
-  "at": [
-   "648c1c44"
-  ]
- },
- {
-  "en": "wolltet — a tentative question whether you have more questions.",
-  "ru": "wolltet — мягкий вопрос, есть ли ещё вопросы.",
-  "tr": "wolltet — başka sorunuz olup olmadığına dair yumuşak bir soru.",
-  "at": [
-   "4a5e5fb5"
   ]
  },
  {
@@ -3867,14 +2223,6 @@
   ]
  },
  {
-  "en": "mag — fish is not liked now.",
-  "ru": "mag — рыба сейчас не нравится.",
-  "tr": "mag — şu an balıktan hoşlanmıyorum.",
-  "at": [
-   "fd38dab1"
-  ]
- },
- {
   "en": "mochte — liking in the past; mag — liking now.",
   "ru": "mochte — нравилось раньше; mag — нравится сейчас.",
   "tr": "mochte — eskiden hoşlanmak; mag — şimdi hoşlanmak.",
@@ -3892,25 +2240,9 @@
   ]
  },
  {
-  "en": "mögen → ich mag",
-  "ru": "mögen → ich mag",
-  "tr": "mögen → ich mag",
-  "at": [
-   "1cd972a5"
-  ]
- },
- {
   "en": "mochtest — a preference in the past.",
   "ru": "mochtest — предпочтение в прошлом.",
   "tr": "mochtest — geçmişteki tercih.",
-  "at": [
-   "4a1fc9bc"
-  ]
- },
- {
-  "en": "magst — a question about liking cats now.",
-  "ru": "magst — вопрос о нынешней симпатии к кошкам.",
-  "tr": "magst — kedileri şimdi sevip sevmediğini soruyor.",
   "at": [
    "4a1fc9bc"
   ]
@@ -3929,22 +2261,6 @@
   "tr": "Kedileri sever misin?",
   "at": [
    "4c3f3cb4"
-  ]
- },
- {
-  "en": "mögen → du magst",
-  "ru": "mögen → du magst",
-  "tr": "mögen → du magst",
-  "at": [
-   "3ebc8f08"
-  ]
- },
- {
-  "en": "mag — the sister likes jazz.",
-  "ru": "mag — сестре нравится джаз.",
-  "tr": "mag — kız kardeşim cazı sever.",
-  "at": [
-   "b01c62db"
   ]
  },
  {
@@ -3972,14 +2288,6 @@
   ]
  },
  {
-  "en": "mögt — a question about liking spicy food now.",
-  "ru": "mögt — вопрос о нынешнем вкусе к острой еде.",
-  "tr": "mögt — acılı yemeği şimdi sevip sevmediğinizi soruyor.",
-  "at": [
-   "a98e1c50"
-  ]
- },
- {
   "en": "mochtet — liking in the past; mögt — liking now.",
   "ru": "mochtet — нравилось раньше; mögt — нравится сейчас.",
   "tr": "mochtet — eskiden hoşlanmak; mögt — şimdi hoşlanmak.",
@@ -3993,22 +2301,6 @@
   "tr": "Acılı yemek sever misiniz?",
   "at": [
    "37019b30"
-  ]
- },
- {
-  "en": "mögen → ihr mögt",
-  "ru": "mögen → ihr mögt",
-  "tr": "mögen → ihr mögt",
-  "at": [
-   "2fb599a4"
-  ]
- },
- {
-  "en": "mochte — spinach was not liked in childhood.",
-  "ru": "mochte — в детстве шпинат не нравился.",
-  "tr": "mochte — çocukken ıspanak sevmezdim.",
-  "at": [
-   "bb2921cc"
   ]
  },
  {
@@ -4030,14 +2322,6 @@
   ]
  },
  {
-  "en": "mögen → mochte → ich mochte",
-  "ru": "mögen → mochte → ich mochte",
-  "tr": "mögen → mochte → ich mochte",
-  "at": [
-   "e91556b8"
-  ]
- },
- {
   "en": "mag — a preference now.",
   "ru": "mag — предпочтение сейчас.",
   "tr": "mag — şimdiki tercih.",
@@ -4047,35 +2331,11 @@
   ]
  },
  {
-  "en": "mochte — he liked classical music.",
-  "ru": "mochte — ему нравилась классическая музыка.",
-  "tr": "mochte — klasik müziği severdi.",
-  "at": [
-   "7b9ecf5b"
-  ]
- },
- {
   "en": "He liked classical music.",
   "ru": "Он любил классическую музыку.",
   "tr": "Klasik müziği severdi.",
   "at": [
    "30e0a007"
-  ]
- },
- {
-  "en": "mögen → mochte → er mochte",
-  "ru": "mögen → mochte → er mochte",
-  "tr": "mögen → mochte → er mochte",
-  "at": [
-   "3167c1f7"
-  ]
- },
- {
-  "en": "mochtest — a question about liking chocolate in childhood.",
-  "ru": "mochtest — вопрос о любви к шоколаду в детстве.",
-  "tr": "mochtest — çocukken çikolatayı sevip sevmediğini soruyor.",
-  "at": [
-   "d513f385"
   ]
  },
  {
@@ -4095,35 +2355,11 @@
   ]
  },
  {
-  "en": "mögen → mochte → du mochtest",
-  "ru": "mögen → mochte → du mochtest",
-  "tr": "mögen → mochte → du mochtest",
-  "at": [
-   "c1947151"
-  ]
- },
- {
-  "en": "mochte — she liked the new colleague straight away.",
-  "ru": "mochte — новый коллега сразу ей понравился.",
-  "tr": "mochte — yeni iş arkadaşını hemen sevdi.",
-  "at": [
-   "e4b8f40a"
-  ]
- },
- {
   "en": "The boss liked the new colleague straight away.",
   "ru": "Начальнице новый коллега сразу понравился.",
   "tr": "Şef, yeni iş arkadaşını hemen sevdi.",
   "at": [
    "e0746b5a"
-  ]
- },
- {
-  "en": "mögen → mochte → die Chefin mochte",
-  "ru": "mögen → mochte → die Chefin mochte",
-  "tr": "mögen → mochte → die Chefin mochte",
-  "at": [
-   "e2cd6076"
   ]
  },
  {
@@ -4159,22 +2395,6 @@
   ]
  },
  {
-  "en": "mögen → mochte → ihr mochtet",
-  "ru": "mögen → mochte → ihr mochtet",
-  "tr": "mögen → mochte → ihr mochtet",
-  "at": [
-   "ffac6769"
-  ]
- },
- {
-  "en": "möchte — a polite request for a coffee.",
-  "ru": "möchte — вежливый заказ кофе.",
-  "tr": "möchte — kibar bir kahve siparişi.",
-  "at": [
-   "02feb917"
-  ]
- },
- {
   "en": "will — expresses the wish more directly; möchte — polite and tentative.",
   "ru": "will — то же желание выражено прямее; möchte — вежливо и мягко.",
   "tr": "will — aynı istek daha doğrudan; möchte — kibar ve yumuşak.",
@@ -4193,26 +2413,9 @@
   ]
  },
  {
-  "en": "mochte → möchte → ich möchte",
-  "ru": "mochte → möchte → ich möchte",
-  "tr": "mochte → möchte → ich möchte",
-  "at": [
-   "2aa50bad",
-   "543c57bb"
-  ]
- },
- {
   "en": "mögen — also polite, but less common; heard mainly in southern Germany and Austria.",
   "ru": "mögen — тоже вежливо, но реже; так говорят скорее на юге Германии (например, в Баварии) и в Австрии.",
   "tr": "mögen — bu da kibar, ama daha seyrek; daha çok Güney Almanya'da (örneğin Bavyera'da) ve Avusturya'da kullanılır.",
-  "at": [
-   "3f9cbd15"
-  ]
- },
- {
-  "en": "möchten — a polite offer of something to drink.",
-  "ru": "möchten — вежливое предложение что-нибудь выпить.",
-  "tr": "möchten — içecek bir şey için kibar bir öneri.",
   "at": [
    "3f9cbd15"
   ]
@@ -4236,22 +2439,6 @@
   ]
  },
  {
-  "en": "mochte → möchte → Sie möchten",
-  "ru": "mochte → möchte → Sie möchten",
-  "tr": "mochte → möchte → Sie möchten",
-  "at": [
-   "1641bf01"
-  ]
- },
- {
-  "en": "möchtet — a polite question about the choice of drink.",
-  "ru": "möchtet — вежливый вопрос о выборе напитка.",
-  "tr": "möchtet — içecek seçimi hakkında kibar bir soru.",
-  "at": [
-   "ab7d0580"
-  ]
- },
- {
   "en": "wollt — expresses the wish more directly; möchtet — polite and tentative.",
   "ru": "wollt — то же желание выражено прямее; möchtet — вежливо и мягко.",
   "tr": "wollt — aynı istek daha doğrudan; möchtet — kibar ve yumuşak.",
@@ -4268,25 +2455,9 @@
   ]
  },
  {
-  "en": "mochte → möchte → ihr möchtet",
-  "ru": "mochte → möchte → ihr möchtet",
-  "tr": "mochte → möchte → ihr möchtet",
-  "at": [
-   "c6270b34"
-  ]
- },
- {
   "en": "magst — also polite, but less common; heard mainly in southern Germany and Austria.",
   "ru": "magst — тоже вежливо, но реже; так говорят скорее на юге Германии (например, в Баварии) и в Австрии.",
   "tr": "magst — bu da kibar, ama daha seyrek; daha çok Güney Almanya'da (örneğin Bavyera'da) ve Avusturya'da kullanılır.",
-  "at": [
-   "16769ffd"
-  ]
- },
- {
-  "en": "möchtest — a polite invitation to eat together.",
-  "ru": "möchtest — вежливое приглашение поесть вместе.",
-  "tr": "möchtest — birlikte yemek yemeye kibar bir davet.",
   "at": [
    "16769ffd"
   ]
@@ -4308,43 +2479,11 @@
   ]
  },
  {
-  "en": "mochte → möchte → du möchtest",
-  "ru": "mochte → möchte → du möchtest",
-  "tr": "mochte → möchte → du möchtest",
-  "at": [
-   "76146e29"
-  ]
- },
- {
-  "en": "möchten — a polite request to reserve a table.",
-  "ru": "möchten — вежливая просьба забронировать столик.",
-  "tr": "möchten — masa ayırtmak için kibar bir rica.",
-  "at": [
-   "6e9e5baf"
-  ]
- },
- {
   "en": "We'd like to reserve a table for two.",
   "ru": "Мы хотели бы забронировать столик на двоих.",
   "tr": "İki kişilik bir masa ayırtmak isteriz.",
   "at": [
    "a6c4aa43"
-  ]
- },
- {
-  "en": "mochte → möchte → wir möchten",
-  "ru": "mochte → möchte → wir möchten",
-  "tr": "mochte → möchte → wir möchten",
-  "at": [
-   "644e7d93"
-  ]
- },
- {
-  "en": "möchte — a tentative wish for an appointment on Monday.",
-  "ru": "möchte — мягко выраженное желание записаться на понедельник.",
-  "tr": "möchte — pazartesi için randevu isteği, yumuşatılmış.",
-  "at": [
-   "c54cbfb5"
   ]
  },
  {
@@ -4356,22 +2495,6 @@
   ]
  },
  {
-  "en": "mochte → möchte → er möchte",
-  "ru": "mochte → möchte → er möchte",
-  "tr": "mochte → möchte → er möchte",
-  "at": [
-   "61fc59a1"
-  ]
- },
- {
-  "en": "möchte — a tentative wish to learn more.",
-  "ru": "möchte — мягко выраженное желание узнать больше.",
-  "tr": "möchte — daha fazlasını öğrenme isteği, yumuşatılmış.",
-  "at": [
-   "b09a1539"
-  ]
- },
- {
   "en": "I'd like to know more about it.",
   "ru": "Я хотела бы узнать об этом больше.",
   "tr": "Bu konuda daha fazla bilgi almak isterim.",
@@ -4380,27 +2503,11 @@
   ]
  },
  {
-  "en": "möchten — the children would like some ice cream.",
-  "ru": "möchten — дети хотят мороженого (вежливое «хотят»).",
-  "tr": "möchten — çocuklar dondurma istiyor (kibar “istemek”).",
-  "at": [
-   "ce494eea"
-  ]
- },
- {
   "en": "The children would like an ice cream.",
   "ru": "Дети хотели бы мороженого.",
   "tr": "Çocuklar dondurma istiyor.",
   "at": [
    "815f3d3a"
-  ]
- },
- {
-  "en": "mochte → möchte → sie möchten",
-  "ru": "mochte → möchte → sie möchten",
-  "tr": "mochte → möchte → sie möchten",
-  "at": [
-   "b7282a56"
   ]
  }
 ]
