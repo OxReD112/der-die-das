@@ -16,7 +16,7 @@ document.getElementById("aboutText").textContent = getTranslation(START_ABOUT, "
 /* ===== RULE CARD LABELS (in the user's language, like the rule texts) ===== */
 const CARD_UI = {
   en: { headsUp: "Heads up:" },
-  ru: { headsUp: "Обратите внимание:" }
+  ru: { headsUp: "Обрати внимание:" }
 };
 
 /* ===== STATE ===== */
