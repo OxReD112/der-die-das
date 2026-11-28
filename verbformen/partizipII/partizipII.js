@@ -524,8 +524,8 @@ const WEAK_RULES = [
 ];
 const STRONG_RULE = { id: "strong", en: "ending -en, the vowel often changes", ru: "окончание -en, гласная часто меняется", ex: "finden → gefunden · schreiben → geschrieben · fahren → gefahren",
   note: { en: "among irregular verbs, all are strong except the mixed and the special ones", ru: "среди неправильных глаголов все, кроме смешанных и особых, — сильные" } };
-// werden is strong (e → o); its one special point: worden in the passive (Alena 05.11)
-const WERDEN = { from: "werden", to: "geworden", note: { en: "in the passive — worden: Das Haus ist gebaut worden.", ru: "в пассиве — worden: Das Haus ist gebaut worden." } };
+// werden is strong (e → o); its one special point: worden in Passiv (Alena 05.11)
+const WERDEN = { from: "werden", to: "geworden", note: { en: "in Passiv — worden: Das Haus ist gebaut worden.", ru: "в Passiv — worden: Das Haus ist gebaut worden." } };
 const CONSONANT_RULES = [
   { id: "consonant", en: "the vowel becomes short — the consonant doubles", ru: "гласная становится краткой — согласная удваивается", ex: "streiten → gestritten · nehmen → genommen · schließen → geschlossen",
     note: { en: "and the other way round: bitten → gebeten", ru: "и наоборот: bitten → gebeten" },

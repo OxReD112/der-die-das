@@ -370,7 +370,7 @@ window.VV_JOBS = {
   become: { de: "Veränderung", en: "become", ru: "становиться" },
   future: { de: "Futur", en: "future", ru: "будущее" },
   guess: { de: "Vermutung", en: "a guess", ru: "предположение" },
-  passive: { de: "Passiv", en: "passive", ru: "пассив" },
+  passive: { de: "Passiv", en: "Passiv", ru: "Passiv" },
   wuerde: { de: "würde", en: "would", ru: "бы" },
   leave: { de: "zurücklassen", en: "leave something", ru: "оставить" },
   haveDone: { de: "machen lassen", en: "have someone do it", ru: "поручить сделать" },
@@ -398,7 +398,7 @@ window.VV_JOBS = {
 window.VV_FORM_MEANINGS = {
   Präsens: { en: "present tense", ru: "настоящее время" },
   Präteritum: { en: "past", ru: "прошлое" },
-  "Partizip II": { en: "for Perfekt and passive", ru: "для Perfekt и пассива" },
+  "Partizip II": { en: "for Perfekt and Passiv", ru: "для Perfekt и Passiv" },
   "Konjunktiv II": { en: "would", ru: "бы" },
   Infinitiv: { en: "basic form", ru: "начальная форма" },
   Imperativ: { en: "request, command", ru: "просьба, приказ" }
@@ -438,7 +438,7 @@ window.VV_FORMS = {
 window.VV_USE_PAIRS = {
   "geworden|worden": {
     geworden: { en: "became", ru: "стал(а)" },
-    worden: { en: "passive", ru: "пассив" }
+    worden: { en: "Passiv", ru: "Passiv" }
   },
   // no rows here: three lines with the rule (only in the Perfekt sentences — in Präsens „lassen“ is just a person form)
   "gelassen|lassen": {
@@ -518,7 +518,7 @@ window.VV_USE_PAIRS = {
     {
       verb: "werden", only: ["passive"], forms: ["Präteritum", "Partizip II"], skip: ["geworden"],
       lines: [
-        { en: "Past tense, passive:", ru: "Прошлое в пассиве:" },
+        { en: "Passiv in the past:", ru: "Passiv в прошлом:" },
         { en: "speaking: sein + Partizip II + *worden* (Perfekt)", ru: "в разговоре: sein + Partizip II + *worden* (Perfekt)" },
         { en: "writing: *wurde* + Partizip II (Präteritum)", ru: "в тексте: *wurde* + Partizip II (Präteritum)" }
       ]

@@ -43,7 +43,7 @@ window.VV_TABLE = {
     ],
     p2: [
       ["geworden", { en: "became", ru: "стал(а)" }],
-      ["worden", { en: "Passiv", ru: "пассив" }]
+      ["worden", { en: "Passiv", ru: "Passiv" }]
     ],
     meanings: [
       {
@@ -82,7 +82,7 @@ window.VV_TABLE = {
         }
       },
       {
-        tag: { en: "Passiv", ru: "пассив" },
+        tag: { en: "Passiv", ru: "Passiv" },
         job: "passive",
         lit: { cols: [0, 1], p2: [1] },
         blocks: [["werden", "verb"], ["Partizip II", "part"]],
