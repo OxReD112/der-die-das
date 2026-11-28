@@ -1690,9 +1690,9 @@
   ]
  },
  {
-  "en": "Stressed -in is not the female -in ending. Remember: der Termin.",
-  "ru": "-in с ударением — не женское окончание -in. Запомните: der Termin.",
-  "pl": "Akcentowane -in to nie żeńska końcówka -in. Zapamiętaj: der Termin.",
+  "en": "Termin is not a woman, so the -in rule doesn't apply. Remember: der Termin.",
+  "ru": "Termin — не женщина, поэтому правило -in здесь не работает. Запомни: der Termin.",
+  "pl": "Termin to nie kobieta, więc reguła -in tu nie działa. Zapamiętaj: der Termin.",
   "at": [
    "8db5c37c"
   ]
@@ -2379,7 +2379,7 @@
  },
  {
   "en": "Ends in -er but is not made from a verb, so the \"-er → der\" rule does not apply. Remember: die Nummer.",
-  "ru": "Оканчивается на -er, но не от глагола, поэтому правило «-er → der» здесь не работает. Запомните: die Nummer.",
+  "ru": "Оканчивается на -er, но не от глагола, поэтому правило «-er → der» здесь не работает. Запомни: die Nummer.",
   "pl": "Kończy się na -er, ale nie pochodzi od czasownika, więc reguła „-er → der” tu nie działa. Zapamiętaj: die Nummer.",
   "at": [
    "1961c709"
@@ -3008,7 +3008,7 @@
  },
  {
   "en": "Memorise these three.",
-  "ru": "запомните эти три.",
+  "ru": "запомни эти три.",
   "pl": "zapamiętaj te trzy.",
   "at": [
    "0f75e9b5",
@@ -3026,7 +3026,7 @@
  },
  {
   "en": "-um is no hint here, as in Raum, Traum. Remember: der Baum.",
-  "ru": "-um здесь не подсказка, как в Raum, Traum. Запомните: der Baum.",
+  "ru": "-um здесь не подсказка, как в Raum, Traum. Запомни: der Baum.",
   "pl": "-um nie jest tu wskazówką, podobnie jak w Raum, Traum. Zapamiętaj: der Baum.",
   "at": [
    "64174aaa"
@@ -3098,7 +3098,7 @@
  },
  {
   "en": "Memorise der Moment (point in time). Das Moment = \"factor\" exists too, but is rare.",
-  "ru": "запомните der Moment (мгновение). Есть и das Moment — «фактор», редкое.",
+  "ru": "запомни der Moment (мгновение). Есть и das Moment — «фактор», редкое.",
   "pl": "zapamiętaj der Moment (chwila). Istnieje też das Moment — „czynnik”, ale to rzadkie słowo.",
   "at": [
    "8e886c32"
@@ -3130,7 +3130,7 @@
  },
  {
   "en": "Memorise die Firma, die Oma, die Mama.",
-  "ru": "запомните die Firma, die Oma, die Mama.",
+  "ru": "запомни die Firma, die Oma, die Mama.",
   "pl": "zapamiętaj die Firma, die Oma, die Mama.",
   "at": [
    "ed5d96c3"
@@ -3162,7 +3162,7 @@
  },
  {
   "en": "Memorise der Flur (hallway). Die Flur = \"open fields\" exists too, but is rare.",
-  "ru": "запомните der Flur (коридор). Есть и die Flur — «угодья», редкое.",
+  "ru": "запомни der Flur (коридор). Есть и die Flur — «угодья», редкое.",
   "pl": "zapamiętaj der Flur (korytarz). Istnieje też die Flur — „pola, łąki”, ale to rzadkie słowo.",
   "at": [
    "fa3c57cf"
@@ -3194,7 +3194,7 @@
  },
  {
   "en": "Memorise die Erlaubnis, die Kenntnis.",
-  "ru": "запомните die Erlaubnis, die Kenntnis.",
+  "ru": "запомни die Erlaubnis, die Kenntnis.",
   "pl": "zapamiętaj die Erlaubnis, die Kenntnis.",
   "at": [
    "4b67964b"
@@ -3230,18 +3230,6 @@
    "243cc58a",
    "c5cbfe70",
    "f59f152e"
-  ]
- },
- {
-  "en": "Always. Stressed -in is a different ending: der Termin.",
-  "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
-  "pl": "zawsze. Ale akcentowane -in to inna końcówka: der Termin.",
-  "at": [
-   "0768a165",
-   "62298f1d",
-   "76e3a0fb",
-   "79618e9b",
-   "97f1c0a9"
   ]
  },
  {

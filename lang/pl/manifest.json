@@ -2,7 +2,7 @@
  "lang": "pl",
  "name": "Polski",
  "format_version": 1,
- "version": "698a324787cc",
+ "version": "79608156553c",
  "source_commit": "cb3b6449b2b1c4ba35cd3c7f4e438d956b21943e",
  "exercise_files": {
   "partikeln__sentences": {
@@ -23,7 +23,7 @@
    ],
    "de": "поле word той же записи",
    "pairs": 415,
-   "done": 415
+   "done": 414
   },
   "modalverben__special_verbs": {
    "source": "deutsch-home/verbformen/modalverben/special_verbs.js",
@@ -171,7 +171,7 @@
   },
   "exercises/artikel__words.json": {
    "items": 415,
-   "done": 415
+   "done": 414
   },
   "exercises/modalverben__special_verbs.json": {
    "items": 292,

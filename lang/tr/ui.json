@@ -5,11 +5,6 @@
   "tr": "Almanca artikellerin ardındaki düzenleri fark etmene yardım eder: bunlar sayesinde yeni bir kelimenin artikelini de sıklıkla tahmin edebilirsin."
  },
  {
-  "en": "Heads up:",
-  "ru": "Обратите внимание:",
-  "tr": "Dikkat:"
- },
- {
   "en": "English",
   "ru": "Русский",
   "tr": "Türkçe"
@@ -1783,5 +1778,10 @@
   "en": "Open iPhone Settings",
   "ru": "Открыть настройки iPhone",
   "tr": "iPhone ayarlarını aç"
+ },
+ {
+  "en": "Heads up:",
+  "ru": "Обрати внимание:",
+  "tr": "Dikkat:"
  }
 ]
