@@ -362,7 +362,14 @@
         return fit(meaningParts(text).slice(0, meaningParts(brief(candidate, 'en', inline)).length).join('; ')).text; }
       if (!byNumber(candidate, language)) return '';
       const order = meaningParts(brief(candidate, 'en', inline)).map(m => m.trim()), en = meaningParts(candidate.translation.en).map(m => m.trim());
-      const mine = meaningParts(candidate.translation[language]).map(m => m.trim()), at = order.map(m => en.indexOf(m));
+      // (28.11.2026) The number of a shown meaning: the meaning of the card with the same text; the display may have cut it (an
+      // external reading — a light record — is shown without its brackets, compact): then both sides are compared in the same
+      // form, through the same function of the display. More than one meaning of the card answers a shown one after that (they
+      // differ by a bracket only) — no guessing: no number, the English card with the mark.
+      const shownAs = m => withAll(() => compact(m)), cut = en.map(shownAs);
+      const numberOf = m => { const exact = en.indexOf(m); if (exact >= 0) return exact;
+        const same = cut.reduce((found, value, i) => value === m ? [...found, i] : found, []); return same.length === 1 ? same[0] : -1; };
+      const mine = meaningParts(candidate.translation[language]).map(m => m.trim()), at = order.map(numberOf);
       if (!order.length || at.some(i => i < 0)) return '';
       const text = at.map(i => mine[i]).join('; ');
       // (lassen + infinitive keeps every meaning visible, as its English card — no fit)
