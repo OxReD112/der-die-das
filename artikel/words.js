@@ -4065,17 +4065,17 @@ window.WORDS = [
     "ruleType": "category",
     "ruleLabel": "MALE BEING IN -E",
     "ruleName": {
-      "ru": "СУЩЕСТВО МУЖСКОГО ПОЛА НА -E",
-      "en": "MALE BEING IN -E"
+      "ru": "МУЖЧИНА НА -E",
+      "en": "MAN IN -E"
     },
     "explanation": {
-      "ru": "Слова на -e обычно die, но человек или животное мужского пола — der. Пол важнее окончания.",
-      "en": "Nouns in -e are usually die, but a male person or animal is der. Sex beats the ending."
+      "ru": "Слова на -e обычно die, но мужчина — der. Пол важнее окончания.",
+      "en": "Nouns in -e are usually die, but a man is der. Sex beats the ending."
     },
     "examples": [
       "der Junge",
       "der Kollege",
-      "der Löwe"
+      "der Kunde"
     ],
     "reliability": {
       "ru": "всегда.",
@@ -4083,26 +4083,26 @@ window.WORDS = [
     }
   },
   {
-    "word": "Hase",
+    "word": "Neffe",
     "article": "der",
     "translation": {
-      "ru": "заяц",
-      "en": "hare"
+      "ru": "племянник",
+      "en": "nephew"
     },
     "ruleType": "category",
     "ruleLabel": "MALE BEING IN -E",
     "ruleName": {
-      "ru": "СУЩЕСТВО МУЖСКОГО ПОЛА НА -E",
-      "en": "MALE BEING IN -E"
+      "ru": "МУЖЧИНА НА -E",
+      "en": "MAN IN -E"
     },
     "explanation": {
-      "ru": "Слова на -e обычно die, но человек или животное мужского пола — der. Пол важнее окончания.",
-      "en": "Nouns in -e are usually die, but a male person or animal is der. Sex beats the ending."
+      "ru": "Слова на -e обычно die, но мужчина — der. Пол важнее окончания.",
+      "en": "Nouns in -e are usually die, but a man is der. Sex beats the ending."
     },
     "examples": [
       "der Junge",
       "der Kollege",
-      "der Löwe"
+      "der Kunde"
     ],
     "reliability": {
       "ru": "всегда.",
