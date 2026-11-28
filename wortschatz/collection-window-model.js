@@ -480,9 +480,9 @@
     collectionName: T.collectionName(),
     include: base => L("Include ", "Включить ") + (base || L("word", "слово")),
     wordFallback: L("Word", "Слово"),
-    placementLabel: L("Add New Words", "Куда добавить новые слова"),
-    placements: [{ value: "end", text: L("At the End of the List", "В конец списка") }, { value: "next", text: L("As the Next New Words", "Следующими новыми словами") }],
-    placementHint: L("Next new words: before the words you haven't started. Your current reviews stay unchanged.", "Следующими новыми — перед словами, которые ты ещё не начинал. Текущие повторения не меняются."),
+    placementLabel: L("When to Learn These Words", "Когда учить эти слова"),
+    placements: [{ value: "next", text: L("Right Away", "Сразу") }, { value: "end", text: L("Later, at the End of the List", "Потом, в конце списка") }],
+    placementHint: L("Right away: they come with your next new words (+ 5). Your current reviews stay unchanged.", "Сразу — слова придут со следующими новыми словами (+ 5). Текущие повторения не меняются."),
     confirm: n => (own() ? L("Add ", "Добавить ") : L("Create Collection with ", "Создать коллекцию: ")) + wordsTitle(n),
     discard: L("Discard This Batch", "Отказаться от этих слов"),
     discardTitle: L("Discard these words?", "Отказаться от этих слов?"),
@@ -511,7 +511,7 @@
       if (!prepared.cards.length) return { error: L("These words are already in your collection.", "Эти слова уже есть в коллекции.") };
       const result = own() ? C.add(items, { placement: request.placement }) : C.create(request.name.trim() || MY_WORDS(), items);
       if (!result.added) return { error: L("No words were added.", "Слова не добавлены.") };
-      const notice = L("{0} words added", "Добавлено: {1}", result.added, wordsLabel(result.added)) + (request.placement === "next" ? L(" as the next new words", " — следующими новыми") : "") + "." + (result.duplicates ? L(" {0} already in your collection.", " Уже были в коллекции: {0}.", result.duplicates) : "");
+      const notice = L("{0} {0|word|words} added", "Добавлено: {1}", result.added, wordsLabel(result.added)) + "." + (result.duplicates ? L(" Already in your collection: {0}.", " Уже в коллекции: {0}.", result.duplicates) : "");
       const added = new Set(result.ids || C.cards().map(word => word.id));
       return { ok: true, result, words: selection.map(({ row }) => row.card || {}), notice, scrollTo: C.cards().findIndex(word => added.has(word.id)) };
     } catch (e) {
@@ -520,8 +520,8 @@
   }
   function readingDone(result, words, unavailable) {
     const notes = [];
-    if (result.duplicates) notes.push(L("{0} already in your collection.", "{0} {0|слово уже было|слова уже были|слов уже были} в коллекции.", result.duplicates));
-    if (unavailable) notes.push(L("{0} without learning cards stay in Meine Wörter.", "{0} {0|слово без карточки осталось|слова без карточек остались|слов без карточек остались} в Meine Wörter.", unavailable));
+    if (result.duplicates) notes.push(L("{0} {0|word was|words were} already in your collection.", "{0} {0|слово уже было|слова уже были|слов уже были} в коллекции.", result.duplicates));
+    if (unavailable) notes.push(L("{0} {0|word without a learning card stays|words without learning cards stay} in Meine Wörter.", "{0} {0|слово без карточки осталось|слова без карточек остались|слов без карточек остались} в Meine Wörter.", unavailable));
     return {
       view: "readingDone",
       title: result.added === 1 ? "1 Wort" : result.added + " Wörter",
