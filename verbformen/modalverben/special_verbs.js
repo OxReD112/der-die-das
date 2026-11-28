@@ -746,7 +746,7 @@ window.SPECIAL_VERB_EXERCISES = [
     meaningContrast: {"ru": "könnte — лишь возможное предположение; dürfte здесь означает «скорее всего».", "en": "könnte — only a possibility; dürfte here means “likely”."},
     sentence: "Er ___ schon zu Hause sein.",
     answer: "dürfte",
-    translation: {"ru": "Он, наверное, уже дома.", "en": "He's probably already at home."},
+    translation: {"ru": "Он, скорее всего, уже дома.", "en": "He's probably already at home."},
     grammarPerson: "er"
   },
   {
@@ -758,7 +758,7 @@ window.SPECIAL_VERB_EXERCISES = [
     meaningContrast: {"ru": "könntet — лишь возможное предположение; dürftet здесь означает «скорее всего».", "en": "könntet — only a possibility; dürftet here means “likely”."},
     sentence: "Ihr ___ nach der langen Reise müde sein.",
     answer: "dürftet",
-    translation: {"ru": "После долгой поездки вы, наверное, устали.", "en": "You're probably tired after the long journey."},
+    translation: {"ru": "После долгой поездки вы, скорее всего, устали.", "en": "You're probably tired after the long journey."},
     grammarPerson: "ihr"
   },
   {
