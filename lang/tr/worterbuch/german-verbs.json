@@ -6567,11 +6567,14 @@
   "example_tr": "Öğretmen öğrencileri çalışmalarından dolayı övüyor.",
   "complements": [
    {
+    "note_tr": "birini, bir şeyi övmek"
+   },
+   {
     "note_tr": "birini bir şeyden dolayı övmek"
    }
   ],
-  "_src": "dda17fdd",
-  "_src_reader": "c4441f8e"
+  "_src": "206b4a9c",
+  "_src_reader": "b2bf1819"
  },
  "verb-590": {
   "translation_tr": "değmek; kendini amorti etmek",

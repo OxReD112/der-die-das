@@ -3852,5 +3852,16 @@
   ],
   "_src": "e1263cb4",
   "_src_reader": "e1263cb4"
+ },
+ "light-0466": {
+  "translation_tr": "(konuş.) yetmek, yeterli olmak; (konuş.) (bir şeye) uzanmak",
+  "complements": [
+   {
+    "meaning_tr": "(konuş.) (bir şeye) uzanmak",
+    "note_tr": "bir şeye uzanmak: Er langte nach seiner Tasse."
+   }
+  ],
+  "_src": "0f2a313c",
+  "_src_reader": "0f2a313c"
  }
 }
