@@ -5586,8 +5586,8 @@ window.WORDS = [
       "die Ärztin"
     ],
     "reliability": {
-      "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
-      "en": "Always. Stressed -in is a different ending: der Termin."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -5613,8 +5613,8 @@ window.WORDS = [
       "die Ärztin"
     ],
     "reliability": {
-      "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
-      "en": "Always. Stressed -in is a different ending: der Termin."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -5640,8 +5640,8 @@ window.WORDS = [
       "die Ärztin"
     ],
     "reliability": {
-      "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
-      "en": "Always. Stressed -in is a different ending: der Termin."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -5667,8 +5667,8 @@ window.WORDS = [
       "die Ärztin"
     ],
     "reliability": {
-      "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
-      "en": "Always. Stressed -in is a different ending: der Termin."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
@@ -5694,8 +5694,8 @@ window.WORDS = [
       "die Ärztin"
     ],
     "reliability": {
-      "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
-      "en": "Always. Stressed -in is a different ending: der Termin."
+      "ru": "всегда.",
+      "en": "Always."
     }
   },
   {
