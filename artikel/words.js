@@ -2296,8 +2296,8 @@ window.WORDS = [
       "en": "NO RELIABLE RULE"
     },
     "explanation": {
-      "ru": "-in с ударением — не женское окончание -in. Запомните: der Termin.",
-      "en": "Stressed -in is not the female -in ending. Remember: der Termin."
+      "ru": "Termin — не женщина, поэтому правило -in здесь не работает. Запомни: der Termin.",
+      "en": "Termin is not a woman, so the -in rule doesn't apply. Remember: der Termin."
     },
     "examples": [],
     "reliability": {
@@ -4046,7 +4046,7 @@ window.WORDS = [
       "en": "NO RELIABLE RULE"
     },
     "explanation": {
-      "ru": "Оканчивается на -er, но не от глагола, поэтому правило «-er → der» здесь не работает. Запомните: die Nummer.",
+      "ru": "Оканчивается на -er, но не от глагола, поэтому правило «-er → der» здесь не работает. Запомни: die Nummer.",
       "en": "Ends in -er but is not made from a verb, so the \"-er → der\" rule does not apply. Remember: die Nummer."
     },
     "examples": [],
@@ -5293,7 +5293,7 @@ window.WORDS = [
       "die Milch"
     ],
     "reliability": {
-      "ru": "запомните эти три.",
+      "ru": "запомни эти три.",
       "en": "Memorise these three."
     }
   },
@@ -5311,7 +5311,7 @@ window.WORDS = [
       "en": "NO RELIABLE RULE"
     },
     "explanation": {
-      "ru": "-um здесь не подсказка, как в Raum, Traum. Запомните: der Baum.",
+      "ru": "-um здесь не подсказка, как в Raum, Traum. Запомни: der Baum.",
       "en": "-um is no hint here, as in Raum, Traum. Remember: der Baum."
     },
     "examples": [],
@@ -5424,7 +5424,7 @@ window.WORDS = [
       "die Milch"
     ],
     "reliability": {
-      "ru": "запомните эти три.",
+      "ru": "запомни эти три.",
       "en": "Memorise these three."
     }
   },
@@ -5451,7 +5451,7 @@ window.WORDS = [
       "die Milch"
     ],
     "reliability": {
-      "ru": "запомните эти три.",
+      "ru": "запомни эти три.",
       "en": "Memorise these three."
     }
   },
@@ -5478,7 +5478,7 @@ window.WORDS = [
       "das Argument"
     ],
     "reliability": {
-      "ru": "запомните der Moment (мгновение). Есть и das Moment — «фактор», редкое.",
+      "ru": "запомни der Moment (мгновение). Есть и das Moment — «фактор», редкое.",
       "en": "Memorise der Moment (point in time). Das Moment = \"factor\" exists too, but is rare."
     }
   },
@@ -5505,7 +5505,7 @@ window.WORDS = [
       "das Klima"
     ],
     "reliability": {
-      "ru": "запомните die Firma, die Oma, die Mama.",
+      "ru": "запомни die Firma, die Oma, die Mama.",
       "en": "Memorise die Firma, die Oma, die Mama."
     }
   },
@@ -5532,7 +5532,7 @@ window.WORDS = [
       "die Natur"
     ],
     "reliability": {
-      "ru": "запомните der Flur (коридор). Есть и die Flur — «угодья», редкое.",
+      "ru": "запомни der Flur (коридор). Есть и die Flur — «угодья», редкое.",
       "en": "Memorise der Flur (hallway). Die Flur = \"open fields\" exists too, but is rare."
     }
   },
@@ -5559,7 +5559,7 @@ window.WORDS = [
       "das Zeugnis"
     ],
     "reliability": {
-      "ru": "запомните die Erlaubnis, die Kenntnis.",
+      "ru": "запомни die Erlaubnis, die Kenntnis.",
       "en": "Memorise die Erlaubnis, die Kenntnis."
     }
   },
