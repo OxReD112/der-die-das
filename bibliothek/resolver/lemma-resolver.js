@@ -20301,9 +20301,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const object = tokens[p+1];
         if (!object || !indices.includes(p+1)) return null;
         // Strict variant (a wrong hint is worse than none).
-        // (a) A prepositional phrase opening a main clause before its verb is mostly
-        // an adverbial (Nach der Mahlzeit fragte der Gast, Über ein Weilchen sprach).
-        if (p < v && clauseInitial(clause.sentence,tokens[p].index)) return null;
+        // (a group opening a main clause before its verb takes the same checks as one after it — Über das Geschenk freute sie sich)
         // (b) The object is a determiner, a pronoun or a noun, not a bare modifier
         // phrase of manner (sprach sie mit zornigem Blick).
         const objectWord = norm(object[0]);
@@ -20506,6 +20504,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return expressionAt.get(p); };
       const holds = new Map();
       for (const l of links) holds.set(l, !!pairCase(l) && (!!l.expression || !(await inExpression(l.p))));
+      // (the pair after the verb goes first: a group opening a main clause before its verb holds only when no other group of the part does —
+      // Zu meiner Überraschung sprach er über das Buch: über; Über das Geschenk freute sie sich: über)
+      const fronted = l => l.p < l.v && clauseInitial(clause.sentence, tokens[l.p].index);
+      if (links.some(l => holds.get(l) && !fronted(l))) for (const l of links) if (fronted(l)) holds.set(l, false);
+      // (a von-group opening the clause before sein + a participle with the pair is also the agent of the passive — Von seinen Eltern war er
+      // getrennt: the window stays, by form both; Von der Reise hat er erzählt keeps its pair)
+      const seinParticiple = l => (verbAnalyses.get(norm(tokens[l.v][0])) || []).some(a => a.kind === 'participle') &&
+        tokens.slice(l.p + 1, l.v).some(t => SEIN_FINITE_WORD.test(norm(t[0])));
+      for (const l of links) if (fronted(l) && prepositionAt(l.p) === 'von' && seinParticiple(l)) holds.set(l, false);
       let chosen;
       // (with the pairs of our records a verb has more of them — fragen nach / um, handeln mit beside es handelt sich
       // um —: only the tapped word's pairs that hold count among its own (um … zu fragen: um is no object of fragen um); a pair that
@@ -20531,7 +20538,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         !links.some(o => !mine.includes(o) && o.v === selected)) chosen = [...mine].sort((x,y) => x.p - y.p);
       else return;
       const caseOf = chosen.map(pairCase);
-      if (caseOf.some(c => !c)) return;
+      if (caseOf.some(c => !c) || chosen.some(l => fronted(l) && !holds.get(l))) return;
       const {v,p,verbBase,rows} = chosen[0];
       // (an expression comes before the noun's pair — Zugang zum Beispiel über …)
       // (also the verb's pair — a preposition of an expression is not lit as a pair: Er freut sich auf Englisch; the window
