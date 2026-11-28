@@ -46,7 +46,7 @@ window.PHRASES = [
       "en": "“to get the cow off the ice”"
     },
     "meaning": {
-      "ru": "Вытащить ситуацию из неприятного положения, решить проблему (≈ «разрулить ситуацию»).",
+      "ru": "Спасти положение, решить проблему (≈ «разрулить ситуацию»).",
       "en": "To get out of a tricky situation, to solve the problem."
     },
     "example": "Wir müssen jetzt schnell eine Lösung finden und die Kuh vom Eis holen."
@@ -72,8 +72,8 @@ window.PHRASES = [
       "en": "“to step into the little pot of fat”"
     },
     "meaning": {
-      "ru": "Ляпнуть или сделать что-то неловкое, попасть в неудобную ситуацию (≈ «сесть в лужу», «попасть впросак»).",
-      "en": "To say or do something embarrassing by accident (≈ “to put your foot in it”)."
+      "ru": "Нечаянно ляпнуть или сделать что-то бестактное (≈ «попасть впросак»).",
+      "en": "To say or do something tactless by accident (≈ “to put your foot in it”)."
     },
     "example": "Ich wollte nur nett sein und bin direkt ins Fettnäpfchen getreten."
   },

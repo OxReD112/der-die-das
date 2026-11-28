@@ -681,7 +681,7 @@ window.VERBEN_MIT_PRAEPOSITIONEN = [
     verb: "es handelt sich",
     preposition: "um",
     case: "Akkusativ",
-    meaning: { ru: "речь идёт о (книжнее, чем es geht um)", en: "it's a matter of, it concerns" },
+    meaning: { ru: "речь идёт о (книжнее, чем es geht um)", en: "it's a matter of, it concerns (more formal than es geht um)" },
     example: "Es handelt sich um einen Fehler.",
     exampleTranslation: { ru: "Речь идёт об ошибке.", en: "It's a mistake." }
   },
