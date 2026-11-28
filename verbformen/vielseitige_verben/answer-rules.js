@@ -20,8 +20,7 @@
               after a right answer only the note «also fits» for an accepted other word (kriegen / erhalten)
        also:  text | null        that note on its own
        explanation: { source: "tip" | "table", card }  the construction card (the sentence's own tip first, else the
-                                                        table's card for this verb + job: blocks, means, ex …)
-                  | { source: "rule", text }          the sentence's own rule line }
+                                                        table's card for this verb + job: blocks, means, ex …) }
      VVAnswerRules.norm, lookupForm(typed), neededLabel(item), formBase(label), withMeaning(base), meaningFor(item),
        hint(item, typed) */
 (function (root) {
@@ -140,7 +139,7 @@
       kind: { name, meaning: kindMeaning ? pick(kindMeaning) : null },
       hint: ok ? (also ? { main: { lines: [also] }, past: null } : null) : hint(item, typed),
       also,
-      explanation: card ? { source: item.tip ? "tip" : "table", card } : { source: "rule", text: pick(item.rule) }
+      explanation: { source: item.tip ? "tip" : "table", card }
     };
   }
 

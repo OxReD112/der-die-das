@@ -288,9 +288,8 @@ function checkAnswer() {
   // the form name + what it means: „Konjunktiv II (бы)“ (the meaning not in capitals)
   $("formKind").innerHTML =
     esc(a.kind.name) + (a.kind.meaning ? ` <span class="form-meaning">(${esc(a.kind.meaning)})</span>` : "");
-  // the explanation = the construction card (the sentence's own tip first, else the table's card) or the rule line
-  if (a.explanation.card) $("explanation").innerHTML = recipeHtml(a.explanation.card, false, false); // no example, no small extra line: those are for the table
-  else $("explanation").textContent = a.explanation.text;
+  // the explanation = the construction card (the sentence's own tip first, else the table's card)
+  $("explanation").innerHTML = recipeHtml(a.explanation.card, false, false); // no example, no small extra line: those are for the table
   const hint = hintHtml(a.hint); // after a right answer only the «also fits» note (kriegen / erhalten)
   $("hint").innerHTML = hint;
   $("hint").classList.toggle("hidden", !hint);
