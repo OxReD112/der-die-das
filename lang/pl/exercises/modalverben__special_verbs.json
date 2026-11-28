@@ -1427,16 +1427,16 @@
  },
  {
   "en": "He's probably already at home.",
-  "ru": "Он, наверное, уже дома.",
-  "pl": "Pewnie jest już w domu.",
+  "ru": "Он, скорее всего, уже дома.",
+  "pl": "Najprawdopodobniej jest już w domu.",
   "at": [
    "71d66eba"
   ]
  },
  {
   "en": "You're probably tired after the long journey.",
-  "ru": "После долгой поездки вы, наверное, устали.",
-  "pl": "Po długiej podróży pewnie jesteście zmęczeni.",
+  "ru": "После долгой поездки вы, скорее всего, устали.",
+  "pl": "Po długiej podróży najprawdopodobniej jesteście zmęczeni.",
   "at": [
    "86e933e0"
   ]

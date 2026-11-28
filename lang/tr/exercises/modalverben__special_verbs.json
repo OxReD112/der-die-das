@@ -1410,7 +1410,7 @@
  },
  {
   "en": "He's probably already at home.",
-  "ru": "Он, наверное, уже дома.",
+  "ru": "Он, скорее всего, уже дома.",
   "tr": "Büyük ihtimalle çoktan evdedir.",
   "at": [
    "71d66eba"
@@ -1426,7 +1426,7 @@
  },
  {
   "en": "You're probably tired after the long journey.",
-  "ru": "После долгой поездки вы, наверное, устали.",
+  "ru": "После долгой поездки вы, скорее всего, устали.",
   "tr": "Uzun yolculuktan sonra büyük ihtimalle yorgunsunuzdur.",
   "at": [
    "86e933e0"
