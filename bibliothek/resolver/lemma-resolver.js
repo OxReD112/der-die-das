@@ -14558,6 +14558,117 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const rest = i+1 < tokens.length ? tokenGap(sentence,tokens,i,i+1) : sentence.slice(tokens[i].index+tokens[i][0].length);
       return !/^\s*\p{N}/u.test(rest) && partBreakBefore(sentence,tokens,i+1,PART_STOP_RIGHT_AFTER);
     }
+    // A series of participles with one auxiliary (advisor 28.11): participles of one part joined by a comma or by the joining words of the
+    // conjunction cards — the coordinating cards (und, oder, aber, doch) and the word between A and B of an «A … B» card (sondern, noch,
+    // als auch, sowie, beziehungsweise / bzw. …) — share the auxiliary before the first of them or after the last (wurde geschrieben,
+    // unterschrieben und abgeschickt; hat nicht geschlafen, sondern gearbeitet; dass das Haus gebaut und eröffnet wurde). What the series
+    // shares is the auxiliary, not an answer: each participle reads as it stands alone with it (participleSeriesAlone). Between the joining
+    // word and its participle only adverbs and abbreviations (aber nicht gehört, und gleich wieder gegangen, d. h. gelesen); a word with a
+    // finite verb, a noun or a pronoun there is no series (und ist gegangen, und das Fenster geschlossen). The series ends its part (or
+    // its auxiliaries do: … eröffnet wurde, … unterschrieben werden); the first participle stands in the part of the auxiliary — not after
+    // a comma or a part opener (, wie erwartet, gewählt; , kaum angekommen, geschlafen).
+    let seriesJoinersCache = null;
+    // The joining words of the cards as word lists (["und"], ["als","auch"], …).
+    function seriesJoiners() {
+      if (seriesJoinersCache) return seriesJoinersCache;
+      const out = new Map();
+      for (const e of entries) {
+        if (e?.type !== "Konjunktion") continue;
+        if (conjunctionKind(e) === "coordinating") out.set(norm(e.word), [norm(e.word)]);
+        for (const line of String(e.word_order_pattern || "").split(/\n|\s\/\s/u))
+          for (const m of line.matchAll(/(?<=^|[\s,])(?:A|B)\b([^AB]*?)\b(?=(?:B|C)\b)/gu)) {
+            const words = m[1].replace(/,/gu," ").trim().split(/\s+/u).filter(Boolean).map(norm);
+            if (words.length) out.set(words.join(" "), words);
+          }
+      }
+      return seriesJoinersCache = [...out.values()];
+    }
+    // Is token i the joining word w (its own spelling or a search form of its card: bzw. — beziehungsweise)?
+    const joinerWordAt = (tokens, i, w) => !!tokens[i] && /^\p{Ll}/u.test(tokens[i][0]) &&
+      (norm(tokens[i][0]) === w || (forms.get(norm(tokens[i][0])) || []).some(e => e.type === "Konjunktion" && norm(e.word) === w));
+    // Does a joining word of the cards end at token i (als auch)?
+    const seriesJoinerEndsAt = (tokens, i) => seriesJoiners().some(j => i+1 >= j.length && j.every((w,k) => joinerWordAt(tokens,i+1-j.length+k,w)));
+    // The text between tokens a and a + 1 read for the series: "" / " " (an abbreviation's point is no mark), "," or another mark.
+    const seriesGap = (sentence, tokens, a) => a+1 < tokens.length ? partGapText(sentence,tokens,a,a+1).trim() : ".";
+    // Is token i a word between the joining word and its participle (not the end of a joining word): a lowercase card that is an adverb
+    // (also among its parts of speech: wenig, gut) or an abbreviation (its point after it)?
+    function seriesInnerWord(sentence, tokens, i) {
+      const w = norm(tokens[i][0]);
+      if (!/^\p{Ll}/u.test(tokens[i][0]) || finiteVerbToken(tokens[i]) || participleLikeWord(tokens[i][0]) || isQuestionWord(w) || RELATIVE_WORDS.has(w) ||
+        subordinatorOpensAt(sentence,tokens,i) || seriesJoinerEndsAt(tokens,i)) return false;
+      const abbreviation = i+1 < tokens.length && /\./u.test(tokenGap(sentence,tokens,i,i+1)) && seriesGap(sentence,tokens,i) === "";
+      return abbreviation || (forms.get(w) || []).some(e => e.type === "Adverb" || Array.isArray(e.parts_of_speech) && e.parts_of_speech.includes("Adverb"));
+    }
+    // The first token of the member that ends with the participle at e (its adverbs before it, up to a joining word).
+    function seriesMemberStart(sentence, tokens, e) {
+      let s = e;
+      while (s > 0 && seriesGap(sentence,tokens,s-1) === "" && seriesInnerWord(sentence,tokens,s-1)) s--;
+      return s;
+    }
+    // A participle of the series at token i (lowercase, a participle of an own verb or of its shape)?
+    const seriesParticiple = (tokens, i) => !!tokens[i] && participleLikeWord(tokens[i][0]);
+    // The participle of the member before the member that starts at s, -1 when none: a comma, a joining word (a comma before it too).
+    function seriesMemberBefore(sentence, tokens, s) {
+      for (const j of seriesJoiners()) {
+        const a = s - j.length;
+        if (a < 1 || !j.every((w,k) => joinerWordAt(tokens,a+k,w)) || j.some((w,k) => seriesGap(sentence,tokens,a+k) !== "")) continue;
+        return /^,?$/u.test(seriesGap(sentence,tokens,a-1)) && seriesParticiple(tokens,a-1) ? a-1 : -1;
+      }
+      return s > 0 && seriesGap(sentence,tokens,s-1) === "," && seriesParticiple(tokens,s-1) ? s-1 : -1;
+    }
+    // The participle of the member after the participle at e, -1 when none.
+    function seriesMemberAfter(sentence, tokens, e) {
+      if (e+1 >= tokens.length) return -1;
+      const gap = seriesGap(sentence,tokens,e);
+      if (!/^,?$/u.test(gap)) return -1;
+      let k = e+1;
+      const j = seriesJoiners().find(j => j.every((w,n) => joinerWordAt(tokens,k+n,w)) && j.every((w,n) => seriesGap(sentence,tokens,k+n) === ""));
+      if (j) k += j.length; else if (gap !== ",") return -1;
+      while (k < tokens.length && !seriesParticiple(tokens,k) && seriesInnerWord(sentence,tokens,k) && seriesGap(sentence,tokens,k) === "") k++;
+      return seriesParticiple(tokens,k) ? k : -1;
+    }
+    // Is token i a form of haben / sein / werden?
+    const auxiliaryAt = (tokens, i) => verbRowsAt(tokens,i).some(r => ["haben","sein","werden"].includes(r.base));
+    // The series of the participle at token p: the token indices of its participles in order, or null (no series of two).
+    function participleSeriesAt(sentence, tokens, p) {
+      if (!seriesParticiple(tokens,p)) return null;
+      const members = [p];
+      for (let s = seriesMemberStart(sentence,tokens,p), b; (b = seriesMemberBefore(sentence,tokens,s)) >= 0; s = seriesMemberStart(sentence,tokens,b)) members.unshift(b);
+      for (let e = p, n; (n = seriesMemberAfter(sentence,tokens,e)) >= 0; e = n) members.push(n);
+      if (members.length < 2) return null;
+      // the first participle in the part of the auxiliary: no comma or part opener before it
+      const first = seriesMemberStart(sentence,tokens,members[0]), last = members[members.length-1];
+      if (first < 1 || seriesGap(sentence,tokens,first-1) !== "" || opensSubordinatePartAt(sentence,tokens,first-1)) return null;
+      // the auxiliary before the first participle in its part, or right after the last one (verb last) — then the part ends
+      let after = last;
+      while (after+1 < tokens.length && seriesGap(sentence,tokens,after) === "" && auxiliaryAt(tokens,after+1)) after++;
+      if (!partStopsRightAfter(sentence,tokens,after)) return null;
+      let before = false;
+      for (let k = first-1; k >= 0 && !before; k--) { before = auxiliaryAt(tokens,k); if (partBreakBefore(sentence,tokens,k,COORDINATED_MEMBER)) break; }
+      return before || after > last ? members : null;
+    }
+    // The sentence in which the tapped participle of a series stands alone with the auxiliary: the other members (a participle with its
+    // adverbs: gut begründet und aufgehoben → ist aufgehoben) and their joining words blanked (offsets kept), or null when the tap is no
+    // participle of a series. The auxiliary and a dative object stay shared (Das Haus hat ihm gehört und gefallen).
+    function participleSeriesAlone(word, context) {
+      const sentence = String(context?.sentence || "");
+      if (!Number.isInteger(context?.tokenOffset) || !/^\p{Ll}/u.test(String(word || "")) || !/[,\s]/u.test(sentence)) return null;
+      const tokens = sharedTokens(sentence,'participleSeriesAlone'), p = clickedTokenIndex(tokens,context.tokenOffset,word);
+      const members = p < 0 ? null : participleSeriesAt(sentence,tokens,p);
+      if (!members) return null;
+      const end = i => tokens[i].index + tokens[i][0].length, at = members.indexOf(p), last = members[members.length-1];
+      const blank = (text, a, b) => text.slice(0,a) + text.slice(a,b).replace(/[^\s]/gu," ") + text.slice(b);
+      let text = blank(sentence,end(p),end(last));
+      if (at > 0) {
+        const first = seriesMemberStart(sentence,tokens,members[0]);
+        // (an accusative reflexive pronoun with the first participle: by form a shared sich is not told from its own — sich gewaschen und
+        // angezogen, sich gesetzt und gelacht —, so for the later participles the series decides nothing: the answer of main; advisor 28.11)
+        for (let k = first-1; k >= 0 && !partBreakBefore(sentence,tokens,k+1,COORDINATED_MEMBER); k--)
+          if (ACCUSATIVE_REFLEXIVE_WORD.test(norm(tokens[k][0]))) return null;
+        text = blank(text,tokens[first].index,tokens[seriesMemberStart(sentence,tokens,p)].index);
+      }
+      return text;
+    }
     // The verb analyses of a lower-case spelling, also with ß written ss; a Swiss ss spelling with no analyses of its own is read
     // with ß as a second try (heisst — heißt; wissen, müssen have their own).
     function verbRowsOf(spelling) {
@@ -25374,6 +25485,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     }
     // One tap through the pipeline (see the area header): the resolution the popup shows.
     function resolveText(word, context) {
+      // a participle of a series reads as it stands alone with the auxiliary (participleSeriesAlone)
+      const alone=context?.seriesAlone?null:participleSeriesAlone(word,context);
+      if(alone)return resolveText(word,{...context,sentence:alone,seriesAlone:true});
       sourceActivation++;clearPartialSources();
       const sentence=String(context?.sentence || '');
       warmSentence(sentence,word);
