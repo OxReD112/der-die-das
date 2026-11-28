@@ -9908,7 +9908,10 @@
     "infinitive": "stehen",
     "translation_ru": "стоять; быть написанным",
     "translation_en": "to stand; to be (written)",
-    "auxiliary": "haben",
+    "auxiliary": [
+      "haben",
+      "sein"
+    ],
     "usage_note_ru": "Konjunktiv II также: stünde. На юге Германии, в Австрии и Швейцарии Perfekt с sein: ist gestanden.",
     "usage_note_en": "Konjunktiv II also: stünde. In southern Germany, Austria and Switzerland the perfect takes sein: ist gestanden.",
     "example_de": "Die Vase steht auf dem Regal.",
@@ -27618,7 +27621,10 @@
     "infinitive": "frieren",
     "translation_ru": "мёрзнуть; замерзать",
     "translation_en": "to be cold; to freeze",
-    "auxiliary": "haben",
+    "auxiliary": [
+      "haben",
+      "sein"
+    ],
     "usage_note_ru": "Es friert — подмораживает. Замёрзнуть (о воде) — Perfekt с sein: Der See ist gefroren.",
     "usage_note_en": "Es friert — it's freezing. To freeze over (of water) takes sein: Der See ist gefroren.",
     "example_de": "Ich friere, mach bitte das Fenster zu.",
@@ -30213,6 +30219,13 @@
     "perfect_form": "haben gelobt",
     "forms": null,
     "complements": [
+      {
+        "pattern": "Akkusativ",
+        "note_ru": "хвалить кого-либо, что-либо",
+        "note_en": "to praise someone or something",
+        "source": "Duden (loben 1): jemanden, sein Tun, Verhalten o. Ä. mit anerkennenden Worten … positiv beurteilen — jemanden, jemandes Leistung loben",
+        "source_kind": "duden"
+      },
       {
         "pattern": "für + Akkusativ",
         "note_ru": "хвалить за что-либо",

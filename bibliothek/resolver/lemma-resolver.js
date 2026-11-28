@@ -1064,6 +1064,7 @@ function apostropheText(text) {
     {id:'noun-after-determiner',stage:'initial',kind:'preference',group:'grammar'},
     {id:'zu-infinitive-separability',stage:'initial',kind:'preference',group:'grammar'},
     {id:'infinitive-in-modal-group',stage:'initial',kind:'preference',group:'grammar'},
+    {id:'shared-participle',stage:'initial',kind:'preference',group:'grammar'},
     {id:'participle-with-accusative-object',stage:'initial',kind:'preference',group:'grammar'},
     {id:'participle-with-dative-complement',stage:'initial',kind:'preference',group:'grammar'},
     {id:'auxiliary-and-participle',stage:'initial',kind:'preference',group:'grammar'},
@@ -5767,6 +5768,8 @@ function apostropheText(text) {
     // Prepare the noun facts after der / die / das around the tapped verb for the grammar rows (async stage).
     async function grammarNounFacts(word, context, candidates) {
       if (!context || !Number.isInteger(context.tokenOffset) || !candidates.some(c => canonicalPos(c.pos) === "Verb")) return;
+      // (the time words for participleObject and shared-participle: an accusative of time is no object)
+      await loadNounClasses();
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'grammarRank'), index = clickedTokenIndex(tokens,context.tokenOffset,word);
       if (index < 0) return;
       // exactly what finite-verb-with-noun-subject reads: the part around the verb (grammarClauseBounds) and, after und, the first group before
@@ -5795,8 +5798,10 @@ function apostropheText(text) {
     // Prepare the external participle facts of the tapped word for the row participle-adjective (async stage).
     async function grammarParticipleFacts(word, candidates) {
       const key = norm(word);
-      if (participleVerbFacts.has(key) || !candidates.some(c => c.source === "main" && canonicalPos(c.pos) === "Adjektiv" && norm(c.lemma) === key) ||
-          !candidates.some(c => c.source !== "main" && canonicalPos(c.pos) === "Verb")) return;
+      // (also for the row shared-participle: our verb card whose participle this is meets an external verb reading — gedacht: gedenken)
+      const ownSpelling = candidates.some(c => c.source === "main" && (canonicalPos(c.pos) === "Adjektiv" && norm(c.lemma) === key ||
+        canonicalPos(c.pos) === "Verb" && norm(String(c.item?.perfect_form || "").split(/\s+/u).pop()) === key));
+      if (participleVerbFacts.has(key) || !ownSpelling || !candidates.some(c => c.source !== "main" && canonicalPos(c.pos) === "Verb")) return;
       let facts;
       try { facts = await lexicalLookup(word,'participleFacts'); } catch (_) { return; }
       const lemmas = await externalParticipleLemmas(word,facts,'participleFacts');
@@ -16446,7 +16451,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const nounFacts = i => tokens[i] ? clauseNounFacts.get(clauseNounKey(sentence,tokens[i])) : undefined;
       return {word,sentence,tokens,index,start,end,matches,nounFacts,candidates,inflections,unchanged,verbs,nouns,finite,
         candidateFinite,choose,startsUtterance,nounCapitalisation,adjectives,adverbs,clauseVerbs,clauseIndices,adjective,
-        adjectiveAdverbPair,participles,otherFinite,verbReadings};
+        adjectiveAdverbPair,participles,auxiliaryVerbs,otherFinite,verbReadings};
     }
     const grammarProducers = {
       // attributive-agreement: an attributive word agrees with its noun group (nominalRank) — der alte Mann: alt the adjective; no noun group
@@ -17141,6 +17146,39 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
         return verbs.length === 1 || new Set(verbs.map(c => `${norm(c.lemma)}:${c.source}`)).size === 1 && verbs.length === 1 ? f.choose(verbs,"passive-participle") : undefined;
       },
+      // shared-participle (advisor 28.11): one Partizip II of two verbs (gedacht — denken / gedenken, gehört — hören / gehören, gestanden —
+      // stehen / gestehen). Each verb is excluded when the part contradicts its data (the finite auxiliary is not its auxiliary), supported
+      // when its government stands in the part (sharedParticipleSupport), else neutral. One verb not excluded → it; else one supported
+      // among them → it; else a window. A verb only the English dictionary knows (no record of ours, so no government) takes part only
+      // when it is the one left or when ours is excluded. With sich in the part the reflexive rows decide (Das habe ich mir gedacht).
+      'shared-participle'(f) {
+        if (!f.auxiliaryVerbs.length) return undefined;
+        const key = norm(f.word), external = participleVerbFacts.get(key);
+        const own = f.verbs.filter(c => c.source === "main" && c.item && norm(String(c.item.perfect_form || "").split(/\s+/u).pop()) === key);
+        // (one verb in two spellings — abschießen / abschiessen — is no pair)
+        const base = c => norm(c.lemma).replace(/^sich\s+/u,"").replace(/ß/gu,"ss");
+        const others = external ? f.verbs.filter(c => c.source !== "main" && external.has(norm(c.lemma).replace(/^sich\s+/u,"")) && !own.some(o => base(o) === base(c))) : [];
+        const verbs = [...own,...others];
+        if (new Set(verbs.map(base)).size < 2 || own.some(c => /^sich\s/u.test(norm(c.lemma)))) return undefined;
+        const clause = f.clauseIndices.map(i => norm(f.tokens[i][0]));
+        if (clause.some(w => REFLEXIVE_SUBJECT[w] && clause.includes(REFLEXIVE_SUBJECT[w])) || clause.includes("sich")) return undefined;
+        const used = new Set(f.auxiliaryVerbs.map(e => e.word));
+        const record = c => c.source === "main" ? c.item : lightByWordPos.get(`${base(c)}|verb`) || null;
+        // (our card's auxiliaries together with the English dictionary's for the same lemma — two auxiliaries are written on few cards:
+        // Der See ist gefroren — frieren)
+        const auxiliaries = c => { const a = [c.source === "main" ? c.item.auxiliary : record(c)?.auxiliary,external?.get(base(c))].flat();
+          return a.map(x => norm(String(x || ""))).filter(Boolean); };
+        const notExcluded = verbs.filter(c => { const a = auxiliaries(c); return !a.length || a.some(x => used.has(x)); });
+        const support = sharedParticipleSupport(f);
+        const supported = c => complementFacts(record(c)?.complements || []).some(fact => support(fact));
+        const known = notExcluded.filter(c => record(c) || notExcluded.length === 1);
+        const pick = known.length === 1 ? known : notExcluded.filter(c => record(c) && supported(c));
+        if (pick.length === 1) return f.choose(pick,"shared-participle");
+        // (two supported — the rows below weigh them as before: Er hat dem Mann das Lied angehört — anhören)
+        if (new Set(known.map(base)).size < 2 || pick.length > 1) return undefined;
+        // (blocked: no later row picks our card of the two — the external verb is as good a reading)
+        return {candidates:[...known,...f.candidates.filter(c => !known.includes(c))],preferred:null,evidence:"shared-participle-window",blocked:true};
+      },
       // participle-with-accusative-object: a participle with an accusative object in its part is the participle of a transitive card
       // (hat den Brief geschrieben); a reflexive pronoun of the subject is no object (weil du dich so wohl gehalten hast).
       'participle-with-accusative-object'(f) {
@@ -17504,6 +17542,58 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     }
     // The objects of the tapped participle in its part: {accusative, dative} (a pronoun, a group with a determiner of that case, not after
     // a preposition).
+    // The government a part offers the participle of shared-participle: a function of a complement fact → true when the part has it —
+    // a case group outside a prepositional phrase (Genitiv, Dativ, Akkusativ, also in «Dativ + Akkusativ»), or the preposition of a
+    // pattern with its group or as da(r)- / wo(r)- (an dich, daran). A genitive right after a noun or right before one is an attribute
+    // (die Zukunft der Kinder, des Vaters Haus); an accusative only beside the subject (ich, du, er, wir, or a second nominative group).
+    function sharedParticipleSupport(f) {
+      const {tokens,index,start} = f, object = participleObject(f);
+      const afterPreposition = i => i > start && prepositions.has(norm(tokens[i-1][0]));
+      const noun = i => i > start && /^\p{Lu}/u.test(tokens[i][0]) && !utteranceStartAt(f.sentence,tokens,i);
+      const ihrVerb = f.clauseIndices.some(i => i !== index && f.matches(i).some(e => e.type === "Verb" && f.finite(e,i,"ihr")));
+      // (the time words of noun-classes.json, loaded in the async stage — grammarParticipleFacts)
+      const timeNoun = n => (nounClassSets || EMPTY_NOUN_CLASSES).time.has(norm(tokens[n][0]));
+      const groups = [];
+      for (const i of f.clauseIndices) {
+        if (i === index || afterPreposition(i)) continue;
+        const rows = caseReadings(tokens[i][0]);
+        if (!rows.length || groups.some(g => i <= g.end)) continue;
+        let n = i+1; while (n < index && n-i <= 3 && f.adjective(n)) n++;
+        const withNoun = n < index && n > i && /^\p{Lu}/u.test(tokens[n][0]) && joinedTokens(f.sentence,tokens,n-1,n);
+        // (a determiner before its noun — its noun readings; a word alone — its own readings, or those of a pronoun of the same form: das)
+        // (der / die / das alone — a relative or demonstrative pronoun — counts as a subject or an object, not as a dative: Der Mann, der der
+        // Staat angehört hatte; ihr — a nominative only with a verb of the ihr person)
+        const alone = rows.filter(r => (r.use !== "noun" || /·Pronomen$/u.test(r.family)) && !(/·Pronomen$/u.test(r.family) && ["dative","genitive"].includes(r.case)) &&
+          !(norm(tokens[i][0]) === "ihr" && r.case === "nominative" && !ihrVerb));
+        // (with the noun's facts — its gender, number and cases — only the determiner's readings that agree: der Wachmann is no dative)
+        const facts = withNoun ? f.nounFacts(n) : null;
+        const agrees = r => !facts?.length || facts.some(x => (!x.gender || !r.gender || x.gender === r.gender) &&
+          (!x.number || !r.number || x.number === r.number) && (!x.cases.length || x.cases.includes(r.case)));
+        // (a dative plural noun ends in -n or -s: den Lärm is no dative, den Kindern is)
+        const pluralDative = r => r.case === "dative" && r.number === "plural" && !/[ns]$/u.test(tokens[n][0]);
+        const cases = new Set((withNoun ? rows.filter(r => r.use === "noun" && !pluralDative(r)) : alone).filter(agrees).map(r => r.case));
+        // (an accusative of time is no object: einige Jahre, die ganze Woche)
+        if (withNoun && timeNoun(n)) continue;
+        const end = withNoun ? n : i;
+        if (noun(i-1) || groups.some(g => g.end === i-1 && g.withNoun) || end+1 < index && /^\p{Lu}/u.test(tokens[end+1][0])) cases.delete("genitive");
+        if (cases.size) groups.push({start:i,end,withNoun,cases});
+      }
+      // the subject: the one group that can be a nominative, when no other word is one only (Der Wachmann hatte … gehört — not a dative)
+      const nominativeGroups = groups.filter(g => g.cases.has("nominative"));
+      if (nominativeGroups.length === 1 && !groups.some(g => g !== nominativeGroups[0] && g.cases.size === 1 && g.cases.has("nominative")))
+        nominativeGroups[0].cases = new Set(["nominative"]);
+      const has = c => groups.some(g => g.cases.has(c));
+      const nominatives = nominativeGroups.length;
+      const subjectOnly = groups.some(g => g.cases.size === 1 && g.cases.has("nominative"));
+      const accusative = object.accusative || has("accusative") && (subjectOnly || nominatives >= 2);
+      const dative = object.dative || has("dative"), genitive = has("genitive");
+      // (the preposition of a pattern is no sign here: a circumstance looks the same — zu Hause Musik gehört; a later step)
+      return fact => {
+        if (fact.gov) return false;
+        const t = fact.trimmed;
+        return /\bGenitiv\b/u.test(t) && genitive || /^Dativ$/u.test(t) && dative || /\bAkkusativ\b/u.test(t) && accusative;
+      };
+    }
     function participleObject(f) {
       const {tokens,index,start} = f;
       const prepositions = new Set(["in","an","auf","über","unter","vor","hinter","neben","zwischen","für","durch","gegen","ohne","um","mit","bei","von","zu","aus","nach","seit"]);
@@ -17516,7 +17606,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           while (nounIndex < index && nounIndex-i <= 3 && f.adjective(nounIndex)) nounIndex++;
           // den Kindern / den Autos may be dative plurals; do not use them
           // as evidence for an accusative verb. This clue is deliberately narrow.
-          return nounIndex < index && /^[A-ZÄÖÜ]/u.test(tokens[nounIndex][0]) && !/[ns]$/iu.test(tokens[nounIndex][0]);
+          // (an accusative of time is no object: einen Monat, den ganzen Tag — noun-classes.json)
+          return nounIndex < index && /^[A-ZÄÖÜ]/u.test(tokens[nounIndex][0]) && !/[ns]$/iu.test(tokens[nounIndex][0]) &&
+            !(nounClassSets || EMPTY_NOUN_CLASSES).time.has(norm(tokens[nounIndex][0]));
         })()));
       // (Habt ihr das gehört?, ich hab von ihm gehört, sie hat uns gehört — not gehören: ihr / uns / euch are
       // also nominative / accusative, and a pronoun after a preposition is that preposition's)

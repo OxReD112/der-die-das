@@ -6960,5 +6960,25 @@
     "note_en": "to separate something from something (as a boundary): Ein schmaler Fluss trennt das Dorf vom Wald."
    }
   ]
+ },
+ {
+  "word": "langen",
+  "pos": "verb",
+  "translation_ru": "(разг.) хватать, быть достаточным; (разг.) тянуться (за чем-либо)",
+  "translation_en": "(colloquial) to be enough, to suffice; (colloquial) to reach (for something)",
+  "auxiliary": "haben",
+  "complements": [
+   {
+    "pattern": "nach + Dativ",
+    "source": "DWDS (langen 1d, umgangssprachlich): ⟨nach etw. langen⟩ (толкование — из 1: die Hand nach etw., jmdm. ausstrecken und etw., jmdn. festhalten)",
+    "source_kind": "dwds",
+    "meaning_ru": "(разг.) тянуться (за чем-либо)",
+    "meaning_en": "(colloquial) to reach (for something)",
+    "note_ru": "тянуться за чем-либо: Er langte nach seiner Tasse.",
+    "note_en": "to reach for something: Er langte nach seiner Tasse.",
+    "source_meaning": "Duden (langen 3.2): irgendwohin greifen, fassen — auf den Tisch, in den Korb langen"
+   }
+  ],
+  "id": "light-0466"
  }
 ]
