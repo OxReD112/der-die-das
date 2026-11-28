@@ -672,7 +672,7 @@ const PREP_TIPS = [
     note: { ru: "но verzichten, bestehen auf", en: "but verzichten, bestehen auf" } },
   { group: "often", prep: "an", icon: "thought", head: { ru: "думать, помнить, верить; участвовать в чём-то", en: "thinking, remembering, believing; taking part" }, ex: ["denken an", "teilnehmen an"] },
   { group: "often", prep: "für", case: "Akk", icon: "check", head: { ru: "за что (как «за»)", en: "for what" }, ex: ["danken für", "sich entscheiden für"] },
-  { group: "often", prep: "bei", case: "Dat", icon: "person", head: { ru: "у кого, перед кем", en: "with / to whom" }, ex: ["sich bedanken bei", "helfen bei"] },
+  { group: "often", prep: "bei", case: "Dat", icon: "person", head: { ru: "к кому обращаешься; в\u00a0каком деле", en: "who you turn to; in\u00a0what task" }, ex: ["sich bedanken bei", "helfen bei"] },
   { group: "learn", prep: "von", case: "Dat", icon: "from", head: { ru: "то «от», то «о»", en: "„from“ or „about“" }, ex: ["abhängen von", "erzählen von"] },
   { group: "learn", prep: "zu", case: "Dat", icon: "to", head: { ru: "к; поздравлять с", en: "to; congratulate on" }, ex: ["gehören zu", "gratulieren zu"] },
   { group: "learn", prep: "aus", case: "Dat", icon: "out", head: { ru: "из", en: "of, from" }, ex: ["bestehen aus"] },
