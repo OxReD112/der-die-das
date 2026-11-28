@@ -43,12 +43,12 @@
   {
    "en": "Nom.",
    "ru": "Ном.",
-   "pl": "Nom."
+   "pl": "Nominativ"
   },
   {
    "en": "Acc.",
    "ru": "Акк.",
-   "pl": "Akk."
+   "pl": "Akkusativ"
   },
   {
    "en": "Dative",
@@ -58,7 +58,7 @@
   {
    "en": "Gen.",
    "ru": "Ген.",
-   "pl": "Gen."
+   "pl": "Genitiv"
   },
   {
    "en": "masculine",
