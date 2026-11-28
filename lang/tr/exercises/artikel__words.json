@@ -142,23 +142,6 @@
   ]
  },
  {
-  "en": "Very reliable. Exception: der Sprung (short word, -ung is not an ending here).",
-  "ru": "очень надёжно. Исключение: der Sprung (короткое слово, -ung не окончание).",
-  "tr": "çok güvenilir. İstisna: der Sprung (kısa kelime, burada -ung bir ek değil).",
-  "at": [
-   "1dac289b",
-   "3ae1f1b0",
-   "48083860",
-   "64e8639b",
-   "81af8f7c",
-   "b4108ea8",
-   "deb58db2",
-   "e97b9ace",
-   "eee9c819",
-   "fe765d13"
-  ]
- },
- {
   "en": "flat, apartment",
   "ru": "квартира",
   "tr": "daire",
@@ -230,61 +213,6 @@
    "94c3d809",
    "e6c18c49",
    "f24cbe76"
-  ]
- },
- {
-  "en": "Very reliable, no exceptions.",
-  "ru": "очень надёжно, исключений нет.",
-  "tr": "çok güvenilir, istisnası yok.",
-  "at": [
-   "0358af99",
-   "0a006f5c",
-   "11e1b356",
-   "1a438f5b",
-   "20f7d4fc",
-   "2c426a22",
-   "31e98381",
-   "365bd857",
-   "3ba2b7cd",
-   "3e8d8b60",
-   "3fc33f90",
-   "42a25fe0",
-   "4a1eb6f0",
-   "5169122b",
-   "51fa78d2",
-   "527b8d7f",
-   "53c669b1",
-   "6662836f",
-   "67bd5730",
-   "73e858c5",
-   "752b1782",
-   "76556634",
-   "798680f8",
-   "7b7b36ec",
-   "7ce1e4a5",
-   "81be6cb3",
-   "84c45289",
-   "8fad7598",
-   "93667967",
-   "9802f2c2",
-   "9f8d8351",
-   "a274b218",
-   "b0b6582d",
-   "b15d7f89",
-   "b89b7c26",
-   "b9869569",
-   "bd82cc90",
-   "bfd443a4",
-   "c51b96e8",
-   "ca828498",
-   "d00a97ff",
-   "d39ed9ba",
-   "da2137c1",
-   "de1fa3a5",
-   "eb85b27e",
-   "ebe6719a",
-   "ed32c100",
-   "f0040015"
   ]
  },
  {
@@ -583,22 +511,6 @@
   ]
  },
  {
-  "en": "Reliable. Exception: der Atlantik.",
-  "ru": "надёжно. Исключение: der Atlantik.",
-  "tr": "güvenilir. İstisna: der Atlantik.",
-  "at": [
-   "085a06a6",
-   "15f6ae67",
-   "5d5f1392",
-   "75725e8a",
-   "873be58f",
-   "c31660b5",
-   "c742d44f",
-   "d2f44b3e",
-   "debd5436"
-  ]
- },
- {
   "en": "politics, policy",
   "ru": "политика",
   "tr": "politika, siyaset",
@@ -633,19 +545,6 @@
    "a833a749",
    "beb6082f",
    "edc5f3ac"
-  ]
- },
- {
-  "en": "Very reliable. Exception: das Ei.",
-  "ru": "очень надёжно. Исключение: das Ei.",
-  "tr": "çok güvenilir. İstisna: das Ei.",
-  "at": [
-   "59750dc2",
-   "a39967cd",
-   "bba17ca4",
-   "c76e7062",
-   "d7d5f714",
-   "f26e9cf7"
   ]
  },
  {
@@ -699,23 +598,6 @@
   ]
  },
  {
-  "en": "Very reliable. But -chen that is not a diminutive does not count: der Kuchen.",
-  "ru": "очень надёжно. Но -chen без уменьшения не считается: der Kuchen.",
-  "tr": "çok güvenilir. Ama küçültme olmayan -chen sayılmaz: der Kuchen.",
-  "at": [
-   "049800dc",
-   "16193862",
-   "2b66be08",
-   "8812f415",
-   "91ee49d8",
-   "a47d35a1",
-   "d353afd3",
-   "e1c389f1",
-   "f7101eef",
-   "f9168c5f"
-  ]
- },
- {
   "en": "bread roll",
   "ru": "булочка",
   "tr": "küçük ekmek",
@@ -763,19 +645,6 @@
    "5452f665",
    "5b72723c",
    "c730455a"
-  ]
- },
- {
-  "en": "Reliable. Exception: der Moment.",
-  "ru": "надёжно. Исключение: der Moment.",
-  "tr": "güvenilir. İstisna: der Moment.",
-  "at": [
-   "33b4fe47",
-   "4cb5946e",
-   "80655a2e",
-   "ba0f9515",
-   "dd6aa1f9",
-   "f5c53543"
   ]
  },
  {
@@ -839,20 +708,6 @@
   ]
  },
  {
-  "en": "Reliable. Short native words do not count: der Baum, der Raum.",
-  "ru": "надёжно. Короткие немецкие слова не считаются: der Baum, der Raum.",
-  "tr": "güvenilir. Kısa Almanca kelimeler sayılmaz: der Baum, der Raum.",
-  "at": [
-   "4bb15e75",
-   "767ce5bc",
-   "7f2d67da",
-   "85cd2a9d",
-   "9bcc15d7",
-   "a6c75f57",
-   "eea8bd50"
-  ]
- },
- {
   "en": "centre",
   "ru": "центр",
   "tr": "merkez",
@@ -911,20 +766,6 @@
   ]
  },
  {
-  "en": "Reliable. Non-Greek words do not count: die Firma, die Oma.",
-  "ru": "надёжно. Не греческие — нет: die Firma, die Oma.",
-  "tr": "güvenilir. Yunanca olmayanlar sayılmaz: die Firma, die Oma.",
-  "at": [
-   "211055a5",
-   "3afe98a8",
-   "51504db9",
-   "96f47785",
-   "98d4c8b0",
-   "c2f243f3",
-   "e1060bb3"
-  ]
- },
- {
   "en": "climate",
   "ru": "климат",
   "tr": "iklim",
@@ -966,26 +807,6 @@
    "dd9c44b9",
    "edfa4389",
    "f9ffb9f5"
-  ]
- },
- {
-  "en": "Always, no exceptions.",
-  "ru": "всегда, исключений нет.",
-  "tr": "her zaman, istisnası yok.",
-  "at": [
-   "0f8b38f2",
-   "1de31f65",
-   "1de447dc",
-   "281091cb",
-   "4287f6c7",
-   "5f9b7823",
-   "a3246ea2",
-   "a5332398",
-   "ac0cc57b",
-   "beb6f903",
-   "ce618302",
-   "cf623f7e",
-   "f138c967"
   ]
  },
  {
@@ -1036,19 +857,6 @@
    "a3ee09e7",
    "b0009155",
    "fa2839d1"
-  ]
- },
- {
-  "en": "Very reliable. English -ing is different: das Training.",
-  "ru": "очень надёжно. Английское -ing — другое: das Training.",
-  "tr": "çok güvenilir. İngilizcedeki -ing farklıdır: das Training.",
-  "at": [
-   "23674c1b",
-   "3c0dc12a",
-   "71fb2e8f",
-   "ddb99ede",
-   "de8f8cd5",
-   "f79544dc"
   ]
  },
  {
@@ -1144,19 +952,6 @@
   ]
  },
  {
-  "en": "Very reliable. -ent and -or for people are der too; things in -ent are often das: das Talent.",
-  "ru": "очень надёжно. Окончания -ent, -or у людей тоже der; у предметов на -ent часто das: das Talent.",
-  "tr": "çok güvenilir. İnsan bildiren -ent ve -or ekli isimler de der; -ent ile biten nesneler sıklıkla das: das Talent.",
-  "at": [
-   "0258c166",
-   "05ef5ed7",
-   "063f32b3",
-   "b20a5cf1",
-   "cd88dcc1",
-   "ed9bd12d"
-  ]
- },
- {
   "en": "patient",
   "ru": "пациент",
   "tr": "hasta",
@@ -1213,18 +1008,6 @@
   ]
  },
  {
-  "en": "Reliable. Exception: das Labor.",
-  "ru": "надёжно. Исключение: das Labor.",
-  "tr": "güvenilir. İstisna: das Labor.",
-  "at": [
-   "5f8ffe3c",
-   "80a6469b",
-   "a0cb861d",
-   "bfb44606",
-   "d6f9ba59"
-  ]
- },
- {
   "en": "Monday",
   "ru": "понедельник",
   "tr": "pazartesi",
@@ -1258,18 +1041,75 @@
   "tr": "her zaman.",
   "at": [
    "01f9b237",
+   "0358af99",
+   "0a006f5c",
+   "0f8b38f2",
+   "11e1b356",
+   "1a438f5b",
+   "1de31f65",
+   "20f7d4fc",
+   "2c426a22",
    "2f92e789",
+   "31e98381",
+   "365bd857",
+   "3ba2b7cd",
+   "3e8d8b60",
+   "3fc33f90",
+   "4287f6c7",
+   "42a25fe0",
    "4521c066",
+   "4a1eb6f0",
    "4bde4fc2",
+   "5169122b",
+   "51fa78d2",
+   "527b8d7f",
+   "53c669b1",
+   "6662836f",
+   "67bd5730",
+   "73e858c5",
+   "752b1782",
+   "75d44afd",
+   "76556634",
    "76dae13d",
+   "798680f8",
+   "7b7b36ec",
    "7c76ccd8",
+   "7ce1e4a5",
+   "81be6cb3",
+   "84c45289",
    "87022459",
+   "8fad7598",
+   "93667967",
+   "9802f2c2",
    "9a3cedd0",
    "9ad84492",
+   "9f8d8351",
+   "a274b218",
+   "b0b6582d",
+   "b15d7f89",
    "b58bf895",
+   "b89b7c26",
+   "b9869569",
+   "bd82cc90",
+   "beb6f903",
+   "bfd443a4",
+   "c51b96e8",
+   "ca828498",
+   "ce618302",
+   "cf623f7e",
+   "d00a97ff",
    "d2aef250",
+   "d39ed9ba",
+   "d6b52ec0",
+   "da2137c1",
    "da33516a",
-   "eef6553b"
+   "de1fa3a5",
+   "eb85b27e",
+   "ebe6719a",
+   "ed32c100",
+   "eef6553b",
+   "f0040015",
+   "f138c967"
   ]
  },
  {
@@ -1416,23 +1256,6 @@
    "f3a0e674",
    "fc635238",
    "fdb0d278"
-  ]
- },
- {
-  "en": "Works about 9 times in 10. Exception: der Name.",
-  "ru": "работает примерно в 9 случаях из 10. Исключение: der Name.",
-  "tr": "yaklaşık 10 durumdan 9'unda geçerli. İstisna: der Name.",
-  "at": [
-   "037d4103",
-   "2256c784",
-   "7a571616",
-   "7dc82008",
-   "8f98c07c",
-   "b663eb77",
-   "d6466218",
-   "dea60ac3",
-   "df6b07d4",
-   "f062adff"
   ]
  },
  {
@@ -1761,19 +1584,6 @@
   ]
  },
  {
-  "en": "Reliable. Exception: das Spiel.",
-  "ru": "надёжно. Исключение: das Spiel.",
-  "tr": "güvenilir. İstisna: das Spiel.",
-  "at": [
-   "1a9f7457",
-   "22442930",
-   "4bef9f43",
-   "6aab1a22",
-   "7260f320",
-   "f3ecec6c"
-  ]
- },
- {
   "en": "coffee",
   "ru": "кофе",
   "tr": "kahve",
@@ -1803,18 +1613,6 @@
    "76db76a1",
    "7f5707f2",
    "dd081d82"
-  ]
- },
- {
-  "en": "Reliable for alcohol and hot drinks. Exceptions: das Bier, das Wasser, die Milch.",
-  "ru": "надёжно для алкоголя и горячих напитков. Исключения: das Bier, das Wasser, die Milch.",
-  "tr": "alkollü ve sıcak içeceklerde güvenilir. İstisnalar: das Bier, das Wasser, die Milch.",
-  "at": [
-   "0982b5fa",
-   "74cb4bc1",
-   "8b192384",
-   "8bdf8bf1",
-   "fc6b5b9c"
   ]
  },
  {
@@ -1943,18 +1741,6 @@
    "e0f89b1f",
    "e8f5140c",
    "fd5d45cc"
-  ]
- },
- {
-  "en": "Reliable. It also explains das Mädchen.",
-  "ru": "надёжно. То же объясняет das Mädchen.",
-  "tr": "güvenilir. das Mädchen de bununla açıklanır.",
-  "at": [
-   "0fbd7916",
-   "110b98a8",
-   "1bf58257",
-   "3e17c817",
-   "59f3f114"
   ]
  },
  {
@@ -2422,41 +2208,6 @@
   ]
  },
  {
-  "en": "MALE BEING IN -E",
-  "ru": "СУЩЕСТВО МУЖСКОГО ПОЛА НА -E",
-  "tr": "-E İLE BİTEN ERKEK CANLILAR",
-  "at": [
-   "593f0a22",
-   "b603acde"
-  ]
- },
- {
-  "en": "Nouns in -e are usually die, but a male person or animal is der. Sex beats the ending.",
-  "ru": "Слова на -e обычно die, но человек или животное мужского пола — der. Пол важнее окончания.",
-  "tr": "-e ile biten isimler genellikle die, ama erkek bir insan ya da hayvan der. Cinsiyet ekten daha önemlidir.",
-  "at": [
-   "bc94d3ba",
-   "cd15380e"
-  ]
- },
- {
-  "en": "Reliable, no exceptions.",
-  "ru": "надёжно, исключений нет.",
-  "tr": "güvenilir, istisnası yok.",
-  "at": [
-   "75d44afd",
-   "7cf0d759"
-  ]
- },
- {
-  "en": "hare",
-  "ru": "заяц",
-  "tr": "tavşan",
-  "at": [
-   "64c5a4ee"
-  ]
- },
- {
   "en": "existence",
   "ru": "существование",
   "tr": "varoluş",
@@ -2488,19 +2239,6 @@
    "da634a00",
    "e7487ca0",
    "f8469e20"
-  ]
- },
- {
-  "en": "Very reliable. Exception: der Tanz (short word).",
-  "ru": "очень надёжно. Исключение: der Tanz (короткое слово).",
-  "tr": "çok güvenilir. İstisna: der Tanz (kısa kelime).",
-  "at": [
-   "0a2bfd4b",
-   "0a39b7ab",
-   "1b2a1ecb",
-   "42d96fd0",
-   "7dcd09c9",
-   "fc7b9118"
   ]
  },
  {
@@ -2579,21 +2317,6 @@
    "536a48ce",
    "da098894",
    "dd0d8488"
-  ]
- },
- {
-  "en": "Reliable. Exception: das Knie.",
-  "ru": "надёжно. Исключение: das Knie.",
-  "tr": "güvenilir. İstisna: das Knie.",
-  "at": [
-   "02c9877f",
-   "0f21202c",
-   "12f5651f",
-   "1923d88f",
-   "1ca3f5c0",
-   "31f10ad3",
-   "6e43aa78",
-   "8dc1d3bd"
   ]
  },
  {
@@ -2681,20 +2404,6 @@
   ]
  },
  {
-  "en": "Reliable. Exception: der Flur.",
-  "ru": "надёжно. Исключение: der Flur.",
-  "tr": "güvenilir. İstisna: der Flur.",
-  "at": [
-   "08e51ba5",
-   "0d3bfb1c",
-   "1af9d8d9",
-   "43d4579e",
-   "660b2228",
-   "87e4a74c",
-   "c4f5bcec"
-  ]
- },
- {
   "en": "nature",
   "ru": "природа",
   "tr": "doğa",
@@ -2775,18 +2484,6 @@
   ]
  },
  {
-  "en": "Reliable. Exception: das Image (English).",
-  "ru": "надёжно. Исключение: das Image (английское).",
-  "tr": "güvenilir. İstisna: das Image (İngilizceden).",
-  "at": [
-   "3f123ed5",
-   "4d7d9ab1",
-   "7ea716e8",
-   "7efda8d7",
-   "a7798f63"
-  ]
- },
- {
   "en": "floor, storey",
   "ru": "этаж",
   "tr": "kat",
@@ -2851,18 +2548,6 @@
   ]
  },
  {
-  "en": "Very reliable. Not the same as -ett: das Bett.",
-  "ru": "очень надёжно. Не путать с -ett: das Bett.",
-  "tr": "çok güvenilir. -ett ile karıştırılmamalı: das Bett.",
-  "at": [
-   "5780d39d",
-   "7008d68f",
-   "745a9b03",
-   "f1811dd4",
-   "f2fbb26d"
-  ]
- },
- {
   "en": "napkin",
   "ru": "салфетка",
   "tr": "peçete",
@@ -2916,18 +2601,6 @@
    "7c7206d5",
    "7d48cca0",
    "989dae84"
-  ]
- },
- {
-  "en": "Reliable for things. People in -ade can be der: der Nomade.",
-  "ru": "надёжно для предметов. Люди на -ade могут быть der: der Nomade.",
-  "tr": "nesnelerde güvenilir. -ade ile biten insan adları der olabilir: der Nomade.",
-  "at": [
-   "634f89ee",
-   "a02c4d4b",
-   "a5923f6b",
-   "a7d5530f",
-   "aa2b145e"
   ]
  },
  {
@@ -3303,18 +2976,6 @@
   ]
  },
  {
-  "en": "Very reliable. Stressed -in is a different ending: der Termin.",
-  "ru": "очень надёжно. Но -in с ударением — другое окончание: der Termin.",
-  "tr": "çok güvenilir. Ama vurgulu -in başka bir ektir: der Termin.",
-  "at": [
-   "0768a165",
-   "62298f1d",
-   "76e3a0fb",
-   "79618e9b",
-   "97f1c0a9"
-  ]
- },
- {
   "en": "friend, girlfriend",
   "ru": "подруга",
   "tr": "arkadaş (kadın)",
@@ -3365,19 +3026,6 @@
    "73903525",
    "bce559b7",
    "fee9f474"
-  ]
- },
- {
-  "en": "Reliable, but an ending beats the prefix: die Gesundheit (-heit). Exception: die Geschichte.",
-  "ru": "надёжно, но окончание сильнее приставки: die Gesundheit (-heit). Исключение: die Geschichte.",
-  "tr": "güvenilir, ama son ek ön ekten güçlüdür: die Gesundheit (-heit). İstisna: die Geschichte.",
-  "at": [
-   "3e21f54e",
-   "74b73f09",
-   "79e7fe6d",
-   "c89cd9b0",
-   "ca10431f",
-   "ef55fb7c"
   ]
  },
  {
@@ -3451,17 +3099,6 @@
   ]
  },
  {
-  "en": "About 2 in 3. Common exceptions: die Erlaubnis, die Kenntnis.",
-  "ru": "примерно 2 из 3. Частые исключения: die Erlaubnis, die Kenntnis.",
-  "tr": "yaklaşık 3 durumdan 2'sinde. Sık istisnalar: die Erlaubnis, die Kenntnis.",
-  "at": [
-   "108f7f7a",
-   "18bc255a",
-   "284c68dd",
-   "324f46fd"
-  ]
- },
- {
   "en": "report card, certificate",
   "ru": "аттестат, свидетельство",
   "tr": "karne, belge",
@@ -3515,18 +3152,6 @@
    "615cac93",
    "82091e97",
    "b49e3e34"
-  ]
- },
- {
-  "en": "Very reliable when the noun comes from a verb. Otherwise no: die Butter, das Zimmer.",
-  "ru": "очень надёжно, если слово от глагола. Иначе — нет: die Butter, das Zimmer.",
-  "tr": "isim fiilden türemişse çok güvenilir. Değilse geçerli değil: die Butter, das Zimmer.",
-  "at": [
-   "4f926d5e",
-   "7c843dbf",
-   "c4df71d8",
-   "d3c02b4c",
-   "ec02d738"
   ]
  },
  {
@@ -3601,19 +3226,6 @@
    "7a7660ce",
    "8ad5db0c",
    "91d0bf0c"
-  ]
- },
- {
-  "en": "Reliable. Exception: der Euro.",
-  "ru": "надёжно. Исключение: der Euro.",
-  "tr": "güvenilir. İstisna: der Euro.",
-  "at": [
-   "2f55807f",
-   "98bbc13d",
-   "9b2bffb5",
-   "b4cdebbd",
-   "bdd64957",
-   "c4d12d57"
   ]
  },
  {
@@ -3741,18 +3353,6 @@
   ]
  },
  {
-  "en": "Reliable, almost no exceptions.",
-  "ru": "надёжно, исключений почти нет.",
-  "tr": "güvenilir, neredeyse istisnası yok.",
-  "at": [
-   "bf044c45",
-   "d6132365",
-   "f3b7a923",
-   "f6258451",
-   "fe4357f9"
-  ]
- },
- {
   "en": "honey",
   "ru": "мёд",
   "tr": "bal",
@@ -3814,18 +3414,6 @@
    "aca48d9d",
    "cdcea2f8",
    "edca1c4f"
-  ]
- },
- {
-  "en": "Very reliable. A woman gets -in: die Polizistin.",
-  "ru": "очень надёжно. Женщина — с -in: die Polizistin.",
-  "tr": "çok güvenilir. Kadın için -in eklenir: die Polizistin.",
-  "at": [
-   "0cb933c4",
-   "45d445d7",
-   "73c6be26",
-   "bd103742",
-   "d39b1183"
   ]
  },
  {
@@ -3920,17 +3508,6 @@
    "779b02c3",
    "b3e88cc7",
    "d64549df"
-  ]
- },
- {
-  "en": "Reliable. Not the same as -ette: die Toilette.",
-  "ru": "надёжно. Не путать с -ette: die Toilette.",
-  "tr": "güvenilir. -ette ile karıştırılmamalı: die Toilette.",
-  "at": [
-   "4d146608",
-   "521a83d4",
-   "7908553b",
-   "dd1c98bc"
   ]
  },
  {
@@ -4083,6 +3660,331 @@
   "tr": "genç hanım, matmazel",
   "at": [
    "ee27fb36"
+  ]
+ },
+ {
+  "en": "Always. Short words do not count: der Sprung.",
+  "ru": "всегда. Короткие слова не считаются: der Sprung.",
+  "tr": "her zaman. Kısa kelimeler sayılmaz: der Sprung.",
+  "at": [
+   "1dac289b",
+   "3ae1f1b0",
+   "48083860",
+   "64e8639b",
+   "81af8f7c",
+   "b4108ea8",
+   "deb58db2",
+   "e97b9ace",
+   "eee9c819",
+   "fe765d13"
+  ]
+ },
+ {
+  "en": "Almost always.",
+  "ru": "почти всегда.",
+  "tr": "neredeyse her zaman.",
+  "at": [
+   "02c9877f",
+   "037d4103",
+   "085a06a6",
+   "08e51ba5",
+   "0d3bfb1c",
+   "0f21202c",
+   "0fbd7916",
+   "110b98a8",
+   "12f5651f",
+   "15f6ae67",
+   "1923d88f",
+   "1af9d8d9",
+   "1bf58257",
+   "1ca3f5c0",
+   "1de447dc",
+   "2256c784",
+   "281091cb",
+   "31f10ad3",
+   "33b4fe47",
+   "3e17c817",
+   "3f123ed5",
+   "43d4579e",
+   "4cb5946e",
+   "4d7d9ab1",
+   "59750dc2",
+   "59f3f114",
+   "5d5f1392",
+   "5f8ffe3c",
+   "5f9b7823",
+   "660b2228",
+   "6e43aa78",
+   "75725e8a",
+   "7a571616",
+   "7dc82008",
+   "7ea716e8",
+   "7efda8d7",
+   "80655a2e",
+   "80a6469b",
+   "873be58f",
+   "87e4a74c",
+   "8dc1d3bd",
+   "8f98c07c",
+   "a0cb861d",
+   "a3246ea2",
+   "a39967cd",
+   "a5332398",
+   "a7798f63",
+   "ac0cc57b",
+   "b663eb77",
+   "ba0f9515",
+   "bba17ca4",
+   "bf044c45",
+   "bfb44606",
+   "c31660b5",
+   "c4f5bcec",
+   "c742d44f",
+   "c76e7062",
+   "d2f44b3e",
+   "d6132365",
+   "d6466218",
+   "d6f9ba59",
+   "d7d5f714",
+   "dd6aa1f9",
+   "dea60ac3",
+   "debd5436",
+   "df6b07d4",
+   "f062adff",
+   "f26e9cf7",
+   "f3b7a923",
+   "f5c53543",
+   "f6258451",
+   "fe4357f9"
+  ]
+ },
+ {
+  "en": "Always. But -chen that is not a diminutive does not count: der Kuchen.",
+  "ru": "всегда. Но -chen без уменьшения не считается: der Kuchen.",
+  "tr": "her zaman. Ama küçültme olmayan -chen sayılmaz: der Kuchen.",
+  "at": [
+   "049800dc",
+   "16193862",
+   "2b66be08",
+   "8812f415",
+   "91ee49d8",
+   "a47d35a1",
+   "d353afd3",
+   "e1c389f1",
+   "f7101eef",
+   "f9168c5f"
+  ]
+ },
+ {
+  "en": "Almost always. Short native words do not count: der Baum, der Raum.",
+  "ru": "почти всегда. Короткие немецкие слова не считаются: der Baum, der Raum.",
+  "tr": "neredeyse her zaman. Kısa Almanca kelimeler sayılmaz: der Baum, der Raum.",
+  "at": [
+   "4bb15e75",
+   "767ce5bc",
+   "7f2d67da",
+   "85cd2a9d",
+   "9bcc15d7",
+   "a6c75f57",
+   "eea8bd50"
+  ]
+ },
+ {
+  "en": "Almost always. Non-Greek words do not count: die Firma, die Oma.",
+  "ru": "почти всегда. Не греческие — нет: die Firma, die Oma.",
+  "tr": "neredeyse her zaman. Yunanca olmayanlar sayılmaz: die Firma, die Oma.",
+  "at": [
+   "211055a5",
+   "3afe98a8",
+   "51504db9",
+   "96f47785",
+   "98d4c8b0",
+   "c2f243f3",
+   "e1060bb3"
+  ]
+ },
+ {
+  "en": "Always. English -ing is different: das Training.",
+  "ru": "всегда. Английское -ing — другое: das Training.",
+  "tr": "her zaman. İngilizcedeki -ing farklıdır: das Training.",
+  "at": [
+   "23674c1b",
+   "3c0dc12a",
+   "71fb2e8f",
+   "ddb99ede",
+   "de8f8cd5",
+   "f79544dc"
+  ]
+ },
+ {
+  "en": "Always. -ent and -or for people are der too; things in -ent vary in gender: das Talent.",
+  "ru": "всегда. Окончания -ent, -or у людей тоже der; у предметов на -ent род разный: das Talent.",
+  "tr": "her zaman. İnsan bildiren -ent ve -or ekli isimler de der; -ent ile biten nesnelerin artikeli değişir: das Talent.",
+  "at": [
+   "0258c166",
+   "05ef5ed7",
+   "063f32b3",
+   "b20a5cf1",
+   "cd88dcc1",
+   "ed9bd12d"
+  ]
+ },
+ {
+  "en": "Often.",
+  "ru": "часто.",
+  "tr": "sıklıkla.",
+  "at": [
+   "108f7f7a",
+   "18bc255a",
+   "1a9f7457",
+   "22442930",
+   "284c68dd",
+   "2f55807f",
+   "324f46fd",
+   "4bef9f43",
+   "6aab1a22",
+   "7260f320",
+   "98bbc13d",
+   "9b2bffb5",
+   "b4cdebbd",
+   "bdd64957",
+   "c4d12d57",
+   "f3ecec6c"
+  ]
+ },
+ {
+  "en": "Almost always for alcohol and hot drinks.",
+  "ru": "почти всегда у алкоголя и горячих напитков.",
+  "tr": "alkollü ve sıcak içeceklerde neredeyse her zaman.",
+  "at": [
+   "0982b5fa",
+   "74cb4bc1",
+   "8b192384",
+   "8bdf8bf1",
+   "fc6b5b9c"
+  ]
+ },
+ {
+  "en": "MAN IN -E",
+  "ru": "МУЖЧИНА НА -E",
+  "tr": "-E İLE BİTEN ERKEKLER",
+  "at": [
+   "47b38df5",
+   "b603acde"
+  ]
+ },
+ {
+  "en": "Nouns in -e are usually die, but a man is der. Sex beats the ending.",
+  "ru": "Слова на -e обычно die, но мужчина — der. Пол важнее окончания.",
+  "tr": "-e ile biten isimler genellikle die, ama erkek bir insan der. Cinsiyet ekten daha önemlidir.",
+  "at": [
+   "cd15380e",
+   "eea7191b"
+  ]
+ },
+ {
+  "en": "nephew",
+  "ru": "племянник",
+  "tr": "yeğen (erkek)",
+  "at": [
+   "9ad01dbb"
+  ]
+ },
+ {
+  "en": "Always. Short words do not count: der Tanz.",
+  "ru": "всегда. Короткие слова не считаются: der Tanz.",
+  "tr": "her zaman. Kısa kelimeler sayılmaz: der Tanz.",
+  "at": [
+   "0a2bfd4b",
+   "0a39b7ab",
+   "1b2a1ecb",
+   "42d96fd0",
+   "7dcd09c9",
+   "fc7b9118"
+  ]
+ },
+ {
+  "en": "Always. Not the same as -ett: das Bett.",
+  "ru": "всегда. Не путать с -ett: das Bett.",
+  "tr": "her zaman. -ett ile karıştırılmamalı: das Bett.",
+  "at": [
+   "5780d39d",
+   "7008d68f",
+   "745a9b03",
+   "f1811dd4",
+   "f2fbb26d"
+  ]
+ },
+ {
+  "en": "Always for things. People in -ade can be der: der Nomade.",
+  "ru": "всегда для предметов. Люди на -ade могут быть der: der Nomade.",
+  "tr": "nesnelerde her zaman. -ade ile biten insan adları der olabilir: der Nomade.",
+  "at": [
+   "634f89ee",
+   "a02c4d4b",
+   "a5923f6b",
+   "a7d5530f",
+   "aa2b145e"
+  ]
+ },
+ {
+  "en": "Always. Stressed -in is a different ending: der Termin.",
+  "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
+  "tr": "her zaman. Ama vurgulu -in başka bir ektir: der Termin.",
+  "at": [
+   "0768a165",
+   "62298f1d",
+   "76e3a0fb",
+   "79618e9b",
+   "97f1c0a9"
+  ]
+ },
+ {
+  "en": "Often. An ending beats the prefix: die Gesundheit (-heit).",
+  "ru": "часто. Окончание сильнее приставки: die Gesundheit (-heit).",
+  "tr": "sıklıkla. Son ek ön ekten güçlüdür: die Gesundheit (-heit).",
+  "at": [
+   "3e21f54e",
+   "74b73f09",
+   "79e7fe6d",
+   "c89cd9b0",
+   "ca10431f",
+   "ef55fb7c"
+  ]
+ },
+ {
+  "en": "Almost always when the noun comes from a verb. Otherwise any gender: die Butter, das Zimmer.",
+  "ru": "почти всегда, если слово от глагола. Иначе род любой: die Butter, das Zimmer.",
+  "tr": "isim fiilden türemişse neredeyse her zaman. Değilse artikel herhangi biri olabilir: die Butter, das Zimmer.",
+  "at": [
+   "4f926d5e",
+   "7c843dbf",
+   "c4df71d8",
+   "d3c02b4c",
+   "ec02d738"
+  ]
+ },
+ {
+  "en": "Always. A woman gets -in: die Polizistin.",
+  "ru": "всегда. Женщина — с -in: die Polizistin.",
+  "tr": "her zaman. Kadın için -in eklenir: die Polizistin.",
+  "at": [
+   "0cb933c4",
+   "45d445d7",
+   "73c6be26",
+   "bd103742",
+   "d39b1183"
+  ]
+ },
+ {
+  "en": "Almost always. Not the same as -ette: die Toilette.",
+  "ru": "почти всегда. Не путать с -ette: die Toilette.",
+  "tr": "neredeyse her zaman. -ette ile karıştırılmamalı: die Toilette.",
+  "at": [
+   "4d146608",
+   "521a83d4",
+   "7908553b",
+   "dd1c98bc"
   ]
  }
 ]

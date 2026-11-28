@@ -1,105 +1,5 @@
 [
  {
-  "en": "-MA ENDING",
-  "ru": "ОКОНЧАНИЕ -MA",
-  "pl": "KOŃCÓWKA -MA",
-  "at": [
-   "46e7a066",
-   "6793a225",
-   "6ba780b0",
-   "97b3f642",
-   "a905e81d",
-   "bf937570",
-   "f23fd546"
-  ]
- },
- {
-  "en": "Nouns ending in -ium are neuter.",
-  "ru": "Слова на -ium — среднего рода.",
-  "pl": "Wyrazy na -ium są rodzaju nijakiego.",
-  "at": [
-   "0d93730b",
-   "8e4312a3",
-   "9f2f7ae4",
-   "a98ffed3",
-   "bb1f9742"
-  ]
- },
- {
-  "en": "apprentice",
-  "ru": "ученик (на производстве), стажёр",
-  "pl": "uczeń (w zakładzie pracy), praktykant",
-  "at": [
-   "82890b8c"
-  ]
- },
- {
-  "en": "bottle",
-  "ru": "бутылка",
-  "pl": "butelka",
-  "at": [
-   "48863a93"
-  ]
- },
- {
-  "en": "museum",
-  "ru": "музей",
-  "pl": "muzeum",
-  "at": [
-   "a8ca07a1"
-  ]
- },
- {
-  "en": "living room",
-  "ru": "гостиная",
-  "pl": "salon, pokój dzienny",
-  "at": [
-   "3bcf6cd9"
-  ]
- },
- {
-  "en": "-EI ENDING",
-  "ru": "ОКОНЧАНИЕ -EI",
-  "pl": "KOŃCÓWKA -EI",
-  "at": [
-   "1782c833",
-   "1940d613",
-   "35745ed1",
-   "7d7cdb2e",
-   "b6482e61",
-   "ce88352c"
-  ]
- },
- {
-  "en": "Nouns with the prefix Ge- are neuter.",
-  "ru": "Слова с приставкой Ge- — среднего рода.",
-  "pl": "Wyrazy z przedrostkiem Ge- są rodzaju nijakiego.",
-  "at": [
-   "034bafcb",
-   "1373f6ea",
-   "23d72dfe",
-   "91246694",
-   "c5736887",
-   "f8d66585"
-  ]
- },
- {
-  "en": "democracy",
-  "ru": "демократия",
-  "pl": "demokracja",
-  "at": [
-   "e5016ec0"
-  ]
- },
- {
-  "en": "realism",
-  "ru": "реализм",
-  "pl": "realizm",
-  "at": [
-   "858879a0"
-  ]
- },
- {
   "en": "newspaper",
   "ru": "газета",
   "pl": "gazeta",
@@ -142,9 +42,9 @@
   ]
  },
  {
-  "en": "Very reliable. Exception: der Sprung (short word, -ung is not an ending here).",
-  "ru": "очень надёжно. Исключение: der Sprung (короткое слово, -ung не окончание).",
-  "pl": "reguła bardzo pewna. Wyjątek: der Sprung (krótkie słowo, -ung nie jest tu końcówką).",
+  "en": "Always. Short words do not count: der Sprung.",
+  "ru": "всегда. Короткие слова не считаются: der Sprung.",
+  "pl": "zawsze. Krótkie słowa nie liczą się: der Sprung.",
   "at": [
    "1dac289b",
    "3ae1f1b0",
@@ -233,58 +133,85 @@
   ]
  },
  {
-  "en": "Very reliable, no exceptions.",
-  "ru": "очень надёжно, исключений нет.",
-  "pl": "reguła bardzo pewna, bez wyjątków.",
+  "en": "Always.",
+  "ru": "всегда.",
+  "pl": "zawsze.",
   "at": [
+   "01f9b237",
    "0358af99",
+   "0768a165",
    "0a006f5c",
+   "0f8b38f2",
    "11e1b356",
    "1a438f5b",
+   "1de31f65",
    "20f7d4fc",
    "2c426a22",
+   "2f92e789",
    "31e98381",
    "365bd857",
    "3ba2b7cd",
    "3e8d8b60",
    "3fc33f90",
+   "4287f6c7",
    "42a25fe0",
+   "4521c066",
    "4a1eb6f0",
+   "4bde4fc2",
    "5169122b",
    "51fa78d2",
    "527b8d7f",
    "53c669b1",
+   "62298f1d",
    "6662836f",
    "67bd5730",
    "73e858c5",
    "752b1782",
+   "75d44afd",
    "76556634",
+   "76dae13d",
+   "76e3a0fb",
+   "79618e9b",
    "798680f8",
    "7b7b36ec",
+   "7c76ccd8",
    "7ce1e4a5",
    "81be6cb3",
    "84c45289",
+   "87022459",
    "8fad7598",
    "93667967",
+   "97f1c0a9",
    "9802f2c2",
+   "9a3cedd0",
+   "9ad84492",
    "9f8d8351",
    "a274b218",
    "b0b6582d",
    "b15d7f89",
+   "b58bf895",
    "b89b7c26",
    "b9869569",
    "bd82cc90",
+   "beb6f903",
    "bfd443a4",
    "c51b96e8",
    "ca828498",
+   "ce618302",
+   "cf623f7e",
    "d00a97ff",
+   "d2aef250",
    "d39ed9ba",
+   "d6b52ec0",
    "da2137c1",
+   "da33516a",
    "de1fa3a5",
    "eb85b27e",
    "ebe6719a",
    "ed32c100",
-   "f0040015"
+   "eef6553b",
+   "f0040015",
+   "f138c967"
   ]
  },
  {
@@ -583,19 +510,82 @@
   ]
  },
  {
-  "en": "Reliable. Exception: der Atlantik.",
-  "ru": "надёжно. Исключение: der Atlantik.",
-  "pl": "reguła pewna. Wyjątek: der Atlantik.",
+  "en": "Almost always.",
+  "ru": "почти всегда.",
+  "pl": "prawie zawsze.",
   "at": [
+   "02c9877f",
+   "037d4103",
    "085a06a6",
+   "08e51ba5",
+   "0d3bfb1c",
+   "0f21202c",
+   "0fbd7916",
+   "110b98a8",
+   "12f5651f",
    "15f6ae67",
+   "1923d88f",
+   "1af9d8d9",
+   "1bf58257",
+   "1ca3f5c0",
+   "1de447dc",
+   "2256c784",
+   "281091cb",
+   "31f10ad3",
+   "33b4fe47",
+   "3e17c817",
+   "3f123ed5",
+   "43d4579e",
+   "4cb5946e",
+   "4d7d9ab1",
+   "59750dc2",
+   "59f3f114",
    "5d5f1392",
+   "5f8ffe3c",
+   "5f9b7823",
+   "660b2228",
+   "6e43aa78",
    "75725e8a",
+   "7a571616",
+   "7dc82008",
+   "7ea716e8",
+   "7efda8d7",
+   "80655a2e",
+   "80a6469b",
    "873be58f",
+   "87e4a74c",
+   "8dc1d3bd",
+   "8f98c07c",
+   "a0cb861d",
+   "a3246ea2",
+   "a39967cd",
+   "a5332398",
+   "a7798f63",
+   "ac0cc57b",
+   "b663eb77",
+   "ba0f9515",
+   "bba17ca4",
+   "bf044c45",
+   "bfb44606",
    "c31660b5",
+   "c4f5bcec",
    "c742d44f",
+   "c76e7062",
    "d2f44b3e",
-   "debd5436"
+   "d6132365",
+   "d6466218",
+   "d6f9ba59",
+   "d7d5f714",
+   "dd6aa1f9",
+   "dea60ac3",
+   "debd5436",
+   "df6b07d4",
+   "f062adff",
+   "f26e9cf7",
+   "f3b7a923",
+   "f5c53543",
+   "f6258451",
+   "fe4357f9"
   ]
  },
  {
@@ -623,6 +613,19 @@
   ]
  },
  {
+  "en": "-EI ENDING",
+  "ru": "ОКОНЧАНИЕ -EI",
+  "pl": "KOŃCÓWKA -EI",
+  "at": [
+   "1782c833",
+   "1940d613",
+   "35745ed1",
+   "7d7cdb2e",
+   "b6482e61",
+   "ce88352c"
+  ]
+ },
+ {
   "en": "Nouns ending in -ei (shops, workshops, institutions) are feminine.",
   "ru": "Слова на -ei (мастерские, магазины, учреждения) — женского рода.",
   "pl": "Wyrazy na -ei (warsztaty, sklepy, instytucje) są rodzaju żeńskiego.",
@@ -633,19 +636,6 @@
    "a833a749",
    "beb6082f",
    "edc5f3ac"
-  ]
- },
- {
-  "en": "Very reliable. Exception: das Ei.",
-  "ru": "очень надёжно. Исключение: das Ei.",
-  "pl": "reguła bardzo pewna. Wyjątek: das Ei.",
-  "at": [
-   "59750dc2",
-   "a39967cd",
-   "bba17ca4",
-   "c76e7062",
-   "d7d5f714",
-   "f26e9cf7"
   ]
  },
  {
@@ -699,9 +689,9 @@
   ]
  },
  {
-  "en": "Very reliable. But -chen that is not a diminutive does not count: der Kuchen.",
-  "ru": "очень надёжно. Но -chen без уменьшения не считается: der Kuchen.",
-  "pl": "reguła bardzo pewna. Ale -chen, które nie jest zdrobnieniem, nie liczy się: der Kuchen.",
+  "en": "Always. But -chen that is not a diminutive does not count: der Kuchen.",
+  "ru": "всегда. Но -chen без уменьшения не считается: der Kuchen.",
+  "pl": "zawsze. Ale -chen, które nie jest zdrobnieniem, nie liczy się: der Kuchen.",
   "at": [
    "049800dc",
    "16193862",
@@ -766,19 +756,6 @@
   ]
  },
  {
-  "en": "Reliable. Exception: der Moment.",
-  "ru": "надёжно. Исключение: der Moment.",
-  "pl": "reguła pewna. Wyjątek: der Moment.",
-  "at": [
-   "33b4fe47",
-   "4cb5946e",
-   "80655a2e",
-   "ba0f9515",
-   "dd6aa1f9",
-   "f5c53543"
-  ]
- },
- {
   "en": "instrument",
   "ru": "инструмент",
   "pl": "instrument",
@@ -839,9 +816,9 @@
   ]
  },
  {
-  "en": "Reliable. Short native words do not count: der Baum, der Raum.",
-  "ru": "надёжно. Короткие немецкие слова не считаются: der Baum, der Raum.",
-  "pl": "reguła pewna. Krótkie rodzime słowa niemieckie nie liczą się: der Baum, der Raum.",
+  "en": "Almost always. Short native words do not count: der Baum, der Raum.",
+  "ru": "почти всегда. Короткие немецкие слова не считаются: der Baum, der Raum.",
+  "pl": "prawie zawsze. Krótkie rodzime słowa niemieckie nie liczą się: der Baum, der Raum.",
   "at": [
    "4bb15e75",
    "767ce5bc",
@@ -858,6 +835,14 @@
   "pl": "centrum",
   "at": [
    "02386aea"
+  ]
+ },
+ {
+  "en": "museum",
+  "ru": "музей",
+  "pl": "muzeum",
+  "at": [
+   "a8ca07a1"
   ]
  },
  {
@@ -881,6 +866,18 @@
   ]
  },
  {
+  "en": "Nouns ending in -ium are neuter.",
+  "ru": "Слова на -ium — среднего рода.",
+  "pl": "Wyrazy na -ium są rodzaju nijakiego.",
+  "at": [
+   "0d93730b",
+   "8e4312a3",
+   "9f2f7ae4",
+   "a98ffed3",
+   "bb1f9742"
+  ]
+ },
+ {
   "en": "aquarium",
   "ru": "аквариум",
   "pl": "akwarium",
@@ -894,6 +891,20 @@
   "pl": "temat",
   "at": [
    "a71d731a"
+  ]
+ },
+ {
+  "en": "-MA ENDING",
+  "ru": "ОКОНЧАНИЕ -MA",
+  "pl": "KOŃCÓWKA -MA",
+  "at": [
+   "46e7a066",
+   "6793a225",
+   "6ba780b0",
+   "97b3f642",
+   "a905e81d",
+   "bf937570",
+   "f23fd546"
   ]
  },
  {
@@ -911,9 +922,9 @@
   ]
  },
  {
-  "en": "Reliable. Non-Greek words do not count: die Firma, die Oma.",
-  "ru": "надёжно. Не греческие — нет: die Firma, die Oma.",
-  "pl": "reguła pewna. Wyrazy niegreckie nie liczą się: die Firma, die Oma.",
+  "en": "Almost always. Non-Greek words do not count: die Firma, die Oma.",
+  "ru": "почти всегда. Не греческие — нет: die Firma, die Oma.",
+  "pl": "prawie zawsze. Wyrazy niegreckie nie liczą się: die Firma, die Oma.",
   "at": [
    "211055a5",
    "3afe98a8",
@@ -969,26 +980,6 @@
   ]
  },
  {
-  "en": "Always, no exceptions.",
-  "ru": "всегда, исключений нет.",
-  "pl": "zawsze, bez wyjątków.",
-  "at": [
-   "0f8b38f2",
-   "1de31f65",
-   "1de447dc",
-   "281091cb",
-   "4287f6c7",
-   "5f9b7823",
-   "a3246ea2",
-   "a5332398",
-   "ac0cc57b",
-   "beb6f903",
-   "ce618302",
-   "cf623f7e",
-   "f138c967"
-  ]
- },
- {
   "en": "reading",
   "ru": "чтение",
   "pl": "czytanie",
@@ -1039,9 +1030,9 @@
   ]
  },
  {
-  "en": "Very reliable. English -ing is different: das Training.",
-  "ru": "очень надёжно. Английское -ing — другое: das Training.",
-  "pl": "reguła bardzo pewna. Angielskie -ing to co innego: das Training.",
+  "en": "Always. English -ing is different: das Training.",
+  "ru": "всегда. Английское -ing — другое: das Training.",
+  "pl": "zawsze. Angielskie -ing to co innego: das Training.",
   "at": [
    "23674c1b",
    "3c0dc12a",
@@ -1057,6 +1048,14 @@
   "pl": "wiosna",
   "at": [
    "13cb4b51"
+  ]
+ },
+ {
+  "en": "apprentice",
+  "ru": "ученик (на производстве), стажёр",
+  "pl": "uczeń (w zakładzie pracy), praktykant",
+  "at": [
+   "82890b8c"
   ]
  },
  {
@@ -1110,6 +1109,14 @@
   ]
  },
  {
+  "en": "realism",
+  "ru": "реализм",
+  "pl": "realizm",
+  "at": [
+   "858879a0"
+  ]
+ },
+ {
   "en": "student",
   "ru": "студент",
   "pl": "student",
@@ -1144,9 +1151,9 @@
   ]
  },
  {
-  "en": "Very reliable. -ent and -or for people are der too; things in -ent are often das: das Talent.",
-  "ru": "очень надёжно. Окончания -ent, -or у людей тоже der; у предметов на -ent часто das: das Talent.",
-  "pl": "reguła bardzo pewna. W nazwach osób -ent i -or też dają der; przedmioty na -ent są często das: das Talent.",
+  "en": "Always. -ent and -or for people are der too; things in -ent vary in gender: das Talent.",
+  "ru": "всегда. Окончания -ent, -or у людей тоже der; у предметов на -ent род разный: das Talent.",
+  "pl": "zawsze. Nazwy osób na -ent i -or też mają der; rzeczy na -ent mają różny rodzaj: das Talent.",
   "at": [
    "0258c166",
    "05ef5ed7",
@@ -1213,18 +1220,6 @@
   ]
  },
  {
-  "en": "Reliable. Exception: das Labor.",
-  "ru": "надёжно. Исключение: das Labor.",
-  "pl": "reguła pewna. Wyjątek: das Labor.",
-  "at": [
-   "5f8ffe3c",
-   "80a6469b",
-   "a0cb861d",
-   "bfb44606",
-   "d6f9ba59"
-  ]
- },
- {
   "en": "Monday",
   "ru": "понедельник",
   "pl": "poniedziałek",
@@ -1250,26 +1245,6 @@
    "b4846d11",
    "c5d3bfeb",
    "ce4f9f6a"
-  ]
- },
- {
-  "en": "Always.",
-  "ru": "всегда.",
-  "pl": "zawsze.",
-  "at": [
-   "01f9b237",
-   "2f92e789",
-   "4521c066",
-   "4bde4fc2",
-   "76dae13d",
-   "7c76ccd8",
-   "87022459",
-   "9a3cedd0",
-   "9ad84492",
-   "b58bf895",
-   "d2aef250",
-   "da33516a",
-   "eef6553b"
   ]
  },
  {
@@ -1416,23 +1391,6 @@
    "f3a0e674",
    "fc635238",
    "fdb0d278"
-  ]
- },
- {
-  "en": "Works about 9 times in 10. Exception: der Name.",
-  "ru": "работает примерно в 9 случаях из 10. Исключение: der Name.",
-  "pl": "działa mniej więcej w 9 przypadkach na 10. Wyjątek: der Name.",
-  "at": [
-   "037d4103",
-   "2256c784",
-   "7a571616",
-   "7dc82008",
-   "8f98c07c",
-   "b663eb77",
-   "d6466218",
-   "dea60ac3",
-   "df6b07d4",
-   "f062adff"
   ]
  },
  {
@@ -1608,6 +1566,14 @@
   ]
  },
  {
+  "en": "living room",
+  "ru": "гостиная",
+  "pl": "salon, pokój dzienny",
+  "at": [
+   "3bcf6cd9"
+  ]
+ },
+ {
   "en": "Wohn + Zimmer. The last part decides: das Zimmer, so das Wohnzimmer.",
   "ru": "Wohn + Zimmer. Решает последняя часть: das Zimmer, значит das Wohnzimmer.",
   "pl": "Wohn + Zimmer. Decyduje ostatni człon: das Zimmer, więc das Wohnzimmer.",
@@ -1761,15 +1727,25 @@
   ]
  },
  {
-  "en": "Reliable. Exception: das Spiel.",
-  "ru": "надёжно. Исключение: das Spiel.",
-  "pl": "reguła pewna. Wyjątek: das Spiel.",
+  "en": "Often.",
+  "ru": "часто.",
+  "pl": "często.",
   "at": [
+   "108f7f7a",
+   "18bc255a",
    "1a9f7457",
    "22442930",
+   "284c68dd",
+   "2f55807f",
+   "324f46fd",
    "4bef9f43",
    "6aab1a22",
    "7260f320",
+   "98bbc13d",
+   "9b2bffb5",
+   "b4cdebbd",
+   "bdd64957",
+   "c4d12d57",
    "f3ecec6c"
   ]
  },
@@ -1806,9 +1782,9 @@
   ]
  },
  {
-  "en": "Reliable for alcohol and hot drinks. Exceptions: das Bier, das Wasser, die Milch.",
-  "ru": "надёжно для алкоголя и горячих напитков. Исключения: das Bier, das Wasser, die Milch.",
-  "pl": "reguła pewna w przypadku napojów alkoholowych i gorących. Wyjątki: das Bier, das Wasser, die Milch.",
+  "en": "Almost always for alcohol and hot drinks.",
+  "ru": "почти всегда у алкоголя и горячих напитков.",
+  "pl": "prawie zawsze w przypadku napojów alkoholowych i gorących.",
   "at": [
    "0982b5fa",
    "74cb4bc1",
@@ -1943,18 +1919,6 @@
    "e0f89b1f",
    "e8f5140c",
    "fd5d45cc"
-  ]
- },
- {
-  "en": "Reliable. It also explains das Mädchen.",
-  "ru": "надёжно. То же объясняет das Mädchen.",
-  "pl": "reguła pewna. Wyjaśnia też das Mädchen.",
-  "at": [
-   "0fbd7916",
-   "110b98a8",
-   "1bf58257",
-   "3e17c817",
-   "59f3f114"
   ]
  },
  {
@@ -2374,6 +2338,14 @@
   ]
  },
  {
+  "en": "bottle",
+  "ru": "бутылка",
+  "pl": "butelka",
+  "at": [
+   "48863a93"
+  ]
+ },
+ {
   "en": "flower",
   "ru": "цветок",
   "pl": "kwiat",
@@ -2422,38 +2394,29 @@
   ]
  },
  {
-  "en": "MALE BEING IN -E",
-  "ru": "СУЩЕСТВО МУЖСКОГО ПОЛА НА -E",
-  "pl": "ISTOTA PŁCI MĘSKIEJ NA -E",
+  "en": "MAN IN -E",
+  "ru": "МУЖЧИНА НА -E",
+  "pl": "MĘŻCZYZNA NA -E",
   "at": [
-   "593f0a22",
+   "47b38df5",
    "b603acde"
   ]
  },
  {
-  "en": "Nouns in -e are usually die, but a male person or animal is der. Sex beats the ending.",
-  "ru": "Слова на -e обычно die, но человек или животное мужского пола — der. Пол важнее окончания.",
-  "pl": "Wyrazy na -e są zwykle die, ale człowiek lub zwierzę płci męskiej to der. Płeć jest ważniejsza niż końcówka.",
+  "en": "Nouns in -e are usually die, but a man is der. Sex beats the ending.",
+  "ru": "Слова на -e обычно die, но мужчина — der. Пол важнее окончания.",
+  "pl": "Wyrazy na -e są zwykle die, ale mężczyzna to der. Płeć jest ważniejsza niż końcówka.",
   "at": [
-   "bc94d3ba",
-   "cd15380e"
+   "cd15380e",
+   "eea7191b"
   ]
  },
  {
-  "en": "Reliable, no exceptions.",
-  "ru": "надёжно, исключений нет.",
-  "pl": "reguła pewna, bez wyjątków.",
+  "en": "nephew",
+  "ru": "племянник",
+  "pl": "bratanek, siostrzeniec",
   "at": [
-   "75d44afd",
-   "7cf0d759"
-  ]
- },
- {
-  "en": "hare",
-  "ru": "заяц",
-  "pl": "zając",
-  "at": [
-   "64c5a4ee"
+   "9ad01dbb"
   ]
  },
  {
@@ -2491,9 +2454,9 @@
   ]
  },
  {
-  "en": "Very reliable. Exception: der Tanz (short word).",
-  "ru": "очень надёжно. Исключение: der Tanz (короткое слово).",
-  "pl": "reguła bardzo pewna. Wyjątek: der Tanz (krótkie słowo).",
+  "en": "Always. Short words do not count: der Tanz.",
+  "ru": "всегда. Короткие слова не считаются: der Tanz.",
+  "pl": "zawsze. Krótkie słowa nie liczą się: der Tanz.",
   "at": [
    "0a2bfd4b",
    "0a39b7ab",
@@ -2582,21 +2545,6 @@
   ]
  },
  {
-  "en": "Reliable. Exception: das Knie.",
-  "ru": "надёжно. Исключение: das Knie.",
-  "pl": "reguła pewna. Wyjątek: das Knie.",
-  "at": [
-   "02c9877f",
-   "0f21202c",
-   "12f5651f",
-   "1923d88f",
-   "1ca3f5c0",
-   "31f10ad3",
-   "6e43aa78",
-   "8dc1d3bd"
-  ]
- },
- {
   "en": "energy",
   "ru": "энергия",
   "pl": "energia",
@@ -2610,6 +2558,14 @@
   "pl": "technologia",
   "at": [
    "11abb0c2"
+  ]
+ },
+ {
+  "en": "democracy",
+  "ru": "демократия",
+  "pl": "demokracja",
+  "at": [
+   "e5016ec0"
   ]
  },
  {
@@ -2678,20 +2634,6 @@
    "7a282937",
    "b6d4dd15",
    "cd766b56"
-  ]
- },
- {
-  "en": "Reliable. Exception: der Flur.",
-  "ru": "надёжно. Исключение: der Flur.",
-  "pl": "reguła pewna. Wyjątek: der Flur.",
-  "at": [
-   "08e51ba5",
-   "0d3bfb1c",
-   "1af9d8d9",
-   "43d4579e",
-   "660b2228",
-   "87e4a74c",
-   "c4f5bcec"
   ]
  },
  {
@@ -2775,18 +2717,6 @@
   ]
  },
  {
-  "en": "Reliable. Exception: das Image (English).",
-  "ru": "надёжно. Исключение: das Image (английское).",
-  "pl": "reguła pewna. Wyjątek: das Image (z angielskiego).",
-  "at": [
-   "3f123ed5",
-   "4d7d9ab1",
-   "7ea716e8",
-   "7efda8d7",
-   "a7798f63"
-  ]
- },
- {
   "en": "floor, storey",
   "ru": "этаж",
   "pl": "piętro",
@@ -2851,9 +2781,9 @@
   ]
  },
  {
-  "en": "Very reliable. Not the same as -ett: das Bett.",
-  "ru": "очень надёжно. Не путать с -ett: das Bett.",
-  "pl": "reguła bardzo pewna. Nie mylić z -ett: das Bett.",
+  "en": "Always. Not the same as -ett: das Bett.",
+  "ru": "всегда. Не путать с -ett: das Bett.",
+  "pl": "zawsze. Nie mylić z -ett: das Bett.",
   "at": [
    "5780d39d",
    "7008d68f",
@@ -2919,9 +2849,9 @@
   ]
  },
  {
-  "en": "Reliable for things. People in -ade can be der: der Nomade.",
-  "ru": "надёжно для предметов. Люди на -ade могут быть der: der Nomade.",
-  "pl": "reguła pewna w przypadku rzeczy. Nazwy osób na -ade mogą mieć der: der Nomade.",
+  "en": "Always for things. People in -ade can be der: der Nomade.",
+  "ru": "всегда для предметов. Люди на -ade могут быть der: der Nomade.",
+  "pl": "zawsze w przypadku rzeczy. Nazwy osób na -ade mogą mieć der: der Nomade.",
   "at": [
    "634f89ee",
    "a02c4d4b",
@@ -3303,9 +3233,9 @@
   ]
  },
  {
-  "en": "Very reliable. Stressed -in is a different ending: der Termin.",
-  "ru": "очень надёжно. Но -in с ударением — другое окончание: der Termin.",
-  "pl": "reguła bardzo pewna. Ale akcentowane -in to inna końcówka: der Termin.",
+  "en": "Always. Stressed -in is a different ending: der Termin.",
+  "ru": "всегда. Но -in с ударением — другое окончание: der Termin.",
+  "pl": "zawsze. Ale akcentowane -in to inna końcówka: der Termin.",
   "at": [
    "0768a165",
    "62298f1d",
@@ -3368,9 +3298,22 @@
   ]
  },
  {
-  "en": "Reliable, but an ending beats the prefix: die Gesundheit (-heit). Exception: die Geschichte.",
-  "ru": "надёжно, но окончание сильнее приставки: die Gesundheit (-heit). Исключение: die Geschichte.",
-  "pl": "reguła pewna, ale końcówka jest silniejsza niż przedrostek: die Gesundheit (-heit). Wyjątek: die Geschichte.",
+  "en": "Nouns with the prefix Ge- are neuter.",
+  "ru": "Слова с приставкой Ge- — среднего рода.",
+  "pl": "Wyrazy z przedrostkiem Ge- są rodzaju nijakiego.",
+  "at": [
+   "034bafcb",
+   "1373f6ea",
+   "23d72dfe",
+   "91246694",
+   "c5736887",
+   "f8d66585"
+  ]
+ },
+ {
+  "en": "Often. An ending beats the prefix: die Gesundheit (-heit).",
+  "ru": "часто. Окончание сильнее приставки: die Gesundheit (-heit).",
+  "pl": "często. Końcówka jest silniejsza niż przedrostek: die Gesundheit (-heit).",
   "at": [
    "3e21f54e",
    "74b73f09",
@@ -3451,17 +3394,6 @@
   ]
  },
  {
-  "en": "About 2 in 3. Common exceptions: die Erlaubnis, die Kenntnis.",
-  "ru": "примерно 2 из 3. Частые исключения: die Erlaubnis, die Kenntnis.",
-  "pl": "działa mniej więcej w 2 przypadkach na 3. Częste wyjątki: die Erlaubnis, die Kenntnis.",
-  "at": [
-   "108f7f7a",
-   "18bc255a",
-   "284c68dd",
-   "324f46fd"
-  ]
- },
- {
   "en": "report card, certificate",
   "ru": "аттестат, свидетельство",
   "pl": "świadectwo",
@@ -3518,9 +3450,9 @@
   ]
  },
  {
-  "en": "Very reliable when the noun comes from a verb. Otherwise no: die Butter, das Zimmer.",
-  "ru": "очень надёжно, если слово от глагола. Иначе — нет: die Butter, das Zimmer.",
-  "pl": "reguła bardzo pewna, jeśli słowo pochodzi od czasownika. Inaczej — nie: die Butter, das Zimmer.",
+  "en": "Almost always when the noun comes from a verb. Otherwise any gender: die Butter, das Zimmer.",
+  "ru": "почти всегда, если слово от глагола. Иначе род любой: die Butter, das Zimmer.",
+  "pl": "prawie zawsze, jeśli słowo pochodzi od czasownika. Inaczej rodzaj może być dowolny: die Butter, das Zimmer.",
   "at": [
    "4f926d5e",
    "7c843dbf",
@@ -3601,19 +3533,6 @@
    "7a7660ce",
    "8ad5db0c",
    "91d0bf0c"
-  ]
- },
- {
-  "en": "Reliable. Exception: der Euro.",
-  "ru": "надёжно. Исключение: der Euro.",
-  "pl": "reguła pewna. Wyjątek: der Euro.",
-  "at": [
-   "2f55807f",
-   "98bbc13d",
-   "9b2bffb5",
-   "b4cdebbd",
-   "bdd64957",
-   "c4d12d57"
   ]
  },
  {
@@ -3741,18 +3660,6 @@
   ]
  },
  {
-  "en": "Reliable, almost no exceptions.",
-  "ru": "надёжно, исключений почти нет.",
-  "pl": "reguła pewna, wyjątków prawie nie ma.",
-  "at": [
-   "bf044c45",
-   "d6132365",
-   "f3b7a923",
-   "f6258451",
-   "fe4357f9"
-  ]
- },
- {
   "en": "honey",
   "ru": "мёд",
   "pl": "miód",
@@ -3817,9 +3724,9 @@
   ]
  },
  {
-  "en": "Very reliable. A woman gets -in: die Polizistin.",
-  "ru": "очень надёжно. Женщина — с -in: die Polizistin.",
-  "pl": "reguła bardzo pewna. Kobieta — z -in: die Polizistin.",
+  "en": "Always. A woman gets -in: die Polizistin.",
+  "ru": "всегда. Женщина — с -in: die Polizistin.",
+  "pl": "zawsze. Kobieta — z -in: die Polizistin.",
   "at": [
    "0cb933c4",
    "45d445d7",
@@ -3923,9 +3830,9 @@
   ]
  },
  {
-  "en": "Reliable. Not the same as -ette: die Toilette.",
-  "ru": "надёжно. Не путать с -ette: die Toilette.",
-  "pl": "reguła pewna. Nie mylić z -ette: die Toilette.",
+  "en": "Almost always. Not the same as -ette: die Toilette.",
+  "ru": "почти всегда. Не путать с -ette: die Toilette.",
+  "pl": "prawie zawsze. Nie mylić z -ette: die Toilette.",
   "at": [
    "4d146608",
    "521a83d4",

@@ -2,7 +2,7 @@
  "lang": "tr",
  "name": "Türkçe",
  "format_version": 1,
- "version": "1d01ae77fc73",
+ "version": "2b18376917d7",
  "source_commit": "dc73eb0623e4b3efa638752fb2ec583a55f492a2",
  "exercise_files": {
   "partikeln__sentences": {
@@ -22,8 +22,8 @@
     "WORDS"
    ],
    "de": "поле word той же записи",
-   "pairs": 430,
-   "done": 429
+   "pairs": 415,
+   "done": 415
   },
   "modalverben__special_verbs": {
    "source": "deutsch-home/verbformen/modalverben/special_verbs.js",
@@ -170,8 +170,8 @@
    "done": 1794
   },
   "exercises/artikel__words.json": {
-   "items": 430,
-   "done": 429
+   "items": 415,
+   "done": 415
   },
   "exercises/modalverben__special_verbs.json": {
    "items": 292,
