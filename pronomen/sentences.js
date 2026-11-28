@@ -69,11 +69,11 @@ window.PRONOUN_EXERCISES = [
     "type": "personal",
     "skill": "Personal · Dativ · du → dir",
     "context": "Du hast morgen Geburtstag.",
-    "sentence": "Ich gebe ___ ein Geschenk.",
+    "sentence": "Ich schenke ___ etwas.",
     "answer": "dir",
     "translation": {
-      "ru": "Я дам тебе подарок.",
-      "en": "I'm giving you a present."
+      "ru": "Я тебе кое-что подарю.",
+      "en": "I'm going to give you something."
     }
   },
   {
@@ -139,7 +139,7 @@ window.PRONOUN_EXERCISES = [
     "answer": "ihm",
     "translation": {
       "ru": "Я оплачу ему кофе.",
-      "en": "I'll pay for his coffee."
+      "en": "I'll pay for the coffee for him."
     }
   },
   {
@@ -1033,7 +1033,7 @@ window.PRONOUN_EXERCISES = [
     "sentence": "Geht ihr mit ___ Kollegen essen?",
     "answer": "euren",
     "translation": {
-      "ru": "Вы идёте есть со своими коллегами?",
+      "ru": "Вы идёте есть с вашими коллегами?",
       "en": "Are you going out to eat with your colleagues?"
     },
     "gender": "Plural"
