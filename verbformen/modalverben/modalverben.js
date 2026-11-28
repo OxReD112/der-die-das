@@ -237,9 +237,7 @@ const ANSWER_FEEDBACK = {
   expected: { ru: "Richtig", en: "Richtig" },
   alternative: { ru: "Möglich · andere Bedeutung", en: "Möglich · andere Bedeutung" },
   alternativeTone: { ru: "Möglich · anderer Ton", en: "Möglich · anderer Ton" },
-  incorrect: { ru: "Nicht ganz", en: "Nicht ganz" },
-  target: { ru: "Здесь нужно выразить: ", en: "The intended meaning is: " },
-  entered: { ru: "Ваш вариант: ", en: "Your version: " }
+  incorrect: { ru: "Nicht ganz", en: "Nicht ganz" }
 };
 function checkAnswer() {
   if (checked) {
@@ -264,10 +262,8 @@ function checkAnswer() {
   $("sentence").innerHTML = sentenceWithGap(item, true, !ok && !alternative);
   // a valid other form: a different meaning (kann ↔ konnte) or only a different tone (kannst ↔ könntest)
   $("state").textContent = getTranslation(ANSWER_FEEDBACK, alternative && assessment.alternative.tone ? "alternativeTone" : assessment.kind);
-  $("answerFeedback").textContent = alternative
-    ? getTranslation(ANSWER_FEEDBACK, "target") + getTranslation(item, "intention") + ". "
-      + getTranslation(ANSWER_FEEDBACK, "entered") + getTranslation(assessment.alternative, "meaning")
-    : "";
+  // a valid other form: what the typed form means (the intended meaning stands under the verb above)
+  $("answerFeedback").textContent = alternative ? getTranslation(assessment.alternative, "meaning") : "";
   $("answerFeedback").hidden = !alternative;
   // „sie“ is she or they: the row says which (sie (Sg.) / sie (Pl.))
   const personLabel = item.grammarPerson === "sie" ? (item.person === "sie/Sie" ? "sie (Pl.)" : "sie (Sg.)") : item.grammarPerson;
