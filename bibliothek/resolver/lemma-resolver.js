@@ -2418,6 +2418,21 @@ function apostropheText(text) {
       const rows = reflexiveLemmas.get(base) || [];
       rows.push(entry); reflexiveLemmas.set(base, rows);
     }
+    // The field reflexive of a verb reading, read one way for our card and an external reading: the card's own field; an external reading
+    // (no card, or the separable index's imported entry) has the field of its light record (lightOver lays it over the reading) — true or an
+    // object; null when none.
+    const reflexiveFieldOf = (entry, verbBase) => entry && !entry.importedSeparable ? entry.reflexive || null :
+      lightByWordPos.get(`${norm(entry?.word || verbBase || "")}|verb`)?.reflexive || null;
+    // The field reflexive of a candidate, the same way: our card's (c.item), an external reading's from its light record.
+    const candidateReflexive = c => reflexiveFieldOf(c?.source === "main" ? c.item : null, norm(c?.lemma || "").replace(/^sich\s+/u, ""));
+    // The cases of sich of a verb's own reflexive readings: its «sich X» cards (reflexive_case), the field reflexive of its cards and of its
+    // light record (no case — Akkusativ). A record is read as the same field of a card.
+    const reflexiveReadings = verbBase => { const out = new Set(), base = norm(verbBase || "");
+      for (const e of lemmas.get("sich " + base) || []) if (e.type === "Verb") out.add(e.reflexive_case || "Akkusativ");
+      for (const e of lemmas.get(base) || []) if (e.type === "Verb" && e.reflexive && typeof e.reflexive === "object") out.add(e.reflexive.case || "Akkusativ");
+      const r = reflexiveFieldOf(null, base);
+      if (r) out.add(r.case || "Akkusativ");
+      return out; };
     const reflexiveForms = new Map();
     // a detached particle of a verb card — trug sich … zu, stell dir … vor — may close a reflexive link; its tap asks for it
     const verbParticles = new Set();
@@ -4149,9 +4164,9 @@ function apostropheText(text) {
         // a reflexive reading only from the field `reflexive` of a plain card — sich versuchen «попробовать себя» —, no own «sich X» card nor
         // external record
         const fieldOnly=!(reflexiveLemmas.get(base)||[]).length&&!rows.some(r=>r.entry&&reflexiveEntries.has(r.entry)||/^sich\s/u.test(norm(r.candidate?.lemma||'')))&&
-          rows.some(r=>r.entry?.reflexive);
+          rows.some(r=>reflexiveFieldOf(r.entry,base));
         // a card with the field `reflexive` has a reflexive reading too — bessern «исправиться»
-        let reflexive=(reflexiveLemmas.get(base)||[]).length>0||rows.some(r=>r.entry&&(reflexiveEntries.has(r.entry)||r.entry.reflexive)||/^sich\s/u.test(norm(r.candidate?.lemma||'')));
+        let reflexive=(reflexiveLemmas.get(base)||[]).length>0||rows.some(r=>r.entry&&reflexiveEntries.has(r.entry)||reflexiveFieldOf(r.entry,base)||/^sich\s/u.test(norm(r.candidate?.lemma||'')));
         const own=rows.some(r=>r.entry&&!reflexiveEntries.has(r.entry));
         let plain=own||rows.some(r=>r.candidate&&!/^sich\s/u.test(norm(r.candidate.lemma||'')));
         if(!own&&rows.some(r=>r.candidate&&!/^sich\s/u.test(norm(r.candidate.lemma||'')))&&typeof window!=='undefined'&&window.BibliothekRussianTranslations?.lookup){
@@ -4215,8 +4230,12 @@ function apostropheText(text) {
           if(/^\p{Lu}/u.test(tokens[v][0])&&!clauseInitial(sentence,tokens[v].index)&&!textStart&&tokens[v][0]!==tokens[v][0].toUpperCase())continue;
           // An own card of another part of speech with this very spelling and no own verb form (Einige, fast) is that word.
           const ownOther=(forms.get(words[v])||[]).filter(e=>e.type!=='Verb'&&norm(e.word)===words[v]&&['Pronomen','Adverb','Adjektiv','article','numeral','preposition','Konjunktion'].includes(e.type));
-          // An imperative opening the clause stays possible (Schon dich! — schonen).
-          if(ownOther.length&&!(forms.get(words[v])||[]).some(e=>e.type==='Verb')&&!(v===clause.start&&analyses[v].some(r=>r.kind==='imperative')))continue;
+          // An imperative opening the clause stays possible (Schon dich! — schonen); so does a participle closing a part with sich and a finite
+          // haben (Sie haben sich verheiratet — sich verheiraten, adjective-097 is no reading here; not Er hat sich verheiratet gefühlt).
+          const perfectWithSich=()=>analyses[v].some(r=>r.kind==='participle')&&clauseHasSich(clause)&&
+            words.slice(clause.start,clause.end+1).some(w=>HABEN_FINITE_WORD.test(w))&&
+            !analyses.slice(v+1,clause.end+1).some((rows,k)=>!HABEN_FINITE_WORD.test(words[v+1+k])&&rows.some(r=>['finite','infinitive','participle'].includes(r.kind)));
+          if(ownOther.length&&!(forms.get(words[v])||[]).some(e=>e.type==='Verb')&&!(v===clause.start&&analyses[v].some(r=>r.kind==='imperative'))&&!perfectWithSich())continue;
           let rows=[...analyses[v]];
           // (an own card of several words — sich zunutze machen — with its first part in place, see phraseInPlace)
           {const raw=tokens.slice(clause.start,clause.end+1).map(t=>t[0]);
@@ -4274,7 +4293,7 @@ function apostropheText(text) {
             const {controller,control,subjectClause,tense,zuIndex}=chain,nonLexical=chain.nonLexical||[];
             // a controller found among several readings of one word links sich only to a verb with an own reflexive reading — an own «sich X» card
             // or the field `reflexive`; um sich den Weg … zu leuchten keeps leuchten «светить»
-            if(chain.multiHost&&!(a.entry&&reflexiveEntries.has(a.entry))&&!a.entry?.reflexive&&!(reflexiveLemmas.get(a.base)||[]).length)continue;
+            if(chain.multiHost&&!(a.entry&&reflexiveEntries.has(a.entry))&&!reflexiveFieldOf(a.entry,a.base)&&!(reflexiveLemmas.get(a.base)||[]).length)continue;
             if(!control.person)continue;
             // With a reflexive controller (sich entscheiden, sich weigern) the pronoun belongs to it, not to a non-reflexive zu-infinitive (entschied
             // er sich … zurückzukehren; der beizutreten sich das Haus weigerte).
@@ -4496,9 +4515,9 @@ function apostropheText(text) {
             // The verb's reflexive readings in the data: an accusative one — the field reflexive (no case "Dativ") or an own «sich X» card
             // (sich treffen «встречаться») —, and a dative sich with an accusative object — reflexive.case "Dativ" or sich_dative on a card of its
             // base, an own «sich X» card with reflexive_case "Dativ" (sich vorstellen «представлять себе», sich freinehmen)
-            const baseCards=(lemmas.get(norm(a.base))||[]).filter(e=>e.type==='Verb'),sichCards=(lemmas.get('sich '+norm(a.base))||[]).filter(e=>e.type==='Verb');
-            const accusativeSichVerb=baseCards.some(e=>e.reflexive&&e.reflexive.case!=='Dativ')||sichCards.some(e=>e.reflexive_case!=='Dativ');
-            const dativeSichVerb=baseCards.some(e=>e.reflexive?.case==='Dativ'||e.sich_dative===true)||sichCards.some(e=>e.reflexive_case==='Dativ');
+            const readings=reflexiveReadings(a.base);
+            const accusativeSichVerb=readings.has('Akkusativ');
+            const dativeSichVerb=readings.has('Dativ')||(lemmas.get(norm(a.base))||[]).some(e=>e.type==='Verb'&&e.sich_dative===true);
             // Is w a word of time (data/noun-classes.json) or a compound ending in one — three letters or more before it (Vertrag ends in -trag, no
             // time); without a determiner of time (anyCompound false) only a compound of two time words, the first one maybe with -s
             // (Freitagnachmittag, Sonntagabend): einen Filmabend machen is an event, an object?
@@ -4690,7 +4709,7 @@ function apostropheText(text) {
               pronoun+3===clause.end&&/^(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)$/u.test(words[pronoun+1])&&timeWord(words[pronoun+2]));
             const onlyDativeReflexive=ownReflexiveCard&&a.entry.reflexive_case==='Dativ'&&
               ((lemmas.get(norm(a.base))||[]).some(e=>e.type==='Verb'&&!reflexiveEntries.has(e))||objectAfterSich)&&
-              !(lemmas.get(norm(a.base))||[]).some(e=>e.type==='Verb'&&e.reflexive)&&
+              !(lemmas.get(norm(a.base))||[]).some(e=>e.type==='Verb'&&e.reflexive)&&!reflexiveFieldOf(null,a.base)&&
               !(lemmas.get('sich '+norm(a.base))||[]).some(e=>e.type==='Verb'&&e!==a.entry&&e.reflexive_case!=='Dativ');
             // The field `reflexive` is an accusative sich by default — an object clause right after the verb group makes sich a dative, the field is
             // not taken (Sie sahen sich an, was passiert war → ansehen «смотреть»); a field whose own example takes such a clause keeps it (Ich frage
@@ -6426,7 +6445,7 @@ function apostropheText(text) {
             !(norm(tokens[j+1]?.[0] ?? "") === "zu" && norm(tokens[j+2]?.[0] ?? "") === "hause") &&
             !(norm(tokens[j][0]) === "nach" && /^\p{Lu}/u.test(tokens[j-1]?.[0] ?? "")) &&
             (!["hin","her"].includes(norm(tokens[j][0])) || tokens.slice(i+1,j).some(t => reflexivePronouns.has(norm(t[0]))) &&
-              possible.some(pair => pair.prefix === norm(tokens[j][0]) && (reflexiveEntries.has(pair.entry) || pair.entry?.reflexive || (reflexiveLemmas.get(norm(pair.entry?.word ?? "")) || []).length))) &&
+              possible.some(pair => pair.prefix === norm(tokens[j][0]) && (reflexiveEntries.has(pair.entry) || reflexiveFieldOf(pair.entry) || (reflexiveLemmas.get(norm(pair.entry?.word ?? "")) || []).length))) &&
             !(norm(tokens[j][0]) === "hin" && norm(tokens[j-1]?.[0] ?? "") === "bis") &&
             !["haben","sein","werden"].includes(norm(possible.find(pair => pair.prefix === norm(tokens[j][0]))?.entry?.word ?? "").slice(norm(tokens[j][0]).length)) &&
             (() => { let e = j+1; while (e+1 < tokens.length && !hard(e,e+1) && !soft(e,e+1)) e++;
@@ -18489,8 +18508,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // an own reflexive card of a plain verb: «sich X» or a card with the field `reflexive` (sich setzen)
     function ownReflexiveOf(base) {
       if (!base) return false;
-      return (lemmas.get("sich " + base) || []).some(e => e.type === "Verb") ||
-        (lemmas.get(base) || []).some(e => e.type === "Verb" && (e.reflexive || reflexiveEntries.has(e)));
+      return reflexiveReadings(base).size > 0;
     }
     // the word after a capital that may open a line of verse is a lowercase German word of our dictionary
     // (Wenn ich, Ob alt, So langsam) or the clitic 's (Wenn's): not a foreign name (Los Angeles, Fort de Souville)
@@ -20168,19 +20186,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return !afterPreposition(i) && (w === 'sich' || !!OWN_SUBJECT[w] && indices.some(k => norm(tokens[k][0]) === OWN_SUBJECT[w])); })
         .map(i => { const w = norm(tokens[i][0]); return ['mir','dir'].includes(w) ? 'Dativ' : ['mich','dich'].includes(w) ? 'Akkusativ' : accusativeShown(i) ? 'Dativ' : 'Akkusativ'; }));
       const lassenInPart = indices.some(i => LASSEN_FORM_WORD.test(norm(tokens[i][0])) || (verbAnalyses.get(norm(tokens[i][0])) || []).some(a => norm(a.base || '') === 'lassen'));
-      // The reflexive cases of the own «sich X» cards of verbBase.
-      const reflexiveCases = verbBase => { const out = new Set();
-        for (const e of lemmas.get('sich ' + verbBase) || []) if (e.type === 'Verb') out.add(e.reflexive_case || 'Akkusativ');
-        for (const e of lemmas.get(verbBase) || []) if (e.type === 'Verb' && e.reflexive && typeof e.reflexive === 'object' && !Array.isArray(e.reflexive)) out.add(e.reflexive.case || 'Akkusativ');
-        const r = lightByWordPos.get(`${verbBase}|verb`)?.reflexive;
-        if (r === true) out.add('Akkusativ'); else if (r && typeof r === 'object' && !Array.isArray(r)) out.add(r.case || 'Akkusativ');
-        return out; };
       // Is the plain pair of verb off because the part has its reflexive pronoun of a «sich X» card's case?
       const plainOff = (verb, verbBase) => sichCases.size > 0 && verbBase !== 'lassen' && !lassenInPart && !/^sich\s/u.test(norm(verb)) && !impersonal(verb) &&
-        [...reflexiveCases(verbBase)].some(c => sichCases.has(c));
+        [...reflexiveReadings(verbBase)].some(c => sichCases.has(c));
       // (and the other way round: a sich pair of a reflexive meaning of another case — wir teilen uns das Zimmer mit ihm: the dative sich is
       // «себе», the pair is teilen mit, not the accusative «sich teilen»)
-      const sichOff = (verb, verbBase) => /^sich\s/u.test(norm(verb)) && sichCases.size > 0 && !lassenInPart && (cs => cs.size > 0 && ![...cs].some(c => sichCases.has(c)))(reflexiveCases(verbBase));
+      const sichOff = (verb, verbBase) => /^sich\s/u.test(norm(verb)) && sichCases.size > 0 && !lassenInPart && (cs => cs.size > 0 && ![...cs].some(c => sichCases.has(c)))(reflexiveReadings(verbBase));
       // ===== THE STATE PARTICIPLE TAKES A «sich X» PAIR WITHOUT sich — the one place of this rule =====
       // A «sich X» row (sich spezialisieren auf, sich beteiligen an, sich richten auf) holds without sich in the part when its verb word is
       // (1) the tapped participle as an adjective / a state, a noun of the verb, a verb card of a state (stateish, the word's own tap), or
@@ -20703,7 +20714,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (linked.some(c => c.construction?.id === 'reflexive-verb' && c.construction.confidence !== 'tentative' && !c.reflexiveUnconfirmed &&
               base(c.lemma) === verbBase) &&
               // (not a sich of another case than the reflexive meaning's — wir teilen uns das Zimmer mit ihm: teilen mit)
-              (rows.some(r => /^sich\s/u.test(norm(r[0]))) || [...reflexiveCases(verbBase)].some(c => sichCases.has(c)))) verbName = 'sich ' + verbBase;
+              (rows.some(r => /^sich\s/u.test(norm(r[0]))) || [...reflexiveReadings(verbBase)].some(c => sichCases.has(c)))) verbName = 'sich ' + verbBase;
         } catch (_) { /* no reflexive evidence */ }
       }
       // The span of token i: {text, start, end}.
@@ -25067,7 +25078,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (new Set(group.map(c => norm(c.lemma).replace(/^sich\s+/u, ""))).size !== 1) return result;
       // (run95, sich … unterstellen — separable «укрыться» / inseparable «подчиниться»: the two verbs differ, the window stays)
       if (new Set(group.map(c => norm(c.item.separable_prefix || ""))).size !== 1) return result;
-      const withField = group.filter(c => c.item.reflexive || /^sich\s/u.test(norm(c.item.word || "")));
+      const withField = group.filter(c => candidateReflexive(c) || /^sich\s/u.test(norm(c.item.word || "")));
       if (withField.length !== 1) return result;
       return {...result, selected:withField[0], preferred:withField[0], status:"resolved", evidence:"reflexive-field-choice"};
     }
@@ -25222,9 +25233,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // oder or a noun (a genitive): teilen sich ausländische Investoren das Fell — das Fell is the object the count does not see)
       // (a field marked "direction": true is the meaning only with a direction group in the part — sich ins Metall
       // fressen, sich hindurch arbeiten; so fress ich mich, sich müde arbeiten — as with no field)
-      for (const c of all.filter(c => c.item?.reflexive?.direction))
+      for (const c of all.filter(c => candidateReflexive(c)?.direction))
         c.reflexiveFieldDirection = machenDirection(String(context?.sentence || ''), c.construction.pronoun?.start, true);
-      for (const c of all.filter(c => c.item?.reflexive && c.reflexiveDirectObject === undefined)) {
+      for (const c of all.filter(c => candidateReflexive(c) && c.reflexiveDirectObject === undefined)) {
         const sentence = String(context?.sentence || ''), at = c.construction.pronoun?.start, tokens = sharedTokens(sentence,'reflexiveDirectAccusative');
         const v = tokens.findIndex(t => t.index === at);
         if (v < 0) continue;
@@ -25244,7 +25255,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         c.reflexiveDirectObject = reflexiveDirectAccusative(sentence, tokens, at);
       }
       // (a field marked "direction" with no direction group is as no field: the external marks as for a verb with no field)
-      const rows = all.filter(c => (!c.item?.reflexive || c.item.reflexive.direction && !c.reflexiveFieldDirection) && !c.reflexiveMarks?.en);
+      const rows = all.filter(c => (!candidateReflexive(c) || candidateReflexive(c).direction && !c.reflexiveFieldDirection) && !c.reflexiveMarks?.en);
       for (const c of rows) {
         if (accusativeObjectAfter(context?.sentence, c.construction.pronoun) || nounObjectAfterSubject(context?.sentence, c.construction)) c.reflexiveObjectSign = true;
         // ((3): rule B takes the object only by the common count — directAccusativeBetween)
