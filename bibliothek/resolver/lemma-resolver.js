@@ -10587,6 +10587,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return directionSignIn(tokens,start,end,{skip:new Set([index]),own});
     }
     // The card of one infinitive with several own cards (sameInfinitiveSenseFrame), with a card's direction_required checked.
+    // The Partizip II of a card (the last word of its perfect_form: hat bestanden → bestanden).
+    const cardParticiple = c => norm(String(c.item.perfect_form || "").split(/\s+/u).pop());
+    // Is the tapped form of the cards spelled as their infinitive or Partizip II (not the zu-infinitive) and the finite verb of its part
+    // by form (finiteAloneInPart)?
+    function finiteAloneSpelling(word, context, cards) {
+      const w = norm(word), base0 = norm(cardLemmaBase(cards[0]) || ""), prefix0 = norm(cards[0]?.item?.separable_prefix || "");
+      if (!Number.isInteger(context?.tokenOffset) || w === prefix0 + "zu" + base0.slice(prefix0.length)) return false;
+      if (w !== base0 && !cards.some(c => cardParticiple(c) === w)) return false;
+      const sentence = String(context.sentence || ""), t = sharedTokens(sentence,'finiteAloneSpelling'), k = clickedTokenIndex(t,context.tokenOffset,word);
+      return k >= 0 && finiteAloneInPart(sentence,t,k);
+    }
     function sameInfinitiveSense(word, context, cards) {
       const found = sameInfinitiveSenseFrame(word, context, cards);
       if (found?.window) return found;
@@ -10618,6 +10629,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     //
     // The own card of an infinitive with several own cards that the frame of its clause proves (see above): {candidate, evidence} or
     // {window}; null when nothing decides.
+    // The evidences of sameInfinitiveSenseFrame that rest on what stands in the part: an object of the verb (not in a group with a
+    // preposition or a postposition, not of time) or a pair of one card.
+    const FRAME_BY_PART = new Set(["accusative-object","dative-object","complement-preposition","pair-frame","participle-preposition-pair"]);
     function sameInfinitiveSenseFrame(word, context, cards) {
       if (!context || !Number.isInteger(context.tokenOffset) || cards.length < 2) return null;
       // The card lemma without sich.
@@ -10629,9 +10643,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // with sein / haben in its clause takes the card of that auxiliary (feature 1).
       const prefix0 = norm(cards[0].item.separable_prefix || ""), base0 = base(cards[0]);
       // The participle of the card (last word of its perfect form).
-      const participleOf = c => norm(String(c.item.perfect_form || "").split(/\s+/u).pop());
-      const participle = cards.some(c => participleOf(c) === norm(word));
-      const nonFinite = norm(word) === base0 || norm(word) === prefix0 + "zu" + base0.slice(prefix0.length) || participle;
+      const participleOf = cardParticiple;
+      const zuForm = norm(word) === prefix0 + "zu" + base0.slice(prefix0.length), participleSpelling = cards.some(c => participleOf(c) === norm(word));
+      // (a form spelled as the infinitive or the Partizip II that is the finite verb of its part by form — Die Haushalte bestehen /
+      // bestanden aus Einzelpersonen: finiteAloneInPart — is read as the finite form)
+      const finiteHere = !context.mainRead && finiteAloneSpelling(word, context, cards);
+      const participle = participleSpelling && !finiteHere;
+      const nonFinite = (norm(word) === base0 || zuForm || participle) && !finiteHere;
+      // (advisor 29.11: the answer of main — the form read as spelled — stays, a card or a window (Die Wellen treiben an das Ufer, Wir
+      // ziehen in die Stadt); where main has none, a card of the finite form, as of a participle with its auxiliary below, only by an
+      // object or a pair of its part — with neither the window of main stays: Alle Schüler bestanden.)
+      if (finiteHere && !context.finiteAlone) {
+        const main = !context.asFinite && sameInfinitiveSenseFrame(word, {...context, mainRead:true}, cards);
+        if (main) return main;
+        const read = sameInfinitiveSenseFrame(word, {...context, finiteAlone:true}, cards);
+        return read?.candidate && FRAME_BY_PART.has(read.evidence) ? read : null;
+      }
       // A declined present participle right before its noun after a preposition / determiner has no object
       // — the sein card without complements (bei anbrechendem Tag «наступать»), when the other card is the haben card with Akkusativ.
       if (new RegExp(`^${base0}d(?:e|en|em|er|es)$`,"u").test(norm(word)) && Number.isInteger(context.tokenOffset)) {
@@ -10711,6 +10738,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         .map(q => new RegExp(`^${p}\\s*\\+\\s*(Akkusativ|Dativ)`,"u").exec(q.trim())?.[1]).filter(Boolean);
       // The case of the preposition group at token i.
       const phraseCase = i => prepositionPhraseCase(tokens,i,end);
+      // Does the group of the two-way preposition p at token i fit the card's case? A group that shows no case fits; for a finite form
+      // read by its part (finiteAlone) only the case the card's pattern names for p and the group shows by its form decides — a
+      // pattern with no case for p (ziehen «nach / in + … / zu + Dativ») decides nothing there (advisor 29.11).
+      const phraseCaseFits = (c,p,i) => { const k = phraseCase(i), named = caseOfPattern(c,p);
+        return context.finiteAlone ? !!k && named.includes(k) : !k || named.includes(k); };
       const TWO_WAY_P = TWO_WAY_PREPOSITION;
       // (a phrase that runs straight to the verb: no punctuation and no second noun phrase starting right after a noun — auf das Wort
       // dyaus zurückführen, auf Anregungen der … Architektur zurückzuführen; not im Nordosten von Wien Einzug gehalten)
@@ -10723,7 +10755,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (contractedPreposition(x.w)) return contractedPreposition(x.w) === p && caseOfPattern(c,p).includes(contractionCaseOf(x.w));
         if (x.w !== p) return false;
         if (!TWO_WAY_P.test(p)) return true;
-        const k = phraseCase(x.i); return !k || caseOfPattern(c,p).includes(k); });
+        return phraseCaseFits(c,p,x.i); });
       // The haben card whose own preposition stands in the part (when only haben cards compete), or null.
       const habenPrepPick = () => { if (!habenOnly) return null;
         const hit = cards.filter(c => cardPrepositions(c).some(p => prepFits(c,p)));
@@ -10776,6 +10808,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // Does a sein card's own preposition stand in the part (or has it none)?
         const seinOk = c => aux !== "sein" || !cardPrepositions(c).length || cardPrepositions(c).some(p => words.some(x => x.w === p));
         if (byAux.length === 1 && cards.length === 2 && seinOk(byAux[0])) return {candidate:byAux[0],evidence:'perfect-auxiliary'};
+        // (advisor 29.11) the participle reads its frame as the finite verb in the place of its finite haben / sein: the auxiliary
+        // stands for this verb's form of its person and tense, the participle is left out (Die Schüler haben die Prüfung bestanden →
+        // Die Schüler bestanden die Prüfung) — one reading of the frame. Only an object or a pair decides there: with neither the
+        // participle keeps the choice, a missing accusative proves nothing for it (Ich habe bestanden!, Der Bus hat hier gehalten).
+        const auxAt = !context.asFinite && words.find(x => SEIN_FINITE_WORD.test(x.w) || HABEN_FINITE_WORD.test(x.w));
+        const row = auxAt && verbRowsAt(tokens,auxAt.i).find(r => r.kind === "finite" && ["haben","sein"].includes(r.base));
+        const finite = row && formIn(formsOf(cards[0].item)?.[row.tense === "Präsens" ? "Präsens" : "Präteritum"] || {}, row.person)[0];
+        // (as for the finite form itself: an own adjective or adverb card of its spelling blocks the choice — traut beside getraut)
+        if (finite && !(forms.get(norm(finite)) || []).some(e => ["Adjektiv","Adverb"].includes(canonicalPos(e.type)))) {
+          const a = tokens[auxAt.i], p = tokens[index], gap = s => " ".repeat(s.length);
+          const synthetic = auxAt.i < index
+            ? sentence.slice(0,a.index) + finite + sentence.slice(a.index + a[0].length, p.index) + gap(p[0]) + sentence.slice(p.index + p[0].length)
+            : sentence.slice(0,p.index) + gap(p[0]) + sentence.slice(p.index + p[0].length, a.index) + finite + sentence.slice(a.index + a[0].length);
+          const read = sameInfinitiveSenseFrame(finite, {...context, sentence:synthetic, tokenOffset:a.index, asFinite:true}, cards);
+          if (read?.candidate && FRAME_BY_PART.has(read.evidence)) return read;
+        }
       }
       // a reflexive pronoun of the subject's person (weil du dich so wohl gehalten hast, wir halten uns) is a reflexive use too.
       const REFLEXIVE_OF = REFLEXIVE_SUBJECT;
@@ -10795,6 +10843,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       for (let i = start; i <= end; i++) if (prepositions.has(norm(tokens[i][0])))
         for (let k = i+1; k <= Math.min(end,i+4); k++) { if (norm(tokens[k][0]) === "nicht") break; inPhrase.add(k); if (/^\p{Lu}/u.test(tokens[k][0]) ||
           k === i+1 && PERSONAL_OBJECT_PRONOUN.test(norm(tokens[k][0])) && !(norm(tokens[k][0]) === "ihr" && /^\p{Lu}/u.test(tokens[k+1]?.[0] ?? ""))) break; }
+      // (a noun group before a postposition is in its group too — dem Gesetz zum Trotz, des Wetters wegen, meiner Meinung nach —, not the
+      // cards' own separated particle at the end of the part: Er zog dem Vater nach; advisor 29.11)
+      const postpositionStarts = new Set();
+      for (let i = start + 1; i <= end; i++) {
+        const card = ["dative","genitive","accusative"].map(c => postpositionAt(tokens,i,c)).find(Boolean);
+        if (!card || !/^\p{Lu}/u.test(tokens[i-1][0]) || prefix0 && i === end && norm(tokens[i][0]) === prefix0) continue;
+        // (a group of its own right after it makes the word a preposition there: Er fuhr Pfingsten nach Hause)
+        const size = Math.max(...postpositionForms.filter(f => f.card === card && f.words.every((w,k) => tokens[i+k] && norm(tokens[i+k][0]) === w)).map(f => f.words.length));
+        const next = tokens[i+size];
+        if (next && i+size <= end && (/^\p{Lu}/u.test(next[0]) || DETERMINER_WORD.test(norm(next[0])))) continue;
+        postpositionStarts.add(i);
+        inPhrase.add(i-1);
+        for (let k = i-2; k >= Math.max(start,i-5) && /^\p{Ll}/u.test(tokens[k][0]); k--) { inPhrase.add(k); if (DETERMINER_WORD.test(norm(tokens[k][0]))) break; }
+      }
       // (um / statt / ohne before a zu-infinitive open its clause, they are no prepositions: Um den Schlitten nach Hause zu
       // ziehen — den Schlitten is the object)
       if (nonFinite && ZU_INFINITIVE_OPENERS.includes(norm(tokens[start][0])) && words.some(x => x.w === "zu" && x.i === index - 1))
@@ -10844,7 +10906,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // one noun phrase subject at the clause start (Der Junge zog …, Die Katze stieß …): an own noun, not after a preposition,
       // not a time word (Die ganze Nacht …), not der + a feminine / plural noun (dative: Der Mutter …).
       // Not dieser / jener: also a genitive (dieser Tage).
-      const NOM_DET = /^(?:der|die|das|ein|eine|mein|meine|dein|deine|sein|seine|unser|unsere|euer|eure|kein|keine)$/u;
+      // (also the plural quantifiers, nominative or accusative as die: Alle Schüler bestanden die Prüfung; advisor 29.11)
+      const NOM_DET = /^(?:der|die|das|ein|eine|mein|meine|dein|deine|sein|seine|unser|unsere|euer|eure|kein|keine|alle|beide|viele|einige|manche|wenige)$/u;
       const TIME_NOUN = PERIOD_NOUN;
       // Has token k only own noun cards?
       const ownNounOnly = k => { const e = forms.get(norm(tokens[k]?.[0] ?? "")) || []; return e.length > 0 && e.every(x => x.type === "Nomen"); };
@@ -11184,7 +11247,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // for a card only when the case its group shows fits the card's pattern — ging in seiner Würdigung … auf … ein: in + Dativ is no
       // «входить во что-либо»)
       const shownCaseFits = (c,p) => { const at = words.filter(x => x.w === p);
-        return !TWO_WAY_PREPOSITION.test(p) || !caseOfPattern(c,p).length || !at.length || at.some(x => { const k = phraseCase(x.i); return !k || caseOfPattern(c,p).includes(k); }); };
+        return !TWO_WAY_PREPOSITION.test(p) || !caseOfPattern(c,p).length && !context.finiteAlone || !at.length || at.some(x => phraseCaseFits(c,p,x.i)); };
       // Does the preposition p of the card count in the part (in the clause with a case its form fits, or contracted)?
       const prepCounts = (c,p) => (((clauseWords.has(p) && shownCaseFits(c,p)) || contractedAcc(c,p)) && !(daStart && looseAfter && daStart.w.match(DA_PREP)[1] === p && !words.some(x => x.w === p))) && !(p === "für" && accPrep(c).includes("für") &&
         !words.some(x => x.w === "für" && predicateAfter(x.i)) && !(daPreps.includes("für") && free.some(x => OBJ_PRON.test(x.w))));
@@ -11274,6 +11337,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const DIRECTION_WORD = /^(?:hinein|herein|hinaus|heraus|hinauf|herauf|hinab|herab|hinunter|herunter|hinüber|herüber|weg|fort|davon|heim|zurück|weiter|vorbei|heran|empor|entgegen|entlang|abwärts|aufwärts)$/u;
         // Is x a preposition of a place / goal (nach Hause, zu dem Haus, in die Stadt …)?
         const toPlace = x => { const w1 = norm(tokens[x.i+1]?.[0] ?? "");
+          if (postpositionStarts.has(x.i)) return false;
           if (basePreposition(x.w) === "zu" || isDirectionContraction(x.w)) return x.i < end;
           // (nach mir / nach Kräften / nach Mitternacht is no direction: nach Hause, a place name, or a determiner + noun)
           if (x.w === "nach") return x.i < end && !DATIVE_SINGULAR_DETERMINERS.includes(w1) && w1 !== "der" && !/^(?:dem|einem)$/u.test(w1) && !PERSONAL_OBJECT_PRONOUN.test(w1) &&
@@ -14687,6 +14751,59 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         text = blank(text,tokens[first].index,tokens[seriesMemberStart(sentence,tokens,p)].index);
       }
       return text;
+    }
+    // Is the verb form at token at the finite verb of its part by form (advisor 29.11): a form spelled as the Partizip II or the infinitive
+    // (verstanden, beschrieben, bestanden; bestehen) with no auxiliary (haben / sein / werden), no modal and no other finite verb in its
+    // part, and a subject of the plural there (wir, sie / Sie, a relative die / welche opening the part, a noun not inside a group with
+    // a preposition); not after zu. A part ends at a mark, a subordinator and und / oder before a clause of its own (Sie beschrieben den
+    // Weg und haben gelacht). No subject — no finite verb: Wie beschrieben, …; Die Kinder, kaum erschienen, sangen.
+    const FINITE_ALONE_PART = Object.freeze({marks:GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL, coordinators:"clause"});
+    function finiteAloneInPart(sentence, tokens, at) {
+      if (!tokens[at] || norm(tokens[at-1]?.[0] ?? "") === "zu") return false;
+      let {start, end} = partSpanAt(sentence,tokens,at,FINITE_ALONE_PART);
+      // (a series of finite forms with one subject — Wir kamen herein und verstanden sofort, Die Kinder sangen, tanzten und erschienen —:
+      // right after und / oder / aber / sowie or a comma, the word before that no participle or adjective (erschöpft und zerrissen is a
+      // series of those), the form shares the part before: its subject, and its finite verbs before the form do not count; advisor 29.11)
+      const joiner = at - 1 >= 0 && (/^(?:und|oder|aber|sowie)$/u.test(norm(tokens[at-1][0])) ? at - 1 : seriesGap(sentence,tokens,at-1) === "," ? at : -1);
+      const left = joiner >= 1 ? tokens[joiner-1] : null;
+      // (after a comma only another finite verb: sangen, tanzten — not Die Kinder, erschienen in großer Zahl, sangen)
+      const inSeries = !!left && !participleLikeWord(left[0]) && !(forms.get(norm(left[0])) || []).some(e => e.type === "Adjektiv") &&
+        (joiner < at || finiteVerbToken(left));
+      if (inSeries && start >= joiner - 1) start = partSpanAt(sentence,tokens,joiner-1,FINITE_ALONE_PART).start;
+      // (a part opened by und / oder / aber whose form is not right after it needs a pronoun subject: a noun there may be the object
+      // of a series with the auxiliary before — »Ich habe gekegelt,« antwortete er, »und ein paar Heller verloren.«)
+      const openedByCoordinator = !inSeries && /^(?:und|oder|aber|sowie)$/u.test(norm(tokens[start][0]));
+      let subject = false, pronoun = false;
+      for (let k = start; k <= end; k++) {
+        if (k === at) continue;
+        const w = norm(tokens[k][0]);
+        // (an auxiliary of the part: also the Partizip II of one — erhoben worden, gewesen)
+        if (auxiliaryAt(tokens,k) || /^(?:worden|geworden|gewesen|gehabt)$/u.test(norm(tokens[k][0])) ||
+            verbRowsAt(tokens,k).some(r => MODAL_VERB_SET.has(r.base))) return false;
+        if (finiteVerbToken(tokens[k]) && !(inSeries && k < at)) return false;
+        if (["ich","du","er","ihr","man"].includes(w)) return false;
+        // (a relative die / welche opening the part — not an article before its noun: …, der St. Agatha-Orden verliehen)
+        const article = k+1 < tokens.length && /^\p{Lu}/u.test(tokens[k+1][0]);
+        if (w === "wir" || w === "sie" || k === start && k > 0 && k < at && ["die","welche"].includes(w) && !article && partOpensAt(sentence,tokens,k)) subject = pronoun = true;
+        // (a bare noun right after als / wie is a predicate, no subject: Als Teil der Planung entstanden, …)
+        else if (!openedByCoordinator && /^\p{Lu}/u.test(tokens[k][0]) && !DETERMINER_WORD.test(w) && !prepositions.has(w) && !opensSubordinatePartAt(sentence,tokens,k) &&
+            !(k > 0 && /^(?:als|wie)$/u.test(norm(tokens[k-1][0])))) {
+          // (back over the group's lowercase words to its start: after a preposition it is a group of that preposition, after another
+          // noun its attribute — Teil der Planung)
+          let j = k - 1; while (j >= start && j !== at && /^\p{Ll}/u.test(tokens[j][0]) && !prepositions.has(norm(tokens[j][0]))) j--;
+          const inGroup = j >= start && j !== at && (prepositions.has(norm(tokens[j][0])) || /^\p{Lu}/u.test(tokens[j][0]) && !DETERMINER_WORD.test(norm(tokens[j][0])));
+          if (!inGroup) subject = true;
+        }
+      }
+      // (a main-clause part of a noun group and the form last, no pronoun — a headline participle with the auxiliary left out: Spiel
+      // verloren., Einhundertfünfzig Punkte verloren. —: no finite verb by form; advisor 29.11. Die Gäste erschienen. too, as on main)
+      // (a subordinate part keeps its verb last: Als die Gäste erschienen, …; the article at the start of a sentence opens none)
+      const subordinate = opensSubordinatePartAt(sentence,tokens,start) && !(DETERMINER_WORD.test(norm(tokens[start][0])) &&
+        (start === 0 || start+1 < tokens.length && /^\p{Lu}/u.test(tokens[start+1][0])));
+      // (last: nothing after it in the part, no number either — Die Bücher erschienen 1990 und …)
+      const last = at === end && !/\d/u.test(sentence.slice(tokens[at].index + tokens[at][0].length, at+1 < tokens.length ? tokens[at+1].index : sentence.length));
+      if (subject && !pronoun && last && !inSeries && !subordinate) return false;
+      return subject;
     }
     // The verb analyses of a lower-case spelling, also with ß written ss; a Swiss ss spelling with no analyses of its own is read
     // with ß as a second try (heisst — heißt; wissen, müssen have their own).
@@ -21578,10 +21695,24 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           const others = []; for (let x = a; x <= b; x++) if (x !== at) others.push(x);
           return {sentence, tokens, at, a, b, low, others, aux:others.some(x => AUX_OR_MODAL.test(low(x)))};
         })();
+        // (verstanden, beschrieben, erschienen — the Präteritum plural spelled as the Partizip II) the finite verb of its part by form
+        // (finiteAloneInPart: no auxiliary, modal or other finite verb there, a plural subject): Präteritum — Wir verstanden nichts, Die
+        // Kinder erschienen pünktlich, Als sie den Weg beschrieben, …; a form that is its Konjunktiv II too (beschrieben, verglichen) takes
+        // the rule of the strong forms spelled alike above (weakPastIndicative)
         // (verstanden, bestanden, entstanden, gestanden — the Präteritum plural spelled as the Partizip II) with wir / sie / Sie in its
-        // part and no auxiliary or modal there: Präteritum — weil sie es selbst nicht richtig verstanden, Sie verstanden nichts
+        // part and no auxiliary or modal there: Präteritum — weil sie es selbst nicht richtig verstanden, Sie standen da und verstanden
+        // nichts (a finite verb of a series beside it; the rule of main, kept beside finiteAloneInPart below — advisor 29.11)
         if (ownPart && !ownPart.aux && labels.has("Präteritum") && /en$/u.test(form) && [...labels].every(t => ["Präteritum","Partizip II","Partizip"].includes(t)) &&
           ownPart.others.some(x => /^(?:wir|sie|Sie)$/u.test(ownPart.tokens[x][0])) && !ownPart.others.some(x => /^(?:ich|du|er|ihr|man)$/u.test(ownPart.tokens[x][0]))) return {tense:"Präteritum"};
+        // (also the reflexive group: Sie entschieden sich dagegen)
+        const alone = (() => { if (separableSpans || k && k.id !== "reflexive-verb" || !Number.isInteger(context?.tokenOffset)) return false;
+          const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence, "formFeatures"), at = clickedTokenIndex(tokens, context.tokenOffset, word);
+          return at >= 0 && finiteAloneInPart(sentence, tokens, at); })();
+        if (alone && labels.has("Präteritum") && /en$/u.test(form) && [...labels].every(t => ["Präteritum","Konjunktiv II","Partizip II","Partizip"].includes(t))) {
+          if (!labels.has("Konjunktiv II")) return {tense:"Präteritum"};
+          const past = weakPastIndicative(base, context.tokenOffset, context);
+          return past === true ? {tense:"Präteritum"} : past === "doubt" ? {tense:"Präteritum / Konjunktiv II"} : past === "konj" ? {tense:"Konjunktiv II"} : null;
+        }
         // (a participle with no finite verb in its part is marked only where the form is a participle alone — Tür
         // geöffnet., gesammelt — by the rule below; a form that is also a Präsens / Präteritum (entdeckt, überprüft,
         // regiert: Geld regiert.) keeps no tense
@@ -22654,8 +22785,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // the parts of the sentence (see above)? true / false.
     function coordinatorOpensClause(tokens, i, sentence = null, participles = null) {
       if (i < 2 || !tokens[i] || !COORDINATORS_WITHOUT_COMMA.includes(norm(tokens[i-1][0]))) return false;
-      if (sentence && /^\s*\d[\d.,]*\s*%?\s*$/u.test(String(sentence).slice(tokens[i-1].index + tokens[i-1][0].length, tokens[i].index))) return false;
-      { const key = norm(tokens[i][0]), after = sentence && tokens[i+1] ? String(sentence).slice(tokens[i].index + tokens[i][0].length, tokens[i+1].index) : "";
+      // (a number between und and the word — 3 und 4 sind 7 — joins two numbers; it opens a clause only as the subject of a finite verb
+      // right after it when the part before und has its own finite verb: … bestanden aus Einzelpersonen und 20,4 % waren Paare)
+      const numberAfter = sentence && /^\s*\d[\d.,]*\s*%?\s*$/u.test(String(sentence).slice(tokens[i-1].index + tokens[i-1][0].length, tokens[i].index));
+      if (!numberAfter) { const key = norm(tokens[i][0]), after = sentence && tokens[i+1] ? String(sentence).slice(tokens[i].index + tokens[i][0].length, tokens[i+1].index) : "";
         // (a particle after und closing the part opens it — not a pair of particles around und that is an expression of the dictionary:
         // hin und her, auf und ab, auf und davon, also with the hyphen hin- und zurück; springst hinaus und herein — the scan stops at the first particle)
         if (COORDINATOR_PARTICLE.test(key) && key !== norm(tokens[i-2][0]) && (!tokens[i+1] || GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(after)) &&
@@ -22678,7 +22811,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (also a determiner before a capitalized word — meine Katze: meine is no «ich meine» there)
       const attributive = k => /^\p{Lu}/u.test(tokens[k+1]?.[0] ?? "") && (DETERMINER_WORD.test(norm(tokens[k][0])) ||
         (forms.get(norm(tokens[k][0])) || []).some(e => e.type === "Adjektiv") && (forms.get(norm(tokens[k+1][0])) || []).some(e => e.type === "Nomen"));
-      if (finiteLow(i) && !attributive(i)) return true;
+      if (!numberAfter && finiteLow(i) && !attributive(i)) return true;
       // Has the part before und its own finite verb?
       const finiteBefore = () => {
         // (the part before und ends at punctuation or at an earlier und / oder — meine Katze und ich fühlten uns …, after hat … genommen
@@ -22689,6 +22822,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         for (let k = a; k <= i - 2; k++) if (finiteLow(k) && !attributive(k)) return true;
         return false;
       };
+      if (numberAfter) return finiteLow(i) && !attributive(i) && finiteBefore();
       if (SUBJECT_PRONOUN.test(norm(tokens[i][0])) && finiteLow(i+1) && !attributive(i+1)) return finiteBefore();
       // (the second place — an adverb, or a determiner + a noun, then an unambiguously finite verb, opens a
       // part, again only when the part before und has its own finite verb: Der Himmel war jetzt klar und das Meer schimmerte …, und
