@@ -23,7 +23,7 @@
     const errors=[];
     rows.forEach((row,index)=>{
       const item=dictionary.get(row.dictionaryId),check=window.WortschatzDictionaryCard.check(item);
-      const fail=(code,reason)=>errors.push({n:index+1,dictionaryId:row.dictionaryId ?? null,base:item?.word || item?.infinitive || row.card?.base || '',code,reason});
+      const fail=(code,reason)=>errors.push({n:index+1,dictionaryId:row.dictionaryId ?? null,base:row.card?.base || item?.word || item?.infinitive || '',code,reason});
       if(!check.available){fail(check.error.code,check.error.reason);return;}
       if(!(['en','ru'].includes(row.lang)||packLang(row.lang))||typeof row.edited!=='boolean'){fail('IMPORT_ROW_INVALID','Invalid draft language or edit flag');return;}
       const fields=row.edited ? row.card : window.WortschatzDictionaryCard.create(item,row.lang);
@@ -44,7 +44,8 @@
       default: return error.reason; // card checks (WortschatzCollection normalize / prepare) are already in the user's language
     }
   }
-  // one sentence per word: «Haus: В словаре нет этой статьи.» — no row or record number; several are joined with a space
+  // one sentence per word, named as in the learner's list (an edited name, else the dictionary word):
+  // «Haus: В словаре нет этой статьи.» — no row or record number; several are joined with a space
   function describe(error) {
     const text = String(reasonText(error) || '').trim();
     return `${error.base || tx('Unknown word', 'Неизвестное слово')}: ${/[.!?]$/.test(text) ? text : text + '.'}`;

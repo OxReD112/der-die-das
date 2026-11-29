@@ -194,7 +194,7 @@ window.SPECIAL_VERB_EXERCISES = [
     meaningContrast: {"ru": "kannst — более прямой вопрос или просьба; könntest — мягче.", "en": "kannst — a more direct question or request; könntest — more tentative."},
     sentence: "___ du mir bitte die Datei schicken?",
     answer: "Könntest",
-    translation: {"ru": "Не мог(ла) бы ты прислать мне файл?", "en": "Could you send me the file, please?"},
+    translation: {"ru": "Не мог бы ты прислать мне файл?", "en": "Could you send me the file, please?"},
     grammarPerson: "du"
   },
   {
@@ -230,7 +230,7 @@ window.SPECIAL_VERB_EXERCISES = [
     meaningContrast: {"ru": "kann — возможность утверждается прямо; könnte — рассматривается как вариант или зависит от условия.", "en": "kann — states possibility directly; könnte — considers an option or depends on a condition."},
     sentence: "Was ___ ich jetzt machen?",
     answer: "könnte",
-    translation: {"ru": "Что я мог(ла) бы сейчас сделать?", "en": "What could I do now?"},
+    translation: {"ru": "Что я могла бы сейчас сделать?", "en": "What could I do now?"},
     grammarPerson: "ich"
   },
   {
@@ -698,7 +698,7 @@ window.SPECIAL_VERB_EXERCISES = [
     meaningContrast: {"ru": "könntest — лишь возможное предположение; dürftest здесь означает «скорее всего».", "en": "könntest — only a possibility; dürftest here means “likely”."},
     sentence: "Du ___ recht haben.",
     answer: "dürftest",
-    translation: {"ru": "Ты, скорее всего, прав(а).", "en": "You're probably right."},
+    translation: {"ru": "Ты, скорее всего, прав.", "en": "You're probably right."},
     grammarPerson: "du"
   },
   {
@@ -890,7 +890,7 @@ window.SPECIAL_VERB_EXERCISES = [
     meaningContrast: {"ru": "solltest также может выражать совет сейчас; sollst — текущее поручение.", "en": "solltest can also express advice now; sollst — a current instruction."},
     sentence: "Solltest du ihm gestern Bescheid sagen?",
     answer: "Solltest",
-    translation: {"ru": "Ты должен(на) был(а) вчера ему сообщить?", "en": "Were you supposed to let him know yesterday?"},
+    translation: {"ru": "Ты должна была вчера ему сообщить?", "en": "Were you supposed to let him know yesterday?"},
     grammarPerson: "du"
   },
   {
@@ -1142,7 +1142,7 @@ window.SPECIAL_VERB_EXERCISES = [
     meaningContrast: {"ru": "willst — текущее желание выражено прямо; wolltest смягчает вопрос, но может означать и прошлое желание.", "en": "willst — expresses a current wish directly; wolltest softens the question but can also mean an earlier wish."},
     sentence: "___ du noch etwas sagen?",
     answer: "Wolltest",
-    translation: {"ru": "Ты хотел(а) ещё что-то сказать?", "en": "Did you want to say something else?"},
+    translation: {"ru": "Ты хотел ещё что-то сказать?", "en": "Did you want to say something else?"},
     grammarPerson: "du"
   },
   {
@@ -1322,7 +1322,7 @@ window.SPECIAL_VERB_EXERCISES = [
     meaningContrast: {"ru": "willst — то же желание выражено прямее; möchtest — вежливо и мягко.", "en": "willst — expresses the wish more directly; möchtest — polite and tentative."},
     sentence: "Möchtest du mit uns essen?",
     answer: "Möchtest",
-    translation: {"ru": "Ты хотел(а) бы поесть с нами?", "en": "Would you like to eat with us?"},
+    translation: {"ru": "Ты хотела бы поесть с нами?", "en": "Would you like to eat with us?"},
     grammarPerson: "du"
   },
   {
@@ -1418,7 +1418,7 @@ window.SPECIAL_VERB_EXERCISES = [
     meaningContrast: {"ru": "Du konntest mich anrufen — возможность была; hättest … können здесь подчёркивает упущенную возможность.", "en": "Du konntest mich anrufen — the chance existed; hättest … können here highlights a missed chance."},
     sentence: "Du hättest mich anrufen ___.",
     answer: "können",
-    translation: {"ru": "Ты мог(ла) бы мне позвонить.", "en": "You could have called me."},
+    translation: {"ru": "Ты мог бы мне позвонить.", "en": "You could have called me."},
     grammarPerson: "du"
   },
   {

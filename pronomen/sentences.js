@@ -413,7 +413,7 @@ window.PRONOUN_EXERCISES = [
     "sentence": "Schön, ___ wiederzusehen.",
     "answer": "Sie",
     "translation": {
-      "ru": "Рад(а) снова Вас видеть.",
+      "ru": "Рада снова Вас видеть.",
       "en": "Nice to see you again."
     }
   },
@@ -589,7 +589,7 @@ window.PRONOUN_EXERCISES = [
     "sentence": "Hast du ___ Termin abgesagt?",
     "answer": "deinen",
     "translation": {
-      "ru": "Ты отменил(а) свою запись к врачу?",
+      "ru": "Ты отменил свою запись к врачу?",
       "en": "Did you cancel your appointment?"
     },
     "gender": "Maskulin"
@@ -601,7 +601,7 @@ window.PRONOUN_EXERCISES = [
     "sentence": "Wo hast du ___ Handy gekauft?",
     "answer": "dein",
     "translation": {
-      "ru": "Где ты купил(а) свой телефон?",
+      "ru": "Где ты купила свой телефон?",
       "en": "Where did you buy your phone?"
     },
     "gender": "Neutrum"
@@ -613,7 +613,7 @@ window.PRONOUN_EXERCISES = [
     "sentence": "Hast du ___ Sachen schon gepackt?",
     "answer": "deine",
     "translation": {
-      "ru": "Ты уже собрал(а) свои вещи?",
+      "ru": "Ты уже собрал свои вещи?",
       "en": "Have you packed your things yet?"
     },
     "gender": "Plural"

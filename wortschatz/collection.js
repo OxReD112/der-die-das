@@ -144,7 +144,7 @@
     const sentence = str(raw.sentence);
     if (!sentence) return { reason: L("No sentence", "Нет предложения") };
     const parts = hiddenParts(sentence);
-    if (!parts.length || parts.some(p => !p)) return { reason: L("No word marked with {{c1::…}} in the sentence", "В предложении не отмечено слово {{c1::…}}") };
+    if (!parts.length || parts.some(p => !p)) return { reason: L("No word to practise is marked in the sentence", "В предложении не отмечено слово, которое тренировать") };
     const translation = translationValue(raw.translation);
     if (!translation) return { reason: L("No meaning", "Нет значения") };
     const clean = sentence.replace(CLOZE, (m, w) => "{{c1::" + w.trim() + "}}");

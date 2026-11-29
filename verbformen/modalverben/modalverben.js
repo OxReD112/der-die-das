@@ -542,7 +542,7 @@ const MODAL_FORM_MEANINGS = {
   ],
   mögen: [
     { label: { en: "I like it", ru: "мне нравится" }, column: 0, example: "Ich *mag* Kaffee." },
-    { label: { en: "I'd like (polite wish)", ru: "я бы хотел(а)" }, column: 2, example: "Ich *möchte* einen Kaffee." }
+    { label: { en: "I'd like (polite wish)", ru: "мне хотелось бы" }, column: 2, example: "Ich *möchte* einen Kaffee." }
   ],
   sollen: [
     { label: { en: "someone wants me to", ru: "кто-то хочет, чтобы я" }, column: 0, example: "Ich *soll* dich grüßen." },

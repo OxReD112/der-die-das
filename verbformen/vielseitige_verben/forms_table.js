@@ -42,7 +42,7 @@ window.VV_TABLE = {
       ["werden", "wurden", "würden"]
     ],
     p2: [
-      ["geworden", { en: "became", ru: "стал(а)" }],
+      ["geworden", { en: "became", ru: "стал" }],
       ["worden", { en: "Passiv", ru: "Passiv" }]
     ],
     meanings: [
@@ -51,7 +51,7 @@ window.VV_TABLE = {
         job: "become",
         lit: { cols: [0, 1], p2: [0] },
         blocks: [["werden", "verb"], [{ en: "adjective / noun", ru: "прилагательное / существительное" }, "part"]],
-        means: { en: "becomes, became", ru: "становится, стал(а)" },
+        means: { en: "becomes, became", ru: "становится, стал" },
         ex: "Auf der Rückfahrt *wurden* die Kinder schnell _müde_.",
         perfekt: { pattern: "sein + geworden", ex: "Meine Schwester ist Lehrerin *geworden*." }
       },
@@ -338,7 +338,7 @@ window.VV_TABLE = {
         job: "happen",
         lit: { p2: [0] },
         blocks: [["haben", "plain"], [{ en: "illness", ru: "болезнь" }, "part"], ["bekommen", "verb"]],
-        means: { en: "caught (a cold …)", ru: "заболел(а)" },
+        means: { en: "caught (a cold …)", ru: "заболел" },
         ex: "Ich habe _eine Erkältung_ *bekommen*."
       },
       {

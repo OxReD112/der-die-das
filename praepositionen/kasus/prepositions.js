@@ -290,7 +290,7 @@ window.PRAEPOSITIONEN = [
     translation: { ru: "вместо", en: "instead of, in place of" },
     cases: [{ case: "Genitiv", status: "standard" }],
     example: "Ich bin anstelle meines Bruders gekommen.",
-    exampleTranslation: { ru: "Я пришёл(а) вместо брата.", en: "I came instead of my brother." },
+    exampleTranslation: { ru: "Я пришла вместо брата.", en: "I came instead of my brother." },
     note: { ru: "Также: anstelle von + Dativ.", en: "Also: anstelle von + Dativ." }
   },
   {
@@ -314,7 +314,7 @@ window.PRAEPOSITIONEN = [
       en: "Dativ is also possible, but Genitiv is more common."
     },
     example: "Dank deines Tipps habe ich den Job bekommen.",
-    exampleTranslation: { ru: "Благодаря твоему совету я получил(а) работу.", en: "Thanks to your tip, I got the job." }
+    exampleTranslation: { ru: "Благодаря твоему совету я получил работу.", en: "Thanks to your tip, I got the job." }
   },
   {
     preposition: "mithilfe",
@@ -322,7 +322,7 @@ window.PRAEPOSITIONEN = [
     cases: [{ case: "Genitiv", status: "standard" }],
     example: "Mithilfe eines Wörterbuchs habe ich den Text übersetzt.",
     exampleTranslation: {
-      ru: "С помощью словаря я перевёл(а) текст.",
+      ru: "С помощью словаря я перевела текст.",
       en: "I translated the text with the help of a dictionary."
     },
     note: { ru: "Также: mithilfe von + Dativ.", en: "Also: mithilfe von + Dativ." }
@@ -341,7 +341,7 @@ window.PRAEPOSITIONEN = [
     cases: [{ case: "Genitiv", status: "standard" }],
     example: "Angesichts des hohen Preises habe ich das Auto nicht gekauft.",
     exampleTranslation: {
-      ru: "Учитывая высокую цену, я не купил(а) машину.",
+      ru: "Учитывая высокую цену, я не купил машину.",
       en: "Given the high price, I didn't buy the car."
     }
   },

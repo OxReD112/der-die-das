@@ -437,7 +437,7 @@ window.VV_FORMS = {
 /* Same form name, different use: the rows show the use + a tiny example instead of the form name. */
 window.VV_USE_PAIRS = {
   "geworden|worden": {
-    geworden: { en: "became", ru: "стал(а)" },
+    geworden: { en: "became", ru: "стал" },
     worden: { en: "Passiv", ru: "Passiv" }
   },
   // no rows here: three lines with the rule (only in the Perfekt sentences — in Präsens „lassen“ is just a person form)
@@ -473,7 +473,7 @@ window.VV_USE_PAIRS = {
     seinPerf: { en: "sein: movement, change + *sein, bleiben, passieren*", ru: "sein: движение, изменение + *sein, bleiben, passieren*" },
     seinZuCan: { en: "sein + zu: the thing that can / must be done — *Die Aufgabe ist zu lösen*", ru: "sein + zu: вещь, которую можно / нужно сделать — *Die Aufgabe ist zu lösen*" },
     habenZuMust: { en: "haben + zu: the person who has to act — *Ich habe zu tun*", ru: "haben + zu: человек, которому нужно действовать — *Ich habe zu tun*" },
-    lassArr: { en: "lassen = you arrange it yourself", ru: "lassen = ты сам(а) это устраиваешь" },
+    lassArr: { en: "lassen = you arrange it yourself", ru: "lassen = это устраиваешь ты" },
     bekGet: { en: "bekommen = it's given to you, you just receive it", ru: "bekommen = тебе это дают, ты только получаешь" },
     habenPerf: { en: "haben: most verbs", ru: "haben: большинство глаголов" },
     bekGiven: { en: "bekommen + Partizip II = you receive it — *bekam es geschenkt*", ru: "bekommen + Partizip II = ты получаешь — *bekam es geschenkt*" },
@@ -544,7 +544,7 @@ window.VV_USE_PAIRS = {
     "lassen>werden": {
       only: ["haveDone"],
       lines: [
-        { en: "werden + infinitive = future: you will do it (yourself)", ru: "werden + Infinitiv = будущее: ты сделаешь это сам(а)" },
+        { en: "werden + infinitive = future: you will do it (yourself)", ru: "werden + Infinitiv = будущее: это сделаешь ты" },
         { en: "lassen + infinitive = someone else does it", ru: "lassen + Infinitiv = сделает кто-то другой" }
       ]
     },
