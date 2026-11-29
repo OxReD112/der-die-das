@@ -9076,7 +9076,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               // Neither proven: the link is right either way, the tense is not
               // («Futur I / Passiv»).
               main = infinitives(tail); id = "werden-future-or-passive";
-              note = {en:"Futur I or passive",ru:"Futur I или пассив"};
+              note = {en:"Futur I or Passiv",ru:"Futur I или Passiv"};
               meaning = {en:"auxiliary: future or passive",ru:"вспомогательный глагол: будущее время или пассив"};
             } else if (agent) {
               main = participles(tail); id = "werden-passive";
@@ -12260,7 +12260,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // (not for a verb with sein only — zerfallen, genesen: no passive, plain Futur I below)
             if (!accusative && !seinOnlyParticiple(tokens[tail][0])) {
               // Neither proven: «Futur I / Passiv».
-              groups.push({id:"werden-future-or-passive",lemma,roles:[head.e,{word:lemma,type:"Verb"}],note:{en:"Futur I or passive",ru:"Futur I или пассив"},
+              groups.push({id:"werden-future-or-passive",lemma,roles:[head.e,{word:lemma,type:"Verb"}],note:{en:"Futur I or Passiv",ru:"Futur I или Passiv"},
                 ...(selected === head.i ? {meaning:{en:"auxiliary: future or passive",ru:"вспомогательный глагол: будущее время или пассив"}} : {}),spans:[head.i,tail].sort((a,b)=>a-b).map(clause.span)});
               continue;
             }

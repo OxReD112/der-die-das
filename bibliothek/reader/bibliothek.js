@@ -159,28 +159,28 @@
   };
   const LIBRARY_EMPTY = {
     en: "Add a TXT or unencrypted EPUB file, or paste a German text to get started.",
-    ru: "Добавьте файл TXT или EPUB без защиты или вставьте немецкий текст, чтобы начать."
+    ru: "Добавь файл TXT или EPUB без защиты или вставь немецкий текст, чтобы начать."
   };
   const MESSAGES_RU = {
     "Reading position could not be saved.": "Не удалось сохранить место чтения.",
     "Meaning selected, but the correction could not be saved.": "Значение выбрано, но сохранить выбор не удалось.",
     "Couldn't add the word. Please reload the page.": "Не удалось добавить слово. Перезагрузите страницу.", // 18.11 (was «Форма слова недоступна…»)
     "Couldn't load your marked words.": "Не удалось загрузить отмеченные слова.", // 18.11
-    "The book could not be loaded. Check your internet connection.": "Не удалось загрузить книгу. Проверьте подключение к интернету.",
-    "Could not undo the mark. Please try again.": "Не удалось отменить отметку. Попробуйте ещё раз.",
-    "The mark could not be saved. Please try again.": "Не удалось сохранить отметку. Попробуйте ещё раз.",
-    "The book could not be saved. Check available browser storage.": "Не удалось сохранить книгу. Проверьте свободное место в браузере.",
-    "The text could not be saved. Check available browser storage.": "Не удалось сохранить текст. Проверьте свободное место в браузере.",
+    "The book could not be loaded. Check your internet connection.": "Не удалось загрузить книгу. Проверь подключение к интернету.",
+    "Could not undo the mark. Please try again.": "Не удалось отменить отметку. Попробуй ещё раз.",
+    "The mark could not be saved. Please try again.": "Не удалось сохранить отметку. Попробуй ещё раз.",
+    "The book could not be saved. Check available browser storage.": "Не удалось сохранить книгу. Проверь свободное место в браузере.",
+    "The text could not be saved. Check available browser storage.": "Не удалось сохранить текст. Проверь свободное место в браузере.",
     "Local book storage is unavailable in this browser.": "В этом браузере нельзя хранить книги.",
     "This text is empty.": "Текст пустой.",
-    "This file type is not supported. Choose a TXT or EPUB file.": "Такой файл не подходит. Выберите TXT или EPUB.",
+    "This file type is not supported. Choose a TXT or EPUB file.": "Такой файл не подходит. Выбери TXT или EPUB.",
     "EPUB import is not available yet.": "Загрузка EPUB пока недоступна.",
-    "This file could not be read. Try selecting it again.": "Не удалось прочитать файл. Выберите его ещё раз.",
+    "This file could not be read. Try selecting it again.": "Не удалось прочитать файл. Выбери его ещё раз.",
     "This EPUB contains invalid XML or chapter markup.": "В этом EPUB ошибка в разметке глав.",
     "This EPUB references an unsupported resource.": "Этот EPUB ссылается на неподдерживаемый файл.",
     "This EPUB contains an invalid resource path.": "В этом EPUB неверный путь к файлу.",
     "An EPUB chapter is missing its text body.": "В одной из глав EPUB нет текста.",
-    "This EPUB is too large. Choose a file smaller than 50 MB.": "Этот EPUB слишком большой. Выберите файл меньше 50 МБ.",
+    "This EPUB is too large. Choose a file smaller than 50 MB.": "Этот EPUB слишком большой. Выбери файл меньше 50 МБ.",
     "This EPUB could not be opened. It may be damaged or password-protected.": "Не удалось открыть этот EPUB. Возможно, он повреждён или защищён паролем.",
     "This EPUB is too large to import on this device.": "Этот EPUB слишком большой для этого устройства.",
     "This EPUB is missing a required book file.": "В этом EPUB не хватает нужного файла.",
@@ -188,7 +188,7 @@
     "This EPUB uses an unsupported or invalid text encoding.": "В этом EPUB неподдерживаемая или неверная кодировка текста.",
     "This file is not a valid EPUB book.": "Файл повреждён или не является EPUB-книгой.", // 18.11 (was «Это не EPUB-книга.»)
     "This EPUB is missing its chapter list.": "В этом EPUB нет списка глав.",
-    "This EPUB is DRM-protected. Choose a DRM-free book.": "Этот EPUB защищён (DRM). Выберите книгу без защиты.",
+    "This EPUB is DRM-protected. Choose a DRM-free book.": "Этот EPUB защищён (DRM). Выбери книгу без защиты.",
     "This EPUB references a missing chapter.": "В этом EPUB не хватает главы.",
     "This EPUB contains an unsupported chapter format.": "В этом EPUB главы в неподдерживаемом формате.",
     "This EPUB contains no readable text.": "В этом EPUB нет текста для чтения."
@@ -1366,7 +1366,7 @@
           textLanguage:!packShown || resolution.candidates.length || resolution.error ? locale() : unresolved ? "en" : notFound !== display.NO_TRANSLATION[locale()] ? packShown : locale(),
           // G57 (user 24.10.2026): the choice window is the list of cards alone, without a «choose» line.
           text:resolution.candidates.length ? "" :
-            resolution.error ? T("The dictionary could not be loaded. Please try again.", "Не удалось загрузить словарь. Попробуйте ещё раз.") :
+            resolution.error ? T("The dictionary could not be loaded. Please try again.", "Не удалось загрузить словарь. Попробуй ещё раз.") :
             resolution.unresolvedMeanings.length ? `${ru ? "английский: " : packShown ? display.englishMark?.(packShown) || "" : ""}${resolution.unresolvedMeanings.join("; ")}` : notFound};
       }
       selectedEntry = model.helpEntry || null;
