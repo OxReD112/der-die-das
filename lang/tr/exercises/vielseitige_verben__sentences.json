@@ -891,7 +891,7 @@
  },
  {
   "en": "became",
-  "ru": "стал(а)",
+  "ru": "стал",
   "tr": "oldu",
   "at": [
    "4617ed6d"
@@ -1052,7 +1052,7 @@
  },
  {
   "en": "werden + infinitive = future: you will do it (yourself)",
-  "ru": "werden + Infinitiv = будущее: ты сделаешь это сам(а)",
+  "ru": "werden + Infinitiv = будущее: это сделаешь ты",
   "tr": "werden + Infinitiv = gelecek zaman: bunu (kendin) yapacaksın",
   "at": [
    "27228e55"
@@ -1188,7 +1188,7 @@
  },
  {
   "en": "lassen = you arrange it yourself",
-  "ru": "lassen = ты сам(а) это устраиваешь",
+  "ru": "lassen = это устраиваешь ты",
   "tr": "lassen = bunu kendin ayarlıyorsun",
   "at": [
    "27228e55"

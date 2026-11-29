@@ -451,8 +451,8 @@
  },
  {
   "en": "I'd like (polite wish)",
-  "ru": "я бы хотел(а)",
-  "pl": "chciałbym / chciałabym (grzeczne życzenie)"
+  "ru": "мне хотелось бы",
+  "pl": "mam ochotę (grzeczne życzenie)"
  },
  {
   "en": "someone wants me to",
@@ -1475,9 +1475,9 @@
   "pl": "Brak zdania"
  },
  {
-  "en": "No word marked with {{c1::…}} in the sentence",
-  "ru": "В предложении не отмечено слово {{c1::…}}",
-  "pl": "W zdaniu nie zaznaczono słowa {{c1::…}}"
+  "en": "No word to practise is marked in the sentence",
+  "ru": "В предложении не отмечено слово, которое тренировать",
+  "pl": "W zdaniu nie zaznaczono słowa do ćwiczenia"
  },
  {
   "en": "No meaning",

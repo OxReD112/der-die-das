@@ -25,8 +25,8 @@
  },
  {
   "en": "became",
-  "ru": "стал(а)",
-  "pl": "stał(a) się, został(a)",
+  "ru": "стал",
+  "pl": "stał się, został",
   "at": [
    "9db085d8"
   ]
@@ -58,8 +58,8 @@
  },
  {
   "en": "becomes, became",
-  "ru": "становится, стал(а)",
-  "pl": "staje się / zostaje, stał(a) się / został(a)",
+  "ru": "становится, стал",
+  "pl": "staje się / zostaje, stał się / został",
   "at": [
    "44ee4aff"
   ]
@@ -584,8 +584,8 @@
  },
  {
   "en": "caught (a cold …)",
-  "ru": "заболел(а)",
-  "pl": "zachorował(a)",
+  "ru": "заболел",
+  "pl": "zachorował",
   "at": [
    "40d7ffff"
   ]

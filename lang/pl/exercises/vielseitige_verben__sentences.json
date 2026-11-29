@@ -167,7 +167,7 @@
  {
   "en": "A friend invites you to the cinema. Say you'd love to come, but you have to work.",
   "ru": "Друг зовёт в кино. Скажи, что ты бы с радостью, но тебе надо работать.",
-  "pl": "Przyjaciel zaprasza cię do kina. Powiedz, że chętnie byś poszedł / poszła, ale musisz pracować.",
+  "pl": "Przyjaciel zaprasza cię do kina. Powiedz, że bardzo chętnie, ale musisz pracować.",
   "at": [
    "b85b99a9"
   ]
@@ -884,8 +884,8 @@
  },
  {
   "en": "became",
-  "ru": "стал(а)",
-  "pl": "stał(a) się, został(a)",
+  "ru": "стал",
+  "pl": "stał się, został",
   "at": [
    "4617ed6d"
   ]
@@ -1181,8 +1181,8 @@
  },
  {
   "en": "lassen = you arrange it yourself",
-  "ru": "lassen = ты сам(а) это устраиваешь",
-  "pl": "lassen = sam(a) to załatwiasz",
+  "ru": "lassen = это устраиваешь ты",
+  "pl": "lassen = załatwiasz to ty",
   "at": [
    "27228e55"
   ]
@@ -1261,8 +1261,8 @@
  },
  {
   "en": "werden + infinitive = future: you will do it (yourself)",
-  "ru": "werden + Infinitiv = будущее: ты сделаешь это сам(а)",
-  "pl": "werden + Infinitiv = przyszłość: zrobisz to sam(a)",
+  "ru": "werden + Infinitiv = будущее: это сделаешь ты",
+  "pl": "werden + Infinitiv = przyszłość: zrobisz to ty",
   "at": [
    "27228e55"
   ]

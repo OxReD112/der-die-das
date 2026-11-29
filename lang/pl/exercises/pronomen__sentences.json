@@ -297,7 +297,7 @@
  },
  {
   "en": "Nice to see you again.",
-  "ru": "Рад(а) снова Вас видеть.",
+  "ru": "Рада снова Вас видеть.",
   "pl": "Miło znowu Pana widzieć.",
   "at": [
    "8a746fbc"
@@ -417,24 +417,24 @@
  },
  {
   "en": "Did you cancel your appointment?",
-  "ru": "Ты отменил(а) свою запись к врачу?",
-  "pl": "Odwołałeś / Odwołałaś swoją wizytę u lekarza?",
+  "ru": "Ты отменил свою запись к врачу?",
+  "pl": "Odwołałeś swoją wizytę u lekarza?",
   "at": [
    "17225525"
   ]
  },
  {
   "en": "Where did you buy your phone?",
-  "ru": "Где ты купил(а) свой телефон?",
-  "pl": "Gdzie kupiłeś / kupiłaś swój telefon?",
+  "ru": "Где ты купила свой телефон?",
+  "pl": "Gdzie kupiłaś swój telefon?",
   "at": [
    "3bc8d9f2"
   ]
  },
  {
   "en": "Have you packed your things yet?",
-  "ru": "Ты уже собрал(а) свои вещи?",
-  "pl": "Spakowałeś / Spakowałaś już swoje rzeczy?",
+  "ru": "Ты уже собрал свои вещи?",
+  "pl": "Spakowałeś już swoje rzeczy?",
   "at": [
    "cbb9031a"
   ]

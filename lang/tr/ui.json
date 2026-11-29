@@ -451,7 +451,7 @@
  },
  {
   "en": "I'd like (polite wish)",
-  "ru": "я бы хотел(а)",
+  "ru": "мне хотелось бы",
   "tr": "isterim (kibar istek)"
  },
  {
@@ -1475,9 +1475,9 @@
   "tr": "Cümle yok"
  },
  {
-  "en": "No word marked with {{c1::…}} in the sentence",
-  "ru": "В предложении не отмечено слово {{c1::…}}",
-  "tr": "Cümlede {{c1::…}} ile işaretlenmiş kelime yok"
+  "en": "No word to practise is marked in the sentence",
+  "ru": "В предложении не отмечено слово, которое тренировать",
+  "tr": "Cümlede çalışılacak kelime işaretlenmemiş"
  },
  {
   "en": "No meaning",

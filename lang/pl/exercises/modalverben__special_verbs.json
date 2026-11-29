@@ -9,8 +9,8 @@
  },
  {
   "en": "Could you send me the file, please?",
-  "ru": "Не мог(ла) бы ты прислать мне файл?",
-  "pl": "Mógłbyś / Mogłabyś przysłać mi plik?",
+  "ru": "Не мог бы ты прислать мне файл?",
+  "pl": "Mógłbyś przysłać mi plik?",
   "at": [
    "0a06ee83"
   ]
@@ -498,8 +498,8 @@
  },
  {
   "en": "What could I do now?",
-  "ru": "Что я мог(ла) бы сейчас сделать?",
-  "pl": "Co mógłbym / mogłabym teraz zrobić?",
+  "ru": "Что я могла бы сейчас сделать?",
+  "pl": "Co mogłabym teraz zrobić?",
   "at": [
    "992ae9d6"
   ]
@@ -629,7 +629,7 @@
  {
   "en": "Yesterday I had to work late.",
   "ru": "Вчера мне пришлось долго работать.",
-  "pl": "Wczoraj musiałem / musiałam długo pracować.",
+  "pl": "Wczoraj musiałem długo pracować.",
   "at": [
    "48feb479"
   ]
@@ -697,7 +697,7 @@
  {
   "en": "I used to have to take the bus every day.",
   "ru": "Раньше мне приходилось каждый день ездить на автобусе.",
-  "pl": "Kiedyś musiałem / musiałam codziennie jeździć autobusem.",
+  "pl": "Kiedyś musiałam codziennie jeździć autobusem.",
   "at": [
    "64e82bf1"
   ]
@@ -746,7 +746,7 @@
  {
   "en": "Did you have to work yesterday?",
   "ru": "Тебе вчера пришлось работать?",
-  "pl": "Musiałeś / Musiałaś wczoraj pracować?",
+  "pl": "Musiałeś wczoraj pracować?",
   "at": [
    "85a0764b"
   ]
@@ -785,7 +785,7 @@
  {
   "en": "Actually, I really ought to leave earlier today.",
   "ru": "Мне вообще-то надо бы сегодня уйти пораньше.",
-  "pl": "Właściwie musiałbym / musiałabym dziś wyjść wcześniej.",
+  "pl": "Właściwie musiałabym dziś wyjść wcześniej.",
   "at": [
    "b393cefa"
   ]
@@ -804,7 +804,7 @@
  {
   "en": "You really ought to sleep more.",
   "ru": "Тебе надо бы больше спать.",
-  "pl": "Musiałbyś / Musiałabyś więcej spać.",
+  "pl": "Musiałbyś więcej spać.",
   "at": [
    "e469ad23"
   ]
@@ -885,7 +885,7 @@
  {
   "en": "I really ought to ask again.",
   "ru": "Мне надо бы ещё раз уточнить.",
-  "pl": "Musiałbym / Musiałabym jeszcze raz dopytać.",
+  "pl": "Musiałbym jeszcze raz dopytać.",
   "at": [
    "b213006a"
   ]
@@ -1013,8 +1013,8 @@
  },
  {
   "en": "You could have called me.",
-  "ru": "Ты мог(ла) бы мне позвонить.",
-  "pl": "Mogłeś / Mogłaś przecież do mnie zadzwonić.",
+  "ru": "Ты мог бы мне позвонить.",
+  "pl": "Mogłeś przecież do mnie zadzwonić.",
   "at": [
    "eb1ffc94"
   ]
@@ -1078,7 +1078,7 @@
  {
   "en": "You needn't have come so early.",
   "ru": "Тебе не обязательно было приходить так рано.",
-  "pl": "Nie musiałeś / Nie musiałaś przychodzić tak wcześnie.",
+  "pl": "Nie musiałeś przychodzić tak wcześnie.",
   "at": [
    "4b3cda13"
   ]
@@ -1086,7 +1086,7 @@
  {
   "en": "Du musstest nicht so früh kommen — coming early was not required; hättest … nicht … müssen here adds: you came anyway.",
   "ru": "Du musstest nicht so früh kommen — ранний приход не требовался; hättest … nicht … müssen здесь добавляет: всё же пришли.",
-  "pl": "Du musstest nicht so früh kommen — wczesne przyjście nie było wymagane; hättest … nicht … müssen dodaje tu: a jednak przyszedłeś / przyszłaś.",
+  "pl": "Du musstest nicht so früh kommen — wczesne przyjście nie było wymagane; hättest … nicht … müssen dodaje tu: a jednak przyszedłeś.",
   "at": [
    "fa60c489"
   ]
@@ -1370,7 +1370,7 @@
  },
  {
   "en": "You're probably right.",
-  "ru": "Ты, скорее всего, прав(а).",
+  "ru": "Ты, скорее всего, прав.",
   "pl": "Najprawdopodobniej masz rację.",
   "at": [
    "b7fdb6e2"
@@ -1669,8 +1669,8 @@
  },
  {
   "en": "Were you supposed to let him know yesterday?",
-  "ru": "Ты должен(на) был(а) вчера ему сообщить?",
-  "pl": "Miałeś / Miałaś mu wczoraj dać znać?",
+  "ru": "Ты должна была вчера ему сообщить?",
+  "pl": "Miałaś mu wczoraj dać znać?",
   "at": [
    "ae710010"
   ]
@@ -1864,7 +1864,7 @@
  {
   "en": "I should have come earlier.",
   "ru": "Мне следовало прийти раньше.",
-  "pl": "Powinienem był / Powinnam była przyjść wcześniej.",
+  "pl": "Powinienem był przyjść wcześniej.",
   "at": [
    "88acf21f"
   ]
@@ -1880,7 +1880,7 @@
  {
   "en": "You should have told me that.",
   "ru": "Тебе следовало сказать мне это.",
-  "pl": "Powinieneś był / Powinnaś była mi to powiedzieć.",
+  "pl": "Powinnaś była mi to powiedzieć.",
   "at": [
    "c7b6a3cd"
   ]
@@ -1912,7 +1912,7 @@
  {
   "en": "I shouldn't have said that.",
   "ru": "Мне не следовало этого говорить.",
-  "pl": "Nie powinienem był / Nie powinnam była tego mówić.",
+  "pl": "Nie powinienem był tego mówić.",
   "at": [
    "c8c1f16f"
   ]
@@ -2159,8 +2159,8 @@
  },
  {
   "en": "Did you want to say something else?",
-  "ru": "Ты хотел(а) ещё что-то сказать?",
-  "pl": "Chciałeś / Chciałaś jeszcze coś powiedzieć?",
+  "ru": "Ты хотел ещё что-то сказать?",
+  "pl": "Chciałeś jeszcze coś powiedzieć?",
   "at": [
    "481cd297"
   ]
@@ -2448,8 +2448,8 @@
  },
  {
   "en": "Would you like to eat with us?",
-  "ru": "Ты хотел(а) бы поесть с нами?",
-  "pl": "Chciałbyś / Chciałabyś zjeść z nami?",
+  "ru": "Ты хотела бы поесть с нами?",
+  "pl": "Chciałabyś zjeść z nami?",
   "at": [
    "71927ad9"
   ]
