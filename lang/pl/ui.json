@@ -1506,12 +1506,12 @@
  },
  {
   "en": "<p><strong>Which files work</strong> EPUB without copy protection (DRM) and TXT. Books bought in shops such as Kindle, Apple Books or Kobo are usually protected and won’t open. PDF isn’t supported.</p><p><strong>Where books are kept</strong> Only on this device. Browser storage can be cleared, so keep your original files as a backup.</p>",
-  "ru": "<p><strong>Какие файлы подходят</strong> EPUB без защиты от копирования (DRM) и TXT. Книги из магазинов — Kindle, Apple Books, Kobo — обычно защищены и не откроются. PDF не поддерживается.</p><p><strong>Где хранятся книги</strong> Только на этом устройстве. Хранилище браузера может очиститься, поэтому сохраняйте исходные файлы.</p>",
+  "ru": "<p><strong>Какие файлы подходят</strong> EPUB без защиты от копирования (DRM) и TXT. Книги из магазинов — Kindle, Apple Books, Kobo — обычно защищены и не откроются. PDF не поддерживается.</p><p><strong>Где хранятся книги</strong> Только на этом устройстве. Хранилище браузера может очиститься, поэтому сохраняй исходные файлы.</p>",
   "pl": "<p><strong>Obsługiwane pliki</strong> EPUB bez zabezpieczenia przed kopiowaniem (DRM) i TXT. Książki ze sklepów — Kindle, Apple Books, Kobo — są zwykle zabezpieczone i nie dadzą się otworzyć. PDF nie jest obsługiwany.</p><p><strong>Gdzie są przechowywane książki</strong> Tylko na tym urządzeniu. Pamięć przeglądarki może zostać wyczyszczona, dlatego zachowaj oryginalne pliki.</p>"
  },
  {
   "en": "Add a TXT or unencrypted EPUB file, or paste a German text to get started.",
-  "ru": "Добавьте файл TXT или EPUB без защиты или вставьте немецкий текст, чтобы начать.",
+  "ru": "Добавь файл TXT или EPUB без защиты или вставь немецкий текст, чтобы начать.",
   "pl": "Dodaj plik TXT lub EPUB bez zabezpieczeń albo wklej niemiecki tekst, żeby zacząć."
  },
  {
@@ -1526,27 +1526,27 @@
  },
  {
   "en": "The book could not be loaded. Check your internet connection.",
-  "ru": "Не удалось загрузить книгу. Проверьте подключение к интернету.",
+  "ru": "Не удалось загрузить книгу. Проверь подключение к интернету.",
   "pl": "Nie udało się wczytać książki. Sprawdź połączenie z internetem."
  },
  {
   "en": "Could not undo the mark. Please try again.",
-  "ru": "Не удалось отменить отметку. Попробуйте ещё раз.",
+  "ru": "Не удалось отменить отметку. Попробуй ещё раз.",
   "pl": "Nie udało się cofnąć oznaczenia. Spróbuj jeszcze raz."
  },
  {
   "en": "The mark could not be saved. Please try again.",
-  "ru": "Не удалось сохранить отметку. Попробуйте ещё раз.",
+  "ru": "Не удалось сохранить отметку. Попробуй ещё раз.",
   "pl": "Nie udało się zapisać oznaczenia. Spróbuj jeszcze raz."
  },
  {
   "en": "The book could not be saved. Check available browser storage.",
-  "ru": "Не удалось сохранить книгу. Проверьте свободное место в браузере.",
+  "ru": "Не удалось сохранить книгу. Проверь свободное место в браузере.",
   "pl": "Nie udało się zapisać książki. Sprawdź, ile wolnej pamięci ma przeglądarka."
  },
  {
   "en": "The text could not be saved. Check available browser storage.",
-  "ru": "Не удалось сохранить текст. Проверьте свободное место в браузере.",
+  "ru": "Не удалось сохранить текст. Проверь свободное место в браузере.",
   "pl": "Nie udało się zapisać tekstu. Sprawdź, ile wolnej pamięci ma przeglądarka."
  },
  {
@@ -1561,7 +1561,7 @@
  },
  {
   "en": "This file type is not supported. Choose a TXT or EPUB file.",
-  "ru": "Такой файл не подходит. Выберите TXT или EPUB.",
+  "ru": "Такой файл не подходит. Выбери TXT или EPUB.",
   "pl": "Ten typ pliku nie jest obsługiwany. Wybierz plik TXT lub EPUB."
  },
  {
@@ -1571,7 +1571,7 @@
  },
  {
   "en": "This file could not be read. Try selecting it again.",
-  "ru": "Не удалось прочитать файл. Выберите его ещё раз.",
+  "ru": "Не удалось прочитать файл. Выбери его ещё раз.",
   "pl": "Nie udało się odczytać pliku. Wybierz go jeszcze raz."
  },
  {
@@ -1596,7 +1596,7 @@
  },
  {
   "en": "This EPUB is too large. Choose a file smaller than 50 MB.",
-  "ru": "Этот EPUB слишком большой. Выберите файл меньше 50 МБ.",
+  "ru": "Этот EPUB слишком большой. Выбери файл меньше 50 МБ.",
   "pl": "Ten plik EPUB jest za duży. Wybierz plik mniejszy niż 50 MB."
  },
  {
@@ -1631,7 +1631,7 @@
  },
  {
   "en": "This EPUB is DRM-protected. Choose a DRM-free book.",
-  "ru": "Этот EPUB защищён (DRM). Выберите книгу без защиты.",
+  "ru": "Этот EPUB защищён (DRM). Выбери книгу без защиты.",
   "pl": "Ten plik EPUB jest zabezpieczony (DRM). Wybierz książkę bez zabezpieczeń."
  },
  {
@@ -1691,7 +1691,7 @@
  },
  {
   "en": "The dictionary could not be loaded. Please try again.",
-  "ru": "Не удалось загрузить словарь. Попробуйте ещё раз.",
+  "ru": "Не удалось загрузить словарь. Попробуй ещё раз.",
   "pl": "Nie udało się wczytać słownika. Spróbuj jeszcze raz."
  },
  {
@@ -1756,7 +1756,7 @@
  },
  {
   "en": "Couldn't add the word. Please reload the page.",
-  "ru": "Не удалось добавить слово. Перезагрузите страницу.",
+  "ru": "Не удалось добавить слово. Перезагрузи страницу.",
   "pl": "Nie udało się dodać słowa. Odśwież stronę."
  },
  {
