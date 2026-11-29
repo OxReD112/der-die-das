@@ -642,7 +642,7 @@
       "Книжное; в разговоре чаще wegen, was … angeht."
     ],
     "notes_en": [
-      "Takes auf + accusative — im Hinblick auf die Prüfung.",
+      "Takes auf + Akkusativ — im Hinblick auf die Prüfung.",
       "Less often: in Hinblick auf. With a clause: im Hinblick darauf, dass … — considering that …",
       "Formal; in speech more often wegen, was … angeht."
     ],
@@ -1782,14 +1782,14 @@
     "example_ru": "На нашей улице есть маленькая пекарня.",
     "example_en": "There is a small bakery on our street.",
     "notes_ru": [
-      "С винительным; глагол всегда в ед. ч.: Es gibt einen Park. Es gibt viele Bücher. Gibt es noch Kaffee?",
+      "С Akkusativ; глагол всегда в ед. ч.: Es gibt einen Park. Es gibt viele Bücher. Gibt es noch Kaffee?",
       "О событии: Gleich gibt's Ärger! — Сейчас будут неприятности!",
       "Отличие от es ist / sind: es gibt — что-то вообще существует, имеется; es ist / sind — где-то находится (Es sind drei Kinder im Garten).",
       "Was gibt's? — Что случилось? Что такое? Was gibt es heute zum Essen? — Что у нас сегодня поесть?",
       "Das gibt's doch nicht! — Не может быть!"
     ],
     "notes_en": [
-      "Takes the accusative; the verb is always singular: Es gibt einen Park. Es gibt viele Bücher. Gibt es noch Kaffee?",
+      "Takes the Akkusativ; the verb is always singular: Es gibt einen Park. Es gibt viele Bücher. Gibt es noch Kaffee?",
       "Of an event: Gleich gibt's Ärger! — There's going to be trouble!",
       "Unlike es ist / sind: es gibt — something exists, is available; es ist / sind — something is (located) somewhere (Es sind drei Kinder im Garten).",
       "Was gibt's? — What's up? What is it? Was gibt es heute zum Essen? — What is there to eat today?",
@@ -3056,7 +3056,7 @@
     "example_ru": "Он нервно ходил по коридору взад и вперёд.",
     "example_en": "He paced up and down the hallway nervously.",
     "notes_ru": [
-      "auf und ab gehen / laufen / schreiten (auch: auf- und abgehen) — ходить взад-вперёд; то же: auf und nieder.",
+      "auf und ab gehen / laufen / schreiten (также: auf- und abgehen) — ходить взад-вперёд; то же: auf und nieder.",
       "Вверх-вниз: Der Ball hüpfte auf und ab.",
       "Не путать: das Auf und Ab (с заглавной) — взлёты и падения."
     ],
@@ -3266,7 +3266,7 @@
     ],
     "notes_en": [
       "Direction: ins Freie — outside, out into the open: Die Kinder liefen ins Freie.",
-      "Do not confuse: im freien Fall — in free fall (freien is the adjective frei, lowercase); freien (dated) — to woo."
+      "Do not confuse: im freien Fall — in free fall (freien is the adjective frei, lowercase); freien (archaic) — to woo."
     ],
     "related_ids": [
       "preposition-020",
@@ -4685,11 +4685,11 @@
     "example_ru": "Гости прощались один за другим.",
     "example_en": "The guests said goodbye one after another.",
     "notes_ru": [
-      "Формы: eine nach der anderen, eins nach dem anderen; также einer nach dem andern (книжн., разг.).",
+      "Формы: eine nach der anderen, eins nach dem anderen; также einer nach dem andern (в книжной и в разговорной речи).",
       "С существительным: ein Glas nach dem anderen — стакан за стаканом."
     ],
     "notes_en": [
-      "Forms: eine nach der anderen, eins nach dem anderen; also einer nach dem andern (literary, colloquial).",
+      "Forms: eine nach der anderen, eins nach dem anderen; also einer nach dem andern (in literary and in colloquial language).",
       "With a noun: ein Glas nach dem anderen — glass after glass."
     ],
     "related_ids": [
@@ -4865,7 +4865,7 @@
       "Не путать: jemandem Angst machen — пугать кого-либо; Angst bekommen — испугаться."
     ],
     "notes_en": [
-      "vor + dative — to be afraid of someone or something; um + accusative — to fear for someone: Sie hat Angst um ihr Kind.",
+      "vor + Dativ — to be afraid of someone or something; um + Akkusativ — to fear for someone: Sie hat Angst um ihr Kind.",
       "keine Angst haben — not to be afraid: Keine Angst! — Don't worry!",
       "Do not confuse: jemandem Angst machen — to frighten someone; Angst bekommen — to get scared."
     ],
@@ -5281,11 +5281,11 @@
     "example_ru": "Не торопись, мы никуда не спешим.",
     "example_en": "Take your time, we're in no hurry.",
     "notes_ru": [
-      "Возвратное местоимение в дательном падеже: Ich lasse mir Zeit. Lassen Sie sich Zeit!",
+      "Возвратное местоимение в Dativ: Ich lasse mir Zeit. Lassen Sie sich Zeit!",
       "Не путать: jemandem Zeit lassen — дать кому-либо время: Lass mir ein wenig mehr Zeit."
     ],
     "notes_en": [
-      "The reflexive pronoun is dative: Ich lasse mir Zeit. Lassen Sie sich Zeit!",
+      "The reflexive pronoun is Dativ: Ich lasse mir Zeit. Lassen Sie sich Zeit!",
       "Do not confuse: jemandem Zeit lassen — to give someone time: Lass mir ein wenig mehr Zeit."
     ],
     "related_ids": [
@@ -6793,7 +6793,7 @@
       "Ср. Acht geben (achtgeben) — обращать внимание, быть внимательным."
     ],
     "notes_en": [
-      "Of whom, what — vor + dative: Nimm dich vor ihm in Acht! — Watch out for him!",
+      "Of whom, what — vor + Dativ: Nimm dich vor ihm in Acht! — Watch out for him!",
       "Pre-1996 spelling: in acht nehmen (as in Grimm).",
       "Cf. Acht geben (achtgeben) — to pay attention, to be careful."
     ],
@@ -6983,12 +6983,12 @@
     "example_ru": "Он всегда найдёт выход.",
     "example_en": "He always knows what to do.",
     "notes_ru": [
-      "Местоимение в дательном: Ich weiß mir zu helfen. Du weißt dir zu helfen.",
+      "Местоимение в Dativ: Ich weiß mir zu helfen. Du weißt dir zu helfen.",
       "С nicht: Er wusste sich in seiner Not nicht zu helfen. — В беде он не знал, что делать.",
       "Не путать: jemandem nicht zu helfen wissen — не знать, как помочь кому-либо."
     ],
     "notes_en": [
-      "The pronoun is dative: Ich weiß mir zu helfen. Du weißt dir zu helfen.",
+      "The pronoun is Dativ: Ich weiß mir zu helfen. Du weißt dir zu helfen.",
       "With nicht: Er wusste sich in seiner Not nicht zu helfen. — In his distress he didn't know what to do.",
       "Do not confuse: jemandem nicht zu helfen wissen — not to know how to help someone."
     ],
@@ -7200,14 +7200,14 @@
     "example_ru": "Он очень старательно делает домашнее задание.",
     "example_en": "He takes great pains over his homework.",
     "notes_ru": [
-      "Местоимение в дательном: Ich gebe mir Mühe. Gib dir mehr Mühe! — Постарайся получше!",
+      "Местоимение в Dativ: Ich gebe mir Mühe. Gib dir mehr Mühe! — Постарайся получше!",
       "Geben Sie sich keine Mühe! — Не утруждайтесь!",
       "Ср.: sich (Dativ) die Mühe machen, etwas zu tun — потрудиться что-либо сделать."
     ],
     "notes_en": [
-      "The pronoun is dative: Ich gebe mir Mühe. Gib dir mehr Mühe! — Try harder!",
+      "The pronoun is Dativ: Ich gebe mir Mühe. Gib dir mehr Mühe! — Try harder!",
       "Geben Sie sich keine Mühe! — Don't bother!",
-      "Cf.: sich (dative) die Mühe machen, etwas zu tun — to take the trouble to do something."
+      "Cf.: sich (Dativ) die Mühe machen, etwas zu tun — to take the trouble to do something."
     ],
     "related_ids": [
       "verb-016",
@@ -7355,13 +7355,13 @@
     "example_ru": "В поезде мы коротали время за картами.",
     "example_en": "On the train we passed the time playing cards.",
     "notes_ru": [
-      "Местоимение в дательном: Ich vertreibe mir die Zeit mit Lesen. — Я коротаю время за чтением.",
+      "Местоимение в Dativ: Ich vertreibe mir die Zeit mit Lesen. — Я коротаю время за чтением.",
       "Чем — mit + Dativ.",
       "jemandem die Zeit vertreiben — развлекать кого-либо, помогать скоротать время."
     ],
     "notes_en": [
-      "The pronoun is dative: Ich vertreibe mir die Zeit mit Lesen. — I pass the time reading.",
-      "With what — mit + dative.",
+      "The pronoun is Dativ: Ich vertreibe mir die Zeit mit Lesen. — I pass the time reading.",
+      "With what — mit + Dativ.",
       "jemandem die Zeit vertreiben — to keep someone entertained, to help someone pass the time."
     ],
     "related_ids": [
@@ -7467,12 +7467,12 @@
     "example_ru": "После долгой поездки нам хотелось немного размять ноги.",
     "example_en": "After the long drive we wanted to stretch our legs a bit.",
     "notes_ru": [
-      "Местоимение в дательном: Ich muss mir mal die Beine vertreten.",
+      "Местоимение в Dativ: Ich muss mir mal die Beine vertreten.",
       "Также: sich (Dativ) die Füße vertreten."
     ],
     "notes_en": [
-      "The pronoun is dative: Ich muss mir mal die Beine vertreten.",
-      "Also: sich (dative) die Füße vertreten."
+      "The pronoun is Dativ: Ich muss mir mal die Beine vertreten.",
+      "Also: sich (Dativ) die Füße vertreten."
     ],
     "related_ids": [
       "verb-721",
@@ -7593,12 +7593,12 @@
     "example_en": "At Grandma's we could always eat our fill.",
     "notes_ru": [
       "Чем — an + Dativ: sich an Kirschen satt essen.",
-      "О животных, о людях — грубо: sich satt fressen (Du hast dich satt gefressen).",
+      "О животных — sich satt fressen; о людях так говорят грубо: Du hast dich satt gefressen. — Ты обожрался.",
       "Ср.: satt sein — быть сытым; etwas satt haben — быть сытым по горло (чем-либо)."
     ],
     "notes_en": [
-      "On what — an + dative: sich an Kirschen satt essen.",
-      "Of animals; of people it is coarse: sich satt fressen (Du hast dich satt gefressen).",
+      "On what — an + Dativ: sich an Kirschen satt essen.",
+      "Of animals — sich satt fressen; of people this is coarse: Du hast dich satt gefressen. — You stuffed your face.",
       "Cf.: satt sein — to be full; etwas satt haben — to be fed up (with something)."
     ],
     "related_ids": [
@@ -7866,11 +7866,11 @@
     "example_ru": "Он пробился сквозь толпу.",
     "example_en": "He forced his way through the crowd.",
     "notes_ru": [
-      "Местоимение в дательном. Также: sich den Weg bahnen. Через что — durch + Akk.: sich einen Weg durch das Gestrüpp bahnen.",
+      "Местоимение в Dativ. Также: sich den Weg bahnen. Через что — durch + Akkusativ: sich einen Weg durch das Gestrüpp bahnen.",
       "Не путать: jemandem den Weg bahnen — проложить путь кому-либо."
     ],
     "notes_en": [
-      "The pronoun is dative. Also: sich den Weg bahnen. Through what — durch + accusative: sich einen Weg durch das Gestrüpp bahnen.",
+      "The pronoun is Dativ. Also: sich den Weg bahnen. Through what — durch + Akkusativ: sich einen Weg durch das Gestrüpp bahnen.",
       "Do not confuse: jemandem den Weg bahnen — to pave the way for someone."
     ],
     "related_ids": [
@@ -7997,11 +7997,11 @@
     "example_ru": "Наконец она набралась смелости и заговорила с ним.",
     "example_en": "Finally she plucked up courage and spoke to him.",
     "notes_ru": [
-      "Местоимение в дательном: Ich fasste mir ein Herz.",
+      "Местоимение в Dativ: Ich fasste mir ein Herz.",
       "Ср.: sich fassen — взять себя в руки."
     ],
     "notes_en": [
-      "The pronoun is dative: Ich fasste mir ein Herz.",
+      "The pronoun is Dativ: Ich fasste mir ein Herz.",
       "Cf.: sich fassen — to compose oneself."
     ],
     "related_ids": [
@@ -8123,11 +8123,11 @@
     "example_ru": "Наконец я пересилил себя и позвонил ей.",
     "example_en": "Finally I pulled myself together and called her.",
     "notes_ru": [
-      "Местоимение в дательном: Gib dir einen Ruck! — Соберись!",
+      "Местоимение в Dativ: Gib dir einen Ruck! — Соберись!",
       "Между einen и Ruck бывает прилагательное: sich einen kleinen Ruck geben."
     ],
     "notes_en": [
-      "The pronoun is dative: Gib dir einen Ruck! — Pull yourself together!",
+      "The pronoun is Dativ: Gib dir einen Ruck! — Pull yourself together!",
       "An adjective may stand between einen and Ruck: sich einen kleinen Ruck geben."
     ],
     "related_ids": [
@@ -8253,12 +8253,12 @@
     "example_ru": "Вдруг он хлопнул себя по лбу: он забыл ключ.",
     "example_en": "Suddenly he slapped his forehead: he had forgotten the key.",
     "notes_ru": [
-      "Местоимение в дательном: Ich schlug mir an die Stirn. Также gegen / vor die Stirn; sich mit der Hand an die Stirn schlagen.",
+      "Местоимение в Dativ: Ich schlug mir an die Stirn. Также gegen / vor die Stirn; sich mit der Hand an die Stirn schlagen.",
       "Жест внезапной догадки или досады («ах да!», «как же я забыл!»). Не путать: sich (Dativ) an die Stirn tippen — покрутить пальцем у виска («ты с ума сошёл»)."
     ],
     "notes_en": [
-      "The pronoun is dative: Ich schlug mir an die Stirn. Also gegen / vor die Stirn; sich mit der Hand an die Stirn schlagen.",
-      "A gesture of sudden realisation or annoyance ('oh, of course!', 'how could I forget!'). Do not confuse: sich (dative) an die Stirn tippen — to tap one's forehead ('you're crazy')."
+      "The pronoun is Dativ: Ich schlug mir an die Stirn. Also gegen / vor die Stirn; sich mit der Hand an die Stirn schlagen.",
+      "A gesture of sudden realisation or annoyance ('oh, of course!', 'how could I forget!'). Do not confuse: sich (Dativ) an die Stirn tippen — to tap one's forehead ('you're crazy')."
     ],
     "related_ids": [
       "verb-627"
@@ -8785,12 +8785,12 @@
     "example_ru": "Я задумываюсь о будущем.",
     "example_en": "I'm thinking about the future.",
     "notes_ru": [
-      "Местоимение в дательном. О чём — über + Akk.: Mach dir keine Gedanken! — Не волнуйся! Не бери в голову!",
+      "Местоимение в Dativ. О чём — über + Akkusativ: Sie macht sich Gedanken über die Zukunft. — Она задумывается о будущем. Mach dir keine Gedanken! — Не волнуйся! Не бери в голову!",
       "sich (Dativ) Sorgen machen — беспокоиться (отдельное выражение)."
     ],
     "notes_en": [
-      "The pronoun is dative. About what — über + accusative: Mach dir keine Gedanken! — Don't worry about it!",
-      "sich (dative) Sorgen machen — to worry (separate expression)."
+      "The pronoun is Dativ. About what — über + Akkusativ: Sie macht sich Gedanken über die Zukunft. — She thinks about the future. Mach dir keine Gedanken! — Don't worry about it!",
+      "sich (Dativ) Sorgen machen — to worry (separate expression)."
     ],
     "related_ids": [
       "verb-006",
@@ -9058,17 +9058,17 @@
     "group": "verbal_expression",
     "word": "sich lustig machen",
     "translation_ru": "насмехаться, потешаться (над кем-, чем-либо); (устар.) веселиться",
-    "translation_en": "to make fun (of someone, something); (old) to make merry",
+    "translation_en": "to make fun (of someone, something); (archaic) to make merry",
     "example_de": "Die anderen Kinder machten sich über ihn lustig.",
     "example_ru": "Другие дети над ним потешались.",
     "example_en": "The other children made fun of him.",
     "notes_ru": [
-      "Над кем, чем — über + Akk.: Mach dich nicht über mich lustig! — Не смейся надо мной!",
+      "Над кем, чем — über + Akkusativ: Mach dich nicht über mich lustig! — Не смейся надо мной!",
       "(устар.) веселиться: Sie aßen, tranken und machten sich lustig bis in die Nacht."
     ],
     "notes_en": [
-      "Of whom, what — über + accusative: Mach dich nicht über mich lustig! — Don't make fun of me!",
-      "(old) to make merry: Sie aßen, tranken und machten sich lustig bis in die Nacht."
+      "Of whom, what — über + Akkusativ: Mach dich nicht über mich lustig! — Don't make fun of me!",
+      "(archaic) to make merry: Sie aßen, tranken und machten sich lustig bis in die Nacht."
     ],
     "related_ids": [
       "verb-006",
@@ -9249,7 +9249,8 @@
         "note_en": "to make fun of someone or something: Mach dich nicht über mich lustig!",
         "prep_required": true
       }
-    ]
+    ],
+    "source": "Значение 2 «(устар.) веселиться»: Гримм, «Der Zaunkönig und der Bär» — «machten sich lustig bis in die späte Nacht»; DWB lustig 6c. В Duden и DWDS нет."
   },
   {
     "id": "expression-051",
@@ -9262,11 +9263,11 @@
     "example_ru": "Не питай ложных надежд!",
     "example_en": "Don't get your hopes up!",
     "notes_ru": [
-      "Местоимение в дательном. На что — auf + Akk.: Sie macht sich Hoffnungen auf die Stelle.",
+      "Местоимение в Dativ. На что — auf + Akkusativ: Sie macht sich Hoffnungen auf die Stelle.",
       "Не путать: jemandem Hoffnungen machen — обнадёживать кого-либо: Er hat mir Hoffnungen gemacht."
     ],
     "notes_en": [
-      "The pronoun is dative. Of what — auf + accusative: Sie macht sich Hoffnungen auf die Stelle.",
+      "The pronoun is Dativ. Of what — auf + Akkusativ: Sie macht sich Hoffnungen auf die Stelle.",
       "Do not confuse: jemandem Hoffnungen machen — to raise someone's hopes: Er hat mir Hoffnungen gemacht."
     ],
     "related_ids": [
@@ -9448,11 +9449,11 @@
     "example_ru": "Наконец она отвела душу и высказала ему всё.",
     "example_en": "At last she let off steam and gave him a piece of her mind.",
     "notes_ru": [
-      "Местоимение в дательном. Без sich: seinem Ärger / seiner Wut Luft machen — дать выход своему гневу.",
+      "Местоимение в Dativ. Без sich: seinem Ärger / seiner Wut Luft machen — дать выход своему гневу.",
       "Высвободиться: Endlich machte er sich Luft und sprang heraus. — Наконец он высвободился и выскочил наружу."
     ],
     "notes_en": [
-      "The pronoun is dative. Without sich: seinem Ärger / seiner Wut Luft machen — to give vent to one's anger.",
+      "The pronoun is Dativ. Without sich: seinem Ärger / seiner Wut Luft machen — to give vent to one's anger.",
       "To break free: Endlich machte er sich Luft und sprang heraus. — At last he broke free and jumped out."
     ],
     "related_ids": [
@@ -10051,7 +10052,7 @@
     "translation_ru": "помогать, быть полезным",
     "translation_en": "to make oneself useful",
     "example_de": "Statt herumzustehen, könntest du dich nützlich machen.",
-    "example_ru": "Чем стоять без дела, мог бы помочь.",
+    "example_ru": "Чем стоять без дела, мог бы заняться чем-нибудь полезным.",
     "example_en": "Instead of standing around, you could make yourself useful.",
     "notes_ru": [
       "Mach dich nützlich! — Помоги же! Займись делом!"
@@ -10169,12 +10170,12 @@
     "example_ru": "Никто не потрудился прочитать инструкцию.",
     "example_en": "Nobody took the trouble to read the instructions.",
     "notes_ru": [
-      "Местоимение в дательном. Mach dir keine Mühe! — Не утруждайся! sich viel Mühe machen — много хлопотать.",
+      "Местоимение в Dativ. Mach dir keine Mühe! — Не утруждайся! sich viel Mühe machen — много хлопотать.",
       "Ср.: sich (Dativ) Mühe geben — стараться (отдельное выражение)."
     ],
     "notes_en": [
-      "The pronoun is dative. Mach dir keine Mühe! — Don't go to any trouble! sich viel Mühe machen — to go to a lot of trouble.",
-      "Cf.: sich (dative) Mühe geben — to make an effort (separate expression)."
+      "The pronoun is Dativ. Mach dir keine Mühe! — Don't go to any trouble! sich viel Mühe machen — to go to a lot of trouble.",
+      "Cf.: sich (Dativ) Mühe geben — to make an effort (separate expression)."
     ],
     "related_ids": [
       "verb-006",
@@ -10454,11 +10455,11 @@
     "example_ru": "Я беспокоюсь за брата.",
     "example_en": "I'm worried about my brother.",
     "notes_ru": [
-      "Местоимение в дательном. О ком, чём — um + Akk.: Mach dir keine Sorgen! — Не волнуйся!",
+      "Местоимение в Dativ. О ком, чём — um + Akkusativ: Ich mache mir Sorgen um dich. — Я за тебя волнуюсь. Mach dir keine Sorgen! — Не волнуйся!",
       "Не путать: jemandem Sorgen machen — беспокоить, тревожить кого-либо: Das macht mir Sorgen. — Это меня тревожит."
     ],
     "notes_en": [
-      "The pronoun is dative. About whom, what — um + accusative: Mach dir keine Sorgen! — Don't worry!",
+      "The pronoun is Dativ. About whom, what — um + Akkusativ: Ich mache mir Sorgen um dich. — I'm worried about you. Mach dir keine Sorgen! — Don't worry!",
       "Do not confuse: jemandem Sorgen machen — to worry someone: Das macht mir Sorgen. — That worries me."
     ],
     "related_ids": [
@@ -10590,11 +10591,11 @@
     "example_ru": "Ты уже в курсе? Вечеринки не будет.",
     "example_en": "Have you heard? The party's off.",
     "notes_ru": [
-      "О чём — über + Akk.: Weißt du darüber Bescheid? В чём — in + Dat.: In der Stadt weiß ich am besten Bescheid. — Я лучше всех знаю город.",
+      "О чём — über + Akkusativ: Weißt du darüber Bescheid? В чём — in + Dativ: In der Stadt weiß ich am besten Bescheid. — Я лучше всех знаю город.",
       "Не путать: Bescheid sagen / geben — сообщить, дать знать: Sag mir Bescheid! der Bescheid — официальный ответ, уведомление."
     ],
     "notes_en": [
-      "About what — über + accusative: Weißt du darüber Bescheid? In what — in + dative: In der Stadt weiß ich am besten Bescheid. — I know the town best.",
+      "About what — über + Akkusativ: Weißt du darüber Bescheid? In what — in + Dativ: In der Stadt weiß ich am besten Bescheid. — I know the town best.",
       "Do not confuse: Bescheid sagen / geben — to let someone know: Sag mir Bescheid! der Bescheid — official notice, reply."
     ],
     "related_ids": [
@@ -10822,7 +10823,7 @@
     ],
     "notes_en": [
       "Worum geht es? — What's it about? Darum geht es nicht. — That's not the point.",
-      "To whom — dative: Es geht ihm nur ums Geld. — All he cares about is money.",
+      "To whom — Dativ: Es geht ihm nur ums Geld. — All he cares about is money.",
       "Do not confuse: Es geht um acht los. — It starts at eight; Wie geht es dir? — How are you?"
     ],
     "related_ids": [
@@ -13300,7 +13301,7 @@
       "Не путать: dran sein — (чья-то) очередь."
     ],
     "notes_en": [
-      "Colloquial. Also: dicht dran sein. To what — an + dative: Wir sind ganz nah an der Lösung dran. — We're very close to the solution.",
+      "Colloquial. Also: dicht dran sein. To what — an + Dativ: Wir sind ganz nah an der Lösung dran. — We're very close to the solution.",
       "Do not confuse: dran sein — to be someone's turn."
     ],
     "search_forms": [
@@ -13755,7 +13756,7 @@
     "translation_en": "to be well / badly off; (besser dran sein) to be better off",
     "example_de": "Ohne Auto ist man auf dem Land schlecht dran.",
     "example_ru": "Без машины в деревне приходится туго.",
-    "example_en": "Without a car you're at a disadvantage in the country.",
+    "example_en": "Without a car you're badly off in the country.",
     "notes_ru": [
       "besser dran sein — кому-либо лучше: In der Stadt bist du mit einem Fahrrad besser dran. — В городе тебе лучше с велосипедом.",
       "Также: übel, böse, schlimm dran sein — быть в скверном положении; arm dran sein — быть в незавидном положении: Der Junge ist wirklich arm dran.",
@@ -14035,11 +14036,11 @@
     "example_ru": "Нам нужно ещё сегодня принять решение.",
     "example_en": "We have to make a decision today.",
     "notes_ru": [
-      "Также: die Entscheidung treffen, keine Entscheidung treffen, Entscheidungen treffen; книжн. eine Entscheidung fällen. О чём — über + Akk.",
+      "Также: die Entscheidung treffen, keine Entscheidung treffen, Entscheidungen treffen; книжн. eine Entscheidung fällen. О чём — über + Akkusativ.",
       "Не путать: Die Entscheidung traf ihn hart. — Решение сильно его задело (treffen «задеть»)."
     ],
     "notes_en": [
-      "Also: die Entscheidung treffen, keine Entscheidung treffen, Entscheidungen treffen; formal eine Entscheidung fällen. About what — über + accusative.",
+      "Also: die Entscheidung treffen, keine Entscheidung treffen, Entscheidungen treffen; formal eine Entscheidung fällen. About what — über + Akkusativ.",
       "Do not confuse: Die Entscheidung traf ihn hart. — The decision hit him hard (treffen 'to hit')."
     ],
     "search_forms": [
@@ -16552,11 +16553,11 @@
     "example_ru": "Школа приняла меры против травли.",
     "example_en": "The school has taken measures against bullying.",
     "notes_ru": [
-      "Против чего — gegen + Akk.: Maßnahmen gegen den Lärm treffen. Также: eine Maßnahme treffen; Maßnahmen ergreifen.",
+      "Против чего — gegen + Akkusativ: Maßnahmen gegen den Lärm treffen. Также: eine Maßnahme treffen; Maßnahmen ergreifen.",
       "Не путать: Die Maßnahmen treffen vor allem Familien. — Меры затрагивают прежде всего семьи (treffen «задеть»)."
     ],
     "notes_en": [
-      "Against what — gegen + accusative: Maßnahmen gegen den Lärm treffen. Also: eine Maßnahme treffen; Maßnahmen ergreifen.",
+      "Against what — gegen + Akkusativ: Maßnahmen gegen den Lärm treffen. Also: eine Maßnahme treffen; Maßnahmen ergreifen.",
       "Do not confuse: Die Maßnahmen treffen vor allem Familien. — The measures hit families above all (treffen 'to hit')."
     ],
     "search_forms": [
@@ -18754,7 +18755,7 @@
       "Иронично, о новой неприятности. Кому — Dativ: Das hat ihm gerade noch gefehlt. Не путать: Das fehlte noch! — Ещё чего!"
     ],
     "notes_en": [
-      "Ironic, about one more nuisance. To whom — dative: Das hat ihm gerade noch gefehlt. Do not confuse: Das fehlte noch! — No way!"
+      "Ironic, about one more nuisance. To whom — Dativ: Das hat ihm gerade noch gefehlt. Do not confuse: Das fehlte noch! — No way!"
     ],
     "related_ids": [
       "verb-071",
@@ -19593,10 +19594,10 @@
     "example_ru": "Несмотря на дождь, все были в хорошем настроении.",
     "example_en": "Despite the rain, everyone was in good spirits.",
     "notes_ru": [
-      "Книжн.; родительный падеж: guter Dinge. Также без sein: Er zog guter Dinge weiter. — Он весело пошёл дальше."
+      "Книжн.; Genitiv: guter Dinge. Также без sein: Er zog guter Dinge weiter. — Он весело пошёл дальше."
     ],
     "notes_en": [
-      "Literary; genitive: guter Dinge. Also without sein: Er zog guter Dinge weiter. — He went on his way cheerfully."
+      "Literary; Genitiv: guter Dinge. Also without sein: Er zog guter Dinge weiter. — He went on his way cheerfully."
     ],
     "related_ids": [
       "noun-558",
@@ -20104,7 +20105,7 @@
       "Кого — Akkusativ: jemanden ums Leben bringen. Пассив: ums Leben gebracht werden. sich ums Leben bringen — покончить с собой."
     ],
     "notes_en": [
-      "Whom — accusative: jemanden ums Leben bringen. Passive: ums Leben gebracht werden. sich ums Leben bringen — to take one's own life."
+      "Whom — Akkusativ: jemanden ums Leben bringen. Passive: ums Leben gebracht werden. sich ums Leben bringen — to take one's own life."
     ],
     "related_ids": [
       "noun-246",
@@ -24057,10 +24058,10 @@
     "example_ru": "Остерегайся этого человека!",
     "example_en": "Be on your guard against that man!",
     "notes_ru": [
-      "Также с притяжательным: auf seiner Hut sein. die Hut (книжн.) — охрана; не путать с der Hut — шляпа: auf dem Hut — на шляпе."
+      "Также с притяжательным: auf seiner Hut sein. die Hut (высок.) — охрана; не путать с der Hut — шляпа: auf dem Hut — на шляпе."
     ],
     "notes_en": [
-      "Also with a possessive: auf seiner Hut sein. die Hut (literary) — guard, protection; do not confuse with der Hut — hat: auf dem Hut — on the hat."
+      "Also with a possessive: auf seiner Hut sein. die Hut (elevated) — guard, protection; do not confuse with der Hut — hat: auf dem Hut — on the hat."
     ],
     "related_ids": [
       "preposition-018",
@@ -24124,7 +24125,7 @@
       "Разг., шутл.; кому — Dativ: jemandem den Garaus machen."
     ],
     "notes_en": [
-      "Colloquial, humorous; to whom — dative: jemandem den Garaus machen."
+      "Colloquial, humorous; to whom — Dativ: jemandem den Garaus machen."
     ],
     "related_ids": [
       "verb-006"
@@ -24962,7 +24963,7 @@
       "Разг.; кого, что — Dativ: hinter jemandem her sein. Не путать: hinter jemandem herlaufen — бежать следом (буквально); es ist lange her — это было давно."
     ],
     "notes_en": [
-      "Colloquial; whom, what — dative: hinter jemandem her sein. Do not confuse: hinter jemandem herlaufen — to run after someone (literally); es ist lange her — it was a long time ago."
+      "Colloquial; whom, what — Dativ: hinter jemandem her sein. Do not confuse: hinter jemandem herlaufen — to run after someone (literally); es ist lange her — it was a long time ago."
     ],
     "related_ids": [
       "preposition-019",
@@ -25192,10 +25193,10 @@
     "example_ru": "Перед экзаменом у меня было как-то странно на душе.",
     "example_en": "Before the exam I felt really strange.",
     "notes_ru": [
-      "Кому — Dativ: mir ist …, ihm war … Чего хочется — nach + Dat.: Mir ist nicht nach Feiern zumute. Также пишется zu Mute. Глагол zumuten («требовать слишком многого») — другое слово."
+      "Кому — Dativ: mir ist …, ihm war … Чего хочется — nach + Dativ: Mir ist nicht nach Feiern zumute. Также пишется zu Mute. Глагол zumuten («требовать слишком многого») — другое слово."
     ],
     "notes_en": [
-      "Who — dative: mir ist …, ihm war … What one feels like — nach + dative: Mir ist nicht nach Feiern zumute. Also spelt zu Mute. The verb zumuten («to expect too much of») is another word."
+      "Who — Dativ: mir ist …, ihm war … What one feels like — nach + Dativ: Mir ist nicht nach Feiern zumute. Also spelt zu Mute. The verb zumuten («to expect too much of») is another word."
     ],
     "related_ids": [
       "verb-001",
@@ -25429,7 +25430,7 @@
       "Кому — Dativ: Wie geht es Ihnen? Wie geht es deinem Bruder? Разг.: Wie geht’s? Ответ: Danke, gut. / Es geht. — Так себе. Wie geht es weiter? — что дальше? (не о самочувствии). Ответ «хорошо / плохо» — es geht jemandem gut / schlecht."
     ],
     "notes_en": [
-      "Who — dative: Wie geht es Ihnen? Wie geht es deinem Bruder? Colloquial: Wie geht’s? Answer: Danke, gut. / Es geht. — So-so. Wie geht es weiter? — what next? (not about health). The answer «well / badly» — es geht jemandem gut / schlecht."
+      "Who — Dativ: Wie geht es Ihnen? Wie geht es deinem Bruder? Colloquial: Wie geht’s? Answer: Danke, gut. / Es geht. — So-so. Wie geht es weiter? — what next? (not about health). The answer «well / badly» — es geht jemandem gut / schlecht."
     ],
     "related_ids": [
       "adverb-079",
@@ -25819,7 +25820,7 @@
       "Кому — Dativ: Mir geht es gut. Ihm geht’s besser. Старое: es ging ihm wohl — ему жилось хорошо. Вопрос — wie geht es (dir)? Не путать: Es geht gut aus — хорошо кончается (ausgehen); Es geht um … — речь идёт о …"
     ],
     "notes_en": [
-      "Who — dative: Mir geht es gut. Ihm geht’s besser. Old: es ging ihm wohl — he was well off. The question — wie geht es (dir)? Do not confuse: Es geht gut aus — it ends well (ausgehen); Es geht um … — it is about …"
+      "Who — Dativ: Mir geht es gut. Ihm geht’s besser. Old: es ging ihm wohl — he was well off. The question — wie geht es (dir)? Do not confuse: Es geht gut aus — it ends well (ausgehen); Es geht um … — it is about …"
     ],
     "related_ids": [
       "verb-004",
@@ -26401,10 +26402,10 @@
     "example_ru": "Завтра суд вынесет приговор.",
     "example_en": "Tomorrow the court will pass sentence.",
     "notes_ru": [
-      "Книжн., юр. Над кем — über + Akk.: das Urteil über jemanden sprechen. Пассив: Das Urteil wurde gesprochen. Близко: ein Urteil fällen."
+      "Книжн., юр. Над кем — über + Akkusativ: das Urteil über jemanden sprechen. Пассив: Das Urteil wurde gesprochen. Близко: ein Urteil fällen."
     ],
     "notes_en": [
-      "Formal, legal. Over whom — über + accusative: das Urteil über jemanden sprechen. Passive: Das Urteil wurde gesprochen. Similar: ein Urteil fällen."
+      "Formal, legal. Over whom — über + Akkusativ: das Urteil über jemanden sprechen. Passive: Das Urteil wurde gesprochen. Similar: ein Urteil fällen."
     ],
     "related_ids": [
       "noun-1701",
@@ -27904,10 +27905,10 @@
     "example_ru": "Врач обнадёжила его, что он скоро поправится.",
     "example_en": "The doctor gave him hope of a quick recovery.",
     "notes_ru": [
-      "Кому — Dativ; на что — auf + Akk. jemandem falsche Hoffnungen machen — зря обнадёживать. Не путать: sich (Dativ) Hoffnungen machen — надеяться."
+      "Кому — Dativ; на что — auf + Akkusativ. jemandem falsche Hoffnungen machen — зря обнадёживать. Не путать: sich (Dativ) Hoffnungen machen — надеяться."
     ],
     "notes_en": [
-      "Whom — dative; of what — auf + accusative. jemandem falsche Hoffnungen machen — to raise someone's hopes in vain. Do not confuse: sich (Dativ) Hoffnungen machen — to hope."
+      "Whom — Dativ; of what — auf + Akkusativ. jemandem falsche Hoffnungen machen — to raise someone's hopes in vain. Do not confuse: sich (Dativ) Hoffnungen machen — to hope."
     ],
     "related_ids": [
       "noun-1169",
@@ -28172,7 +28173,7 @@
       "С чем — mit + Dativ. По норме — с большой буквы: Ernst machen (Ernst — существительное); в текстах часто и ernst machen. Принимать всерьёз — ernst nehmen. Не путать: ein ernstes Gesicht machen — сделать серьёзное лицо."
     ],
     "notes_en": [
-      "With what — mit + dative. Standard spelling: Ernst machen (Ernst is a noun); ernst machen is also common in texts. To take seriously — ernst nehmen. Do not confuse: ein ernstes Gesicht machen — to put on a serious face."
+      "With what — mit + Dativ. Standard spelling: Ernst machen (Ernst is a noun); ernst machen is also common in texts. To take seriously — ernst nehmen. Do not confuse: ein ernstes Gesicht machen — to put on a serious face."
     ],
     "related_ids": [
       "adjective-200",
@@ -28864,7 +28865,7 @@
       "Не путать: mir ist übel — меня тошнит."
     ],
     "notes_en": [
-      "To whom — dative: jemandem etwas übel nehmen. Also written as one word: übelnehmen, übelgenommen.",
+      "To whom — Dativ: jemandem etwas übel nehmen. Also written as one word: übelnehmen, übelgenommen.",
       "Do not confuse: mir ist übel — I feel sick."
     ],
     "related_ids": [
@@ -29235,10 +29236,10 @@
     "example_ru": "Она обратила моё внимание на ошибку в тексте.",
     "example_en": "She drew my attention to a mistake in the text.",
     "notes_ru": [
-      "Кого — Akk., на что — auf + Akk.: jemanden auf etwas aufmerksam machen; на себя — auf sich aufmerksam machen. Без auf — прилагательное: Sie hörte aufmerksam zu. — Она внимательно слушала."
+      "Кого — Akkusativ, на что — auf + Akkusativ: jemanden auf etwas aufmerksam machen; на себя — auf sich aufmerksam machen. Без auf — прилагательное: Sie hörte aufmerksam zu. — Она внимательно слушала."
     ],
     "notes_en": [
-      "Whom — accusative, to what — auf + accusative: jemanden auf etwas aufmerksam machen; to oneself — auf sich aufmerksam machen. Without auf — the adjective: Sie hörte aufmerksam zu. — She listened attentively."
+      "Whom — Akkusativ, to what — auf + Akkusativ: jemanden auf etwas aufmerksam machen; to oneself — auf sich aufmerksam machen. Without auf — the adjective: Sie hörte aufmerksam zu. — She listened attentively."
     ],
     "related_ids": [
       "adjective-177",
@@ -29611,10 +29612,10 @@
     "example_ru": "Когда она услышала результат, она была вне себя от радости.",
     "example_en": "When she heard the result, she was over the moon.",
     "notes_ru": [
-      "Разг. Чаще с ganz, völlig: ganz aus dem Häuschen sein. Отчего — vor + Dat.: vor Freude aus dem Häuschen sein. aus dem Häuschen geraten — прийти в восторг, разволноваться; jemanden aus dem Häuschen bringen — привести в восторг. Буквально «из домика»: Er trat aus dem Häuschen — не выражение."
+      "Разг. Чаще с ganz, völlig: ganz aus dem Häuschen sein. Отчего — vor + Dativ: vor Freude aus dem Häuschen sein. aus dem Häuschen geraten — прийти в восторг, разволноваться; jemanden aus dem Häuschen bringen — привести в восторг. Буквально «из домика»: Er trat aus dem Häuschen — не выражение."
     ],
     "notes_en": [
-      "Colloquial. Often with ganz, völlig: ganz aus dem Häuschen sein. From what — vor + dative: vor Freude aus dem Häuschen sein. aus dem Häuschen geraten — to get all excited; jemanden aus dem Häuschen bringen — to get someone all excited. Literally «out of the little house»: Er trat aus dem Häuschen — not the expression."
+      "Colloquial. Often with ganz, völlig: ganz aus dem Häuschen sein. From what — vor + Dativ: vor Freude aus dem Häuschen sein. aus dem Häuschen geraten — to get all excited; jemanden aus dem Häuschen bringen — to get someone all excited. Literally «out of the little house»: Er trat aus dem Häuschen — not the expression."
     ],
     "related_ids": [
       "verb-001",
@@ -29927,11 +29928,11 @@
     "example_ru": "Вчера я случайно встретил его в супермаркете.",
     "example_en": "Yesterday I happened to run into him at the supermarket.",
     "notes_ru": [
-      "Кого — Dativ: jemandem über den Weg laufen. Буквально: Die Katze lief über den Weg — кошка перебежала дорогу.",
+      "jemandem — Dativ: jemandem über den Weg laufen. Буквально: Die Katze lief über den Weg — кошка перебежала дорогу.",
       "Не путать: jemandem nicht über den Weg trauen — не доверять кому-либо ни на грош."
     ],
     "notes_en": [
-      "Whom — dative: jemandem über den Weg laufen. Literally: Die Katze lief über den Weg — the cat ran across the path.",
+      "jemandem — Dativ: jemandem über den Weg laufen. Literally: Die Katze lief über den Weg — the cat ran across the path.",
       "Do not confuse: jemandem nicht über den Weg trauen — not to trust someone an inch."
     ],
     "related_ids": [
@@ -30128,11 +30129,11 @@
     "example_ru": "Новому соседу я не доверяю ни на грош.",
     "example_en": "I don't trust the new neighbour an inch.",
     "notes_ru": [
-      "Кому — Dativ; почти всегда с отрицанием: nicht, kaum (разг. keinen Meter).",
+      "jemandem — Dativ; почти всегда с отрицанием: nicht, kaum (разг. keinen Meter).",
       "Не путать: jemandem über den Weg laufen — случайно встретить."
     ],
     "notes_en": [
-      "Whom — dative; almost always negated: nicht, kaum (colloquial keinen Meter).",
+      "jemandem — Dativ; almost always negated: nicht, kaum (colloquial keinen Meter).",
       "Do not confuse: jemandem über den Weg laufen — to run into someone."
     ],
     "related_ids": [
@@ -30319,7 +30320,7 @@
       "Не путать: jemandem etwas ans Herz legen — настоятельно советовать."
     ],
     "notes_en": [
-      "Whom — dative. Perfekt with sein: ist mir ans Herz gewachsen. Also an das Herz.",
+      "Whom — Dativ. Perfekt with sein: ist mir ans Herz gewachsen. Also an das Herz.",
       "Do not confuse: jemandem etwas ans Herz legen — to urge something on someone."
     ],
     "related_ids": [
@@ -30494,7 +30495,7 @@
       "Буквально: Der Sohn ist dem Vater über den Kopf gewachsen — сын перерос отца."
     ],
     "notes_en": [
-      "Whom — dative. Perfekt with sein: Die Probleme sind ihr über den Kopf gewachsen.",
+      "Whom — Dativ. Perfekt with sein: Die Probleme sind ihr über den Kopf gewachsen.",
       "Literally: Der Sohn ist dem Vater über den Kopf gewachsen — the son has outgrown his father."
     ],
     "related_ids": [
@@ -30662,7 +30663,7 @@
       "О памяти, технике: Mein Gedächtnis ließ mich im Stich. — Память меня подвела."
     ],
     "notes_en": [
-      "Whom — accusative. Perfekt: hat … im Stich gelassen.",
+      "Whom — Akkusativ. Perfekt: hat … im Stich gelassen.",
       "Of memory, a machine: Mein Gedächtnis ließ mich im Stich. — My memory failed me."
     ],
     "related_ids": [
@@ -30992,7 +30993,7 @@
       "Местоимение в Dativ: ich lasse mir nichts anmerken. Чего не показать — Akkusativ: Er ließ sich seine Angst nicht anmerken. ohne sich etwas anmerken zu lassen — не подав виду. Без отрицания: sich etwas anmerken lassen — выдать себя (не выражение)."
     ],
     "notes_en": [
-      "The pronoun is dative: ich lasse mir nichts anmerken. What one hides — accusative: Er ließ sich seine Angst nicht anmerken. ohne sich etwas anmerken zu lassen — without letting anything show. Without a negation: sich etwas anmerken lassen — to give oneself away (not the expression)."
+      "The pronoun is Dativ: ich lasse mir nichts anmerken. What one hides — Akkusativ: Er ließ sich seine Angst nicht anmerken. ohne sich etwas anmerken zu lassen — without letting anything show. Without a negation: sich etwas anmerken lassen — to give oneself away (not the expression)."
     ],
     "related_ids": [
       "verb-785",
@@ -31198,7 +31199,7 @@
       "Что — Akkusativ или dass …: Er ließ seine Unzufriedenheit durchblicken. Не путать: durchblicken (разг.) — разбираться, понимать: Ich blicke da nicht durch."
     ],
     "notes_en": [
-      "What — accusative or dass …: Er ließ seine Unzufriedenheit durchblicken. Do not confuse: durchblicken (colloquial) — to understand: Ich blicke da nicht durch."
+      "What — Akkusativ or dass …: Er ließ seine Unzufriedenheit durchblicken. Do not confuse: durchblicken (colloquial) — to understand: Ich blicke da nicht durch."
     ],
     "related_ids": [
       "verb-157"
@@ -31693,7 +31694,7 @@
       "Местоимение в Dativ: ich lasse mir … nicht entgehen. Что — Akkusativ: Sie ließ sich die Gelegenheit nicht entgehen. Без отрицания — упустить: Da hast du dir etwas entgehen lassen! — Много потерял!"
     ],
     "notes_en": [
-      "The pronoun is dative: ich lasse mir … nicht entgehen. What — accusative: Sie ließ sich die Gelegenheit nicht entgehen. Without a negation — to miss: Da hast du dir etwas entgehen lassen! — You missed something!"
+      "The pronoun is Dativ: ich lasse mir … nicht entgehen. What — Akkusativ: Sie ließ sich die Gelegenheit nicht entgehen. Without a negation — to miss: Da hast du dir etwas entgehen lassen! — You missed something!"
     ],
     "related_ids": [
       "verb-1836",
@@ -32331,7 +32332,7 @@
       "Местоимение в Dativ: ich lasse mir das durch den Kopf gehen. Без lassen: etwas geht jemandem durch den Kopf — (мысль) приходит в голову, не выходит из головы (другое выражение)."
     ],
     "notes_en": [
-      "The pronoun is dative: ich lasse mir das durch den Kopf gehen. Without lassen: etwas geht jemandem durch den Kopf — (a thought) crosses someone's mind (a different expression)."
+      "The pronoun is Dativ: ich lasse mir das durch den Kopf gehen. Without lassen: etwas geht jemandem durch den Kopf — (a thought) crosses someone's mind (a different expression)."
     ],
     "related_ids": [
       "noun-077",
@@ -33210,7 +33211,7 @@
       "Местоимение в Dativ: ich lasse mir etwas einfallen. Lass dir was einfallen! — Придумай что-нибудь! Без lassen: etwas fällt jemandem ein — (что-либо) приходит в голову."
     ],
     "notes_en": [
-      "The pronoun is dative: ich lasse mir etwas einfallen. Lass dir was einfallen! — Think of something! Without lassen: etwas fällt jemandem ein — something occurs to someone."
+      "The pronoun is Dativ: ich lasse mir etwas einfallen. Lass dir was einfallen! — Think of something! Without lassen: etwas fällt jemandem ein — something occurs to someone."
     ],
     "related_ids": [
       "verb-471",
@@ -33849,7 +33850,7 @@
       "Местоимение в Dativ: ich lasse mir das nicht zweimal sagen. Так же: sich nicht zweimal bitten lassen — не заставлять себя просить (местоимение в Akkusativ: ich lasse mich nicht zweimal bitten)."
     ],
     "notes_en": [
-      "The pronoun is dative: ich lasse mir das nicht zweimal sagen. Also: sich nicht zweimal bitten lassen — not to need to be asked twice (the pronoun is accusative: ich lasse mich nicht zweimal bitten)."
+      "The pronoun is Dativ: ich lasse mir das nicht zweimal sagen. Also: sich nicht zweimal bitten lassen — not to need to be asked twice (the pronoun is Akkusativ: ich lasse mich nicht zweimal bitten)."
     ],
     "related_ids": [
       "verb-177",
@@ -35111,7 +35112,7 @@
       "Часто с gut: Lass es dir gut schmecken! Устаревшее слитное написание — gutschmecken, wohlschmecken (Гримм)."
     ],
     "notes_en": [
-      "The pronoun is dative: ich lasse mir den Kuchen schmecken. As a wish: Lass es dir schmecken! / Lasst es euch schmecken! / Lassen Sie es sich schmecken! — Enjoy your meal!",
+      "The pronoun is Dativ: ich lasse mir den Kuchen schmecken. As a wish: Lass es dir schmecken! / Lasst es euch schmecken! / Lassen Sie es sich schmecken! — Enjoy your meal!",
       "Often with gut: Lass es dir gut schmecken! The old spelling as one word — gutschmecken, wohlschmecken (Grimm)."
     ],
     "related_ids": [
@@ -35777,7 +35778,7 @@
       "Кому — Dativ: Er hat mir einen Bären aufgebunden. Также: sich keinen Bären aufbinden lassen — не дать себя одурачить: Ich lasse mir doch keinen Bären aufbinden!"
     ],
     "notes_en": [
-      "To whom — dative: Er hat mir einen Bären aufgebunden. Also: sich keinen Bären aufbinden lassen — not to be taken in: Ich lasse mir doch keinen Bären aufbinden!"
+      "To whom — Dativ: Er hat mir einen Bären aufgebunden. Also: sich keinen Bären aufbinden lassen — not to be taken in: Ich lasse mir doch keinen Bären aufbinden!"
     ],
     "related_ids": [
       "noun-887",
@@ -37584,7 +37585,7 @@
       "+ Akkusativ: in Bezug auf das Thema. Также: in Bezug darauf."
     ],
     "notes_en": [
-      "+ accusative: in Bezug auf das Thema. Also: in Bezug darauf."
+      "+ Akkusativ: in Bezug auf das Thema. Also: in Bezug darauf."
     ],
     "related_ids": [
       "noun-2586"
@@ -38059,7 +38060,7 @@
       "Кому — Dativ: Es wäre mir nie in den Sinn gekommen. — Мне бы это никогда в голову не пришло."
     ],
     "notes_en": [
-      "To whom — dative: Es wäre mir nie in den Sinn gekommen. — It would never have occurred to me."
+      "To whom — Dativ: Es wäre mir nie in den Sinn gekommen. — It would never have occurred to me."
     ],
     "related_ids": [
       "noun-1556"
@@ -38475,10 +38476,10 @@
     "example_ru": "Без воды растения быстро погибают.",
     "example_en": "Without water the plants quickly die.",
     "notes_ru": [
-      "Также zu Grunde. zugrunde gehen — погибнуть; jemanden / etwas zugrunde richten — погубить. zugrunde liegen — лежать в основе."
+      "Также zu Grunde. Не путать: zugrunde liegen — лежать в основе."
     ],
     "notes_en": [
-      "Also zu Grunde. zugrunde gehen — to perish; jemanden / etwas zugrunde richten — to ruin. zugrunde liegen — to underlie."
+      "Also zu Grunde. Do not confuse: zugrunde liegen — to underlie."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/zugrunde",
@@ -38587,7 +38588,7 @@
       "Чему — Dativ: Dem Plan liegt eine Idee zugrunde. Также die zugrunde liegenden Daten — исходные данные. Не путать: zugrunde gehen / richten — погибнуть / погубить."
     ],
     "notes_en": [
-      "To what — dative: Dem Plan liegt eine Idee zugrunde. Also die zugrunde liegenden Daten — the underlying data. Do not confuse: zugrunde gehen / richten — to perish / to ruin."
+      "To what — Dativ: Dem Plan liegt eine Idee zugrunde. Also die zugrunde liegenden Daten — the underlying data. Do not confuse: zugrunde gehen / richten — to perish / to ruin."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/zugrunde",
@@ -38680,7 +38681,7 @@
       "Разг.; auf + Akkusativ: Ich stehe auf Jazz. Sie steht auf ihn. Da steh ich total drauf. Не путать: auf dem Stuhl stehen — стоять на стуле (Dativ); Auf dem Schild steht … — на табличке написано."
     ],
     "notes_en": [
-      "Colloquial; auf + accusative: Ich stehe auf Jazz. Sie steht auf ihn. Da steh ich total drauf. Do not confuse: auf dem Stuhl stehen — to stand on the chair (dative); Auf dem Schild steht … — the sign says …"
+      "Colloquial; auf + Akkusativ: Ich stehe auf Jazz. Sie steht auf ihn. Da steh ich total drauf. Do not confuse: auf dem Stuhl stehen — to stand on the chair (Dativ); Auf dem Schild steht … — the sign says …"
     ],
     "related_ids": [
       "verb-188"
@@ -39119,7 +39120,7 @@
       "Кому — Dativ: Er ist mir in die Quere gekommen."
     ],
     "notes_en": [
-      "To whom — dative: Er ist mir in die Quere gekommen."
+      "To whom — Dativ: Er ist mir in die Quere gekommen."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Quere",
@@ -39589,7 +39590,7 @@
     "group": "fixed_expression",
     "word": "unter Dach und Fach (bringen)",
     "translation_ru": "(благополучно) завершить, уладить; в надёжном месте",
-    "translation_en": "(to get something) wrapped up, safely settled",
+    "translation_en": "(to get something) wrapped up, safely settled; safe, under cover",
     "example_de": "Bis Freitag haben wir den Vertrag unter Dach und Fach.",
     "example_ru": "К пятнице мы окончательно оформим договор.",
     "example_en": "We'll have the contract wrapped up by Friday.",
@@ -40943,10 +40944,10 @@
     "example_ru": "Этот дождь мне уже порядком надоел.",
     "example_en": "I'm getting fed up with the rain.",
     "notes_ru": [
-      "Чем — von + Dat.: Ich habe die Nase voll von dir."
+      "Чем — von + Dativ: Ich habe die Nase voll von dir."
     ],
     "notes_en": [
-      "Of what — von + dative: Ich habe die Nase voll von dir."
+      "Of what — von + Dativ: Ich habe die Nase voll von dir."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Nase",
@@ -41257,7 +41258,7 @@
       "С кем-либо / чем-либо — mit + Dativ: mit der Vergangenheit reinen Tisch machen."
     ],
     "notes_en": [
-      "With someone / something — mit + dative: mit der Vergangenheit reinen Tisch machen."
+      "With someone / something — mit + Dativ: mit der Vergangenheit reinen Tisch machen."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Tisch",
@@ -41857,10 +41858,10 @@
     "example_ru": "В ссоре она сразу встала на сторону брата.",
     "example_en": "In the quarrel she immediately took her brother's side.",
     "notes_ru": [
-      "За кого — für + Akk., против — gegen."
+      "За кого — für + Akkusativ, против — gegen."
     ],
     "notes_en": [
-      "For whom — für + accusative, against — gegen."
+      "For whom — für + Akkusativ, against — gegen."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Partei",
@@ -42049,8 +42050,8 @@
     "type": "Ausdruck",
     "group": "fixed_expression",
     "word": "etwas fahren lassen",
-    "translation_ru": "(книжн.) отказаться (от чего-либо), бросить; выпустить",
-    "translation_en": "(literary) to let go of, to give up, to abandon",
+    "translation_ru": "отказаться (от чего-либо), бросить; выпустить",
+    "translation_en": "to let go of, to give up, to abandon",
     "example_de": "Er ließ alle Hoffnung fahren.",
     "example_ru": "Он оставил всякую надежду.",
     "example_en": "He abandoned all hope.",
@@ -42206,10 +42207,10 @@
     "example_ru": "Я уже несколько дней ломаю голову над этой задачей.",
     "example_en": "I've been racking my brains over this problem for days.",
     "notes_ru": [
-      "Над чем — über + Akk. или darüber, … (Er zerbrach sich den Kopf darüber, wie …). Мн. ч.: sie zerbrachen sich die Köpfe."
+      "Над чем — über + Akkusativ или darüber, … (Er zerbrach sich den Kopf darüber, wie …). Мн. ч.: sie zerbrachen sich die Köpfe."
     ],
     "notes_en": [
-      "Over what — über + accusative or darüber, … (Er zerbrach sich den Kopf darüber, wie …). Plural: sie zerbrachen sich die Köpfe."
+      "Over what — über + Akkusativ or darüber, … (Er zerbrach sich den Kopf darüber, wie …). Plural: sie zerbrachen sich die Köpfe."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Kopf",
@@ -42455,11 +42456,11 @@
     "example_en": "After a long discussion everyone agreed that the party would be postponed.",
     "notes_ru": [
       "Wir sind uns einig. — Мы согласны друг с другом. Die Experten sind sich nicht einig, ob … — Эксперты расходятся во мнениях, …",
-      "О чём — über + Akk. или darin: Wir sind uns über den Preis einig. Возвратное в дательном (uns, euch, sich), обычно о нескольких людях. Договориться — sich einig werden."
+      "О чём — über + Akkusativ или darin: Wir sind uns über den Preis einig. Возвратное в Dativ (uns, euch, sich), обычно о нескольких людях. Договориться — sich einig werden."
     ],
     "notes_en": [
       "Wir sind uns einig. — We agree. Die Experten sind sich nicht einig, ob … — The experts disagree on whether …",
-      "About what — über + accusative or darin: Wir sind uns über den Preis einig. The reflexive is dative (uns, euch, sich), usually about several people. To come to an agreement — sich einig werden."
+      "About what — über + Akkusativ or darin: Wir sind uns über den Preis einig. The reflexive is Dativ (uns, euch, sich), usually about several people. To come to an agreement — sich einig werden."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/einig",
@@ -42592,12 +42593,12 @@
     "example_ru": "После двух часов переговоров покупатель и продавец наконец договорились.",
     "example_en": "After two hours of negotiation the buyer and the seller finally came to an agreement.",
     "notes_ru": [
-      "Die Parteien wurden sich schnell einig. — Стороны быстро договорились. О чём — über + Akk.: Wir sind uns über den Preis einig geworden.",
-      "Возвратное в дательном (uns, euch, sich). Быть единодушными — sich einig sein."
+      "Die Parteien wurden sich schnell einig. — Стороны быстро договорились. О чём — über + Akkusativ: Wir sind uns über den Preis einig geworden.",
+      "Возвратное в Dativ (uns, euch, sich). Быть единодушными — sich einig sein."
     ],
     "notes_en": [
-      "Die Parteien wurden sich schnell einig. — The parties quickly came to an agreement. About what — über + accusative: Wir sind uns über den Preis einig geworden.",
-      "The reflexive is dative (uns, euch, sich). To be in agreement — sich einig sein."
+      "Die Parteien wurden sich schnell einig. — The parties quickly came to an agreement. About what — über + Akkusativ: Wir sind uns über den Preis einig geworden.",
+      "The reflexive is Dativ (uns, euch, sich). To be in agreement — sich einig sein."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/einig",
@@ -42705,11 +42706,11 @@
     "example_ru": "Из-за сильного снегопада авиасообщение было прекращено.",
     "example_en": "Because of the heavy snowfall, air traffic was suspended.",
     "notes_ru": [
-      "Раздельное написание предлога aufgrund (оба верны). С родительным (auf Grund der Lage) или von + Dativ (auf Grund von Fehlern).",
+      "Раздельное написание предлога aufgrund (оба верны). С Genitiv (auf Grund der Lage) или von + Dativ (auf Grund von Fehlern).",
       "Не путать: auf Grund laufen — сесть на мель; einer Sache auf den Grund gehen — докопаться до сути."
     ],
     "notes_en": [
-      "Separate spelling of the preposition aufgrund (both are correct). With the genitive (auf Grund der Lage) or von + dative (auf Grund von Fehlern).",
+      "Separate spelling of the preposition aufgrund (both are correct). With the Genitiv (auf Grund der Lage) or von + Dativ (auf Grund von Fehlern).",
       "Do not confuse: auf Grund laufen — to run aground; einer Sache auf den Grund gehen — to get to the bottom of something."
     ],
     "related_ids": [
@@ -43599,10 +43600,10 @@
     "example_ru": "Под каким-то предлогом она отделалась от назойливого коммивояжёра.",
     "example_en": "With an excuse she got rid of the annoying salesman.",
     "notes_ru": [
-      "Возвратное в дательном, кого / что — винительный. Близко: jdn. / etw. los sein, loswerden."
+      "Возвратное в Dativ, кого / что — Akkusativ. Близко: jdn. / etw. los sein, loswerden."
     ],
     "notes_en": [
-      "The reflexive is dative, whom / what — accusative. Similar: jdn. / etw. los sein, loswerden."
+      "The reflexive is Dativ, whom / what — Akkusativ. Similar: jdn. / etw. los sein, loswerden."
     ],
     "related_ids": [],
     "source_url": "https://www.dwds.de/wb/Hals",
@@ -43802,11 +43803,11 @@
     "example_ru": "Наконец-то я избавился от надоедливого кашля.",
     "example_en": "At last I've got rid of the annoying cough.",
     "notes_ru": [
-      "Кого / что — винительный: Ich bin ihn los. Без дополнения — los «что-то происходит»: Was ist los? (не выражение).",
+      "Кого / что — Akkusativ: Ich bin ihn los. Без дополнения — los «что-то происходит»: Was ist los? (не выражение).",
       "Разг. о деньгах, вещах — лишиться, потерять: Jetzt bin ich 50 Euro los. — Теперь я на 50 евро беднее."
     ],
     "notes_en": [
-      "Whom / what — accusative: Ich bin ihn los. Without an object — los “going on”: Was ist los? (not this expression).",
+      "Whom / what — Akkusativ: Ich bin ihn los. Without an object — los “going on”: Was ist los? (not this expression).",
       "Colloquially of money, things — to lose: Jetzt bin ich 50 Euro los. — Now I'm 50 euros down."
     ],
     "related_ids": [],
@@ -44466,10 +44467,10 @@
     "example_ru": "История маленькой собачки тронула всех.",
     "example_en": "The story of the little dog touched everyone's heart.",
     "notes_ru": [
-      "Кого — дательный. Близко: sich (D) etw. zu Herzen nehmen — принять близко к сердцу."
+      "Кого — Dativ. Близко: sich (Dativ) etw. zu Herzen nehmen — принять близко к сердцу."
     ],
     "notes_en": [
-      "Whom — dative. Similar: sich (D) etw. zu Herzen nehmen — to take something to heart."
+      "Whom — Dativ. Similar: sich (Dativ) etw. zu Herzen nehmen — to take something to heart."
     ],
     "related_ids": [],
     "source_url": "https://www.dwds.de/wb/Herz",
@@ -44549,10 +44550,10 @@
     "example_ru": "Не принимай критику так близко к сердцу!",
     "example_en": "Don't take the criticism so much to heart!",
     "notes_ru": [
-      "Возвратное в дательном: Ich nehme es mir zu Herzen. Близко: jdm. zu Herzen gehen — тронуть."
+      "Возвратное в Dativ: Ich nehme es mir zu Herzen. Близко: jdm. zu Herzen gehen — тронуть."
     ],
     "notes_en": [
-      "The reflexive is dative: Ich nehme es mir zu Herzen. Similar: jdm. zu Herzen gehen — to move someone."
+      "The reflexive is Dativ: Ich nehme es mir zu Herzen. Similar: jdm. zu Herzen gehen — to move someone."
     ],
     "related_ids": [],
     "source_url": "https://www.dwds.de/wb/Herz",
@@ -44899,10 +44900,10 @@
     "example_ru": "Что с тобой, какая муха тебя укусила?",
     "example_en": "What's wrong with you, what's bitten you?",
     "notes_ru": [
-      "Кому — дательный. В русском близко: какая муха укусила."
+      "Кому — Dativ. В русском близко: какая муха укусила."
     ],
     "notes_en": [
-      "Whom — dative. Russian similar: какая муха укусила (what fly has bitten you)."
+      "Whom — Dativ."
     ],
     "related_ids": [],
     "source_url": "https://www.dwds.de/wb/Laus",
@@ -44947,7 +44948,7 @@
       "Неодобрительно. Варианты: den Mantel / das Mäntelchen nach dem Wind(e) hängen / drehen / kehren."
     ],
     "notes_en": [
-      "Disapproving. Variants: den Mantel / das Mäntelchen nach dem Wind(e) hängen / drehen / kehren."
+      "Derogatory. Variants: den Mantel / das Mäntelchen nach dem Wind(e) hängen / drehen / kehren."
     ],
     "related_ids": [],
     "source_url": "https://www.dwds.de/wb/Mantel",
@@ -45214,10 +45215,10 @@
     "example_ru": "Если шеф узнает, тебе несдобровать.",
     "example_en": "If the boss finds out, you'll be in for it.",
     "notes_ru": [
-      "Кому — дательный; часто es → 's: geht dir's an den Kragen."
+      "Кому — Dativ; часто es → 's: geht dir's an den Kragen."
     ],
     "notes_en": [
-      "Whom — dative; es is often shortened: geht dir's an den Kragen."
+      "Whom — Dativ; es is often shortened: geht dir's an den Kragen."
     ],
     "related_ids": [],
     "source_url": "https://www.dwds.de/wb/Kragen",
@@ -45381,16 +45382,16 @@
     "type": "Ausdruck",
     "group": "verbal_expression",
     "word": "sich (D) nichts / nicht viel aus etw. machen",
-    "translation_ru": "не придавать значения; (не) очень любить что-либо",
+    "translation_ru": "не придавать значения; не очень любить что-либо",
     "translation_en": "not to care (much) about something, not to be keen on something",
     "example_de": "Ich mache mir nicht viel aus Süßigkeiten.",
     "example_ru": "Я не очень люблю сладкое.",
     "example_en": "I'm not very keen on sweets.",
     "notes_ru": [
-      "Mach dir nichts draus! — Не переживай! Возвратное в дательном."
+      "Mach dir nichts draus! — Не переживай! Возвратное в Dativ."
     ],
     "notes_en": [
-      "Mach dir nichts draus! — Never mind! The reflexive is dative."
+      "Mach dir nichts draus! — Never mind! The reflexive is Dativ."
     ],
     "related_ids": [],
     "source_url": "https://www.dwds.de/wb/machen",
@@ -46254,12 +46255,12 @@
     "example_ru": "Многие алхимики всю жизнь искали философский камень.",
     "example_en": "Many alchemists spent their whole lives searching for the philosopher's stone.",
     "notes_ru": [
-      "Weisen — родительный падеж мн. ч. от der Weise «мудрец»: «камень мудрецов» (не die Weise «способ»).",
+      "Weisen — Genitiv мн. ч. от der Weise «мудрец»: «камень мудрецов» (не die Weise «способ»).",
       "Harry Potter und der Stein der Weisen — «Гарри Поттер и философский камень».",
       "Перен. (высок.): den Stein der Weisen gefunden haben — найти решение всех проблем; часто с отрицанием: Das ist auch nicht der Stein der Weisen."
     ],
     "notes_en": [
-      "Weisen is the genitive plural of der Weise “wise man”: “stone of the wise” (not die Weise “way”).",
+      "Weisen is the Genitiv plural of der Weise “wise man”: “stone of the wise” (not die Weise “way”).",
       "Harry Potter und der Stein der Weisen — “Harry Potter and the Philosopher's Stone”.",
       "Fig. (elevated): den Stein der Weisen gefunden haben — to have found the solution to everything; often negated: Das ist auch nicht der Stein der Weisen."
     ],
@@ -46540,7 +46541,7 @@
     ],
     "notes_en": [
       "lauter here is not “louder” but “nothing but” (indeclinable): vor lauter Freude — out of sheer joy, vor lauter Arbeit — for all the work.",
-      "Saying: den Wald vor [lauter] Bäumen nicht sehen (jocular) — not to see the wood for the trees."
+      "Saying: den Wald vor [lauter] Bäumen nicht sehen (humorous) — not to see the wood for the trees."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/lauter_sehr_viele",
@@ -47335,16 +47336,16 @@
     "type": "Ausdruck",
     "group": "verbal_expression",
     "word": "sich nicht zu lassen wissen",
-    "translation_ru": "(устар.) не помнить себя (от радости и т. п.)",
-    "translation_en": "(dated) to be beside oneself (with …)",
+    "translation_ru": "не помнить себя (от радости и т. п.)",
+    "translation_en": "to be beside oneself (with …)",
     "example_de": "Als der Sohn heimkehrte, wusste sich die Mutter vor Freude nicht zu lassen.",
     "example_ru": "Когда сын вернулся домой, мать не помнила себя от радости.",
     "example_en": "When her son came home, the mother was beside herself with joy.",
     "notes_ru": [
-      "Обычно с vor + Dat.: vor Freude, vor Angst, vor Zorn. Сейчас: außer sich sein (vor Freude). В Duden оборота нет (wissen 4: «in der Lage sein, etwas zu tun» + zu-Infinitiv — sich zu helfen wissen); встречается у Гримма."
+      "Обычно с vor + Dativ: vor Freude, vor Angst, vor Zorn. Сейчас: außer sich sein (vor Freude). Встречается в сказках братьев Гримм."
     ],
     "notes_en": [
-      "Usually with vor + dative: vor Freude, vor Angst, vor Zorn. Today: außer sich sein (vor Freude). Not in Duden (wissen 4: «in der Lage sein, etwas zu tun» + zu-infinitive — sich zu helfen wissen); found in the Grimm tales."
+      "Usually with vor + Dativ: vor Freude, vor Angst, vor Zorn. Today: außer sich sein (vor Freude). Found in the Grimm tales."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/wissen",
@@ -47451,7 +47452,7 @@
     "group": "verbal_expression",
     "word": "in die Wochen kommen",
     "translation_ru": "(устар.) родить, разрешиться от бремени",
-    "translation_en": "(dated) to give birth",
+    "translation_en": "(archaic) to give birth",
     "example_de": "Im Winter kam die junge Frau in die Wochen und gebar einen Sohn.",
     "example_ru": "Зимой молодая женщина разрешилась от бремени и родила сына.",
     "example_en": "In winter the young woman gave birth to a son.",
@@ -47725,8 +47726,8 @@
     "type": "Ausdruck",
     "group": "fixed_expression",
     "word": "über die Maßen",
-    "translation_ru": "(книжн.) сверх меры, чрезвычайно",
-    "translation_en": "(literary) beyond measure",
+    "translation_ru": "сверх меры, чрезвычайно",
+    "translation_en": "beyond measure",
     "example_de": "Die Prinzessin war über die Maßen schön.",
     "example_ru": "Принцесса была необычайно красива.",
     "example_en": "The princess was beautiful beyond measure.",
@@ -48132,7 +48133,7 @@
       "Пара: im engeren Sinne — в узком смысле. Также im weitesten Sinne — в самом широком смысле. Здесь weiteren — сравнительная степень weit «широкий», не weitere «ещё, дальнейший»."
     ],
     "notes_en": [
-      "Counterpart: im engeren Sinne — in the narrower sense. Also im weitesten Sinne — in the broadest sense. Here weiteren is the comparative of weit «wide», not weitere «further, additional»."
+      "Counterpart: im engeren Sinne — in the narrower sense. Also im weitesten Sinne — in the broadest sense. Here weiteren is the comparative of weit “wide”, not weitere “further, additional”."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/weit",
@@ -48293,7 +48294,7 @@
       "Прощание, когда следующая встреча уже назначена или подразумевается. Bis dann also! Не путать: Bis dann ist alles erledigt. — К тому времени всё будет готово (bis dann «до того времени», по частям)."
     ],
     "notes_en": [
-      "A goodbye when the next meeting is already arranged or implied. Bis dann also! Do not confuse: Bis dann ist alles erledigt. — By then everything will be done (bis dann «until then», word by word)."
+      "A goodbye when the next meeting is already arranged or implied. Bis dann also! Do not confuse: Bis dann ist alles erledigt. — By then everything will be done (bis dann “until then”, word by word)."
     ],
     "related_ids": [
       "expression-017",
@@ -48424,10 +48425,10 @@
     "example_ru": "Спасибо за чудесный вечер! До скорого!",
     "example_en": "Thanks for the lovely evening! See you soon!",
     "notes_ru": [
-      "Duden: bis bald!; auf bald! — разговорная формула прощания. Срок не назван: «как-нибудь скоро»."
+      "Также: auf bald! Разговорная формула прощания. Срок не назван: «как-нибудь скоро»."
     ],
     "notes_en": [
-      "Duden: bis bald!; auf bald! — colloquial goodbye formula. No date is set: «some time soon»."
+      "Also: auf bald! A colloquial goodbye. No date is set: “some time soon”."
     ],
     "related_ids": [
       "expression-017",
@@ -48693,12 +48694,12 @@
     "example_ru": "На сегодня всё. До завтра!",
     "example_en": "That's it for today. See you tomorrow!",
     "notes_ru": [
-      "Также: Bis morgen früh! — до завтрашнего утра; Bis morgen Abend! — до завтрашнего вечера. Не путать: Die Ausstellung läuft bis morgen. — Выставка идёт до завтра; Bis morgen soll alles fertig sein. — К завтрашнему дню всё должно быть готово (по частям).",
-      "В ответе на вопрос «до какого времени?» — обычное «до»: Bis wann bleibst du? — Bis morgen. (Это выражение откроется и здесь: по одной части их не различить.)"
+      "Также: Bis morgen früh! — до завтрашнего утра; Bis morgen Abend! — до завтрашнего вечера. Не путать: Die Ausstellung läuft bis morgen. — Выставка идёт до завтра; Bis morgen soll alles fertig sein. — К завтрашнему дню всё должно быть готово.",
+      "В ответе на вопрос «до какого времени?» — обычное «до»: Bis wann bleibst du? — Bis morgen."
     ],
     "notes_en": [
-      "Also: Bis morgen früh! — see you tomorrow morning; Bis morgen Abend! — see you tomorrow evening. Do not confuse: Die Ausstellung läuft bis morgen. — The exhibition runs until tomorrow; Bis morgen soll alles fertig sein. — Everything is to be ready by tomorrow (word by word).",
-      "In an answer to «until when?» it is the plain «until»: Bis wann bleibst du? — Bis morgen. (This expression opens here too: one part alone cannot tell them apart.)"
+      "Also: Bis morgen früh! — see you tomorrow morning; Bis morgen Abend! — see you tomorrow evening. Do not confuse: Die Ausstellung läuft bis morgen. — The exhibition runs until tomorrow; Bis morgen soll alles fertig sein. — Everything is to be ready by tomorrow.",
+      "In an answer to “until when?” it is the plain “until”: Bis wann bleibst du? — Bis morgen."
     ],
     "related_ids": [
       "expression-017",
@@ -48831,10 +48832,10 @@
     "example_ru": "Колокольню видно уже издалека.",
     "example_en": "You can see the church tower from afar.",
     "notes_ru": [
-      "Пишется и с маленькой буквы: von weitem. Также aus der Ferne. Не путать: ein Mann von weitem Blick — человек широких взглядов (weitem — прилагательное). Ср. bei Weitem — намного, гораздо."
+      "Пишется и с большой буквы: von Weitem. Также aus der Ferne. Не путать: ein Mann von weitem Blick — человек широких взглядов (weitem — прилагательное). Ср. bei Weitem — намного, гораздо."
     ],
     "notes_en": [
-      "Also written in lower case: von weitem. Also aus der Ferne. Do not confuse: ein Mann von weitem Blick — a man of broad vision (weitem — adjective). Cf. bei Weitem — by far."
+      "Also written with a capital: von Weitem. Also aus der Ferne. Do not confuse: ein Mann von weitem Blick — a man of broad vision (weitem — adjective). Cf. bei Weitem — by far."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/weit",
@@ -48949,16 +48950,16 @@
     "type": "Ausdruck",
     "group": "verbal_expression",
     "word": "sich ein Ansehen geben",
-    "translation_ru": "(устар., высок.) напускать на себя вид, важничать",
-    "translation_en": "(dated, elevated) to give oneself airs",
+    "translation_ru": "(высок.) напускать на себя вид, важничать",
+    "translation_en": "(elevated) to give oneself airs",
     "example_de": "Der junge Schreiber gab sich gern ein gelehrtes Ansehen.",
     "example_ru": "Молодой писарь любил напускать на себя учёный вид.",
     "example_en": "The young clerk liked to give himself a learned air.",
     "notes_ru": [
-      "Часто с прилагательным: sich ein vornehmes / gelehrtes Ansehen geben — напускать на себя важный / учёный вид; sich das Ansehen geben, als ob … — делать вид, будто …; Ich gebe mir ein Ansehen (дательный). Здесь das Ansehen = вид, внешность (устар.). Не путать: Ansehen genießen — пользоваться уважением; das Ansehen — авторитет, престиж."
+      "Часто с прилагательным: sich ein vornehmes / gelehrtes Ansehen geben — напускать на себя важный / учёный вид; sich das Ansehen geben, als ob … — делать вид, будто …; Ich gebe mir ein Ansehen (Dativ). Здесь das Ansehen = вид, внешность (высок., устар.). Не путать: Ansehen genießen — пользоваться уважением; das Ansehen — авторитет, престиж."
     ],
     "notes_en": [
-      "Often with an adjective: sich ein vornehmes / gelehrtes Ansehen geben — to put on a grand / learned air; sich das Ansehen geben, als ob … — to pretend that …; Ich gebe mir ein Ansehen (dative). Here das Ansehen = look, appearance (dated). Do not confuse: Ansehen genießen — to enjoy respect; das Ansehen — reputation, prestige."
+      "Often with an adjective: sich ein vornehmes / gelehrtes Ansehen geben — to put on a grand / learned air; sich das Ansehen geben, als ob … — to pretend that …; Ich gebe mir ein Ansehen (Dativ). Here das Ansehen = look, appearance (elevated, archaic). Do not confuse: Ansehen genießen — to enjoy respect; das Ansehen — reputation, prestige."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Ansehen",
@@ -49343,7 +49344,7 @@
     "type": "Ausdruck",
     "group": "verbal_expression",
     "word": "jemanden / etwas nicht leiden können",
-    "translation_ru": "не выносить, терпеть не может (кого-либо, что-либо)",
+    "translation_ru": "не выносить, терпеть не мочь (кого-либо, что-либо)",
     "translation_en": "can't stand (someone, something)",
     "example_de": "Ich kann laute Musik am Morgen nicht leiden.",
     "example_ru": "Терпеть не могу громкую музыку по утрам.",
@@ -50669,10 +50670,10 @@
     "example_ru": "После ссоры ей нужно было выговориться.",
     "example_en": "After the argument she needed to get everything off her chest.",
     "notes_ru": [
-      "Возвратное — в дательном: ich rede mir, du redest dir … etwas von der Seele. Вместо etwas — alles, das, seinen Kummer или придаточное (was …). Ср. sich etwas von der Seele schreiben — излить душу в письме."
+      "Возвратное — в Dativ: ich rede mir, du redest dir … etwas von der Seele. Вместо etwas — alles, das, seinen Kummer или придаточное (was …). Ср. sich etwas von der Seele schreiben — излить душу в письме."
     ],
     "notes_en": [
-      "The reflexive is dative: ich rede mir, du redest dir … etwas von der Seele. etwas may be replaced by alles, das, seinen Kummer or a was-clause. Cf. sich etwas von der Seele schreiben — to pour one's heart out in writing."
+      "The reflexive is Dativ: ich rede mir, du redest dir … etwas von der Seele. etwas may be replaced by alles, das, seinen Kummer or a was-clause. Cf. sich etwas von der Seele schreiben — to pour one's heart out in writing."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Seele",
@@ -50766,10 +50767,10 @@
     "example_ru": "В дневнике она излила на бумаге всю свою досаду.",
     "example_en": "In her diary she wrote all her anger out of her system.",
     "notes_ru": [
-      "Возвратное — в дательном. Ср. sich etwas von der Seele reden — выговориться."
+      "Возвратное — в Dativ. Ср. sich etwas von der Seele reden — выговориться."
     ],
     "notes_en": [
-      "The reflexive is dative. Cf. sich etwas von der Seele reden — to get something off one's chest."
+      "The reflexive is Dativ. Cf. sich etwas von der Seele reden — to get something off one's chest."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Seele",
@@ -51395,8 +51396,8 @@
     "type": "Ausdruck",
     "group": "verbal_expression",
     "word": "mit jemandem / etwas nichts zu schaffen haben",
-    "translation_ru": "не иметь ничего общего (с кем-, чем-либо); (hier) нечего делать (здесь)",
-    "translation_en": "to have nothing to do with (someone, something); (hier) to have no business (here)",
+    "translation_ru": "не иметь ничего общего (с кем-, чем-либо); (hier) нечего здесь делать",
+    "translation_en": "to have nothing to do with (someone, something); (hier) to have no business being here",
     "example_de": "Mit dieser Sache habe ich nichts zu schaffen.",
     "example_ru": "К этому делу я не имею никакого отношения.",
     "example_en": "I have nothing to do with this matter.",
@@ -52006,10 +52007,10 @@
     "example_ru": "Услышав новость, он был вне себя от радости.",
     "example_en": "When he heard the news he was beside himself with joy.",
     "notes_ru": [
-      "Также außer sich geraten — выйти из себя. Возвратное — в дательном: Ich war außer mir."
+      "Также außer sich geraten — выйти из себя. Возвратное — в Dativ: Ich war außer mir."
     ],
     "notes_en": [
-      "Also außer sich geraten — to lose one's temper. The reflexive is dative: Ich war außer mir."
+      "Also außer sich geraten — to lose one's temper. The reflexive is Dativ: Ich war außer mir."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/ausser_Praeposition",
@@ -53762,7 +53763,7 @@
     "type": "Ausdruck",
     "group": "fixed_expression",
     "word": "in aller Welt",
-    "translation_ru": "во всём мире, повсюду; (в вопросах) … же, … на свете",
+    "translation_ru": "во всём мире, повсюду; (в вопросах, для усиления) на свете, же",
     "translation_en": "all over the world; (in questions) on earth",
     "example_de": "Was in aller Welt hast du da gemacht?",
     "example_ru": "Что же ты там натворил?",
@@ -54743,11 +54744,11 @@
     "example_ru": "Мне надоело постоянно тебя ждать.",
     "example_en": "I'm fed up with always waiting for you.",
     "notes_ru": [
-      "Что — винительный: Ich habe die ewigen Ausreden satt. С sein — обычно с es: Ich bin es satt. Без дополнения — satt sein «быть сытым»: Ich bin satt (не выражение).",
+      "Что — Akkusativ: Ich habe die ewigen Ausreden satt. С sein — обычно с es: Ich bin es satt. Без дополнения — satt sein «быть сытым»: Ich bin satt (не выражение).",
       "Также слитно: satthaben. Ср. sich satt essen — наесться досыта; etw. satt bekommen / kriegen — пресытиться. Разг. Sonne / Geld satt — вдоволь, в изобилии (не выражение)."
     ],
     "notes_en": [
-      "What — accusative: Ich habe die ewigen Ausreden satt. With sein — usually with es: Ich bin es satt. Without an object — satt sein “to be full”: Ich bin satt (not this expression).",
+      "What — Akkusativ: Ich habe die ewigen Ausreden satt. With sein — usually with es: Ich bin es satt. Without an object — satt sein “to be full”: Ich bin satt (not this expression).",
       "Also written as one word: satthaben. Cf. sich satt essen — to eat one's fill; etw. satt bekommen / kriegen — to get sick of something. Colloquial Sonne / Geld satt — plenty of (not this expression)."
     ],
     "related_ids": [],
@@ -55236,7 +55237,7 @@
     "example_ru": "Со вчерашнего дня он ничего не ел.",
     "example_en": "He hasn't eaten anything since yesterday.",
     "notes_ru": [
-      "Обычно о еде: etwas zu sich nehmen — поесть. О человеке: Die Großmutter nahm das Kind zu sich — бабушка взяла ребёнка к себе; Gott hat ihn zu sich genommen — (эвфем.) он умер."
+      "Обычно о еде: etwas zu sich nehmen — поесть. О человеке: Die Großmutter nahm das Kind zu sich — бабушка взяла ребёнка к себе; Gott hat ihn zu sich genommen — (эвф.) он умер."
     ],
     "notes_en": [
       "Usually of food: etwas zu sich nehmen — to have something to eat. Of a person: Die Großmutter nahm das Kind zu sich — the grandmother took the child in; Gott hat ihn zu sich genommen — (euphemism) he died."
@@ -55848,10 +55849,10 @@
     "example_ru": "Ох, было на волоске!",
     "example_en": "Oh man, that was close!",
     "notes_ru": [
-      "Разг., восклицание удивления, досады или восхищения. Также Mensch!: Mensch, ist das schön! Одно Mann, в начале фразы часто обращение («муж», «приятель»): Mann, steh auf! — не находится."
+      "Разг., восклицание удивления, досады или восхищения. Также Mensch!: Mensch, ist das schön! Одно Mann, в начале фразы часто обращение («муж», «приятель»): Mann, steh auf!."
     ],
     "notes_en": [
-      "Colloquial, an exclamation of surprise, annoyance or admiration. Also Mensch!: Mensch, ist das schön! A bare Mann, at the start is often an address («husband», «mate»): Mann, steh auf! — not matched."
+      "Colloquial, an exclamation of surprise, annoyance or admiration. Also Mensch!: Mensch, ist das schön! A bare Mann, at the start is often an address (“husband”, “mate”): Mann, steh auf!."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Mann",
@@ -60154,7 +60155,7 @@
       "Разг. Вопрос-хвост: говорящий просит подтвердить сказанное. Ср. nicht wahr? (нейтр.), ne? / gell? (разг., регион.). Не путать: Tee oder Kaffee? — союз «или»."
     ],
     "notes_en": [
-      "Colloquial. A tag question asking the listener to confirm. Cf. nicht wahr? (neutral), ne? / gell? (colloquial, regional). Do not confuse: Tee oder Kaffee? — the conjunction «or»."
+      "Colloquial. A tag question asking the listener to confirm. Cf. nicht wahr? (neutral), ne? / gell? (colloquial, regional). Do not confuse: Tee oder Kaffee? — the conjunction “or”."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/oder",
@@ -60469,10 +60470,10 @@
     "example_ru": "Что на тебя нашло?",
     "example_en": "What’s got into you?",
     "notes_ru": [
-      "Разг. С удивлением или упрёком. По-русски — кого? (на тебя), по-немецки — in + Akk: in dich, in ihn."
+      "Разг. С удивлением или упрёком. По-русски — кого? (на тебя), по-немецки — in + Akkusativ: in dich, in ihn."
     ],
     "notes_en": [
-      "Colloquial. With surprise or reproach. The person is in + accusative: in dich, in ihn."
+      "Colloquial. With surprise or reproach. The person is in + Akkusativ: in dich, in ihn."
     ],
     "related_ids": [],
     "source_url": "https://www.dwds.de/wb/fahren",
@@ -60613,10 +60614,10 @@
     "example_ru": "Вдруг ему в голову пришла мысль.",
     "example_en": "Suddenly a thought flashed through his mind.",
     "notes_ru": [
-      "Подлежащее — мысль, идея, вопрос; кому — дательный (может не быть). Перфект с sein: Mir ist ein Gedanke durch den Kopf geschossen. Близко: jdm. fällt etw. ein. Не путать: jdm. durch den Kopf schießen — выстрелить в голову."
+      "Подлежащее — мысль, идея, вопрос; кому — Dativ (может не быть). Перфект с sein: Mir ist ein Gedanke durch den Kopf geschossen. Близко: jdm. fällt etw. ein. Не путать: jdm. durch den Kopf schießen — выстрелить в голову."
     ],
     "notes_en": [
-      "The subject is a thought, an idea, a question; the person is dative (may be left out). Perfect with sein: Mir ist ein Gedanke durch den Kopf geschossen. Similar: jdm. fällt etw. ein. Do not confuse: jdm. durch den Kopf schießen — to shoot someone through the head."
+      "The subject is a thought, an idea, a question; the person is Dativ (may be left out). Perfect with sein: Mir ist ein Gedanke durch den Kopf geschossen. Similar: jdm. fällt etw. ein. Do not confuse: jdm. durch den Kopf schießen — to shoot someone through the head."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/schiessen",
@@ -60804,10 +60805,10 @@
     "example_ru": "Он натравил на них полицию.",
     "example_en": "He set the police on them.",
     "notes_ru": [
-      "Разг. Кому — дательный, кого — винительный: jdm. die Polizei / das Finanzamt / die Hunde auf den Hals hetzen."
+      "Разг. Кому — Dativ, кого — Akkusativ: jdm. die Polizei / das Finanzamt / die Hunde auf den Hals hetzen."
     ],
     "notes_en": [
-      "Colloquial. On whom — dative, whom — accusative: jdm. die Polizei / das Finanzamt / die Hunde auf den Hals hetzen."
+      "Colloquial. On whom — Dativ, whom — Akkusativ: jdm. die Polizei / das Finanzamt / die Hunde auf den Hals hetzen."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Hals",
@@ -63451,10 +63452,10 @@
     "example_ru": "Практика — это самое главное.",
     "example_en": "Practice is the be-all and end-all.",
     "notes_ru": [
-      "От первой и последней буквы греческого алфавита (альфа и омега). Часто с родительным: das A und O jeder Beziehung."
+      "От первой и последней буквы греческого алфавита (альфа и омега). Часто с Genitiv: das A und O jeder Beziehung."
     ],
     "notes_en": [
-      "From the first and last letters of the Greek alphabet (alpha and omega). Often with a genitive: das A und O jeder Beziehung."
+      "From the first and last letters of the Greek alphabet (alpha and omega). Often with a Genitiv: das A und O jeder Beziehung."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/a_Buchstabe_Ton",
@@ -64010,10 +64011,10 @@
     "example_ru": "Когда он увидел учителя, у него душа ушла в пятки.",
     "example_en": "When he saw the teacher, his heart sank into his boots.",
     "notes_ru": [
-      "Разг. Кому — дательный (ihm, mir …). Глагол: rutschen, fallen; реже sinken. Также sein / ihr Herz."
+      "Разг. Кому — Dativ (ihm, mir …). Глагол: rutschen, fallen; реже sinken. Также sein / ihr Herz."
     ],
     "notes_en": [
-      "Colloquial. To whom — dative (ihm, mir …). The verb: rutschen, fallen; less often sinken. Also sein / ihr Herz."
+      "Colloquial. To whom — Dativ (ihm, mir …). The verb: rutschen, fallen; less often sinken. Also sein / ihr Herz."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Herz",
@@ -64554,7 +64555,7 @@
       "Разг., мягче, чем verdammt!. Как прилагательное — verflixt schwer «чертовски трудно» — это не восклицание."
     ],
     "notes_en": [
-      "Colloquial, milder than verdammt!. As an adjective — verflixt schwer «darn hard» — it is not the exclamation."
+      "Colloquial, milder than verdammt!. As an adjective — verflixt schwer “darn hard” — it is not the exclamation."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/verflixt",
@@ -64692,10 +64693,10 @@
     "example_ru": "Он взглянул на часы.",
     "example_en": "He glanced at the clock.",
     "notes_ru": [
-      "auf + Akk: einen Blick auf etw. werfen. Между Blick и глаголом могут стоять прилагательные: einen kurzen / langen Blick werfen. Близко: jdm. einen Blick zuwerfen — бросить взгляд на кого-либо."
+      "auf + Akkusativ: einen Blick auf etw. werfen. Между Blick и глаголом могут стоять прилагательные: einen kurzen / langen Blick werfen. Близко: jdm. einen Blick zuwerfen — бросить взгляд на кого-либо."
     ],
     "notes_en": [
-      "auf + accusative: einen Blick auf etw. werfen. Adjectives may come in between: einen kurzen / langen Blick werfen. Similar: jdm. einen Blick zuwerfen — to cast someone a glance."
+      "auf + Akkusativ: einen Blick auf etw. werfen. Adjectives may come in between: einen kurzen / langen Blick werfen. Similar: jdm. einen Blick zuwerfen — to cast someone a glance."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Blick",
@@ -64918,10 +64919,10 @@
     "example_ru": "Оппозиция критикует новый закон.",
     "example_en": "The opposition criticizes the new law.",
     "notes_ru": [
-      "Нейтр., чаще в письменной речи; часто в новостях. С прилагательным: scharfe / heftige / leise Kritik üben. Предмет критики — an + D: Kritik an der Regierung üben. Selbstkritik üben — заниматься самокритикой, признавать свои ошибки."
+      "Нейтр., чаще в письменной речи; часто в новостях. С прилагательным: scharfe / heftige / leise Kritik üben. Предмет критики — an + Dativ: Kritik an der Regierung üben. Selbstkritik üben — заниматься самокритикой, признавать свои ошибки."
     ],
     "notes_en": [
-      "Neutral, mostly written; common in the news. With an adjective: scharfe / heftige / leise Kritik üben. What is criticized — an + dative: Kritik an der Regierung üben. Selbstkritik üben — to admit one's own mistakes."
+      "Neutral, mostly written; common in the news. With an adjective: scharfe / heftige / leise Kritik üben. What is criticized — an + Dativ: Kritik an der Regierung üben. Selbstkritik üben — to admit one's own mistakes."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Kritik",
@@ -65226,10 +65227,10 @@
     "example_ru": "Будь то лето или зима, он каждый день ездит на велосипеде.",
     "example_en": "Be it summer or winter, he cycles every day.",
     "notes_ru": [
-      "Здесь — только перечисление без своего глагола, обычно в начале предложения: Ob jung oder alt – alle machen mit. С глаголом (Ob es regnet oder schneit, wir gehen) — то же значение, но сюда не входит. Не путать с косвенным вопросом: Ich weiß nicht, ob er kommt oder nicht — «ли … или»."
+      "Обычно — перечисление без своего глагола, в начале предложения: Ob jung oder alt – alle machen mit. — Будь то молодые или старые — участвуют все. С глаголом — то же значение: Ob es regnet oder schneit, wir gehen. Не путать с косвенным вопросом: Ich weiß nicht, ob er kommt oder nicht — «ли … или»."
     ],
     "notes_en": [
-      "Here: only a list without a verb of its own, usually at the start of a sentence: Ob jung oder alt – alle machen mit. With a verb (Ob es regnet oder schneit, wir gehen) the meaning is the same, but it is not covered here. Not to be confused with an indirect question: Ich weiß nicht, ob er kommt oder nicht — «whether he is coming or not»."
+      "Usually a list without a verb of its own, at the start of a sentence: Ob jung oder alt – alle machen mit. — Young or old, everyone takes part. With a verb the meaning is the same: Ob es regnet oder schneit, wir gehen. Not to be confused with an indirect question: Ich weiß nicht, ob er kommt oder nicht — “whether he is coming or not”."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/ob_ob_wohl_obwohl",
@@ -65284,7 +65285,7 @@
       "Нейтр. (1) «больше ничего, кроме»: Er isst nur noch Gemüse. (2) «осталось только»: Es sind nur noch zwei Tage bis Weihnachten; Ich muss nur noch schnell einkaufen. С сравнительной степенью — другое: Das macht es nur noch schlimmer — «только ещё хуже». (Nur noch) Haut und Knochen sein — отдельное выражение."
     ],
     "notes_en": [
-      "Neutral. (1) «nothing else any more»: Er isst nur noch Gemüse. (2) «only … left»: Es sind nur noch zwei Tage bis Weihnachten; Ich muss nur noch schnell einkaufen. With a comparative it is different: Das macht es nur noch schlimmer — «only makes it (even) worse». (Nur noch) Haut und Knochen sein is an expression of its own."
+      "Neutral. (1) “nothing else any more”: Er isst nur noch Gemüse. (2) “only … left”: Es sind nur noch zwei Tage bis Weihnachten; Ich muss nur noch schnell einkaufen. With a comparative it is different: Das macht es nur noch schlimmer — “only makes it (even) worse”. (Nur noch) Haut und Knochen sein is an expression of its own."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/noch_Adverb",
@@ -66041,10 +66042,10 @@
     "example_ru": "Сегодня будет дождь? — Очень похоже на то.",
     "example_en": "Will it rain today? – It looks very much like it.",
     "notes_ru": [
-      "Разг. Также с придаточным: Es sieht danach aus, dass / als ob … — похоже, что … То же с существительным: Es sieht nach Regen aus — похоже на дождь (aussehen nach + Dat.). Не путать: Danach sah er aus dem Fenster. — Потом он выглянул в окно (danach «потом»); Er sieht danach müde aus — после этого он выглядит усталым."
+      "Разг. Также с придаточным: Es sieht danach aus, dass / als ob … — похоже, что … То же с существительным: Es sieht nach Regen aus — похоже на дождь (aussehen nach + Dativ). Не путать: Danach sah er aus dem Fenster. — Потом он выглянул в окно (danach «потом»); Er sieht danach müde aus — после этого он выглядит усталым."
     ],
     "notes_en": [
-      "Colloquial. Also with a clause: Es sieht danach aus, dass / als ob … — it looks as if … The same with a noun: Es sieht nach Regen aus — it looks like rain (aussehen nach + dative). Do not confuse: Danach sah er aus dem Fenster. — Then he looked out of the window (danach “then”); Er sieht danach müde aus — he looks tired after that."
+      "Colloquial. Also with a clause: Es sieht danach aus, dass / als ob … — it looks as if … The same with a noun: Es sieht nach Regen aus — it looks like rain (aussehen nach + Dativ). Do not confuse: Danach sah er aus dem Fenster. — Then he looked out of the window (danach “then”); Er sieht danach müde aus — he looks tired after that."
     ],
     "related_ids": [
       "adverb-132",
@@ -66310,10 +66311,10 @@
     "example_ru": "Он уволился? — Похоже на то.",
     "example_en": "Has he quit? – It sounds like it.",
     "notes_ru": [
-      "Разг. О том, что слышно или сказано. С существительным: Das klingt nach einer guten Idee — звучит как хорошая идея (klingen nach + Dat.). Не путать: Es klingt danach, als ob … — danach здесь вводит придаточное («звучит так, будто …»); Danach klang die Musik anders. — Потом музыка звучала иначе."
+      "Разг. О том, что слышно или сказано. С существительным: Das klingt nach einer guten Idee — звучит как хорошая идея (klingen nach + Dativ). Не путать: Es klingt danach, als ob … — danach здесь вводит придаточное («звучит так, будто …»); Danach klang die Musik anders. — Потом музыка звучала иначе."
     ],
     "notes_en": [
-      "Colloquial. Of what one hears or is told. With a noun: Das klingt nach einer guten Idee — that sounds like a good idea (klingen nach + dative). Do not confuse: Es klingt danach, als ob … — here danach introduces the clause (“it sounds as if …”); Danach klang die Musik anders. — Afterwards the music sounded different."
+      "Colloquial. Of what one hears or is told. With a noun: Das klingt nach einer guten Idee — that sounds like a good idea (klingen nach + Dativ). Do not confuse: Es klingt danach, als ob … — here danach introduces the clause (“it sounds as if …”); Danach klang die Musik anders. — Afterwards the music sounded different."
     ],
     "related_ids": [
       "adverb-132",
@@ -66805,10 +66806,10 @@
     "example_ru": "До меня дошли слухи, что ты хочешь переехать.",
     "example_en": "It has come to my ears that you want to move.",
     "notes_ru": [
-      "Обычно о неприятном или о том, что не должно было стать известно. Кому — в дательном: mir, ihm, dem Chef."
+      "Обычно о неприятном или о том, что не должно было стать известно. Кому — в Dativ: mir, ihm, dem Chef."
     ],
     "notes_en": [
-      "Usually of something unpleasant or something that was not meant to become known. To whom — in the dative: mir, ihm, dem Chef."
+      "Usually of something unpleasant or something that was not meant to become known. To whom — in the Dativ: mir, ihm, dem Chef."
     ],
     "related_ids": [
       "verb-005"
@@ -66910,10 +66911,10 @@
     "example_ru": "Соседи сразу пришли нам на помощь.",
     "example_en": "The neighbours came to our aid at once.",
     "notes_ru": [
-      "Кому — в дательном: dem Verletzten zu Hilfe kommen. Так же zu Hilfe eilen — поспешить на помощь."
+      "Кому — в Dativ: dem Verletzten zu Hilfe kommen. Так же zu Hilfe eilen — поспешить на помощь."
     ],
     "notes_en": [
-      "To whom — in the dative: dem Verletzten zu Hilfe kommen. Likewise zu Hilfe eilen — to rush to help."
+      "To whom — in the Dativ: dem Verletzten zu Hilfe kommen. Likewise zu Hilfe eilen — to rush to help."
     ],
     "related_ids": [
       "verb-005"
@@ -68497,7 +68498,7 @@
     "example_ru": "Он решил все проблемы одним махом.",
     "example_en": "He solved all the problems at one stroke.",
     "notes_ru": [
-      "Помета Duden — veraltend (устаревающее). Известно по сказке братьев Гримм: Sieben auf einen Streich — «Семерых одним ударом».",
+      "Помета Duden — veraltend (устарев.). Известно по сказке братьев Гримм: Sieben auf einen Streich — «Семерых одним ударом».",
       "Не путать: auf einen Streich hereinfallen — попасться на шутку, на проделку (der Streich — шалость, проделка)."
     ],
     "notes_en": [
@@ -68580,12 +68581,12 @@
     "example_en": "After her resignation her deputy took her place.",
     "notes_ru": [
       "Так же an die Stelle von etwas / einer Sache treten: An die Stelle des alten Gesetzes trat ein neues.",
-      "Ср. an jemandes Stelle (в дательном) — на чьём-либо месте: An deiner Stelle würde ich warten.",
+      "Ср. an jemandes Stelle (в Dativ) — на чьём-либо месте: An deiner Stelle würde ich warten.",
       "Не путать: auf der Stelle treten (разг.) — топтаться на месте."
     ],
     "notes_en": [
       "Likewise an die Stelle von etwas / einer Sache treten: An die Stelle des alten Gesetzes trat ein neues.",
-      "Cf. an jemandes Stelle (dative) — in someone's place: An deiner Stelle würde ich warten.",
+      "Cf. an jemandes Stelle (Dativ) — in someone's place: An deiner Stelle würde ich warten.",
       "Do not confuse: auf der Stelle treten (colloquial) — to mark time, to make no progress."
     ],
     "related_ids": [
@@ -69045,16 +69046,16 @@
     "type": "Ausdruck",
     "group": "fixed_expression",
     "word": "auf gut Deutsch",
-    "translation_ru": "попросту говоря, без обиняков",
-    "translation_en": "in plain language, to put it bluntly",
+    "translation_ru": "(разг.) попросту говоря, без обиняков",
+    "translation_en": "(colloquial) in plain language, to put it bluntly",
     "example_de": "Auf gut Deutsch heißt das: Wir haben verloren.",
     "example_ru": "Попросту говоря, это значит: мы проиграли.",
     "example_en": "In plain language, that means we lost.",
     "notes_ru": [
-      "Помета Duden — umgangssprachlich (разг.). Так же просто auf Deutsch."
+      "Так же просто auf Deutsch."
     ],
     "notes_en": [
-      "Duden label: umgangssprachlich (colloquial). Likewise just auf Deutsch."
+      "Likewise just auf Deutsch."
     ],
     "related_ids": [
       "noun-5379"
@@ -69098,10 +69099,10 @@
     "example_ru": "Весь город сочувствовал её судьбе.",
     "example_en": "The whole town sympathized with her fate.",
     "notes_ru": [
-      "Так же Anteil zeigen (устаревающ.), Anteil bekunden (книжн.). Не путать: seinen Anteil nehmen — взять свою долю."
+      "Так же Anteil zeigen (устарев.), Anteil bekunden (высок.). Не путать: seinen Anteil nehmen — взять свою долю."
     ],
     "notes_en": [
-      "Likewise Anteil zeigen (becoming dated), Anteil bekunden (elevated). Do not confuse: seinen Anteil nehmen — to take one's share."
+      "Likewise Anteil zeigen (dated), Anteil bekunden (elevated). Do not confuse: seinen Anteil nehmen — to take one's share."
     ],
     "related_ids": [
       "noun-2100",
@@ -69477,10 +69478,10 @@
     "example_ru": "С этого тебе стоит взять пример.",
     "example_en": "You could take a leaf out of that book.",
     "notes_ru": [
-      "Местоимение в дательном (sich, dir, mir …). Не путать: sich eine Scheibe Brot abschneiden — отрезать себе ломоть хлеба."
+      "Местоимение в Dativ (sich, dir, mir …). Не путать: sich eine Scheibe Brot abschneiden — отрезать себе ломоть хлеба."
     ],
     "notes_en": [
-      "The pronoun is dative (sich, dir, mir …). Do not confuse: sich eine Scheibe Brot abschneiden — to cut oneself a slice of bread."
+      "The pronoun is Dativ (sich, dir, mir …). Do not confuse: sich eine Scheibe Brot abschneiden — to cut oneself a slice of bread."
     ],
     "related_ids": [
       "noun-1518",
@@ -69983,10 +69984,10 @@
     "example_ru": "На эту пенсию она едва сводит концы с концами.",
     "example_en": "She can hardly get by on this pension.",
     "notes_ru": [
-      "Так же das / sein Auslangen haben. Чем — mit + Dativ (в Duden предлог не указан, поэтому без пары)."
+      "Так же das / sein Auslangen haben. Чем — mit + Dativ."
     ],
     "notes_en": [
-      "Likewise das / sein Auslangen haben. On what — mit + dative (Duden gives no preposition, so no pair)."
+      "Likewise das / sein Auslangen haben. On what — mit + Dativ."
     ],
     "related_ids": [
       "verb-041"
@@ -70140,8 +70141,8 @@
       "Не путать: предлог zugunsten (zu Gunsten) + Genitiv — в пользу кого-, чего-либо: zugunsten der Kinder."
     ],
     "notes_en": [
-      "With a possessive or a genitive: zu seinen Gunsten, zu seines Freundes Gunsten. Das muss zu ihren Gunsten gesagt werden. — It must be said to her credit.",
-      "Do not confuse: the preposition zugunsten (zu Gunsten) + genitive — in favour of someone or something: zugunsten der Kinder."
+      "With a possessive or a Genitiv: zu seinen Gunsten, zu seines Freundes Gunsten. Das muss zu ihren Gunsten gesagt werden. — It must be said to her credit.",
+      "Do not confuse: the preposition zugunsten (zu Gunsten) + Genitiv — in favour of someone or something: zugunsten der Kinder."
     ],
     "related_ids": [
       "preposition-055"
@@ -70190,7 +70191,7 @@
     "group": "verbal_expression",
     "word": "(wieder) auf die Beine kommen",
     "translation_ru": "подняться (на ноги), встать; поправиться, выздороветь; встать на ноги (материально), оправиться",
-    "translation_en": "to get to one's feet, to get up; to get back on one's feet, to recover; to get back on one's feet (financially), to recover",
+    "translation_en": "to get to one's feet, to get up; to recover (one's health), to get well; to get back on one's feet (financially), to recover",
     "example_de": "Nach der langen Krankheit kam er langsam wieder auf die Beine.",
     "example_ru": "После долгой болезни он понемногу поправился.",
     "example_en": "After the long illness he slowly got back on his feet.",
@@ -70344,18 +70345,18 @@
     "type": "Ausdruck",
     "group": "verbal_expression",
     "word": "jdn. (wieder) in Gnaden aufnehmen",
-    "translation_ru": "(книжн.) простить (кого-либо) и снова принять (в свой круг), вернуть (кому-либо) своё расположение",
+    "translation_ru": "(высок.) простить (кого-либо) и снова принять (в свой круг), вернуть (кому-либо) своё расположение",
     "translation_en": "(elevated) to forgive someone and take them back (into the fold), to restore someone to favour",
     "example_de": "Nach seiner Entschuldigung nahm ihn die Familie wieder in Gnaden auf.",
     "example_ru": "После его извинений семья простила его и снова приняла.",
     "example_en": "After his apology the family took him back into the fold.",
     "notes_ru": [
       "Обычно с wieder; часто в пассиве: Er wurde wieder in Gnaden aufgenommen.",
-      "Ср. in Gnaden — милостиво, благосклонно; bei jdm. in (hohen) Gnaden stehen (книжн., устар.) — быть в (большой) милости у кого-либо."
+      "Ср. in Gnaden — милостиво, благосклонно; bei jdm. in (hohen) Gnaden stehen (высок., устар.) — быть в (большой) милости у кого-либо."
     ],
     "notes_en": [
       "Usually with wieder; often in the passive: Er wurde wieder in Gnaden aufgenommen.",
-      "Cf. in Gnaden — graciously, with goodwill; bei jdm. in (hohen) Gnaden stehen (elevated, dated) — to be in someone's (high) favour."
+      "Cf. in Gnaden — graciously, with goodwill; bei jdm. in (hohen) Gnaden stehen (elevated, archaic) — to be in someone's (high) favour."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Gnade",
@@ -70463,12 +70464,12 @@
     "example_ru": "На твоём месте я бы пошёл к врачу.",
     "example_en": "If I were you, I would go to the doctor.",
     "notes_ru": [
-      "Дательный падеж: an meiner / deiner / seiner / ihrer … Stelle — обычно с сослагательным (würde, wäre, hätte, möchte …): Ich möchte nicht an seiner Stelle sein. — Не хотел бы я оказаться на его месте.",
-      "Не путать: an jds. Stelle treten (винительный: an seine Stelle treten) — занять чьё-либо место; anstelle / an Stelle von — вместо; auf der Stelle — немедленно."
+      "Dativ: an meiner / deiner / seiner / ihrer … Stelle — обычно с сослагательным (würde, wäre, hätte, möchte …): Ich möchte nicht an seiner Stelle sein. — Не хотел бы я оказаться на его месте.",
+      "Не путать: an jds. Stelle treten (Akkusativ: an seine Stelle treten) — занять чьё-либо место; anstelle / an Stelle von — вместо; auf der Stelle — немедленно."
     ],
     "notes_en": [
-      "Dative: an meiner / deiner / seiner / ihrer … Stelle — usually with the subjunctive (würde, wäre, hätte, möchte …): Ich möchte nicht an seiner Stelle sein. — I wouldn't want to be in his shoes.",
-      "Do not confuse: an jds. Stelle treten (accusative: an seine Stelle treten) — to take someone's place; anstelle / an Stelle von — instead of; auf der Stelle — at once."
+      "Dativ: an meiner / deiner / seiner / ihrer … Stelle — usually with the subjunctive (würde, wäre, hätte, möchte …): Ich möchte nicht an seiner Stelle sein. — I wouldn't want to be in his shoes.",
+      "Do not confuse: an jds. Stelle treten (Akkusativ: an seine Stelle treten) — to take someone's place; anstelle / an Stelle von — instead of; auf der Stelle — at once."
     ],
     "related_ids": [
       "noun-385"
@@ -70736,12 +70737,12 @@
     "example_ru": "Это нам лучше обсудить лицом к лицу.",
     "example_en": "We had better discuss this face to face.",
     "notes_ru": [
-      "Angesicht — книжн. «лицо» (Duden: gehoben); часто jdm. von Angesicht zu Angesicht gegenüberstehen — стоять лицом к лицу с кем-либо.",
-      "Не путать: jdn. von Angesicht kennen — знать кого-либо в лицо; im Angesicht (+ Gen.) — перед лицом (чего-либо), ввиду."
+      "Angesicht — высок. «лицо» (Duden: gehoben); часто jdm. von Angesicht zu Angesicht gegenüberstehen — стоять лицом к лицу с кем-либо.",
+      "Не путать: jdn. von Angesicht kennen — знать кого-либо в лицо; im Angesicht (+ Genitiv) — перед лицом (чего-либо), ввиду."
     ],
     "notes_en": [
       "Angesicht — elevated 'face' (Duden: gehoben); often jdm. von Angesicht zu Angesicht gegenüberstehen — to stand face to face with someone.",
-      "Do not confuse: jdn. von Angesicht kennen — to know someone by sight; im Angesicht (+ genitive) — in the face of, in view of."
+      "Do not confuse: jdn. von Angesicht kennen — to know someone by sight; im Angesicht (+ Genitiv) — in the face of, in view of."
     ],
     "related_ids": [],
     "source_url": "https://www.dwds.de/wb/von%20Angesicht%20zu%20Angesicht",
@@ -70789,8 +70790,8 @@
     "type": "Ausdruck",
     "group": "verbal_expression",
     "word": "keinen Rat wissen",
-    "translation_ru": "(устаревающ.) не знать, что делать; не видеть выхода",
-    "translation_en": "(becoming dated) to be at a loss (what to do); to see no way out",
+    "translation_ru": "(устарев.) не знать, что делать; не видеть выхода",
+    "translation_en": "(dated) to be at a loss (what to do); to see no way out",
     "example_de": "In dieser Lage wusste ich keinen Rat mehr.",
     "example_ru": "В этом положении я уже не знал, что делать.",
     "example_en": "In this situation I was at a loss what to do.",
@@ -71179,10 +71180,10 @@
     "example_ru": "С продавцом наверняка можно будет договориться о цене.",
     "example_en": "The seller will surely be open to negotiation on the price.",
     "notes_ru": [
-      "Местоимение в дательном падеже по лицу подлежащего: Ich lasse mit mir reden. Lässt du mit dir reden?"
+      "Местоимение в Dativ по лицу подлежащего: Ich lasse mit mir reden. Lässt du mit dir reden?"
     ],
     "notes_en": [
-      "The pronoun is dative and agrees with the subject: Ich lasse mit mir reden. Lässt du mit dir reden?"
+      "The pronoun is Dativ and agrees with the subject: Ich lasse mit mir reden. Lässt du mit dir reden?"
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/reden",
@@ -71298,12 +71299,10 @@
     "example_ru": "Мельник попросил соседа стать крёстным.",
     "example_en": "The miller asked his neighbour to be godfather.",
     "notes_ru": [
-      "Устаревшее. Ещё одно выражение: Gevatter stehen — быть крёстным.",
-      "Словари дают только bitten. Вариантов с laden или einladen нет ни в Duden, ни в DWDS."
+      "Устаревшее. Ещё одно выражение: Gevatter stehen — быть крёстным."
     ],
     "notes_en": [
-      "Archaic. Another expression: Gevatter stehen — to be a godparent.",
-      "The dictionaries give only bitten. Neither Duden nor DWDS has variants with laden or einladen."
+      "Archaic. Another expression: Gevatter stehen — to be a godparent."
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Gevatter",
@@ -71484,10 +71483,10 @@
     "example_ru": "Перед Рождеством у нас в пекарне работы невпроворот.",
     "example_en": "Before Christmas we have our hands full at the bakery.",
     "notes_ru": [
-      "Также beide Hände voll zu tun haben. С чем — mit + Dat.: Mit den Zwillingen hat sie alle Hände voll zu tun. — С близнецами ей приходится нелегко."
+      "Также beide Hände voll zu tun haben. С чем — mit + Dativ: Mit den Zwillingen hat sie alle Hände voll zu tun. — С близнецами ей приходится нелегко."
     ],
     "notes_en": [
-      "Also beide Hände voll zu tun haben. With what — mit + dative: Mit den Zwillingen hat sie alle Hände voll zu tun. — She has her hands full with the twins."
+      "Also beide Hände voll zu tun haben. With what — mit + Dativ: Mit den Zwillingen hat sie alle Hände voll zu tun. — She has her hands full with the twins."
     ],
     "related_ids": [
       "noun-064",
@@ -71600,10 +71599,10 @@
     "example_ru": "В споре о новом законе партия наконец открыто заявила свою позицию.",
     "example_en": "In the debate on the new law the party finally showed its colours.",
     "notes_ru": [
-      "Флаг здесь — не настоящий: «Flagge zeigen» значит ясно и твёрдо показать, на чьей ты стороне. Буквально — «показать флаг» (по английскому to show the flag)."
+      "Флаг здесь — не настоящий: «Flagge zeigen» значит ясно и твёрдо показать, на чьей ты стороне. Буквально — «показать флаг»."
     ],
     "notes_en": [
-      "Not a real flag: «Flagge zeigen» means to make clear and firmly where one stands. Literally “to show the flag” (after English to show the flag)."
+      "Not a real flag: “Flagge zeigen” means to make clear and firmly where one stands. Literally “to show the flag”."
     ],
     "related_ids": [
       "noun-3159",
@@ -71717,10 +71716,10 @@
     "example_ru": "С рыночной площади просто иди прямо, никуда не сворачивая, и увидишь церковь.",
     "example_en": "From the market square just keep going straight ahead and you'll see the church.",
     "notes_ru": [
-      "Буквально — «всё время за носом». Бывает и без immer, с притяжательным словом вместо артикля: seiner Nase nach. Nase здесь в дательном падеже, nach стоит после него (как в meiner Meinung nach)."
+      "Буквально — «всё время за носом». Бывает и без immer, с притяжательным словом вместо артикля: seiner Nase nach. Nase здесь в Dativ, nach стоит после него (как в meiner Meinung nach)."
     ],
     "notes_en": [
-      "Literally “always after the nose”. Also without immer and with a possessive instead of the article: seiner Nase nach. Nase is dative here, with nach after it (as in meiner Meinung nach)."
+      "Literally “always after the nose”. Also without immer and with a possessive instead of the article: seiner Nase nach. Nase is Dativ here, with nach after it (as in meiner Meinung nach)."
     ],
     "related_ids": [
       "noun-1388",

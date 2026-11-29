@@ -27,8 +27,8 @@
     "translation_ru": "некрасивый; уродливый",
     "translation_en": "ugly",
     "example_de": "Das alte Gebäude ist nicht hässlich.",
-    "example_ru": "Старое здание совсем не уродливое.",
-    "example_en": "The old building isn't ugly at all.",
+    "example_ru": "Старое здание не уродливое.",
+    "example_en": "The old building isn't ugly.",
     "example_cloze": "Das alte Gebäude ist nicht {{c1::hässlich}}."
   },
   {
@@ -362,7 +362,7 @@
     "example_en": "The seat is already taken.",
     "example_cloze": "Der Sitzplatz ist schon {{c1::besetzt}}.",
     "usage_note_ru": "mit etwas besetzt — украшенный, усыпанный, уставленный (о предметах, одежде, столе); это причастие от besetzen, с mit + Dativ: mit Edelsteinen besetzt — усыпанный драгоценными камнями.",
-    "usage_note_en": "mit etwas besetzt — trimmed, studded, covered (of objects, clothes, a table); this is the participle of besetzen, used with mit + dative: mit Edelsteinen besetzt — studded with precious stones.",
+    "usage_note_en": "mit etwas besetzt — trimmed, studded, covered (of objects, clothes, a table); this is the participle of besetzen, used with mit + Dativ: mit Edelsteinen besetzt — studded with precious stones.",
     "additional_examples": [
       {
         "example_de": "Die alte Krone im Museum ist mit kleinen Rubinen besetzt.",
@@ -741,8 +741,8 @@
     "usage_note_ru": "es eilig haben — торопиться.",
     "usage_note_en": "es eilig haben — to be in a hurry.",
     "example_de": "Es ist eilig, bitte ruf mich sofort an.",
-    "example_ru": "Это срочно, пожалуйста, сразу перезвони мне.",
-    "example_en": "It's urgent, please call me back straight away.",
+    "example_ru": "Это срочно, пожалуйста, позвони мне сразу.",
+    "example_en": "It's urgent, please call me straight away.",
     "example_cloze": "Es ist {{c1::eilig}}, bitte ruf mich sofort an."
   },
   {
@@ -844,7 +844,7 @@
     "comparative": "schwärzer",
     "superlative": "am schwärzesten",
     "example_de": "Ich trinke den Kaffee schwarz.",
-    "example_ru": "Я пью кофе чёрным, без молока.",
+    "example_ru": "Я пью чёрный кофе.",
     "example_en": "I drink my coffee black.",
     "example_cloze": "Ich trinke den Kaffee {{c1::schwarz}}."
   },
@@ -1186,7 +1186,7 @@
     "comparative": "saurer",
     "superlative": "am sauersten",
     "usage_note_ru": "sauer auf + Akkusativ — сердиться на кого-то.",
-    "usage_note_en": "sauer auf + accusative — annoyed with someone.",
+    "usage_note_en": "sauer auf + Akkusativ — annoyed with someone.",
     "example_de": "Bist du sauer auf mich?",
     "example_ru": "Ты на меня сердишься?",
     "example_en": "Are you annoyed with me?",
@@ -1285,7 +1285,7 @@
     "translation_ru": "зависящий (от чего-то); зависимый",
     "translation_en": "dependent",
     "usage_note_ru": "abhängig von + Dativ — зависящий от чего-то.",
-    "usage_note_en": "abhängig von + dative — dependent on something.",
+    "usage_note_en": "abhängig von + Dativ — dependent on something.",
     "example_de": "Unser Ausflug ist vom Wetter abhängig.",
     "example_ru": "Наша поездка зависит от погоды.",
     "example_en": "Our trip depends on the weather.",
@@ -1373,7 +1373,7 @@
     "translation_ru": "освобождённый (от чего-то)",
     "translation_en": "exempt; freed; relieved",
     "usage_note_ru": "Partizip II от befreien. befreit von + Dativ — освобождённый от чего-то.",
-    "usage_note_en": "Past participle of befreien. befreit von + dative — exempt from something.",
+    "usage_note_en": "Past participle of befreien. befreit von + Dativ — exempt from something.",
     "example_de": "Er ist vom Sportunterricht befreit.",
     "example_ru": "Он освобождён от уроков физкультуры.",
     "example_en": "He is exempt from PE lessons.",
@@ -1402,7 +1402,7 @@
     "translation_ru": "восхищённый; в восторге",
     "translation_en": "enthusiastic; delighted",
     "usage_note_ru": "begeistert von + Dativ — в восторге от чего-то.",
-    "usage_note_en": "begeistert von + dative — delighted with something.",
+    "usage_note_en": "begeistert von + Dativ — delighted with something.",
     "example_de": "Die Kinder sind vom Zirkus begeistert.",
     "example_ru": "Дети в восторге от цирка.",
     "example_en": "The children are delighted with the circus.",
@@ -1467,8 +1467,8 @@
       "bestimmter",
       "bestimmtes"
     ],
-    "usage_note_ru": "bestimmt sein für — быть предназначенным для: Das Paket ist für dich bestimmt. «Твёрдо»: Er sagte freundlich, aber bestimmt: Nein. — Он сказал вежливо, но твёрдо: нет. Также причастие от bestimmen — определять.",
-    "usage_note_en": "bestimmt sein für — to be meant for: Das Paket ist für dich bestimmt. “Firmly”: Er sagte freundlich, aber bestimmt: Nein. — He said politely but firmly: no. Also the participle of bestimmen — to determine."
+    "usage_note_ru": "bestimmt sein für — быть предназначенным для: Das Paket ist für dich bestimmt. «Твёрдо»: Er sagte freundlich, aber bestimmt: Nein. — Он сказал вежливо, но твёрдо: нет. Также причастие глагола bestimmen — определять.",
+    "usage_note_en": "bestimmt sein für — to be meant for: Das Paket ist für dich bestimmt. “Firmly”: Er sagte freundlich, aber bestimmt: Nein. — He said politely but firmly: no. Also the participle of the verb bestimmen — to determine."
   },
   {
     "id": "adjective-187",
@@ -1511,7 +1511,7 @@
     "translation_ru": "благодарный",
     "translation_en": "grateful; thankful",
     "usage_note_ru": "jemandem dankbar sein für + Akkusativ.",
-    "usage_note_en": "jemandem dankbar sein für + accusative.",
+    "usage_note_en": "jemandem dankbar sein für + Akkusativ.",
     "example_de": "Wir sind dir sehr dankbar für deine Hilfe.",
     "example_ru": "Мы тебе очень благодарны за помощь.",
     "example_en": "We are very grateful to you for your help.",
@@ -1561,7 +1561,7 @@
     "translation_ru": "согласный",
     "translation_en": "in agreement; okay with",
     "usage_note_ru": "einverstanden sein mit + Dativ. Не ставится перед существительным.",
-    "usage_note_en": "einverstanden sein mit + dative. Not used before a noun.",
+    "usage_note_en": "einverstanden sein mit + Dativ. Not used before a noun.",
     "example_de": "Sind Sie damit einverstanden?",
     "example_ru": "Вы с этим согласны?",
     "example_en": "Do you agree with that?",
@@ -1757,7 +1757,7 @@
     "translation_ru": "подходящий; пригодный",
     "translation_en": "suitable",
     "usage_note_ru": "geeignet für + Akkusativ — подходящий для чего-то.",
-    "usage_note_en": "geeignet für + accusative — suitable for something.",
+    "usage_note_en": "geeignet für + Akkusativ — suitable for something.",
     "example_de": "Die Wohnung ist für eine Familie mit Kindern gut geeignet.",
     "example_ru": "Квартира хорошо подходит для семьи с детьми.",
     "example_en": "The flat is well suited to a family with children.",
@@ -1805,7 +1805,7 @@
     "translation_ru": "с нетерпением ожидающий; напряжённый; натянутый",
     "translation_en": "eager to know; tense; taut, stretched",
     "usage_note_ru": "gespannt sein auf + Akkusativ — с нетерпением ждать чего-то. В значении «натянутый» (о верёвке, струне, нервах) — причастие от spannen.",
-    "usage_note_en": "gespannt sein auf + accusative — to look forward eagerly to something. In the sense “taut” (of a rope, string, nerves) it is the participle of spannen.",
+    "usage_note_en": "gespannt sein auf + Akkusativ — to look forward eagerly to something. In the sense “taut” (of a rope, string, nerves) it is the participle of spannen.",
     "example_de": "Ich bin gespannt, wie der Film endet.",
     "example_ru": "Мне не терпится узнать, чем закончится фильм.",
     "example_en": "I can't wait to see how the film ends.",
@@ -1844,7 +1844,7 @@
     "translation_ru": "привычный; привыкший",
     "translation_en": "usual; accustomed",
     "usage_note_ru": "etwas gewohnt sein (Akkusativ) — быть привыкшим к чему-то: Ich bin das frühe Aufstehen gewohnt.",
-    "usage_note_en": "etwas gewohnt sein (accusative) — to be used to something: Ich bin das frühe Aufstehen gewohnt.",
+    "usage_note_en": "etwas gewohnt sein (Akkusativ) — to be used to something: Ich bin das frühe Aufstehen gewohnt.",
     "example_de": "Wir treffen uns zur gewohnten Zeit.",
     "example_ru": "Встречаемся в обычное время.",
     "example_en": "We'll meet at the usual time.",
@@ -1932,7 +1932,7 @@
     "translation_ru": "заинтересованный",
     "translation_en": "interested",
     "usage_note_ru": "interessiert an + Dativ — интересующийся чем-то.",
-    "usage_note_en": "interessiert an + dative — interested in something.",
+    "usage_note_en": "interessiert an + Dativ — interested in something.",
     "example_de": "Bist du an Politik interessiert?",
     "example_ru": "Тебя интересует политика?",
     "example_en": "Are you interested in politics?",
@@ -2005,7 +2005,7 @@
     "translation_ru": "худой; нежирный; постный",
     "translation_en": "thin; low-fat; lean",
     "example_de": "Das Fleisch ist schön mager.",
-    "example_ru": "Мясо хорошее, нежирное.",
+    "example_ru": "Мясо как раз нежирное.",
     "example_en": "The meat is nice and lean.",
     "example_cloze": "Das Fleisch ist schön {{c1::mager}}."
   },
@@ -2133,7 +2133,7 @@
     "translation_en": "at a flat rate; all-inclusive; sweeping (of judgements)",
     "example_de": "Die Reise kostet pauschal 800 Euro.",
     "example_ru": "Поездка стоит 800 евро, всё включено.",
-    "example_en": "The trip costs a flat rate of 800 euros.",
+    "example_en": "The trip costs 800 euros all-inclusive.",
     "example_cloze": "Die Reise kostet {{c1::pauschal}} 800 Euro."
   },
   {
@@ -2310,7 +2310,7 @@
     "translation_ru": "виноват",
     "translation_en": "to blame",
     "usage_note_ru": "Только в обороте an etwas (Dativ) schuld sein. Существительное die Schuld — вина.",
-    "usage_note_en": "Only in an etwas (dative) schuld sein. The noun die Schuld means guilt, blame.",
+    "usage_note_en": "Only in an etwas (Dativ) schuld sein. The noun die Schuld means guilt, blame.",
     "example_de": "Wer ist schuld an dem Unfall?",
     "example_ru": "Кто виноват в аварии?",
     "example_en": "Who is to blame for the accident?",
@@ -2391,7 +2391,7 @@
     "translation_ru": "гордый",
     "translation_en": "proud",
     "usage_note_ru": "stolz auf + Akkusativ — гордиться кем-то / чем-то.",
-    "usage_note_en": "stolz auf + accusative — proud of someone / something.",
+    "usage_note_en": "stolz auf + Akkusativ — proud of someone / something.",
     "example_de": "Wir sind stolz auf unsere Tochter.",
     "example_ru": "Мы гордимся нашей дочерью.",
     "example_en": "We are proud of our daughter.",
@@ -2428,7 +2428,7 @@
     "translation_ru": "зависимый",
     "translation_en": "addicted",
     "usage_note_ru": "süchtig nach + Dativ — зависимый от чего-то.",
-    "usage_note_en": "süchtig nach + dative — addicted to something.",
+    "usage_note_en": "süchtig nach + Dativ — addicted to something.",
     "example_de": "Er ist süchtig nach Computerspielen.",
     "example_ru": "Он зависим от компьютерных игр.",
     "example_en": "He is addicted to computer games.",
@@ -2527,7 +2527,7 @@
     "translation_ru": "ответственный",
     "translation_en": "responsible",
     "usage_note_ru": "verantwortlich für + Akkusativ — ответственный за что-то.",
-    "usage_note_en": "verantwortlich für + accusative — responsible for something.",
+    "usage_note_en": "verantwortlich für + Akkusativ — responsible for something.",
     "example_de": "Wer ist für dieses Projekt verantwortlich?",
     "example_ru": "Кто отвечает за этот проект?",
     "example_en": "Who is responsible for this project?",
@@ -2564,7 +2564,7 @@
     "translation_ru": "влюблённый",
     "translation_en": "in love",
     "usage_note_ru": "verliebt in + Akkusativ — влюблённый в кого-то.",
-    "usage_note_en": "verliebt in + accusative — in love with someone.",
+    "usage_note_en": "verliebt in + Akkusativ — in love with someone.",
     "example_de": "Die beiden sind total verliebt.",
     "example_ru": "Они по уши влюблены.",
     "example_en": "The two of them are madly in love.",
@@ -2609,7 +2609,7 @@
     "translation_ru": "состоящий в родстве; родственный",
     "translation_en": "related",
     "usage_note_ru": "mit jemandem (Dativ) verwandt sein. Существительное der / die Verwandte.",
-    "usage_note_en": "mit jemandem (dative) verwandt sein. The noun der / die Verwandte.",
+    "usage_note_en": "mit jemandem (Dativ) verwandt sein. The noun der / die Verwandte.",
     "example_de": "Bist du mit ihm verwandt?",
     "example_ru": "Ты с ним в родстве?",
     "example_en": "Are you related to him?",
@@ -2621,7 +2621,8 @@
     ],
     "see_also": [
       {
-        "id": "noun-955"
+        "id": "noun-955",
+        "text": "die Verwandte"
       },
       {
         "id": "noun-512"
@@ -2685,7 +2686,7 @@
     "translation_ru": "стоящий (столько-то); достойный",
     "translation_en": "worth",
     "usage_note_ru": "etwas wert sein + Akkusativ: Das ist einen Besuch wert. С Genitiv: Das ist nicht der Mühe wert.",
-    "usage_note_en": "etwas wert sein + accusative: Das ist einen Besuch wert. With the genitive: Das ist nicht der Mühe wert.",
+    "usage_note_en": "etwas wert sein + Akkusativ: Das ist einen Besuch wert. With the Genitiv: Das ist nicht der Mühe wert.",
     "example_de": "Das alte Auto ist noch 2000 Euro wert.",
     "example_ru": "Старая машина ещё стоит 2000 евро.",
     "example_en": "The old car is still worth 2,000 euros.",
@@ -2737,7 +2738,7 @@
     "translation_ru": "ответственный (за что-то)",
     "translation_en": "responsible; in charge",
     "usage_note_ru": "zuständig für + Akkusativ — отвечающий за что-то (по должности).",
-    "usage_note_en": "zuständig für + accusative — in charge of something (officially).",
+    "usage_note_en": "zuständig für + Akkusativ — in charge of something (officially).",
     "example_de": "Wer ist hier für die Anmeldung zuständig?",
     "example_ru": "Кто здесь отвечает за регистрацию?",
     "example_en": "Who is in charge of registration here?",
@@ -2795,8 +2796,8 @@
     "translation_en": "unhealthy",
     "comparative": "ungesünder",
     "superlative": "am ungesündesten",
-    "usage_note_ru": "Также: ungesunder, am ungesundesten.",
-    "usage_note_en": "Also: ungesunder, am ungesundesten.",
+    "usage_note_ru": "Степени сравнения: ungesünder, am ungesündesten; реже ungesunder, am ungesundesten.",
+    "usage_note_en": "Comparison: ungesünder, am ungesündesten; less often ungesunder, am ungesundesten.",
     "example_de": "Zu viel Zucker ist ungesund.",
     "example_ru": "Слишком много сахара вредно для здоровья.",
     "example_en": "Too much sugar is unhealthy.",
@@ -2890,7 +2891,7 @@
     "translation_ru": "разочарованный",
     "translation_en": "disappointed",
     "usage_note_ru": "Partizip II от enttäuschen. enttäuscht von + Dativ / über + Akkusativ — разочарованный кем-то / чем-то.",
-    "usage_note_en": "Past participle of enttäuschen. enttäuscht von + dative / über + accusative — disappointed with someone / something.",
+    "usage_note_en": "Past participle of enttäuschen. enttäuscht von + Dativ / über + Akkusativ — disappointed with someone / something.",
     "example_de": "Wir sind vom Hotel enttäuscht.",
     "example_ru": "Мы разочарованы гостиницей.",
     "example_en": "We are disappointed with the hotel.",
@@ -2944,7 +2945,7 @@
     "translation_ru": "раздражённый",
     "translation_en": "annoyed; irritated",
     "usage_note_ru": "Partizip II от nerven. Разговорное. genervt von + Dativ.",
-    "usage_note_en": "Past participle of nerven. Colloquial. genervt von + dative.",
+    "usage_note_en": "Past participle of nerven. Colloquial. genervt von + Dativ.",
     "example_de": "Er ist vom Lärm der Baustelle genervt.",
     "example_ru": "Его раздражает шум со стройки.",
     "example_en": "He is annoyed by the noise from the building site.",
@@ -2961,7 +2962,7 @@
     "translation_ru": "шокированный",
     "translation_en": "shocked",
     "usage_note_ru": "Partizip II от schocken; разговорное, нормативно: schockiert. geschockt von + Dativ.",
-    "usage_note_en": "Past participle of schocken; colloquial, standard: schockiert. geschockt von + dative.",
+    "usage_note_en": "Past participle of schocken; colloquial, standard: schockiert. geschockt von + Dativ.",
     "example_de": "Alle waren von der Nachricht geschockt.",
     "example_ru": "Все были шокированы новостью.",
     "example_en": "Everyone was shocked by the news.",
@@ -2978,7 +2979,7 @@
     "translation_ru": "в стрессе; измотанный",
     "translation_en": "stressed; stressed out, frazzled",
     "usage_note_ru": "Partizip II от stressen. gestresst von + Dativ.",
-    "usage_note_en": "Past participle of stressen. gestresst von + dative.",
+    "usage_note_en": "Past participle of stressen. gestresst von + Dativ.",
     "example_de": "Vor Weihnachten sind viele Menschen gestresst.",
     "example_ru": "Перед Рождеством многие люди в стрессе.",
     "example_en": "Before Christmas many people are stressed.",
@@ -3017,7 +3018,7 @@
     "translation_ru": "неприятный; несимпатичный",
     "translation_en": "unpleasant; unlikeable",
     "usage_note_ru": "jemandem unsympathisch sein (Dativ).",
-    "usage_note_en": "jemandem unsympathisch sein (dative).",
+    "usage_note_en": "jemandem unsympathisch sein (Dativ).",
     "example_de": "Der neue Kollege ist mir unsympathisch.",
     "example_ru": "Новый коллега мне неприятен.",
     "example_en": "I don't like the new colleague.",
@@ -3029,7 +3030,7 @@
     "translation_ru": "недовольный",
     "translation_en": "dissatisfied; unhappy",
     "usage_note_ru": "unzufrieden mit + Dativ — недовольный чем-то.",
-    "usage_note_en": "unzufrieden mit + dative — unhappy with something.",
+    "usage_note_en": "unzufrieden mit + Dativ — unhappy with something.",
     "example_de": "Viele Kunden sind mit dem Service unzufrieden.",
     "example_ru": "Многие клиенты недовольны обслуживанием.",
     "example_en": "Many customers are unhappy with the service.",
@@ -3058,7 +3059,7 @@
     "translation_ru": "удивлённый",
     "translation_en": "surprised",
     "usage_note_ru": "Partizip II от überraschen. überrascht über + Akkusativ / von + Dativ.",
-    "usage_note_en": "Past participle of überraschen. überrascht über + accusative / von + dative.",
+    "usage_note_en": "Past participle of überraschen. überrascht über + Akkusativ / von + Dativ.",
     "example_de": "Wir waren überrascht, wie günstig das Essen war.",
     "example_ru": "Мы были удивлены, насколько недорогой была еда.",
     "example_en": "We were surprised how cheap the food was.",
@@ -3124,7 +3125,7 @@
     "translation_ru": "испытывающий головокружение",
     "translation_en": "dizzy",
     "usage_note_ru": "Также: schwindelig. Обычно с Dativ: Mir ist schwindlig.",
-    "usage_note_en": "Also: schwindelig. Usually with the dative: Mir ist schwindlig.",
+    "usage_note_en": "Also: schwindelig. Usually with the Dativ: Mir ist schwindlig.",
     "example_de": "Mir ist schwindlig.",
     "example_ru": "У меня кружится голова.",
     "example_en": "I feel dizzy.",
@@ -3645,7 +3646,7 @@
     "translation_ru": "в ремесле, руками; ремесленный",
     "translation_en": "with one's hands; craft, manual",
     "example_de": "Mein Vater ist handwerklich sehr geschickt.",
-    "example_ru": "Мой отец всё умеет делать своими руками.",
+    "example_ru": "Мой отец очень ловко работает руками.",
     "example_en": "My father is very good with his hands.",
     "example_cloze": "Mein Vater ist {{c1::handwerklich}} sehr geschickt."
   },
@@ -3682,7 +3683,7 @@
   {
     "id": "adjective-399",
     "word": "verhandlungssicher",
-    "translation_ru": "свободно, на уровне деловых переговоров",
+    "translation_ru": "(о знании языка) на уровне деловых переговоров, свободный",
     "translation_en": "business-fluent (level)",
     "usage_note_ru": "Язык резюме и вакансий: Englisch verhandlungssicher.",
     "usage_note_en": "CV and job-advert language: Englisch verhandlungssicher.",
@@ -3782,8 +3783,8 @@
     "example_de": "Bist du dieser Aufgabe wirklich gewachsen?",
     "example_ru": "Ты правда справишься с этой задачей?",
     "example_en": "Are you really up to this task?",
-    "usage_note_ru": "С дательным падежом, обычно с sein, а также с sich fühlen / sich zeigen: jemandem / einer Sache gewachsen sein; sich einer Aufgabe gewachsen fühlen — чувствовать, что справишься с задачей. Также форма глагола wachsen: Der Baum ist schnell gewachsen. — Дерево быстро выросло.",
-    "usage_note_en": "With the dative, usually with sein, also with sich fühlen / sich zeigen: jemandem / einer Sache gewachsen sein; sich einer Aufgabe gewachsen fühlen — to feel up to a task. Also a form of the verb wachsen: Der Baum ist schnell gewachsen. — The tree grew quickly.",
+    "usage_note_ru": "С Dativ, обычно с sein, а также с sich fühlen / sich zeigen: jemandem / einer Sache gewachsen sein; sich einer Aufgabe gewachsen fühlen — чувствовать, что справишься с задачей. Также форма глагола wachsen: Der Baum ist schnell gewachsen. — Дерево быстро выросло.",
+    "usage_note_en": "With the Dativ, usually with sein, also with sich fühlen / sich zeigen: jemandem / einer Sache gewachsen sein; sich einer Aufgabe gewachsen fühlen — to feel up to a task. Also a form of the verb wachsen: Der Baum ist schnell gewachsen. — The tree grew quickly.",
     "example_cloze": "Bist du dieser Aufgabe wirklich {{c1::gewachsen}}?"
   },
   {
@@ -3796,7 +3797,7 @@
     "example_en": "We spent a night in a rather run-down hotel near the station.",
     "example_cloze": "Wir haben eine Nacht in einem ziemlich {{c1::heruntergekommenen}} Hotel am Bahnhof verbracht.",
     "usage_note_ru": "Часто неодобрительное. Также форма глагола herunterkommen: Sie ist gerade die Treppe heruntergekommen. — Она только что спустилась по лестнице.",
-    "usage_note_en": "Often disapproving. Also a form of the verb herunterkommen: Sie ist gerade die Treppe heruntergekommen. — She has just come down the stairs.",
+    "usage_note_en": "Often derogatory. Also a form of the verb herunterkommen: Sie ist gerade die Treppe heruntergekommen. — She has just come down the stairs.",
     "passive": "none"
   },
   {
@@ -3834,7 +3835,7 @@
     "example_en": "We walked down to the lake along a narrow path overgrown with ferns.",
     "example_cloze": "Wir gingen auf einem schmalen, mit Farn {{c1::überwachsenen}} Pfad hinunter zum See.",
     "usage_note_ru": "mit + Dativ (или von + Dativ): mit Wald überwachsen — заросший лесом. Также форма глагола überwachsen: Efeu überwächst langsam die ganze Mauer. — Плющ постепенно затягивает всю стену.",
-    "usage_note_en": "mit + dative (or von + dative): mit Wald überwachsen — overgrown with forest. Also a form of the verb überwachsen: Efeu überwächst langsam die ganze Mauer. — Ivy is slowly covering the whole wall.",
+    "usage_note_en": "mit + Dativ (or von + Dativ): mit Wald überwachsen — overgrown with forest. Also a form of the verb überwachsen: Efeu überwächst langsam die ganze Mauer. — Ivy is slowly covering the whole wall.",
     "complements": [
       {
         "pattern": "mit + Dativ"
@@ -4018,7 +4019,7 @@
     "id": "adjective-422",
     "word": "blutig",
     "translation_ru": "окровавленный, в крови; кровавый, кровопролитный; полный, абсолютный (о новичке)",
-    "translation_en": "bloody, covered in blood; bloody, violent; complete, absolute",
+    "translation_en": "bloody, covered in blood; violent, involving bloodshed; complete, absolute",
     "example_de": "Nach dem Fußballspiel hatte mein Sohn ein blutiges Knie.",
     "example_ru": "После футбольного матча у моего сына было разбитое в кровь колено.",
     "example_en": "After the football match my son had a bloody knee.",
@@ -4306,13 +4307,13 @@
     "example_en": "It was an idiotic idea to go to the mountains without a jacket.",
     "example_cloze": "Es war eine {{c1::idiotische}} Idee, ohne Jacke in die Berge zu fahren.",
     "usage_note_ru": "Разговорное, неодобрительное.",
-    "usage_note_en": "Colloquial, disapproving."
+    "usage_note_en": "Colloquial, derogatory."
   },
   {
     "id": "adjective-448",
     "word": "isoliert",
     "translation_ru": "изолированный, оторванный (от других); отдельный, единичный",
-    "translation_en": "isolated, cut off; isolated, individual",
+    "translation_en": "isolated, cut off; individual, single (of cases)",
     "example_de": "Auf dem Dorf fühlte sich die alte Frau oft isoliert.",
     "example_ru": "В деревне пожилая женщина часто чувствовала себя оторванной от людей.",
     "example_en": "In the village the old woman often felt isolated.",
@@ -4342,7 +4343,7 @@
     "example_en": "His childish jokes are starting to get on my nerves.",
     "example_cloze": "Seine {{c1::kindischen}} Witze gehen mir langsam auf die Nerven.",
     "usage_note_ru": "Обычно неодобрительное. Не путать с kindlich — детский (без оценки).",
-    "usage_note_en": "Usually disapproving. Not to be confused with kindlich — childlike (neutral)."
+    "usage_note_en": "Usually derogatory. Not to be confused with kindlich — childlike (neutral)."
   },
   {
     "id": "adjective-451",
@@ -4360,13 +4361,13 @@
     "id": "adjective-452",
     "word": "lächerlich",
     "translation_ru": "смешной, нелепый; смехотворный, ничтожный (о сумме); смехотворно (очень)",
-    "translation_en": "ridiculous, ludicrous; ridiculous, paltry; ridiculously",
+    "translation_en": "ridiculous, ludicrous; paltry, laughable (of an amount); ridiculously",
     "example_de": "Mit diesem riesigen Hut sieht er wirklich lächerlich aus.",
     "example_ru": "В этой огромной шляпе он выглядит по-настоящему нелепо.",
     "example_en": "He looks really ridiculous in that huge hat.",
     "example_cloze": "Mit diesem riesigen Hut sieht er wirklich {{c1::lächerlich}} aus.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-453",
@@ -4378,7 +4379,7 @@
     "example_en": "With the lame horse the farmer made only slow progress along the field track.",
     "example_cloze": "Mit dem {{c1::lahmen}} Pferd kam der Bauer auf dem Feldweg nur langsam voran.",
     "usage_note_ru": "Во всех значениях, кроме «хромой», — разговорное; «неубедительный» и «вялый» — также неодобрительное.",
-    "usage_note_en": "Colloquial in all senses except “lame, paralysed”; “feeble” and “dull” are also disapproving.",
+    "usage_note_en": "Colloquial in all senses except “lame, paralysed”; “feeble” and “dull” are also derogatory.",
     "additional_examples": [
       {
         "example_de": "Sein Argument war ziemlich lahm, niemand ließ sich überzeugen.",
@@ -4511,7 +4512,7 @@
     "example_en": "The area here is completely flat, ideal for cycling.",
     "example_cloze": "Die Gegend hier ist völlig {{c1::platt}}, ideal zum Radfahren.",
     "usage_note_ru": "«Банальный» — неодобрительное. platt sein (разговорное): (1) быть ошарашенным; (2) быть без сил. einen Platten haben — проколоть шину.",
-    "usage_note_en": "“Trite” is disapproving. platt sein (colloquial): (1) to be flabbergasted; (2) to be worn out. einen Platten haben — to have a flat tyre."
+    "usage_note_en": "“Trite” is derogatory. platt sein (colloquial): (1) to be flabbergasted; (2) to be worn out. einen Platten haben — to have a flat tyre."
   },
   {
     "id": "adjective-465",
@@ -4523,7 +4524,7 @@
     "example_en": "At the end of the month I'm usually broke.",
     "example_cloze": "Am Ende des Monats bin ich meistens {{c1::pleite}}.",
     "usage_note_ru": "Разговорное; в значении «на мели» — шутливое. Только предикативно, не склоняется: Ich bin pleite. pleitegehen — обанкротиться.",
-    "usage_note_en": "Colloquial; in the sense “broke” — jocular. Only predicative, not inflected: Ich bin pleite. pleitegehen — to go bankrupt."
+    "usage_note_en": "Colloquial; in the sense “broke” — humorous. Only predicative, not inflected: Ich bin pleite. pleitegehen — to go bankrupt."
   },
   {
     "id": "adjective-466",
@@ -4539,7 +4540,7 @@
     "id": "adjective-467",
     "word": "religiös",
     "translation_ru": "религиозный; верующий, набожный",
-    "translation_en": "religious; religious, devout",
+    "translation_en": "religious; devout, pious",
     "example_de": "In unserem Viertel gibt es mehrere religiöse Gemeinden.",
     "example_ru": "В нашем районе есть несколько религиозных общин.",
     "example_en": "There are several religious communities in our neighbourhood.",
@@ -4559,7 +4560,7 @@
     "id": "adjective-469",
     "word": "sanft",
     "translation_ru": "мягкий, нежный, лёгкий; кроткий, добрый; приглушённый, неяркий; пологий",
-    "translation_en": "gentle, soft; gentle, mild-natured; soft, muted; gentle (slope)",
+    "translation_en": "gentle, soft; meek, mild-natured; soft, muted; gentle (slope)",
     "example_de": "Nach dem Training gönne ich mir eine sanfte Massage.",
     "example_ru": "После тренировки я позволяю себе мягкий массаж.",
     "example_en": "After training I treat myself to a gentle massage.",
@@ -4611,7 +4612,7 @@
     "example_en": "The solution was very simple: we just had to pull the plug out.",
     "example_cloze": "Die Lösung war ganz {{c1::simpel}}, wir mussten nur den Stecker ziehen.",
     "usage_note_ru": "«Простенький» — часто неодобрительное, «простоватый» — неодобрительное.",
-    "usage_note_en": "“Plain, basic” is often disapproving; “simple-minded” is disapproving."
+    "usage_note_en": "“Plain, basic” is often derogatory; “simple-minded” is derogatory."
   },
   {
     "id": "adjective-474",
@@ -4694,7 +4695,7 @@
     "example_en": "You simply can't discuss politics with my stubborn brother.",
     "example_cloze": "Mit meinem {{c1::sturen}} Bruder kann man über Politik einfach nicht diskutieren.",
     "usage_note_ru": "Разговорное, неодобрительное. Устойчиво: auf stur schalten — упереться, не идти ни на какие уступки.",
-    "usage_note_en": "Colloquial, disapproving. Set phrase: auf stur schalten — to dig one's heels in."
+    "usage_note_en": "Colloquial, derogatory. Set phrase: auf stur schalten — to dig one's heels in."
   },
   {
     "id": "adjective-481",
@@ -4821,7 +4822,7 @@
     "id": "adjective-491",
     "word": "unehrlich",
     "translation_ru": "неискренний, нечестный; непорядочный, нечистый на руку",
-    "translation_en": "insincere, dishonest; dishonest, crooked",
+    "translation_en": "insincere, dishonest; crooked, unscrupulous",
     "example_de": "Ich mag keine unehrlichen Komplimente, sag mir lieber die Wahrheit.",
     "example_ru": "Я не люблю неискренние комплименты, лучше скажи мне правду.",
     "example_en": "I don't like insincere compliments; just tell me the truth.",
@@ -4944,7 +4945,7 @@
     "id": "adjective-501",
     "word": "verwirrt",
     "translation_ru": "сбитый с толку, растерянный; с помутнённым сознанием, дезориентированный",
-    "translation_en": "confused, bewildered; confused, disoriented",
+    "translation_en": "confused, bewildered; disoriented, confused (in mind)",
     "example_de": "Nach seiner widersprüchlichen Antwort war ich völlig verwirrt.",
     "example_ru": "После его противоречивого ответа я был совершенно сбит с толку.",
     "example_en": "After his contradictory answer I was completely confused.",
@@ -5000,8 +5001,8 @@
     "example_ru": "Многие пожилые сотрудники скорее настроены против новых компьютерных программ.",
     "example_en": "Many older employees are rather averse to new computer programs.",
     "example_cloze": "Viele ältere Mitarbeiter sind neuen Computerprogrammen eher {{c1::abgeneigt}}.",
-    "usage_note_ru": "Обычно с дательным: einer Sache abgeneigt sein. nicht abgeneigt sein — быть не прочь.",
-    "usage_note_en": "Usually with the dative: einer Sache abgeneigt sein. nicht abgeneigt sein — not to be averse, to be quite willing."
+    "usage_note_ru": "Обычно с Dativ: einer Sache abgeneigt sein. nicht abgeneigt sein — быть не прочь.",
+    "usage_note_en": "Usually with the Dativ: einer Sache abgeneigt sein. nicht abgeneigt sein — not to be averse, to be quite willing."
   },
   {
     "id": "adjective-506",
@@ -5055,7 +5056,7 @@
     "example_en": "You need a university degree for this job.",
     "example_cloze": "Für diese Stelle braucht man einen {{c1::akademischen}} Abschluss.",
     "usage_note_ru": "В значении «сухой, оторванный от жизни» — неодобрительное.",
-    "usage_note_en": "In the sense “dry, remote from real life” — disapproving."
+    "usage_note_en": "In the sense “dry, remote from real life” — derogatory."
   },
   {
     "id": "adjective-511",
@@ -5155,7 +5156,7 @@
     "id": "adjective-520",
     "word": "anregend",
     "translation_ru": "бодрящий, тонизирующий; интересный, оживлённый (о беседе)",
-    "translation_en": "stimulating, invigorating; stimulating, interesting",
+    "translation_en": "stimulating, invigorating; interesting, lively (of a conversation)",
     "example_de": "Grüner Tee hat eine leicht anregende Wirkung.",
     "example_ru": "Зелёный чай оказывает лёгкое бодрящее действие.",
     "example_en": "Green tea has a mildly stimulating effect.",
@@ -5374,7 +5375,7 @@
     "example_en": "Unfortunately the dialogue in the film was pretty banal.",
     "example_cloze": "Die Dialoge in dem Film waren leider ziemlich {{c1::banal}}.",
     "usage_note_ru": "Книжное слово; в значении «банальный, избитый» — неодобрительное.",
-    "usage_note_en": "Formal word; in the sense “banal, trite” — disapproving."
+    "usage_note_en": "Formal word; in the sense “banal, trite” — derogatory."
   },
   {
     "id": "adjective-540",
@@ -5488,7 +5489,7 @@
     "example_ru": "Фирма предлагает востребованные места для стажировки в сфере рекламы.",
     "example_en": "The company offers sought-after internships in advertising.",
     "example_cloze": "Die Firma bietet {{c1::begehrte}} Praktikumsplätze in der Werbung an.",
-    "usage_note_ru": "Также форма глагола begehren — жаждать, желать (возвыш.).",
+    "usage_note_ru": "Также форма глагола begehren — жаждать, желать (высок.).",
     "usage_note_en": "Also a form of the verb begehren — to desire (elevated)."
   },
   {
@@ -5590,17 +5591,32 @@
   {
     "id": "adjective-558",
     "word": "berechtigt",
-    "translation_ru": "обоснованный, справедливый, резонный",
-    "translation_en": "justified, legitimate",
+    "translation_ru": "обоснованный, справедливый, резонный; имеющий право (на что-либо)",
+    "translation_en": "justified, legitimate; entitled (to something)",
     "example_de": "Das ist eine berechtigte Frage, die ich gern beantworte.",
     "example_ru": "Это резонный вопрос, и я охотно на него отвечу.",
     "example_en": "That's a legitimate question, and I'm happy to answer it.",
     "example_cloze": "Das ist eine {{c1::berechtigte}} Frage, die ich gern beantworte.",
-    "usage_note_ru": "Также форма глагола berechtigen: zu etwas berechtigt sein — иметь право на что-либо.",
-    "usage_note_en": "Also a form of the verb berechtigen: zu etwas berechtigt sein — to be entitled to something.",
+    "usage_note_ru": "Также причастие глагола berechtigen — давать право.",
+    "usage_note_en": "Also the participle of the verb berechtigen — to entitle.",
     "complements": [
       {
-        "pattern": "zu + Dativ"
+        "pattern": "zu + Dativ",
+        "source": "Duden berechtigen: «[jemandem] das Recht, die Befugnis zu etwas geben» (die Karte berechtigt zum Eintritt; sind sie berechtigt (haben sie Anspruch darauf), Wohngeld zu beziehen); Duden Berechtigter: «Person, die zu etwas berechtigt ist»",
+        "source_kind": "duden",
+        "meaning_ru": "имеющий право (на что-либо)",
+        "meaning_en": "entitled (to something)",
+        "note_ru": "иметь право на что-либо: Mit diesem Ticket ist man zur Rückfahrt berechtigt.",
+        "note_en": "to be entitled to something: Mit diesem Ticket ist man zur Rückfahrt berechtigt."
+      },
+      {
+        "pattern": "zu + Infinitiv",
+        "source": "Duden berechtigen: «[jemandem] das Recht, die Befugnis zu etwas geben» (die Karte berechtigt zum Eintritt; sind sie berechtigt (haben sie Anspruch darauf), Wohngeld zu beziehen); Duden Berechtigter: «Person, die zu etwas berechtigt ist»",
+        "source_kind": "duden",
+        "meaning_ru": "имеющий право (на что-либо)",
+        "meaning_en": "entitled (to something)",
+        "note_ru": "+ инфинитив с zu: Nur Mitglieder sind berechtigt, an der Wahl teilzunehmen. — Только члены имеют право участвовать в выборах.",
+        "note_en": "+ zu-infinitive: Nur Mitglieder sind berechtigt, an der Wahl teilzunehmen. — Only members are entitled to take part in the vote."
       }
     ]
   },
@@ -5613,7 +5629,7 @@
     "example_ru": "Несмотря на успех, певица всегда оставалась скромной.",
     "example_en": "Despite her success the singer has always stayed modest.",
     "example_cloze": "Trotz ihres Erfolgs ist die Sängerin immer {{c1::bescheiden}} geblieben.",
-    "usage_note_ru": "В значении «паршивый» — разговорное (смягчённое). Не путать с глаголом sich bescheiden (возвыш.) — довольствоваться.",
+    "usage_note_ru": "В значении «паршивый» — разговорное (смягчённое). Не путать с глаголом sich bescheiden (высок.) — довольствоваться.",
     "usage_note_en": "In the sense “lousy” — colloquial (euphemistic). Not to be confused with the verb sich bescheiden (elevated) — to be content with."
   },
   {
@@ -5722,14 +5738,14 @@
   {
     "id": "adjective-568",
     "word": "bewaffnet",
-    "translation_ru": "вооружённый; вооружённый, снабжённый (чем-либо)",
-    "translation_en": "armed; armed, equipped (with something)",
+    "translation_ru": "вооружённый; (перен.) вооружённый, снабжённый (чем-либо)",
+    "translation_en": "armed; (figurative) armed, equipped (with something)",
     "example_de": "Vor dem Eingang der Bank standen zwei bewaffnete Wachleute.",
     "example_ru": "У входа в банк стояли два вооружённых охранника.",
     "example_en": "Two armed security guards stood at the entrance to the bank.",
     "example_cloze": "Vor dem Eingang der Bank standen zwei {{c1::bewaffnete}} Wachleute.",
     "usage_note_ru": "В значении «снабжённый (чем-либо)» — шутливое: mit einer Kamera bewaffnet — вооружённый фотоаппаратом.",
-    "usage_note_en": "In the meaning 'equipped (with something)' — jocular: mit einer Kamera bewaffnet — armed with a camera."
+    "usage_note_en": "In the meaning 'equipped (with something)' — humorous: mit einer Kamera bewaffnet — armed with a camera."
   },
   {
     "id": "adjective-569",
@@ -5812,7 +5828,7 @@
     "example_en": "The visa application involved a lot of bureaucratic hassle.",
     "example_cloze": "Der Antrag auf ein Visum war mit viel {{c1::bürokratischem}} Aufwand verbunden.",
     "usage_note_ru": "В значении «бюрократичный, формалистский» — неодобрительное.",
-    "usage_note_en": "In the sense 'pedantic, petty' — disapproving."
+    "usage_note_en": "In the sense 'pedantic, petty' — derogatory."
   },
   {
     "id": "adjective-576",
@@ -5910,7 +5926,7 @@
     "example_en": "With a servile bow the waiter opened the door for the rich guest.",
     "example_cloze": "Mit einer {{c1::devoten}} Verbeugung öffnete der Kellner dem reichen Gast die Tür.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-585",
@@ -6132,8 +6148,8 @@
     "example_ru": "После грозы над деревней повисла странная тишина.",
     "example_en": "After the thunderstorm a strange silence hung over the village.",
     "example_cloze": "Nach dem Gewitter lag eine {{c1::eigentümliche}} Stille über dem Dorf.",
-    "usage_note_ru": "В значении «присущий» — с дательным: mit der ihm eigentümlichen Ruhe — со свойственным ему спокойствием.",
-    "usage_note_en": "In the meaning 'characteristic' — with the dative: mit der ihm eigentümlichen Ruhe — with his characteristic calm."
+    "usage_note_ru": "В значении «присущий» — с Dativ: mit der ihm eigentümlichen Ruhe — со свойственным ему спокойствием.",
+    "usage_note_en": "In the meaning 'characteristic' — with the Dativ: mit der ihm eigentümlichen Ruhe — with his characteristic calm."
   },
   {
     "id": "adjective-604",
@@ -6165,7 +6181,7 @@
     "example_en": "Her conceited cousin only talks about his expensive car.",
     "example_cloze": "Ihr {{c1::eingebildeter}} Cousin redet nur über sein teures Auto.",
     "usage_note_ru": "Неодобрительное. Также форма глагола sich einbilden: eine eingebildete Krankheit — мнимая болезнь.",
-    "usage_note_en": "Disapproving. Also a form of the verb sich einbilden: eine eingebildete Krankheit — an imaginary illness.",
+    "usage_note_en": "Derogatory. Also a form of the verb sich einbilden: eine eingebildete Krankheit — an imaginary illness.",
     "participle_of": "sich einbilden",
     "meaning_differs": true,
     "passive": "none"
@@ -6230,7 +6246,7 @@
     "example_en": "For years the family lived in a wretched flat without heating.",
     "example_cloze": "Die Familie lebte jahrelang in einer {{c1::elenden}} Wohnung ohne Heizung.",
     "usage_note_ru": "mir ist elend — мне плохо. В значении «подлый» — неодобрительное; в значении «страшный, ужасно» — разговорное.",
-    "usage_note_en": "mir ist elend — I feel awful. In the meaning 'mean, despicable' — disapproving; in the meaning 'terrible, terribly' — colloquial."
+    "usage_note_en": "mir ist elend — I feel awful. In the meaning 'mean, despicable' — derogatory; in the meaning 'terrible, terribly' — colloquial."
   },
   {
     "id": "adjective-613",
@@ -6298,7 +6314,7 @@
     "example_en": "With such narrow-minded views you won't get far in an international team.",
     "example_cloze": "Mit so {{c1::engstirnigen}} Ansichten kommst du in einem internationalen Team nicht weit.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-619",
@@ -6364,7 +6380,7 @@
     "example_en": "All that is left of the old mill by the lake is a pitiful ruin.",
     "example_cloze": "Von der alten Mühle am See ist nur noch eine {{c1::erbärmliche}} Ruine übrig.",
     "usage_note_ru": "В значении «подлый, низкий» — неодобрительное.",
-    "usage_note_en": "In the meaning 'despicable, mean' — disapproving."
+    "usage_note_en": "In the meaning 'despicable, mean' — derogatory."
   },
   {
     "id": "adjective-624",
@@ -6468,8 +6484,7 @@
     "example_ru": "Сеть кофеен придерживается стратегии активного расширения и каждый месяц открывает новые филиалы.",
     "example_en": "The coffee chain pursues an expansionist strategy and opens new branches every month.",
     "example_cloze": "Die Kaffeehauskette verfolgt eine {{c1::expansive}} Strategie und eröffnet jeden Monat neue Filialen.",
-    "usage_note_ru": "Ложный друг: русское «экспансивный» (о человеке) — по-немецки temperamentvoll, überschwänglich.",
-    "usage_note_en": "False friend: Russian «экспансивный» (of a person) is temperamentvoll, überschwänglich in German."
+    "usage_note_ru": "Ложный друг: русское «экспансивный» (о человеке) — по-немецки temperamentvoll, überschwänglich."
   },
   {
     "id": "adjective-633",
@@ -6509,7 +6524,7 @@
       "fades"
     ],
     "usage_note_ru": "Неодобрительное. Также: fade (основное написание в Duden).",
-    "usage_note_en": "Disapproving. Also: fade (the main spelling in Duden)."
+    "usage_note_en": "Derogatory. Also: fade (the main spelling in Duden)."
   },
   {
     "id": "adjective-636",
@@ -6611,8 +6626,8 @@
     "example_ru": "Постоянный шум в общем офисе не очень-то полезен для работы.",
     "example_en": "The constant noise in the open-plan office is not exactly conducive to work.",
     "example_cloze": "Der ständige Lärm im Großraumbüro ist für die Arbeit nicht gerade {{c1::förderlich}}.",
-    "usage_note_ru": "С дательным или с für: der Gesundheit förderlich sein — быть полезным для здоровья.",
-    "usage_note_en": "With the dative or with für: der Gesundheit förderlich sein — to be good for one's health."
+    "usage_note_ru": "С Dativ или с für: der Gesundheit förderlich sein — быть полезным для здоровья.",
+    "usage_note_en": "With the Dativ or with für: der Gesundheit förderlich sein — to be good for one's health."
   },
   {
     "id": "adjective-644",
@@ -6646,7 +6661,7 @@
     "example_en": "The company sells its products using rather questionable methods.",
     "example_cloze": "Die Firma verkauft ihre Produkte mit ziemlich {{c1::fragwürdigen}} Methoden.",
     "usage_note_ru": "В значении «подозрительный, тёмный» — неодобрительное.",
-    "usage_note_en": "Disapproving in the sense “shady, suspicious”."
+    "usage_note_en": "Derogatory in the sense “shady, suspicious”."
   },
   {
     "id": "adjective-647",
@@ -6841,7 +6856,7 @@
     "example_en": "Our chatty neighbour is always the first to know what's going on in the building.",
     "example_cloze": "Unsere {{c1::geschwätzige}} Nachbarin weiß immer als Erste, was im Haus passiert.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-665",
@@ -6853,7 +6868,7 @@
     "example_en": "With his swollen ankle he could hardly walk.",
     "example_cloze": "Mit dem {{c1::geschwollenen}} Knöchel konnte er kaum noch laufen.",
     "usage_note_ru": "В значении «напыщенный» — неодобрительное. Также форма глагола schwellen — опухать.",
-    "usage_note_en": "Disapproving in the sense “pompous”. Also a form of the verb schwellen — to swell."
+    "usage_note_en": "Derogatory in the sense “pompous”. Also a form of the verb schwellen — to swell."
   },
   {
     "id": "adjective-666",
@@ -6918,8 +6933,8 @@
       "gewisser",
       "gewisses"
     ],
-    "usage_note_ru": "Устойчиво: sich einer Sache (Gen.) gewiss sein — быть уверенным в чём-либо.",
-    "usage_note_en": "Set phrase: sich einer Sache (gen.) gewiss sein — to be sure of something."
+    "usage_note_ru": "Устойчиво: sich einer Sache (Genitiv) gewiss sein — быть уверенным в чём-либо.",
+    "usage_note_en": "Set phrase: sich einer Sache (Genitiv) gewiss sein — to be sure of something."
   },
   {
     "id": "adjective-671",
@@ -6931,7 +6946,7 @@
     "example_en": "She spoke in an affected voice that didn't suit her at all.",
     "example_cloze": "Sie sprach mit einer {{c1::gezierten}} Stimme, die gar nicht zu ihr passte.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-672",
@@ -7059,7 +7074,7 @@
     "example_en": "After the argument he sent me a hypocritical message full of compliments.",
     "example_cloze": "Nach dem Streit schrieb er mir eine {{c1::heuchlerische}} Nachricht voller Komplimente.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-684",
@@ -7147,7 +7162,7 @@
     "example_en": "His hypocritical smile gave away that he didn't mean it.",
     "example_cloze": "Sein {{c1::hypokritisches}} Lächeln verriet, dass er es nicht ernst meinte.",
     "usage_note_ru": "Устаревшее; сегодня обычно heuchlerisch.",
-    "usage_note_en": "Obsolete; today usually heuchlerisch."
+    "usage_note_en": "Archaic; today usually heuchlerisch."
   },
   {
     "id": "adjective-692",
@@ -7191,7 +7206,7 @@
     "example_en": "An ignorant tourist was talking loudly on the phone in the temple.",
     "example_cloze": "Ein {{c1::ignoranter}} Tourist hat im Tempel laut telefoniert.",
     "usage_note_ru": "Книжное слово, неодобрительное.",
-    "usage_note_en": "Formal word; disapproving."
+    "usage_note_en": "Formal word; derogatory."
   },
   {
     "id": "adjective-696",
@@ -7605,7 +7620,7 @@
     "example_en": "In the film a journalist exposes a corrupt police officer.",
     "example_cloze": "Im Film deckt eine Journalistin einen {{c1::korrupten}} Polizisten auf.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-733",
@@ -7671,7 +7686,7 @@
     "example_en": "With our moody tomcat you never know whether he wants a cuddle or wants to scratch.",
     "example_cloze": "Bei unserem {{c1::launischen}} Kater weiß man nie, ob er schmusen oder kratzen will.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-739",
@@ -8254,7 +8269,7 @@
     "example_en": "In a candid interview the actress talked about her fears.",
     "example_cloze": "In einem {{c1::offenherzigen}} Interview sprach die Schauspielerin über ihre Ängste.",
     "usage_note_ru": "Шутливо: ein offenherziges Kleid — платье с глубоким вырезом.",
-    "usage_note_en": "Jocular: ein offenherziges Kleid — a low-cut dress."
+    "usage_note_en": "Humorous: ein offenherziges Kleid — a low-cut dress."
   },
   {
     "id": "adjective-791",
@@ -8300,7 +8315,7 @@
     "example_en": "Orthodox Christians in this country don't celebrate Christmas until 7 January.",
     "example_cloze": "Die {{c1::orthodoxen}} Christen in diesem Land feiern Weihnachten erst am 7. Januar.",
     "usage_note_ru": "В третьем значении — книжное, часто неодобрительное.",
-    "usage_note_en": "Formal and often disapproving in the third sense."
+    "usage_note_en": "Formal and often derogatory in the third sense."
   },
   {
     "id": "adjective-795",
@@ -8348,7 +8363,7 @@
     "example_en": "The pungent smell of cigarette smoke still hung in the lift.",
     "example_cloze": "Im Aufzug hing noch der {{c1::penetrante}} Geruch von Zigarettenrauch.",
     "usage_note_ru": "Во втором значении — неодобрительное.",
-    "usage_note_en": "Disapproving in the second sense."
+    "usage_note_en": "Derogatory in the second sense."
   },
   {
     "id": "adjective-799",
@@ -8382,7 +8397,7 @@
       "peripherisches"
     ],
     "usage_note_ru": "Книжное слово. Устаревший вариант: peripherisch.",
-    "usage_note_en": "Formal word. Obsolete variant: peripherisch."
+    "usage_note_en": "Formal word. Archaic variant: peripherisch."
   },
   {
     "id": "adjective-801",
@@ -8494,7 +8509,7 @@
     "example_en": "Many city dwellers smile at the supposedly provincial life in the country.",
     "example_cloze": "Viele Großstädter belächeln das angeblich {{c1::provinzielle}} Leben auf dem Land.",
     "usage_note_ru": "Обычно неодобрительное.",
-    "usage_note_en": "Usually disapproving."
+    "usage_note_en": "Usually derogatory."
   },
   {
     "id": "adjective-811",
@@ -8574,7 +8589,7 @@
     "example_en": "The chatty taxi driver told us his whole life story during the ride.",
     "example_cloze": "Der {{c1::redselige}} Taxifahrer erzählte uns auf der Fahrt seine ganze Lebensgeschichte.",
     "usage_note_ru": "Часто неодобрительное.",
-    "usage_note_en": "Often disapproving."
+    "usage_note_en": "Often derogatory."
   },
   {
     "id": "adjective-818",
@@ -8703,7 +8718,7 @@
     "example_en": "Our inconsiderate neighbours party until three almost every night.",
     "example_cloze": "Unsere {{c1::rücksichtslosen}} Nachbarn feiern fast jede Nacht bis drei Uhr.",
     "usage_note_ru": "В значении «бесцеремонный» — неодобрительное.",
-    "usage_note_en": "Disapproving in the sense “inconsiderate”."
+    "usage_note_en": "Derogatory in the sense “inconsiderate”."
   },
   {
     "id": "adjective-829",
@@ -8823,7 +8838,7 @@
     "example_en": "When I asked specifically about the salary, the company only gave a vague answer.",
     "example_cloze": "Auf meine konkrete Frage nach dem Gehalt gab die Firma nur eine {{c1::schwammige}} Antwort.",
     "usage_note_ru": "В значениях «расплывчатый» и «одутловатый» — неодобрительное.",
-    "usage_note_en": "Disapproving in the senses “vague” and “puffy”."
+    "usage_note_en": "Derogatory in the senses “vague” and “puffy”."
   },
   {
     "id": "adjective-840",
@@ -8955,7 +8970,7 @@
     "example_en": "Unscrupulous fraudsters ring elderly people and pretend to be their grandchildren.",
     "example_cloze": "{{c1::Skrupellose}} Betrüger rufen ältere Menschen an und geben sich als Enkel aus.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-852",
@@ -9011,7 +9026,7 @@
     "example_en": "His hair-splitting objections dragged the whole meeting out.",
     "example_cloze": "Mit seinen {{c1::spitzfindigen}} Einwänden hat er die ganze Sitzung in die Länge gezogen.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-857",
@@ -9066,7 +9081,7 @@
     "example_en": "My stubborn grandfather won't go to the doctor despite his knee pain.",
     "example_cloze": "Mein {{c1::starrköpfiger}} Großvater will trotz seiner Knieschmerzen nicht zum Arzt.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-862",
@@ -9249,7 +9264,7 @@
     "example_en": "Orwell's novel 1984 shows how a totalitarian system controls people's thoughts.",
     "example_cloze": "Orwells Roman „1984“ zeigt, wie ein {{c1::totalitäres}} System die Gedanken der Menschen kontrolliert.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-878",
@@ -9324,7 +9339,7 @@
     "example_en": "In the fairy tale the girl suffers under her tyrannical stepmother.",
     "example_cloze": "Im Märchen leidet das Mädchen unter seiner {{c1::tyrannischen}} Stiefmutter.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-885",
@@ -9892,7 +9907,7 @@
     "example_en": "All I found in the fridge was a yoghurt that had gone off.",
     "example_cloze": "Im Kühlschrank habe ich nur noch einen {{c1::verdorbenen}} Joghurt gefunden.",
     "usage_note_ru": "В значении «развращённый» — возвышенное, неодобрительное. Также форма глагола verderben — портить(ся).",
-    "usage_note_en": "Elevated and disapproving in the sense “depraved”. Also a form of the verb verderben — to spoil, to go off."
+    "usage_note_en": "Elevated and derogatory in the sense “depraved”. Also a form of the verb verderben — to spoil, to go off."
   },
   {
     "id": "adjective-938",
@@ -9994,7 +10009,7 @@
     "example_en": "I've finally had enough of his lying excuses.",
     "example_cloze": "Ich habe endgültig genug von seinen {{c1::verlogenen}} Ausreden.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-946",
@@ -10015,8 +10030,8 @@
     "example_ru": "За запертой дверью слышались тихие голоса.",
     "example_en": "Quiet voices could be heard behind the locked door.",
     "example_cloze": "Hinter der {{c1::verschlossenen}} Tür hörte man leise Stimmen.",
-    "usage_note_ru": "«Запертый» — форма глагола verschließen.",
-    "usage_note_en": "“Locked” is a form of the verb verschließen.",
+    "usage_note_ru": "В значении «запертый, закрытый» — причастие глагола verschließen.",
+    "usage_note_en": "In the sense “locked, closed” — the participle of the verb verschließen.",
     "additional_examples": [
       {
         "example_de": "Unser neuer Mitbewohner ist ziemlich verschlossen und bleibt meistens in seinem Zimmer.",
@@ -10172,7 +10187,7 @@
     "id": "adjective-958",
     "word": "visionär",
     "translation_ru": "провидческий, дальновидный, новаторский; похожий на видение, призрачный",
-    "translation_en": "visionary, far-sighted; visionary, dreamlike",
+    "translation_en": "visionary, far-sighted, innovative; visionary, dreamlike",
     "example_de": "Mit seinem visionären Konzept für autofreie Innenstädte war der Architekt seiner Zeit voraus.",
     "example_ru": "Со своей дальновидной концепцией центров городов без машин архитектор опередил своё время.",
     "example_en": "With his visionary concept of car-free city centres the architect was ahead of his time.",
@@ -10223,8 +10238,8 @@
     "example_ru": "Во время отлива до лежащей у берега песчаной отмели можно дойти пешком.",
     "example_en": "At low tide you can walk to the offshore sandbank.",
     "example_cloze": "Bei Ebbe kann man zu Fuß zur {{c1::vorgelagerten}} Sandbank laufen.",
-    "usage_note_ru": "С дательным: der Küste vorgelagert — расположенный у побережья.",
-    "usage_note_en": "With the dative: der Küste vorgelagert — lying off the coast."
+    "usage_note_ru": "С Dativ: der Küste vorgelagert — расположенный у побережья.",
+    "usage_note_en": "With the Dativ: der Küste vorgelagert — lying off the coast."
   },
   {
     "id": "adjective-963",
@@ -10248,7 +10263,7 @@
     "example_en": "My grandmother doesn't like films with vulgar language.",
     "example_cloze": "Meine Oma mag keine Filme mit {{c1::vulgärer}} Sprache.",
     "usage_note_ru": "Книжное слово; в значении «вульгарный» — неодобрительное.",
-    "usage_note_en": "Formal word; disapproving in the sense “vulgar”."
+    "usage_note_en": "Formal word; derogatory in the sense “vulgar”."
   },
   {
     "id": "adjective-965",
@@ -10875,7 +10890,7 @@
     "example_en": "Her new boyfriend is a rather pompous type who only talks about himself.",
     "example_cloze": "Ihr neuer Freund ist ein ziemlich {{c1::aufgeblasener}} Typ, der nur von sich selbst redet.",
     "usage_note_ru": "Разговорное, неодобрительное. Также форма глагола aufblasen — надувать: ein aufgeblasener Luftballon — надутый воздушный шарик.",
-    "usage_note_en": "Colloquial, disapproving. Also a form of aufblasen — to blow up, inflate: ein aufgeblasener Luftballon — an inflated balloon."
+    "usage_note_en": "Colloquial, derogatory. Also a form of aufblasen — to blow up, inflate: ein aufgeblasener Luftballon — an inflated balloon."
   },
   {
     "id": "adjective-1019",
@@ -11176,8 +11191,8 @@
     "example_ru": "Пожалуйста, сдайте соответствующий бланк в секретариат до пятницы.",
     "example_en": "Please hand in the relevant form at the office by Friday.",
     "example_cloze": "Bitte geben Sie das {{c1::betreffende}} Formular bis Freitag im Sekretariat ab.",
-    "usage_note_ru": "Обычно атрибутивно. Также предлог (+ Akk.): betreffend Ihre Anfrage — касательно вашего запроса (в деловых письмах).",
-    "usage_note_en": "Usually attributive. Also a preposition (+ acc.): betreffend Ihre Anfrage — regarding your enquiry (in business letters)."
+    "usage_note_ru": "Обычно атрибутивно. Также предлог (+ Akkusativ): betreffend Ihre Anfrage — касательно вашего запроса (в деловых письмах).",
+    "usage_note_en": "Usually attributive. Also a preposition (+ Akkusativ): betreffend Ihre Anfrage — regarding your enquiry (in business letters)."
   },
   {
     "id": "adjective-1046",
@@ -11299,7 +11314,7 @@
     "example_en": "His parents wanted a solid middle-class life for him, with a house and a family.",
     "example_cloze": "Seine Eltern wünschten sich für ihn eine solide {{c1::bürgerliche}} Existenz mit Haus und Familie.",
     "usage_note_ru": "В значении «мещанский» — неодобрительное.",
-    "usage_note_en": "Disapproving in the sense “philistine”."
+    "usage_note_en": "Derogatory in the sense “philistine”."
   },
   {
     "id": "adjective-1057",
@@ -11630,7 +11645,7 @@
     "example_en": "My brother is so vain that he can't walk past a mirror.",
     "example_cloze": "Mein Bruder ist so {{c1::eitel}}, dass er an keinem Spiegel vorbeigehen kann.",
     "usage_note_ru": "Неодобрительное. Устаревающее: eitel (не склоняется) + существительное — сплошной, чистый: eitel Glück — сплошное счастье.",
-    "usage_note_en": "Disapproving. Dated: eitel (uninflected) + noun — pure, nothing but: eitel Glück — pure happiness."
+    "usage_note_en": "Derogatory. Dated: eitel (uninflected) + noun — pure, nothing but: eitel Glück — pure happiness."
   },
   {
     "id": "adjective-1087",
@@ -11970,8 +11985,8 @@
     "example_ru": "Я ещё два года связан договором с мобильным оператором.",
     "example_en": "I'm tied to my mobile phone contract for another two years.",
     "example_cloze": "Ich bin noch zwei Jahre an meinen Handyvertrag {{c1::gebunden}}.",
-    "usage_note_ru": "Обычно: an etwas gebunden sein — быть связанным чем-либо, зависеть от чего-либо. in Leder gebunden — в кожаном переплёте. «Привязанный», «переплетённый» — формы глагола binden.",
-    "usage_note_en": "Usually: an etwas gebunden sein — to be bound by or tied to something. in Leder gebunden — leather-bound. “Tied”, “bound (book)” are forms of the verb binden.",
+    "usage_note_ru": "Обычно: an etwas gebunden sein — быть связанным чем-либо, зависеть от чего-либо. in Leder gebunden — в кожаном переплёте. По форме — причастие глагола binden.",
+    "usage_note_en": "Usually: an etwas gebunden sein — to be bound by or tied to something. in Leder gebunden — leather-bound. In form — the participle of the verb binden.",
     "complements": [
       {
         "pattern": "an + Akkusativ"
@@ -12117,7 +12132,7 @@
     "example_en": "This cream makes your skin soft and supple within a few days.",
     "example_cloze": "Diese Creme macht die Haut schon nach wenigen Tagen weich und {{c1::geschmeidig}}.",
     "usage_note_ru": "В третьем значении — часто неодобрительное.",
-    "usage_note_en": "Often disapproving in the third sense."
+    "usage_note_en": "Often derogatory in the third sense."
   },
   {
     "id": "adjective-1130",
@@ -12291,7 +12306,7 @@
     "example_en": "In many old legends divine powers intervene in people's lives.",
     "example_cloze": "In vielen alten Sagen greifen {{c1::göttliche}} Mächte in das Leben der Menschen ein.",
     "usage_note_ru": "Во втором значении часто шутливое.",
-    "usage_note_en": "Often jocular in the second sense."
+    "usage_note_en": "Often humorous in the second sense."
   },
   {
     "id": "adjective-1146",
@@ -12427,7 +12442,7 @@
     "example_en": "The new neighbour is so stuck-up that she doesn't even say hello on the stairs.",
     "example_cloze": "Die neue Nachbarin ist so {{c1::hochnäsig}}, dass sie im Treppenhaus nicht einmal grüßt.",
     "usage_note_ru": "Разговорное, неодобрительное.",
-    "usage_note_en": "Colloquial, disapproving."
+    "usage_note_en": "Colloquial, derogatory."
   },
   {
     "id": "adjective-1159",
@@ -12493,7 +12508,7 @@
     "example_en": "The fans greeted the band with hysterical screaming.",
     "example_cloze": "Die Fans begrüßten die Band mit {{c1::hysterischem}} Kreischen.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-1165",
@@ -12664,7 +12679,7 @@
     "example_en": "For the old monk, earthly things such as money and possessions didn't matter.",
     "example_cloze": "Für den alten Mönch spielten {{c1::irdische}} Dinge wie Geld und Besitz keine Rolle.",
     "usage_note_ru": "Возвышенное: den Weg alles Irdischen gehen — умереть; (шутл.) прийти в негодность.",
-    "usage_note_en": "Elevated: den Weg alles Irdischen gehen — to die; (jocular) to wear out."
+    "usage_note_en": "Elevated: den Weg alles Irdischen gehen — to die; (humorous) to wear out."
   },
   {
     "id": "adjective-1180",
@@ -12745,7 +12760,7 @@
     "example_en": "Even in the penalty shoot-out our young goalkeeper stayed remarkably cool-headed.",
     "example_cloze": "Auch im Elfmeterschießen blieb unser junger Torwart erstaunlich {{c1::kaltblütig}}.",
     "usage_note_ru": "Во втором значении — неодобрительное.",
-    "usage_note_en": "Disapproving in the second sense."
+    "usage_note_en": "Derogatory in the second sense."
   },
   {
     "id": "adjective-1187",
@@ -12788,7 +12803,7 @@
     "example_en": "Our petty landlord complains about every mark on the wall.",
     "example_cloze": "Unser {{c1::kleinlicher}} Vermieter beschwert sich über jeden Fleck an der Wand.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-1190",
@@ -13006,7 +13021,7 @@
     "example_en": "Because of his careless way with money the family soon had large debts.",
     "example_cloze": "Wegen seines {{c1::leichtfertigen}} Umgangs mit Geld hatte die Familie bald hohe Schulden.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-1209",
@@ -13420,7 +13435,7 @@
     "example_en": "When you think about it, it's actually absurd that you can buy strawberries from Chile in the supermarket in winter.",
     "example_cloze": "Es ist eigentlich {{c1::pervers}}, dass man im Winter Erdbeeren aus Chile im Supermarkt kaufen kann.",
     "usage_note_ru": "В значении «дикий, абсурдный» — разговорное; в значении «извращённый» — неодобрительное и часто оскорбительное.",
-    "usage_note_en": "Colloquial in the sense “outrageous, absurd”; disapproving and often offensive in the sense “perverted”."
+    "usage_note_en": "Colloquial in the sense “outrageous, absurd”; derogatory and often offensive in the sense “perverted”."
   },
   {
     "id": "adjective-1246",
@@ -13488,7 +13503,7 @@
     "example_en": "To begin with, a very primitive program that just adds up numbers will do.",
     "example_cloze": "Für den Anfang reicht ein ganz {{c1::primitives}} Programm, das nur Zahlen addiert.",
     "usage_note_ru": "В значении «убогий» — часто неодобрительное, в значении «недалёкий» — неодобрительное.",
-    "usage_note_en": "Often disapproving in the sense “crude”; disapproving in the sense “unsophisticated”."
+    "usage_note_en": "Often derogatory in the sense “crude”; derogatory in the sense “unsophisticated”."
   },
   {
     "id": "adjective-1252",
@@ -13756,7 +13771,7 @@
     "example_en": "He turned up to the job interview in a shabby jacket with holes in the sleeves.",
     "example_cloze": "Er kam in einer {{c1::schäbigen}} Jacke mit Löchern an den Ärmeln zum Vorstellungsgespräch.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-1275",
@@ -13790,7 +13805,7 @@
     "example_en": "If someone has a schizophrenic illness, early treatment is especially important.",
     "example_cloze": "Bei einer {{c1::schizophrenen}} Erkrankung ist eine frühe Behandlung besonders wichtig.",
     "usage_note_ru": "В переносном значении — часто неодобрительное; такое употребление может задевать людей с этой болезнью.",
-    "usage_note_en": "Often disapproving in the figurative sense; this use can hurt people who have the illness."
+    "usage_note_en": "Often derogatory in the figurative sense; this use can hurt people who have the illness."
   },
   {
     "id": "adjective-1278",
@@ -13924,7 +13939,7 @@
     "example_en": "He accepted the prize with a smug smile.",
     "example_cloze": "Mit einem {{c1::selbstgefälligen}} Lächeln nahm er den Preis entgegen.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-1291",
@@ -13966,7 +13981,7 @@
     "example_en": "Looking at the old photos, my father became quite sentimental.",
     "example_cloze": "Beim Anblick der alten Fotos wurde mein Vater ganz {{c1::sentimental}}.",
     "usage_note_ru": "Часто неодобрительное (слишком чувствительный, слезливый).",
-    "usage_note_en": "Often disapproving (overly emotional, mawkish)."
+    "usage_note_en": "Often derogatory (overly emotional, mawkish)."
   },
   {
     "id": "adjective-1295",
@@ -14065,7 +14080,7 @@
     "example_en": "My kids think our quiet housing estate is terribly stuffy.",
     "example_cloze": "Meine Kinder finden unsere ruhige Wohnsiedlung furchtbar {{c1::spießig}}.",
     "usage_note_ru": "Разговорное, неодобрительное.",
-    "usage_note_en": "Colloquial, disapproving."
+    "usage_note_en": "Colloquial, derogatory."
   },
   {
     "id": "adjective-1304",
@@ -14145,7 +14160,7 @@
     "example_en": "The doctor opened a packet of sterile gloves.",
     "example_cloze": "Die Ärztin öffnete eine Packung mit {{c1::sterilen}} Handschuhen.",
     "usage_note_ru": "В третьем значении — книжное, неодобрительное.",
-    "usage_note_en": "Formal and disapproving in the third sense."
+    "usage_note_en": "Formal and derogatory in the third sense."
   },
   {
     "id": "adjective-1311",
@@ -14315,7 +14330,7 @@
     "example_en": "Back then I made a foolish decision and sold my car too cheaply.",
     "example_cloze": "Damals habe ich eine {{c1::törichte}} Entscheidung getroffen und mein Auto zu billig verkauft.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-1327",
@@ -14349,7 +14364,7 @@
     "example_en": "In the evening the whole family sat together in a close family circle by the fireplace.",
     "example_cloze": "Am Abend saß die ganze Familie in {{c1::trauter}} Runde am Kamin.",
     "usage_note_ru": "Возвышенное, устаревающее; часто шутливое.",
-    "usage_note_en": "Elevated, dated; often jocular."
+    "usage_note_en": "Elevated, dated; often humorous."
   },
   {
     "id": "adjective-1330",
@@ -14417,7 +14432,7 @@
     "example_en": "At some point she grew weary of the constant traffic noise and moved to the country.",
     "example_cloze": "Irgendwann war sie des ständigen Verkehrslärms {{c1::überdrüssig}} und zog aufs Land.",
     "usage_note_ru": "Только в обороте jemandes / einer Sache (Genitiv) überdrüssig sein / werden — устать, пресытиться кем-либо / чем-либо.",
-    "usage_note_en": "Only in jemandes / einer Sache (genitive) überdrüssig sein / werden — to be / grow weary of someone / something."
+    "usage_note_en": "Only in jemandes / einer Sache (Genitiv) überdrüssig sein / werden — to be / grow weary of someone / something."
   },
   {
     "id": "adjective-1336",
@@ -14461,7 +14476,7 @@
     "example_en": "The boisterous children jumped into the lake fully clothed.",
     "example_cloze": "Die {{c1::übermütigen}} Kinder sprangen mit Kleidern in den See.",
     "usage_note_ru": "В значении «высокомерный, заносчивый» — устаревшее (встречается в сказках).",
-    "usage_note_en": "Obsolete in the sense “arrogant, haughty” (found in fairy tales)."
+    "usage_note_en": "Archaic in the sense “arrogant, haughty” (found in fairy tales)."
   },
   {
     "id": "adjective-1340",
@@ -14681,7 +14696,7 @@
     "example_en": "In the city centre flats have become almost unaffordable for young families.",
     "example_cloze": "In der Innenstadt sind Wohnungen für junge Familien inzwischen fast {{c1::unbezahlbar}}.",
     "usage_note_ru": "В значении «незаменимый» (Du bist unbezahlbar!) — разговорное, шутливое.",
-    "usage_note_en": "In the sense “irreplaceable” (Du bist unbezahlbar!) — colloquial, jocular."
+    "usage_note_en": "In the sense “irreplaceable” (Du bist unbezahlbar!) — colloquial, humorous."
   },
   {
     "id": "adjective-1361",
@@ -14775,7 +14790,7 @@
     "example_en": "I think it's outrageous how rudely we were treated at the hotel.",
     "example_cloze": "Ich finde es {{c1::unerhört}}, wie unfreundlich man uns im Hotel behandelt hat.",
     "usage_note_ru": "В значении «возмутительный» — неодобрительное. Возвышенное: unerhörte Bitte — неуслышанная просьба.",
-    "usage_note_en": "Disapproving in the sense “outrageous”. Elevated: unerhörte Bitte — an unanswered request."
+    "usage_note_en": "Derogatory in the sense “outrageous”. Elevated: unerhörte Bitte — an unanswered request."
   },
   {
     "id": "adjective-1370",
@@ -14827,7 +14842,7 @@
     "example_en": "The neighbour is spreading outrageous rumours about our family.",
     "example_cloze": "Die Nachbarin verbreitet {{c1::ungeheuerliche}} Gerüchte über unsere Familie.",
     "usage_note_ru": "В значении «возмутительный» — неодобрительное.",
-    "usage_note_en": "Disapproving in the sense “outrageous”."
+    "usage_note_en": "Derogatory in the sense “outrageous”."
   },
   {
     "id": "adjective-1375",
@@ -15351,8 +15366,8 @@
     "example_ru": "Пациентам приходилось часами ждать в коридоре в унизительных условиях.",
     "example_en": "The patients had to wait in the corridor for hours in degrading conditions.",
     "example_cloze": "Die Patienten mussten stundenlang unter {{c1::unwürdigen}} Bedingungen auf dem Flur warten.",
-    "usage_note_ru": "С родительным падежом: des Preises unwürdig — недостойный награды.",
-    "usage_note_en": "With the genitive: des Preises unwürdig — unworthy of the prize."
+    "usage_note_ru": "С Genitiv: des Preises unwürdig — недостойный награды.",
+    "usage_note_en": "With the Genitiv: des Preises unwürdig — unworthy of the prize."
   },
   {
     "id": "adjective-1424",
@@ -15888,7 +15903,7 @@
     "example_en": "My brother is a walking street map, he knows every street.",
     "example_cloze": "Mein Bruder ist ein {{c1::wandelnder}} Stadtplan, er kennt jede Straße.",
     "usage_note_ru": "Разговорное, шутливое. Только перед существительным: ein wandelndes Lexikon — ходячая энциклопедия.",
-    "usage_note_en": "Colloquial, jocular. Only before a noun: ein wandelndes Lexikon — a walking encyclopaedia."
+    "usage_note_en": "Colloquial, humorous. Only before a noun: ein wandelndes Lexikon — a walking encyclopaedia."
   },
   {
     "id": "adjective-1472",
@@ -16044,7 +16059,7 @@
     "example_en": "My squeamish brother moans at the slightest scratch.",
     "example_cloze": "Mein {{c1::zimperlicher}} Bruder jammert schon beim kleinsten Kratzer.",
     "usage_note_ru": "Неодобрительное. Устойчиво: nicht zimperlich sein — не церемониться.",
-    "usage_note_en": "Disapproving. Set phrase: nicht zimperlich sein — not to be squeamish, not to mince matters."
+    "usage_note_en": "Derogatory. Set phrase: nicht zimperlich sein — not to be squeamish, not to mince matters."
   },
   {
     "id": "adjective-1487",
@@ -16098,7 +16113,7 @@
     "example_en": "In the past such children were simply called backward.",
     "example_cloze": "Früher nannte man solche Kinder einfach {{c1::zurückgeblieben}}.",
     "usage_note_ru": "Часто неодобрительное (может звучать оскорбительно). В значении «оставшийся, отставший» — форма глагола zurückbleiben.",
-    "usage_note_en": "Often disapproving (can sound offensive). In the sense 'left behind' it is a form of the verb zurückbleiben.",
+    "usage_note_en": "Often derogatory (can sound offensive). In the sense 'left behind' it is a form of the verb zurückbleiben.",
     "passive": "none"
   },
   {
@@ -16110,8 +16125,8 @@
     "example_ru": "Моему отцу глубоко противны долгие телефонные разговоры.",
     "example_en": "Long phone calls are deeply repugnant to my father.",
     "example_cloze": "Lange Telefonate sind meinem Vater zutiefst {{c1::zuwider}}.",
-    "usage_note_ru": "Возвышенное. Только предикативно: jemandem zuwider sein — быть противным кому-либо. Как предлог с дательным (после существительного, возвыш.): dem Verbot zuwider — вопреки запрету.",
-    "usage_note_en": "Elevated. Predicative only: jemandem zuwider sein — to be repugnant to someone. As a preposition with the dative (after the noun, elevated): dem Verbot zuwider — contrary to the ban."
+    "usage_note_ru": "Возвышенное. Только предикативно: jemandem zuwider sein — быть противным кому-либо. Как предлог с Dativ (после существительного, высок.): dem Verbot zuwider — вопреки запрету.",
+    "usage_note_en": "Elevated. Predicative only: jemandem zuwider sein — to be repugnant to someone. As a preposition with the Dativ (after the noun, elevated): dem Verbot zuwider — contrary to the ban."
   },
   {
     "id": "adjective-1493",
@@ -16523,7 +16538,7 @@
     "example_en": "My grandad is 95 but still sharp and not senile at all.",
     "example_cloze": "Mein Opa ist mit 95 noch hellwach und überhaupt nicht {{c1::senil}}.",
     "usage_note_ru": "В значении «дряхлый, впавший в слабоумие» — книжное слово, часто неодобрительное.",
-    "usage_note_en": "In the sense 'senile, doddering' — formal word, often disapproving."
+    "usage_note_en": "In the sense 'senile, doddering' — formal word, often derogatory."
   },
   {
     "id": "adjective-1530",
@@ -16693,7 +16708,7 @@
     "example_en": "This fucking printer isn't working again!",
     "example_cloze": "Dieser {{c1::verfickte}} Drucker funktioniert schon wieder nicht!",
     "usage_note_ru": "Грубое. Неодобрительное.",
-    "usage_note_en": "Vulgar. Disapproving.",
+    "usage_note_en": "Vulgar. Derogatory.",
     "passive": "none"
   },
   {
@@ -16727,8 +16742,8 @@
     "example_ru": "Узкая извилистая тропинка вела нас через лес к озеру.",
     "example_en": "A narrow, winding path led us through the forest to the lake.",
     "example_cloze": "Ein schmaler, {{c1::verschlungener}} Pfad führte uns durch den Wald zum See.",
-    "usage_note_ru": "Не путать с verschlungen — Partizip II от verschlingen «проглатывать».",
-    "usage_note_en": "Not to be confused with verschlungen — past participle of verschlingen 'to devour'."
+    "usage_note_ru": "Причастие глагола verschlingen «сплетать». Та же форма — причастие verschlingen «проглатывать»: Er hat das Brot verschlungen. — Он проглотил хлеб.",
+    "usage_note_en": "The participle of verschlingen ‘to intertwine’. The same form is the participle of verschlingen ‘to devour’: Er hat das Brot verschlungen. — He devoured the bread."
   },
   {
     "id": "adjective-1549",
@@ -16796,7 +16811,7 @@
     "example_en": "After the wild party our kitchen looked dreadful.",
     "example_cloze": "Nach der {{c1::wüsten}} Party sah unsere Küche furchtbar aus.",
     "usage_note_ru": "В значениях «дикий», «грубый», «ужасный» — неодобрительное.",
-    "usage_note_en": "In the senses 'wild', 'crude', 'terrible' — disapproving."
+    "usage_note_en": "In the senses 'wild', 'crude', 'terrible' — derogatory."
   },
   {
     "id": "adjective-1555",
@@ -16820,7 +16835,7 @@
     "example_en": "The children pulled silly faces behind the teacher's back.",
     "example_cloze": "Die Kinder machten hinter dem Rücken des Lehrers {{c1::alberne}} Grimassen.",
     "usage_note_ru": "В значении «глупый» — слегка неодобрительное. В значении «пустяковый» — разговорное. Sei nicht albern! — Не глупи! Глагол albern — дурачиться.",
-    "usage_note_en": "In the meaning ‘silly’ — mildly disapproving. In the meaning ‘trivial’ — colloquial. Sei nicht albern! — Don't be silly! The verb albern — to fool around."
+    "usage_note_en": "In the meaning ‘silly’ — mildly derogatory. In the meaning ‘trivial’ — colloquial. Sei nicht albern! — Don't be silly! The verb albern — to fool around."
   },
   {
     "id": "adjective-1557",
@@ -16901,7 +16916,7 @@
     "example_en": "Suddenly she noticed a dark figure at the window.",
     "example_cloze": "Plötzlich wurde sie einer dunklen Gestalt am Fenster {{c1::gewahr}}.",
     "usage_note_ru": "Возвышенное. Только предикативно, в выражении jemanden / etwas (или + Genitiv) gewahr werden — заметить, осознать. В сказках: er ward nichts gewahr — он ничего не заметил.",
-    "usage_note_en": "Elevated. Predicative only, in jemanden / etwas (or + genitive) gewahr werden — to notice, become aware of. In fairy tales: er ward nichts gewahr — he noticed nothing."
+    "usage_note_en": "Elevated. Predicative only, in jemanden / etwas (or + Genitiv) gewahr werden — to notice, become aware of. In fairy tales: er ward nichts gewahr — he noticed nothing."
   },
   {
     "id": "adjective-1563",
@@ -17686,8 +17701,8 @@
     "example_ru": "После ссоры брат и сестра наконец снова пришли к согласию.",
     "example_en": "After the quarrel the siblings finally agreed again.",
     "example_cloze": "Nach dem Streit waren sich die Geschwister endlich wieder {{c1::einig}}.",
-    "usage_note_ru": "ein einiges Land — единая страна; Wir sind uns in diesem Punkt einig. — В этом мы согласны. sich (D) einig sein — быть единодушными; sich einig werden — договориться. Не путать с einige — несколько.",
-    "usage_note_en": "ein einiges Land — a united country; Wir sind uns in diesem Punkt einig. — We agree on this point. sich (D) einig sein — to be in agreement; sich einig werden — to come to an agreement. Do not confuse with einige — some, a few."
+    "usage_note_ru": "ein einiges Land — единая страна; Wir sind uns in diesem Punkt einig. — В этом мы согласны. sich (Dativ) einig sein — быть единодушными; sich einig werden — договориться. Не путать с einige — несколько.",
+    "usage_note_en": "ein einiges Land — a united country; Wir sind uns in diesem Punkt einig. — We agree on this point. sich (Dativ) einig sein — to be in agreement; sich einig werden — to come to an agreement. Do not confuse with einige — some, a few."
   },
   {
     "id": "adjective-1618",
@@ -17719,9 +17734,9 @@
   {
     "id": "adjective-1620",
     "word": "lauter",
-    "translation_ru": "(разг.) одни, сплошные, масса (= nur); (книжн.) чистый, честный, искренний",
+    "translation_ru": "(разг.) одни, сплошные, масса (= nur); (высок.) чистый, честный, искренний",
     "translation_en": "(colloquial) nothing but, sheer, loads of; (elevated) pure, sincere, honest",
-    "usage_note_ru": "«одни, сплошные» — не склоняется, перед существительным без артикля: lauter Lügen — сплошная ложь, lauter nette Leute — одни милые люди; vor lauter Freude — на радостях. Книжн. «чистый, честный» — склоняется: lauteres Gold — чистое золото, die lautere Wahrheit — чистая правда, ein lauterer Mensch — честный, порядочный человек, lautere Absichten — честные намерения. Не путать с формами laut — громкий, громче: mit lauter Stimme — громким голосом, Sprich lauter! — Говори громче!, immer lauter — всё громче, lauter als — громче, чем.",
+    "usage_note_ru": "«одни, сплошные» — не склоняется, перед существительным без артикля: lauter Lügen — сплошная ложь, lauter nette Leute — одни милые люди; vor lauter Freude — на радостях. Высок. «чистый, честный» — склоняется: lauteres Gold — чистое золото, die lautere Wahrheit — чистая правда, ein lauterer Mensch — честный, порядочный человек, lautere Absichten — честные намерения. Не путать с формами laut — громкий, громче: mit lauter Stimme — громким голосом, Sprich lauter! — Говори громче!, immer lauter — всё громче, lauter als — громче, чем.",
     "usage_note_en": "«nothing but» — not inflected, before a noun without an article: lauter Lügen — nothing but lies, lauter nette Leute — all nice people; vor lauter Freude — out of sheer joy. Elevated «pure, sincere» — inflected: lauteres Gold — pure gold, die lautere Wahrheit — the plain truth, ein lauterer Mensch — an honest, upright person, lautere Absichten — honest intentions. Not to be confused with the forms of laut — loud, louder: mit lauter Stimme — in a loud voice, Sprich lauter! — Speak up!, immer lauter — louder and louder, lauter als — louder than.",
     "example_de": "Im Korb lagen lauter faule Äpfel.",
     "example_ru": "В корзине лежали одни гнилые яблоки.",
@@ -17738,14 +17753,14 @@
   {
     "id": "adjective-1621",
     "word": "gewogen",
-    "translation_ru": "(книжн.) благосклонный, расположенный (к кому-либо)",
+    "translation_ru": "(высок.) благосклонный, расположенный (к кому-либо)",
     "translation_en": "(elevated) well-disposed, favourably inclined (towards someone)",
     "example_de": "Das Glück war ihm an diesem Abend gewogen.",
     "example_ru": "В тот вечер удача была к нему благосклонна.",
     "example_en": "Luck was on his side that evening.",
     "example_cloze": "Das Glück war ihm an diesem Abend {{c1::gewogen}}.",
-    "usage_note_ru": "С дательным: jemandem gewogen sein — благоволить кому-либо. Причастие II от wiegen / wägen — взвешен: Das Paket wurde gewogen.",
-    "usage_note_en": "With the dative: jemandem gewogen sein — to be well-disposed towards someone. Past participle of wiegen / wägen — weighed: Das Paket wurde gewogen.",
+    "usage_note_ru": "С Dativ: jemandem gewogen sein — благоволить кому-либо. Причастие II от wiegen / wägen — взвешен: Das Paket wurde gewogen.",
+    "usage_note_en": "With the Dativ: jemandem gewogen sein — to be well-disposed towards someone. Past participle of wiegen / wägen — weighed: Das Paket wurde gewogen.",
     "participle_of": "wiegen",
     "meaning_differs": true
   },
@@ -17777,7 +17792,7 @@
     "example_en": "The customers were annoyed at the long wait.",
     "example_cloze": "Die Kunden waren über die lange Wartezeit {{c1::verärgert}}.",
     "usage_note_ru": "verärgert über + Akkusativ — раздосадованный, рассерженный чем-либо (из-за чего-либо); часто после глагола: verärgert reagieren — отреагировать с раздражением. Также форма глагола verärgern: Seine Antwort hat sie verärgert. — Его ответ её рассердил.",
-    "usage_note_en": "verärgert über + accusative — annoyed about something; often after a verb: verärgert reagieren — to react with annoyance. Also a form of the verb verärgern: Seine Antwort hat sie verärgert. — His answer annoyed her.",
+    "usage_note_en": "verärgert über + Akkusativ — annoyed about something; often after a verb: verärgert reagieren — to react with annoyance. Also a form of the verb verärgern: Seine Antwort hat sie verärgert. — His answer annoyed her.",
     "complements": [
       {
         "pattern": "über + Akkusativ"

@@ -166,7 +166,7 @@
     ],
     "forms": null,
     "usage_note_ru": "Действие началось в прошлом и продолжается сейчас, поэтому глагол обычно стоит в Präsens: Ich wohne seit 2020 hier. Союз seit «с тех пор как» вводит придаточное предложение.",
-    "usage_note_en": "The action began in the past and is still going on, so the verb is usually in the present tense: Ich wohne seit 2020 hier. The conjunction seit (since, introducing a clause).",
+    "usage_note_en": "The action began in the past and is still going on, so the verb is usually in the present tense: Ich wohne seit 2020 hier. seit is also a conjunction (since, introducing a clause).",
     "search_forms": [
       "seit"
     ],
@@ -187,7 +187,7 @@
     "id": "preposition-006",
     "type": "preposition",
     "word": "von",
-    "translation_ru": "от, с, из (откуда); кем, —ом (пассив, причастие); о (рассказывать о, слышать о); принадлежность (вместо Genitiv)",
+    "translation_ru": "от, с, из (откуда); кем, чем (в пассиве, при причастии); о (рассказывать о, слышать о); принадлежность (вместо Genitiv)",
     "translation_en": "from; by (passive, participle); about (erzählen von), of (hören von); of (possession)",
     "example_de": "Das Geschenk ist von meiner Oma.",
     "example_ru": "Подарок от моей бабушки.",
@@ -212,8 +212,8 @@
     "forms": null,
     "forms_note_ru": "Слитная форма: vom = von dem.",
     "forms_note_en": "Contracted form: vom = von dem.",
-    "usage_note_ru": "Откуда: von der Arbeit, vom Arzt. Время: von 9 bis 17 Uhr. О чём: Er erzählt von seiner Reise. Принадлежность, особенно в разговорной речи: das Auto von meinem Bruder = das Auto meines Bruders. Кем сделано — в пассиве и при причастии: Das Buch wurde von Kafka geschrieben. — Книга написана Кафкой; die von ihr geleitete Schule — школа, которой она руководит.",
-    "usage_note_en": "Where from: von der Arbeit, vom Arzt. Time: von 9 bis 17 Uhr. About: Er erzählt von seiner Reise. Possession, especially in speech: das Auto von meinem Bruder = das Auto meines Bruders. The doer — in the passive and with a participle: Das Buch wurde von Kafka geschrieben. — The book was written by Kafka; die von ihr geleitete Schule — the school run by her.",
+    "usage_note_ru": "Откуда: von der Arbeit — с работы, vom Arzt — от врача. Время: von 9 bis 17 Uhr — с 9 до 17 часов. О чём: Er erzählt von seiner Reise. — Он рассказывает о своей поездке. Принадлежность, особенно в разговорной речи: das Auto von meinem Bruder = das Auto meines Bruders — машина моего брата. Кем сделано — в пассиве и при причастии: Das Buch wurde von Kafka geschrieben. — Книга написана Кафкой; die von ihr geleitete Schule — школа, которой она руководит.",
+    "usage_note_en": "Where from: von der Arbeit — from work, vom Arzt — from the doctor's. Time: von 9 bis 17 Uhr — from 9 to 5. About: Er erzählt von seiner Reise. — He talks about his trip. Possession, especially in speech: das Auto von meinem Bruder = das Auto meines Bruders — my brother's car. The doer — in the passive and with a participle: Das Buch wurde von Kafka geschrieben. — The book was written by Kafka; die von ihr geleitete Schule — the school run by her.",
     "search_forms": [
       "von"
     ],
@@ -258,10 +258,12 @@
     "source_url": "https://www.duden.de/rechtschreibung/zu_Praeposition",
     "see_also": [
       {
-        "id": "function-002"
+        "id": "function-002",
+        "text": "Ich habe keine Zeit zu lesen"
       },
       {
-        "id": "function-003"
+        "id": "function-003",
+        "text": "zu groß"
       }
     ],
     "example_cloze": "Ich gehe {{c1::zum}} Arzt."
@@ -388,8 +390,8 @@
     "forms": null,
     "forms_note_ru": "Разговорная слитная форма: durchs = durch das.",
     "forms_note_en": "Colloquial contracted form: durchs = durch das.",
-    "usage_note_ru": "Средство или причина: durch Zufall — случайно. В пассиве иногда вместо von: durch einen Sturm zerstört. Если durch стоит в конце предложения при глаголе (Halte durch!), это часть глагола durchhalten, а не предлог.",
-    "usage_note_en": "Means or cause: durch Zufall — by chance. In the passive it sometimes replaces von: durch einen Sturm zerstört. When durch stands at the end of the clause with a verb (Halte durch!), it is part of the verb durchhalten, not a preposition.",
+    "usage_note_ru": "Средство или причина: durch Zufall — случайно. В пассиве иногда вместо von: durch einen Sturm zerstört — разрушен бурей. Если durch стоит в конце предложения при глаголе (Halte durch! — Держись!), это часть глагола durchhalten, а не предлог.",
+    "usage_note_en": "Means or cause: durch Zufall — by chance. In the passive it sometimes replaces von: durch einen Sturm zerstört — destroyed by a storm. When durch stands at the end of the clause with a verb (Halte durch! — Hang in there!), it is part of the verb durchhalten, not a preposition.",
     "search_forms": [
       "durch"
     ],
@@ -457,8 +459,8 @@
       }
     ],
     "forms": null,
-    "usage_note_ru": "Удар: gegen die Wand — о стену, в стену. Приблизительное время: gegen acht Uhr — около восьми. Средство от чего-либо: ein Mittel gegen Kopfschmerzen.",
-    "usage_note_en": "Impact: gegen die Wand — into the wall. Approximate time: gegen acht Uhr — around eight. A remedy for something: ein Mittel gegen Kopfschmerzen.",
+    "usage_note_ru": "Удар: gegen die Wand — о стену, в стену. Приблизительное время: gegen acht Uhr — около восьми. Средство от чего-либо: ein Mittel gegen Kopfschmerzen — средство от головной боли.",
+    "usage_note_en": "Impact: gegen die Wand — into the wall. Approximate time: gegen acht Uhr — around eight. A remedy for something: ein Mittel gegen Kopfschmerzen — a remedy for headaches.",
     "search_forms": [
       "gegen"
     ],
@@ -490,7 +492,7 @@
     ],
     "forms": null,
     "usage_note_ru": "Часто без артикля: ohne Zucker, ohne Geld. ohne … zu + инфинитив (ohne zu fragen — не спрашивая) — это союз.",
-    "usage_note_en": "Often without an article: ohne Zucker, ohne Geld. ohne … zu + infinitive (ohne zu fragen — without asking).",
+    "usage_note_en": "Often without an article: ohne Zucker, ohne Geld. ohne … zu + infinitive (ohne zu fragen — without asking) is a conjunction.",
     "search_forms": [
       "ohne"
     ],
@@ -592,7 +594,7 @@
     ],
     "forms": null,
     "usage_note_ru": "bis bald, bis morgen — до скорого, до завтра. bis auf + Akkusativ — «кроме»: Alle bis auf einen waren da. Союз bis «пока не» вводит придаточное предложение.",
-    "usage_note_en": "bis bald, bis morgen — see you soon, see you tomorrow. bis auf + Akkusativ — except: Alle bis auf einen waren da. The conjunction bis (until, introducing a clause).",
+    "usage_note_en": "bis bald, bis morgen — see you soon, see you tomorrow. bis auf + Akkusativ — except: Alle bis auf einen waren da. bis is also a conjunction (until, introducing a clause).",
     "search_forms": [
       "bis"
     ],
@@ -701,8 +703,8 @@
     "forms": null,
     "forms_note_ru": "Слитные формы: am = an dem, ans = an das.",
     "forms_note_en": "Contracted forms: am = an dem, ans = an das.",
-    "usage_note_ru": "Время (когда?) — Dativ: am Montag, am Abend, am 3. Mai. У воды, у края, у двери: am Meer, am Rand, an der Tür. Многие глаголы требуют an с определённым падежом: denken an + Akkusativ, teilnehmen an + Dativ. Если an стоит в конце предложения при глаголе (Ich rufe dich an), это часть глагола anrufen, а не предлог.",
-    "usage_note_en": "Time (when?) takes Dativ: am Montag, am Abend, am 3. Mai. By water, edges and doors: am Meer, am Rand, an der Tür. Many verbs require an with a fixed case: denken an + Akkusativ, teilnehmen an + Dativ. When an stands at the end of the clause with a verb (Ich rufe dich an), it is part of the verb anrufen, not a preposition.",
+    "usage_note_ru": "Время (когда?) — Dativ: am Montag, am Abend, am 3. Mai — в понедельник, вечером, 3 мая. У воды, у края, у двери: am Meer, am Rand, an der Tür — у моря, на краю, у двери. Многие глаголы требуют an с определённым падежом: denken an + Akkusativ — думать о, teilnehmen an + Dativ — участвовать в. Если an стоит в конце предложения при глаголе (Ich rufe dich an — Я тебе позвоню), это часть глагола anrufen, а не предлог.",
+    "usage_note_en": "Time (when?) takes Dativ: am Montag, am Abend, am 3. Mai — on Monday, in the evening, on 3 May. By water, edges and doors: am Meer, am Rand, an der Tür — by the sea, at the edge, at the door. Many verbs require an with a fixed case: denken an + Akkusativ — to think of, teilnehmen an + Dativ — to take part in. When an stands at the end of the clause with a verb (Ich rufe dich an — I'll call you), it is part of the verb anrufen, not a preposition.",
     "search_forms": [
       "an"
     ],
@@ -748,8 +750,8 @@
     "forms": null,
     "forms_note_ru": "Слитная форма: aufs = auf das.",
     "forms_note_en": "Contracted form: aufs = auf das.",
-    "usage_note_ru": "Места и события: auf der Post, auf eine Party. Язык: auf Deutsch — по-немецки. Многие глаголы требуют auf + Akkusativ: warten auf, sich freuen auf. Если auf стоит в конце предложения при глаголе (Ich stehe um sieben auf), это часть глагола aufstehen, а не предлог.",
-    "usage_note_en": "Places and events: auf der Post, auf eine Party. Language: auf Deutsch — in German. Many verbs require auf + Akkusativ: warten auf, sich freuen auf. When auf stands at the end of the clause with a verb (Ich stehe um sieben auf), it is part of the verb aufstehen, not a preposition.",
+    "usage_note_ru": "Места и события: auf der Post — на почте, auf eine Party — на вечеринку. Язык: auf Deutsch — по-немецки. Многие глаголы требуют auf + Akkusativ: warten auf — ждать, sich freuen auf — радоваться (предстоящему). Если auf стоит в конце предложения при глаголе (Ich stehe um sieben auf — Я встаю в семь), это часть глагола aufstehen, а не предлог.",
+    "usage_note_en": "Places and events: auf der Post — at the post office, auf eine Party — to a party. Language: auf Deutsch — in German. Many verbs require auf + Akkusativ: warten auf — to wait for, sich freuen auf — to look forward to. When auf stands at the end of the clause with a verb (Ich stehe um sieben auf — I get up at seven), it is part of the verb aufstehen, not a preposition.",
     "search_forms": [
       "auf"
     ],
@@ -1118,13 +1120,13 @@
         "position": "before",
         "status": "colloquial",
         "note_ru": "в разговорной речи; в норме — если Genitiv не виден: während fünf Jahren",
-        "note_en": "in speech; standard when the genitive is not visible: während fünf Jahren",
+        "note_en": "in speech; standard when the Genitiv is not visible: während fünf Jahren",
         "example_de": "während dem Konzert"
       }
     ],
     "forms": null,
     "usage_note_ru": "Союз während «пока, в то время как; тогда как» вводит придаточное предложение.",
-    "usage_note_en": "The conjunction während (while, whereas, introducing a clause).",
+    "usage_note_en": "während is also a conjunction (while, whereas, introducing a clause).",
     "search_forms": [
       "während"
     ],
@@ -1259,13 +1261,13 @@
         "position": "before",
         "status": "colloquial",
         "note_ru": "в разговорной речи; в норме — если Genitiv не виден: statt Worten",
-        "note_en": "in speech; standard when the genitive is not visible: statt Worten",
+        "note_en": "in speech; standard when the Genitiv is not visible: statt Worten",
         "example_de": "statt dem Kuchen"
       }
     ],
     "forms": null,
     "usage_note_ru": "anstatt значит то же самое и управляет так же. statt … zu + инфинитив (statt zu arbeiten — вместо того чтобы работать) — это союз.",
-    "usage_note_en": "anstatt means the same and takes the same cases. statt … zu + infinitive (statt zu arbeiten — instead of working).",
+    "usage_note_en": "anstatt means the same and takes the same cases. statt … zu + infinitive (statt zu arbeiten — instead of working) is a conjunction.",
     "search_forms": [
       "statt",
       "anstatt"
@@ -1308,7 +1310,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "очень частый вариант, особенно если Genitiv не виден; падеж определяет von",
-        "note_en": "very common, especially when the genitive is not visible; von decides the case",
+        "note_en": "very common, especially when the Genitiv is not visible; von decides the case",
         "example_de": "innerhalb von zwei Tagen",
         "combined_with": "von"
       }
@@ -1400,7 +1402,7 @@
     ],
     "forms": null,
     "usage_note_ru": "Существительное без артикля обычно без окончания: laut Gesetz. Прилагательное laut — «громкий; громко».",
-    "usage_note_en": "A noun without an article usually has no ending: laut Gesetz. The adjective laut (loud; loudly).",
+    "usage_note_en": "A noun without an article usually has no ending: laut Gesetz. laut is also an adjective (loud, loudly).",
     "search_forms": [
       "laut"
     ],
@@ -1503,7 +1505,7 @@
         "case": "Genitiv",
         "position": "before",
         "status": "also_correct",
-        "note_ru": "только außer Landes (устаревающее) и außer Hauses (книжн.)",
+        "note_ru": "только außer Landes (устарев.) и außer Hauses (книжн.)",
         "note_en": "only außer Landes (dated) and außer Hauses (formal)",
         "example_de": "außer Landes gehen"
       }
@@ -1574,7 +1576,7 @@
     "type": "preposition",
     "word": "per",
     "translation_ru": "по, через (о способе передачи); к (о дате, торг.)",
-    "translation_en": "by, via; as of (a date, commercial)",
+    "translation_en": "by, via; by, for (a date, commercial)",
     "example_de": "Ich schicke dir die Unterlagen per E-Mail.",
     "example_ru": "Я пришлю тебе документы по электронной почте.",
     "example_en": "I'll send you the documents by email.",
@@ -1640,7 +1642,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "редко; но во мн. ч., когда Genitiv не виден, — обычно (или без окончания)",
-        "note_en": "rare; but usual in the plural when the genitive is not visible (or no ending)",
+        "note_en": "rare; but usual in the plural when the Genitiv is not visible (or no ending)",
         "example_de": "einschließlich Kindern"
       }
     ],
@@ -1682,7 +1684,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "редко; но во мн. ч., когда Genitiv не виден, — обычно (или без окончания)",
-        "note_en": "rare; but usual in the plural when the genitive is not visible (or no ending)",
+        "note_en": "rare; but usual in the plural when the Genitiv is not visible (or no ending)",
         "example_de": "inklusive Kosmetikartikeln"
       }
     ],
@@ -1724,7 +1726,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "частый вариант, особенно если Genitiv не виден; падеж определяет von",
-        "note_en": "common, especially when the genitive is not visible; von decides the case",
+        "note_en": "common, especially when the Genitiv is not visible; von decides the case",
         "example_de": "angesichts von Krieg und Krise",
         "combined_with": "von"
       }
@@ -1767,7 +1769,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "частый вариант, особенно если Genitiv не виден; падеж определяет von",
-        "note_en": "common, especially when the genitive is not visible; von decides the case",
+        "note_en": "common, especially when the Genitiv is not visible; von decides the case",
         "example_de": "anhand von Fotos",
         "combined_with": "von"
       }
@@ -1810,7 +1812,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "частый вариант, особенно если Genitiv не виден; падеж определяет von",
-        "note_en": "common, especially when the genitive is not visible; von decides the case",
+        "note_en": "common, especially when the Genitiv is not visible; von decides the case",
         "example_de": "anstelle von Zucker",
         "combined_with": "von"
       }
@@ -1853,7 +1855,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "частый вариант, особенно если Genitiv не виден; падеж определяет von",
-        "note_en": "common, especially when the genitive is not visible; von decides the case",
+        "note_en": "common, especially when the Genitiv is not visible; von decides the case",
         "example_de": "aufgrund von Bauarbeiten",
         "combined_with": "von"
       }
@@ -1896,7 +1898,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "во мн. ч., когда Genitiv не виден",
-        "note_en": "in the plural when the genitive is not visible",
+        "note_en": "in the plural when the Genitiv is not visible",
         "example_de": "bezüglich Anträgen"
       }
     ],
@@ -1952,8 +1954,8 @@
       }
     ],
     "forms": null,
-    "usage_note_ru": "Часто в документах и правилах: gemäß § 5. Прилагательное gemäß «соответствующий» (eine dem Alter gemäße Aufgabe) — другое слово. В Швейцарии пишется gemäss.",
-    "usage_note_en": "Common in documents and regulations: gemäß § 5. The adjective gemäß 'appropriate' (eine dem Alter gemäße Aufgabe) is a different word. In Switzerland it is spelled gemäss.",
+    "usage_note_ru": "Часто в документах и правилах: gemäß § 5 — согласно § 5. Прилагательное gemäß «соответствующий» (eine dem Alter gemäße Aufgabe — задание по возрасту) — другое слово. В Швейцарии пишется gemäss.",
+    "usage_note_en": "Common in documents and regulations: gemäß § 5 — under § 5. The adjective gemäß 'appropriate' (eine dem Alter gemäße Aufgabe — an age-appropriate task) is a different word. In Switzerland it is spelled gemäss.",
     "search_forms": [
       "gemäß",
       "gemäss"
@@ -2022,7 +2024,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "частый вариант, особенно если Genitiv не виден; падеж определяет von",
-        "note_en": "common, especially when the genitive is not visible; von decides the case",
+        "note_en": "common, especially when the Genitiv is not visible; von decides the case",
         "example_de": "mithilfe von Freunden",
         "combined_with": "von"
       }
@@ -2087,7 +2089,7 @@
         "position": "around",
         "status": "standard",
         "note_ru": "ради кого-либо / чего-либо; слово в Genitiv стоит между um и willen",
-        "note_en": "for the sake of someone / something; the genitive stands between um and willen",
+        "note_en": "for the sake of someone / something; the Genitiv stands between um and willen",
         "example_de": "um der Sache willen"
       }
     ],
@@ -2154,7 +2156,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "во мн. ч., когда Genitiv не виден",
-        "note_en": "in the plural when the genitive is not visible",
+        "note_en": "in the plural when the Genitiv is not visible",
         "example_de": "abzüglich Rabatten"
       }
     ],
@@ -2196,7 +2198,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "частый вариант, особенно если Genitiv не виден; падеж определяет von",
-        "note_en": "common, especially when the genitive is not visible; von decides the case",
+        "note_en": "common, especially when the Genitiv is not visible; von decides the case",
         "example_de": "infolge von Glatteis",
         "combined_with": "von"
       }
@@ -2239,7 +2241,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "частый вариант, особенно если Genitiv не виден; падеж определяет von",
-        "note_en": "common, especially when the genitive is not visible; von decides the case",
+        "note_en": "common, especially when the Genitiv is not visible; von decides the case",
         "example_de": "inmitten von Bäumen",
         "combined_with": "von"
       }
@@ -2406,7 +2408,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "частый вариант, особенно если Genitiv не виден; падеж определяет von",
-        "note_en": "common, especially when the genitive is not visible; von decides the case",
+        "note_en": "common, especially when the Genitiv is not visible; von decides the case",
         "example_de": "zugunsten von Familien",
         "combined_with": "von"
       }
@@ -2525,7 +2527,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "во мн. ч., когда Genitiv не виден",
-        "note_en": "in the plural when the genitive is not visible",
+        "note_en": "in the plural when the Genitiv is not visible",
         "example_de": "zuzüglich Zuschlägen"
       }
     ],
@@ -2567,7 +2569,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "во мн. ч. часто и Genitiv",
-        "note_en": "in the plural the genitive is also common",
+        "note_en": "in the plural the Genitiv is also common",
         "example_de": "samt aller Möbel"
       }
     ],
@@ -2605,7 +2607,7 @@
     ],
     "forms": null,
     "usage_note_ru": "Устаревающее слово (в книгах, сказках, иногда шутливо); обычно со сторонами света и Himmel: gen Himmel — к небу. Сейчас обычно nach или zu: nach Süden, zum Himmel.",
-    "usage_note_en": "Dated word (books, fairy tales, sometimes jocular); usually with compass points and Himmel: gen Himmel — towards heaven. Today usually nach or zu: nach Süden, zum Himmel.",
+    "usage_note_en": "Dated word (books, fairy tales, sometimes humorous); usually with compass points and Himmel: gen Himmel — towards heaven. Today usually nach or zu: nach Süden, zum Himmel.",
     "search_forms": [
       "gen"
     ],
@@ -2650,7 +2652,7 @@
         "position": "before",
         "status": "also_correct",
         "note_ru": "во множественном числе иногда Genitiv",
-        "note_en": "in the plural sometimes genitive",
+        "note_en": "in the plural sometimes Genitiv",
         "example_de": "entgegen anderslautender Berichte"
       }
     ],
@@ -2753,7 +2755,7 @@
         "position": "after",
         "status": "standard",
         "note_ru": "(книжн.) стоит после существительного в Genitiv",
-        "note_en": "(formal) follows a genitive noun",
+        "note_en": "(formal) follows a Genitiv noun",
         "example_de": "der Sicherheit halber"
       }
     ],
@@ -2795,7 +2797,7 @@
         "position": "after",
         "status": "standard",
         "note_ru": "(книжн.) вопреки чему-либо; стоит после слова в Dativ",
-        "note_en": "(formal) contrary to something; follows a dative",
+        "note_en": "(formal) contrary to something; follows a Dativ",
         "example_de": "dem Verbot zuwider"
       }
     ],
@@ -2898,7 +2900,7 @@
         "position": "after",
         "status": "standard",
         "note_ru": "вопреки кому-, чему-либо; стоит после слова в Dativ",
-        "note_en": "in spite of someone or something; follows a dative",
+        "note_en": "in spite of someone or something; follows a Dativ",
         "example_de": "allen Zweifeln zum Trotz"
       }
     ],

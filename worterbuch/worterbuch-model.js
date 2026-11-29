@@ -87,18 +87,18 @@
 
   // The data files; a new batch of cards changes the version here (and this file's ?v= in index.html).
   const FILES = Object.freeze([
-    { file: "german-nouns.json", version: "20261127-wn-x247-tr-source-fixes-1", type: "noun" },
-    { file: "german-verbs.json", version: "20261128-wn-x250-participle-data-1", type: "verb" },
-    { file: "german-adjectives.json", version: "20261127-wn-x247-tr-source-fixes-1", type: "adjective" },
-    { file: "german-adverbs.json", version: "20261126-wn-x245-see-also-4", type: "adverb" },
-    { file: "german-conjunctions.json", version: "20261126-wn-x245-see-also-4", type: "conjunction" },
-    { file: "german-pronouns.json", version: "20261126-wn-x245-see-also-4", type: "pronoun" },
+    { file: "german-nouns.json", version: "20261129-wn-x265-case-names-1", type: "noun" },
+    { file: "german-verbs.json", version: "20261129-wn-x265-case-names-1", type: "verb" },
+    { file: "german-adjectives.json", version: "20261129-wn-x265-case-names-1", type: "adjective" },
+    { file: "german-adverbs.json", version: "20261129-wn-x265-case-names-1", type: "adverb" },
+    { file: "german-conjunctions.json", version: "20261129-wn-x265-case-names-1", type: "conjunction" },
+    { file: "german-pronouns.json", version: "20261129-wn-x265-case-names-1", type: "pronoun" },
     { file: "german-prepositions.json", version: "20261126-wn-x246-function-hidden-2", type: "preposition" },
     // function words: each card keeps its own type (particle, adverb …); those for the book reader only are worterbuch_hidden
     { file: "german-function-words.json", version: "20261126-wn-x246-function-hidden-2", type: null },
-    { file: "german-adjective-adverbs.json", version: "20261126-wn-x245-see-also-4", type: "adjective" },
+    { file: "german-adjective-adverbs.json", version: "20261129-wn-x265-case-names-1", type: "adjective" },
     // E1 (22.10.2026, user): expression cards (vor sich hin) are shown here too; a missing file is no expressions.
-    { file: "german-expressions.json", version: "20261127-wn-x246-zexpr-match-5", type: "expression", optional: true }
+    { file: "german-expressions.json", version: "20261129-wn-x265-case-names-1", type: "expression", optional: true }
   ].map(Object.freeze));
 
   const ORDER = ["german-nouns.json", "german-verbs.json", "german-adjectives.json", "german-adverbs.json", "german-adjective-adverbs.json", "german-conjunctions.json", "german-pronouns.json", "german-prepositions.json", "german-function-words.json", "german-expressions.json"];

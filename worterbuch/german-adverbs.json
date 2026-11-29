@@ -322,12 +322,12 @@
     "id": "adverb-030",
     "word": "dagegen",
     "translation_ru": "напротив; зато; против этого",
-    "translation_en": "in contrast; on the other hand",
+    "translation_en": "in contrast; on the other hand; against it",
     "example_de": "Mia fährt gern ans Meer. Ihr Bruder bleibt dagegen lieber in den Bergen.",
     "example_ru": "Миа любит ездить на море. Её брат, напротив, предпочитает оставаться в горах.",
     "example_en": "Mia likes going to the sea. Her brother, by contrast, prefers to stay in the mountains.",
-    "usage_note_ru": "Второе значение — da + gegen, «против этого»: Ich bin dagegen. — Я против. Hast du etwas dagegen? — Ты не против?",
-    "usage_note_en": "Second meaning — da + gegen, “against it”: Ich bin dagegen. — I'm against it. Hast du etwas dagegen? — Do you mind?",
+    "usage_note_ru": "Третье значение — da + gegen, «против этого»: Ich bin dagegen. — Я против. Hast du etwas dagegen? — Ты не против?",
+    "usage_note_en": "Third meaning — da + gegen, “against it”: Ich bin dagegen. — I'm against it. Hast du etwas dagegen? — Do you mind?",
     "example_cloze": "Mia fährt gern ans Meer. Ihr Bruder bleibt {{c1::dagegen}} lieber in den Bergen."
   },
   {
@@ -614,8 +614,8 @@
   {
     "id": "adverb-059",
     "word": "früher",
-    "translation_ru": "раньше, прежде; раньше (по времени)",
-    "translation_en": "in the past; formerly; earlier",
+    "translation_ru": "раньше, прежде; раньше (чем что-либо), пораньше",
+    "translation_en": "in the past, formerly; earlier",
     "example_de": "Früher habe ich in Berlin gewohnt.",
     "example_ru": "Раньше я жил в Берлине.",
     "example_en": "I used to live in Berlin.",
@@ -814,8 +814,8 @@
     "example_de": "Wann fängt der Film an?",
     "example_ru": "Когда начинается фильм?",
     "example_en": "When does the film start?",
-    "usage_note_ru": "Вопросительное слово. В косвенном вопросе глагол уходит в конец: Weißt du, wann der Film anfängt? Для «когда» в рассказе о прошлом — союзы als / wenn, не wann.",
-    "usage_note_en": "Question word. In an indirect question the verb goes to the end: Weißt du, wann der Film anfängt? For “when” in statements, use the conjunctions als / wenn, not wann.",
+    "usage_note_ru": "Вопросительное слово. В косвенном вопросе глагол уходит в конец: Weißt du, wann der Film anfängt? wann — только в вопросе (и в косвенном). В придаточном времени «когда» — союзы: als — о прошлом, один раз; wenn — о настоящем и будущем, а о прошлом — о повторявшемся.",
+    "usage_note_en": "Question word. In an indirect question the verb goes to the end: Weißt du, wann der Film anfängt? wann is only for questions (direct or indirect). In a time clause “when” is a conjunction: als — in the past, once; wenn — present and future, and in the past for repeated events.",
     "example_cloze": "{{c1::Wann}} fängt der Film an?",
     "extra_meanings": [
       {
@@ -904,9 +904,9 @@
         "ru": "когда (= als)",
         "en": "when (= als)",
         "register": "veraltend",
-        "example_de": "Wie es sah, daß sie ihm nichts schenken wollten, ging es zur Türe hinaus.",
-        "example_ru": "Когда она увидела, что ей ничего не хотят подарить, она вышла за дверь.",
-        "example_en": "When she saw that they would not give her anything, she went out of the door."
+        "example_de": "Wie er nach Hause kam, war niemand da.",
+        "example_ru": "Когда он пришёл домой, никого не было.",
+        "example_en": "When he came home, nobody was there."
       }
     ]
   },
@@ -943,7 +943,7 @@
     "example_ru": "Куда ты поедешь в отпуск?",
     "example_en": "Where are you going on holiday?",
     "usage_note_ru": "В разговоре часто делится: Wo fährst du hin? После wohin обычно предлог с Akkusativ: in den Park.",
-    "usage_note_en": "In speech it's often split: Wo fährst du hin? After wohin, prepositions usually take the accusative: in den Park.",
+    "usage_note_en": "In speech it's often split: Wo fährst du hin? After wohin, prepositions usually take the Akkusativ: in den Park.",
     "example_cloze": "{{c1::Wohin}} fährst du im Urlaub?"
   },
   {
@@ -955,7 +955,7 @@
     "example_ru": "Сейчас я работаю в кафе.",
     "example_en": "At the moment I'm working in a café.",
     "usage_note_ru": "Пишется слитно. Не путать с zur Zeit + Genitiv (раздельно) — «во времена»: zur Zeit Goethes.",
-    "usage_note_en": "Written as one word. Don't confuse it with zur Zeit + genitive (two words) — “in the time of”: zur Zeit Goethes.",
+    "usage_note_en": "Written as one word. Don't confuse it with zur Zeit + Genitiv (two words) — “in the time of”: zur Zeit Goethes.",
     "example_cloze": "{{c1::Zurzeit}} arbeite ich in einem Café."
   },
   {
@@ -1092,8 +1092,8 @@
     "example_de": "Es regnet, wir bleiben heute drinnen.",
     "example_ru": "Идёт дождь, сегодня мы останемся дома.",
     "example_en": "It's raining, so we're staying indoors today.",
-    "usage_note_ru": "Противоположность — draußen. Разговорное слово; нейтральнее — innen.",
-    "usage_note_en": "The opposite is draußen. A colloquial word; more neutral is innen.",
+    "usage_note_ru": "Противоположность — draußen.",
+    "usage_note_en": "The opposite is draußen.",
     "example_cloze": "Es regnet, wir bleiben heute {{c1::drinnen}}."
   },
   {
@@ -2112,8 +2112,8 @@
     "example_de": "Sie will das selber machen.",
     "example_ru": "Она хочет сделать это сама.",
     "example_en": "She wants to do it herself.",
-    "usage_note_ru": "Разговорный вариант selbst. Не меняется: ich selber, wir selber. В значении «даже» используется только selbst. Редко (устар.) selber = selbe «тот же»: an selber Stätte — на том же месте.",
-    "usage_note_en": "Colloquial form of selbst. It never changes: ich selber, wir selber. For “even”, only selbst is used. Rarely (dated) selber = selbe “the same”: an selber Stätte — at the same place.",
+    "usage_note_ru": "Разговорный вариант selbst. Не меняется: ich selber, wir selber. В значении «даже» используется только selbst. Редко (устар. или разг.) selber = selbe «тот же»: an selber Stätte — на том же месте.",
+    "usage_note_en": "Colloquial form of selbst. It never changes: ich selber, wir selber. For “even”, only selbst is used. Rarely (archaic or colloquial) selber = selbe “the same”: an selber Stätte — at the same place.",
     "example_cloze": "Sie will das {{c1::selber}} machen."
   },
   {
@@ -2317,7 +2317,7 @@
     "translation_ru": "вообще; совсем",
     "translation_en": "in general; at all",
     "example_de": "Ich habe überhaupt keine Zeit.",
-    "example_ru": "У меня вообще нет времени.",
+    "example_ru": "У меня совсем нет времени.",
     "example_en": "I have no time at all.",
     "usage_note_ru": "Усиливает отрицание: überhaupt nicht, überhaupt kein. В вопросе: Hast du überhaupt Hunger? — Ты вообще голоден?",
     "usage_note_en": "Strengthens a negative: überhaupt nicht, überhaupt kein. In a question: Hast du überhaupt Hunger? — Are you even hungry?",
@@ -2417,7 +2417,7 @@
     "example_ru": "Договор был подписан обеими сторонами.",
     "example_en": "The contract was signed by both parties.",
     "usage_note_ru": "Официальное слово. Также предлог с Genitiv: beiderseits des Flusses — по обе стороны реки. Прилагательное: beiderseitig — взаимный.",
-    "usage_note_en": "A formal word. Also a preposition with the genitive: beiderseits des Flusses — on both sides of the river. Adjective: beiderseitig — mutual.",
+    "usage_note_en": "A formal word. Also a preposition with the Genitiv: beiderseits des Flusses — on both sides of the river. Adjective: beiderseitig — mutual.",
     "example_cloze": "Der Vertrag wurde {{c1::beiderseits}} unterschrieben."
   },
   {
@@ -2474,7 +2474,7 @@
     "example_cloze": "{{c1::Ausgehend}} von diesen Daten planen wir den Versuch.",
     "example_usage": "Adverb",
     "usage_note_ru": "В наречном употреблении: ausgehend von + Dativ — исходя из.",
-    "usage_note_en": "In the expression ausgehend von + dative: on the basis of."
+    "usage_note_en": "In the expression ausgehend von + Dativ: on the basis of."
   },
   {
     "id": "adverb-216",
@@ -2675,7 +2675,7 @@
     "example_ru": "У нас в группе есть студент по имени Йонас.",
     "example_en": "There is a student named Jonas in our group.",
     "usage_note_ru": "Стоит после существительного, перед именем. Канцелярское namens + Genitiv «от имени»: namens des Vorstands.",
-    "usage_note_en": "Stands after the noun, before the name. Officialese namens + genitive 'on behalf of': namens des Vorstands.",
+    "usage_note_en": "Stands after the noun, before the name. Officialese namens + Genitiv 'on behalf of': namens des Vorstands.",
     "example_cloze": "In unserer Gruppe gibt es einen Studenten {{c1::namens}} Jonas."
   },
   {
@@ -3464,7 +3464,7 @@
     "id": "adverb-294",
     "word": "vorüber",
     "translation_ru": "прошёл, позади; мимо",
-    "translation_en": "over, past; past, by",
+    "translation_en": "over, gone; past, by",
     "example_de": "Die Prüfungszeit ist endlich vorüber.",
     "example_ru": "Сессия наконец позади.",
     "example_en": "Exam time is finally over.",
@@ -3970,8 +3970,8 @@
   {
     "id": "adverb-335",
     "word": "gefälligst",
-    "translation_ru": "будь добр, извольте (в грубом требовании)",
-    "translation_en": "kindly (in an angry demand)",
+    "translation_ru": "(разг.) будь добр, извольте (в грубом требовании)",
+    "translation_en": "(colloquial) kindly (in an angry demand)",
     "example_de": "Mach gefälligst die Tür zu!",
     "example_ru": "Будь добр, закрой дверь!",
     "example_en": "Kindly shut the door!",
@@ -4537,7 +4537,7 @@
   {
     "id": "adverb-382",
     "word": "worin",
-    "translation_ru": "в чём; в котором, где",
+    "translation_ru": "в чём (вопрос); в котором, где",
     "translation_en": "in what, wherein; in which, where",
     "example_de": "Worin liegt der Unterschied zwischen den beiden Tarifen?",
     "example_ru": "В чём разница между этими двумя тарифами?",
@@ -4648,7 +4648,7 @@
     "reading_policy": "single",
     "example_usage": "Adverb",
     "usage_note_ru": "Не склоняется. У Duden — несклоняемое прилагательное. В значении «один, без пары» — разговорное, часто шутливое: Ich bin zurzeit solo. Существительное das Solo.",
-    "usage_note_en": "Not inflected. Duden lists it as an indeclinable adjective. In the sense “alone, single” — colloquial, often jocular: Ich bin zurzeit solo. The noun das Solo.",
+    "usage_note_en": "Not inflected. Duden lists it as an indeclinable adjective. In the sense “alone, single” — colloquial, often humorous: Ich bin zurzeit solo. The noun das Solo.",
     "see_also": [
       {
         "id": "noun-2817",
@@ -4681,7 +4681,7 @@
     "example_en": "The old miller had wisely packed some bread for the long journey.",
     "example_cloze": "Der alte Müller hatte {{c1::klüglich}} etwas Brot für den langen Weg eingepackt.",
     "usage_note_ru": "Устаревшее.",
-    "usage_note_en": "Obsolete."
+    "usage_note_en": "Archaic."
   },
   {
     "id": "adverb-393",
@@ -4824,8 +4824,8 @@
     "example_cloze": "Trotz der holprigen Fahrt kamen alle Gläser {{c1::unbeschadet}} bei uns an.",
     "reading_policy": "single",
     "example_usage": "Adverb",
-    "usage_note_ru": "Также предлог с родительным падежом: unbeschadet der neuen Regeln — несмотря на новые правила.",
-    "usage_note_en": "Also a preposition with the genitive: unbeschadet der neuen Regeln — notwithstanding the new rules."
+    "usage_note_ru": "Также предлог с Genitiv: unbeschadet der neuen Regeln — несмотря на новые правила.",
+    "usage_note_en": "Also a preposition with the Genitiv: unbeschadet der neuen Regeln — notwithstanding the new rules."
   },
   {
     "id": "adverb-403",
@@ -4890,8 +4890,8 @@
     "example_ru": "Солнце пробивалось сквозь густые облака.",
     "example_en": "The sun was shining through the thick clouds.",
     "example_cloze": "Die Sonne schien durch die dichten Wolken {{c1::hindurch}}.",
-    "usage_note_ru": "В пространственном значении — в рамке durch + винительный падеж + hindurch: durch den Park hindurch — (прямо) через парк. О времени — после существительного в винительном падеже: den ganzen Tag hindurch — весь день, на протяжении всего дня. Также приставка глаголов: hindurchgehen.",
-    "usage_note_en": "Spatial use in the frame durch + accusative + hindurch: durch den Park hindurch — right through the park. Of time, after an accusative noun: den ganzen Tag hindurch — all day long, throughout the day. Also a verb prefix: hindurchgehen."
+    "usage_note_ru": "В пространственном значении — в рамке durch + Akkusativ + hindurch: durch den Park hindurch — (прямо) через парк. О времени — после существительного в Akkusativ: den ganzen Tag hindurch — весь день, на протяжении всего дня. Также приставка глаголов: hindurchgehen.",
+    "usage_note_en": "Spatial use in the frame durch + Akkusativ + hindurch: durch den Park hindurch — right through the park. Of time, after an Akkusativ noun: den ganzen Tag hindurch — all day long, throughout the day. Also a verb prefix: hindurchgehen."
   },
   {
     "id": "adverb-408",
@@ -5197,14 +5197,14 @@
   {
     "id": "adverb-431",
     "word": "eh",
-    "translation_ru": "всё равно, и так; (seit eh und je, wie eh und je) испокон веков, как всегда; (устар., союз = ehe) прежде чем",
-    "translation_en": "anyway, in any case; (seit eh und je, wie eh und je) for ever, as always; (dated, conjunction = ehe) before",
+    "translation_ru": "всё равно, и так; (seit eh und je, wie eh und je) испокон веков, как всегда; (разг., союз = ehe) прежде чем",
+    "translation_en": "anyway, in any case; (seit eh und je, wie eh und je) for ever, as always; (colloquial, conjunction = ehe) before",
     "example_de": "Nimm ruhig den Schirm mit, ich brauche ihn eh nicht.",
     "example_ru": "Бери зонт, мне он всё равно не нужен.",
     "example_en": "Go ahead and take the umbrella, I don't need it anyway.",
     "example_cloze": "Nimm ruhig den Schirm mit, ich brauche ihn {{c1::eh}} nicht.",
-    "usage_note_ru": "В значении «всё равно» — разговорное (юг Германии, Австрия) = sowieso. seit eh und je — испокон веков; wie eh und je — как всегда. Как союз (устар.) eh = ehe «прежде чем»: eh ich gehe — прежде чем я уйду.",
-    "usage_note_en": "Meaning ‘anyway’ — colloquial (southern Germany, Austria) = sowieso. seit eh und je — for ever; wie eh und je — as always. As a conjunction (dated) eh = ehe ‘before’: eh ich gehe — before I go."
+    "usage_note_ru": "В значении «всё равно» — разговорное (юг Германии, Австрия) = sowieso. seit eh und je — испокон веков; wie eh und je — как всегда. Как союз (разг.) eh = ehe «прежде чем»: eh ich gehe — прежде чем я уйду.",
+    "usage_note_en": "Meaning ‘anyway’ — colloquial (southern Germany, Austria) = sowieso. seit eh und je — for ever; wie eh und je — as always. As a conjunction (colloquial) eh = ehe ‘before’: eh ich gehe — before I go."
   },
   {
     "id": "adverb-432",
@@ -5388,8 +5388,8 @@
     "example_de": "Danke für die schönen Blumen!",
     "example_ru": "Спасибо за красивые цветы!",
     "example_en": "Thank you for the lovely flowers!",
-    "usage_note_ru": "Также: danke schön, danke sehr — большое спасибо; Nein, danke. — Нет, спасибо. Ответ: Bitte! / Bitte schön! — Не за что. От ich danke (я благодарю); благодарить — danken (+ Dat.): Ich danke dir für alles.",
-    "usage_note_en": "Also: danke schön, danke sehr — thank you very much; Nein, danke. — No, thank you. The reply: Bitte! / Bitte schön! — You're welcome. From ich danke (I thank); to thank — danken (+ dative): Ich danke dir für alles.",
+    "usage_note_ru": "Также: danke schön, danke sehr — большое спасибо; Nein, danke. — Нет, спасибо. Ответ: Bitte! / Bitte schön! — Не за что. От ich danke (я благодарю); благодарить — danken (+ Dativ): Ich danke dir für alles.",
+    "usage_note_en": "Also: danke schön, danke sehr — thank you very much; Nein, danke. — No, thank you. The reply: Bitte! / Bitte schön! — You're welcome. From ich danke (I thank); to thank — danken (+ Dativ): Ich danke dir für alles.",
     "example_cloze": "{{c1::Danke}} für die schönen Blumen!",
     "search_forms": [
       "danke schön",
@@ -5509,8 +5509,8 @@
     "example_de": "Die Kinder liefen dem Vater entgegen.",
     "example_ru": "Дети побежали навстречу отцу.",
     "example_en": "The children ran to meet their father.",
-    "usage_note_ru": "Кому, чему — Dativ, часто после слова: dem Vater entgegen — навстречу отцу; Вопреки чему-либо (entgegen allen Erwartungen) — предлог. Часть глагола: entgegenkommen, entgegennehmen.",
-    "usage_note_en": "To whom, to what — dative, often after the word: dem Vater entgegen — to meet his father; Contrary to something (entgegen allen Erwartungen) — the preposition. Part of a verb: entgegenkommen, entgegennehmen.",
+    "usage_note_ru": "Кому, чему — Dativ, часто после слова: dem Vater entgegen — навстречу отцу; вопреки чему-либо (entgegen allen Erwartungen) — предлог. Часть глагола: entgegenkommen, entgegennehmen.",
+    "usage_note_en": "To whom, to what — Dativ, often after the word: dem Vater entgegen — to meet his father; contrary to something (entgegen allen Erwartungen) — the preposition. Part of a verb: entgegenkommen, entgegennehmen.",
     "example_cloze": "Die Kinder liefen dem Vater {{c1::entgegen}}.",
     "see_also": [
       {
@@ -5528,7 +5528,7 @@
     "example_ru": "При основании клуба я тоже присутствовал.",
     "example_en": "I was there too when the club was founded.",
     "usage_note_ru": "Не путать с предлогом mit + Dativ (mit dem Bus). Наречие стоит без существительного, часто перед dabei, dazu, daran: Das gehört mit dazu. — Это тоже сюда относится. Das musst du mit berücksichtigen. — Это тоже надо учесть. С превосходной степенью — «один из»: Sie ist mit die Beste. — Она одна из лучших. Kommst du mit? — это глагол mitkommen.",
-    "usage_note_en": "Do not confuse with the preposition mit + dative (mit dem Bus). The adverb stands without a noun, often before dabei, dazu, daran: Das gehört mit dazu. — That is part of it too. Das musst du mit berücksichtigen. — You have to take that into account too. With a superlative — “one of”: Sie ist mit die Beste. — She is one of the best. Kommst du mit? is the verb mitkommen.",
+    "usage_note_en": "Do not confuse with the preposition mit + Dativ (mit dem Bus). The adverb stands without a noun, often before dabei, dazu, daran: Das gehört mit dazu. — That is part of it too. Das musst du mit berücksichtigen. — You have to take that into account too. With a superlative — “one of”: Sie ist mit die Beste. — She is one of the best. Kommst du mit? is the verb mitkommen.",
     "example_cloze": "Bei der Gründung des Vereins war ich {{c1::mit}} dabei."
   },
   {

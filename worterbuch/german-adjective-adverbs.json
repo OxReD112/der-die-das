@@ -38,10 +38,10 @@
     "example_usage": "Adjektiv",
     "additional_examples": [
       {
-        "example_de": "Schreib deinen Namen bitte groß.",
-        "example_ru": "Напиши своё имя, пожалуйста, крупно.",
-        "example_en": "Please write your name in large letters.",
-        "example_cloze": "Schreib deinen Namen bitte {{c1::groß}}.",
+        "example_de": "Schreib die Überschrift bitte ganz groß.",
+        "example_ru": "Напиши, пожалуйста, заголовок очень крупно.",
+        "example_en": "Please write the heading in really large letters.",
+        "example_cloze": "Schreib die Überschrift bitte ganz {{c1::groß}}.",
         "example_usage": "Adverbial"
       }
     ]
@@ -3039,7 +3039,7 @@
       "totales"
     ],
     "example_de": "Ich bin total müde.",
-    "example_ru": "Я очень устал.",
+    "example_ru": "Я совсем устал.",
     "example_en": "I am really tired.",
     "example_cloze": "Ich bin {{c1::total}} müde.",
     "example_usage": "Adverbial",
@@ -5568,7 +5568,7 @@
       "kirchliches"
     ],
     "example_de": "Die beiden haben kirchlich geheiratet.",
-    "example_ru": "Эти двое заключили церковный брак.",
+    "example_ru": "Эти двое поженились по церковному обряду.",
     "example_en": "The two of them had a church wedding.",
     "example_cloze": "Die beiden haben {{c1::kirchlich}} geheiratet.",
     "example_usage": "Adverbial",
@@ -6408,7 +6408,7 @@
     "additional_examples": [
       {
         "example_de": "Das Schild ist eindeutig zu erkennen.",
-        "example_ru": "Знак можно ясно распознать.",
+        "example_ru": "Знак можно однозначно распознать.",
         "example_en": "The sign can be clearly identified.",
         "example_cloze": "Das Schild ist {{c1::eindeutig}} zu erkennen.",
         "example_usage": "Adverbial"
@@ -9388,8 +9388,8 @@
     "additional_examples": [
       {
         "example_de": "Der Richter urteilt mild.",
-        "example_ru": "Судья выносит мягкий приговор.",
-        "example_en": "The judge passes a lenient sentence.",
+        "example_ru": "Судья судит мягко.",
+        "example_en": "The judge rules leniently.",
         "example_cloze": "Der Richter urteilt {{c1::mild}}.",
         "example_usage": "Adverbial"
       }
@@ -10825,8 +10825,8 @@
     "additional_examples": [
       {
         "example_de": "Die Pflanze wächst krautig.",
-        "example_ru": "Растение растёт как травянистое, без древесного стебля.",
-        "example_en": "The plant grows as a herbaceous plant without a woody stem.",
+        "example_ru": "Растение растёт как травянистое.",
+        "example_en": "The plant grows as a herbaceous plant.",
         "example_cloze": "Die Pflanze wächst {{c1::krautig}}.",
         "example_usage": "Prädikativ"
       }
@@ -11292,14 +11292,14 @@
       "sachliches"
     ],
     "example_de": "Wir diskutieren sachlich über das Problem.",
-    "example_ru": "Мы обсуждаем проблему спокойно и по существу.",
+    "example_ru": "Мы обсуждаем проблему по существу.",
     "example_en": "We discuss the problem in a matter-of-fact way.",
     "example_cloze": "Wir diskutieren {{c1::sachlich}} über das Problem.",
     "example_usage": "Adverbial",
     "additional_examples": [
       {
         "example_de": "Das war eine sachliche Antwort.",
-        "example_ru": "Это был спокойный ответ по существу.",
+        "example_ru": "Это был ответ по существу.",
         "example_en": "That was a matter-of-fact reply.",
         "example_cloze": "Das war eine {{c1::sachliche}} Antwort.",
         "example_usage": "Adjektiv"
@@ -11858,14 +11858,14 @@
       "effizientestes"
     ],
     "example_de": "Das Team arbeitet effizient.",
-    "example_ru": "Команда работает эффективно, без лишних затрат.",
+    "example_ru": "Команда работает эффективно.",
     "example_en": "The team works efficiently.",
     "example_cloze": "Das Team arbeitet {{c1::effizient}}.",
     "example_usage": "Adverbial",
     "additional_examples": [
       {
         "example_de": "Das ist eine effiziente Methode.",
-        "example_ru": "Это эффективный метод с малыми затратами.",
+        "example_ru": "Это эффективный метод.",
         "example_en": "That is an efficient method.",
         "example_cloze": "Das ist eine {{c1::effiziente}} Methode.",
         "example_usage": "Adjektiv"
@@ -12730,7 +12730,7 @@
   {
     "id": "adjective-adverb-342",
     "word": "lückenlos",
-    "translation_ru": "полный; без пробелов; полностью",
+    "translation_ru": "полный; без пропусков; полностью",
     "translation_en": "complete; without gaps; completely",
     "parts_of_speech": [
       "Adjektiv",
@@ -12757,14 +12757,14 @@
       "lückenlosestes"
     ],
     "example_de": "Wir brauchen eine lückenlose Dokumentation.",
-    "example_ru": "Нам нужна полная документация без пробелов.",
+    "example_ru": "Нам нужна полная документация без пропусков.",
     "example_en": "We need complete documentation without gaps.",
     "example_cloze": "Wir brauchen eine {{c1::lückenlose}} Dokumentation.",
     "example_usage": "Adjektiv",
     "additional_examples": [
       {
         "example_de": "Der Ablauf wurde lückenlos dokumentiert.",
-        "example_ru": "Ход событий задокументирован без пробелов.",
+        "example_ru": "Ход событий задокументирован без пропусков.",
         "example_en": "The sequence of events was documented without gaps.",
         "example_cloze": "Der Ablauf wurde {{c1::lückenlos}} dokumentiert.",
         "example_usage": "Adverbial"
@@ -13078,7 +13078,7 @@
   {
     "id": "adjective-adverb-351",
     "word": "original",
-    "translation_ru": "подлинный; оригинальный; в исходном виде",
+    "translation_ru": "подлинный; оригинальный (не копия); в исходном виде",
     "translation_en": "authentic; original; unchanged",
     "parts_of_speech": [
       "Adjektiv",
@@ -15051,7 +15051,7 @@
     ],
     "example_de": "Atme tief durch.",
     "example_ru": "Вдохни глубоко.",
-    "example_en": "Take a deep breath.",
+    "example_en": "Breathe in deeply.",
     "example_cloze": "Atme {{c1::tief}} durch.",
     "example_usage": "Adverbial",
     "additional_examples": [
@@ -15117,10 +15117,10 @@
       "entfernter",
       "entferntes"
     ],
-    "example_de": "Das Dorf liegt weit entfernt.",
-    "example_ru": "Деревня находится далеко.",
-    "example_en": "The village is far away.",
-    "example_cloze": "Das Dorf liegt weit {{c1::entfernt}}.",
+    "example_de": "Das Ferienhaus liegt ruhig und etwas entfernt vom Dorf.",
+    "example_ru": "Дача стоит в тихом месте, немного в стороне от деревни.",
+    "example_en": "The holiday house is in a quiet spot, a short distance from the village.",
+    "example_cloze": "Das Ferienhaus liegt ruhig und etwas {{c1::entfernt}} vom Dorf.",
     "example_usage": "Prädikativ",
     "additional_examples": [
       {
@@ -15448,7 +15448,7 @@
       }
     ],
     "usage_note_ru": "angrenzend an + Akkusativ — примыкающий к чему-либо.",
-    "usage_note_en": "angrenzend an + accusative means adjoining something.",
+    "usage_note_en": "angrenzend an + Akkusativ means adjoining something.",
     "complements": [
       {
         "pattern": "an + Akkusativ"
@@ -16915,7 +16915,7 @@
       }
     ],
     "usage_note_ru": "jemandem böse sein — сердиться на кого-то (Dativ).",
-    "usage_note_en": "jemandem böse sein — to be angry with someone (dative).",
+    "usage_note_en": "jemandem böse sein — to be angry with someone (Dativ).",
     "complements": [
       {
         "pattern": "Dativ"
@@ -17197,8 +17197,8 @@
       "schlimmstes"
     ],
     "example_de": "Ist es schlimm, wenn ich etwas später komme?",
-    "example_ru": "Ничего страшного, если я приду чуть позже?",
-    "example_en": "Is it a problem if I come a bit later?",
+    "example_ru": "Будет плохо, если я приду чуть позже?",
+    "example_en": "Is it bad if I come a bit later?",
     "example_cloze": "Ist es {{c1::schlimm}}, wenn ich etwas später komme?",
     "example_usage": "Prädikativ",
     "additional_examples": [
@@ -17504,7 +17504,7 @@
       }
     ],
     "usage_note_ru": "neugierig auf + Akkusativ — любопытно узнать / увидеть что-то.",
-    "usage_note_en": "neugierig auf + accusative — curious to know / see something.",
+    "usage_note_en": "neugierig auf + Akkusativ — curious to know / see something.",
     "complements": [
       {
         "pattern": "auf + Akkusativ"
@@ -17969,7 +17969,7 @@
       "wütendestes"
     ],
     "example_de": "Der Chef ist wütend auf uns.",
-    "example_ru": "Начальник на нас в ярости.",
+    "example_ru": "Начальник на нас разъярён.",
     "example_en": "The boss is furious with us.",
     "example_cloze": "Der Chef ist {{c1::wütend}} auf uns.",
     "example_usage": "Prädikativ",
@@ -17983,7 +17983,7 @@
       }
     ],
     "usage_note_ru": "wütend auf + Akkusativ — в ярости на кого-то, очень зол на кого-то.",
-    "usage_note_en": "wütend auf + accusative — furious with someone.",
+    "usage_note_en": "wütend auf + Akkusativ — furious with someone.",
     "complements": [
       {
         "pattern": "auf + Akkusativ"
@@ -19341,7 +19341,7 @@
       }
     ],
     "usage_note_ru": "Разговорное; в значениях «скверный», «подлый» — неодобрительное. sich mies fühlen — плохо себя чувствовать.",
-    "usage_note_en": "Colloquial; in the senses “lousy” and “mean” — disapproving. sich mies fühlen — to feel rotten."
+    "usage_note_en": "Colloquial; in the senses “lousy” and “mean” — derogatory. sich mies fühlen — to feel rotten."
   },
   {
     "id": "adjective-adverb-456",
@@ -19873,7 +19873,7 @@
       }
     ],
     "usage_note_ru": "Неодобрительное. Также: feig. Не путать с die Feige — инжир.",
-    "usage_note_en": "Disapproving. Also: feig. Not to be confused with die Feige — fig."
+    "usage_note_en": "Derogatory. Also: feig. Not to be confused with die Feige — fig."
   },
   {
     "id": "adjective-adverb-471",
@@ -20459,7 +20459,7 @@
       "verächtliches"
     ],
     "example_de": "Auf seine lahme Ausrede reagierte sie nur mit einem verächtlichen Schnauben.",
-    "example_ru": "На его жалкую отговорку она лишь презрительно фыркнула.",
+    "example_ru": "На его жалкую отговорку она ответила лишь презрительным фырканьем.",
     "example_en": "She responded to his feeble excuse with nothing but a contemptuous snort.",
     "example_cloze": "Auf seine lahme Ausrede reagierte sie nur mit einem {{c1::verächtlichen}} Schnauben.",
     "example_usage": "Adjektiv",
@@ -20507,7 +20507,7 @@
       }
     ],
     "usage_note_ru": "Разговорное; в значении «чёртов» — также неодобрительное. Восклицание: Verflixt (noch mal)! — Чёрт возьми!",
-    "usage_note_en": "Colloquial; also disapproving in the sense “blasted”. As an exclamation: Verflixt (noch mal)! — Damn it!"
+    "usage_note_en": "Colloquial; also derogatory in the sense “blasted”. As an exclamation: Verflixt (noch mal)! — Damn it!"
   },
   {
     "id": "adjective-adverb-489",
@@ -20612,7 +20612,7 @@
       }
     ],
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "adjective-adverb-492",
@@ -20863,7 +20863,7 @@
     ],
     "example_de": "Ich finde es abartig, wie manche Leute ihre Hunde behandeln.",
     "example_ru": "По-моему, то, как некоторые люди обращаются со своими собаками, — просто ненормально.",
-    "example_en": "I think the way some people treat their dogs is just sick.",
+    "example_en": "I think the way some people treat their dogs is just perverse.",
     "example_cloze": "Ich finde es {{c1::abartig}}, wie manche Leute ihre Hunde behandeln.",
     "example_usage": "Adjektiv",
     "additional_examples": [
@@ -22457,7 +22457,7 @@
         "example_usage": "Zustand beim Handeln"
       }
     ],
-    "usage_note_ru": "О положении, отношениях, нервах: Die Lage ist angespannt. — Положение напряжённое. Наречие — напряжённо, внимательно: angespannt zuhören. От anspannen — напрягать (силы, мышцы). Не путать с gespannt — с интересом, в ожидании: gespannt zuhören — слушать затаив дыхание.",
+    "usage_note_ru": "О положении, отношениях, нервах: Die Lage ist angespannt. — Положение напряжённое. Наречие — напряжённо, сосредоточенно: angespannt zuhören. От anspannen — напрягать (силы, мышцы). Не путать с gespannt — с интересом, в ожидании: gespannt zuhören — слушать затаив дыхание.",
     "usage_note_en": "Of a situation, relations, nerves: Die Lage ist angespannt. — The situation is tense. As an adverb — intently: angespannt zuhören. From anspannen — to tense, to strain (muscles, forces). Do not confuse with gespannt — eagerly, in suspense: gespannt zuhören."
   }
 ]

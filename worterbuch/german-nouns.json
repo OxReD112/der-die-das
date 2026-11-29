@@ -776,7 +776,7 @@
     "plural_only": true,
     "plural_note_ru": "У слова нет формы единственного числа со значением «бабушка и дедушка»: употребляется только множественное число. По отдельности: die Großmutter и der Großvater.",
     "plural_note_en": "There is no singular form meaning “grandparents”; this noun is used only in the plural. Individually: die Großmutter and der Großvater.",
-    "translation_ru": "бабушка и дедушка; дедушка и бабушка",
+    "translation_ru": "бабушка и дедушка",
     "translation_en": "grandparents",
     "example_de": "Meine Großeltern leben in Österreich.",
     "example_cloze": "Meine {{c1::Großeltern}} leben in Österreich.",
@@ -800,7 +800,7 @@
     "word": "Hand",
     "article": "die",
     "plural": "Hände",
-    "translation_ru": "кисть руки; рука",
+    "translation_ru": "рука, кисть руки",
     "translation_en": "hand",
     "example_de": "Sie hält das Glas in der rechten Hand.",
     "example_cloze": "Sie hält das Glas in der rechten {{c1::Hand}}.",
@@ -1773,7 +1773,7 @@
     "article": "die",
     "plural": "Nachbarinnen",
     "translation_ru": "соседка",
-    "translation_en": "neighbour",
+    "translation_en": "neighbour (female)",
     "example_de": "Unsere Nachbarin hat einen Hund.",
     "example_cloze": "Unsere {{c1::Nachbarin}} hat einen Hund.",
     "example_ru": "У нашей соседки есть собака.",
@@ -2201,29 +2201,29 @@
     "complements": [
       {
         "pattern": "für + Akkusativ",
-        "note_ru": "причина, основание чего-либо: der Grund für die Verspätung",
+        "note_ru": "причина чего-либо: der Grund für die Verspätung",
         "note_en": "reason for something: der Grund für die Verspätung",
         "meaning_ru": "причина",
         "meaning_en": "reason"
       },
       {
         "pattern": "für + Akkusativ",
-        "note_ru": "причина, основание чего-либо: der Grund für die Verspätung",
-        "note_en": "reason for something: der Grund für die Verspätung",
+        "note_ru": "основание для чего-либо: der Grund für diese Entscheidung",
+        "note_en": "basis for something: der Grund für diese Entscheidung",
         "meaning_ru": "основание",
         "meaning_en": "basis"
       },
       {
         "pattern": "zu + Dativ",
-        "note_ru": "повод, основание для чего-либо: kein Grund zur Panik, Grund zur Annahme",
-        "note_en": "reason, grounds for something: kein Grund zur Panik, Grund zur Annahme",
+        "note_ru": "причина, повод для чего-либо: kein Grund zur Panik",
+        "note_en": "reason for something: kein Grund zur Panik",
         "meaning_ru": "причина",
         "meaning_en": "reason"
       },
       {
         "pattern": "zu + Dativ",
-        "note_ru": "повод, основание для чего-либо: kein Grund zur Panik, Grund zur Annahme",
-        "note_en": "reason, grounds for something: kein Grund zur Panik, Grund zur Annahme",
+        "note_ru": "основание для чего-либо: Es gibt Grund zur Annahme, dass …",
+        "note_en": "grounds for something: Es gibt Grund zur Annahme, dass …",
         "meaning_ru": "основание",
         "meaning_en": "basis"
       },
@@ -3741,8 +3741,8 @@
       },
       {
         "pattern": "bei + Dativ",
-        "note_ru": "жалоба кому-либо, в какую-либо инстанцию",
-        "note_en": "complaint to someone"
+        "note_ru": "жалоба кому-либо, в какую-либо инстанцию: eine Beschwerde bei der Hausverwaltung",
+        "note_en": "complaint to someone, to an authority: eine Beschwerde bei der Hausverwaltung"
       }
     ]
   },
@@ -4423,7 +4423,7 @@
     "example_de": "Am Sonntag machen wir einen Ausflug an den See.",
     "example_cloze": "Am Sonntag machen wir einen {{c1::Ausflug}} an den See.",
     "example_ru": "В воскресенье мы едем на прогулку к озеру.",
-    "example_en": "On Sunday we are going on a trip to the lake."
+    "example_en": "On Sunday we are going on an outing to the lake."
   },
   {
     "id": "noun-328",
@@ -5086,14 +5086,14 @@
     "word": "Post",
     "article": "die",
     "plural": "—",
-    "plural_note_ru": "Не путать с der Post, Plural: die Posts — публикация в соцсетях.",
-    "plural_note_en": "Not to be confused with der Post (plural die Posts), a social media post.",
     "translation_ru": "почта",
     "translation_en": "post; mail; post office",
     "example_de": "Ist heute Post für mich gekommen?",
     "example_cloze": "Ist heute {{c1::Post}} für mich gekommen?",
     "example_ru": "Мне сегодня пришла почта?",
-    "example_en": "Has any post come for me today?"
+    "example_en": "Has any post come for me today?",
+    "usage_note_ru": "Не путать с der Post, Plural: die Posts — публикация в соцсетях.",
+    "usage_note_en": "Not to be confused with der Post (plural die Posts), a social media post."
   },
   {
     "id": "noun-378",
@@ -7502,7 +7502,7 @@
     "translation_en": "hairdresser",
     "example_de": "Morgen gehe ich zum Friseur.",
     "example_cloze": "Morgen gehe ich zum {{c1::Friseur}}.",
-    "example_ru": "Завтра я иду в парикмахерскую.",
+    "example_ru": "Завтра я иду к парикмахеру.",
     "example_en": "I'm going to the hairdresser's tomorrow."
   },
   {
@@ -7824,8 +7824,8 @@
     "word": "Magen",
     "article": "der",
     "plural": "Mägen",
-    "plural_note_ru": "Встречается также форма Magen.",
-    "plural_note_en": "The form Magen is also used.",
+    "plural_note_ru": "Plural: die Mägen, реже die Magen.",
+    "plural_note_en": "Plural: die Mägen, less often die Magen.",
     "translation_ru": "желудок",
     "translation_en": "stomach",
     "example_de": "Mir ist schlecht, mein Magen tut weh.",
@@ -7910,7 +7910,7 @@
     "word": "Rock",
     "article": "der",
     "plural": "Röcke",
-    "translation_ru": "юбка, (устар.) сюртук, кафтан; рок (музыка)",
+    "translation_ru": "юбка, (устарев.) сюртук, кафтан; рок (музыка)",
     "translation_en": "skirt, (dated) coat, frock coat; rock (music)",
     "example_de": "Sie trägt heute einen langen Rock.",
     "example_cloze": "Sie trägt heute einen langen {{c1::Rock}}.",
@@ -9542,7 +9542,7 @@
     "example_de": "Den Zimmerschlüssel bekommen Sie an der Rezeption.",
     "example_cloze": "Den Zimmerschlüssel bekommen Sie an der {{c1::Rezeption}}.",
     "example_ru": "Ключ от номера вы получите на стойке регистрации.",
-    "example_en": "You’ll get the room key at reception.",
+    "example_en": "You’ll get the room key at the reception desk.",
     "id": "noun-716"
   },
   {
@@ -9667,10 +9667,10 @@
     "plural": "Homepages",
     "translation_ru": "главная страница сайта; сайт",
     "translation_en": "homepage; website",
-    "example_de": "Die Öffnungszeiten finden Sie auf unserer Homepage.",
-    "example_cloze": "Die Öffnungszeiten finden Sie auf unserer {{c1::Homepage}}.",
-    "example_ru": "Часы работы вы найдёте на нашем сайте.",
-    "example_en": "You can find the opening hours on our homepage.",
+    "example_de": "Auf der Homepage des Museums gibt es einen Link zum Ticketshop.",
+    "example_cloze": "Auf der {{c1::Homepage}} des Museums gibt es einen Link zum Ticketshop.",
+    "example_ru": "На главной странице сайта музея есть ссылка на продажу билетов.",
+    "example_en": "There is a link to the ticket shop on the museum's homepage.",
     "id": "noun-726"
   },
   {
@@ -10009,8 +10009,8 @@
     "translation_en": "walk round, walk-through; tour",
     "example_de": "Nach dem Mittagessen machen wir einen Rundgang durch die Altstadt.",
     "example_cloze": "Nach dem Mittagessen machen wir einen {{c1::Rundgang}} durch die Altstadt.",
-    "example_ru": "После обеда мы пройдёмся по старому городу.",
-    "example_en": "After lunch we’ll take a walk around the old town.",
+    "example_ru": "После обеда у нас прогулка по старому городу.",
+    "example_en": "After lunch we’ll take a tour of the old town.",
     "id": "noun-754"
   },
   {
@@ -10668,8 +10668,8 @@
     "example_cloze": "Welche {{c1::Art}} von Musik hörst du gern?",
     "example_ru": "Какую музыку ты любишь слушать?",
     "example_en": "What kind of music do you like?",
-    "plural_note_ru": "В значении «характер, натура» (Das ist nicht seine Art) употребляется без множественного числа.",
-    "plural_note_en": "In the sense of nature, character (Das ist nicht seine Art), it is used without a plural."
+    "plural_note_ru": "В значении «манера (поведения)» (Das ist nicht seine Art) употребляется без множественного числа.",
+    "plural_note_en": "In the sense of manner, way of behaving (Das ist nicht seine Art), it is used without a plural."
   },
   {
     "id": "noun-809",
@@ -10820,8 +10820,8 @@
     "example_cloze": "Diesen {{c1::Ausdruck}} kenne ich nicht. Was bedeutet er?",
     "example_ru": "Я не знаю этого выражения. Что оно значит?",
     "example_en": "I don’t know this expression. What does it mean?",
-    "plural_note_ru": "В значении «манера выражаться, стиль» употребляется без множественного числа. Ausdrucke — распечатки (другое слово: der Ausdruck «распечатка»).",
-    "plural_note_en": "In the sense of style, way of expressing oneself, it is used without a plural. Ausdrucke means printouts (a different word: der Ausdruck ‘printout’)."
+    "plural_note_ru": "Ausdrucke — распечатки (другое слово: der Ausdruck «распечатка»).",
+    "plural_note_en": "Ausdrucke means printouts (a different word: der Ausdruck ‘printout’)."
   },
   {
     "id": "noun-818",
@@ -11073,8 +11073,8 @@
     "example_cloze": "Der {{c1::Bau}} der neuen Schule dauert zwei Jahre.",
     "example_ru": "Строительство новой школы займёт два года.",
     "example_en": "Building the new school will take two years.",
-    "plural_note_ru": "В значениях «строительство» и «стройка» — без множественного числа; Bauten — здания. Форма Baue — у значения «нора (животного)».",
-    "plural_note_en": "In the senses construction and building site, it has no plural; Bauten means buildings. The form Baue belongs to the sense ‘(animal) burrow’."
+    "plural_note_ru": "В значениях «строительство» и «стройка» — без множественного числа; Bauten — здания.",
+    "plural_note_en": "In the senses construction and building site, it has no plural; Bauten means buildings."
   },
   {
     "id": "noun-836",
@@ -11266,7 +11266,7 @@
     "word": "Beschäftigung",
     "article": "die",
     "plural": "Beschäftigungen",
-    "translation_ru": "занятие; работа; занятость; занятие (чем-либо)",
+    "translation_ru": "занятие; работа; занятость; изучение, рассмотрение (чего-либо)",
     "translation_en": "activity, occupation; job, work; employment; engagement (with something)",
     "example_de": "Lesen ist meine liebste Beschäftigung am Wochenende.",
     "example_cloze": "Lesen ist meine liebste {{c1::Beschäftigung}} am Wochenende.",
@@ -11279,7 +11279,7 @@
         "pattern": "mit + Dativ",
         "source": "Duden (Beschäftigung 2): das Sichbeschäftigen (2a) — Beschäftigung mit Fragen der Politik",
         "source_kind": "duden",
-        "meaning_ru": "занятие (чем-либо)",
+        "meaning_ru": "изучение, рассмотрение (чего-либо)",
         "meaning_en": "engagement (with something)",
         "note_ru": "занятие чем-либо: die Beschäftigung mit Kunst",
         "note_en": "engagement with something: die Beschäftigung mit Kunst"
@@ -11380,9 +11380,7 @@
     "example_de": "Der Arzt sagt, ich brauche mehr Bewegung.",
     "example_cloze": "Der Arzt sagt, ich brauche mehr {{c1::Bewegung}}.",
     "example_ru": "Врач говорит, что мне нужно больше двигаться.",
-    "example_en": "The doctor says I need more exercise.",
-    "plural_note_ru": "В значении «волнение, чувство» обычно без множественного числа.",
-    "plural_note_en": "In the sense of emotion, inner stirring, it is usually used without a plural."
+    "example_en": "The doctor says I need more exercise."
   },
   {
     "id": "noun-858",
@@ -11632,7 +11630,7 @@
     "translation_en": "breast; chest",
     "example_de": "Seit gestern habe ich Schmerzen in der Brust.",
     "example_cloze": "Seit gestern habe ich Schmerzen in der {{c1::Brust}}.",
-    "example_ru": "Со вчерашнего дня у меня боли в груди.",
+    "example_ru": "Со вчерашнего дня у меня боли в грудной клетке.",
     "example_en": "I’ve had chest pain since yesterday.",
     "plural_note_ru": "В значении «грудная клетка» употребляется без множественного числа; Brüste — женская грудь.",
     "plural_note_en": "In the sense of chest, it is used without a plural; Brüste means (female) breasts."
@@ -11797,7 +11795,7 @@
     "example_de": "Die Bürger der Stadt können online ihre Meinung sagen.",
     "example_cloze": "Die {{c1::Bürger}} der Stadt können online ihre Meinung sagen.",
     "example_ru": "Жители города могут высказать своё мнение онлайн.",
-    "example_en": "The citizens of the town can give their opinion online."
+    "example_en": "The residents of the town can give their opinion online."
   },
   {
     "id": "noun-891",
@@ -12116,8 +12114,8 @@
     "word": "Doktorin",
     "article": "die",
     "plural": "Doktorinnen",
-    "translation_ru": "женщина с докторской степенью (≈ кандидат наук, PhD); врач (разг.)",
-    "translation_en": "doctor (female, academic title); doctor (colloquial)",
+    "translation_ru": "женщина с докторской степенью (≈ кандидат наук, PhD); врач (женщина, разг.)",
+    "translation_en": "doctor (female, academic title); doctor (female, colloquial)",
     "example_de": "Sie ist Doktorin der Chemie.",
     "example_cloze": "Sie ist {{c1::Doktorin}} der Chemie.",
     "example_ru": "У неё докторская степень по химии.",
@@ -12471,7 +12469,7 @@
     "article": "die",
     "plural": "Betreuerinnen",
     "translation_ru": "куратор, вожатая, воспитательница; опекунша",
-    "translation_en": "supervisor, carer (female); (legal) guardian",
+    "translation_en": "supervisor, carer (female); (legal) guardian (female)",
     "example_de": "Die Betreuerin bringt die Kinder um fünf zurück.",
     "example_cloze": "Die {{c1::Betreuerin}} bringt die Kinder um fünf zurück.",
     "example_ru": "Вожатая привезёт детей обратно в пять.",
@@ -13034,8 +13032,8 @@
     "example_cloze": "Vor der Prüfung steht sie unter großem {{c1::Druck}}.",
     "example_ru": "Перед экзаменом она находится под сильным давлением.",
     "example_en": "She is under a lot of pressure before the exam.",
-    "plural_note_ru": "В значениях «нажатие» и «давление, принуждение» — без множественного числа; Drücke (реже Drucke) — в физике. Der Druck «печать» — другое слово (Plural Drucke).",
-    "plural_note_en": "In the senses press and pressure, coercion, it has no plural; Drücke (less often Drucke) is used in physics. Der Druck ‘print’ is a different word (plural Drucke).",
+    "plural_note_ru": "В значениях «нажатие» и «давление (на кого-либо)» — без множественного числа; Drücke (реже Drucke) — в физике. Der Druck «печать» — другое слово (Plural Drucke).",
+    "plural_note_en": "In the senses press and pressure (on someone), it has no plural; Drücke (less often Drucke) is used in physics. Der Druck ‘print’ is a different word (plural Drucke).",
     "complements": [
       {
         "pattern": "auf + Akkusativ",
@@ -13364,8 +13362,8 @@
     "example_cloze": "Nach der Trauung gibt es einen kleinen {{c1::Empfang}} im Hotel.",
     "example_ru": "После свадебной церемонии в отеле будет небольшой приём.",
     "example_en": "After the wedding ceremony there will be a small reception at the hotel.",
-    "plural_note_ru": "В значениях «получение» и «приём сигнала» — без множественного числа; Empfänge — торжественные приёмы.",
-    "plural_note_en": "In the senses receipt and (signal) reception, it has no plural; Empfänge means receptions (events)."
+    "plural_note_ru": "В значении «приём сигнала, связь» — без множественного числа; Empfänge — торжественные приёмы.",
+    "plural_note_en": "In the sense of (signal) reception, it has no plural; Empfänge means receptions (events)."
   },
   {
     "id": "noun-1009",
@@ -14854,8 +14852,8 @@
     "example_cloze": "Im Dorf ist die {{c1::Gemeinschaft}} sehr wichtig.",
     "example_ru": "В деревне очень важно чувство общности.",
     "example_en": "Community is very important in the village.",
-    "plural_note_ru": "В значении «совместная жизнь, единство» — без множественного числа.",
-    "plural_note_en": "In the sense of togetherness, it has no plural."
+    "plural_note_ru": "В значении «общность, единство» — без множественного числа.",
+    "plural_note_en": "In the sense of togetherness, unity, it has no plural."
   },
   {
     "id": "noun-1117",
@@ -15483,7 +15481,7 @@
     "example_ru": "У меня очень быстро бьётся сердце.",
     "example_en": "My heart is beating really fast.",
     "usage_note_ru": "Особое склонение: des Herzens, dem Herzen, Akkusativ das Herz.",
-    "usage_note_en": "Irregular declension: des Herzens, dem Herzen, accusative das Herz."
+    "usage_note_en": "Irregular declension: des Herzens, dem Herzen, Akkusativ das Herz."
   },
   {
     "id": "noun-1164",
@@ -15617,8 +15615,8 @@
     "example_cloze": "Mein Opa hat einen tollen {{c1::Humor}}.",
     "example_ru": "У моего дедушки отличное чувство юмора.",
     "example_en": "My grandpa has a great sense of humour.",
-    "plural_note_ru": "В значениях «чувство юмора» и «хорошее настроение» — без множественного числа.",
-    "plural_note_en": "In the senses sense of humour and good mood, it has no plural."
+    "plural_note_ru": "Обычно без множественного числа.",
+    "plural_note_en": "Usually no plural."
   },
   {
     "id": "noun-1173",
@@ -17315,7 +17313,7 @@
     "article": "das",
     "plural": "Lexika, Lexiken",
     "translation_ru": "энциклопедия; словарь (устар.)",
-    "translation_en": "encyclopedia; dictionary (dated)",
+    "translation_en": "encyclopedia; dictionary (archaic)",
     "example_de": "Früher hat man im Lexikon nachgeschlagen, heute sucht man im Internet.",
     "example_cloze": "Früher hat man im {{c1::Lexikon}} nachgeschlagen, heute sucht man im Internet.",
     "example_ru": "Раньше заглядывали в энциклопедию, сегодня ищут в интернете.",
@@ -18850,8 +18848,8 @@
     "word": "Personenstand",
     "article": "der",
     "plural": "—",
-    "translation_ru": "семейное положение (офиц.)",
-    "translation_en": "marital status (official)",
+    "translation_ru": "семейное положение (юр.)",
+    "translation_en": "marital status (law)",
     "example_de": "Im Formular wird nach Namen, Adresse und Personenstand gefragt.",
     "example_cloze": "Im Formular wird nach Namen, Adresse und {{c1::Personenstand}} gefragt.",
     "example_ru": "В анкете спрашивают имя, адрес и семейное положение.",
@@ -18919,7 +18917,7 @@
     "example_de": "Der Pfleger hilft dem alten Mann beim Aufstehen.",
     "example_cloze": "Der {{c1::Pfleger}} hilft dem alten Mann beim Aufstehen.",
     "example_ru": "Санитар помогает пожилому мужчине встать.",
-    "example_en": "The carer helps the old man to get up."
+    "example_en": "The nurse helps the old man to get up."
   },
   {
     "id": "noun-1428",
@@ -19882,7 +19880,7 @@
     "word": "Rufnummer",
     "article": "die",
     "plural": "Rufnummern",
-    "translation_ru": "номер телефона (офиц.)",
+    "translation_ru": "номер телефона",
     "translation_en": "telephone number",
     "example_de": "Bitte geben Sie Ihre Rufnummer an.",
     "example_cloze": "Bitte geben Sie Ihre {{c1::Rufnummer}} an.",
@@ -20660,7 +20658,7 @@
     "word": "Sitz",
     "article": "der",
     "plural": "Sitze",
-    "translation_ru": "сиденье; место; местонахождение, штаб-квартира",
+    "translation_ru": "сиденье; место (в парламенте, правлении); местонахождение, штаб-квартира",
     "translation_en": "seat; seat (in parliament, on a board); location, headquarters",
     "example_de": "Der Sitz im Auto lässt sich nach hinten schieben.",
     "example_cloze": "Der {{c1::Sitz}} im Auto lässt sich nach hinten schieben.",
@@ -20858,7 +20856,7 @@
     "word": "Spezialistin",
     "article": "die",
     "plural": "Spezialistinnen",
-    "translation_ru": "специалистка; врач-специалист",
+    "translation_ru": "специалистка; врач-специалист (женщина)",
     "translation_en": "specialist (female)",
     "example_de": "Die Spezialistin erklärt uns den technischen Fehler.",
     "example_cloze": "Die {{c1::Spezialistin}} erklärt uns den technischen Fehler.",
@@ -22189,7 +22187,8 @@
     "plural_note_en": "Tücher refers to individual scarves or cloths. Woollen cloth uses Tuche.",
     "see_also": [
       {
-        "id": "noun-1671"
+        "id": "noun-1671",
+        "text": "Tuche"
       }
     ]
   },
@@ -22208,7 +22207,8 @@
     "plural_note_en": "Tuche refers to types of woollen cloth. Scarves and individual cloths use Tücher.",
     "see_also": [
       {
-        "id": "noun-1670"
+        "id": "noun-1670",
+        "text": "Tücher"
       }
     ]
   },
@@ -22230,7 +22230,7 @@
     "article": "der",
     "plural": "Typen",
     "translation_ru": "тип, вид; парень (разг.)",
-    "translation_en": "type; guy (informal)",
+    "translation_en": "type; guy (colloquial)",
     "example_de": "Dieser Typ von Fahrrad eignet sich für lange Touren.",
     "example_cloze": "Dieser {{c1::Typ}} von Fahrrad eignet sich für lange Touren.",
     "example_ru": "Этот тип велосипеда подходит для длительных поездок.",
@@ -22829,8 +22829,10 @@
     "complements": [
       {
         "pattern": "mit + Dativ",
-        "note_ru": "сравнение с чем-либо: ein Vergleich mit dem Vorjahr; мировое соглашение с кем-либо: ein Vergleich mit den Gläubigern",
-        "note_en": "comparison with something: ein Vergleich mit dem Vorjahr; settlement with someone: ein Vergleich mit den Gläubigern"
+        "note_ru": "сравнение с чем-либо: ein Vergleich mit dem Vorjahr",
+        "note_en": "comparison with something: ein Vergleich mit dem Vorjahr",
+        "meaning_ru": "сравнение",
+        "meaning_en": "comparison"
       },
       {
         "pattern": "zwischen + Dativ",
@@ -22838,6 +22840,13 @@
         "note_en": "comparison between: ein Vergleich zwischen den beiden Ländern",
         "meaning_ru": "сравнение",
         "meaning_en": "comparison"
+      },
+      {
+        "pattern": "mit + Dativ",
+        "note_ru": "мировое соглашение с кем-либо: ein Vergleich mit den Gläubigern",
+        "note_en": "settlement with someone: ein Vergleich mit den Gläubigern",
+        "meaning_ru": "мировое соглашение",
+        "meaning_en": "settlement"
       }
     ]
   },
@@ -22897,29 +22906,29 @@
     "complements": [
       {
         "pattern": "zu + Dativ",
-        "note_ru": "отношение к чему-либо: ein entspanntes Verhältnis zum Geld; отношения с кем-либо: sein Verhältnis zum Chef",
-        "note_en": "attitude to something: ein entspanntes Verhältnis zum Geld; relationship with someone: sein Verhältnis zum Chef",
+        "note_ru": "соотношение чего-либо с чем-либо: das Verhältnis von Arbeit zu Freizeit",
+        "note_en": "ratio of something to something: das Verhältnis von Arbeit zu Freizeit",
         "meaning_ru": "отношение, соотношение",
         "meaning_en": "ratio"
       },
       {
         "pattern": "zu + Dativ",
-        "note_ru": "отношение к чему-либо: ein entspanntes Verhältnis zum Geld; отношения с кем-либо: sein Verhältnis zum Chef",
-        "note_en": "attitude to something: ein entspanntes Verhältnis zum Geld; relationship with someone: sein Verhältnis zum Chef",
+        "note_ru": "отношения с кем-либо, отношение к чему-либо: sein Verhältnis zum Chef; ein entspanntes Verhältnis zum Geld",
+        "note_en": "relationship with someone, attitude to something: sein Verhältnis zum Chef; ein entspanntes Verhältnis zum Geld",
         "meaning_ru": "отношения",
         "meaning_en": "relationship"
       },
       {
         "pattern": "zwischen + Dativ",
-        "note_ru": "соотношение между чем-либо: das Verhältnis zwischen Preis und Leistung; отношения между кем-либо: das Verhältnis zwischen den Brüdern",
-        "note_en": "ratio between: das Verhältnis zwischen Preis und Leistung; relationship between: das Verhältnis zwischen den Brüdern",
+        "note_ru": "соотношение между чем-либо: das Verhältnis zwischen Preis und Leistung",
+        "note_en": "ratio between: das Verhältnis zwischen Preis und Leistung",
         "meaning_ru": "отношение, соотношение",
         "meaning_en": "ratio"
       },
       {
         "pattern": "zwischen + Dativ",
-        "note_ru": "соотношение между чем-либо: das Verhältnis zwischen Preis und Leistung; отношения между кем-либо: das Verhältnis zwischen den Brüdern",
-        "note_en": "ratio between: das Verhältnis zwischen Preis und Leistung; relationship between: das Verhältnis zwischen den Brüdern",
+        "note_ru": "отношения между кем-либо: das Verhältnis zwischen den Brüdern",
+        "note_en": "relationship between: das Verhältnis zwischen den Brüdern",
         "meaning_ru": "отношения",
         "meaning_en": "relationship"
       }
@@ -23521,8 +23530,8 @@
     "example_cloze": "Diese {{c1::Werbung}} für Schuhe läuft oft im Fernsehen.",
     "example_ru": "Эту рекламу обуви часто показывают по телевизору.",
     "example_en": "This advertising for shoes is often shown on television.",
-    "plural_note_ru": "Реклама и рекламный отдел — без Plural. Duden также даёт Werbungen для других значений слова, например ухаживания (высокий стиль).",
-    "plural_note_en": "Advertising and an advertising department have no plural. Duden also gives Werbungen for other senses, such as courtship (formal)."
+    "plural_note_ru": "Реклама и рекламный отдел — без Plural. Duden также даёт Werbungen для других значений слова, например ухаживания (высок.).",
+    "plural_note_en": "Advertising and an advertising department have no plural. Duden also gives Werbungen for other senses, such as courtship (elevated)."
   },
   {
     "id": "noun-1758",
@@ -23958,7 +23967,7 @@
     "example_ru": "Пожалуйста, убери эти вещи со стола.",
     "example_en": "Please clear the stuff off the table.",
     "usage_note_ru": "В значениях «вещи, барахло» и «чепуха» — разговорное слово, часто с неодобрением.",
-    "usage_note_en": "Stuff and nonsense are informal senses, often disapproving.",
+    "usage_note_en": "Stuff and nonsense are informal senses, often derogatory.",
     "plural_note_ru": "В значениях «вещи, барахло» и «чепуха» Plural нет. Zeuge дан Duden для других, устаревших или специальных значений, например тканей или снаряжения. Это не Plural от Zeuge «свидетель».",
     "plural_note_en": "Stuff and nonsense have no plural. Duden gives Zeuge for other dated or technical senses, such as fabrics or equipment. This is not the plural of Zeuge meaning witness."
   },
@@ -24042,15 +24051,15 @@
     "complements": [
       {
         "pattern": "zu + Dativ",
-        "note_ru": "вход, проход куда-либо: der Zugang zum Garten; доступ к чему-либо: Zugang zum Internet",
-        "note_en": "way in, entrance to something: der Zugang zum Garten; access to something: Zugang zum Internet",
+        "note_ru": "вход, проход куда-либо: der Zugang zum Garten",
+        "note_en": "way in, entrance to something: der Zugang zum Garten",
         "meaning_ru": "вход, проход",
         "meaning_en": "entrance"
       },
       {
         "pattern": "zu + Dativ",
-        "note_ru": "вход, проход куда-либо: der Zugang zum Garten; доступ к чему-либо: Zugang zum Internet",
-        "note_en": "way in, entrance to something: der Zugang zum Garten; access to something: Zugang zum Internet",
+        "note_ru": "доступ к чему-либо: Zugang zum Internet",
+        "note_en": "access to something: Zugang zum Internet",
         "meaning_ru": "доступ",
         "meaning_en": "access"
       }
@@ -24727,7 +24736,7 @@
     "example_ru": "Десять процентов участников приезжают на велосипеде.",
     "example_en": "Ten percent of the participants come by bicycle.",
     "plural_note_ru": "После числа форма не меняется: zehn Prozent. Prozente без числа может означать долю прибыли или скидку (разг.).",
-    "plural_note_en": "After a number the form is unchanged: zehn Prozent. Prozente without a number can mean a profit share or a discount (informal)."
+    "plural_note_en": "After a number the form is unchanged: zehn Prozent. Prozente without a number can mean a profit share or a discount (colloquial)."
   },
   {
     "id": "noun-1844",
@@ -26649,7 +26658,7 @@
     "article": "die",
     "plural": "Vorsorgen",
     "translation_ru": "предупредительные меры; забота о будущем, профилактика",
-    "translation_en": "precautionary provision; preventive care",
+    "translation_en": "precautionary provision; provision for the future, prevention (in medicine — preventive care)",
     "example_de": "Sie spart jeden Monat Geld zur Vorsorge für das Alter.",
     "example_cloze": "Sie spart jeden Monat Geld zur {{c1::Vorsorge}} für das Alter.",
     "example_ru": "Она каждый месяц откладывает деньги, чтобы обеспечить себя в старости.",
@@ -26680,8 +26689,8 @@
     "example_cloze": "Der Arzt spricht mit ihm über sein {{c1::Übergewicht}}.",
     "example_ru": "Врач обсуждает с ним его избыточный вес.",
     "example_en": "The doctor talks to him about his excess body weight.",
-    "plural_note_ru": "Избыточный вес человека и господство — без Plural. Übergewichte — редкая форма для превышения веса отправлений или преобладания по значению.",
-    "plural_note_en": "Excess body weight and dominance have no plural. Übergewichte is rare for excess shipment weights or greater importance."
+    "plural_note_ru": "Избыточный вес и преобладание — без мн. ч.; Übergewichte — редко, о превышении веса отправлений.",
+    "plural_note_en": "Excess body weight and predominance have no plural; Übergewichte is rare, for excess shipment weights."
   },
   {
     "id": "noun-1991",
@@ -27880,15 +27889,15 @@
     "complements": [
       {
         "pattern": "gegenüber + Dativ",
-        "note_ru": "терпимость к кому-либо, чему-либо: Toleranz gegenüber Andersdenkenden; переносимость чего-либо: die Toleranz gegenüber Alkohol",
-        "note_en": "tolerance of someone, something: Toleranz gegenüber Andersdenkenden; tolerance to something: die Toleranz gegenüber Alkohol",
+        "note_ru": "терпимость к кому-либо, чему-либо: Toleranz gegenüber Andersdenkenden",
+        "note_en": "tolerance of someone, something: Toleranz gegenüber Andersdenkenden",
         "meaning_ru": "терпимость",
         "meaning_en": "tolerance"
       },
       {
         "pattern": "gegenüber + Dativ",
-        "note_ru": "терпимость к кому-либо, чему-либо: Toleranz gegenüber Andersdenkenden; переносимость чего-либо: die Toleranz gegenüber Alkohol",
-        "note_en": "tolerance of someone, something: Toleranz gegenüber Andersdenkenden; tolerance to something: die Toleranz gegenüber Alkohol",
+        "note_ru": "переносимость чего-либо: die Toleranz gegenüber Alkohol",
+        "note_en": "tolerance to something: die Toleranz gegenüber Alkohol",
         "meaning_ru": "переносимость внешних воздействий",
         "meaning_en": "resistance to external influences"
       }
@@ -28702,19 +28711,19 @@
     "example_ru": "Его вера в будущее придаёт ему силы.",
     "example_en": "His belief in the future gives him strength.",
     "declension_note_ru": "Также Glaube(n); Genitiv: des Glaubens.",
-    "declension_note_en": "Also Glaube(n); genitive des Glaubens.",
+    "declension_note_en": "Also Glaube(n); Genitiv des Glaubens.",
     "complements": [
       {
         "pattern": "an + Akkusativ",
-        "note_ru": "вера в кого-либо, что-либо",
-        "note_en": "belief in someone, something",
+        "note_ru": "вера в кого-либо, что-либо: der Glaube an das Gute",
+        "note_en": "belief in someone, something: der Glaube an das Gute",
         "meaning_ru": "убеждённость, вера",
         "meaning_en": "belief"
       },
       {
         "pattern": "an + Akkusativ",
-        "note_ru": "вера в кого-либо, что-либо",
-        "note_en": "belief in someone, something",
+        "note_ru": "вера в Бога: der Glaube an Gott",
+        "note_en": "faith in God: der Glaube an Gott",
         "meaning_ru": "религиозная вера",
         "meaning_en": "religious faith"
       }
@@ -29828,7 +29837,7 @@
     "plural_note_ru": "Преступность в целом — без Plural. Verbrechen во множественном числе — отдельные преступления.",
     "plural_note_en": "Criminality as a whole has no plural. Plural Verbrechen refers to individual crimes.",
     "usage_note_ru": "Значение «недопустимый, возмутительный поступок» — неодобрительное.",
-    "usage_note_en": "The sense of an unacceptable or outrageous act is disapproving."
+    "usage_note_en": "The sense of an unacceptable or outrageous act is derogatory."
   },
   {
     "id": "noun-2218",
@@ -30646,7 +30655,7 @@
     "article": "die",
     "plural": "Bestimmungen",
     "translation_ru": "предписание, правило; определение, установление; назначение; предназначение; определение, установление характеристик; уточняющий член предложения, например обстоятельство; место назначения (устар.)",
-    "translation_en": "regulation, rule; determination, fixing; intended purpose; destiny; determination, identification; modifying element in a sentence, such as an adverbial; destination (obsolete)",
+    "translation_en": "regulation, rule; determination, fixing; intended purpose; destiny; determination, identification; modifying element in a sentence, such as an adverbial; destination (archaic)",
     "example_de": "Die neue Bestimmung gilt ab Montag.",
     "example_cloze": "Die neue {{c1::Bestimmung}} gilt ab Montag.",
     "example_ru": "Новое правило действует с понедельника.",
@@ -30654,7 +30663,7 @@
     "plural_note_ru": "Установление, назначение и предназначение — без Plural. Bestimmungen — правила, отдельные определения или уточняющие члены предложения.",
     "plural_note_en": "Fixing, intended purpose and destiny have no plural. Bestimmungen refers to regulations, individual determinations or modifying elements in a sentence.",
     "usage_note_ru": "Место назначения — устаревшее значение. Уточняющий член предложения — лингвистика.",
-    "usage_note_en": "Destination is an obsolete sense. Modifying element in a sentence is a linguistic sense."
+    "usage_note_en": "Destination is an archaic sense. Modifying element in a sentence is a linguistic sense."
   },
   {
     "id": "noun-2280",
@@ -32367,8 +32376,8 @@
     "example_cloze": "Unser {{c1::Stand}} befindet sich am Eingang der Messehalle.",
     "example_ru": "Наш стенд находится у входа в выставочный зал.",
     "example_en": "Our stand is at the entrance to the exhibition hall.",
-    "plural_note_ru": "Положение стоя, неподвижность, уровень развития и состояние — без Plural. Для места стояния Plural редок. Stände — торговые и выставочные стенды, стойла или сословия.",
-    "plural_note_en": "Standing position, being stationary, level of development and state have no plural. The plural for a standing place is rare. Stände refers to trade or exhibition stands, animal stalls or social estates."
+    "plural_note_ru": "Положение стоя, неподвижность и состояние — без Plural. Для места стояния Plural редок. Stände — торговые и выставочные стенды, стойла или сословия.",
+    "plural_note_en": "Standing position, being stationary and state have no plural. The plural for a standing place is rare. Stände refers to trade or exhibition stands, animal stalls or social estates."
   },
   {
     "id": "noun-2416",
@@ -33709,7 +33718,7 @@
     "example_ru": "Когда он встаёт, он ощущает головокружение.",
     "example_en": "He feels dizzy when he stands up.",
     "usage_note_ru": "Значение обмана — разговорное и неодобрительное.",
-    "usage_note_en": "The deception sense is informal and disapproving."
+    "usage_note_en": "The deception sense is informal and derogatory."
   },
   {
     "id": "noun-2520",
@@ -33946,7 +33955,7 @@
     "word": "Agent",
     "article": "der",
     "plural": "Agenten",
-    "translation_ru": "агент; шпион; импресарио; торговый посредник (устаревающее)",
+    "translation_ru": "агент; шпион; импресарио; торговый посредник (устарев.)",
     "translation_en": "agent; spy; talent agent; commercial agent (dated)",
     "example_cloze": "Im Film entdeckt der {{c1::Agent}} eine geheime Tür hinter dem Regal.",
     "example_ru": "В фильме агент обнаруживает тайную дверь за стеллажом.",
@@ -33960,11 +33969,11 @@
     "word": "Agentin",
     "article": "die",
     "plural": "Agentinnen",
-    "translation_ru": "агент; шпионка; импресарио; торговая посредница (устаревающее)",
+    "translation_ru": "агент (женщина); шпионка; импресарио (женщина); торговая посредница (устарев.)",
     "translation_en": "agent (female); spy (female); talent agent (female); commercial agent (female, dated)",
     "example_cloze": "Die {{c1::Agentin}} versteckt die Unterlagen in ihrem Koffer.",
-    "example_ru": "Агент прячет документы в своём чемодане.",
-    "example_en": "The female agent hides the documents in her suitcase.",
+    "example_ru": "Шпионка прячет документы в своём чемодане.",
+    "example_en": "The spy hides the documents in her suitcase.",
     "example_de": "Die Agentin versteckt die Unterlagen in ihrem Koffer."
   },
   {
@@ -34078,7 +34087,7 @@
     "word": "Anführerin",
     "article": "die",
     "plural": "Anführerinnen",
-    "translation_ru": "предводительница; главарь, заводила",
+    "translation_ru": "предводительница; главарь, заводила (женщина)",
     "translation_en": "leader (female); ringleader (female)",
     "example_cloze": "Die {{c1::Anführerin}} erklärte der Gruppe den nächsten Schritt.",
     "example_ru": "Предводительница объяснила группе следующий шаг.",
@@ -34172,8 +34181,10 @@
     "complements": [
       {
         "pattern": "für + Akkusativ",
-        "note_ru": "признак чего-либо",
-        "note_en": "sign of something"
+        "note_ru": "признак чего-либо: ein Anzeichen für eine Erkältung",
+        "note_en": "sign of something: ein Anzeichen für eine Erkältung",
+        "meaning_ru": "признак",
+        "meaning_en": "sign"
       }
     ]
   },
@@ -34316,7 +34327,7 @@
     "example_en": "The gang was caught by the police after several burglaries.",
     "example_de": "Die Bande wurde nach mehreren Einbrüchen von der Polizei gefasst.",
     "usage_note_ru": "В значении «компания людей» часто шутливо или неодобрительно.",
-    "usage_note_en": "The sense of a bunch of people is often humorous or disapproving."
+    "usage_note_en": "The sense of a bunch of people is often humorous or derogatory."
   },
   {
     "id": "noun-2565",
@@ -34356,8 +34367,10 @@
     "complements": [
       {
         "pattern": "nach + Dativ",
-        "note_ru": "потребность в чём-либо",
-        "note_en": "need for something"
+        "note_ru": "потребность в чём-либо: das Bedürfnis nach Ruhe",
+        "note_en": "need for something: das Bedürfnis nach Ruhe",
+        "meaning_ru": "потребность",
+        "meaning_en": "need"
       },
       {
         "pattern": "zu + Infinitiv",
@@ -34401,7 +34414,9 @@
         "source": "Duden: «begeistern: … Begeisterung für etwas erwecken»",
         "source_kind": "duden",
         "note_ru": "увлечение чем-либо, воодушевление: seine Begeisterung für Fußball",
-        "note_en": "enthusiasm for something: seine Begeisterung für Fußball"
+        "note_en": "enthusiasm for something: seine Begeisterung für Fußball",
+        "meaning_ru": "восторг",
+        "meaning_en": "enthusiasm"
       }
     ]
   },
@@ -34533,7 +34548,7 @@
     "word": "Beraterin",
     "article": "die",
     "plural": "Beraterinnen",
-    "translation_ru": "консультант; советница",
+    "translation_ru": "консультант (женщина); советница",
     "translation_en": "consultant (female); adviser (female)",
     "example_cloze": "Die {{c1::Beraterin}} hilft ihm bei der Suche nach einer passenden Ausbildung.",
     "example_ru": "Консультант помогает ему найти подходящую программу профессионального обучения.",
@@ -34698,7 +34713,7 @@
     "translation_en": "boulder; block of solid material; power station unit",
     "example_cloze": "Ein schwerer {{c1::Block}} aus Granit versperrte den schmalen Weg.",
     "example_ru": "Тяжёлая гранитная глыба перегородила узкую тропу.",
-    "example_en": "A heavy block of granite blocked the narrow path.",
+    "example_en": "A heavy granite boulder blocked the narrow path.",
     "example_de": "Ein schwerer Block aus Granit versperrte den schmalen Weg."
   },
   {
@@ -34784,7 +34799,7 @@
     "word": "Bossin",
     "article": "die",
     "plural": "Bossinnen",
-    "translation_ru": "начальница; шеф; предводительница",
+    "translation_ru": "начальница; шеф (женщина); предводительница",
     "translation_en": "boss (female); chief (female); ringleader (female)",
     "example_cloze": "Die {{c1::Bossin}} fragt das Team nach seinen Vorschlägen.",
     "example_ru": "Начальница спрашивает команду о её предложениях.",
@@ -34824,7 +34839,7 @@
     "word": "Buchhalterin",
     "article": "die",
     "plural": "Buchhalterinnen",
-    "translation_ru": "бухгалтер",
+    "translation_ru": "бухгалтер (женщина)",
     "translation_en": "accountant (female); bookkeeper (female)",
     "example_cloze": "Die {{c1::Buchhalterin}} erklärt dem neuen Kollegen das Abrechnungssystem.",
     "example_ru": "Бухгалтер объясняет новому коллеге систему расчётов.",
@@ -34923,7 +34938,7 @@
     "article": "die",
     "plural": "Drohnen",
     "translation_ru": "дрон; беспилотник; трутень; бездельник (неодобр.)",
-    "translation_en": "drone; unmanned aircraft; male honeybee; freeloader (disapproving)",
+    "translation_en": "drone; unmanned aircraft; male honeybee; freeloader (derogatory)",
     "example_cloze": "Die {{c1::Drohne}} fotografiert das Dach, damit wir den Schaden beurteilen können.",
     "example_ru": "Дрон фотографирует крышу, чтобы мы могли оценить повреждение.",
     "example_en": "The drone takes photographs of the roof so that we can assess the damage.",
@@ -34949,10 +34964,10 @@
     "article": "die",
     "plural": "Durchführungen",
     "translation_ru": "проведение; выполнение; осуществление; разработка (муз.)",
-    "translation_en": "implementation; execution; carrying out; development section (music)",
+    "translation_en": "conducting, implementation; execution; carrying out; development section (music)",
     "example_cloze": "Die {{c1::Durchführung}} der Umfrage dauerte länger als geplant.",
     "example_ru": "Проведение опроса заняло больше времени, чем планировалось.",
-    "example_en": "Carrying out the survey took longer than planned.",
+    "example_en": "Conducting the survey took longer than planned.",
     "example_de": "Die Durchführung der Umfrage dauerte länger als geplant."
   },
   {
@@ -35023,7 +35038,7 @@
     "translation_en": "operation; deployment; use; dedication; stake; insert; musical entry",
     "example_cloze": "Beim {{c1::Einsatz}} nach dem Sturm räumte die Feuerwehr umgestürzte Bäume von der Straße.",
     "example_ru": "Во время выезда после бури пожарные убирали с дороги поваленные деревья.",
-    "example_en": "During the operation after the storm, the fire brigade cleared fallen trees from the road.",
+    "example_en": "During the deployment after the storm, the fire brigade cleared fallen trees from the road.",
     "example_de": "Beim Einsatz nach dem Sturm räumte die Feuerwehr umgestürzte Bäume von der Straße.",
     "plural_note_ru": "В значениях «применение» и «самоотдача» — без множественного числа.",
     "plural_note_en": "The senses of use and dedication have no plural."
@@ -35159,7 +35174,7 @@
     "translation_ru": "нить; нитка; тонкая струйка",
     "translation_en": "thread; fine strand; thin trickle",
     "example_cloze": "Mit einem roten {{c1::Faden}} nähte sie den Knopf wieder an.",
-    "example_ru": "Красной ниткой она пришила пуговицу обратно.",
+    "example_ru": "Красной нитью она пришила пуговицу обратно.",
     "example_en": "She sewed the button back on with a red thread.",
     "example_de": "Mit einem roten Faden nähte sie den Knopf wieder an."
   },
@@ -35218,7 +35233,7 @@
     "word": "Feindin",
     "article": "die",
     "plural": "Feindinnen",
-    "translation_ru": "враг; противница",
+    "translation_ru": "враг (женщина); противница",
     "translation_en": "enemy (female); opponent (female)",
     "example_cloze": "Nach dem Streit betrachtete sie ihre Nachbarin als {{c1::Feindin}}.",
     "example_ru": "После ссоры она стала считать соседку врагом.",
@@ -35291,7 +35306,7 @@
     "article": "der",
     "plural": "Flieger",
     "translation_ru": "лётчик; самолёт (разг.); летающее животное; велогонщик-спринтер",
-    "translation_en": "pilot; plane (informal); flying animal; sprint cyclist",
+    "translation_en": "pilot; plane (colloquial); flying animal; sprint cyclist",
     "example_cloze": "Der {{c1::Flieger}} überprüfte vor dem Start noch einmal die Instrumente.",
     "example_ru": "Лётчик ещё раз проверил приборы перед взлётом.",
     "example_en": "The pilot checked the instruments once more before take-off.",
@@ -35314,7 +35329,7 @@
     "word": "Flüchtling",
     "article": "der",
     "plural": "Flüchtlinge",
-    "translation_ru": "беженец; беженка",
+    "translation_ru": "беженец, беженка",
     "translation_en": "refugee",
     "example_cloze": "Der {{c1::Flüchtling}} konnte nach langer Trennung endlich seine Familie wiedersehen.",
     "example_ru": "После долгой разлуки беженец наконец смог снова увидеть семью.",
@@ -35573,7 +35588,7 @@
     "example_en": "The shouting in the courtyard woke me far too early.",
     "example_de": "Das Geschrei im Hof weckte mich viel zu früh.",
     "usage_note_ru": "Часто неодобрительно; шумные жалобы — разговорное значение.",
-    "usage_note_en": "Often disapproving; loud complaining is an informal sense."
+    "usage_note_en": "Often derogatory; loud complaining is an informal sense."
   },
   {
     "id": "noun-2655",
@@ -35640,8 +35655,8 @@
     "word": "Gleichgewicht",
     "article": "das",
     "plural": "Gleichgewichte",
-    "translation_ru": "равновесие; баланс; душевное равновесие",
-    "translation_en": "equilibrium; balance; emotional balance",
+    "translation_ru": "равновесие, баланс; душевное равновесие",
+    "translation_en": "balance, equilibrium; emotional balance",
     "example_cloze": "Auf dem schmalen Brett konnte das Kind sein {{c1::Gleichgewicht}} noch nicht halten.",
     "example_ru": "На узкой доске ребёнок ещё не мог удержать равновесие.",
     "example_en": "The child could not yet keep their balance on the narrow board.",
@@ -35730,7 +35745,7 @@
     "word": "Hackerin",
     "article": "die",
     "plural": "Hackerinnen",
-    "translation_ru": "хакер; игрок, играющая грубо и нечестно (спорт.); работница, рыхлящая землю на винограднике (регион.)",
+    "translation_ru": "хакер (женщина); игрок, играющая грубо и нечестно (спорт.); работница, рыхлящая землю на винограднике (регион.)",
     "translation_en": "hacker (female); rough or unfair player (female, sport); vineyard worker who hoes the soil (female, regional)",
     "example_cloze": "Die {{c1::Hackerin}} zeigte dem Team, wie sich die Daten besser schützen lassen.",
     "example_ru": "Хакер показала команде, как лучше защитить данные.",
@@ -35745,7 +35760,7 @@
     "article": "der",
     "plural": "Haken",
     "translation_ru": "крючок; галочка; загвоздка (разг.); хук (бокс); клык (охот.)",
-    "translation_en": "hook; tick mark; catch (informal); hook punch; canine tooth (hunting)",
+    "translation_en": "hook; tick mark; catch (colloquial); hook punch; canine tooth (hunting)",
     "example_cloze": "An diesem {{c1::Haken}} hängt die Jacke des Kindes.",
     "example_ru": "На этом крючке висит куртка ребёнка.",
     "example_en": "The child's jacket hangs on this hook.",
@@ -35758,7 +35773,7 @@
     "word": "Handlung",
     "article": "die",
     "plural": "Handlungen",
-    "translation_ru": "действие; поступок; сюжет; торговое предприятие (устаревающее)",
+    "translation_ru": "действие; поступок; сюжет; торговое предприятие (устарев.)",
     "translation_en": "action; act; plot; trading business (dated)",
     "example_cloze": "Jede {{c1::Handlung}} der Hauptfigur hat Folgen für die anderen Personen im Roman.",
     "example_ru": "Каждое действие главного героя имеет последствия для других персонажей романа.",
@@ -35799,7 +35814,7 @@
     "article": "der",
     "plural": "Haufen",
     "translation_ru": "куча; большое количество (разг.); скопление; группа; отряд (воен.)",
-    "translation_en": "heap; large number (informal); crowd; group; troop (military)",
+    "translation_en": "heap; large number (colloquial); crowd; group; troop (military)",
     "example_cloze": "Neben der Garage lag ein {{c1::Haufen}} alter Bretter.",
     "example_ru": "Рядом с гаражом лежала куча старых досок.",
     "example_en": "A heap of old boards lay beside the garage.",
@@ -35823,7 +35838,7 @@
     "article": "der",
     "plural": "Haushälter",
     "translation_ru": "человек, ведущий чужое хозяйство; глава семьи; экономный хозяин (устар.)",
-    "translation_en": "housekeeper; head of a household; economical household manager (dated)",
+    "translation_en": "housekeeper; head of a household; economical household manager (archaic)",
     "example_cloze": "In dem historischen Roman führt ein {{c1::Haushälter}} den Haushalt eines alten Kaufmanns.",
     "example_ru": "В историческом романе домоправитель ведёт хозяйство старого купца.",
     "example_en": "In the historical novel, a housekeeper manages an old merchant's household.",
@@ -35965,7 +35980,7 @@
     "article": "das",
     "plural": "Händchen",
     "translation_ru": "ручка (маленькая рука); сноровка (разг.)",
-    "translation_en": "little hand; knack (informal)",
+    "translation_en": "little hand; knack (colloquial)",
     "example_cloze": "Das Baby streckte sein {{c1::Händchen}} nach dem Spielzeug aus.",
     "example_ru": "Младенец протянул ручку к игрушке.",
     "example_en": "The baby reached out its little hand towards the toy.",
@@ -36084,7 +36099,7 @@
     "word": "Inspektorin",
     "article": "die",
     "plural": "Inspektorinnen",
-    "translation_ru": "инспектор; служащая начального ранга высшей средней категории госслужбы Германии",
+    "translation_ru": "инспектор (женщина); служащая начального ранга высшей средней категории госслужбы Германии",
     "translation_en": "inspector (female); entry-level official in Germany's higher intermediate civil service (female)",
     "example_cloze": "Die {{c1::Inspektorin}} notierte die Mängel in ihrem Bericht.",
     "example_ru": "Инспектор записала недостатки в своём отчёте.",
@@ -36132,7 +36147,7 @@
     "word": "Kanzlerin",
     "article": "die",
     "plural": "Kanzlerinnen",
-    "translation_ru": "канцлер; руководительница администрации университета; административная служащая дипломатического представительства",
+    "translation_ru": "канцлер (женщина); руководительница администрации университета; административная служащая дипломатического представительства",
     "translation_en": "chancellor (female); head of university administration (female); administrative official at a diplomatic mission (female)",
     "example_cloze": "Die {{c1::Kanzlerin}} traf sich mit den Vorsitzenden der anderen Parteien.",
     "example_ru": "Канцлер встретилась с председателями других партий.",
@@ -36158,17 +36173,17 @@
     "plural": "Kapitäne",
     "translation_ru": "капитан судна; командир воздушного судна; капитан команды",
     "translation_en": "ship's captain; aircraft captain; team captain",
-    "example_cloze": "Der {{c1::Kapitän}} informierte die Passagiere über die verspätete Ankunft.",
-    "example_ru": "Капитан сообщил пассажирам о задержке прибытия.",
-    "example_en": "The captain informed the passengers about the delayed arrival.",
-    "example_de": "Der Kapitän informierte die Passagiere über die verspätete Ankunft."
+    "example_cloze": "Der {{c1::Kapitän}} des Schiffs informierte die Passagiere über die verspätete Ankunft.",
+    "example_ru": "Капитан судна сообщил пассажирам о задержке прибытия.",
+    "example_en": "The ship's captain informed the passengers about the delayed arrival.",
+    "example_de": "Der Kapitän des Schiffs informierte die Passagiere über die verspätete Ankunft."
   },
   {
     "id": "noun-2701",
     "word": "Kapitänin",
     "article": "die",
     "plural": "Kapitäninnen",
-    "translation_ru": "капитан судна; командир воздушного судна; капитан команды",
+    "translation_ru": "капитан судна (женщина); командир воздушного судна (женщина); капитан команды (женщина)",
     "translation_en": "ship's captain (female); aircraft captain (female); team captain (female)",
     "example_cloze": "Die {{c1::Kapitänin}} führte das Schiff sicher in den Hafen.",
     "example_ru": "Капитан благополучно привела судно в порт.",
@@ -36254,7 +36269,7 @@
     "word": "Komikerin",
     "article": "die",
     "plural": "Komikerinnen",
-    "translation_ru": "комик; артистка комедийного жанра",
+    "translation_ru": "комик (женщина); артистка комедийного жанра",
     "translation_en": "comedian (female); comic actress",
     "example_cloze": "Die {{c1::Komikerin}} erzählte auf der Bühne eine Geschichte aus ihrem Alltag.",
     "example_ru": "Комик рассказала на сцене историю из своей повседневной жизни.",
@@ -36333,7 +36348,7 @@
     "translation_ru": "творческие способности; креативность; языковая творческая способность",
     "translation_en": "creative ability; creativity; linguistic creativity",
     "example_cloze": "Diese Aufgabe lässt viel Raum für die {{c1::Kreativität}} der Kinder.",
-    "example_ru": "Это задание оставляет много пространства для творческих способностей детей.",
+    "example_ru": "Это задание оставляет много пространства для креативности детей.",
     "example_en": "This task leaves plenty of room for the children's creativity.",
     "example_de": "Diese Aufgabe lässt viel Raum für die Kreativität der Kinder."
   },
@@ -36343,7 +36358,7 @@
     "article": "der",
     "plural": "Krieger",
     "translation_ru": "воин; солдат (устар.)",
-    "translation_en": "warrior; soldier (dated)",
+    "translation_en": "warrior; soldier (archaic)",
     "example_cloze": "Der {{c1::Krieger}} in der Erzählung trägt einen Schild aus Holz.",
     "example_ru": "Воин в рассказе несёт деревянный щит.",
     "example_en": "The warrior in the story carries a wooden shield.",
@@ -36371,7 +36386,7 @@
     "article": "der",
     "plural": "Kumpel, Kumpels, Kumpeln",
     "translation_ru": "приятель; товарищ (разг.); шахтёр (проф.)",
-    "translation_en": "mate; buddy (informal); miner (occupational)",
+    "translation_en": "mate; buddy (colloquial); miner (occupational)",
     "example_cloze": "Mein {{c1::Kumpel}} hilft mir am Samstag beim Umzug.",
     "example_ru": "Мой приятель помогает мне в субботу с переездом.",
     "example_en": "My mate is helping me move on Saturday.",
@@ -36386,8 +36401,8 @@
     "word": "Kumpelin",
     "article": "die",
     "plural": "Kumpelinnen",
-    "translation_ru": "приятельница; товарищ (разг., шутл.)",
-    "translation_en": "mate (female); buddy (female, informal and humorous)",
+    "translation_ru": "приятельница; товарищ (женщина, разг., шутл.)",
+    "translation_en": "mate (female); buddy (female, colloquial, humorous)",
     "example_cloze": "Meine {{c1::Kumpelin}} kennt einen guten Platz für unser Picknick.",
     "example_ru": "Моя приятельница знает хорошее место для нашего пикника.",
     "example_en": "My female mate knows a good spot for our picnic.",
@@ -36424,7 +36439,7 @@
     "word": "Kämpferin",
     "article": "die",
     "plural": "Kämpferinnen",
-    "translation_ru": "боец; борец (женщина)",
+    "translation_ru": "боец (женщина); борец (женщина)",
     "translation_en": "fighter (female); campaigner (female)",
     "example_cloze": "Die {{c1::Kämpferin}} gab auch nach der ersten Niederlage nicht auf.",
     "example_ru": "Даже после первого поражения женщина-боец не сдалась.",
@@ -36614,7 +36629,7 @@
     "article": "die",
     "plural": "Meilen",
     "translation_ru": "миля; улица с определёнными заведениями или деятельностью (разг.)",
-    "translation_en": "mile; street or strip devoted to a particular activity (informal)",
+    "translation_en": "mile; street or strip devoted to a particular activity (colloquial)",
     "example_cloze": "Bis zum nächsten Dorf mussten wir noch eine {{c1::Meile}} laufen.",
     "example_ru": "До следующей деревни нам нужно было пройти ещё одну милю.",
     "example_en": "We still had to walk another mile to reach the next village.",
@@ -36630,8 +36645,8 @@
     "translation_ru": "вооружённые силы; армия; военнослужащие как совокупность",
     "translation_en": "military; armed forces; troops collectively",
     "example_cloze": "Nach dem Hochwasser half das {{c1::Militär}} beim Bau einer provisorischen Brücke.",
-    "example_ru": "После наводнения военные помогли построить временный мост.",
-    "example_en": "After the flood, the military helped build a temporary bridge.",
+    "example_ru": "После наводнения армия помогла построить временный мост.",
+    "example_en": "After the flood, the armed forces helped build a temporary bridge.",
     "example_de": "Nach dem Hochwasser half das Militär beim Bau einer provisorischen Brücke."
   },
   {
@@ -36723,7 +36738,7 @@
     "article": "das",
     "plural": "Mäuschen",
     "translation_ru": "мышка; дорогой человек (ласк.); «смешная косточка» локтя (разг.)",
-    "translation_en": "little mouse; sweetheart; funny bone (informal)",
+    "translation_en": "little mouse; sweetheart; funny bone (colloquial)",
     "example_cloze": "Ein kleines {{c1::Mäuschen}} huschte unter den Schrank.",
     "example_ru": "Маленькая мышка юркнула под шкаф.",
     "example_en": "A little mouse darted under the cupboard.",
@@ -36758,7 +36773,7 @@
     "word": "Mörderin",
     "article": "die",
     "plural": "Mörderinnen",
-    "translation_ru": "убийца; убийца-женщина",
+    "translation_ru": "убийца (женщина)",
     "translation_en": "murderer (female)",
     "example_cloze": "Die {{c1::Mörderin}} versucht im Film, ihre Spuren zu verwischen.",
     "example_ru": "В фильме убийца пытается замести следы.",
@@ -36847,13 +36862,13 @@
     "article": "der",
     "plural": "Nazis",
     "translation_ru": "нацист; национал-социалист (разг., неодобр.)",
-    "translation_en": "Nazi; National Socialist (informal and disapproving)",
+    "translation_en": "Nazi; National Socialist (colloquial, derogatory)",
     "example_cloze": "Im Geschichtsunterricht lasen wir über einen {{c1::Nazi}}, der nach dem Krieg vor Gericht stand.",
     "example_ru": "На уроке истории мы читали о нацисте, который после войны предстал перед судом.",
     "example_en": "In the history lesson, we read about a Nazi who stood trial after the war.",
     "example_de": "Im Geschichtsunterricht lasen wir über einen Nazi, der nach dem Krieg vor Gericht stand.",
     "usage_note_ru": "Разговорное, неодобрительное слово, может обозначать человека любого пола. Женская форма Nazistin редкая.",
-    "usage_note_en": "An informal, disapproving word that can refer to a person of any gender. The feminine form Nazistin is rare."
+    "usage_note_en": "An informal, derogatory word that can refer to a person of any gender. The feminine form Nazistin is rare."
   },
   {
     "id": "noun-2754",
@@ -36879,8 +36894,8 @@
     "word": "Nervensäge",
     "article": "die",
     "plural": "Nervensägen",
-    "translation_ru": "назойливый человек; надоеда; раздражающая вещь (разг.)",
-    "translation_en": "pest; nuisance; annoying person or thing (informal)",
+    "translation_ru": "назойливый человек; надоеда; раздражающая вещь (фам.)",
+    "translation_en": "pest; nuisance; annoying person or thing (slang)",
     "example_cloze": "Im Roman halten die Nachbarn den ständig klagenden Mann für eine {{c1::Nervensäge}}.",
     "example_ru": "В романе соседи считают постоянно жалующегося мужчину надоедой.",
     "example_en": "In the novel, the neighbours regard the constantly complaining man as a nuisance.",
@@ -37043,7 +37058,7 @@
     "word": "Pastorin",
     "article": "die",
     "plural": "Pastorinnen",
-    "translation_ru": "пастор; священница",
+    "translation_ru": "пастор (женщина); священница",
     "translation_en": "pastor (female); clergywoman",
     "example_cloze": "Die {{c1::Pastorin}} besprach mit dem Paar die Vorbereitungen für die Hochzeit.",
     "example_ru": "Пастор обсудила с парой подготовку к свадьбе.",
@@ -37069,7 +37084,7 @@
     "word": "Pfadfinderin",
     "article": "die",
     "plural": "Pfadfinderinnen",
-    "translation_ru": "скаут; участница скаутской организации",
+    "translation_ru": "скаут (женщина); участница скаутской организации",
     "translation_en": "Scout (female); member of the Scout movement (female)",
     "example_cloze": "Die {{c1::Pfadfinderin}} sammelte Holz für das gemeinsame Lagerfeuer.",
     "example_ru": "Участница скаутской организации собирала дрова для общего костра.",
@@ -37093,7 +37108,7 @@
     "word": "Pfarrerin",
     "article": "die",
     "plural": "Pfarrerinnen",
-    "translation_ru": "священница прихода; пастор",
+    "translation_ru": "священница прихода; пастор (женщина)",
     "translation_en": "parish minister (female); pastor (female)",
     "example_cloze": "Die {{c1::Pfarrerin}} organisierte mit den Gemeindemitgliedern ein Fest.",
     "example_ru": "Священница организовала праздник вместе с прихожанами.",
@@ -37105,8 +37120,8 @@
     "word": "Pleite",
     "article": "die",
     "plural": "Pleiten",
-    "translation_ru": "банкротство; провал; неудача (разг.)",
-    "translation_en": "bankruptcy; failure; flop (informal)",
+    "translation_ru": "банкротство; провал; неудача (фам.)",
+    "translation_en": "bankruptcy; failure; flop (slang)",
     "example_cloze": "Nach der {{c1::Pleite}} musste das Unternehmen alle Filialen schließen.",
     "example_ru": "После банкротства компании пришлось закрыть все филиалы.",
     "example_en": "After the bankruptcy, the company had to close all its branches.",
@@ -37185,7 +37200,7 @@
     "word": "Produzentin",
     "article": "die",
     "plural": "Produzentinnen",
-    "translation_ru": "продюсер; производительница",
+    "translation_ru": "продюсер (женщина); производительница",
     "translation_en": "producer (female); manufacturer (female)",
     "example_cloze": "Die {{c1::Produzentin}} suchte einen Drehort für die nächste Szene.",
     "example_ru": "Продюсер искала место съёмки следующей сцены.",
@@ -37211,7 +37226,7 @@
     "word": "Präsidentin",
     "article": "die",
     "plural": "Präsidentinnen",
-    "translation_ru": "президент государства; председательница или руководительница организации; глава университета",
+    "translation_ru": "президент государства (женщина); председательница или руководительница организации; глава университета (женщина)",
     "translation_en": "president of a republic (female); chair or head of an organization (female); university president (female)",
     "example_cloze": "Die {{c1::Präsidentin}} der Republik eröffnete die Konferenz mit einer kurzen Rede.",
     "example_ru": "Президент республики открыла конференцию короткой речью.",
@@ -37344,7 +37359,7 @@
     "example_en": "After many years in the profession, she handles such tasks with great skill.",
     "example_de": "Nach vielen Jahren im Beruf erledigt sie solche Aufgaben mit großer Routine.",
     "usage_note_ru": "Механически привычная деятельность может звучать неодобрительно; остальные специальные значения относятся к морскому делу и программированию.",
-    "usage_note_en": "Mechanical habitual performance may sound disapproving; the other specialist senses refer to seafaring and computing."
+    "usage_note_en": "Mechanical habitual performance may sound derogatory; the other specialist senses refer to seafaring and computing."
   },
   {
     "id": "noun-2791",
@@ -37528,7 +37543,7 @@
     "example_en": "He thought the proposal was nonsense because it was completely unrealistic.",
     "example_de": "Er hielt den Vorschlag für Schwachsinn, weil er völlig unrealistisch war.",
     "usage_note_ru": "В значении чуши — разговорное, неодобрительное. Медицинское значение устарело; для людей слово оскорбительно.",
-    "usage_note_en": "Informal and disapproving for nonsense. The medical sense is obsolete; applying the word to people is offensive."
+    "usage_note_en": "Informal and derogatory for nonsense. The medical sense is obsolete; applying the word to people is offensive."
   },
   {
     "id": "noun-2805",
@@ -37672,7 +37687,7 @@
     "declension_note_ru": "Слабое склонение: den Sklaven · mit dem Sklaven · des Sklaven.",
     "declension_note_en": "Weak declension: den Sklaven · mit dem Sklaven · des Sklaven.",
     "usage_note_ru": "Зависимый человек — часто неодобрительное переносное употребление; сексуальное значение — жаргон.",
-    "usage_note_en": "The dependent-person sense is often disapproving and figurative; the sexual sense is jargon."
+    "usage_note_en": "The dependent-person sense is often derogatory and figurative; the sexual sense is jargon."
   },
   {
     "id": "noun-2816",
@@ -37686,7 +37701,7 @@
     "example_en": "The slave in the historical film hopes to be freed.",
     "example_de": "Die Sklavin in dem historischen Film hofft auf ihre Freilassung.",
     "usage_note_ru": "Зависимый человек — часто неодобрительное переносное употребление; сексуальное значение — жаргон.",
-    "usage_note_en": "The dependent-person sense is often disapproving and figurative; the sexual sense is jargon."
+    "usage_note_en": "The dependent-person sense is often derogatory and figurative; the sexual sense is jargon."
   },
   {
     "id": "noun-2817",
@@ -37896,7 +37911,7 @@
     "example_en": "We can see an upward trend in visitor numbers.",
     "example_de": "Bei den Besucherzahlen erkennen wir eine steigende Tendenz.",
     "usage_note_ru": "Направления и течения чаще употребляются во множественном числе; целенаправленное изложение — часто неодобрительное значение.",
-    "usage_note_en": "Directions and movements are more often used in the plural; biased presentation is often disapproving."
+    "usage_note_en": "Directions and movements are more often used in the plural; biased presentation is often derogatory."
   },
   {
     "id": "noun-2833",
@@ -38057,15 +38072,15 @@
     "complements": [
       {
         "pattern": "mit + Dativ",
-        "note_ru": "общение с кем-либо: der Umgang mit Kollegen; обращение с чем-либо: der Umgang mit Geld",
-        "note_en": "dealings with someone: der Umgang mit Kollegen; handling of something: der Umgang mit Geld",
+        "note_ru": "общение с кем-либо: der Umgang mit Kollegen",
+        "note_en": "dealings with someone: der Umgang mit Kollegen",
         "meaning_ru": "общение",
         "meaning_en": "social contact"
       },
       {
         "pattern": "mit + Dativ",
-        "note_ru": "общение с кем-либо: der Umgang mit Kollegen; обращение с чем-либо: der Umgang mit Geld",
-        "note_en": "dealings with someone: der Umgang mit Kollegen; handling of something: der Umgang mit Geld",
+        "note_ru": "обращение с кем-либо, чем-либо: der Umgang mit Geld",
+        "note_en": "handling of someone, something: der Umgang mit Geld",
         "meaning_ru": "обращение с кем-либо или чем-либо",
         "meaning_en": "handling or treatment"
       }
@@ -38236,7 +38251,7 @@
     "word": "Verfasserin",
     "article": "die",
     "plural": "Verfasserinnen",
-    "translation_ru": "автор текста",
+    "translation_ru": "автор текста (женщина)",
     "translation_en": "author (female); writer (female)",
     "example_cloze": "Die {{c1::Verfasserin}} hat das Vorwort nachträglich ergänzt.",
     "example_ru": "Автор дополнила предисловие позднее.",
@@ -39147,8 +39162,8 @@
     "example_ru": "Музей показывает приборы, которые раньше использовались в алхимии.",
     "example_en": "The museum displays instruments that were once used in alchemy.",
     "example_de": "Das Museum zeigt Geräte, die früher in der Alchemie verwendet wurden.",
-    "usage_note_ru": "Также Alchimie — вариант исходного списка. Историческое обозначение средневековой химии с мистическими и символическими представлениями.",
-    "usage_note_en": "Also Alchimie, the spelling used in the source list. Historical term for medieval chemistry with mystical and symbolic ideas.",
+    "usage_note_ru": "Также Alchimie. Историческое обозначение средневековой химии с мистическими и символическими представлениями.",
+    "usage_note_en": "Also Alchimie. Historical term for medieval chemistry with mystical and symbolic ideas.",
     "search_forms": [
       "Alchimie"
     ]
@@ -39255,7 +39270,7 @@
     "example_en": "You can recognize the club’s show-off by his constant talk about his successes.",
     "example_de": "Den Angeber im Verein erkennt man daran, dass er ständig von seinen Erfolgen erzählt.",
     "usage_note_ru": "Хвастун или хвастунья — разговорное, неодобрительное значение.",
-    "usage_note_en": "The boaster or show-off sense is informal and disapproving."
+    "usage_note_en": "The boaster or show-off sense is informal and derogatory."
   },
   {
     "id": "noun-2929",
@@ -39269,7 +39284,7 @@
     "example_en": "The show-off claimed that she could solve any task without help.",
     "example_de": "Die Angeberin behauptete, sie könne jede Aufgabe ohne Hilfe lösen.",
     "usage_note_ru": "Хвастун или хвастунья — разговорное, неодобрительное значение.",
-    "usage_note_en": "The boaster or show-off sense is informal and disapproving."
+    "usage_note_en": "The boaster or show-off sense is informal and derogatory."
   },
   {
     "id": "noun-2930",
@@ -39573,7 +39588,7 @@
     "example_en": "The actor’s deliberately casual pose suited his role.",
     "example_de": "Die betont lässige Attitüde des Schauspielers passte zu seiner Rolle.",
     "usage_note_ru": "Первое значение может быть неодобрительным; аттитюд — специальная балетная поза.",
-    "usage_note_en": "The first sense can be disapproving; attitude is also a specific ballet pose."
+    "usage_note_en": "The first sense can be derogatory; attitude is also a specific ballet pose."
   },
   {
     "id": "noun-2952",
@@ -39716,7 +39731,7 @@
     "example_ru": "В этом примере аугментация увеличивает длительность нот мелодии.",
     "example_en": "In this example, augmentation lengthens the melody’s note values.",
     "example_de": "Die Augmentation verlängert in diesem Beispiel die Notenwerte der Melodie.",
-    "usage_note_ru": "Музыкальный термин: длительность нот в мензуральной нотации либо повтор темы с увеличенными ритмическими длительностями.",
+    "usage_note_ru": "Музыкальный термин: увеличение длительности нот в мензуральной нотации либо повтор темы с увеличенными ритмическими длительностями.",
     "usage_note_en": "Music term: note-value lengthening in mensural notation or restating a theme in longer rhythmic values."
   },
   {
@@ -40600,7 +40615,7 @@
     "translation_ru": "потрясение, огорчение",
     "translation_en": "dismay; distress",
     "example_cloze": "Die {{c1::Betroffenheit}} über den Vorfall war in ihren Gesichtern zu erkennen.",
-    "example_ru": "По их лицам было видно, как их потрясило происшествие.",
+    "example_ru": "По их лицам было видно, как их потрясло происшествие.",
     "example_en": "Their faces showed their distress over the incident.",
     "example_de": "Die Betroffenheit über den Vorfall war in ihren Gesichtern zu erkennen."
   },
@@ -40848,7 +40863,7 @@
     "declension_note_ru": "Слабое склонение: den Bullen · mit dem Bullen · des Bullen.",
     "declension_note_en": "Weak declension: den Bullen · mit dem Bullen · des Bullen.",
     "usage_note_ru": "Массивный мужчина — фамильярное, обычно неодобрительное; полицейский — разговорное, часто оскорбительное; влиятельная должность — солдатский жаргон; биржевой спекулянт — биржевой жаргон.",
-    "usage_note_en": "Burly man is familiar and usually disapproving; police officer is informal and often offensive; influential-position holder is soldiers’ slang; bullish trader is stock-market jargon."
+    "usage_note_en": "Burly man is familiar and usually derogatory; police officer is informal and often offensive; influential-position holder is soldiers’ slang; bullish trader is stock-market jargon."
   },
   {
     "id": "noun-3039",
@@ -40876,7 +40891,7 @@
     "declension_note_ru": "Слабое склонение: den Burschen · mit dem Burschen · des Burschen.",
     "declension_note_en": "Weak declension: den Burschen · mit dem Burschen · des Burschen.",
     "usage_note_ru": "Подозрительный тип — неодобрительное; денщик — историческое; член корпорации — студенческое; крупное животное — разговорное.",
-    "usage_note_en": "Suspicious character is disapproving; military orderly is historical; fraternity member is student terminology; large animal is informal."
+    "usage_note_en": "Suspicious character is derogatory; military orderly is historical; fraternity member is student terminology; large animal is informal."
   },
   {
     "id": "noun-3041",
@@ -41849,7 +41864,7 @@
     "example_en": "Out of vanity, he concealed the fact that he had needed help.",
     "example_de": "Aus Eitelkeit verschwieg er, dass er Hilfe gebraucht hatte.",
     "usage_note_ru": "Тщеславие — неодобрительное; бренность и тщетность — возвышенное, устаревающее значение.",
-    "usage_note_en": "Vanity is disapproving; transience and futility is an elevated, dated sense.",
+    "usage_note_en": "Vanity is derogatory; transience and futility is an elevated, dated sense.",
     "plural_note_ru": "В значении бренности или тщетности Plural редко.",
     "plural_note_en": "The transience or futility sense rarely takes a plural."
   },
@@ -42429,7 +42444,7 @@
     "example_en": "The character in the novel considers himself a coward because he fled from danger.",
     "example_de": "Die Romanfigur hält sich für einen Feigling, weil sie vor der Gefahr geflohen ist.",
     "usage_note_ru": "Неодобрительное обозначение человека любого пола.",
-    "usage_note_en": "A disapproving designation for a person of any gender."
+    "usage_note_en": "A derogatory designation for a person of any gender."
   },
   {
     "id": "noun-3156",
@@ -42905,7 +42920,7 @@
     "example_en": "A vulture circled above the dry plain.",
     "example_de": "Ein Geier kreiste über der trockenen Ebene.",
     "usage_note_ru": "Жадный человек — разговорное, неодобрительное значение.",
-    "usage_note_en": "Greedy person is an informal, disapproving sense."
+    "usage_note_en": "Greedy person is an informal, derogatory sense."
   },
   {
     "id": "noun-3192",
@@ -43107,7 +43122,7 @@
     "example_en": "The endless idle talk about unimportant details held up the meeting.",
     "example_de": "Das endlose Gerede über unwichtige Einzelheiten hielt die Sitzung auf.",
     "usage_note_ru": "Разговорное, неодобрительное слово.",
-    "usage_note_en": "Informal, disapproving word."
+    "usage_note_en": "Informal, derogatory word."
   },
   {
     "id": "noun-3207",
@@ -43417,7 +43432,7 @@
     "usage_note_ru": "Также: Graf. Математика и естественные науки.",
     "usage_note_en": "Also: Graf. Mathematics and natural sciences.",
     "declension_note_ru": "Склонение: den Graphen · mit dem Graphen · des Graphen; реже Genitiv des Graphs. При написании Graf: des Grafen, реже des Grafs.",
-    "declension_note_en": "Declension: den Graphen · mit dem Graphen · des Graphen; rarer genitive des Graphs. With the spelling Graf: des Grafen, rarer des Grafs."
+    "declension_note_en": "Declension: den Graphen · mit dem Graphen · des Graphen; rarer Genitiv des Graphs. With the spelling Graf: des Grafen, rarer des Grafs."
   },
   {
     "id": "noun-3229",
@@ -43519,7 +43534,7 @@
     "example_en": "Out of greed, the character in the novel concealed the discovery from the others.",
     "example_de": "Aus Habgier verschwieg die Romanfigur den anderen den Fund.",
     "usage_note_ru": "Неодобрительное слово.",
-    "usage_note_en": "Disapproving word."
+    "usage_note_en": "Derogatory word."
   },
   {
     "id": "noun-3237",
@@ -43760,7 +43775,7 @@
     "plural_note_ru": "Обычно употребляется в единственном числе.",
     "plural_note_en": "Usually used in the singular.",
     "usage_note_ru": "Внутренняя пустота и бессодержательность — неодобрительное значение.",
-    "usage_note_en": "Inner emptiness and lack of substance is a disapproving sense."
+    "usage_note_en": "Inner emptiness and lack of substance is a derogatory sense."
   },
   {
     "id": "noun-3254",
@@ -43812,7 +43827,7 @@
     "example_en": "The medical term hysteria is discussed in detail in the historical textbook.",
     "example_de": "Die medizinische Bezeichnung Hysterie wird in dem historischen Lehrbuch ausführlich behandelt.",
     "usage_note_ru": "Медицинское значение устарело; нервное возбуждение — неодобрительное употребление.",
-    "usage_note_en": "The medical sense is obsolete; nervous excitement is disapproving usage."
+    "usage_note_en": "The medical sense is obsolete; nervous excitement is derogatory usage."
   },
   {
     "id": "noun-3258",
@@ -44263,7 +44278,7 @@
     "example_en": "The technical jargon in the manual was difficult for beginners to understand.",
     "example_de": "Der technische Jargon im Handbuch war für Anfänger schwer verständlich.",
     "usage_note_ru": "Неряшливая разговорная манера — неодобрительное значение.",
-    "usage_note_en": "Sloppy informal language is a disapproving sense."
+    "usage_note_en": "Sloppy informal language is a derogatory sense."
   },
   {
     "id": "noun-3291",
@@ -44273,7 +44288,7 @@
     "translation_ru": "девственник или девственница; незамужняя девушка; знак зодиака Дева; человек, родившийся под этим знаком; созвездие Дева; корректурный оттиск без ошибок",
     "translation_en": "virgin; unmarried young woman; zodiac sign Virgo; person born under Virgo; constellation Virgo; error-free galley proof",
     "example_cloze": "Die Romanfigur bleibt bis zur Hochzeit eine {{c1::Jungfrau}}.",
-    "example_ru": "Герой романа остаётся девственником до свадьбы.",
+    "example_ru": "Героиня романа остаётся девственницей до свадьбы.",
     "example_en": "The character in the novel remains a virgin until the wedding.",
     "example_de": "Die Romanfigur bleibt bis zur Hochzeit eine Jungfrau.",
     "plural_note_ru": "Знак зодиака и созвездие — без Plural; Jungfrauen также означает людей, родившихся под этим знаком.",
@@ -44355,7 +44370,7 @@
     "plural_note_ru": "Множественное число редко.",
     "plural_note_en": "The plural is rare.",
     "usage_note_ru": "Безжалостное спокойствие — эмоционально неодобрительное значение.",
-    "usage_note_en": "Ruthless calm is emotionally disapproving usage."
+    "usage_note_en": "Ruthless calm is emotionally derogatory usage."
   },
   {
     "id": "noun-3297",
@@ -44411,7 +44426,7 @@
     "plural_note_ru": "Искусство карикатуры — без Plural; отдельные рисунки или искажённые подобия — Karikaturen.",
     "plural_note_en": "The art of caricature has no plural; individual drawings or distorted imitations are Karikaturen.",
     "usage_note_ru": "Искажённое подобие — неодобрительное значение.",
-    "usage_note_en": "Distorted imitation is a disapproving sense."
+    "usage_note_en": "Distorted imitation is a derogatory sense."
   },
   {
     "id": "noun-3301",
@@ -44694,7 +44709,7 @@
     "example_ru": "Фильм обыгрывает стереотип о бережливом швабе.",
     "example_en": "The film plays with the cliché of the thrifty Swabian.",
     "usage_note_ru": "Книжное, неодобрительное. В типографском жаргоне — клише, печатная форма.",
-    "usage_note_en": "Formal, disapproving. In printers' jargon: a printing block."
+    "usage_note_en": "Formal, derogatory. In printers' jargon: a printing block."
   },
   {
     "id": "noun-3322",
@@ -44722,7 +44737,7 @@
     "example_ru": "Хор состоит из сорока мальчиков от восьми до четырнадцати лет.",
     "example_en": "The choir consists of forty boys aged between eight and fourteen.",
     "usage_note_ru": "В обычной речи — Junge; Knabe звучит устарело, книжно или официально (Knabenchor). Разг., шутл.: alter Knabe — старина.",
-    "usage_note_en": "In everyday speech: Junge; Knabe sounds dated, elevated or official (Knabenchor). Colloquial, jocular: alter Knabe, old chap.",
+    "usage_note_en": "In everyday speech: Junge; Knabe sounds dated, elevated or official (Knabenchor). Colloquial, humorous: alter Knabe, old chap.",
     "declension_note_ru": "Слабое склонение: den Knaben · mit dem Knaben · des Knaben.",
     "declension_note_en": "Weak declension: den Knaben · mit dem Knaben · des Knaben."
   },
@@ -45032,15 +45047,15 @@
     "complements": [
       {
         "pattern": "auf + Akkusativ",
-        "note_ru": "сосредоточение на чём-либо",
-        "note_en": "concentration on something",
+        "note_ru": "сосредоточенность на чём-либо: die Konzentration auf die Arbeit",
+        "note_en": "concentration on something: die Konzentration auf die Arbeit",
         "meaning_ru": "сосредоточенность, концентрация (внимания)",
         "meaning_en": "concentration (of attention)"
       },
       {
         "pattern": "auf + Akkusativ",
-        "note_ru": "сосредоточение на чём-либо",
-        "note_en": "concentration on something",
+        "note_ru": "сосредоточение (сил, средств) на чём-либо: die Konzentration auf das Kerngeschäft",
+        "note_en": "concentration (of resources) on something: die Konzentration auf das Kerngeschäft",
         "meaning_ru": "сосредоточение (сил, капитала)",
         "meaning_en": "concentration (of power, capital)"
       }
@@ -45194,7 +45209,7 @@
     "example_ru": "Жених и невеста поехали в церковь в карете.",
     "example_en": "The bride and groom rode to church in a carriage.",
     "usage_note_ru": "«Старая машина» — разговорное, шутливое.",
-    "usage_note_en": "'Old car' is slang, jocular."
+    "usage_note_en": "'Old car' is slang, humorous."
   },
   {
     "id": "noun-3357",
@@ -45333,7 +45348,7 @@
     "example_de": "Ausreichend Schlaf steigert die Leistungsfähigkeit.",
     "example_cloze": "Ausreichend Schlaf steigert die {{c1::Leistungsfähigkeit}}.",
     "example_ru": "Достаточный сон повышает работоспособность.",
-    "example_en": "Getting enough sleep improves performance."
+    "example_en": "Getting enough sleep improves your ability to work."
   },
   {
     "id": "noun-3367",
@@ -45525,7 +45540,7 @@
     "article": "die",
     "plural": "Marschen",
     "translation_ru": "плодородная приморская низменность, марши (геогр.)",
-    "translation_en": "marsh, fertile coastal lowland",
+    "translation_en": "fertile coastal lowland (on the North Sea)",
     "example_de": "Auf der fruchtbaren Marsch hinter dem Deich weiden Schafe.",
     "example_cloze": "Auf der fruchtbaren {{c1::Marsch}} hinter dem Deich weiden Schafe.",
     "example_ru": "На плодородной приморской низменности за дамбой пасутся овцы.",
@@ -45753,7 +45768,7 @@
     "example_ru": "Критики упрекали фильм в посредственности.",
     "example_en": "The critics accused the film of mediocrity.",
     "usage_note_ru": "Обычно неодобрительно.",
-    "usage_note_en": "Usually disapproving."
+    "usage_note_en": "Usually derogatory."
   },
   {
     "id": "noun-3398",
@@ -46067,8 +46082,8 @@
     "plural_note_en": "Oberste is less common. The rank itself has no plural.",
     "usage_note_ru": "Женщина в этом звании — тоже Oberst (Frau Oberst); Oberstin в Duden — «жена полковника».",
     "usage_note_en": "A woman holding this rank is also Oberst (Frau Oberst); Duden gives Oberstin as 'a colonel's wife'.",
-    "declension_note_ru": "Родительный падеж: des Obersts или des Obersten.",
-    "declension_note_en": "Genitive: des Obersts or des Obersten."
+    "declension_note_ru": "Genitiv: des Obersts или des Obersten.",
+    "declension_note_en": "Genitiv: des Obersts or des Obersten."
   },
   {
     "id": "noun-3418",
@@ -46230,7 +46245,7 @@
     "example_ru": "Политик с большим пафосом говорил о будущем страны.",
     "example_en": "The politician spoke with great fervour about the country's future.",
     "usage_note_ru": "Книжное, часто неодобрительное.",
-    "usage_note_en": "Formal, often disapproving."
+    "usage_note_en": "Formal, often derogatory."
   },
   {
     "id": "noun-3430",
@@ -46244,7 +46259,7 @@
     "example_ru": "Её перфекционизм отнимает у неё много времени.",
     "example_en": "Her perfectionism costs her a lot of time.",
     "usage_note_ru": "Слегка неодобрительное.",
-    "usage_note_en": "Slightly disapproving."
+    "usage_note_en": "Slightly derogatory."
   },
   {
     "id": "noun-3431",
@@ -46448,7 +46463,7 @@
     "plural_note_ru": "Хвастовство как поведение — без множественного числа; Prahlereien — хвастливые высказывания.",
     "plural_note_en": "Boasting as behaviour has no plural; Prahlereien: boastful remarks.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-3446",
@@ -46766,7 +46781,7 @@
     "example_ru": "Для людей, боящихся высоты, поездка на канатной дороге — настоящая мука.",
     "example_en": "For people afraid of heights, the cable car ride is torture.",
     "usage_note_ru": "Шутл.: die Qual der Wahl — муки выбора.",
-    "usage_note_en": "Jocular: die Qual der Wahl, the agony of choice."
+    "usage_note_en": "Humorous: die Qual der Wahl, the agony of choice."
   },
   {
     "id": "noun-3469",
@@ -46869,7 +46884,7 @@
     "example_ru": "Алчность менеджеров довела фирму до банкротства.",
     "example_en": "The managers' greed drove the company into bankruptcy.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-3476",
@@ -47007,7 +47022,7 @@
     "example_ru": "Из-за его привычки всегда настаивать на своём любой спор с ним становится утомительным.",
     "example_en": "His insistence on always being right makes every discussion exhausting.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-3486",
@@ -47141,7 +47156,7 @@
     "example_ru": "Для их первого свидания он заказал столик у реки.",
     "example_en": "For their first date he had reserved a table by the river.",
     "usage_note_ru": "Устаревающее, сейчас часто шутливо; обычнее Verabredung.",
-    "usage_note_en": "Dated, now often jocular; Verabredung is more usual."
+    "usage_note_en": "Dated, now often humorous; Verabredung is more usual."
   },
   {
     "id": "noun-3496",
@@ -47472,7 +47487,7 @@
     "example_cloze": "Vor {{c1::Scham}} wurde er ganz rot im Gesicht.",
     "example_ru": "Он весь покраснел от стыда.",
     "example_en": "He turned bright red with shame.",
-    "usage_note_ru": "Возвыш., эвфем. также: половые органы.",
+    "usage_note_ru": "Высок., эвф. также: половые органы.",
     "usage_note_en": "Elevated, euphemistic also: private parts."
   },
   {
@@ -47501,7 +47516,7 @@
     "example_ru": "Меня злит её лицемерие: на словах одно, на деле другое.",
     "example_en": "Her hypocrisy annoys me: she doesn't practise what she preaches.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-3523",
@@ -47567,7 +47582,7 @@
     "example_ru": "Для тенниса я купил себе новую ракетку.",
     "example_en": "I bought a new racket for tennis.",
     "usage_note_ru": "«Драчун, хулиган» — неодобрительное. Рег.: венчик для взбивания.",
-    "usage_note_en": "'Thug, brawler' is disapproving. Regional: whisk."
+    "usage_note_en": "'Thug, brawler' is derogatory. Regional: whisk."
   },
   {
     "id": "noun-3528",
@@ -47581,7 +47596,7 @@
     "example_ru": "После драки у дискотеки хулиганку задержали.",
     "example_en": "The female thug was arrested after the brawl outside the club.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-3529",
@@ -47845,7 +47860,7 @@
     "plural_note_ru": "Сентиментальность как черта — без множественного числа; Sentimentalitäten — сентиментальные проявления, «сантименты».",
     "plural_note_en": "Sentimentality as a trait has no plural; Sentimentalitäten: sentimental gestures.",
     "usage_note_ru": "Часто неодобрительное.",
-    "usage_note_en": "Often disapproving."
+    "usage_note_en": "Often derogatory."
   },
   {
     "id": "noun-3548",
@@ -48047,8 +48062,8 @@
     "example_cloze": "Sein {{c1::Spind}} in der Kaserne war immer ordentlich aufgeräumt.",
     "example_ru": "Его шкафчик в казарме всегда был аккуратно прибран.",
     "example_en": "His locker in the barracks was always neatly tidied.",
-    "usage_note_ru": "Также: der Spind.",
-    "usage_note_en": "Also: der Spind."
+    "usage_note_ru": "Также мужского рода: der Spind.",
+    "usage_note_en": "Also masculine: der Spind."
   },
   {
     "id": "noun-3563",
@@ -48170,7 +48185,7 @@
     "example_ru": "Из чистого упрямства он не хотел признать свою ошибку.",
     "example_en": "Out of sheer obstinacy he refused to admit his mistake.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-3572",
@@ -48557,7 +48572,7 @@
     "example_ru": "После длинной тирады о политике он в ярости вышел из комнаты.",
     "example_en": "After a long tirade about politics he left the room in anger.",
     "usage_note_ru": "Книжное, неодобрительное.",
-    "usage_note_en": "Formal, disapproving."
+    "usage_note_en": "Formal, derogatory."
   },
   {
     "id": "noun-3601",
@@ -48704,7 +48719,7 @@
     "example_cloze": "Nach der Absage verfiel sie in tiefe {{c1::Trübsal}}.",
     "example_ru": "После отказа она впала в глубокое уныние.",
     "example_en": "After the rejection she sank into deep gloom.",
-    "plural_note_ru": "«Уныние» — без множественного числа; Trübsale — горести (возвыш.).",
+    "plural_note_ru": "«Уныние» — без множественного числа; Trübsale — горести (высок.).",
     "plural_note_en": "'Gloom' has no plural; Trübsale: tribulations (elevated).",
     "usage_note_ru": "Разг.: Trübsal blasen — хандрить, унывать. Иначе — возвышенное.",
     "usage_note_en": "Colloquial: Trübsal blasen, to mope. Otherwise elevated."
@@ -49851,8 +49866,8 @@
     "word": "Weib",
     "article": "das",
     "plural": "Weiber",
-    "translation_ru": "женщина (устар., сегодня — грубо, пренебр.); жена (устар., шутл.)",
-    "translation_en": "woman (dated, today rude, derogatory); wife (dated, jocular)",
+    "translation_ru": "женщина (устар., сегодня — грубо, неодобр.); жена (устар., шутл.)",
+    "translation_en": "woman (archaic, today rude, derogatory); wife (archaic, humorous)",
     "example_de": "In alten Märchen ist oft von „Mann und Weib“ die Rede.",
     "example_cloze": "In alten Märchen ist oft von „Mann und {{c1::Weib}}“ die Rede.",
     "example_ru": "В старых сказках часто встречается выражение «Mann und Weib» — мужчина и женщина.",
@@ -50329,7 +50344,7 @@
     "example_cloze": "Durch den Skandal hat der Politiker viel {{c1::Ansehen}} verloren.",
     "example_ru": "Из-за скандала политик сильно потерял в авторитете.",
     "example_en": "The politician lost a lot of standing because of the scandal.",
-    "usage_note_ru": "Устар., возвыш.: внешность, вид.",
+    "usage_note_ru": "Устар., высок.: внешность, вид.",
     "usage_note_en": "Dated, elevated: appearance, look.",
     "derived_from": {
       "type": "Verb",
@@ -50673,7 +50688,7 @@
     "article": "das",
     "plural": "—",
     "translation_ru": "ползание; угодничество (перен., неодобр.)",
-    "translation_en": "crawling; grovelling (fig., disapproving)",
+    "translation_en": "crawling; grovelling (fig., derogatory)",
     "example_de": "Nach dem Kriechen durch den engen Tunnel waren die Kinder ganz schmutzig.",
     "example_cloze": "Nach dem {{c1::Kriechen}} durch den engen Tunnel waren die Kinder ganz schmutzig.",
     "example_ru": "Проползя через узкий туннель, дети совсем испачкались.",
@@ -51466,7 +51481,7 @@
     "example_ru": "Стремление к независимости определило всю её жизнь.",
     "example_en": "Her striving for independence shaped her whole life.",
     "usage_note_ru": "Возвышенное. Обычно: Streben nach + Dativ.",
-    "usage_note_en": "Elevated. Usually: Streben nach + dative.",
+    "usage_note_en": "Elevated. Usually: Streben nach + Dativ.",
     "derived_from": {
       "type": "Verb",
       "word": "streben"
@@ -51676,8 +51691,8 @@
     "word": "Nachlassen",
     "article": "das",
     "plural": "—",
-    "translation_ru": "спад, замедление (экономики)",
-    "translation_en": "slowdown (economy)",
+    "translation_ru": "ослабление, спад (сил, экономики)",
+    "translation_en": "weakening, slowdown (of strength, the economy)",
     "example_de": "Das Nachlassen der Nachfrage trifft vor allem kleine Betriebe.",
     "example_cloze": "Das {{c1::Nachlassen}} der Nachfrage trifft vor allem kleine Betriebe.",
     "example_ru": "Спад спроса бьёт прежде всего по небольшим предприятиям.",
@@ -51694,14 +51709,14 @@
     "word": "Eintreten",
     "article": "das",
     "plural": "—",
-    "translation_ru": "выступление в защиту, поддержка (кого-либо, чего-либо)",
-    "translation_en": "standing up for, championing",
+    "translation_ru": "выступление в защиту, поддержка (кого-либо, чего-либо); вход (действие), вхождение",
+    "translation_en": "standing up for, championing; entering, entry",
     "example_de": "Ihr mutiges Eintreten für die Rechte der Mieter brachte ihr viel Respekt.",
     "example_cloze": "Ihr mutiges {{c1::Eintreten}} für die Rechte der Mieter brachte ihr viel Respekt.",
     "example_ru": "Её смелая защита прав квартиросъёмщиков снискала ей всеобщее уважение.",
     "example_en": "Her courageous championing of tenants' rights earned her a lot of respect.",
     "usage_note_ru": "Обычно: Eintreten für + Akkusativ.",
-    "usage_note_en": "Usually: Eintreten für + accusative.",
+    "usage_note_en": "Usually: Eintreten für + Akkusativ.",
     "derived_from": {
       "type": "Verb",
       "word": "eintreten"
@@ -51718,8 +51733,8 @@
     "example_cloze": "Gegen das {{c1::Vergessen}} hilft nur regelmäßiges Wiederholen.",
     "example_ru": "От забывания помогает только регулярное повторение.",
     "example_en": "The only cure for forgetting is regular revision.",
-    "usage_note_ru": "Выражение (книжн.): dem Vergessen anheimfallen — быть преданным забвению.",
-    "usage_note_en": "Idiom (literary): dem Vergessen anheimfallen, to fall into oblivion.",
+    "usage_note_ru": "Выражение (высок.): dem Vergessen anheimfallen — быть преданным забвению.",
+    "usage_note_en": "Idiom (elevated): dem Vergessen anheimfallen, to fall into oblivion.",
     "derived_from": {
       "type": "Verb",
       "word": "vergessen"
@@ -51757,17 +51772,13 @@
     "id": "noun-3814",
     "word": "Abendmahl",
     "article": "das",
-    "plural": "Abendmahle",
+    "plural": "—",
     "translation_ru": "Тайная вечеря; причастие (в евангелической церкви)",
     "translation_en": "the Last Supper; Holy Communion (Protestant)",
     "example_de": "Leonardo da Vincis Gemälde vom Abendmahl befindet sich in Mailand.",
     "example_cloze": "Leonardo da Vincis Gemälde vom {{c1::Abendmahl}} befindet sich in Mailand.",
     "example_ru": "Картина Леонардо да Винчи «Тайная вечеря» находится в Милане.",
-    "example_en": "Leonardo da Vinci's painting of the Last Supper is in Milan.",
-    "plural_note_ru": "Мн. ч. Abendmahle — только в значении «ужин».",
-    "plural_note_en": "The plural Abendmahle only exists in the sense 'supper'.",
-    "usage_note_ru": "В значении «ужин» — возвышенное, устаревающее.",
-    "usage_note_en": "Elevated and dated in the sense 'supper'."
+    "example_en": "Leonardo da Vinci's painting of the Last Supper is in Milan."
   },
   {
     "id": "noun-3815",
@@ -51916,7 +51927,7 @@
     "example_ru": "Для него мошенники были отбросами общества.",
     "example_en": "To him the swindlers were the scum of society.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-3826",
@@ -52403,8 +52414,8 @@
     "example_en": "He looked her in the face for a long time without saying a word.",
     "plural_note_ru": "В Австрии также: Angesichte.",
     "plural_note_en": "In Austria also: Angesichte.",
-    "usage_note_ru": "Возвышенное. Часто: im Angesicht (+ Gen.) — перед лицом чего-л.",
-    "usage_note_en": "Elevated. Often: im Angesicht (+ gen.) — in the face of."
+    "usage_note_ru": "Возвышенное. Часто: im Angesicht (+ Genitiv) — перед лицом чего-л.",
+    "usage_note_en": "Elevated. Often: im Angesicht (+ Genitiv) — in the face of."
   },
   {
     "id": "noun-3862",
@@ -52757,7 +52768,7 @@
     "example_cloze": "Sie interessiert sich besonders für die {{c1::Architektur}} des Barocks.",
     "example_ru": "Она особенно интересуется архитектурой барокко.",
     "example_en": "She is particularly interested in Baroque architecture.",
-    "plural_note_ru": "В значении «зодчество, архитектура (эпохи, стиля)» без мн. ч.",
+    "plural_note_ru": "В значении «архитектура» (как искусство, стиль эпохи) без мн. ч.",
     "plural_note_en": "No plural in the sense 'art of building, architecture (of a period, style)'."
   },
   {
@@ -52808,7 +52819,7 @@
     "example_ru": "Все в офисе считают его подхалимом, потому что он постоянно льстит начальнику.",
     "example_en": "Everyone in the office thinks he's an arse-licker because he constantly flatters the boss.",
     "usage_note_ru": "Грубое, неодобрительное.",
-    "usage_note_en": "Vulgar, disapproving."
+    "usage_note_en": "Vulgar, derogatory."
   },
   {
     "id": "noun-3889",
@@ -52822,7 +52833,7 @@
     "example_ru": "Её считают подхалимкой, но на самом деле она просто вежливая.",
     "example_en": "She's regarded as a bootlicker, but in fact she's just polite.",
     "usage_note_ru": "Грубое, неодобрительное.",
-    "usage_note_en": "Vulgar, disapproving."
+    "usage_note_en": "Vulgar, derogatory."
   },
   {
     "id": "noun-3890",
@@ -53130,7 +53141,7 @@
     "example_ru": "Журналисту разрешили ездить по стране только в сопровождении государственного надсмотрщика.",
     "example_en": "The journalist was only allowed to travel the country with a state minder.",
     "usage_note_ru": "В значении «надсмотрщик, соглядатай» — неодобрительное.",
-    "usage_note_en": "Disapproving in the sense 'minder, spy'."
+    "usage_note_en": "Derogatory in the sense 'minder, spy'."
   },
   {
     "id": "noun-3913",
@@ -53144,7 +53155,7 @@
     "example_ru": "Его старшая сестра любила изображать надсмотрщицу.",
     "example_en": "His older sister liked to play the watchdog.",
     "usage_note_ru": "В значении «надсмотрщица» — неодобрительное.",
-    "usage_note_en": "Disapproving in the sense 'minder, watchdog'."
+    "usage_note_en": "Derogatory in the sense 'minder, watchdog'."
   },
   {
     "id": "noun-3914",
@@ -53875,10 +53886,10 @@
     "example_cloze": "Nach meiner {{c1::Berechnung}} reicht das Geld bis Ende des Monats.",
     "example_ru": "По моим расчётам, денег хватит до конца месяца.",
     "example_en": "By my calculation the money will last until the end of the month.",
-    "plural_note_ru": "В значении «корыстный расчёт» без мн. ч.",
+    "plural_note_ru": "В значении «расчёт, корысть» без мн. ч.",
     "plural_note_en": "No plural in the sense 'self-interest'.",
-    "usage_note_ru": "В значении «корыстный расчёт» — неодобрительное.",
-    "usage_note_en": "Disapproving in the sense 'self-interest'."
+    "usage_note_ru": "В значении «расчёт, корысть» — неодобрительное.",
+    "usage_note_en": "Derogatory in the sense 'self-interest'."
   },
   {
     "id": "noun-3970",
@@ -54074,7 +54085,7 @@
     "example_ru": "В клетке беспокойно расхаживал голодный зверь.",
     "example_en": "The hungry beast paced restlessly back and forth in its cage.",
     "usage_note_ru": "Эмоциональное; о человеке — неодобрительное.",
-    "usage_note_en": "Emotive; of a person — disapproving."
+    "usage_note_en": "Emotive; of a person — derogatory."
   },
   {
     "id": "noun-3985",
@@ -54212,15 +54223,15 @@
     "complements": [
       {
         "pattern": "an + Akkusativ",
-        "note_ru": "привязанность к кому-либо, чему-либо: die Bindung an die Familie; обязательство, связанность чем-либо: die Bindung an den Vertrag",
-        "note_en": "attachment to someone, something: die Bindung an die Familie; commitment, being bound by: die Bindung an den Vertrag",
+        "note_ru": "привязанность к кому-либо, чему-либо: die Bindung an die Familie",
+        "note_en": "attachment to someone, something: die Bindung an die Familie",
         "meaning_ru": "привязанность, связь",
         "meaning_en": "bond, attachment, tie"
       },
       {
         "pattern": "an + Akkusativ",
-        "note_ru": "привязанность к кому-либо, чему-либо: die Bindung an die Familie; обязательство, связанность чем-либо: die Bindung an den Vertrag",
-        "note_en": "attachment to someone, something: die Bindung an die Familie; commitment, being bound by: die Bindung an den Vertrag",
+        "note_ru": "обязательство перед чем-либо, связанность чем-либо: die Bindung an den Vertrag",
+        "note_en": "commitment, being bound by something: die Bindung an den Vertrag",
         "meaning_ru": "обязательство",
         "meaning_en": "commitment"
       }
@@ -54855,7 +54866,7 @@
     "example_ru": "Спецслужба собрала обширное досье на политика.",
     "example_en": "The secret service had compiled an extensive dossier on the politician.",
     "usage_note_ru": "Устар. также: der Dossier.",
-    "usage_note_en": "Obsolete also: der Dossier."
+    "usage_note_en": "Archaic also: der Dossier."
   },
   {
     "id": "noun-4045",
@@ -55621,7 +55632,7 @@
     "example_ru": "Завоевание города длилось три месяца.",
     "example_en": "The conquest of the city took three months.",
     "usage_note_ru": "Разг., шутл.: seine neueste Eroberung — его последняя победа (о новом увлечении).",
-    "usage_note_en": "Colloquial, jocular: seine neueste Eroberung — his latest conquest (a new romance)."
+    "usage_note_en": "Colloquial, humorous: seine neueste Eroberung — his latest conquest (a new romance)."
   },
   {
     "id": "noun-4100",
@@ -56007,7 +56018,7 @@
     "example_ru": "За роскошным фасадом скрывается современное здание.",
     "example_en": "Behind the magnificent façade lies a modern building.",
     "usage_note_ru": "В значении «видимость» — часто неодобрительное.",
-    "usage_note_en": "Often disapproving in the sense 'outward appearance'."
+    "usage_note_en": "Often derogatory in the sense 'outward appearance'."
   },
   {
     "id": "noun-4130",
@@ -57079,7 +57090,7 @@
     "example_ru": "Я больше не могу слушать его болтовню о футболе.",
     "example_en": "I can't listen to his drivel about football any more.",
     "usage_note_ru": "Разговорное, неодобрительное.",
-    "usage_note_en": "Colloquial, disapproving."
+    "usage_note_en": "Colloquial, derogatory."
   },
   {
     "id": "noun-4212",
@@ -57179,7 +57190,7 @@
     "example_ru": "Демонстрант провёл ночь под стражей в полиции.",
     "example_en": "The demonstrator spent the night in police custody.",
     "usage_note_ru": "Устар.: das Gewahrsam — тюрьма.",
-    "usage_note_en": "Obsolete: das Gewahrsam — prison."
+    "usage_note_en": "Archaic: das Gewahrsam — prison."
   },
   {
     "id": "noun-4220",
@@ -57488,7 +57499,7 @@
     "example_cloze": "Sie lernt seit zwei Jahren {{c1::Hebräisch}}, weil sie in Israel studieren möchte.",
     "example_ru": "Она уже два года учит иврит, потому что хочет учиться в Израиле.",
     "example_en": "She has been learning Hebrew for two years because she wants to study in Israel.",
-    "usage_note_ru": "Также: das Hebräische. Не путать с прилагательным hebräisch — еврейский, ивритский.",
+    "usage_note_ru": "Также: das Hebräische. Не путать с прилагательным hebräisch — древнееврейский, ивритский.",
     "usage_note_en": "Also: das Hebräische. Not to be confused with the adjective hebräisch 'Hebrew'."
   },
   {
@@ -57713,7 +57724,7 @@
     "example_ru": "Он проповедует бережливость, а сам ездит на «Порше», — вот лицемер!",
     "example_en": "He preaches thrift and drives a Porsche himself – what a hypocrite!",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-4262",
@@ -57879,7 +57890,7 @@
     "example_ru": "Ватага детей со смехом пронеслась по школьному двору.",
     "example_en": "A horde of children charged laughing across the school playground.",
     "usage_note_ru": "В значении «орда, толпа» часто неодобрительное.",
-    "usage_note_en": "Often disapproving in the sense 'horde, mob'."
+    "usage_note_en": "Often derogatory in the sense 'horde, mob'."
   },
   {
     "id": "noun-4275",
@@ -58273,7 +58284,7 @@
     "example_ru": "Весь инвентарь старого ресторана пустили с молотка.",
     "example_en": "All the fixtures and fittings of the old pub were auctioned off.",
     "usage_note_ru": "Шутл.: zum lebenden Inventar gehören — быть старожилом (фирмы, заведения).",
-    "usage_note_en": "Jocular: zum lebenden Inventar gehören — be part of the furniture."
+    "usage_note_en": "Humorous: zum lebenden Inventar gehören — be part of the furniture."
   },
   {
     "id": "noun-4306",
@@ -58493,7 +58504,7 @@
     "example_ru": "Город проводит масштабную кампанию в поддержку велосипедного движения.",
     "example_en": "The city is promoting cycling with a big campaign.",
     "usage_note_ru": "Устар.: военный поход.",
-    "usage_note_en": "Obsolete: military campaign."
+    "usage_note_en": "Archaic: military campaign."
   },
   {
     "id": "noun-4323",
@@ -58519,7 +58530,7 @@
     "example_ru": "Во дворе крепости до сих пор стоят три старые пушки.",
     "example_en": "Three old cannons still stand in the fortress courtyard.",
     "usage_note_ru": "В значении «ас» — разговорное; «револьвер» — фамильярное, шутливое. Разг.: unter aller Kanone — из рук вон плохо.",
-    "usage_note_en": "Colloquial in the sense 'ace'; very informal, jocular in the sense 'revolver'. Colloquial: unter aller Kanone — abysmal."
+    "usage_note_en": "Colloquial in the sense 'ace'; very informal, humorous in the sense 'revolver'. Colloquial: unter aller Kanone — abysmal."
   },
   {
     "id": "noun-4325",
@@ -58899,7 +58910,7 @@
     "example_ru": "Консул открыла выставку короткой речью.",
     "example_en": "The consul opened the exhibition with a short speech.",
     "usage_note_ru": "Устар.: жена консула.",
-    "usage_note_en": "Obsolete: wife of a consul."
+    "usage_note_en": "Archaic: wife of a consul."
   },
   {
     "id": "noun-4355",
@@ -59020,8 +59031,8 @@
     "example_cloze": "Im Märchen lebt im dunklen Wald eine seltsame {{c1::Kreatur}} mit drei Augen.",
     "example_ru": "В сказке в тёмном лесу живёт странное существо с тремя глазами.",
     "example_en": "In the fairy tale a strange creature with three eyes lives in the dark forest.",
-    "usage_note_ru": "В значении «создание (божье)» — книжное; в значении «ставленник» — неодобрительное.",
-    "usage_note_en": "Formal in the sense 'creature (of God)'; disapproving in the sense 'puppet'."
+    "usage_note_ru": "В значении «существо, создание» — книжное; в значении «ставленник» — неодобрительное.",
+    "usage_note_en": "Formal in the sense 'creature'; derogatory in the sense 'puppet'."
   },
   {
     "id": "noun-4364",
@@ -59167,7 +59178,7 @@
     "example_ru": "Над обеденным столом висит роскошная хрустальная люстра.",
     "example_en": "A magnificent crystal chandelier hangs above the dining table.",
     "usage_note_ru": "Разг., шутл.: jemandem geht ein Kronleuchter auf — кого-л. осенило.",
-    "usage_note_en": "Colloquial, jocular: jemandem geht ein Kronleuchter auf — the penny drops for someone."
+    "usage_note_en": "Colloquial, humorous: jemandem geht ein Kronleuchter auf — the penny drops for someone."
   },
   {
     "id": "noun-4374",
@@ -60173,7 +60184,7 @@
     "example_cloze": "Er ist ein direkter {{c1::Nachfahre}} des berühmten Komponisten.",
     "example_ru": "Он прямой потомок знаменитого композитора.",
     "example_en": "He is a direct descendant of the famous composer.",
-    "usage_note_ru": "Также (возвыш.): der Nachfahr.",
+    "usage_note_ru": "Также (высок.): der Nachfahr.",
     "usage_note_en": "Also (elevated): der Nachfahr.",
     "declension_note_ru": "Слабое склонение: den Nachfahren · mit dem Nachfahren · des Nachfahren.",
     "declension_note_en": "Weak declension: den Nachfahren · mit dem Nachfahren · des Nachfahren."
@@ -60368,7 +60379,7 @@
     "example_ru": "Старый крестьянин назвал своего ленивого племянника бездельником.",
     "example_en": "The old farmer called his lazy nephew a good-for-nothing.",
     "usage_note_ru": "Устаревающее; неодобрительное, часто как ругательство.",
-    "usage_note_en": "Dated; disapproving, often used as an insult."
+    "usage_note_en": "Dated; derogatory, often used as an insult."
   },
   {
     "id": "noun-4468",
@@ -60673,8 +60684,8 @@
     "example_cloze": "Der neue Filter entfernt fast alle {{c1::Partikel}} aus der Luft.",
     "example_ru": "Новый фильтр удаляет из воздуха почти все частицы.",
     "example_en": "The new filter removes almost all particles from the air.",
-    "usage_note_ru": "Особенно в профессиональной речи. Также: der Partikel; в профессиональной речи также die Partikel (мн. ч. Partikeln).",
-    "usage_note_en": "Mainly technical. Also: der Partikel; in technical use also die Partikel (plural Partikeln)."
+    "usage_note_ru": "Слово специальной речи. Род: das или der Partikel (мн. ч. die Partikel), также die Partikel (мн. ч. die Partikeln). Не путать: die Partikel (мн. ч. die Partikeln) — частица (в грамматике).",
+    "usage_note_en": "A technical word. Gender: das or der Partikel (plural die Partikel), also die Partikel (plural die Partikeln). Do not confuse: die Partikel (plural die Partikeln) — particle (in grammar)."
   },
   {
     "id": "noun-4491",
@@ -61100,7 +61111,7 @@
     "example_ru": "Концерн думает только о прибыли, а не об окружающей среде.",
     "example_en": "The corporation only thinks about profit, not about the environment.",
     "usage_note_ru": "Часто неодобрительное.",
-    "usage_note_en": "Often disapproving."
+    "usage_note_en": "Often derogatory."
   },
   {
     "id": "noun-4525",
@@ -61474,7 +61485,7 @@
     "example_ru": "После падения режима многие беженцы вернулись на родину.",
     "example_en": "After the fall of the regime, many refugees returned home.",
     "usage_note_ru": "Обычно неодобрительное.",
-    "usage_note_en": "Usually disapproving."
+    "usage_note_en": "Usually derogatory."
   },
   {
     "id": "noun-4553",
@@ -62134,7 +62145,7 @@
     "example_ru": "После учёбы она хотела полностью посвятить себя актёрской профессии.",
     "example_en": "After university she wanted to devote herself entirely to acting.",
     "usage_note_ru": "Разговорное. В значении «притворство» — также неодобрительное.",
-    "usage_note_en": "Colloquial. Also disapproving in the sense 'pretence'."
+    "usage_note_en": "Colloquial. Also derogatory in the sense 'pretence'."
   },
   {
     "id": "noun-4605",
@@ -62171,8 +62182,8 @@
     "word": "Schicksal",
     "article": "das",
     "plural": "Schicksale",
-    "translation_ru": "судьба, участь, доля; судьба, рок",
-    "translation_en": "fate, destiny, lot; fate, destiny",
+    "translation_ru": "судьба, участь, доля; рок, высшая сила",
+    "translation_en": "fate, destiny, lot; fate (as a higher power)",
     "example_de": "Das Schicksal der vermissten Bergsteiger ist bis heute ungeklärt.",
     "example_cloze": "Das {{c1::Schicksal}} der vermissten Bergsteiger ist bis heute ungeklärt.",
     "example_ru": "Судьба пропавших альпинистов до сих пор не выяснена.",
@@ -62326,7 +62337,7 @@
     "example_ru": "В сказке злодея в конце наказывают за его поступки.",
     "example_en": "In the fairy tale the villain is punished for his deeds in the end.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving.",
+    "usage_note_en": "Derogatory.",
     "declension_note_ru": "Слабое склонение: den Schurken · mit dem Schurken · des Schurken.",
     "declension_note_en": "Weak declension: den Schurken · mit dem Schurken · des Schurken."
   },
@@ -62342,7 +62353,7 @@
     "example_ru": "В новом шпионском фильме она играет элегантную злодейку.",
     "example_en": "In the new spy film she plays an elegant villain.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-4619",
@@ -62641,8 +62652,8 @@
     "word": "Solidarität",
     "article": "die",
     "plural": "Solidaritäten",
-    "translation_ru": "солидарность, сплочённость; солидарность, взаимная поддержка",
-    "translation_en": "solidarity; solidarity, mutual support",
+    "translation_ru": "солидарность, сплочённость; взаимная поддержка, взаимопомощь",
+    "translation_en": "solidarity; mutual support",
     "example_de": "Nach dem Hochwasser zeigten die Nachbarn große Solidarität mit den betroffenen Familien.",
     "example_cloze": "Nach dem Hochwasser zeigten die Nachbarn große {{c1::Solidarität}} mit den betroffenen Familien.",
     "example_ru": "После наводнения соседи проявили большую солидарность с пострадавшими семьями.",
@@ -62854,7 +62865,7 @@
     "plural_note_ru": "В значении «пустая фраза» обычно во мн. ч.",
     "plural_note_en": "Usually plural in the sense 'empty phrase'.",
     "usage_note_ru": "В значении «пустая фраза» — разговорное, неодобрительное; в значении «присказка» — разговорное. Устойчиво: Sprüche klopfen — бахвалиться (разг., неодобр.).",
-    "usage_note_en": "Colloquial and disapproving in the sense 'empty phrase'; colloquial in the sense 'catchphrase'. Set phrase: Sprüche klopfen — talk big (colloquial, disapproving)."
+    "usage_note_en": "Colloquial and derogatory in the sense 'empty phrase'; colloquial in the sense 'catchphrase'. Set phrase: Sprüche klopfen — talk big (colloquial, derogatory)."
   },
   {
     "id": "noun-4659",
@@ -62915,7 +62926,7 @@
     "example_cloze": "Die jungen Tomatenpflanzen werden an dünnen {{c1::Stäben}} aus Bambus festgebunden.",
     "example_ru": "Молодые помидоры подвязывают к тонким бамбуковым палкам.",
     "example_en": "The young tomato plants are tied to thin bamboo sticks.",
-    "usage_note_ru": "Устойчиво: den Stab über jemanden brechen — осудить кого-л. (возвыш.).",
+    "usage_note_ru": "Устойчиво: den Stab über jemanden brechen — осудить кого-л. (высок.).",
     "usage_note_en": "Set phrase: den Stab über jemanden brechen — condemn someone (elevated)."
   },
   {
@@ -63263,7 +63274,7 @@
     "example_ru": "В этом предложении подлежащее в виде исключения стоит в конце.",
     "example_en": "In this sentence the subject comes at the end for once.",
     "usage_note_ru": "В значении «тип (о человеке)» — неодобрительное.",
-    "usage_note_en": "Disapproving in the sense 'character (about a person)'."
+    "usage_note_en": "Derogatory in the sense 'character (about a person)'."
   },
   {
     "id": "noun-4690",
@@ -63356,8 +63367,8 @@
     "example_cloze": "Das grüne Fell dient dem Faultier als {{c1::Tarnung}} im Regenwald.",
     "example_ru": "Зелёный мех служит ленивцу маскировкой в тропическом лесу.",
     "example_en": "The green fur serves the sloth as camouflage in the rainforest.",
-    "plural_note_ru": "В значении «маскирование (действие)» без мн. ч.",
-    "plural_note_en": "No plural in the sense 'the act of camouflaging'."
+    "plural_note_ru": "В значении «маскировка» (как действие) без мн. ч.",
+    "plural_note_en": "No plural in the sense 'camouflage' (as an action)."
   },
   {
     "id": "noun-4697",
@@ -64219,7 +64230,7 @@
     "example_ru": "В марте в саду уже цветут первые фиалки.",
     "example_en": "The first violets are already flowering in the garden in March.",
     "usage_note_ru": "В значении «синяк под глазом» — разговорное, шутливое.",
-    "usage_note_en": "Colloquial and jocular in the sense 'black eye'."
+    "usage_note_en": "Colloquial and humorous in the sense 'black eye'."
   },
   {
     "id": "noun-4761",
@@ -64619,7 +64630,7 @@
     "example_ru": "Просто выбрасывать весь этот хлеб — расточительство.",
     "example_en": "It's a waste to just throw all that bread away.",
     "usage_note_ru": "Слегка неодобрительное.",
-    "usage_note_en": "Mildly disapproving."
+    "usage_note_en": "Mildly derogatory."
   },
   {
     "id": "noun-4790",
@@ -64927,7 +64938,7 @@
     "translation_en": "veteran (female)",
     "example_de": "Die Veteranin hat über dreißig Jahre im Rettungsdienst gearbeitet.",
     "example_cloze": "Die {{c1::Veteranin}} hat über dreißig Jahre im Rettungsdienst gearbeitet.",
-    "example_ru": "Эта ветеран более тридцати лет проработала в скорой помощи.",
+    "example_ru": "Эта женщина-ветеран более тридцати лет проработала в скорой помощи.",
     "example_en": "The veteran worked in the ambulance service for over thirty years."
   },
   {
@@ -65278,7 +65289,7 @@
     "plural_note_ru": "В приведённых значениях без мн. ч.",
     "plural_note_en": "No plural in the senses given.",
     "usage_note_ru": "В значении «прекрасный пол» — шутливое.",
-    "usage_note_en": "Jocular in the sense 'the ladies'."
+    "usage_note_en": "Humorous in the sense 'the ladies'."
   },
   {
     "id": "noun-4839",
@@ -65354,7 +65365,7 @@
     "example_ru": "Не слушай его, он просто воображала, который любит хвастаться.",
     "example_en": "Don't listen to him, he's just a self-important show-off.",
     "usage_note_ru": "Разговорное, неодобрительное.",
-    "usage_note_en": "Colloquial, disapproving."
+    "usage_note_en": "Colloquial, derogatory."
   },
   {
     "id": "noun-4845",
@@ -65464,7 +65475,7 @@
     "example_ru": "В этой нелепой шляпе он выглядит посмешищем.",
     "example_en": "In that silly hat he looks like a figure of fun.",
     "usage_note_ru": "В значении «посмешище» — разговорное, неодобрительное.",
-    "usage_note_en": "Colloquial and disapproving in the sense 'laughing stock'."
+    "usage_note_en": "Colloquial and derogatory in the sense 'laughing stock'."
   },
   {
     "id": "noun-4854",
@@ -65628,7 +65639,7 @@
     "example_ru": "Это совещание без чёткой повестки было пустой тратой времени.",
     "example_en": "That meeting without a clear agenda was a complete waste of time.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-4867",
@@ -65937,7 +65948,7 @@
     "example_ru": "Согласно старому суеверию, чёрная кошка приносит несчастье.",
     "example_en": "According to an old superstition, a black cat brings bad luck.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving.",
+    "usage_note_en": "Derogatory.",
     "declension_note_ru": "Склоняется как Gedanke: den Aberglauben · mit dem Aberglauben · des Aberglaubens. Также: der Aberglauben.",
     "declension_note_en": "Declined like Gedanke: den Aberglauben · mit dem Aberglauben · des Aberglaubens. Also: der Aberglauben."
   },
@@ -66682,7 +66693,7 @@
     "example_ru": "Комары так донимали, что я всю ночь гонялся за этими тварями.",
     "example_en": "The mosquitoes were so annoying that I spent the whole night chasing the beasts.",
     "usage_note_ru": "Разговорное, неодобрительное.",
-    "usage_note_en": "Colloquial, disapproving."
+    "usage_note_en": "Colloquial, derogatory."
   },
   {
     "id": "noun-4946",
@@ -67543,7 +67554,7 @@
     "plural_note_ru": "В значении «шрифт» без мн. ч.",
     "plural_note_en": "No plural in the sense 'typeface'.",
     "usage_note_ru": "Устойчиво (устар.): mit jemandem Fraktur reden — говорить с кем-л. без обиняков.",
-    "usage_note_en": "Set phrase (obsolete): mit jemandem Fraktur reden — talk straight with someone."
+    "usage_note_en": "Set phrase (archaic): mit jemandem Fraktur reden — talk straight with someone."
   },
   {
     "id": "noun-5012",
@@ -67761,7 +67772,7 @@
     "example_ru": "В старинном стихотворении рыцарь тоскует по своей далёкой супруге.",
     "example_en": "In the old poem the knight longs for his distant wife.",
     "usage_note_ru": "Устар., поэтическое.",
-    "usage_note_en": "Obsolete, poetic."
+    "usage_note_en": "Archaic, poetic."
   },
   {
     "id": "noun-5029",
@@ -67805,7 +67816,7 @@
     "example_ru": "Историк описывает битву как бессмысленную бойню без победителей.",
     "example_en": "The historian describes the battle as a senseless slaughter with no winners.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-5032",
@@ -67819,7 +67830,7 @@
     "example_ru": "В Австрии жандармерию в 2005 году объединили с полицией.",
     "example_en": "In Austria the gendarmerie was merged with the police in 2005.",
     "usage_note_ru": "Устар.; в Австрии — официальное название до 2005 года.",
-    "usage_note_en": "Obsolete; in Austria the official name until 2005."
+    "usage_note_en": "Archaic; in Austria the official name until 2005."
   },
   {
     "id": "noun-5033",
@@ -68100,7 +68111,7 @@
     "example_ru": "Какой-то грубиян в автобусе просто оттолкнул меня в сторону.",
     "example_en": "Some lout on the bus simply shoved me aside.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-5054",
@@ -68272,7 +68283,7 @@
     "example_ru": "Его план переплыть Атлантику на плоту — чистая фантазия.",
     "example_en": "His plan to cross the Atlantic on a raft is a pure pipe dream.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-5067",
@@ -68410,13 +68421,13 @@
     "article": "das",
     "plural": "Individuen",
     "translation_ru": "индивид, личность; (неодобр.) тип, субъект; особь",
-    "translation_en": "individual, person; (disapproving) character, individual; individual (organism)",
+    "translation_en": "individual, person; (derogatory) character, individual; individual (organism)",
     "example_de": "Die Schule soll jedes Kind als Individuum mit eigenen Stärken fördern.",
     "example_cloze": "Die Schule soll jedes Kind als {{c1::Individuum}} mit eigenen Stärken fördern.",
     "example_ru": "Школа должна поддерживать каждого ребёнка как личность с собственными сильными сторонами.",
     "example_en": "The school should support every child as an individual with their own strengths.",
     "usage_note_ru": "Книжное слово; в значении «тип, субъект» — часто неодобрительное.",
-    "usage_note_en": "Formal word; often disapproving in the sense 'character'."
+    "usage_note_en": "Formal word; often derogatory in the sense 'character'."
   },
   {
     "id": "noun-5078",
@@ -68486,7 +68497,7 @@
     "example_ru": "Современная постановка оперы разделила публику.",
     "example_en": "The modern production of the opera divided the audience.",
     "usage_note_ru": "В значении «инсценировка» — часто неодобрительное.",
-    "usage_note_en": "Often disapproving in the sense 'stage-managing'."
+    "usage_note_en": "Often derogatory in the sense 'stage-managing'."
   },
   {
     "id": "noun-5083",
@@ -68586,13 +68597,13 @@
     "article": "der",
     "plural": "Kadaver",
     "translation_ru": "труп (животного), падаль, туша; (неодобр.) тело, бренная плоть",
-    "translation_en": "carcass, cadaver; (disapproving) (worn-out) body",
+    "translation_en": "carcass, cadaver; (derogatory) (worn-out) body",
     "example_de": "Am Straßenrand lag der Kadaver eines überfahrenen Rehs.",
     "example_cloze": "Am Straßenrand lag der {{c1::Kadaver}} eines überfahrenen Rehs.",
     "example_ru": "На обочине лежал труп сбитой косули.",
     "example_en": "The carcass of a deer that had been run over lay at the roadside.",
     "usage_note_ru": "В значении «бренная плоть» — неодобрительное.",
-    "usage_note_en": "Disapproving in the sense 'worn-out body'."
+    "usage_note_en": "Derogatory in the sense 'worn-out body'."
   },
   {
     "id": "noun-5091",
@@ -68606,7 +68617,7 @@
     "example_ru": "Для охоты на кабанов охотник использует более крупный калибр.",
     "example_en": "The hunter uses a larger calibre for hunting wild boar.",
     "usage_note_ru": "В значении «измерительный инструмент» — устаревающее; в значении «сорт, масштаб» — разговорное, часто неодобрительное.",
-    "usage_note_en": "Dated in the sense 'gauge'; colloquial, often disapproving in the sense 'kind, sort'."
+    "usage_note_en": "Dated in the sense 'gauge'; colloquial, often derogatory in the sense 'kind, sort'."
   },
   {
     "id": "noun-5092",
@@ -68655,8 +68666,8 @@
     "example_cloze": "Im Film greift die {{c1::Kavallerie}} in letzter Sekunde ein und rettet die Siedler.",
     "example_ru": "В фильме кавалерия вмешивается в последнюю секунду и спасает поселенцев.",
     "example_en": "In the film the cavalry intervenes at the last second and saves the settlers.",
-    "plural_note_ru": "В значении «кавалеристы» без мн. ч.",
-    "plural_note_en": "No plural in the sense 'cavalrymen'.",
+    "plural_note_ru": "Как собирательное «кавалеристы» — без мн. ч.",
+    "plural_note_en": "As a collective noun ('cavalrymen') — no plural.",
     "usage_note_ru": "Историческое.",
     "usage_note_en": "Historical."
   },
@@ -69638,7 +69649,7 @@
     "example_ru": "Мой дядя считает себя великим поэтом и к каждому дню рождения пишет стихотворение.",
     "example_en": "My uncle thinks he is a great poet and writes a poem for every birthday.",
     "usage_note_ru": "Книжное устаревающее; в остальных случаях шутливое.",
-    "usage_note_en": "Formal and dated; otherwise jocular.",
+    "usage_note_en": "Formal and dated; otherwise humorous.",
     "declension_note_ru": "Слабое склонение: den Poeten · mit dem Poeten · des Poeten.",
     "declension_note_en": "Weak declension: den Poeten · mit dem Poeten · des Poeten."
   },
@@ -69654,7 +69665,7 @@
     "example_ru": "Маленькая поэтесса прочитала на школьном празднике своё собственное стихотворение.",
     "example_en": "The little poet recited a poem she had written herself at the school party.",
     "usage_note_ru": "Книжное устаревающее; в остальных случаях шутливое.",
-    "usage_note_en": "Formal and dated; otherwise jocular."
+    "usage_note_en": "Formal and dated; otherwise humorous."
   },
   {
     "id": "noun-5172",
@@ -69800,7 +69811,7 @@
     "plural_note_ru": "В значении «сухой закон» без мн. ч.",
     "plural_note_en": "No plural in the sense 'prohibition of alcohol'.",
     "usage_note_ru": "В значении «запрет» — устар.",
-    "usage_note_en": "Obsolete in the sense 'ban'."
+    "usage_note_en": "Archaic in the sense 'ban'."
   },
   {
     "id": "noun-5182",
@@ -70400,7 +70411,7 @@
     "plural_note_ru": "Мн. ч. редко; в значении «рабство» без мн. ч.",
     "plural_note_en": "The plural is rare; no plural in the sense 'slavery'.",
     "usage_note_ru": "В значении «рабство» — особенно в прошлом; в переносных значениях часто неодобрительное.",
-    "usage_note_en": "In the sense 'slavery' especially historical; in the figurative senses often disapproving."
+    "usage_note_en": "In the sense 'slavery' especially historical; in the figurative senses often derogatory."
   },
   {
     "id": "noun-5226",
@@ -70972,7 +70983,7 @@
     "example_ru": "Вышибала даже не пустил известных смутьянов в клуб.",
     "example_en": "The bouncer didn't even let the well-known troublemakers into the club.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-5270",
@@ -70986,7 +70997,7 @@
     "example_ru": "Учительница несправедливо считала мою сестру смутьянкой.",
     "example_en": "The teacher wrongly considered my sister a troublemaker.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Disapproving."
+    "usage_note_en": "Derogatory."
   },
   {
     "id": "noun-5271",
@@ -71114,7 +71125,7 @@
     "example_ru": "В Средние века за разврат могли изгнать из города.",
     "example_en": "In the Middle Ages, you could be banished from the town for lewdness.",
     "usage_note_ru": "Устар.",
-    "usage_note_en": "Obsolete."
+    "usage_note_en": "Archaic."
   },
   {
     "id": "noun-5281",
@@ -71661,7 +71672,7 @@
     "example_ru": "В музее золотой скипетр королевы лежит за толстым стеклом.",
     "example_en": "In the museum, the queen's golden sceptre lies behind thick glass.",
     "usage_note_ru": "Также: der Zepter. Устойчиво (шутливое): das Zepter schwingen — заправлять всем, командовать.",
-    "usage_note_en": "Also: der Zepter. Set phrase (jocular): das Zepter schwingen — rule the roost, be in charge."
+    "usage_note_en": "Also: der Zepter. Set phrase (humorous): das Zepter schwingen — rule the roost, be in charge."
   },
   {
     "id": "noun-5323",
@@ -72152,8 +72163,8 @@
     "word": "Geselle",
     "article": "der",
     "plural": "Gesellen",
-    "translation_ru": "подмастерье; (разг., часто пренебр.) тип, малый",
-    "translation_en": "journeyman; (colloquial, often pejorative) fellow, character",
+    "translation_ru": "подмастерье; (часто неодобр.) тип, малый",
+    "translation_en": "journeyman; (often derogatory) fellow, character",
     "example_de": "Nach der Lehre arbeitete er drei Jahre als Geselle.",
     "example_cloze": "Nach der Lehre arbeitete er drei Jahre als {{c1::Geselle}}.",
     "example_ru": "После ученичества он три года работал подмастерьем.",
@@ -72190,7 +72201,7 @@
     "word": "Kasten",
     "article": "der",
     "plural": "Kästen",
-    "translation_ru": "ящик, короб; (южн.-нем., австр., швейц.) шкаф",
+    "translation_ru": "ящик, короб; (южнонем., австр., швейц.) шкаф",
     "translation_en": "box, case, crate; (S. German, Austrian, Swiss) cupboard",
     "example_de": "Die Werkzeuge liegen im Kasten unter der Bank.",
     "example_cloze": "Die Werkzeuge liegen im {{c1::Kasten}} unter der Bank.",
@@ -72234,8 +72245,8 @@
     "word": "Kunde",
     "article": "die",
     "plural": "Kunden",
-    "translation_ru": "знание, учение (Erdkunde); (книжн., устар.) весть, известие",
-    "translation_en": "knowledge, study (Erdkunde); (literary, dated) tidings, news",
+    "translation_ru": "знание, учение (Erdkunde); (высок., устарев.) весть, известие",
+    "translation_en": "knowledge, study (Erdkunde); (elevated, dated) tidings, news",
     "example_de": "Die Kunde von seinem Sieg verbreitete sich schnell im ganzen Land.",
     "example_cloze": "Die {{c1::Kunde}} von seinem Sieg verbreitete sich schnell im ganzen Land.",
     "example_ru": "Весть о его победе быстро разнеслась по всей стране.",
@@ -72307,7 +72318,7 @@
     "article": "die",
     "plural": "Achten",
     "translation_ru": "внимание, осторожность (устар.); восьмёрка (цифра)",
-    "translation_en": "attention, care (dated); (the figure) eight",
+    "translation_en": "attention, care (archaic); (the figure) eight",
     "example_de": "Gib Acht, bei Glatteis sind die Stufen gefährlich!",
     "example_cloze": "Gib {{c1::Acht}}, bei Glatteis sind die Stufen gefährlich!",
     "example_ru": "Осторожно, в гололёд ступеньки скользкие!",
@@ -72334,7 +72345,7 @@
     "word": "Reis",
     "article": "das",
     "plural": "Reiser",
-    "translation_ru": "(книжн.) ветка, побег, прутик",
+    "translation_ru": "(высок.) ветка, побег, прутик",
     "translation_en": "(elevated) twig, sprig, shoot",
     "example_de": "Die Gärtnerin schnitt ein junges Reis vom Apfelbaum.",
     "example_cloze": "Die Gärtnerin schnitt ein junges {{c1::Reis}} vom Apfelbaum.",
@@ -72432,8 +72443,8 @@
     "example_cloze": "Die Großmutter trug ihre grauen {{c1::Haarflechten}} um den Kopf gelegt.",
     "example_ru": "Бабушка носила седые косы, уложенные вокруг головы.",
     "example_en": "Grandmother wore her grey braids wound round her head.",
-    "usage_note_ru": "Книжн., устар.; сейчас обычно der Zopf. Так у Гримма: Da ließ Rapunzel die Haarflechten herab — И Рапунцель спустила косы. Ср. die Flechte (устар.) — коса; сейчас — лишайник.",
-    "usage_note_en": "Literary, old-fashioned; today usually der Zopf. As in the Grimm tales: Da ließ Rapunzel die Haarflechten herab — So Rapunzel let down her braids. Cf. die Flechte (old) — braid; today — lichen."
+    "usage_note_ru": "Книжн., устар.; сейчас обычно der Zopf. Так у Гримма: Da ließ Rapunzel die Haarflechten herab — И Рапунцель спустила косы. Ср. die Flechte (высок., устар.) — коса; сейчас — лишайник.",
+    "usage_note_en": "Literary, old-fashioned; today usually der Zopf. As in the Grimm tales: Da ließ Rapunzel die Haarflechten herab — So Rapunzel let down her braids. Cf. die Flechte (elevated, archaic) — braid; today — lichen."
   },
   {
     "id": "noun-5376",
@@ -72538,14 +72549,14 @@
     "word": "Pack",
     "article": "das",
     "plural": "—",
-    "translation_ru": "(разг., неодобр.) сброд, сволочь; (устар.) пачка; колода (карт)",
-    "translation_en": "(colloquial, derogatory) rabble, riff-raff; (dated) bundle; pack (deck) of cards",
+    "translation_ru": "(разг., неодобр.) сброд, сволочь; колода (карт)",
+    "translation_en": "(colloquial, derogatory) rabble, riff-raff; pack (deck) of cards",
     "example_de": "Mit diesem Pack will ich nichts zu tun haben.",
     "example_cloze": "Mit diesem {{c1::Pack}} will ich nichts zu tun haben.",
     "example_ru": "С этим сбродом я не хочу иметь ничего общего.",
     "example_en": "I want nothing to do with that rabble.",
-    "usage_note_ru": "Сброд — грубое, без мн. ч. Старое «пачка, связка» (= der Pack, der Packen): ein Pack Karten, das ganze Pack — колода карт (так в «Алисе»); сейчас — ein Kartenspiel, ein Spiel Karten.",
-    "usage_note_en": "Rabble — rude, no plural. The old “bundle” (= der Pack, der Packen): ein Pack Karten, das ganze Pack — a pack of cards (as in Alice); today — ein Kartenspiel, ein Spiel Karten."
+    "usage_note_ru": "Сброд — грубое, без мн. ч. «Пачка, связка» — другое слово: der Pack, der Packen. Колода: ein Pack Karten, das ganze Pack — колода карт (так в «Алисе»); сейчас — ein Kartenspiel, ein Spiel Karten.",
+    "usage_note_en": "Rabble — rude, no plural. “Bundle” is another word: der Pack, der Packen. A pack of cards: ein Pack Karten, das ganze Pack — a pack of cards (as in Alice); today — ein Kartenspiel, ein Spiel Karten."
   },
   {
     "id": "noun-5383",
@@ -72599,5 +72610,33 @@
     "example_ru": "Память моего телефона опять заполнена.",
     "example_en": "My phone's memory is full again.",
     "source_url": "https://www.duden.de/rechtschreibung/Speicher"
+  },
+  {
+    "id": "noun-5386",
+    "word": "Weile",
+    "article": "die",
+    "plural": "—",
+    "translation_ru": "некоторое время, (недолгое) время",
+    "translation_en": "while, (short) time",
+    "example_de": "Warte bitte eine Weile, ich bin gleich fertig.",
+    "example_cloze": "Warte bitte eine {{c1::Weile}}, ich bin gleich fertig.",
+    "example_ru": "Подожди, пожалуйста, немного, я сейчас закончу.",
+    "example_en": "Please wait a while, I'll be ready in a moment.",
+    "usage_note_ru": "Обычно: eine Weile — какое-то время, недолго; nach einer Weile — через некоторое время; vor einer Weile — некоторое время назад.",
+    "usage_note_en": "Usually: eine Weile — for a while; nach einer Weile — after a while; vor einer Weile — a while ago."
+  },
+  {
+    "id": "noun-5387",
+    "word": "Schatz",
+    "article": "der",
+    "plural": "Schätze",
+    "translation_ru": "сокровище, клад; (разг.) милый, милая (в обращении); сокровище, ценность (о том, что очень дорого); (разг.) золото, прелесть (о человеке)",
+    "translation_en": "treasure, hoard; (colloquial) darling, sweetheart (form of address); treasure, prized possession; (colloquial) a gem, a treasure (of a person)",
+    "example_de": "Die Kinder haben im Garten einen Schatz vergraben.",
+    "example_cloze": "Die Kinder haben im Garten einen {{c1::Schatz}} vergraben.",
+    "example_ru": "Дети закопали в саду клад.",
+    "example_en": "The children buried a treasure in the garden.",
+    "usage_note_ru": "В обращении — и к мужчине, и к женщине: Schatz, kommst du? Уменьшительное: das Schätzchen.",
+    "usage_note_en": "As a form of address — to a man or a woman: Schatz, kommst du? Diminutive: das Schätzchen."
   }
 ]

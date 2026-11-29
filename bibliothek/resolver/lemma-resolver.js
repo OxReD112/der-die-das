@@ -20843,11 +20843,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (both pairs on the verb: «mit + Dativ · über + Akkusativ», the verb and both prepositions lit)
       if (chosen.length === 2) Object.assign(link,{pattern:chosen.map((l,n) => l.caseShown === false ? prepositionAt(l.p) : `${prepositionAt(l.p)} + ${caseOf[n]}`).join(' · '),
         pairs:chosen.map((l,n) => ({preposition:prepositionAt(l.p),case:caseOf[n]})),spans:[v,...chosen.map(l => l.p)].sort((a,b) => a-b).map(span)});
-      // the meaning of the noun's pair first, as governedSenseFirst does for a verb; the English line only when it
-      // has as many meanings
-      const senses = nounLink && v === selected ? chosen[0].senses || [] : [];
+      // the meaning of the noun's or the adjective's pair first, as governedSenseFirst does for a verb; the English line only when it
+      // has as many meanings (an adjective — a participle's too — by its own card's pairs on the lit preposition and case: zur … berechtigt)
+      const adjectivePairs = !nounLink && !isVerb && !isPreposition && v === selected && canonicalPos(card.pos) === 'Adjektiv'
+        ? complementFacts(card.item?.complements || lightRecord?.complements || []).filter(f => f.pair && f.pair.prep === prepositionAt(p) && f.pair.case === cases[0])
+          .map(f => [f.pair.prep, f.pair.case, f.meaningRu, f.element]) : [];
+      const senses = nounLink && v === selected ? chosen[0].senses || [] : adjectivePairs.length ? pairSenses(adjectivePairs) : [];
       // (the English places by the rows' own marks — meaning_en; a row without one keeps the English order)
-      const senseRows = nounLink && v === selected ? chosen[0].senseRows || [] : [];
+      const senseRows = nounLink && v === selected ? chosen[0].senseRows || [] : adjectivePairs.map(r => r[3]);
       const enMarked = senses.length ? markedSenses(card.item?.translation_en || lightRecord?.translation_en || card.translation?.en, senseRows, 'all', 'en') : null;
       const enAt = enMarked?.several || (Number.isInteger(enMarked?.first) ? [enMarked.first] : null);
       // (the Russian line with its marked meaning already first does not keep the English one from moving)

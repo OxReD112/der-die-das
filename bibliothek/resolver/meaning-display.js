@@ -203,11 +203,16 @@
   const LABEL_SET = [
     ['colloquial', 'разг.', 'разговорное', 'colloq.', 'colloquial', ['colloquial','familiar','vernacular','informal']],
     ['slang', 'жарг.', 'жаргонное', 'slang', 'slang', ['slang']],
-    ['vulgar', 'груб.', 'грубое', 'vulg.', 'vulgar', ['vulgar','obscene']],
-    ['derogatory', 'пренебр.', 'пренебрежительное', 'derog.', 'derogatory', ['offensive','derogatory','disapproving','impolite','slur','ethnic']],
-    ['dated', 'устар.', 'устаревшее', 'dated', 'dated', ['dated','archaic','obsolete']],
+    ['vulgar', 'вульг.', 'вульгарное', 'vulgar', 'vulgar', ['vulgar','obscene']],
+    ['derogatory', 'неодобр.', 'неодобрительное', 'derogatory', 'derogatory', ['offensive','derogatory','disapproving','impolite','slur','ethnic']],
+    // (WN 262: dated — устаревающее, archaic / obsolete — устаревшее)
+    ['dated', 'устарев.', 'устаревающее', 'dated', 'dated', ['dated']],
+    ['archaic', 'устар.', 'устаревшее', 'archaic', 'archaic', ['archaic','obsolete']],
     ['rare', 'редк.', 'редкое', 'rare', 'rare', ['rare','uncommon']],
-    ['literary', 'книжн.', 'книжное', 'lit.', 'literary', ['elevated','literary','formal']],
+    // (WN 262: elevated — высокое; formal — книжное)
+    ['elevated', 'высок.', 'высокое', 'elevated', 'elevated', ['elevated']],
+    ['literary', 'книжн.', 'книжное', 'lit.', 'literary', ['literary']],
+    ['formal', 'книжн.', 'книжное', 'formal', 'formal', ['formal']],
     ['poetic', 'поэт.', 'поэтическое', 'poet.', 'poetic', ['poetic']],
     ['figurative', 'перен.', 'переносное', 'fig.', 'figurative', ['figuratively']],
     ['humorous', 'шутл.', 'шутливое', 'hum.', 'humorous', ['humorous']],
@@ -217,7 +222,7 @@
     // (эвф. / euph., канц. / offic.)
     ['euphemistic', 'эвф.', 'эвфемизм', 'euph.', 'euphemism', ['euphemistic']],
     ['official', 'канц.', 'канцелярское', 'offic.', 'officialese', ['bureaucratese']],
-    ['regional', 'рег.', 'региональное', 'reg.', 'regional', ['regional','dialectal','Low-German','Central-German','Hunsrück','Bavaria',
+    ['regional', 'регион.', 'региональное', 'reg.', 'regional', ['regional','dialectal','Low-German','Central-German','Hunsrück','Bavaria',
       'Southern-Germany','southern-Germany','Northern-Germany','Upper-German','Rhineland','Westphalia','Berlin','Ruhrgebiet']],
     ['austrian', 'австр.', 'австрийское', 'Austrian', 'Austrian', ['Austria','Austrian']],
     ['swiss', 'швейц.', 'швейцарское', 'Swiss', 'Swiss', ['Switzerland','Liechtenstein','Swiss']]];
@@ -256,15 +261,23 @@
   }
   // Is the candidate an external dictionary entry (no own item)?
   const isExternal = candidate => candidate?.source === 'fallback' && !candidate.item;
+  // The usage label in brackets at the start of a meaning — «(разг.) », «(elevated, dated) », every word of it a label term — and the rest.
+  function leadLabel(part) {
+    const m = /^\s*\(([^()]+)\)\s*/u.exec(part), label = m && m[1].split(/\s*,\s*/u).every(w => LABEL_TERMS.has(w) || w.split(/\s+/u).every(x => /\.$/u.test(x) && LABEL_TERMS.has(x))) ? `(${m[1]}) ` : '';
+    return {label, rest:label ? part.slice(m[0].length) : part};
+  }
   // The shown parts of an external translation with their codes; a rude first meaning gives way to an ordinary one.
   function labelledParts(candidate, language) {
     // The Russian card text without the labels (russian-translations.js `labelledText`); the stored translation keeps them.
     const text = candidate.labelledText?.[language] || candidate.translation?.[language] || '';
-    // (a pack language keeps the brackets of its text — compactIn(); the codes are found by the text without them)
+    // (a pack language keeps the brackets of its text — compactIn(); the codes are found by the text without them; a light record keeps
+    // the label at the start of a meaning, as lightCompact(), and its own label stands for the codes of the external reading)
+    const light = candidate.light != null;
     const parts = isPack(language) ? [...new Set(meaningParts(text))]
-      : [...new Set(String(text).replace(/\([^()]*\)/g, '').split(';').map(labelKey).filter(Boolean))];
+      : [...new Set(String(text).split(';').map(part => { const {label, rest} = light ? leadLabel(part) : {label:'', rest:part};
+        const key = labelKey(rest.replace(/\([^()]*\)/g, '')); return key ? label + key : ''; }).filter(Boolean))];
     const codes = partCodes(candidate.meaningLabels?.[language], language === 'en' && Array.isArray(candidate.meanings) ? candidate.meanings : null);
-    const rows = parts.map(part => ({text:part, codes:codes.get(labelKey(part)) || []}));
+    const rows = parts.map(part => ({text:part, codes:light && leadLabel(part).label ? [] : codes.get(labelKey(part)) || []}));
     // (a pack language: its manifest's label table may name more rude codes — `rude` of labels.display)
     const table = isPack(language) ? candidate.labelTables?.[language] : null;
     // Is a labelled part rude (one of RUDE_LABELS, also by the pack's table)?
@@ -411,15 +424,21 @@
       return text.trim();
     }
     if (!ALL && down.length && ownCard(candidate)) return fit(meaningParts(text).slice(0, parts.length - down.length).join('; ')).text;
-    return ownCard(candidate) ? fit(text).text : compactIn(text, language);
+    return ownCard(candidate) ? fit(text).text : candidate.light != null ? lightCompact(text, language) : compactIn(text, language);
   }
+  // A light record's meaning keeps its usage label in brackets at its start, as an own card shows it — «(разг.) классный»,
+  // «(диал.) она», «(dialect) she» (WN 257 wrote the labels in brackets); the other brackets go, as for every short text.
+  const lightCompact = (text, language) => {
+    const parts = meaningParts(text).map(part => { const {label, rest} = leadLabel(part); return label + compactIn(rest, language); }).filter(part => part.trim());
+    return [...new Set(parts)].slice(0, shownCount(Infinity)).join('; ');
+  };
   // old meanings of an own card (`extra_meanings` {ru, en, register}) are never in the
   // short text; card(…, {all:true}) adds them at the end, so «ещё N значений» counts them and opens them (the same cut as
-  // every other hidden meaning). The register is a usage label of the label set (veraltet / veraltend → «устар.» / «dated»,
-  // gehoben → «книжн.» / «formal»; none — no label); an English popup takes only the English value and label.
-  const EXTRA_REGISTER = {veraltet:{id:'dated', ru:'устар.', ruFull:'устаревшее', en:'dated', enFull:'dated'},
-    veraltend:{id:'dated', ru:'устар.', ruFull:'устаревающее', en:'dated', enFull:'dated'},
-    gehoben:{id:'literary', ru:'книжн.', ruFull:'книжное', en:'formal', enFull:'formal'}};
+  // every other hidden meaning). The register is a usage label of the label set (veraltet → «устар.» / «archaic», veraltend →
+  // «устарев.» / «dated», gehoben → «высок.» / «elevated»; none — no label); an English popup takes only the English value and label.
+  const EXTRA_REGISTER = {veraltet:{id:'archaic', ru:'устар.', ruFull:'устаревшее', en:'archaic', enFull:'archaic'},
+    veraltend:{id:'dated', ru:'устарев.', ruFull:'устаревающее', en:'dated', enFull:'dated'},
+    gehoben:{id:'elevated', ru:'высок.', ruFull:'высокое', en:'elevated', enFull:'elevated'}};
   // The old meanings of an own card (extra_meanings) for the full card: [{text, labels}]; none for the short card.
   function extraMeanings(candidate, language) {
     if (!ALL || !ownCard(candidate) || !Array.isArray(candidate.item.extra_meanings)) return [];
@@ -886,10 +905,15 @@
   // A part shows its first two meanings; the rest is counted for «ещё N значений» (the part's own card).
   // An external part loses its brackets (Latin names, usage notes: «елец (Leuciscus leuciscus L.)»), as compact() does for
   // external cards; an own part keeps them, as its card does.
-  // A meaning of a part with a rude usage label (груб., пренебр., жарг. — RUDE_LABELS, the labels the cards show):
+  // A meaning of a part with a rude usage label (вульг., неодобр., жарг. — RUDE_LABELS, the labels the cards show):
   // an external meaning by its Russian label codes, an own meaning by its bracket at the start («(разг., неодобр.) рявкать»).
   const LABEL_WORDS = new Set([...LABEL_SET.flatMap(([, ru, , en]) => [ru, en]), ...Object.values(DOMAIN),
-    'вульг.', 'бран.', 'неодобр.', 'презр.', 'обсц.', 'прост.']);
+    'груб.', 'пренебр.', 'бран.', 'презр.', 'обсц.', 'прост.', 'фам.', 'южнонем.', 'офиц.', 'рег.', 'диал.']);
+  // (and the words a light record writes a label with in a bracket: the English names — (colloquial), (dialect), the domains — (botany),
+  // (electrical engineering), and a few abbreviations of its own — (мор.), (безл.))
+  const LABEL_TERMS = new Set([...LABEL_WORDS, ...LABEL_SET.map(row => row[4]), ...Object.keys(DOMAIN).map(code => code.replace(/-/gu, ' ')),
+    'dialect', 'dialectal', 'sport', 'technical', 'banking', 'weaving', 'impersonal', 'coarse',
+    'мор.', 'электр.', 'банк.', 'спец.', 'безл.']);
   // (abbreviations only — «вульг.»: a domain word written out in full, «радио», is a meaning: Funk — радио)
   const onlyLabels = m => { const w = String(m).split(/[\s,]+/u).filter(Boolean); return w.length > 0 && w.every(x => /\.$/u.test(x) && LABEL_WORDS.has(x)); };
   const RUDE_OWN = /^\([^()]*(?:груб|вульг|бран|неодобр|пренебр|презр|жарг|обсц|непристойн|оскорб)[^()]*\)/u;

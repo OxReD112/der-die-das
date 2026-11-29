@@ -17,8 +17,8 @@
   "id": "light-0002",
   "word": "geladen",
   "pos": "adj",
-  "translation_en": "loaded, charged; colloq. furious, fuming",
-  "translation_ru": "заряженный; разг. взбешённый"
+  "translation_en": "loaded, charged; (colloquial) furious, fuming",
+  "translation_ru": "заряженный; (разг.) взбешённый"
  },
  {
   "id": "light-0003",
@@ -72,8 +72,8 @@
   "id": "light-0009",
   "word": "zu",
   "pos": "adj",
-  "translation_en": "colloq. shut, closed; closed (shop); done up (fastened); slang hammered (drunk)",
-  "translation_ru": "разг. закрытый; закрыт (о магазине); застёгнутый; жарг. пьяный в хлам"
+  "translation_en": "(colloquial) shut, closed; closed (shop); done up (fastened); (colloquial) hammered (drunk)",
+  "translation_ru": "(разг.) закрытый; закрытый (о магазине); застёгнутый; (разг.) пьяный в хлам"
  },
  {
   "id": "light-0010",
@@ -86,8 +86,8 @@
   "id": "light-0011",
   "word": "hauptsache",
   "pos": "conj",
-  "translation_en": "colloq. as long as, the main thing is",
-  "translation_ru": "разг. главное, лишь бы"
+  "translation_en": "(colloquial) as long as, the main thing is",
+  "translation_ru": "(разг.) главное, лишь бы"
  },
  {
   "id": "light-0012",
@@ -142,7 +142,7 @@
   "word": "äußere",
   "pos": "adj",
   "translation_en": "outer, outside, exterior; external, foreign",
-  "translation_ru": "внешний, наружный; внешний, иностранный"
+  "translation_ru": "внешний, наружный; внешний (о политике), иностранный"
  },
  {
   "id": "light-0018",
@@ -221,8 +221,8 @@
   "id": "light-0027",
   "word": "cool",
   "pos": "adj",
-  "translation_en": "colloq. cool; calm, easy-going",
-  "translation_ru": "разг. классный, крутой; невозмутимый"
+  "translation_en": "(colloquial) cool; calm, easy-going",
+  "translation_ru": "(разг.) классный, крутой; невозмутимый"
  },
  {
   "id": "light-0028",
@@ -293,15 +293,15 @@
   "id": "light-0036",
   "word": "mist",
   "pos": "intj",
-  "translation_en": "colloq. darn!, crap!",
-  "translation_ru": "разг. чёрт!, блин!"
+  "translation_en": "(colloquial) darn!, crap!",
+  "translation_ru": "(разг.) чёрт!, блин!"
  },
  {
   "id": "light-0037",
   "word": "mannomann",
   "pos": "intj",
-  "translation_en": "colloq. boy oh boy!, wow!",
-  "translation_ru": "разг. ну и ну!, вот это да!"
+  "translation_en": "(colloquial) boy oh boy!, wow!",
+  "translation_ru": "(разг.) ну и ну!, вот это да!"
  },
  {
   "id": "light-0038",
@@ -346,15 +346,15 @@
   "id": "light-0043",
   "word": "piksen",
   "pos": "verb",
-  "translation_en": "colloq. to prick, to sting",
-  "translation_ru": "разг. колоть, покалывать"
+  "translation_en": "(colloquial) to prick, to sting",
+  "translation_ru": "(разг.) колоть, покалывать"
  },
  {
   "id": "light-0044",
   "word": "piken",
   "pos": "verb",
-  "translation_en": "colloq. to prick, to sting",
-  "translation_ru": "разг. колоть, покалывать"
+  "translation_en": "(colloquial) to prick, to sting",
+  "translation_ru": "(разг.) колоть, покалывать"
  },
  {
   "id": "light-0045",
@@ -452,8 +452,8 @@
   "pos": "noun",
   "gender": "f",
   "plural": "Spezies",
-  "translation_en": "species",
-  "translation_ru": "биол. вид"
+  "translation_en": "(biology) species",
+  "translation_ru": "(биол.) вид"
  },
  {
   "id": "light-0057",
@@ -543,8 +543,8 @@
   "pos": "noun",
   "gender": "m",
   "plural": "Knallköpfe",
-  "translation_en": "colloq. idiot, blockhead",
-  "translation_ru": "разг. болван, придурок"
+  "translation_en": "(colloquial) idiot, blockhead",
+  "translation_ru": "(разг.) болван, придурок"
  },
  {
   "id": "light-0068",
@@ -883,8 +883,8 @@
   "pos": "noun",
   "gender": "m",
   "plural": "Nerds",
-  "translation_en": "colloq. nerd, geek",
-  "translation_ru": "разг. ботаник, компьютерщик"
+  "translation_en": "(colloquial) nerd, geek",
+  "translation_ru": "(разг.) ботаник, компьютерщик"
  },
  {
   "id": "light-0109",
@@ -939,8 +939,8 @@
   "pos": "noun",
   "gender": "n",
   "plural": "Mikros",
-  "translation_en": "colloq. mic, microphone",
-  "translation_ru": "разг. микрофон"
+  "translation_en": "(colloquial) mic, microphone",
+  "translation_ru": "(разг.) микрофон"
  },
  {
   "id": "light-0115",
@@ -1006,12 +1006,6 @@
   "translation_ru": "число пи; пи, греческая буква"
  },
  {
-  "id": "light-0121",
-  "word": "Sicht",
-  "pos": "noun",
-  "complements": null
- },
- {
   "id": "light-0122",
   "word": "hinwenden",
   "pos": "verb",
@@ -1057,22 +1051,38 @@
   "complements": [
    {
     "pattern": "zu + Dativ",
-    "note_ru": "расстояние до кого-либо, чего-либо: Abstand zum Vordermann; промежуток времени: der zeitliche Abstand zum letzten Treffen; сдержанность: Abstand zu den Kollegen halten",
-    "note_en": "distance to someone, something: Abstand zum Vordermann; interval: der zeitliche Abstand zum letzten Treffen; reserve: Abstand zu den Kollegen halten"
-   },
-   {
-    "pattern": "von + Dativ",
-    "note_ru": "расстояние от чего-либо: Abstand von der Straße; промежуток времени: im Abstand von zwei Jahren",
-    "note_en": "distance from something: Abstand von der Straße; interval: im Abstand von zwei Jahren",
+    "note_ru": "расстояние до кого-либо, чего-либо: Abstand zum Vordermann",
+    "note_en": "distance to someone, something: Abstand zum Vordermann",
     "meaning_ru": "расстояние, дистанция, промежуток",
     "meaning_en": "distance, gap, space"
    },
    {
     "pattern": "von + Dativ",
-    "note_ru": "расстояние от чего-либо: Abstand von der Straße; промежуток времени: im Abstand von zwei Jahren",
-    "note_en": "distance from something: Abstand von der Straße; interval: im Abstand von zwei Jahren",
+    "note_ru": "расстояние от чего-либо: Abstand von der Straße",
+    "note_en": "distance from something: Abstand von der Straße",
+    "meaning_ru": "расстояние, дистанция, промежуток",
+    "meaning_en": "distance, gap, space"
+   },
+   {
+    "pattern": "zu + Dativ",
+    "note_ru": "промежуток времени до чего-либо или с чего-либо: der zeitliche Abstand zum letzten Treffen",
+    "note_en": "time gap to or since something: der zeitliche Abstand zum letzten Treffen",
     "meaning_ru": "интервал, промежуток времени",
     "meaning_en": "interval, time gap"
+   },
+   {
+    "pattern": "von + Dativ",
+    "note_ru": "интервал, промежуток (времени) в сколько-либо: im Abstand von zwei Jahren — с интервалом в два года",
+    "note_en": "an interval of (some time): im Abstand von zwei Jahren",
+    "meaning_ru": "интервал, промежуток времени",
+    "meaning_en": "interval, time gap"
+   },
+   {
+    "pattern": "zu + Dativ",
+    "note_ru": "сдержанность по отношению к кому-либо: Abstand zu den Kollegen halten",
+    "note_en": "reserve towards someone: Abstand zu den Kollegen halten",
+    "meaning_ru": "дистанция, сдержанность",
+    "meaning_en": "distance, reserve"
    }
   ]
  },
@@ -1139,15 +1149,15 @@
    },
    {
     "pattern": "auf + Akkusativ",
-    "note_ru": "охота на кого-либо: die Jagd auf Hasen; погоня за кем-либо: die Jagd auf den Täter",
-    "note_en": "hunt for someone: die Jagd auf Hasen; chase after someone: die Jagd auf den Täter",
+    "note_ru": "охота на кого-либо: die Jagd auf Hasen",
+    "note_en": "hunt for someone: die Jagd auf Hasen",
     "meaning_ru": "охота",
     "meaning_en": "hunt, hunting"
    },
    {
     "pattern": "auf + Akkusativ",
-    "note_ru": "охота на кого-либо: die Jagd auf Hasen; погоня за кем-либо: die Jagd auf den Täter",
-    "note_en": "hunt for someone: die Jagd auf Hasen; chase after someone: die Jagd auf den Täter",
+    "note_ru": "погоня за кем-либо: die Jagd auf den Täter",
+    "note_en": "chase after someone: die Jagd auf den Täter",
     "meaning_ru": "погоня",
     "meaning_en": "chase, pursuit"
    }
@@ -1162,15 +1172,15 @@
   "complements": [
    {
     "pattern": "über + Akkusativ",
-    "note_ru": "жалоба на кого-либо, что-либо: Klagen über den Service; сетование о чём-либо: die Klage über den Verlust",
-    "note_en": "complaint about someone, something: Klagen über den Service; lament over something: die Klage über den Verlust",
+    "note_ru": "жалоба на кого-либо, что-либо: Klagen über den Service",
+    "note_en": "complaint about someone, something: Klagen über den Service",
     "meaning_ru": "жалоба",
     "meaning_en": "complaint"
    },
    {
     "pattern": "über + Akkusativ",
-    "note_ru": "жалоба на кого-либо, что-либо: Klagen über den Service; сетование о чём-либо: die Klage über den Verlust",
-    "note_en": "complaint about someone, something: Klagen über den Service; lament over something: die Klage über den Verlust",
+    "note_ru": "сетование о чём-либо: die Klage über den Verlust",
+    "note_en": "lament over something: die Klage über den Verlust",
     "meaning_ru": "плач, сетование",
     "meaning_en": "lament, lamentation"
    },
@@ -1250,15 +1260,15 @@
   "complements": [
    {
     "pattern": "nach + Dativ",
-    "note_ru": "крик, зов о чём-либо: der Ruf nach Hilfe; призыв к чему-либо, требование: der Ruf nach Reformen",
-    "note_en": "cry, call for something: der Ruf nach Hilfe; call for, demand for something: der Ruf nach Reformen",
+    "note_ru": "крик, зов о чём-либо: der Ruf nach Hilfe",
+    "note_en": "cry, call for something: der Ruf nach Hilfe",
     "meaning_ru": "крик, оклик, зов",
     "meaning_en": "call, shout, cry"
    },
    {
     "pattern": "nach + Dativ",
-    "note_ru": "крик, зов о чём-либо: der Ruf nach Hilfe; призыв к чему-либо, требование: der Ruf nach Reformen",
-    "note_en": "cry, call for something: der Ruf nach Hilfe; call for, demand for something: der Ruf nach Reformen",
+    "note_ru": "призыв к чему-либо, требование чего-либо: der Ruf nach Reformen",
+    "note_en": "call for, demand for something: der Ruf nach Reformen",
     "meaning_ru": "призыв, требование",
     "meaning_en": "call, demand"
    }
@@ -1373,7 +1383,7 @@
   "id": "light-0143",
   "word": "Verlass",
   "pos": "noun",
-  "translation_ru": "надёжность, на кого можно положиться",
+  "translation_ru": "надёжность, возможность положиться (на кого-либо)",
   "translation_en": "reliance, reliability",
   "complements": [
    {
@@ -1469,7 +1479,7 @@
    "m",
    "n"
   ],
-  "translation_ru": "отвращение, омерзение; противный человек",
+  "translation_ru": "отвращение, омерзение; (разг.) противный человек",
   "complements": [
    {
     "pattern": "vor + Dativ",
@@ -1479,7 +1489,7 @@
     "meaning_en": "disgust, revulsion"
    }
   ],
-  "translation_en": "disgust, revulsion; colloq. obnoxious person"
+  "translation_en": "disgust, revulsion; (colloquial) obnoxious person"
  },
  {
   "id": "light-0151",
@@ -1605,8 +1615,8 @@
   "pos": "noun",
   "gender": "m",
   "plural": "Sonnenbrände",
-  "translation_en": "sunburn; literary burning heat of the sun",
-  "translation_ru": "солнечный ожог; книжн. палящее солнце, зной"
+  "translation_en": "sunburn; (elevated) burning heat of the sun",
+  "translation_ru": "солнечный ожог; (высок.) палящее солнце, зной"
  },
  {
   "id": "light-0162",
@@ -1681,8 +1691,8 @@
   "word": "verkalken",
   "pos": "verb",
   "auxiliary": "sein",
-  "translation_en": "to calcify; to fur up, to scale; colloq. to become senile",
-  "translation_ru": "обызвествляться; покрываться накипью; разг. впадать в маразм"
+  "translation_en": "to calcify; to fur up, to scale; (colloquial) to become senile",
+  "translation_ru": "обызвествляться; покрываться накипью; (разг.) впадать в маразм"
  },
  {
   "id": "light-0172",
@@ -1703,16 +1713,16 @@
   "id": "light-0174",
   "word": "diklin",
   "pos": "adj",
-  "translation_en": "bot. diclinous, unisexual",
-  "translation_ru": "ботан. раздельнополый, диклинный"
+  "translation_en": "(botany) diclinous, unisexual",
+  "translation_ru": "(бот.) раздельнополый, диклинный"
  },
  {
   "id": "light-0175",
   "word": "Mittellinie",
   "pos": "noun",
   "gender": "f",
-  "translation_en": "sport halfway line; centre line of a road",
-  "translation_ru": "спорт. средняя линия поля; осевая линия дороги"
+  "translation_en": "(sport) halfway line; centre line of a road",
+  "translation_ru": "(спорт.) средняя линия поля; осевая линия дороги"
  },
  {
   "id": "light-0176",
@@ -1734,16 +1744,16 @@
   "word": "Anreißzirkel",
   "pos": "noun",
   "gender": "m",
-  "translation_en": "tech. scribing compass, dividers",
-  "translation_ru": "техн. разметочный циркуль"
+  "translation_en": "(technical) scribing compass, dividers",
+  "translation_ru": "(техн.) разметочный циркуль"
  },
  {
   "id": "light-0179",
   "word": "Quartilsabstand",
   "pos": "noun",
   "gender": "m",
-  "translation_en": "math. interquartile range",
-  "translation_ru": "матем. межквартильный размах"
+  "translation_en": "(mathematics) interquartile range",
+  "translation_ru": "(матем.) межквартильный размах"
  },
  {
   "id": "light-0180",
@@ -1766,16 +1776,16 @@
   "word": "Schiffskreisel",
   "pos": "noun",
   "gender": "m",
-  "translation_en": "naut. ship stabilizer gyroscope",
-  "translation_ru": "морск. гироскопический успокоитель качки"
+  "translation_en": "(nautical) ship stabilizer gyroscope",
+  "translation_ru": "(мор.) гироскопический успокоитель качки"
  },
  {
   "id": "light-0183",
   "word": "Bewegungsstörung",
   "pos": "noun",
   "gender": "f",
-  "translation_en": "disruption of movement, disturbance of movement; med. movement disorder",
-  "translation_ru": "нарушение движения; мед. двигательное расстройство"
+  "translation_en": "disruption of movement, disturbance of movement; (medicine) movement disorder",
+  "translation_ru": "нарушение движения; (мед.) двигательное расстройство"
  },
  {
   "id": "light-0184",
@@ -1789,8 +1799,8 @@
   "word": "Hornklee",
   "pos": "noun",
   "gender": "m",
-  "translation_en": "bot. bird's-foot trefoil",
-  "translation_ru": "ботан. лядвенец"
+  "translation_en": "(botany) bird's-foot trefoil",
+  "translation_ru": "(бот.) лядвенец"
  },
  {
   "id": "light-0186",
@@ -1843,8 +1853,8 @@
   "word": "Satzlängenverteilung",
   "pos": "noun",
   "gender": "f",
-  "translation_en": "ling. sentence length distribution",
-  "translation_ru": "лингв. распределение длины предложений"
+  "translation_en": "(linguistics) sentence length distribution",
+  "translation_ru": "(лингв.) распределение длины предложений"
  },
  {
   "id": "light-0193",
@@ -1866,8 +1876,8 @@
   "word": "Interorezeptor",
   "pos": "noun",
   "gender": "m",
-  "translation_en": "physiol. interoceptor",
-  "translation_ru": "физиол. интерорецептор"
+  "translation_en": "(physiology) interoceptor",
+  "translation_ru": "(физиол.) интерорецептор"
  },
  {
   "id": "light-0196",
@@ -1940,8 +1950,8 @@
   "id": "light-0203",
   "word": "ferrielektrisch",
   "pos": "adj",
-  "translation_en": "phys. ferrielectric",
-  "translation_ru": "физ. ферриэлектрический"
+  "translation_en": "(physics) ferrielectric",
+  "translation_ru": "(физ.) ферриэлектрический"
  },
  {
   "id": "light-0204",
@@ -1956,8 +1966,8 @@
   "word": "Erdschluß",
   "pos": "noun",
   "gender": "m",
-  "translation_en": "electr. earth fault, ground fault",
-  "translation_ru": "эл. замыкание на землю"
+  "translation_en": "(electrical engineering) earth fault, ground fault",
+  "translation_ru": "(электр.) замыкание на землю"
  },
  {
   "id": "light-0206",
@@ -1993,24 +2003,24 @@
    "angekörnt",
    "anzukörnen"
   ],
-  "translation_en": "tech. to centre-punch; hunt. to bait with grain",
-  "translation_ru": "техн. кернить, накернивать; охот. приманивать зерном"
+  "translation_en": "(technical) to centre-punch; (hunting) to bait with grain",
+  "translation_ru": "(техн.) кернить, накернивать; (охот.) приманивать зерном"
  },
  {
   "id": "light-0209",
   "word": "Meteoropathie",
   "pos": "noun",
   "gender": "f",
-  "translation_en": "med. meteoropathy, weather sensitivity",
-  "translation_ru": "мед. метеопатия, метеочувствительность"
+  "translation_en": "(medicine) meteoropathy, weather sensitivity",
+  "translation_ru": "(мед.) метеопатия, метеочувствительность"
  },
  {
   "id": "light-0210",
   "word": "Meerzwiebel",
   "pos": "noun",
   "gender": "f",
-  "translation_en": "bot. sea squill",
-  "translation_ru": "ботан. морской лук"
+  "translation_en": "(botany) sea squill",
+  "translation_ru": "(бот.) морской лук"
  },
  {
   "id": "light-0211",
@@ -2049,8 +2059,8 @@
   "word": "Trampfahrt",
   "pos": "noun",
   "gender": "f",
-  "translation_en": "naut. tramp voyage; tramp shipping",
-  "translation_ru": "морск. трамповый рейс; трамповое судоходство"
+  "translation_en": "(nautical) tramp voyage; tramp shipping",
+  "translation_ru": "(мор.) трамповый рейс; трамповое судоходство"
  },
  {
   "id": "light-0216",
@@ -2102,8 +2112,8 @@
   "word": "Tendenzschutz",
   "pos": "noun",
   "gender": "m",
-  "translation_en": "protection of an organization's ideological orientation",
-  "translation_ru": "юр. особая защита идейной направленности организации"
+  "translation_en": "(law) protection of an organization's ideological orientation",
+  "translation_ru": "(юр.) особая защита идейной направленности организации"
  },
  {
   "id": "light-0223",
@@ -2141,8 +2151,8 @@
   "word": "Schruppfeile",
   "pos": "noun",
   "gender": "f",
-  "translation_en": "tech. rough file, roughing file",
-  "translation_ru": "техн. драчёвый напильник"
+  "translation_en": "(technical) rough file, roughing file",
+  "translation_ru": "(техн.) драчёвый напильник"
  },
  {
   "id": "light-0228",
@@ -2181,24 +2191,24 @@
   "word": "Vomitivum",
   "pos": "noun",
   "gender": "n",
-  "translation_en": "med. emetic",
-  "translation_ru": "мед. рвотное средство"
+  "translation_en": "(medicine) emetic",
+  "translation_ru": "(мед.) рвотное средство"
  },
  {
   "id": "light-0233",
   "word": "Vomitiv",
   "pos": "noun",
   "gender": "n",
-  "translation_en": "med. emetic",
-  "translation_ru": "мед. рвотное средство"
+  "translation_en": "(medicine) emetic",
+  "translation_ru": "(мед.) рвотное средство"
  },
  {
   "id": "light-0234",
   "word": "Emetikum",
   "pos": "noun",
   "gender": "n",
-  "translation_en": "emetic",
-  "translation_ru": "мед. рвотное средство"
+  "translation_en": "(medicine) emetic",
+  "translation_ru": "(мед.) рвотное средство"
  },
  {
   "id": "light-0235",
@@ -2221,8 +2231,8 @@
   "word": "Patronat",
   "pos": "noun",
   "gender": "n",
-  "translation_en": "hist. patronate; patronage, auspices; eccl. patronage, advowson",
-  "translation_ru": "ист. патронат; покровительство, шефство; церк. право патроната"
+  "translation_en": "(history) patronate; patronage, auspices; (church) patronage, advowson",
+  "translation_ru": "(ист.) патронат; покровительство, шефство; (церк.) право патроната"
  },
  {
   "id": "light-0238",
@@ -2240,8 +2250,8 @@
    "n",
    "f"
   ],
-  "translation_en": "bridge, card game; music bridge of a song",
-  "translation_ru": "бридж, карточная игра; муз. бридж, связка в песне"
+  "translation_en": "bridge, card game; (music) bridge of a song",
+  "translation_ru": "бридж, карточная игра; (муз.) бридж, связка в песне"
  },
  {
   "id": "light-0240",
@@ -2271,7 +2281,7 @@
   "pos": "noun",
   "gender": "m",
   "translation_en": "a crack, a chink",
-  "translation_ru": "на щёлку, на узкую щель"
+  "translation_ru": "щёлка, узкая щель"
  },
  {
   "id": "light-0244",
@@ -2279,8 +2289,8 @@
   "pos": "noun",
   "gender": "m",
   "plural": "Knebelbärte",
-  "translation_en": "dated twirled moustache with a pointed beard",
-  "translation_ru": "устар. закрученные усы с бородкой клинышком"
+  "translation_en": "twirled moustache with a pointed beard",
+  "translation_ru": "закрученные усы с бородкой клинышком"
  },
  {
   "id": "light-0245",
@@ -2412,58 +2422,64 @@
   "id": "light-0263",
   "word": "gleichen",
   "pos": "verb",
-  "translation_ru": "равняться, быть равным; походить, быть похожим; устар. выравнивать, проверять"
+  "translation_ru": "равняться, быть равным; походить, быть похожим",
+  "translation_en": "to equal, to be equal; to resemble, to look like"
  },
  {
   "id": "light-0264",
   "word": "Kopulation",
   "pos": "noun",
-  "translation_ru": "копуляция, спаривание; бот. прививка; устар. бракосочетание, венчание"
+  "translation_ru": "копуляция, спаривание; (бот.) прививка; (устар.) бракосочетание, венчание",
+  "translation_en": "copulation, mating; (botany) grafting; (archaic) marriage, wedding"
  },
  {
   "id": "light-0265",
   "word": "kopulieren",
   "pos": "verb",
-  "translation_ru": "спариваться, совокупляться; бот. прививать; устар. венчать"
+  "translation_ru": "спариваться, совокупляться; (бот.) прививать; (устар.) венчать",
+  "translation_en": "to mate, to copulate; (botany) to graft; (archaic) to marry (a couple)"
  },
  {
   "id": "light-0266",
   "word": "Augenmerk",
   "pos": "noun",
-  "translation_ru": "внимание; предмет особого внимания; устар. цель, мишень"
+  "translation_ru": "внимание; предмет особого внимания; (устар.) цель, мишень",
+  "translation_en": "attention; object of special attention; (archaic) aim, target"
  },
  {
   "id": "light-0267",
   "word": "bequemen",
   "pos": "verb",
-  "translation_ru": "решаться нехотя, соизволить; устар. довольствоваться; устар. приспосабливать; устар. побуждать, вынуждать"
+  "translation_ru": "решаться нехотя, соизволить; (устар.) приспосабливать",
+  "translation_en": "to deign, to bring oneself (reluctantly); (archaic) to adapt"
  },
  {
   "id": "light-0268",
   "word": "beifallen",
   "pos": "verb",
-  "translation_ru": "устар. приходить на ум; устар. соглашаться, присоединяться",
-  "translation_en": "dated to occur to someone, to come to mind; dated to agree, to side with"
+  "translation_ru": "(устарев.) приходить на ум; (устар.) соглашаться, присоединяться",
+  "translation_en": "(dated) to occur to someone, to come to mind; (archaic) to agree, to side with"
  },
  {
   "id": "light-0269",
   "word": "verketzern",
   "pos": "verb",
-  "translation_ru": "поносить, хулить, клеветать; устар. объявлять еретиком"
+  "translation_ru": "поносить, хулить, клеветать; (устар.) объявлять еретиком",
+  "translation_en": "to vilify, to decry, to slander; (dated) to declare a heretic"
  },
  {
   "id": "light-0270",
   "word": "buhlen",
   "pos": "verb",
-  "translation_ru": "добиваться, домогаться, заискивать; устар. ухаживать, волочиться; устар. миловаться, любезничать",
-  "translation_en": "to vie (for), to court (favour); archaic to woo, to court; archaic to make love, to have an affair (with)",
+  "translation_ru": "добиваться, домогаться, заискивать; (устар.) ухаживать, волочиться; (устар.) миловаться, любезничать",
+  "translation_en": "to vie (for), to court (favour); (archaic) to woo, to court; (archaic) to make love, to have an affair (with)",
   "complements": [
    {
     "pattern": "um + Akkusativ",
     "source": "Duden (1): «um die Gunst der Wählerschaft buhlen»",
     "source_kind": "duden",
     "note_ru": "добиваться чего-либо (неодобр.): Die Parteien buhlen um die Gunst der Wähler.",
-    "note_en": "to vie for something (pejorative): Die Parteien buhlen um die Gunst der Wähler.",
+    "note_en": "to vie for something (derogatory): Die Parteien buhlen um die Gunst der Wähler.",
     "meaning_ru": "добиваться, домогаться, заискивать",
     "meaning_en": "to vie (for), to court (favour)",
     "prep_required": true
@@ -2474,8 +2490,8 @@
     "source_kind": "duden",
     "note_ru": "(устар.) свататься, добиваться чьей-либо любви: Zwei Ritter buhlten um die schöne Gräfin.",
     "note_en": "(archaic) to woo, to court someone: Zwei Ritter buhlten um die schöne Gräfin.",
-    "meaning_ru": "устар. ухаживать, волочиться",
-    "meaning_en": "archaic to woo, to court"
+    "meaning_ru": "(устар.) ухаживать, волочиться",
+    "meaning_en": "(archaic) to woo, to court"
    },
    {
     "pattern": "mit + Dativ",
@@ -2483,8 +2499,8 @@
     "source_kind": "duden",
     "note_ru": "(устар.) любезничать, миловаться с кем-либо: Sie buhlte mit dem jungen Grafen.",
     "note_en": "(archaic) to make love to someone, to dally with someone: Sie buhlte mit dem jungen Grafen.",
-    "meaning_ru": "устар. миловаться, любезничать",
-    "meaning_en": "archaic to make love, to have an affair (with)"
+    "meaning_ru": "(устар.) миловаться, любезничать",
+    "meaning_en": "(archaic) to make love, to have an affair (with)"
    }
   ]
  },
@@ -2492,58 +2508,64 @@
   "id": "light-0271",
   "word": "verpönen",
   "pos": "verb",
-  "translation_ru": "осуждать, отвергать; устар. запрещать под угрозой наказания"
+  "translation_ru": "осуждать, отвергать",
+  "translation_en": "to condemn, to reject"
  },
  {
   "id": "light-0272",
   "word": "Ökonomie",
   "pos": "noun",
-  "translation_ru": "экономика, хозяйство; экономика, экономическая теория; экономия, бережливость; австр., устар. имение, поместье"
+  "translation_ru": "экономика, хозяйство; экономика, экономическая теория; экономия, бережливость; (австр., устар.) имение, поместье",
+  "translation_en": "economy, management; economics, economic theory; thrift, frugality; (Austrian, archaic) estate, manor"
  },
  {
   "id": "light-0273",
   "word": "rekognoszieren",
   "pos": "verb",
-  "translation_ru": "шутл. разузнавать, выяснять; швейц. воен. разведывать местность; устар. удостоверять, признавать подлинность"
+  "translation_ru": "(шутл.) разузнавать, выяснять; (швейц. воен.) разведывать местность; удостоверять, признавать подлинность",
+  "translation_en": "(humorous) to find out, to scout out; (Swiss, military) to reconnoitre (terrain); to certify, to acknowledge as genuine"
  },
  {
   "id": "light-0274",
   "word": "honorieren",
   "pos": "verb",
-  "translation_ru": "оплачивать, выплачивать гонорар; вознаграждать, ценить по достоинству; банк. оплачивать вексель, чек",
-  "translation_en": "to pay a fee for, to remunerate; to reward, to appreciate; bank. to honour a bill, a cheque"
+  "translation_ru": "оплачивать, выплачивать гонорар; вознаграждать, ценить по достоинству; (банк.) оплачивать вексель, чек",
+  "translation_en": "to pay a fee for, to remunerate; to reward, to appreciate; (banking) to honour a bill, a cheque"
  },
  {
   "id": "light-0275",
   "word": "vertrödeln",
   "pos": "verb",
-  "translation_ru": "тратить попусту время; устар. продавать за бесценок"
+  "translation_ru": "тратить попусту время",
+  "translation_en": "to dawdle away (time)"
  },
  {
   "id": "light-0276",
   "word": "funzen",
   "pos": "verb",
-  "translation_ru": "разг. работать, функционировать; устар. светить масляной лампой"
+  "translation_ru": "(разг.) работать, функционировать",
+  "translation_en": "(colloquial) to work, to function"
  },
  {
   "id": "light-0277",
   "word": "einsprechen",
   "pos": "verb",
-  "translation_ru": "наговаривать, записывать голосом; уговаривать, убеждать; устар. возражать; устар. заходить, навещать",
-  "translation_en": "to record by speaking, to voice; to talk insistently to, to urge; dated to object; dated to call on, to drop in"
+  "translation_ru": "наговаривать, записывать голосом; уговаривать, убеждать; (устар.) возражать; (устар.) заходить, навещать",
+  "translation_en": "to record by speaking, to voice; to talk insistently to, to urge; (archaic) to object; (archaic) to call on, to drop in"
  },
  {
   "id": "light-0278",
   "word": "strahlend",
   "pos": "adv",
-  "translation_ru": "ослепительно, ярко, сияюще"
+  "translation_ru": "ослепительно, ярко, сияюще",
+  "translation_en": "radiantly, brightly, beamingly"
  },
  {
   "id": "light-0279",
   "word": "strahlend",
   "pos": "adj",
-  "translation_ru": "ясный, солнечный; сияющий, лучезарный; физ. излучающий, радиоактивный",
-  "translation_en": "bright, sunny; radiant, beaming; phys. radiating, radioactive"
+  "translation_ru": "ясный, солнечный; сияющий, лучезарный; (физ.) излучающий, радиоактивный",
+  "translation_en": "bright, sunny; radiant, beaming; (physics) radiating, radioactive"
  },
  {
   "id": "light-0280",
@@ -2572,8 +2594,8 @@
   "id": "light-0281",
   "word": "gewesen",
   "pos": "adj",
-  "translation_ru": "австр. бывший, прежний",
-  "translation_en": "Austr. former, ex-"
+  "translation_ru": "(австр.) бывший, прежний",
+  "translation_en": "(Austrian) former, ex-"
  },
  {
   "id": "light-0282",
@@ -2593,15 +2615,15 @@
   "id": "light-0284",
   "word": "se",
   "pos": "pron",
-  "translation_ru": "диал. она, они, её, их",
-  "translation_en": "dial. she, they, her, them"
+  "translation_ru": "(диал.) она, они, её, их",
+  "translation_en": "(dialect) she, they, her, them"
  },
  {
   "id": "light-0285",
   "word": "em",
   "pos": "pron",
-  "translation_ru": "диал. ему, его",
-  "translation_en": "dial. him"
+  "translation_ru": "(диал.) ему, его",
+  "translation_en": "(dialect) him"
  },
  {
   "id": "light-0286",
@@ -2910,8 +2932,8 @@
     "source_kind": "duden",
     "meaning_ru": "подход (к сложной теме), вникание",
     "meaning_en": "way into, access (to a difficult subject)",
-    "note_ru": "посадка, вход во что-либо: der Einstieg in den Bus; подход к теме: der Einstieg in diese Problematik; начало, вступление: der Einstieg ins Berufsleben, der Einstieg in den Markt",
-    "note_en": "getting into something: der Einstieg in den Bus; way into a subject: der Einstieg in diese Problematik; start, entry: der Einstieg ins Berufsleben, der Einstieg in den Markt",
+    "note_ru": "подход к чему-либо (к теме): der Einstieg in diese Problematik",
+    "note_en": "way into something (a subject): der Einstieg in diese Problematik",
     "correlative_only": true
    },
    {
@@ -2920,8 +2942,8 @@
     "source_kind": "duden",
     "meaning_ru": "начало, вступление (во что-либо)",
     "meaning_en": "start, entry (into something)",
-    "note_ru": "посадка, вход во что-либо: der Einstieg in den Bus; подход к теме: der Einstieg in diese Problematik; начало, вступление: der Einstieg ins Berufsleben, der Einstieg in den Markt",
-    "note_en": "getting into something: der Einstieg in den Bus; way into a subject: der Einstieg in diese Problematik; start, entry: der Einstieg ins Berufsleben, der Einstieg in den Markt",
+    "note_ru": "начало чего-либо, вступление во что-либо: der Einstieg in die Selbstständigkeit",
+    "note_en": "start, entry into something: der Einstieg in die Selbstständigkeit",
     "correlative_only": true
    }
   ],
@@ -3056,8 +3078,8 @@
     "source_kind": "dwds",
     "meaning_ru": "чередоваться, сменять друг друга",
     "meaning_en": "to alternate, to succeed one another",
-    "note_ru": "чередоваться с чем-либо: Regen wechselt sich mit Sonnenschein ab.",
-    "note_en": "to alternate with something: Regen wechselt sich mit Sonnenschein ab.",
+    "note_ru": "чередоваться с чем-либо: Am Hang wechselt Wald mit Wiesen ab.",
+    "note_en": "to alternate with something: Am Hang wechselt Wald mit Wiesen ab.",
     "source_meaning": "Duden (1): Regen und Sonnenschein wechselten sich/(auch:) einander ab"
    },
    {
@@ -3066,8 +3088,8 @@
     "source_kind": "dwds",
     "meaning_ru": "сменяться, подменять друг друга (в чём-либо)",
     "meaning_en": "to take turns, to relieve one another",
-    "note_ru": "сменяться с кем-либо: Ich wechsle mich beim Fahren mit meinem Bruder ab.",
-    "note_en": "to take turns with someone: Ich wechsle mich beim Fahren mit meinem Bruder ab.",
+    "note_ru": "сменяться с кем-либо: Er wechselt beim Fahren mit seiner Schwester ab.",
+    "note_en": "to take turns with someone: Er wechselt beim Fahren mit seiner Schwester ab.",
     "source_meaning": "Duden (2): ich wechs[e]le mich bei der Wache immer mit ihr ab"
    }
   ]
@@ -3170,7 +3192,7 @@
   "id": "light-0314",
   "word": "aufkommen",
   "pos": "verb",
-  "translation_ru": "возникать, появляться, подниматься, входить в моду; оплачивать, возмещать (расходы); отвечать, нести ответственность; справляться, тягаться; равняться (с кем-либо), быть под стать; подниматься, вставать; (книжн.) поправляться, выздоравливать; (регион.) обнаруживаться, раскрываться; приземляться; наверстывать, усиливать натиск (в спорте); показываться на горизонте (о судне)",
+  "translation_ru": "возникать, появляться, подниматься, входить в моду; оплачивать, возмещать (расходы); отвечать, нести ответственность; справляться, тягаться; равняться (с кем-либо), быть под стать; вставать (на ноги), подниматься (после падения); (высок.) поправляться, выздоравливать; (регион.) обнаруживаться, раскрываться; приземляться; наверстывать, усиливать натиск (в спорте); показываться на горизонте (о судне)",
   "translation_en": "to arise, to come up, to spring up, to come into fashion; to pay for, to cover (costs); to be responsible, to answer for; to prevail, to hold one's own; to match, to measure up (to someone); to get up, to rise; (elevated) to recover, to get well; (regional) to come to light, to be discovered; to land; to catch up, to come back (in sport); to come into sight (of a ship)",
   "auxiliary": "sein",
   "separable_prefix": "auf",
@@ -3244,8 +3266,8 @@
   "id": "light-0316",
   "word": "aufwarten",
   "pos": "verb",
-  "translation_ru": "(книжн.) угощать, потчевать; предлагать, преподносить, иметь что показать; (устар.) прислуживать, обслуживать (гостей); (устар.) наносить визит вежливости",
-  "translation_en": "(elevated) to treat, to serve up; to offer, to come up with, to boast; (dated) to wait on, to serve (guests); (dated) to pay one's respects, to pay a courtesy call",
+  "translation_ru": "(высок.) угощать, потчевать; предлагать, преподносить, иметь что показать; (устарев.) прислуживать, обслуживать (гостей); (устар.) наносить визит вежливости",
+  "translation_en": "(elevated) to treat, to serve up; to offer, to come up with, to boast; (dated) to wait on, to serve (guests); (archaic) to pay one's respects, to pay a courtesy call",
   "auxiliary": "haben",
   "separable_prefix": "auf",
   "complements": [
@@ -3253,7 +3275,7 @@
     "pattern": "mit + Dativ",
     "source": "Kaikki (en.wiktionary): (intransitive, higher register) to offer, to serve up [with dative ‘someone’ and mit (+ dative) ‘something’]",
     "source_kind": "kaikki",
-    "meaning_ru": "(книжн.) угощать, потчевать",
+    "meaning_ru": "(высок.) угощать, потчевать",
     "meaning_en": "(elevated) to treat, to serve up",
     "note_ru": "угощать кого-либо чем-либо: Die Gastgeberin wartet den Gästen mit einem Kuchen auf.",
     "note_en": "to treat someone to something: Die Gastgeberin wartet den Gästen mit einem Kuchen auf.",
@@ -3314,15 +3336,15 @@
   "id": "light-0318",
   "word": "avancieren",
   "pos": "verb",
-  "translation_ru": "(книжн.) получать повышение, продвигаться по службе; становиться, выдвигаться; (устар.) продвигаться вперёд, наступать",
-  "translation_en": "(elevated) to be promoted, to advance; to become, to rise; (dated) to advance, to move forward",
+  "translation_ru": "(высок.) получать повышение, продвигаться по службе; становиться, выдвигаться; (устар.) продвигаться вперёд, наступать",
+  "translation_en": "(elevated) to be promoted, to advance; to become, to rise; (archaic) to advance, to move forward",
   "auxiliary": "sein",
   "complements": [
    {
     "pattern": "zu + Dativ",
     "source": "Kaikki (en.wiktionary): (literary, dated) to be promoted, to advance [with zu (+ dative) ‘to a higher rank’]",
     "source_kind": "kaikki",
-    "meaning_ru": "(книжн.) получать повышение, продвигаться по службе",
+    "meaning_ru": "(высок.) получать повышение, продвигаться по службе",
     "meaning_en": "(elevated) to be promoted, to advance",
     "note_ru": "получить повышение до какой-либо должности: Sie avancierte zur Abteilungsleiterin.",
     "note_en": "to be promoted to something: Sie avancierte zur Abteilungsleiterin.",
@@ -3491,7 +3513,7 @@
   "id": "light-0326",
   "word": "brüten",
   "pos": "verb",
-  "translation_ru": "высиживать (птенцов), насиживать; (книжн.) нависать, палить (о зное); размышлять, ломать голову, корпеть; замышлять, вынашивать (недоброе); (физ.) воспроизводить (ядерное топливо)",
+  "translation_ru": "высиживать (птенцов), насиживать; (высок.) нависать, палить (о зное); размышлять, ломать голову, корпеть; замышлять, вынашивать (недоброе); (физ.) воспроизводить (ядерное топливо)",
   "translation_en": "to brood, to sit on eggs; (elevated) to lie heavily, to beat down (of heat); to brood, to ponder, to pore; to plot, to hatch (something evil); (physics) to breed (nuclear fuel)",
   "auxiliary": "haben",
   "complements": [
@@ -3513,7 +3535,7 @@
   "id": "light-0327",
   "word": "dürsten",
   "pos": "verb",
-  "translation_ru": "(книжн.) испытывать жажду, хотеть пить; (книжн.) жаждать, страстно желать",
+  "translation_ru": "(высок.) испытывать жажду, хотеть пить; (высок.) жаждать, страстно желать",
   "translation_en": "(elevated) to be thirsty; (elevated) to thirst, to crave",
   "auxiliary": "haben",
   "complements": [
@@ -3551,7 +3573,7 @@
   "id": "light-0329",
   "word": "einstimmen",
   "pos": "verb",
-  "translation_ru": "настраивать (инструмент); подхватывать (пение), присоединяться; настраивать (на что-либо), создавать настроение; (устар.) соглашаться",
+  "translation_ru": "настраивать (инструмент); подхватывать (пение), присоединяться; настраивать (на что-либо), создавать настроение; (устарев.) соглашаться",
   "translation_en": "to tune (an instrument); to join in (singing); to put in the mood, to attune; (dated) to agree, to concur",
   "auxiliary": "haben",
   "separable_prefix": "ein",
@@ -3605,7 +3627,7 @@
     "pattern": "in + Akkusativ",
     "source": "DWDS: in den Gesang einstimmen; alle hatten in das Lob eingestimmt; in die lauten Rufe",
     "source_kind": "dwds",
-    "meaning_ru": "(устар.) соглашаться",
+    "meaning_ru": "(устарев.) соглашаться",
     "meaning_en": "(dated) to agree, to concur",
     "note_ru": "соглашаться с чем-либо: Er stimmte in den Vorschlag ein.",
     "note_en": "to agree to something: Er stimmte in den Vorschlag ein.",
@@ -3834,11 +3856,11 @@
   "id": "light-0339",
   "word": "grämen",
   "pos": "verb",
-  "translation_ru": "(книжн.) огорчать, печалить",
+  "translation_ru": "(высок.) огорчать, печалить",
   "translation_en": "(elevated) to grieve, to distress",
   "auxiliary": "haben",
   "reflexive": {
-   "translation_ru": "(книжн.) горевать, убиваться, сокрушаться",
+   "translation_ru": "(высок.) горевать, убиваться, сокрушаться",
    "translation_en": "(elevated) to grieve, to fret",
    "complements": [
     {
@@ -3856,7 +3878,7 @@
   "id": "light-0340",
   "word": "herankommen",
   "pos": "verb",
-  "translation_ru": "приближаться, подходить; наступать, приближаться (о времени); дотягиваться, доставать, (перен.) равняться; добираться, получать доступ, раздобывать; граничить, доходить",
+  "translation_ru": "приближаться, подходить; наступать (о времени); дотягиваться, доставать, (перен.) равняться; добираться, получать доступ, раздобывать; граничить, доходить",
   "translation_en": "to approach, to come near; to draw near, to approach (of time); to reach, (figurative) to measure up to; to get hold of, to get access to; to border on, to verge on",
   "auxiliary": "sein",
   "separable_prefix": "heran",
@@ -3924,16 +3946,28 @@
   "auxiliary": "haben",
   "separable_prefix": "her",
   "reflexive": {
-   "translation_ru": "(разг.) браться, приниматься, набрасываться (на работу, еду); (разг.) набрасываться, нападать",
+   "translation_ru": "(разг.) браться, приниматься, набрасываться (на работу, еду); (разг.) нападать (на кого-либо)",
    "translation_en": "(colloquial) to get down to, to tackle, to pounce on (work, food); (colloquial) to set upon, to attack",
    "complements": [
     {
      "pattern": "über + Akkusativ",
      "source": "Kaikki (en.wiktionary): (reflexive, figurative) to get busy with, to tackle, to deal with, to pounce on [with über (+ accusative) ‘an activity, etc.’]",
      "source_kind": "kaikki",
-     "note_ru": "накинуться на что-либо, кого-либо: Er machte sich gleich über die Pizza her.",
-     "note_en": "to pounce on something, someone: Er machte sich gleich über die Pizza her.",
-     "source_meaning": "Duden (1.1, 1.2): sich über die Arbeit hermachen; sie haben sich zu mehreren über ihn hergemacht"
+     "note_ru": "накинуться на что-либо (работу, еду): Er machte sich gleich über die Pizza her.",
+     "note_en": "to pounce on something (work, food): Er machte sich gleich über die Pizza her.",
+     "source_meaning": "Duden (1.1, 1.2): sich über die Arbeit hermachen; sie haben sich zu mehreren über ihn hergemacht",
+     "meaning_ru": "(разг.) браться, приниматься, набрасываться (на работу, еду)",
+     "meaning_en": "(colloquial) to get down to, to tackle, to pounce on (work, food)"
+    },
+    {
+     "pattern": "über + Akkusativ",
+     "source": "Kaikki (en.wiktionary): (reflexive, figurative) to get busy with, to tackle, to deal with, to pounce on [with über (+ accusative) ‘an activity, etc.’]",
+     "source_kind": "kaikki",
+     "note_ru": "нападать на кого-либо: Die Jungen machten sich über den Kleinen her.",
+     "note_en": "to set upon someone: Die Jungen machten sich über den Kleinen her.",
+     "source_meaning": "Duden (1.1, 1.2): sich über die Arbeit hermachen; sie haben sich zu mehreren über ihn hergemacht",
+     "meaning_ru": "(разг.) нападать (на кого-либо)",
+     "meaning_en": "(colloquial) to set upon, to attack"
     }
    ]
   }
@@ -3987,7 +4021,7 @@
   "word": "hetzen",
   "pos": "verb",
   "translation_ru": "травить, гнать, преследовать; натравливать; спешить, торопиться; мчаться, нестись; (неодобр.) вести травлю, разжигать ненависть; (неодобр.) подстрекать",
-  "translation_en": "to hunt, to chase, to pursue; to set (dogs) on; to rush, to hurry; to dash, to race; (pejorative) to agitate, to stir up hatred; (pejorative) to incite",
+  "translation_en": "to hunt, to chase, to pursue; to set (dogs) on; to rush, to hurry; to dash, to race; (derogatory) to agitate, to stir up hatred; (derogatory) to incite",
   "auxiliary": [
    "haben",
    "sein"
@@ -3998,7 +4032,7 @@
     "source": "Kaikki (en.wiktionary): (intransitive) to agitate [with gegen]",
     "source_kind": "kaikki",
     "meaning_ru": "(неодобр.) вести травлю, разжигать ненависть",
-    "meaning_en": "(pejorative) to agitate, to stir up hatred",
+    "meaning_en": "(derogatory) to agitate, to stir up hatred",
     "note_ru": "вести травлю против кого-либо: Die Zeitung hetzt gegen die Flüchtlinge.",
     "note_en": "to agitate against someone: Die Zeitung hetzt gegen die Flüchtlinge.",
     "source_meaning": "Duden (3a): gegen seine Kollegen, gegen die Regierung … hetzen"
@@ -4141,7 +4175,7 @@
   "id": "light-0351",
   "word": "korrelieren",
   "pos": "verb",
-  "translation_ru": "(книжн.) коррелировать, находиться во взаимосвязи; (книжн.) соотносить, устанавливать корреляцию",
+  "translation_ru": "(высок.) коррелировать, находиться во взаимосвязи; (высок.) соотносить, устанавливать корреляцию",
   "translation_en": "(elevated) to correlate, to be interrelated; (elevated) to correlate, to bring into correlation",
   "auxiliary": "haben",
   "complements": [
@@ -4159,7 +4193,7 @@
   "id": "light-0352",
   "word": "küren",
   "pos": "verb",
-  "translation_ru": "(книжн.) избирать, выбирать (на почётное место, для почётного звания)",
+  "translation_ru": "(высок.) избирать, выбирать (на почётное место, для почётного звания)",
   "translation_en": "(elevated) to choose, to elect (for an honour or title)",
   "auxiliary": "haben",
   "complements": [
@@ -4253,7 +4287,7 @@
   "word": "lästern",
   "pos": "verb",
   "translation_ru": "злословить, сплетничать (о ком-либо); (устар.) хулить, поносить",
-  "translation_en": "to gossip, to badmouth, to bitch (about someone); (dated) to blaspheme, to revile",
+  "translation_en": "to gossip, to badmouth, to bitch (about someone); (archaic) to blaspheme, to revile",
   "auxiliary": "haben",
   "complements": [
    {
@@ -4272,7 +4306,7 @@
   "id": "light-0357",
   "word": "mahnen",
   "pos": "verb",
-  "translation_ru": "призывать, настоятельно побуждать (к чему-либо); напоминать (об обязательстве), требовать уплаты (долга); (книжн.) напоминать (о чём-либо)",
+  "translation_ru": "призывать, настоятельно побуждать (к чему-либо); напоминать (об обязательстве), требовать уплаты (долга); (высок.) напоминать (о чём-либо)",
   "translation_en": "to urge, to exhort; to remind (of an obligation), to send a payment reminder; (elevated) to remind (of something), to be reminiscent (of something)",
   "auxiliary": "haben",
   "complements": [
@@ -4290,7 +4324,7 @@
     "pattern": "an + Akkusativ",
     "source": "DWDS (gehoben): ⟨etw., jmd. mahnt (jmdn.) an etw., jmdn.⟩; der Vorfall mahnt mich an ein früheres Erlebnis",
     "source_kind": "dwds",
-    "meaning_ru": "(книжн.) напоминать (о чём-либо)",
+    "meaning_ru": "(высок.) напоминать (о чём-либо)",
     "meaning_en": "(elevated) to remind (of something), to be reminiscent (of something)",
     "note_ru": "напоминать о чём-либо: Das alte Denkmal mahnt an den Krieg.",
     "note_en": "to be a reminder of something: Das alte Denkmal mahnt an den Krieg.",
@@ -4322,16 +4356,29 @@
     "pattern": "bei + Dativ",
     "source": "DWDS: ⟨an, bei, in etw. mitwirken⟩; bei einer Veranstaltung, Feier mitwirken",
     "source_kind": "dwds",
-    "note_ru": "участвовать в чём-либо: Sie wirkt bei dem Projekt mit.",
-    "note_en": "to take part in something: Sie wirkt bei dem Projekt mit.",
-    "source_meaning": "Duden (2): bei der Entscheidung wirkten verschiedene Faktoren mit"
+    "note_ru": "участвовать в чём-либо (в работе, проекте): Sie wirkt bei dem Projekt mit.",
+    "note_en": "to take part in something (work, a project): Sie wirkt bei dem Projekt mit.",
+    "meaning_ru": "сотрудничать, участвовать (в работе)",
+    "meaning_en": "to collaborate, to cooperate"
    },
    {
     "pattern": "an + Dativ",
     "source": "DWDS (1): ⟨an, bei, in etw. mitwirken⟩ an, bei, in etw. zusammen mit anderen wirken, an etw. mitbeteiligt sein",
     "source_kind": "dwds",
-    "note_ru": "участвовать в чём-либо: Sie hat an dem Projekt mitgewirkt.",
-    "note_en": "to take part in something: Sie hat an dem Projekt mitgewirkt."
+    "note_ru": "участвовать в создании чего-либо: Sie hat an dem Buch mitgewirkt.",
+    "note_en": "to contribute to making something: Sie hat an dem Buch mitgewirkt.",
+    "meaning_ru": "сотрудничать, участвовать (в работе)",
+    "meaning_en": "to collaborate, to cooperate"
+   },
+   {
+    "pattern": "bei + Dativ",
+    "source": "DWDS: ⟨an, bei, in etw. mitwirken⟩; bei einer Veranstaltung, Feier mitwirken",
+    "source_kind": "dwds",
+    "note_ru": "способствовать чему-либо, играть роль в чём-либо: Bei seiner Entscheidung wirkten viele Gründe mit.",
+    "note_en": "to play a part in something: Bei seiner Entscheidung wirkten viele Gründe mit.",
+    "source_meaning": "Duden (2): bei der Entscheidung wirkten verschiedene Faktoren mit",
+    "meaning_ru": "способствовать, играть роль",
+    "meaning_en": "to play a part, to contribute"
    }
   ]
  },
@@ -4339,7 +4386,7 @@
   "id": "light-0359",
   "word": "mokieren",
   "pos": "verb",
-  "translation_ru": "(книжн.) насмехаться, издеваться, подтрунивать",
+  "translation_ru": "(высок.) насмехаться, издеваться, подтрунивать",
   "translation_en": "(elevated) to mock, to sneer, to scoff",
   "auxiliary": "haben",
   "reflexive": true,
@@ -4358,7 +4405,7 @@
   "id": "light-0360",
   "word": "nachsinnen",
   "pos": "verb",
-  "translation_ru": "(книжн.) размышлять, раздумывать; мысленно возвращаться (к чему-либо), предаваться мыслям (о чём-либо)",
+  "translation_ru": "(высок.) размышлять, раздумывать; мысленно возвращаться (к чему-либо), предаваться мыслям (о чём-либо)",
   "translation_en": "(elevated) to ponder, to muse, to reflect; to dwell on, to muse over (afterwards)",
   "auxiliary": "haben",
   "separable_prefix": "nach",
@@ -4367,7 +4414,7 @@
     "pattern": "über + Akkusativ",
     "source": "DWDS: Er sann über die Worte nach; lange über ihre Worte (nachsinnen)",
     "source_kind": "dwds",
-    "meaning_ru": "(книжн.) размышлять, раздумывать",
+    "meaning_ru": "(высок.) размышлять, раздумывать",
     "meaning_en": "(elevated) to ponder, to muse, to reflect",
     "note_ru": "размышлять о чём-либо: Er sinnt über die Frage nach.",
     "note_en": "to ponder something: Er sinnt über die Frage nach.",
@@ -4432,7 +4479,7 @@
   "id": "light-0363",
   "word": "rivalisieren",
   "pos": "verb",
-  "translation_ru": "(книжн.) соперничать, конкурировать",
+  "translation_ru": "(высок.) соперничать, конкурировать",
   "translation_en": "(elevated) to rival, to compete, to vie",
   "auxiliary": "haben",
   "complements": [
@@ -4535,7 +4582,7 @@
   "id": "light-0367",
   "word": "schmachten",
   "pos": "verb",
-  "translation_ru": "(книжн.) томиться, изнывать (от жажды, голода, зноя); (книжн.) тосковать, томиться",
+  "translation_ru": "(высок.) томиться, изнывать (от жажды, голода, зноя); (высок.) тосковать, томиться",
   "translation_en": "(elevated) to languish, to suffer (from thirst, hunger, heat); (elevated) to yearn, to pine",
   "auxiliary": "haben",
   "complements": [
@@ -4543,7 +4590,7 @@
     "pattern": "nach + Dativ",
     "source": "Kaikki (en.wiktionary): Die guten Freunde schmachteten nach dem Labsal eines Wortes.",
     "source_kind": "kaikki",
-    "meaning_ru": "(книжн.) тосковать, томиться",
+    "meaning_ru": "(высок.) тосковать, томиться",
     "meaning_en": "(elevated) to yearn, to pine",
     "note_ru": "тосковать по кому-либо/чему-либо, жаждать чего-либо: Sie schmachtet nach einem Glas Wasser.",
     "note_en": "to yearn for someone/something, to pine for someone/something: Sie schmachtet nach einem Glas Wasser.",
@@ -4613,7 +4660,7 @@
   "id": "light-0370",
   "word": "spotten",
   "pos": "verb",
-  "translation_ru": "насмехаться, издеваться, глумиться; (книжн.) пренебрегать, не считаться (с чем-либо); (книжн.) не поддаваться (описанию, представлению); (зоол.) подражать звукам (о птицах)",
+  "translation_ru": "насмехаться, издеваться, глумиться; (высок.) пренебрегать, не считаться (с чем-либо); (высок.) не поддаваться (описанию, представлению); (зоол.) подражать звукам (о птицах)",
   "translation_en": "to mock, to scoff, to jeer; (elevated) to disregard, to defy; (elevated) to defy (description, imagination), to be beyond; (zoology) to mimic sounds (of birds)",
   "auxiliary": "haben",
   "complements": [
@@ -4695,7 +4742,7 @@
   "id": "light-0374",
   "word": "trachten",
   "pos": "verb",
-  "translation_ru": "(книжн.) стремиться, добиваться",
+  "translation_ru": "(высок.) стремиться, добиваться",
   "translation_en": "(elevated) to strive, to seek",
   "auxiliary": "haben",
   "complements": [
@@ -4810,7 +4857,7 @@
   "id": "light-0378",
   "word": "verneigen",
   "pos": "verb",
-  "translation_ru": "(книжн.) кланяться, поклониться",
+  "translation_ru": "(высок.) кланяться, поклониться",
   "translation_en": "(elevated) to bow",
   "auxiliary": "haben",
   "reflexive": true,
@@ -4890,6 +4937,16 @@
     "source_meaning": "Duden (1b): die Uniform gegen einen, mit einem Straßenanzug vertauschen"
    },
    {
+    "pattern": "mit + Dativ",
+    "source": "DWDS: ⟨etw. mit etw. vertauschen⟩; vertauschte die Uniform mit dem schwarzen Rock",
+    "source_kind": "dwds",
+    "note_ru": "менять что-либо на что-либо (так же, как с gegen): Am Wochenende vertauscht er den Anzug mit einer Jeans.",
+    "note_en": "to exchange something for something (same as with gegen): Am Wochenende vertauscht er den Anzug mit einer Jeans.",
+    "source_meaning": "Duden (1a): die Uniform gegen einen, mit einem Straßenanzug vertauschen",
+    "meaning_ru": "менять, заменять, обменивать",
+    "meaning_en": "to exchange, to replace, to swap"
+   },
+   {
     "pattern": "gegen + Akkusativ",
     "source": "de.wiktionary: und nun vertauschte Gudbrand das Schaf gegen die Gans",
     "source_kind": "wiktionary-de",
@@ -4898,14 +4955,6 @@
     "note_ru": "сменить одно занятие на другое: Sie vertauschte das Büro gegen das Atelier.",
     "note_en": "to trade one occupation for another: Sie vertauschte das Büro gegen das Atelier.",
     "source_meaning": "Duden (2): eine Tätigkeit o. Ä. aufgeben und dafür etwas anderes tun, an die Stelle setzen"
-   },
-   {
-    "pattern": "mit + Dativ",
-    "source": "DWDS: ⟨etw. mit etw. vertauschen⟩; vertauschte die Uniform mit dem schwarzen Rock",
-    "source_kind": "dwds",
-    "note_ru": "менять что-либо на что-либо: Er vertauscht den Mantel mit einer Jacke.",
-    "note_en": "to exchange something for something: Er vertauscht den Mantel mit einer Jacke.",
-    "source_meaning": "Duden (1a): die Uniform gegen einen, mit einem Straßenanzug vertauschen"
    }
   ]
  },
@@ -4940,11 +4989,11 @@
   "id": "light-0383",
   "word": "verwahren",
   "pos": "verb",
-  "translation_ru": "хранить, сберегать (надёжно); (регион.) приберечь, оставить (на потом); (устар.) держать под стражей; (книжн.) (устар.) охранять, обезопасить",
-  "translation_en": "to keep, to store (safely); (regional) to save, to put by (for later); (dated) to hold in custody; (elevated) (dated) to safeguard, to secure",
+  "translation_ru": "хранить, сберегать (надёжно); (регион.) приберечь, оставить (на потом); (устар.) держать под стражей; (высок.) (устар.) охранять, обезопасить",
+  "translation_en": "to keep, to store (safely); (regional) to save, to put by (for later); (archaic) to hold in custody; (elevated) (archaic) to safeguard, to secure",
   "auxiliary": "haben",
   "reflexive": {
-   "translation_ru": "(книжн.) протестовать, решительно отвергать",
+   "translation_ru": "(высок.) протестовать, решительно отвергать",
    "translation_en": "(elevated) to protest, to object strongly",
    "complements": [
     {
@@ -5024,7 +5073,7 @@
   "id": "light-0387",
   "word": "wachen",
   "pos": "verb",
-  "translation_ru": "(книжн.) бодрствовать, не спать; дежурить (у постели), не спать (присматривая за кем-либо); следить, надзирать (за кем-либо, чем-либо)",
+  "translation_ru": "(высок.) бодрствовать, не спать; дежурить (у постели), не спать (присматривая за кем-либо); следить, надзирать (за кем-либо, чем-либо)",
   "translation_en": "(elevated) to be awake; to sit up (with someone), to keep watch; to watch over, to supervise",
   "auxiliary": "haben",
   "complements": [
@@ -5284,8 +5333,8 @@
   "id": "light-0396",
   "word": "grauen",
   "pos": "verb",
-  "translation_ru": "(безл.) страшно, жутко (кому-либо); (книжн.) рассветать, светать; (редк.) седеть",
-  "translation_en": "(impersonal) to dread, to be filled with horror (mir graut); (elevated) to dawn; (rare) to turn grey",
+  "translation_ru": "(безл.) страшно, жутко (кому-либо); (высок.) рассветать, светать; (редк.) седеть",
+  "translation_en": "(impersonal) to be scared, to be filled with horror (mir graut); (elevated) to dawn; (rare) to turn grey",
   "auxiliary": "haben",
   "reflexive": {
    "translation_ru": "бояться, ужасаться (чего-либо)",
@@ -5306,7 +5355,7 @@
     "source": "Kaikki (en.wiktionary): (impersonal) to cause terror [with dative ‘in someone’ and vor (+ dative) ‘because of something’]",
     "source_kind": "kaikki",
     "meaning_ru": "(безл.) страшно, жутко (кому-либо)",
-    "meaning_en": "(impersonal) to dread, to be filled with horror (mir graut)",
+    "meaning_en": "(impersonal) to be scared, to be filled with horror (mir graut)",
     "note_ru": "кому-либо страшно перед чем-либо: Mir graut vor der Prüfung.",
     "note_en": "someone dreads something: Mir graut vor der Prüfung.",
     "source_meaning": "Duden (1, unpersönlich): «es graut mir heute schon vor der Prüfung»"
@@ -5326,8 +5375,8 @@
     "pattern": "gegen + Akkusativ",
     "source": "DWDS: sich gegen Kälte, raue Witterung, Entbehrungen, Strapazen abhärten; gegen die dortige »Agitation« abgehärtet",
     "source_kind": "dwds",
-    "note_ru": "закалять (себя) против чего-либо: Er härtet sich gegen die Kälte ab.",
-    "note_en": "to toughen (oneself) against something: Er härtet sich gegen die Kälte ab.",
+    "note_ru": "закалять кого-либо против чего-либо: Sie härtet die Kinder gegen die Kälte ab.",
+    "note_en": "to toughen someone against something: Sie härtet die Kinder gegen die Kälte ab.",
     "source_meaning": "Duden: sich gegen Erkältungen abhärten"
    }
   ]
@@ -5381,7 +5430,7 @@
   "id": "light-0400",
   "word": "abängstigen",
   "pos": "verb",
-  "translation_ru": "(устар.) сильно тревожиться, изводиться от страха",
+  "translation_ru": "(устарев.) сильно тревожиться, изводиться от страха",
   "translation_en": "(dated) to worry oneself sick, to be consumed with fear",
   "auxiliary": "haben",
   "separable_prefix": "ab",
@@ -5504,7 +5553,7 @@
   "id": "light-0405",
   "word": "arten",
   "pos": "verb",
-  "translation_ru": "(книжн.) пойти (в кого-либо), уродиться (в кого-либо)",
+  "translation_ru": "(высок.) пойти (в кого-либо), уродиться (в кого-либо)",
   "translation_en": "(elevated) to take after (someone)",
   "auxiliary": "sein",
   "complements": [
@@ -5584,7 +5633,7 @@
   "id": "light-0408",
   "word": "ausblicken",
   "pos": "verb",
-  "translation_ru": "(книжн.) высматривать, выглядывать (кого-либо, что-либо)",
+  "translation_ru": "(высок.) высматривать, выглядывать (кого-либо, что-либо)",
   "translation_en": "(elevated) to look out (for), to watch (for)",
   "auxiliary": "haben",
   "separable_prefix": "aus",
@@ -5658,7 +5707,7 @@
   "id": "light-0411",
   "word": "begaben",
   "pos": "verb",
-  "translation_ru": "(книжн.) одарять, наделять (чем-либо)",
+  "translation_ru": "(высок.) одарять, наделять (чем-либо)",
   "translation_en": "(elevated) to endow, to bestow (with)",
   "auxiliary": "haben",
   "complements": [
@@ -5713,7 +5762,7 @@
   "id": "light-0414",
   "word": "bäumen",
   "pos": "verb",
-  "translation_ru": "вздыбиться, встать на дыбы, резко выпрямиться; (книжн.) противиться, восставать (против чего-либо)",
+  "translation_ru": "вздыбиться, встать на дыбы, резко выпрямиться; (высок.) противиться, восставать (против чего-либо)",
   "translation_en": "to rear (up), to rise up abruptly; (elevated) to rebel (against), to resist",
   "auxiliary": "haben",
   "reflexive": true,
@@ -5722,7 +5771,7 @@
     "pattern": "gegen + Akkusativ",
     "source": "de.wiktionary bäumen [2] gegen etwas Widerstand leisten: „Sie bäumten sich vergebens gegen ihr Schicksal.“",
     "source_kind": "wiktionary-de",
-    "meaning_ru": "(книжн.) противиться, восставать (против чего-либо)",
+    "meaning_ru": "(высок.) противиться, восставать (против чего-либо)",
     "meaning_en": "(elevated) to rebel (against), to resist",
     "note_ru": "восставать против чего-либо: Er bäumte sich gegen das Urteil.",
     "note_en": "to rebel against something: Er bäumte sich gegen das Urteil.",
@@ -5754,7 +5803,7 @@
   "id": "light-0416",
   "word": "einhergehen",
   "pos": "verb",
-  "translation_ru": "(книжн.) шествовать, расхаживать, идти (определённым образом); сопровождаться (чем-либо), быть связанным (с чем-либо)",
+  "translation_ru": "(высок.) шествовать, расхаживать, идти (определённым образом); сопровождаться (чем-либо), быть связанным (с чем-либо)",
   "translation_en": "(elevated) to walk along, to stride along; to be accompanied (by), to go hand in hand (with)",
   "auxiliary": "sein",
   "separable_prefix": "einher",
@@ -5921,7 +5970,7 @@
   "word": "ersehen",
   "pos": "verb",
   "translation_ru": "узнавать, заключать, видеть (из чего-либо); (редк.) замечать, усматривать (возможность); (устар.) избирать, предназначать",
-  "translation_en": "to see (from), to gather (from), to infer (from); (rare) to spot, to perceive (an opportunity); (dated) to choose, to destine",
+  "translation_en": "to see (from), to gather (from), to infer (from); (rare) to spot, to perceive (an opportunity); (archaic) to choose, to destine",
   "auxiliary": "haben",
   "complements": [
    {
@@ -5940,7 +5989,7 @@
   "id": "light-0423",
   "word": "ersuchen",
   "pos": "verb",
-  "translation_ru": "(книжн.) просить (о чём-либо), официально просить, предлагать",
+  "translation_ru": "(высок.) просить (о чём-либо), официально просить, предлагать (сделать что-либо)",
   "translation_en": "(elevated) to request, to ask (for), to call upon",
   "auxiliary": "haben",
   "complements": [
@@ -6038,7 +6087,7 @@
   "id": "light-0428",
   "word": "gebrechen",
   "pos": "verb",
-  "translation_ru": "(книжн.) недоставать, не хватать",
+  "translation_ru": "(высок.) недоставать, не хватать",
   "translation_en": "(elevated) to be lacking, to be wanting",
   "auxiliary": "haben",
   "complements": [
@@ -6129,7 +6178,7 @@
   "id": "light-0432",
   "word": "harren",
   "pos": "verb",
-  "translation_ru": "(книжн.) ждать, ожидать",
+  "translation_ru": "(высок.) ждать, ожидать",
   "translation_en": "(elevated) to wait, to await",
   "auxiliary": "haben",
   "complements": [
@@ -6148,7 +6197,7 @@
   "word": "haushalten",
   "pos": "verb",
   "translation_ru": "экономно расходовать, бережно обходиться; (устар.) вести хозяйство",
-  "translation_en": "to economize, to be sparing; (dated) to keep house",
+  "translation_en": "to economize, to be sparing; (archaic) to keep house",
   "auxiliary": "haben",
   "complements": [
    {
@@ -6177,9 +6226,21 @@
     "pattern": "an + Akkusativ",
     "source": "DWDS: ⟨sich an jmdn. heranmachen⟩ der Spitzel machte sich an den Beamten heran",
     "source_kind": "dwds",
-    "note_ru": "браться за что-либо, подкатывать к кому-либо: Er machte sich an die Arbeit heran.",
-    "note_en": "to set about something, to make advances to someone: Er machte sich an die Arbeit heran.",
-    "source_meaning": "Duden (1): sich an die Arbeit heranmachen; Duden (2): sich an eine Person heranmachen"
+    "note_ru": "браться за что-либо: Er machte sich an die Arbeit heran.",
+    "note_en": "to set about something: Er machte sich an die Arbeit heran.",
+    "source_meaning": "Duden (1): sich an die Arbeit heranmachen; Duden (2): sich an eine Person heranmachen",
+    "meaning_ru": "(разг.) приниматься, браться",
+    "meaning_en": "(colloquial) to get down to, to set about"
+   },
+   {
+    "pattern": "an + Akkusativ",
+    "source": "DWDS: ⟨sich an jmdn. heranmachen⟩ der Spitzel machte sich an den Beamten heran",
+    "source_kind": "dwds",
+    "note_ru": "подкатывать к кому-либо: Er macht sich an jede neue Kollegin heran.",
+    "note_en": "to make advances to someone: Er macht sich an jede neue Kollegin heran.",
+    "source_meaning": "Duden (1): sich an die Arbeit heranmachen; Duden (2): sich an eine Person heranmachen",
+    "meaning_ru": "(разг.) подкатывать, приставать",
+    "meaning_en": "(colloquial) to make advances, to come on to"
    }
   ]
  },
@@ -6188,7 +6249,7 @@
   "word": "herantreten",
   "pos": "verb",
   "translation_ru": "подходить, приближаться; вставать (перед кем-либо), возникать; обращаться (к кому-либо); подходить (к делу), браться",
-  "translation_en": "to step up, to approach; to confront, to arise; to approach, to turn to; to tackle, to approach",
+  "translation_en": "to step up, to approach; to confront, to arise; to turn to (someone); to tackle, to set about (a task)",
   "auxiliary": "sein",
   "separable_prefix": "heran",
   "complements": [
@@ -6211,7 +6272,7 @@
     "note_en": "to approach someone, to turn to someone (with a request, a question): Sie trat mit einer Frage an den Lehrer heran.",
     "source_meaning": "Duden (2a): mit dieser Frage bin ich direkt an den Minister herangetreten",
     "meaning_ru": "обращаться (к кому-либо)",
-    "meaning_en": "to approach, to turn to",
+    "meaning_en": "to turn to (someone)",
     "correlative_only": true
    },
    {
@@ -6222,7 +6283,7 @@
     "note_en": "to approach, to tackle something: Sie trat mit viel Erfahrung an die Aufgabe heran.",
     "source_meaning": "Duden (2b): an etwas herangehen, sich mit etwas auseinandersetzen",
     "meaning_ru": "подходить (к делу), браться",
-    "meaning_en": "to tackle, to approach",
+    "meaning_en": "to tackle, to set about (a task)",
     "correlative_only": true
    }
   ]
@@ -6254,7 +6315,7 @@
   "id": "light-0437",
   "word": "hineinspielen",
   "pos": "verb",
-  "translation_ru": "(книжн.) играть роль, примешиваться, влиять; (спорт.) отдавать мяч (внутрь), пасовать",
+  "translation_ru": "(высок.) играть роль, примешиваться, влиять; (спорт.) отдавать мяч (внутрь), пасовать",
   "translation_en": "(elevated) to play a part, to come into play; (sports) to play the ball into, to pass into",
   "auxiliary": "haben",
   "separable_prefix": "hinein",
@@ -6270,7 +6331,7 @@
     "note_ru": "влиять на что-либо: In die Entscheidung spielen viele Faktoren hinein.",
     "note_en": "to come into play in something: In die Entscheidung spielen viele Faktoren hinein.",
     "source_meaning": "Duden (1): «hier spielen verschiedene Gesichtspunkte hinein»; Duden (2): «den Ball in den Strafraum hineinspielen»",
-    "meaning_ru": "(книжн.) играть роль, примешиваться, влиять",
+    "meaning_ru": "(высок.) играть роль, примешиваться, влиять",
     "meaning_en": "(elevated) to play a part, to come into play",
     "no_object": "Akkusativ"
    }
@@ -6324,7 +6385,7 @@
   "word": "kranken",
   "pos": "verb",
   "translation_ru": "(устар.) болеть, хворать; страдать (от недостатка), хромать",
-  "translation_en": "(dated) to suffer from (an illness), to be ill; to suffer from (a flaw), to be hampered",
+  "translation_en": "(archaic) to suffer from (an illness), to be ill; to suffer from (a flaw), to be hampered",
   "auxiliary": "haben",
   "complements": [
    {
@@ -6341,7 +6402,7 @@
   "id": "light-0441",
   "word": "lechzen",
   "pos": "verb",
-  "translation_ru": "(книжн.) жаждать, изнывать",
+  "translation_ru": "(высок.) жаждать, изнывать",
   "translation_en": "(elevated) to crave, to thirst",
   "auxiliary": "haben",
   "complements": [
@@ -6418,7 +6479,7 @@
   "word": "rammeln",
   "pos": "verb",
   "translation_ru": "спариваться (о зайцах, кроликах); (груб.) совокупляться; (разг.) толкать, пихать; (разг.) колотить, трясти, ломиться",
-  "translation_en": "to mate (of hares, rabbits); (vulgar) to have sex; (colloquial) to push, to shove; (colloquial) to rattle, to bang",
+  "translation_en": "to mate (of hares, rabbits); (coarse) to have sex; (colloquial) to push, to shove; (colloquial) to rattle, to bang",
   "auxiliary": "haben",
   "reflexive": {
    "translation_ru": "(разг.) возиться, бороться; (разг.) удариться",
@@ -6521,8 +6582,8 @@
     "source_kind": "dwds",
     "meaning_ru": "тереться, задевать, чесать (обо что-либо)",
     "meaning_en": "to rub, to scrape (against something)",
-    "note_ru": "тереться обо что-либо: Die Kuh schabt sich am Zaun.",
-    "note_en": "to rub against something: Die Kuh schabt sich am Zaun.",
+    "note_ru": "тереться, задевать обо что-либо: Die Zweige schaben am Fenster.",
+    "note_en": "to rub, to scrape against something: Die Zweige schaben am Fenster.",
     "source_meaning": "Duden (2): das rechte Vorderrad schabt am Kotflügel"
    }
   ]
@@ -6532,7 +6593,7 @@
   "word": "scheißen",
   "pos": "verb",
   "translation_ru": "(груб.) срать, испражняться; (груб.) пердеть, портить воздух; (груб.) плевать (на что-либо), класть (на что-либо)",
-  "translation_en": "(vulgar) to shit, to defecate; (vulgar) to fart; (vulgar) to not give a shit (about something), to not care (about something)",
+  "translation_en": "(coarse) to shit, to defecate; (coarse) to fart; (coarse) to not give a shit (about something), to not care (about something)",
   "auxiliary": "haben",
   "complements": [
    {
@@ -6540,7 +6601,7 @@
     "source": "DWDS: auf etw. scheißen (= sich aus etw. nichts machen); «Ich scheiße auf die verdammten Gesetze»",
     "source_kind": "dwds",
     "meaning_ru": "(груб.) плевать (на что-либо), класть (на что-либо)",
-    "meaning_en": "(vulgar) to not give a shit (about something), to not care (about something)",
+    "meaning_en": "(coarse) to not give a shit (about something), to not care (about something)",
     "note_ru": "плевать на что-либо: Ich scheiße auf seine Meinung.",
     "note_en": "to not give a shit about something: Ich scheiße auf seine Meinung.",
     "source_meaning": "Duden (2): ich scheiße auf dein Geld",
@@ -6629,7 +6690,7 @@
   "id": "light-0454",
   "word": "tendieren",
   "pos": "verb",
-  "translation_ru": "(книжн.) склоняться, тяготеть, иметь тенденцию",
+  "translation_ru": "(высок.) склоняться, тяготеть, иметь тенденцию",
   "translation_en": "(elevated) to tend, to lean, to incline",
   "auxiliary": "haben",
   "complements": [
@@ -6686,16 +6747,16 @@
   "id": "light-0457",
   "word": "vergattern",
   "pos": "verb",
-  "translation_ru": "(воен., устар.) инструктировать (караул при заступлении), обязывать (соблюдать устав); (разг.) обязывать, поручать; огораживать (решёткой)",
-  "translation_en": "(military, dated) to brief (a guard on mounting), to bind (to regulations); (colloquial) to oblige, to order; to fence in",
+  "translation_ru": "(воен., ист.) инструктировать (караул при заступлении), обязывать (соблюдать устав); (разг.) обязывать, поручать; огораживать (решёткой)",
+  "translation_en": "(military, historical) to brief (a guard on mounting), to bind (to regulations); (colloquial) to oblige, to order; to fence in",
   "auxiliary": "haben",
   "complements": [
    {
     "pattern": "zu + Dativ",
     "source": "DWDS (знач. 1): die Soldaten, Polizisten zum Wachdienst vergattern; синонимы: (jemanden zu etwas) vergattern",
     "source_kind": "dwds",
-    "meaning_ru": "(воен., устар.) инструктировать (караул при заступлении), обязывать (соблюдать устав)",
-    "meaning_en": "(military, dated) to brief (a guard on mounting), to bind (to regulations)",
+    "meaning_ru": "(воен., ист.) инструктировать (караул при заступлении), обязывать (соблюдать устав)",
+    "meaning_en": "(military, historical) to brief (a guard on mounting), to bind (to regulations)",
     "note_ru": "обязывать к чему-либо (караул): Der Offizier vergattert die Soldaten zum Wachdienst.",
     "note_en": "to bind someone to something (a guard): Der Offizier vergattert die Soldaten zum Wachdienst.",
     "source_meaning": "Duden (1): die Wache vergattern"
@@ -6735,18 +6796,18 @@
   "id": "light-0459",
   "word": "wappnen",
   "pos": "verb",
-  "translation_ru": "(книжн.) вооружать, снаряжать (кого-либо для трудной ситуации)",
+  "translation_ru": "(высок.) вооружать, снаряжать (кого-либо для трудной ситуации)",
   "translation_en": "(elevated) to arm, to equip (someone for a difficult situation)",
   "auxiliary": "haben",
   "reflexive": {
-   "translation_ru": "(книжн.) готовиться, подготавливаться (к чему-либо неприятному); (книжн.) вооружаться (терпением, мужеством)",
+   "translation_ru": "(высок.) готовиться, подготавливаться (к чему-либо неприятному); (высок.) вооружаться (терпением, мужеством)",
    "translation_en": "(elevated) to brace oneself, to prepare (for something unpleasant); (elevated) to arm oneself (with patience, courage)",
    "complements": [
     {
      "pattern": "für + Akkusativ",
      "source": "DWDS: ⟨sich gegen, für etw. wappnen⟩ sich gegen Vorwürfe, drohende Gefahr, für den Winter wappnen",
      "source_kind": "dwds",
-     "meaning_ru": "(книжн.) готовиться, подготавливаться (к чему-либо неприятному)",
+     "meaning_ru": "(высок.) готовиться, подготавливаться (к чему-либо неприятному)",
      "meaning_en": "(elevated) to brace oneself, to prepare (for something unpleasant)",
      "note_ru": "готовиться к чему-либо: Wir wappnen uns für den Winter.",
      "note_en": "to brace oneself for something: Wir wappnen uns für den Winter.",
@@ -6756,7 +6817,7 @@
      "pattern": "gegen + Akkusativ",
      "source": "DWDS (a): ⟨sich gegen, für etw. wappnen⟩ sich vorsorglich auf etw. vorbereiten, einrichten",
      "source_kind": "dwds",
-     "meaning_ru": "(книжн.) готовиться, подготавливаться (к чему-либо неприятному)",
+     "meaning_ru": "(высок.) готовиться, подготавливаться (к чему-либо неприятному)",
      "meaning_en": "(elevated) to brace oneself, to prepare (for something unpleasant)",
      "note_ru": "приготовиться к чему-либо, защититься от чего-либо: Sie wappnete sich gegen die Kritik.",
      "note_en": "to brace oneself against something: Sie wappnete sich gegen die Kritik."
@@ -6765,7 +6826,7 @@
      "pattern": "mit + Dativ",
      "source": "DWDS (b): ⟨sich, jmdn. mit etw. wappnen⟩ sich mit Geduld wappnen",
      "source_kind": "dwds",
-     "meaning_ru": "(книжн.) вооружаться (терпением, мужеством)",
+     "meaning_ru": "(высок.) вооружаться (терпением, мужеством)",
      "meaning_en": "(elevated) to arm oneself (with patience, courage)",
      "note_ru": "вооружиться чем-либо: Er wappnete sich mit Geduld.",
      "note_en": "to arm oneself with something: Er wappnete sich mit Geduld.",
@@ -6834,7 +6895,7 @@
   "id": "light-0462",
   "word": "zuvortun",
   "pos": "verb",
-  "translation_ru": "(книжн.) опережать, превосходить (кого-либо в чём-либо)",
+  "translation_ru": "(высок.) опережать, превосходить (кого-либо в чём-либо)",
   "translation_en": "(elevated) to outdo, to surpass (someone in something)",
   "auxiliary": "haben",
   "separable_prefix": "zuvor",
@@ -6980,5 +7041,41 @@
    }
   ],
   "id": "light-0466"
+ },
+ {
+  "word": "Verfluchung",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Verfluchungen",
+  "translation_ru": "проклинание; проклятие",
+  "translation_en": "cursing; curse",
+  "id": "light-0467"
+ },
+ {
+  "word": "Schwede",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Schweden",
+  "translation_ru": "швед",
+  "translation_en": "Swede",
+  "id": "light-0468"
+ },
+ {
+  "word": "Schwedin",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Schwedinnen",
+  "translation_ru": "шведка",
+  "translation_en": "Swedish woman",
+  "id": "light-0469"
+ },
+ {
+  "word": "Hirnschale",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Hirnschalen",
+  "translation_ru": "(мед.) черепная коробка",
+  "translation_en": "(medicine) cranium, brainpan",
+  "id": "light-0470"
  }
 ]

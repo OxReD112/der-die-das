@@ -50,7 +50,7 @@
       "adjective_declension": "weak"
     },
     "forms_note_ru": "Артикль согласуется с существительным в роде, числе и падеже. В Genitiv мужского и среднего рода существительное обычно получает -s/-es (des Mannes), в Dativ Plural — -n, если форма множественного числа не оканчивается на -n или -s (den Kindern, но den Frauen, den Autos). С предлогами артикль часто сливается: im = in dem, zum = zu dem, zur = zu der.",
-    "forms_note_en": "The article agrees with its noun in gender, number and case. In the masculine and neuter genitive the noun usually takes -s/-es (des Mannes); in the dative plural it adds -n unless the plural already ends in -n or -s (den Kindern, but den Frauen, den Autos). With prepositions the article often contracts: im = in dem, zum = zu dem, zur = zu der.",
+    "forms_note_en": "The article agrees with its noun in gender, number and case. In the masculine and neuter Genitiv the noun usually takes -s/-es (des Mannes); in the Dativ plural it adds -n unless the plural already ends in -n or -s (den Kindern, but den Frauen, den Autos). With prepositions the article often contracts: im = in dem, zum = zu dem, zur = zu der.",
     "usage_note_ru": "Артикль стоит перед существительным или перед прилагательным, за которым идёт существительное: der Tisch, der alte Tisch. Если der/die/das заменяет существительное («тот», «который»), это местоимение — см. местоимения der; формы denen, dessen, deren бывают только у местоимения.",
     "usage_note_en": "The article comes before a noun, or before an adjective followed by a noun: der Tisch, der alte Tisch. When der/die/das replaces a noun (that one, who/which), it is a pronoun — see the pronouns der; the forms denen, dessen and deren occur only in the pronoun.",
     "search_forms": [
@@ -123,7 +123,7 @@
       "adjective_declension": "mixed"
     },
     "forms_note_ru": "Во множественном числе неопределённого артикля нет: ein Buch — Bücher. В Nominativ мужского рода и в Nominativ/Akkusativ среднего рода — ein без окончания.",
-    "forms_note_en": "The indefinite article has no plural: ein Buch — Bücher. The masculine nominative and the neuter nominative/accusative are ein with no ending.",
+    "forms_note_en": "The indefinite article has no plural: ein Buch — Bücher. The masculine Nominativ and the neuter Nominativ/Akkusativ are ein with no ending.",
     "usage_note_ru": "Артикль стоит перед существительным или перед прилагательным, за которым идёт существительное: ein Tisch, ein alter Tisch. Если einer/eine/eins (eines) стоит без существительного («один», «кто-то»), это местоимение — см. местоимение ein. Под ударением ein может означать число «один».",
     "usage_note_en": "The article comes before a noun, or before an adjective followed by a noun: ein Tisch, ein alter Tisch. When einer/eine/eins (eines) stands without a noun (one, someone), it is a pronoun — see the pronoun ein. When stressed, ein can mean the number one.",
     "search_forms": [
