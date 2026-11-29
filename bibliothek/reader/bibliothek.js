@@ -155,7 +155,7 @@
   // the messages of the import files stay in English there and are translated by this table.
   const LIBRARY_NOTE = {
     en: '<p><strong>Which files work</strong> EPUB without copy protection (DRM) and TXT. Books bought in shops such as Kindle, Apple Books or Kobo are usually protected and won’t open. PDF isn’t supported.</p><p><strong>Where books are kept</strong> Only on this device. Browser storage can be cleared, so keep your original files as a backup.</p>',
-    ru: '<p><strong>Какие файлы подходят</strong> EPUB без защиты от копирования (DRM) и TXT. Книги из магазинов — Kindle, Apple Books, Kobo — обычно защищены и не откроются. PDF не поддерживается.</p><p><strong>Где хранятся книги</strong> Только на этом устройстве. Хранилище браузера может очиститься, поэтому сохраняйте исходные файлы.</p>'
+    ru: '<p><strong>Какие файлы подходят</strong> EPUB без защиты от копирования (DRM) и TXT. Книги из магазинов — Kindle, Apple Books, Kobo — обычно защищены и не откроются. PDF не поддерживается.</p><p><strong>Где хранятся книги</strong> Только на этом устройстве. Хранилище браузера может очиститься, поэтому сохраняй исходные файлы.</p>'
   };
   const LIBRARY_EMPTY = {
     en: "Add a TXT or unencrypted EPUB file, or paste a German text to get started.",
@@ -164,7 +164,7 @@
   const MESSAGES_RU = {
     "Reading position could not be saved.": "Не удалось сохранить место чтения.",
     "Meaning selected, but the correction could not be saved.": "Значение выбрано, но сохранить выбор не удалось.",
-    "Couldn't add the word. Please reload the page.": "Не удалось добавить слово. Перезагрузите страницу.", // 18.11 (was «Форма слова недоступна…»)
+    "Couldn't add the word. Please reload the page.": "Не удалось добавить слово. Перезагрузи страницу.", // 18.11 (was «Форма слова недоступна…»)
     "Couldn't load your marked words.": "Не удалось загрузить отмеченные слова.", // 18.11
     "The book could not be loaded. Check your internet connection.": "Не удалось загрузить книгу. Проверь подключение к интернету.",
     "Could not undo the mark. Please try again.": "Не удалось отменить отметку. Попробуй ещё раз.",
