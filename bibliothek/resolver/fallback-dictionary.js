@@ -171,7 +171,8 @@
   // Two grammatical classes of nouns — time and measure — complete by grammar, not by corpus
   // (data/noun-classes.json, dev/bibliothek/scripts/build-noun-classes.py): {time: Set, timeUnit: Set, timePoint: Set, measure: Set}
   // of lowercase spellings (+ timeCompoundHead: the last parts of a time compound; timeSpan: unit, part_of_day, season, period — a span of
-  // duration; extent: measure.length + measure.distance; count: measure.count). Missing or invalid
+  // duration; extent: measure.length + measure.distance; count: measure.count; calendar: unit, part_of_day, day, month, holiday, season —
+  // a time on the clock or the calendar). Missing or invalid
   // file: empty classes (no time / measure sign).
   const nounClassesUrl=new URL('data/noun-classes.json?v=20261127-review-time-1',document.currentScript.src);
   let nounClassesPromise=null;
@@ -188,7 +189,7 @@
       const heads=new Set(Object.entries(d.time).filter(([k])=>k!=='point').flatMap(([,g])=>(g||[]).filter(e=>!notHeads.has(e.word)).flatMap(e=>e.forms||[])));
       return Object.freeze({time:set(Object.values(d.time)),timeUnit:set([d.time.unit]),timePoint:set([d.time.point]),measure:set(Object.values(d.measure)),money:set([d.measure.money]),
         timeCompoundHead:heads,timeSpan:set([d.time.unit,d.time.part_of_day,d.time.season,d.time.period]),extent:set([d.measure.length,d.measure.distance]),
-        count:set([d.measure.count])});
+        count:set([d.measure.count]),calendar:set([d.time.unit,d.time.part_of_day,d.time.day,d.time.month,d.time.holiday,d.time.season])});
     }).catch(e=>{nounClassesPromise=null;throw e;});
     return nounClassesPromise;
   }
