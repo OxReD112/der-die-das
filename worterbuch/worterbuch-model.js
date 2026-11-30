@@ -27,6 +27,11 @@
                      { kind: "list", matches } | { kind: "none" }        — typing in the field
      submit(query) → the same; «Enter»: one exact match, or else the only match, opens the card
      back(query)   → the same; «‹ Zurück zur Suche»: the list whenever there are matches (even one exact)
+     30.11.2026 (Alena): a link in a card (Ausdrücke, Siehe auch, a word in a note) opens another card one step deeper;
+     the back row then says «‹ Zurück» (TEXT.backStep, the same short word for every card — names can be very long)
+     and goes one step back, to the card the link was in, at the place where it was; from the first card «‹ Zurück zur
+     Suche» → back(query), as before. Typing in the field or clearing it forgets the steps; closing the Wörterbuch
+     keeps the card and its steps (it opens where it was). backText(depth) → the row's text for depth steps.
      "loading" = the cards are not here yet: call load(), then decide again.
 
    List and card as data
@@ -123,6 +128,7 @@
     none: "Kein Wort gefunden.",
     loadError: "Die Wörterliste konnte nicht geladen werden.",
     back: "Zurück zur Suche",
+    backStep: "Zurück", // 30.11.2026: a card opened from a link in another card — one step back, to that card
     addToWortschatz: "＋ Zum Wortschatz",
     more: n => "Weitere Treffer: " + n,
     searchLabel: "Deutsches Wort suchen",
@@ -296,6 +302,7 @@
     return decide(query);
   }
 
+  const backText = depth => depth > 0 ? TEXT.backStep : TEXT.back;
   function back(query) {
     const matches = findMatches(query);
     return matches.length ? { kind: "list", matches } : decide(query);
@@ -609,6 +616,6 @@
     FILES, TYPE_LABEL, MAX_ROWS, TEXT,
     load, loaded: () => Boolean(entries), loading: () => Boolean(loadPromise) && !entries, entries: () => entries,
     normalized, meaningKey, reflexiveName, searchKeys, findMatches, isExactMatch,
-    decide, submit, back, list, typeLabel, entry
+    decide, submit, back, backText, list, typeLabel, entry
   });
 })(typeof window !== "undefined" ? window : globalThis);

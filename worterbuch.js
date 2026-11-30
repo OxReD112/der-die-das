@@ -16,6 +16,8 @@
   if (!input || !form || !results || !open || !M) return;
 
   let selected = null;
+  // 30.11.2026 (Alena): the cards a link was tapped in, oldest first — { card, scroll }; «‹ Zurück» takes one step back
+  let steps = [];
 
   function node(tag, className, value) {
     const element = document.createElement(tag);
@@ -101,7 +103,16 @@
     return scroll;
   }
 
-  function openCard(card) {
+  // the area that scrolls the card (the results themselves; on another layout a box around them)
+  function scroller() {
+    for (let el = results; el && el !== document.body; el = el.parentElement) {
+      const y = getComputedStyle(el).overflowY;
+      if ((y === "auto" || y === "scroll") && el.scrollHeight > el.clientHeight) return el;
+    }
+    return document.scrollingElement;
+  }
+  function openCard(card) { // a link in the card: one step deeper
+    if (selected) steps.push({ card: selected, scroll: scroller()?.scrollTop || 0 });
     selected = card;
     render();
     results.scrollIntoView?.({ block: "start" });
@@ -215,6 +226,7 @@
       button.addEventListener("click", event => {
         event.preventDefault();
         input.blur();
+        steps = [];
         selected = row.card;
         render();
       });
@@ -226,6 +238,7 @@
 
   function showEntry(item) {
     selected = item;
+    if (backButton?.lastChild) backButton.lastChild.textContent = M.backText(steps.length);
     if (entryBackbar) entryBackbar.hidden = false;
     if (entryType) entryType.textContent = M.typeLabel(item);
     results.replaceChildren(makeEntry(item));
@@ -257,6 +270,7 @@
 
   input.addEventListener("input", () => {
     selected = null;
+    steps = [];
     render();
   });
   // Wide home (iPad landscape): tapping a non-focusable area around the inline
@@ -267,6 +281,14 @@
     if (document.activeElement === input && !form.contains(event.target)) input.blur();
   }, true);
   backButton?.addEventListener("click", () => {
+    const step = steps.pop();
+    if (step) { // back to the card the link was in, at the same place
+      selected = step.card;
+      render();
+      const area = scroller();
+      if (area) area.scrollTop = step.scroll;
+      return;
+    }
     selected = null;
     const result = M.back(input.value);
     if (result.kind === "list") showMatches(result.matches);
@@ -275,12 +297,14 @@
   clear?.addEventListener("click", () => {
     input.value = "";
     selected = null;
+    steps = [];
     render();
     input.focus({ preventScroll: true });
   });
   form.addEventListener("submit", event => {
     event.preventDefault();
     const result = M.submit(input.value);
+    steps = [];
     if (result.kind === "entry") selected = result.card;
     render();
   });
