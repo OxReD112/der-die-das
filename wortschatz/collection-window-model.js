@@ -389,7 +389,10 @@
       else if (q.length >= 3 && e.meanings.some(m => m.startsWith(q) || m.includes(" " + q))) rank = 4;
       if (rank >= 0) hits.push({ e, rank });
     }
-    hits.sort((a, b) => a.rank - b.rank || a.e.len - b.e.len || a.e.word.localeCompare(b.e.word, "de"));
+    // 30.11.2026 (Alena): in one step, a word that starts with a letter before one that starts with a sign or a digit — the same
+    // rule as the Wörterbuch search («(sich) ins Bett machen» after the other «… machen»)
+    const sign = e => /^\p{L}/u.test(e.word) ? 0 : 1;
+    hits.sort((a, b) => a.rank - b.rank || sign(a.e) - sign(b.e) || a.e.len - b.e.len || a.e.word.localeCompare(b.e.word, "de"));
     return hits.slice(0, 40).map(h => h.e.item);
   }
   // A Wörterbuch card as form fields (the trained meaning only; the rest goes to «Other Meanings»).

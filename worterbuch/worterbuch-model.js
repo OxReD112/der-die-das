@@ -245,6 +245,9 @@
     return loadPromise;
   }
 
+  // 30.11.2026 (Alena): in one step of the search, words that start with a letter come first, then the ones that start with a
+  // sign, a digit or anything else — «(sich) ins Bett machen» after «abmachen … zumachen», not right under «machen».
+  const signFirst = text => /^\p{L}/u.test(String(text || "").trim()) ? 0 : 1;
   function findMatches(query) {
     const needle = normalized(query);
     if (!needle || !entries) return [];
@@ -271,7 +274,7 @@
         return { item, rank, key: item.word };
       })
       .filter(match => match.rank >= 0)
-      .sort((a, b) => a.rank - b.rank || a.key.localeCompare(b.key, "de") || (a.item.type === "noun" ? -1 : 1));
+      .sort((a, b) => a.rank - b.rank || signFirst(a.key) - signFirst(b.key) || a.key.localeCompare(b.key, "de") || (a.item.type === "noun" ? -1 : 1));
     return matches.map(match => match.item);
   }
 
