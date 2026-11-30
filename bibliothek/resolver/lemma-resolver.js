@@ -10704,10 +10704,43 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const sentence = String(context.sentence || ""), t = sharedTokens(sentence,'finiteAloneSpelling'), k = clickedTokenIndex(t,context.tokenOffset,word);
       return k >= 0 && finiteAloneInPart(sentence,t,k);
     }
+    // (advisor 30.11, reviewer of r2-listcase) Is the card one with a required «Akkusativ» whose pair of a two-way preposition chose it
+    // in a part with no direct object? Every preposition of the card's patterns in the part is a two-way one (in, auf, an …, ins, ans)
+    // and the count of two groups (accusativeObjectByTwoGroups) finds no object in the Akkusativ: a direction in the Akkusativ without an
+    // object — Die Zweige hängen tief ins Wasser, über den Serben hängen — chooses no «вешать»; the frame then decides nothing, as before
+    // the list reading (hing sie es … auf die Schulter, Er hängt das Bild an die Wand keep it). The caller loads the noun classes and the
+    // external nouns' readings of the part first (warmObjectCount). Only an active form whose object stands in its part: a finite form
+    // or a bare infinitive, not with lassen in the part; not a participle or a zu-infinitive — the passive, sein + zu and sich … lassen
+    // make the object the subject (Die Ungnade wird auf drei Vorfälle zurückgeführt; Der Vorwurf ist auf … zurückzuführen; Die
+    // Quantoren lassen sich auf … zurückführen).
+    function twoWayPairWithoutObject(word, context, card) {
+      if (!(card?.item?.complements || []).some(x => x?.required === true && String(x.pattern || "").trim() === "Akkusativ")) return false;
+      const sentence = String(context?.sentence || ""), tokens = sharedTokens(sentence,'twoWayPairWithoutObject');
+      const index = Number.isInteger(context?.tokenOffset) ? clickedTokenIndex(tokens,context.tokenOffset,word) : -1;
+      if (index < 0) return false;
+      const rows = verbAnalyses.get(norm(word)) || [];
+      if (!rows.some(r => r.kind === "finite" || r.kind === "infinitive") || rows.some(r => r.kind === "participle") || zuForms.has(norm(word)) ||
+          index > 0 && norm(tokens[index-1][0]) === "zu") return false;
+      const {start, end} = partSpanAt(sentence,tokens,index,FINITE_ALONE_PART), own = new Set(cardPrepositions(card));
+      if (indexRange(start, end).some(i => (verbAnalyses.get(norm(tokens[i][0])) || []).some(r => norm(r.base || "") === "lassen"))) return false;
+      const preps = indexRange(start, end).map(i => basePreposition(tokens[i][0])).filter(p => own.has(p));
+      return preps.length > 0 && preps.every(p => TWO_WAY_PREPOSITION.test(p)) && !accusativeObjectByTwoGroups(sentence, tokens, index, "out");
+    }
+    // The facts the count of two groups reads, loaded for the part of the tapped word: the noun classes (time, measure) and the external
+    // dictionary's readings of the nouns our cards do not know.
+    async function warmObjectCount(word, context) {
+      await loadNounClasses();
+      const sentence = String(context?.sentence || ""), tokens = sharedTokens(sentence,'warmObjectCount');
+      const index = Number.isInteger(context?.tokenOffset) ? clickedTokenIndex(tokens,context.tokenOffset,word) : -1;
+      if (index < 0) return;
+      const {start, end} = partSpanAt(sentence,tokens,index,FINITE_ALONE_PART);
+      await warmExternalNounReadings(tokens, start, end);
+    }
     // The card of one infinitive with several own cards (sameInfinitiveSenseFrame), with a card's direction_required checked.
     function sameInfinitiveSense(word, context, cards) {
       const found = sameInfinitiveSenseFrame(word, context, cards);
       if (found?.window) return found;
+      if (found?.evidence === 'complement-preposition' && twoWayPairWithoutObject(word, context, found.candidate)) return null;
       if (!(cards || []).some(c => c.item?.direction_required === true)) return found;
       const allowed = cards.filter(c => directionRequirementMet(word, context, c, cards));
       if (found && allowed.includes(found.candidate)) return found;
@@ -10742,7 +10775,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     const PATH_AFTER_GROUP = /^(?:hinab|hinauf|hinunter|herauf|herunter|hinüber|entlang|hoch)$/u;
     // (the verbs whose second group is no object: the copulas and heißen — Sie heißt die Schöne)
     const COPULA_OR_NAMING = new Set([...COPULAS,"heißen"]);
-    const NOMINATIVE_ACCUSATIVE_PRONOUN = /^(?:sie|es|die|das|was)$/u, NOMINATIVE_PRONOUN = /^(?:ich|du|er|wir)$/u;
+    const NOMINATIVE_ACCUSATIVE_PRONOUN = /^(?:sie|es|die|das|was)$/u, NOMINATIVE_PRONOUN = /^(?:ich|du|er|wir|man)$/u;
     // (the quantity words and the cardinal numbers — the words of their reading elsewhere: \p{L}+zehn, \p{L}*zig, … hundert, … tausend)
     const QUANTITY_DETERMINER = /^(?:viele|einige|mehrere|wenige|manche|beide|alle|\d+|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{Ll}+zehn|dreißig|\p{Ll}+zig|\p{Ll}*hundert|\p{Ll}*tausend)$/u;
     const GROUPS_JOINED = /^(?:und|oder|sowie|sowohl|als|auch|bzw|beziehungsweise|noch|weder)$/u;
@@ -10787,15 +10820,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         externalNounReadings.set(n, (facts || []).filter(g => !g.kind && g.pos === "noun" && g.noun).map(g => ({word:g.word, article:g.noun.article, plural:g.noun.plural || []})));
       }
     }
-    // Is one group of the part of the token at `at` the object in the Akkusativ by the count above? true / false.
-    function accusativeObjectByTwoGroups(sentence, tokens, at) {
+    // Is one group of the part of the token at `at` the object in the Akkusativ by the count above? true / false. (oblique "out": a
+    // group only Dativ / Genitiv by its form is out of the count — countedGroups)
+    function accusativeObjectByTwoGroups(sentence, tokens, at, oblique = "silent") {
       const {start, end} = partSpanAt(sentence,tokens,at,FINITE_ALONE_PART);
       if (norm(tokens[start][0]) === "es" && start < end && verbRowsAt(tokens,start+1).some(r => r.kind === "finite")) return false;
       // (another finite verb of the part — not a modal or an auxiliary of the tapped verb — opens a clause of its own: Diese Rinder
       // nehmen es … Wo Waschbären jagen)
       const ownFinite = j => j !== at && finiteVerbToken(tokens[j]) && !verbRowsAt(tokens,j).some(r => r.kind === "finite" && [...MODAL_VERBS,"haben","sein","werden"].includes(norm(r.base || "")));
       for (let j = start; j <= end; j++) if (ownFinite(j)) return false;
-      const counted = countedGroups(sentence, tokens, start, end, at);
+      const counted = countedGroups(sentence, tokens, start, end, at, oblique);
       return !!counted && counted.length === 2 && counted.some(g => g.cases.has("accusative"));
     }
     // (advisor 30.11) zu + infinitive with one group Nom / Akk: a part opened by a comma or by statt / anstatt / um / ohne, the tapped
@@ -10816,8 +10850,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     }
     // The counted groups Nom / Akk of tokens[start..end] around the tapped verb at (see above), or null when the count is silent: an
     // infinitive with lassen / sehen / hören … (the group in the Akkusativ may be its subject — Er sah das Eis brechen), sich, groups
-    // joined or of two clauses, the tapped word inside a group, a group that may be a Dativ or a Genitiv too.
-    function countedGroups(sentence, tokens, start, end, at) {
+    // joined or of two clauses, the tapped word inside a group, a group that may be a Dativ or a Genitiv too. (oblique "out": a group
+    // that is only Dativ / Genitiv by its form — dem armen Mädchen — is out of the count, as a preposition's group; "silent" — as above)
+    function countedGroups(sentence, tokens, start, end, at, oblique = "silent") {
       for (let j = start; j <= end; j++) if (j !== at && (verbAnalyses.get(norm(tokens[j][0])) || []).some(a => INFINITIVE_SUBJECT_VERBS.has(norm(a.base || "")))) return null;
       const groups = [];
       for (let j = start; j <= end; j++) {
@@ -10833,6 +10868,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
         const g = nominativeAccusativeGroupAt(tokens, j, end);
         if (!g) continue;
+        if (oblique === "out" && !g.cases.has("nominative") && !g.cases.has("accusative")) { groups.push({...g, first:j, out:true}); j = g.last; continue; }
         const attribute = j > start && /^\p{Lu}/u.test(tokens[j-1][0]) && groups.some(x => x.last === j-1) && g.cases.has("genitive");
         if (!attribute && !g.uncounted) {
           const before = groups.filter(x => !x.out).pop();
@@ -19871,7 +19907,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const verbNominal = particleTap && ((forms.get(norm(particleTap.text)) || []).some(e => ["Nomen","Adjektiv","Adverb"].includes(e.type)) ||
         /^\p{Lu}/u.test(particleTap.text) && !clauseInitial(context.sentence, particleTap.start));
       let sense = twins.length > 1 && !(particleTap ? verbNominal : nominalWord)
-        ? (await warmPhraseNouns(context.sentence), sameInfinitiveSense(particleTap ? particleTap.text : word,particleTap ? {...context,tokenOffset:particleTap.start} : context,twins)) : null;
+        ? (await warmPhraseNouns(context.sentence), await warmObjectCount(particleTap ? particleTap.text : word,particleTap ? {...context,tokenOffset:particleTap.start} : context),
+          sameInfinitiveSense(particleTap ? particleTap.text : word,particleTap ? {...context,tokenOffset:particleTap.start} : context,twins)) : null;
       // a window of some of the twins (halten: «держать» / «считать» — für + a name or a bare noun): the others leave
       if (sense?.window) { const keep = sense.window; candidates = candidates.filter(c => !twins.some(t => sameVocabularyCard(t,c)) || keep.some(k => sameVocabularyCard(k,c))); sense = null; }
       // A particle that is also a pronoun (ging … ein) keeps its whole window without evidence: the reader shows
@@ -27869,6 +27906,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a capital inside the sentence is the noun — die Kosten)
       if (/^\p{Lu}/u.test(String(word)) && !clauseInitial(context.sentence, context.tokenOffset)) return result;
       await warmPhraseNouns(context.sentence);
+      await warmObjectCount(word, context);
       const sense = sameInfinitiveSense(word, context, verbs);
       if (!sense?.candidate) return result;
       const chosen = sense.candidate;
