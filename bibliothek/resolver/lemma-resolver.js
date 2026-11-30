@@ -11406,8 +11406,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (with more pairs in our cards — eingehen in + Akkusativ beside eingehen auf —: a two-way preposition counts
       // for a card only when the case its group shows fits the card's pattern — ging in seiner Würdigung … auf … ein: in + Dativ is no
       // «входить во что-либо»)
+      // (an open record of direction — a pattern naming no case for p, «nach / in + …» — takes no group whose form shows the dative:
+      // der Tee zieht in der Kanne, es zieht in diesem Zimmer; advisor 30.11)
       const shownCaseFits = (c,p) => { const at = words.filter(x => x.w === p);
-        return !TWO_WAY_PREPOSITION.test(p) || !caseOfPattern(c,p).length && !context.finiteAlone || !at.length || at.some(x => phraseCaseFits(c,p,x.i)); };
+        return !TWO_WAY_PREPOSITION.test(p) || !caseOfPattern(c,p).length && !context.finiteAlone && !(at.length && at.every(x => phraseCase(x.i) === "Dativ")) ||
+          !at.length || at.some(x => phraseCaseFits(c,p,x.i)); };
       // Does the preposition p of the card count in the part (in the clause with a case its form fits, or contracted)?
       const prepCounts = (c,p) => ((((prepWords.some(x => x.w === p) || daPreps.includes(p) && daFormPrepositions(c.item.complements).includes(p)) && shownCaseFits(c,p)) || contractedAcc(c,p)) && !(daStart && looseAfter && daStart.w.match(DA_PREP)[1] === p && !words.some(x => x.w === p))) && !(p === "für" && accPrep(c).includes("für") &&
         !words.some(x => x.w === "für" && predicateAfter(x.i)) && !(daPreps.includes("für") && free.some(x => OBJ_PRON.test(x.w))));
@@ -26517,8 +26520,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             if (n < 0 || !nounClassSets?.time.has(norm(tokens[k + 1 + n][0]))) c = kase; } }
         // (a da(r)- / wo(r)- form of the preposition stands for its group, of any case — Damit hatte er nicht gerechnet, Worauf wartest du?;
         // not right after und / oder / aber, where it is the connecting adverb — und damit einen Rekord gebrochen «тем самым»; not after a
-        // time sign, where it is the adverb of time — Kurz darauf hörten sie einen Schrei, am Tag darauf)
-        else if (!gov.noDaForm && preps.includes(pronominalPreposition(w)) && !(k > 0 && [...COORDINATORS_WITHOUT_COMMA, "aber"].includes(norm(tokens[k-1][0])) || timeDistanceBeforeDaForm(tokens, k))) {
+        // time sign, where it is the adverb of time — Kurz darauf hörten sie einen Schrei, am Tag darauf; not damit opening its clause, the
+        // conjunction — Er schlug zu, damit er ihm nicht die Nase brach)
+        else if (!gov.noDaForm && preps.includes(pronominalPreposition(w)) && !(k > 0 && [...COORDINATORS_WITHOUT_COMMA, "aber"].includes(norm(tokens[k-1][0])) || timeDistanceBeforeDaForm(tokens, k)) &&
+          !(w === "damit" && damitOpensPart(sentence, tokens, k))) {
           // (the da(r)- form is the whole group: it may close the part — Er freut sich seit Tagen darauf —, and a time noun before it is
           // the duration, not a noun it belongs to — die ganze Zeit damit gerechnet)
           p = pronominalPreposition(w); c = kase; daForm = true; }
@@ -26668,7 +26673,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (!c || !item || !Array.isArray(item.complements)) return result;
       const tokens = sharedTokens(String(context?.sentence || ""), 'prepMissingSensesLast');
       const present = new Set(tokens.map(t => basePreposition(t[0])));
-      const prepAt = (prep, daForm = true) => present.has(prep) || tokens.some(t => daForm && pronominalPreposition(t[0]) === prep || norm(t[0]) === `${prep}einander`);
+      // (damit opening its clause is the conjunction, no da(r)- form of mit)
+      const sentence = String(context?.sentence || "");
+      const prepAt = (prep, daForm = true) => present.has(prep) || tokens.some((t, i) => daForm && pronominalPreposition(t[0]) === prep &&
+        !(norm(t[0]) === "damit" && damitOpensPart(sentence, tokens, i)) || norm(t[0]) === `${prep}einander`);
       const facts = complementFacts(item.complements);
       const down = (text, key, raised) => {
         const parts = String(text || "").split(";").map(x => x.trim()).filter(Boolean);
