@@ -14,7 +14,7 @@
  "adjective-010": {
   "translation_tr": "güzel olmayan; çirkin",
   "example_tr": "Eski bina çirkin değil.",
-  "_src": "4a7961c9",
+  "_src": "e068f333",
   "_src_reader": "8e500e84"
  },
  "adjective-013": {
@@ -85,7 +85,7 @@
  },
  "adjective-029": {
   "translation_tr": "heyecanlı; coşkulu",
-  "example_tr": "Çocuklar gezi için heyecanlı.",
+  "example_tr": "Çocuklar gezi için coşkulu.",
   "_src": "c227e8da",
   "_src_reader": "c0ec000a"
  },
@@ -206,7 +206,7 @@
     "example_tr": "Müzedeki eski taç küçük yakutlarla bezenmiş."
    }
   ],
-  "_src": "c2717513",
+  "_src": "2a53a94c",
   "_src_reader": "dd4f473a"
  },
  "adjective-070": {
@@ -358,7 +358,7 @@
   "translation_tr": "acil; aceleci",
   "usage_note_tr": "es eilig haben — acelesi olmak.",
   "example_tr": "Bu acil, lütfen beni hemen ara.",
-  "_src": "80b01b99",
+  "_src": "a2c6d8a6",
   "_src_reader": "f60129e8"
  },
  "adjective-115": {
@@ -413,7 +413,7 @@
  },
  "adjective-124": {
   "translation_tr": "siyah; kaçak (schwarzarbeiten)",
-  "example_tr": "Kahveyi sütsüz içerim.",
+  "example_tr": "Kahveyi siyah içerim.",
   "_src": "7c9e5996",
   "_src_reader": "eade49a7"
  },
@@ -603,7 +603,7 @@
   "translation_tr": "kızgın (konuş.); ekşi",
   "usage_note_tr": "sauer auf + Akkusativ — birine kızgın olmak.",
   "example_tr": "Bana kızgın mısın?",
-  "_src": "d472440a",
+  "_src": "3743a621",
   "_src_reader": "f7f750d9"
  },
  "adjective-162": {
@@ -659,7 +659,7 @@
   "translation_tr": "(bir şeye) bağlı; bağımlı",
   "usage_note_tr": "abhängig von + Dativ — bir şeye bağlı.",
   "example_tr": "Gezimiz havaya bağlı.",
-  "_src": "df4e4923",
+  "_src": "fb46a61e",
   "_src_reader": "f4e66d3e"
  },
  "adjective-172": {
@@ -708,7 +708,7 @@
   "translation_tr": "(bir şeyden) muaf, kurtulmuş",
   "usage_note_tr": "befreien fiilinin Partizip II biçimi. befreit von + Dativ — bir şeyden muaf.",
   "example_tr": "Beden eğitimi derslerinden muaf.",
-  "_src": "6ede3895",
+  "_src": "3b48d1e4",
   "_src_reader": "18ce4400"
  },
  "adjective-182": {
@@ -722,7 +722,7 @@
   "translation_tr": "coşkulu, hayran; hayran kalmış, çok beğenmiş",
   "usage_note_tr": "begeistert von + Dativ — bir şeye hayran kalmış, bir şeye bayılmış.",
   "example_tr": "Çocuklar sirk gösterisine bayılıyor.",
-  "_src": "f1d28a1d",
+  "_src": "a0d2b8e4",
   "_src_reader": "16f271fe"
  },
  "adjective-184": {
@@ -734,7 +734,7 @@
  "adjective-185": {
   "translation_tr": "kendine has, kendine özgü; özel",
   "usage_note_tr": "Yalnızca isimden önce gelir: ein besonderer Tag. Zarf: besonders.",
-  "example_tr": "Bugün özel bir gün.",
+  "example_tr": "Bugün kendine özgü bir gün.",
   "_src": "489818e4",
   "_src_reader": "48604eba"
  },
@@ -742,7 +742,7 @@
   "translation_tr": "belirli, belli; ayrılmış, tasarlanmış (für); kararlı, kesin",
   "example_tr": "Her ay belirli bir günde buluşuyoruz.",
   "usage_note_tr": "bestimmt sein für — bir şey için ayrılmış olmak: Das Paket ist für dich bestimmt. “Kararlılıkla”: Er sagte freundlich, aber bestimmt: Nein. — Kibarca ama kararlılıkla “hayır” dedi. Aynı zamanda bestimmen (belirlemek) fiilinin Partizip II biçimi.",
-  "_src": "d858daa9",
+  "_src": "5f56d137",
   "_src_reader": "9fd2dbd9"
  },
  "adjective-187": {
@@ -769,7 +769,7 @@
   "translation_tr": "minnettar",
   "usage_note_tr": "jemandem dankbar sein für + Akkusativ.",
   "example_tr": "Yardımın için sana çok minnettarız.",
-  "_src": "221ffe3e",
+  "_src": "f82c31ab",
   "_src_reader": "0be42de7"
  },
  "adjective-191": {
@@ -794,7 +794,7 @@
   "translation_tr": "razı, hemfikir",
   "usage_note_tr": "einverstanden sein mit + Dativ. İsimden önce gelmez.",
   "example_tr": "Buna razı mısınız?",
-  "_src": "5e59ca88",
+  "_src": "14ff1e39",
   "_src_reader": "087a2c93"
  },
  "adjective-195": {
@@ -901,7 +901,7 @@
   "translation_tr": "uygun; elverişli",
   "usage_note_tr": "geeignet für + Akkusativ — bir şey için uygun.",
   "example_tr": "Daire çocuklu bir aile için çok uygun.",
-  "_src": "852def5c",
+  "_src": "ea1d4223",
   "_src_reader": "63607656"
  },
  "adjective-212": {
@@ -931,14 +931,14 @@
     "example_tr": "Teller iyi gerilmediği için gitarın akordu bozuk."
    }
   ],
-  "_src": "cd0ce75e",
+  "_src": "bd55dee7",
   "_src_reader": "87346c24"
  },
  "adjective-216": {
   "translation_tr": "alışılmış, her zamanki; alışkın",
   "usage_note_tr": "etwas gewohnt sein (Akkusativ) — bir şeye alışkın olmak: Ich bin das frühe Aufstehen gewohnt.",
   "example_tr": "Her zamanki saatte buluşuyoruz.",
-  "_src": "6da03006",
+  "_src": "ce22a883",
   "_src_reader": "54564552"
  },
  "adjective-218": {
@@ -985,7 +985,7 @@
   "translation_tr": "ilgi duyan, ilgilenen",
   "usage_note_tr": "interessiert an + Dativ — bir şeyle ilgilenen.",
   "example_tr": "Siyasetle ilgileniyor musun?",
-  "_src": "9350cb9b",
+  "_src": "e576e9cc",
   "_src_reader": "9220c5c8"
  },
  "adjective-226": {
@@ -1016,7 +1016,7 @@
  },
  "adjective-230": {
   "translation_tr": "zayıf, sıska; yağsız, az yağlı; yavan (yemek için)",
-  "example_tr": "Et güzel, yağsız.",
+  "example_tr": "Et tam istediğimiz gibi yağsız.",
   "_src": "5aa08b3f",
   "_src_reader": "57621402"
  },
@@ -1084,8 +1084,8 @@
  },
  "adjective-243": {
   "translation_tr": "götürü, toplu fiyatla; her şey dâhil; genellemeci (yargı için)",
-  "example_tr": "Gezinin götürü fiyatı 800 avro.",
-  "_src": "258a0986",
+  "example_tr": "Gezi her şey dâhil 800 avro.",
+  "_src": "df5defb3",
   "_src_reader": "b6a567fe"
  },
  "adjective-244": {
@@ -1186,7 +1186,7 @@
   "translation_tr": "suçlu, kabahatli",
   "usage_note_tr": "Yalnızca an etwas (Dativ) schuld sein kalıbında kullanılır. İsim: die Schuld — suç, kabahat.",
   "example_tr": "Kazada suçlu kim?",
-  "_src": "778638c7",
+  "_src": "e9580438",
   "_src_reader": "a13b2b53"
  },
  "adjective-260": {
@@ -1231,7 +1231,7 @@
   "translation_tr": "gururlu, mağrur",
   "usage_note_tr": "stolz auf + Akkusativ — biriyle / bir şeyle gurur duymak.",
   "example_tr": "Kızımızla gurur duyuyoruz.",
-  "_src": "35161a27",
+  "_src": "bd08ba52",
   "_src_reader": "0bc3dca9"
  },
  "adjective-271": {
@@ -1250,7 +1250,7 @@
   "translation_tr": "bağımlı, tutkun",
   "usage_note_tr": "süchtig nach + Dativ — bir şeye bağımlı.",
   "example_tr": "Bilgisayar oyunlarına bağımlı.",
-  "_src": "6ad8784c",
+  "_src": "34a8d5ff",
   "_src_reader": "adf55c19"
  },
  "adjective-274": {
@@ -1302,7 +1302,7 @@
   "translation_tr": "sorumlu",
   "usage_note_tr": "verantwortlich für + Akkusativ — bir şeyden sorumlu.",
   "example_tr": "Bu projeden kim sorumlu?",
-  "_src": "597a81fa",
+  "_src": "78930dc5",
   "_src_reader": "c3c9e71b"
  },
  "adjective-285": {
@@ -1321,7 +1321,7 @@
   "translation_tr": "âşık",
   "usage_note_tr": "verliebt in + Akkusativ — birine âşık.",
   "example_tr": "İkisi sırılsıklam âşık.",
-  "_src": "2eb318c4",
+  "_src": "e23b88b5",
   "_src_reader": "1c196f68"
  },
  "adjective-288": {
@@ -1341,7 +1341,7 @@
   "translation_tr": "(biriyle) akraba; yakın, aynı kökten gelen",
   "usage_note_tr": "mit jemandem (Dativ) verwandt sein. İsim: der / die Verwandte.",
   "example_tr": "Onunla akraba mısın?",
-  "_src": "7283919a",
+  "_src": "e1244525",
   "_src_reader": "3494fe46"
  },
  "adjective-291": {
@@ -1374,7 +1374,7 @@
   "translation_tr": "(şu kadar) değerinde; (bir şeye) layık",
   "usage_note_tr": "etwas wert sein + Akkusativ: Das ist einen Besuch wert. Genitiv'le: Das ist nicht der Mühe wert.",
   "example_tr": "Eski araba hâlâ 2.000 avro değerinde.",
-  "_src": "fa0be6e7",
+  "_src": "0910af53",
   "_src_reader": "cf91bcaf"
  },
  "adjective-297": {
@@ -1405,7 +1405,7 @@
   "translation_tr": "(bir şeyden) sorumlu, yetkili",
   "usage_note_tr": "zuständig für + Akkusativ — (görev gereği) bir şeyden sorumlu.",
   "example_tr": "Burada kayıttan kim sorumlu?",
-  "_src": "68aefb71",
+  "_src": "41b142b4",
   "_src_reader": "2a7d63b1"
  },
  "adjective-305": {
@@ -1434,9 +1434,9 @@
  },
  "adjective-311": {
   "translation_tr": "sağlığa zararlı; sağlıksız",
-  "usage_note_tr": "Ayrıca: ungesunder, am ungesundesten.",
+  "usage_note_tr": "Karşılaştırma dereceleri: ungesünder, am ungesündesten; daha nadiren ungesunder, am ungesundesten.",
   "example_tr": "Çok fazla şeker sağlığa zararlıdır.",
-  "_src": "b45f3b1d",
+  "_src": "a9f2f5fd",
   "_src_reader": "74ef4e03"
  },
  "adjective-312": {
@@ -1492,7 +1492,7 @@
   "translation_tr": "hayal kırıklığına uğramış",
   "usage_note_tr": "enttäuschen fiilinin Partizip II biçimi. enttäuscht von + Dativ / über + Akkusativ — birinden / bir şeyden hayal kırıklığına uğramış.",
   "example_tr": "Otelden hayal kırıklığına uğradık.",
-  "_src": "5e07d334",
+  "_src": "b66ed57c",
   "_src_reader": "ddd7ed59"
  },
  "adjective-322": {
@@ -1519,21 +1519,21 @@
   "translation_tr": "sinirlenmiş, canı sıkılmış",
   "usage_note_tr": "nerven fiilinin Partizip II biçimi. Konuşma dilinde kullanılır. genervt von + Dativ.",
   "example_tr": "Şantiyenin gürültüsünden sinirlenmiş durumda.",
-  "_src": "be3f8abc",
+  "_src": "0df96afd",
   "_src_reader": "20e47232"
  },
  "adjective-326": {
   "translation_tr": "şoke olmuş, şoka girmiş",
   "usage_note_tr": "schocken fiilinin Partizip II biçimi; konuşma dilinde, standart biçim: schockiert. geschockt von + Dativ.",
   "example_tr": "Herkes haber karşısında şoke olmuştu.",
-  "_src": "edd66ea2",
+  "_src": "107147cf",
   "_src_reader": "776de416"
  },
  "adjective-327": {
   "translation_tr": "stresli; bitkin, yıpranmış",
   "usage_note_tr": "stressen fiilinin Partizip II biçimi. gestresst von + Dativ.",
   "example_tr": "Noel'den önce birçok insan stresli olur.",
-  "_src": "ead8a518",
+  "_src": "cdc5fae9",
   "_src_reader": "2edbc98c"
  },
  "adjective-328": {
@@ -1553,14 +1553,14 @@
   "translation_tr": "itici, sevimsiz; antipatik",
   "usage_note_tr": "jemandem unsympathisch sein (Dativ).",
   "example_tr": "Yeni iş arkadaşı bana itici geliyor.",
-  "_src": "879b76ef",
+  "_src": "7ae1fa2c",
   "_src_reader": "ef4ab82d"
  },
  "adjective-333": {
   "translation_tr": "memnuniyetsiz, hoşnutsuz",
   "usage_note_tr": "unzufrieden mit + Dativ — bir şeyden memnun olmayan.",
   "example_tr": "Birçok müşteri hizmetten memnun değil.",
-  "_src": "ff22940a",
+  "_src": "f7261fcb",
   "_src_reader": "3a5ee761"
  },
  "adjective-334": {
@@ -1574,7 +1574,7 @@
   "translation_tr": "şaşırmış, şaşkın",
   "usage_note_tr": "überraschen fiilinin Partizip II biçimi. überrascht über + Akkusativ / von + Dativ.",
   "example_tr": "Yemeğin ne kadar ucuz olduğuna şaşırdık.",
-  "_src": "1e0ef2f6",
+  "_src": "8f7fed62",
   "_src_reader": "a5f17700"
  },
  "adjective-336": {
@@ -1608,7 +1608,7 @@
   "translation_tr": "başı dönen",
   "usage_note_tr": "Şöyle de yazılır: schwindelig. Genellikle Dativ'le: Mir ist schwindlig.",
   "example_tr": "Başım dönüyor.",
-  "_src": "b597fa95",
+  "_src": "279948f2",
   "_src_reader": "7f8d9051"
  },
  "adjective-341": {
@@ -1817,8 +1817,8 @@
   "_src_reader": "f61b9ee1"
  },
  "adjective-376": {
-  "translation_tr": "fazla, fazladan; gereksiz",
-  "example_tr": "Bu tartışma gereksiz.",
+  "translation_tr": "fazla, fazladan, yersiz; gereksiz",
+  "example_tr": "Bu tartışma yersiz.",
   "_src": "128d33e2",
   "_src_reader": "463a996d"
  },
@@ -1927,7 +1927,7 @@
   "_src_reader": "db924e14"
  },
  "adjective-399": {
-  "translation_tr": "akıcı, iş müzakereleri düzeyinde",
+  "translation_tr": "(dil seviyesi için) iş müzakereleri düzeyinde, akıcı",
   "usage_note_tr": "Özgeçmiş ve iş ilanı dili: Englisch verhandlungssicher.",
   "example_tr": "İngilizceyi iş müzakereleri düzeyinde akıcı konuşuyor.",
   "_src": "e4164683",
@@ -1963,14 +1963,14 @@
   "translation_tr": "(+ Dativ) (bir şeyle) başa çıkabilen; (birine) denk, (biriyle) boy ölçüşebilen",
   "example_tr": "Bu görevle gerçekten başa çıkabilir misin?",
   "usage_note_tr": "Dativ'le, genellikle sein ile, ayrıca sich fühlen / sich zeigen ile: jemandem / einer Sache gewachsen sein; sich einer Aufgabe gewachsen fühlen — bir görevin üstesinden gelebileceğini hissetmek. Aynı zamanda wachsen fiilinin bir biçimi: Der Baum ist schnell gewachsen. — Ağaç hızla büyüdü.",
-  "_src": "8689f031",
+  "_src": "fed752f2",
   "_src_reader": "a3aca7d6"
  },
  "adjective-405": {
   "translation_tr": "harap, bakımsız; kendini salmış, çöküntüye uğramış",
   "example_tr": "Garın yanındaki oldukça harap bir otelde bir gece geçirdik.",
   "usage_note_tr": "Sıklıkla olumsuz anlam taşır. Aynı zamanda herunterkommen fiilinin bir biçimi: Sie ist gerade die Treppe heruntergekommen. — Az önce merdivenlerden indi.",
-  "_src": "570a54ee",
+  "_src": "a78055e8",
   "_src_reader": "5e44c16b"
  },
  "adjective-406": {
@@ -1991,7 +1991,7 @@
   "translation_tr": "bitkilerle kaplı, (bitki) bürümüş",
   "example_tr": "Eğrelti otlarıyla kaplı dar bir patikadan göle indik.",
   "usage_note_tr": "mit + Dativ (ya da von + Dativ): mit Wald überwachsen — ormanla kaplı. Aynı zamanda überwachsen fiilinin bir biçimi: Efeu überwächst langsam die ganze Mauer. — Sarmaşık yavaş yavaş bütün duvarı sarıyor.",
-  "_src": "352bb4a8",
+  "_src": "71b0e4d0",
   "_src_reader": "dd2c59d4"
  },
  "adjective-409": {
@@ -2086,8 +2086,8 @@
   "translation_tr": "kan içinde, kana bulanmış; kanlı, kan dökülen; tam, katıksız (acemi için)",
   "example_tr": "Futbol maçından sonra oğlumun dizi kan içindeydi.",
   "usage_note_tr": "Kalıp ifade: ein blutiger Anfänger — tam bir acemi.",
-  "_src": "659b7e3c",
-  "_src_reader": "d9cfcecb"
+  "_src": "26bbaa11",
+  "_src_reader": "02cdbf4a"
  },
  "adjective-423": {
   "translation_tr": "zeki, akıllıca, becerikli",
@@ -2247,15 +2247,15 @@
   "translation_tr": "aptalca, saçma",
   "example_tr": "Dağa ceketsiz gitmek aptalca bir fikirdi.",
   "usage_note_tr": "Konuşma dilinde kullanılır, olumsuz anlam taşır.",
-  "_src": "29810c1b",
+  "_src": "5b4e301d",
   "_src_reader": "99f8bafb"
  },
  "adjective-448": {
   "translation_tr": "tecrit edilmiş, (başkalarından) kopuk; tek tük, münferit",
   "example_tr": "Köyde yaşlı kadın kendini sıklıkla insanlardan kopuk hissediyordu.",
   "usage_note_tr": "Aynı zamanda isolieren fiilinin bir biçimi: Das Haus ist gut isoliert. — Ev iyi yalıtılmış.",
-  "_src": "5fcc54f1",
-  "_src_reader": "49c6ac16"
+  "_src": "535fa309",
+  "_src_reader": "b7e7ba80"
  },
  "adjective-449": {
   "translation_tr": "genç yaştaki, ergen; gençlere özgü, genç görünümlü",
@@ -2268,7 +2268,7 @@
   "translation_tr": "çocukça, olgunlaşmamış",
   "example_tr": "Çocukça şakaları artık sinirime dokunmaya başladı.",
   "usage_note_tr": "Genellikle olumsuz anlam taşır. Karıştırılmamalı: kindlich — çocuksu, çocuğa özgü (değerlendirme içermez).",
-  "_src": "6d3c098c",
+  "_src": "af22f722",
   "_src_reader": "1aa5bec5"
  },
  "adjective-451": {
@@ -2282,8 +2282,8 @@
   "translation_tr": "gülünç, saçma; komik derecede az, önemsiz (miktar için); gülünç derecede (çok)",
   "example_tr": "Bu kocaman şapkayla gerçekten gülünç görünüyor.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "5307d836",
-  "_src_reader": "2e2989bd"
+  "_src": "699d0117",
+  "_src_reader": "4c0ab2a8"
  },
  "adjective-453": {
   "translation_tr": "topal, felçli; uyuşuk, yavaş, sıkıcı; inandırıcı olmayan, zayıf; bitkin, uyuşmuş (yorgunluktan)",
@@ -2294,7 +2294,7 @@
     "example_tr": "Argümanı oldukça zayıftı, kimse ikna olmadı."
    }
   ],
-  "_src": "e1ba7ca3",
+  "_src": "40d6a635",
   "_src_reader": "687a5b26"
  },
  "adjective-454": {
@@ -2367,14 +2367,14 @@
   "translation_tr": "düz, yassı; inik (lastik için); basmakalıp, sığ (şaka, söz için); afallamış, şaşkın; bitkin, takatsiz",
   "example_tr": "Buradaki arazi tamamen düz, bisiklet için ideal.",
   "usage_note_tr": "“Basmakalıp, sığ” anlamında olumsuz. platt sein (konuşma dilinde): (1) afallamak; (2) bitkin olmak. einen Platten haben — lastiği patlamak.",
-  "_src": "1908594f",
+  "_src": "06616e65",
   "_src_reader": "7478e9b2"
  },
  "adjective-465": {
   "translation_tr": "meteliksiz, parasız; iflas etmiş",
   "example_tr": "Ay sonunda genellikle meteliksiz oluyorum.",
   "usage_note_tr": "Konuşma dilinde; “meteliksiz” anlamında şaka yollu. Yalnızca yüklem olarak kullanılır, çekimlenmez: Ich bin pleite. pleitegehen — iflas etmek.",
-  "_src": "a63075d5",
+  "_src": "49252743",
   "_src_reader": "a304d3c8"
  },
  "adjective-466": {
@@ -2386,8 +2386,8 @@
  "adjective-467": {
   "translation_tr": "dinî; dindar, inançlı",
   "example_tr": "Mahallemizde birkaç dinî cemaat var.",
-  "_src": "67502680",
-  "_src_reader": "f3e60457"
+  "_src": "78f21843",
+  "_src_reader": "2550654c"
  },
  "adjective-468": {
   "translation_tr": "geri kalan, artan",
@@ -2398,8 +2398,8 @@
  "adjective-469": {
   "translation_tr": "yumuşak, nazik, hafif; uysal, iyi kalpli; kısık, soluk; az eğimli",
   "example_tr": "Antrenmandan sonra kendime hafif bir masaj yaptırıyorum.",
-  "_src": "fed4942a",
-  "_src_reader": "35a8d97c"
+  "_src": "2d51e5c1",
+  "_src_reader": "a806e20f"
  },
  "adjective-470": {
   "translation_tr": "iğrenç, berbat, korkunç; korkunç derecede (çok)",
@@ -2425,7 +2425,7 @@
   "translation_tr": "basit, kolay; sade, sıradan; saf, sığ kafalı",
   "example_tr": "Çözüm çok basitti, sadece fişi çekmemiz gerekiyordu.",
   "usage_note_tr": "“Sade, sıradan” sıklıkla olumsuz anlam taşır, “saf, sığ kafalı” olumsuz anlam taşır.",
-  "_src": "04f26133",
+  "_src": "829591f3",
   "_src_reader": "a1f535e1"
  },
  "adjective-474": {
@@ -2471,7 +2471,7 @@
   "translation_tr": "inatçı, dik kafalı; inatla, (bir şeyden) geri adım atmadan",
   "example_tr": "İnatçı erkek kardeşimle siyaset tartışmak imkânsız.",
   "usage_note_tr": "Konuşma dilinde kullanılır, olumsuz anlam taşır. Kalıp ifade: auf stur schalten — direnmek, hiçbir taviz vermemek.",
-  "_src": "83140c56",
+  "_src": "19e1a5dc",
   "_src_reader": "f72b4dcd"
  },
  "adjective-481": {
@@ -2544,8 +2544,8 @@
  "adjective-491": {
   "translation_tr": "samimiyetsiz, dürüst olmayan; namussuz, eli uzun",
   "example_tr": "Samimiyetsiz iltifatlardan hoşlanmam, bana doğruyu söyle.",
-  "_src": "458a458f",
-  "_src_reader": "f5ea0f23"
+  "_src": "7507ea28",
+  "_src_reader": "c9b7bb34"
  },
  "adjective-492": {
   "translation_tr": "beceriksiz, işe yaramaz; (bir şeyi yapmaktan) aciz",
@@ -2611,8 +2611,8 @@
   "translation_tr": "kafası karışık, şaşkın; bilinci bulanık, yönünü kaybetmiş",
   "example_tr": "Çelişkili cevabından sonra kafam tamamen karışmıştı.",
   "usage_note_tr": "Aynı zamanda verwirren fiilinin bir biçimi: Die Frage hat mich verwirrt. — Soru kafamı karıştırdı.",
-  "_src": "f2b3eb2a",
-  "_src_reader": "1ae256ef"
+  "_src": "2dfec5dc",
+  "_src_reader": "108b6699"
  },
  "adjective-502": {
   "translation_tr": "avantajlı, yararlı; yakışan, insanı güzel gösteren (dış görünüş için)",
@@ -2638,7 +2638,7 @@
   "translation_tr": "(bir şeye) isteksiz, (bir şeye) karşı",
   "example_tr": "Birçok yaşlı çalışan yeni bilgisayar programlarına pek sıcak bakmıyor.",
   "usage_note_tr": "Genellikle Dativ'le: einer Sache abgeneigt sein. nicht abgeneigt sein — (bir şeye) hayır dememek.",
-  "_src": "7f78bcd7",
+  "_src": "58a752a4",
   "_src_reader": "7d293441"
  },
  "adjective-506": {
@@ -2670,7 +2670,7 @@
   "translation_tr": "akademik, üniversiteye ait, yüksek (eğitim için); kuru, hayattan kopuk; tamamen teorik, boş (soru için)",
   "example_tr": "Bu pozisyon için üniversite diploması gerekiyor.",
   "usage_note_tr": "“Kuru, hayattan kopuk” anlamında olumsuz.",
-  "_src": "75d9e510",
+  "_src": "312be016",
   "_src_reader": "951d4032"
  },
  "adjective-511": {
@@ -2732,8 +2732,8 @@
  "adjective-520": {
   "translation_tr": "canlandırıcı, uyarıcı; ilginç, canlı (sohbet için)",
   "example_tr": "Yeşil çayın hafif uyarıcı bir etkisi var.",
-  "_src": "9e8cea7b",
-  "_src_reader": "fe6d39d1"
+  "_src": "0723c9e3",
+  "_src_reader": "004b2f75"
  },
  "adjective-521": {
   "translation_tr": "açıklayıcı, canlı, imgesel",
@@ -2854,7 +2854,7 @@
   "translation_tr": "banal, basmakalıp; sıradan, olağan",
   "example_tr": "Filmdeki diyaloglar maalesef oldukça banaldi.",
   "usage_note_tr": "Yazı dilinde kullanılır; “banal, basmakalıp” anlamında olumsuz.",
-  "_src": "430d203b",
+  "_src": "2fc6533d",
   "_src_reader": "89757416"
  },
  "adjective-540": {
@@ -2975,11 +2975,21 @@
   "_src_reader": "9c6902e4"
  },
  "adjective-558": {
-  "translation_tr": "haklı, yerinde, makul",
+  "translation_tr": "haklı, yerinde, makul; (bir şeye) hakkı olan",
   "example_tr": "Bu yerinde bir soru, memnuniyetle cevaplıyorum.",
-  "usage_note_tr": "Aynı zamanda berechtigen fiilinin bir biçimi: zu etwas berechtigt sein — bir şeye hakkı olmak.",
-  "_src": "e26f57f6",
-  "_src_reader": "5025bbab"
+  "usage_note_tr": "Aynı zamanda berechtigen (hak vermek) fiilinin Partizip II biçimi.",
+  "complements": [
+   {
+    "meaning_tr": "(bir şeye) hakkı olan",
+    "note_tr": "bir şeye hakkı olmak: Mit diesem Ticket ist man zur Rückfahrt berechtigt."
+   },
+   {
+    "meaning_tr": "(bir şeye) hakkı olan",
+    "note_tr": "+ zu ile mastar: Nur Mitglieder sind berechtigt, an der Wahl teilzunehmen. — Seçime yalnızca üyeler katılma hakkına sahiptir."
+   }
+  ],
+  "_src": "93683e51",
+  "_src_reader": "4fbe4e1e"
  },
  "adjective-559": {
   "translation_tr": "alçakgönüllü; sade, gösterişsiz; küçük, mütevazı (para, başarı için); berbat, kötü",
@@ -3043,11 +3053,11 @@
   "_src_reader": "bfe525ab"
  },
  "adjective-568": {
-  "translation_tr": "silahlı; (bir şeyle) donanmış, kuşanmış",
+  "translation_tr": "silahlı; (mec.) (bir şeyle) donanmış, kuşanmış",
   "example_tr": "Bankanın girişinde iki silahlı güvenlik görevlisi duruyordu.",
   "usage_note_tr": "“(bir şeyle) donanmış” anlamında şaka yollu: mit einer Kamera bewaffnet — fotoğraf makinesiyle silahlanmış.",
-  "_src": "898f1144",
-  "_src_reader": "3962e7cc"
+  "_src": "f307f521",
+  "_src_reader": "9f80a467"
  },
  "adjective-569": {
   "translation_tr": "manidar, tipik (für — için)",
@@ -3095,7 +3105,7 @@
   "translation_tr": "bürokratik, idari; kırtasiyeci, şekilci",
   "example_tr": "Vize başvurusu çok fazla bürokratik uğraş gerektiriyordu.",
   "usage_note_tr": "“kırtasiyeci, şekilci” anlamında olumsuz.",
-  "_src": "d1b7e45a",
+  "_src": "cfa7b6ec",
   "_src_reader": "bcfe5a7c"
  },
  "adjective-576": {
@@ -3153,7 +3163,7 @@
   "translation_tr": "dalkavukça, yaltakçı",
   "example_tr": "Garson yaltakçı bir selamla zengin misafire kapıyı açtı.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "e5f0370e",
+  "_src": "7e3087c8",
   "_src_reader": "ed3c2596"
  },
  "adjective-585": {
@@ -3276,7 +3286,7 @@
   "translation_tr": "tuhaf, kendine has; (birine) özgü, (birinin) doğasında olan",
   "example_tr": "Fırtınadan sonra köyün üzerine tuhaf bir sessizlik çöktü.",
   "usage_note_tr": "“özgü” anlamında Dativ'le: mit der ihm eigentümlichen Ruhe — kendine özgü sakinliğiyle.",
-  "_src": "14ee1062",
+  "_src": "1f07ff71",
   "_src_reader": "cbd83064"
  },
  "adjective-604": {
@@ -3295,7 +3305,7 @@
   "translation_tr": "kibirli, burnu büyük, kendini beğenmiş",
   "example_tr": "Burnu büyük kuzeni yalnızca pahalı arabasından bahsediyor.",
   "usage_note_tr": "Olumsuz anlamda kullanılır. Aynı zamanda sich einbilden fiilinin bir biçimi: eine eingebildete Krankheit — hayali hastalık.",
-  "_src": "38b8a16f",
+  "_src": "a4da8f31",
   "_src_reader": "36e3417b"
  },
  "adjective-607": {
@@ -3332,7 +3342,7 @@
   "translation_tr": "sefil, perişan, yoksul; kötü, berbat (sağlık durumu için); alçak, iğrenç; müthiş, korkunç derecede (pekiştirici)",
   "example_tr": "Aile yıllarca ısıtması olmayan sefil bir evde yaşadı.",
   "usage_note_tr": "mir ist elend — kendimi çok kötü hissediyorum. “alçak” anlamında olumsuz; “müthiş, korkunç derecede” anlamında konuşma dilinde.",
-  "_src": "1ec774a0",
+  "_src": "2cb6edaa",
   "_src_reader": "18ba529e"
  },
  "adjective-613": {
@@ -3372,7 +3382,7 @@
   "translation_tr": "dar görüşlü, dar kafalı, sığ",
   "example_tr": "Bu kadar dar görüşlü fikirlerle uluslararası bir ekipte fazla ilerleyemezsin.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "5a52883c",
+  "_src": "9871699a",
   "_src_reader": "dae34d32"
  },
  "adjective-619": {
@@ -3405,7 +3415,7 @@
   "translation_tr": "acınası, sefil; berbat, rezalet (kalite için); alçak, adi; müthiş, korkunç derecede (pekiştirici)",
   "example_tr": "Göl kenarındaki eski değirmenden geriye acınası bir harabe kaldı.",
   "usage_note_tr": "“alçak, adi” anlamında olumsuz.",
-  "_src": "a05945f0",
+  "_src": "606c3ff6",
   "_src_reader": "72463b0b"
  },
  "adjective-624": {
@@ -3464,7 +3474,7 @@
   "translation_tr": "büyüme odaklı, hızla genişleyen, büyüyen",
   "example_tr": "Kafe zinciri büyüme odaklı bir strateji izliyor ve her ay yeni şubeler açıyor.",
   "usage_note_tr": "İnsan için “coşkulu, taşkın” anlamında Almancada expansiv değil, temperamentvoll, überschwänglich kullanılır.",
-  "_src": "93319205",
+  "_src": "f01477bd",
   "_src_reader": "8dc1638f"
  },
  "adjective-633": {
@@ -3484,7 +3494,7 @@
   "translation_tr": "tatsız, lezzetsiz; sıkıcı, ilgi çekmeyen",
   "example_tr": "Balığın yanında maalesef sadece tatsız bir hazır sos vardı.",
   "usage_note_tr": "Olumsuz anlamda kullanılır. Ayrıca: fade (Duden sözlüğündeki temel yazılış).",
-  "_src": "e78d750a",
+  "_src": "9b9a1fe0",
   "_src_reader": "02725683"
  },
  "adjective-636": {
@@ -3537,7 +3547,7 @@
   "translation_tr": "yararlı, elverişli (bir şey için)",
   "example_tr": "Açık ofisteki sürekli gürültü çalışmaya pek de yararlı değil.",
   "usage_note_tr": "Dativ'le ya da für ile: der Gesundheit förderlich sein — sağlığa yararlı olmak.",
-  "_src": "f6fc3651",
+  "_src": "33d1b0ea",
   "_src_reader": "4672fe31"
  },
  "adjective-644": {
@@ -3557,7 +3567,7 @@
   "translation_tr": "şüpheli, tartışmalı; güvenilmez, karanlık (insanlar, mekânlar için)",
   "example_tr": "Şirket ürünlerini oldukça şüpheli yöntemlerle satıyor.",
   "usage_note_tr": "“güvenilmez, karanlık” anlamında olumsuz.",
-  "_src": "6105223e",
+  "_src": "d8e01ecc",
   "_src_reader": "c9cd35ce"
  },
  "adjective-647": {
@@ -3671,14 +3681,14 @@
   "translation_tr": "geveze, çok konuşan",
   "example_tr": "Geveze komşumuz apartmanda olup biteni hep ilk o öğrenir.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "81db8fbf",
+  "_src": "50ba4159",
   "_src_reader": "d41e45d8"
  },
  "adjective-665": {
   "translation_tr": "şişmiş, şiş; tumturaklı, abartılı",
   "example_tr": "Şişmiş ayak bileğiyle neredeyse yürüyemiyordu.",
   "usage_note_tr": "“Tumturaklı” anlamında olumsuz. Aynı zamanda schwellen fiilinin bir biçimi — şişmek.",
-  "_src": "884d940d",
+  "_src": "82632d5f",
   "_src_reader": "61c2f923"
  },
  "adjective-666": {
@@ -3711,14 +3721,14 @@
   "translation_tr": "belirli, birtakım; belli bir, bir ölçüde (derece için); kesin, şüphesiz",
   "example_tr": "Belirli durumlarda hiçbir şey söylememek daha akıllıcadır.",
   "usage_note_tr": "Kalıp ifade: sich einer Sache (Genitiv) gewiss sein — bir şeyden emin olmak.",
-  "_src": "0125e7a9",
+  "_src": "defd51cb",
   "_src_reader": "485efda4"
  },
  "adjective-671": {
   "translation_tr": "kırıtkan, yapmacık, doğal olmayan",
   "example_tr": "Ona hiç yakışmayan yapmacık bir sesle konuşuyordu.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "3458bf3a",
+  "_src": "b13432cc",
   "_src_reader": "a2053037"
  },
  "adjective-672": {
@@ -3794,7 +3804,7 @@
   "translation_tr": "ikiyüzlü, samimiyetsiz",
   "example_tr": "Kavgadan sonra bana iltifat dolu ikiyüzlü bir mesaj yazdı.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "93bf7789",
+  "_src": "da6bc207",
   "_src_reader": "196fa4fa"
  },
  "adjective-684": {
@@ -3846,7 +3856,7 @@
   "translation_tr": "ikiyüzlü",
   "example_tr": "İkiyüzlü gülümsemesi, bunu ciddi olarak söylemediğini ele veriyordu.",
   "usage_note_tr": "Esk.; bugün genellikle heuchlerisch kullanılır.",
-  "_src": "695ab4bb",
+  "_src": "db1a1f1b",
   "_src_reader": "019614d8"
  },
  "adjective-692": {
@@ -3872,7 +3882,7 @@
   "translation_tr": "cahil, bilgisiz",
   "example_tr": "Cahil bir turist tapınakta yüksek sesle telefonla konuştu.",
   "usage_note_tr": "Yazı dilinde kullanılır, olumsuz anlam taşır.",
-  "_src": "2fb7ebc8",
+  "_src": "a1d7a7fe",
   "_src_reader": "ef5a3e48"
  },
  "adjective-696": {
@@ -4116,7 +4126,7 @@
   "translation_tr": "yozlaşmış, rüşvetçi; çürümüş (sistem için)",
   "example_tr": "Filmde bir gazeteci rüşvetçi bir polisi ifşa ediyor.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "8576e04c",
+  "_src": "91ed6fca",
   "_src_reader": "8ff0a471"
  },
  "adjective-733": {
@@ -4155,7 +4165,7 @@
   "translation_tr": "kaprisli, huysuz, dakikası dakikasına uymayan",
   "example_tr": "Kaprisli kedimizin sevilmek mi, tırmalamak mı istediğini asla bilemezsin.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "26632398",
+  "_src": "42ff05ae",
   "_src_reader": "7c83ab32"
  },
  "adjective-739": {
@@ -4491,7 +4501,7 @@
   "translation_tr": "açık yürekli, samimi, içten",
   "example_tr": "Oyuncu, samimi bir röportajda korkularından bahsetti.",
   "usage_note_tr": "Şaka yollu: ein offenherziges Kleid — derin dekolteli elbise.",
-  "_src": "229cb7b1",
+  "_src": "b6df3763",
   "_src_reader": "c31642ea"
  },
  "adjective-791": {
@@ -4518,7 +4528,7 @@
   "translation_tr": "Ortodoks (Doğu Kilisesi'ne bağlı); ortodoks, dinine sıkı sıkıya bağlı; ortodoks, dogmatik (görüşler için)",
   "example_tr": "Bu ülkedeki Ortodoks Hristiyanlar Noel'i ancak 7 Ocak'ta kutlar.",
   "usage_note_tr": "Üçüncü anlamında yazı dilinde kullanılır; sıklıkla olumsuz.",
-  "_src": "84f23440",
+  "_src": "ec0458a6",
   "_src_reader": "6d271fab"
  },
  "adjective-795": {
@@ -4546,7 +4556,7 @@
   "translation_tr": "keskin, ağır (koku için); ısrarcı, sırnaşık",
   "example_tr": "Asansörde hâlâ keskin bir sigara dumanı kokusu vardı.",
   "usage_note_tr": "İkinci anlamında olumsuz.",
-  "_src": "a220596a",
+  "_src": "bc6ddfe0",
   "_src_reader": "d34ad60e"
  },
  "adjective-799": {
@@ -4560,7 +4570,7 @@
   "translation_tr": "periferik, merkezden uzak; ikinci derecede",
   "example_tr": "Merkezden uzak semtlerde kiralar merkezdekinden çok daha düşük.",
   "usage_note_tr": "Yazı dilinde kullanılır. Eskimiş biçimi: peripherisch.",
-  "_src": "02e1bb17",
+  "_src": "2f60c279",
   "_src_reader": "72c1a04c"
  },
  "adjective-801": {
@@ -4626,7 +4636,7 @@
   "translation_tr": "taşraya özgü",
   "example_tr": "Pek çok büyükşehirli, köydeki sözde taşra hayatına dudak büker.",
   "usage_note_tr": "Genellikle olumsuz.",
-  "_src": "4061f46f",
+  "_src": "0874f0a9",
   "_src_reader": "a5050b2f"
  },
  "adjective-811": {
@@ -4673,7 +4683,7 @@
   "translation_tr": "konuşkan, geveze",
   "example_tr": "Konuşkan taksici yolculuk boyunca bize bütün hayat hikâyesini anlattı.",
   "usage_note_tr": "Sıklıkla olumsuz.",
-  "_src": "ecd3116e",
+  "_src": "849cc0a8",
   "_src_reader": "9fc6abb5"
  },
  "adjective-818": {
@@ -4747,7 +4757,7 @@
   "translation_tr": "saygısız, başkalarını düşünmeyen; acımasız, insafsız",
   "example_tr": "Saygısız komşularımız neredeyse her gece saat üçe kadar parti yapıyor.",
   "usage_note_tr": "“Saygısız” anlamında olumsuz.",
-  "_src": "ae24c5dd",
+  "_src": "de4b6c17",
   "_src_reader": "752f4663"
  },
  "adjective-829": {
@@ -4818,7 +4828,7 @@
   "translation_tr": "muğlak, bulanık, net olmayan; süngerimsi, gevşek; şişkin, pörsümüş",
   "example_tr": "Maaşla ilgili somut soruma firma sadece muğlak bir cevap verdi.",
   "usage_note_tr": "“Muğlak” ve “şişkin” anlamlarında olumsuz.",
-  "_src": "42bbdd7c",
+  "_src": "ef93a78a",
   "_src_reader": "6c902bad"
  },
  "adjective-840": {
@@ -4895,7 +4905,7 @@
   "translation_tr": "vicdansız, ilkesiz",
   "example_tr": "Vicdansız dolandırıcılar yaşlıları arayıp kendilerini torunları olarak tanıtıyor.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "1e445d72",
+  "_src": "af60cdd4",
   "_src_reader": "828dcce7"
  },
  "adjective-852": {
@@ -4928,7 +4938,7 @@
   "translation_tr": "kusur arayan, kılı kırk yaran, safsataya dayanan",
   "example_tr": "Kılı kırk yaran itirazlarıyla bütün toplantıyı uzattı.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "880d9c7a",
+  "_src": "8f09390c",
   "_src_reader": "5a4aa212"
  },
  "adjective-857": {
@@ -4959,7 +4969,7 @@
   "translation_tr": "inatçı, dik kafalı",
   "example_tr": "İnatçı dedem diz ağrısına rağmen doktora gitmek istemiyor.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "6e1b38e5",
+  "_src": "43cb035b",
   "_src_reader": "87712f8d"
  },
  "adjective-862": {
@@ -5065,7 +5075,7 @@
   "translation_tr": "totaliter",
   "example_tr": "Orwell'in “1984” romanı, totaliter bir sistemin insanların düşüncelerini nasıl denetlediğini gösterir.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "77f18d29",
+  "_src": "f0dd6ba7",
   "_src_reader": "8a2cbd51"
  },
  "adjective-878": {
@@ -5108,7 +5118,7 @@
   "translation_tr": "zorba, despot",
   "example_tr": "Masalda kız, zorba üvey annesinin elinden çok çekiyor.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "89f5f55c",
+  "_src": "a0475c3a",
   "_src_reader": "96588a7d"
  },
  "adjective-885": {
@@ -5439,7 +5449,7 @@
   "translation_tr": "bozuk, bozulmuş (yiyecek için); ahlakı bozuk, yozlaşmış (ahlak bakımından)",
   "example_tr": "Buzdolabında sadece bozulmuş bir yoğurt buldum.",
   "usage_note_tr": "“Yozlaşmış” anlamında edebî, olumsuz. Aynı zamanda verderben (bozmak, bozulmak) fiilinin bir biçimi.",
-  "_src": "2c3b17eb",
+  "_src": "ec8455cd",
   "_src_reader": "82455039"
  },
  "adjective-938": {
@@ -5493,7 +5503,7 @@
   "translation_tr": "yalancı, yalan dolu; ikiyüzlü, sahte",
   "example_tr": "Onun yalan dolu bahanelerinden artık iyice bıktım.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "39474702",
+  "_src": "89dcdd44",
   "_src_reader": "f8cefff9"
  },
  "adjective-946": {
@@ -5505,13 +5515,13 @@
  "adjective-947": {
   "translation_tr": "kilitli, kapalı (kilitle); içine kapanık, ketum, sessiz (insan, yüz için)",
   "example_tr": "Kilitli kapının ardından alçak sesler geliyordu.",
-  "usage_note_tr": "“Kilitli” anlamında verschließen fiilinin bir biçimi.",
+  "usage_note_tr": "“kilitli, kapalı” anlamında verschließen fiilinin Partizip II biçimi.",
   "additional_examples": [
    {
     "example_tr": "Yeni ev arkadaşımız oldukça içine kapanık ve çoğu zaman odasında oturuyor."
    }
   ],
-  "_src": "79f1d794",
+  "_src": "86264da3",
   "_src_reader": "6aacd71f"
  },
  "adjective-948": {
@@ -5583,8 +5593,8 @@
   "translation_tr": "ileri görüşlü, öngörülü, yenilikçi; hayal gibi, hayali",
   "example_tr": "Arabasız şehir merkezleri için geliştirdiği ileri görüşlü konseptiyle mimar zamanının ötesindeydi.",
   "usage_note_tr": "Yazı dilinde kullanılır. Karıştırılmamalı: der Visionär (isim) — öngörü sahibi kişi, kâhin.",
-  "_src": "d18fe2dc",
-  "_src_reader": "40533660"
+  "_src": "2ce38dd9",
+  "_src_reader": "77b1e371"
  },
  "adjective-959": {
   "translation_tr": "önceki, önce gelen",
@@ -5610,7 +5620,7 @@
   "translation_tr": "(bir şeyin) önünde bulunan, kıyı açığındaki",
   "example_tr": "Deniz çekildiğinde kıyı açığındaki kum sığlığına yürüyerek gidilebilir.",
   "usage_note_tr": "Dativ'le: der Küste vorgelagert — kıyının açığında bulunan.",
-  "_src": "7cc8687e",
+  "_src": "7c53cf83",
   "_src_reader": "029f94f6"
  },
  "adjective-963": {
@@ -5624,7 +5634,7 @@
   "translation_tr": "kaba, bayağı, adi; basitleştirilmiş, ilkel",
   "example_tr": "Babaannem kaba bir dil kullanılan filmleri sevmez.",
   "usage_note_tr": "Yazı dilinde kullanılır; “kaba, bayağı, adi” anlamında olumsuz.",
-  "_src": "e370882e",
+  "_src": "cfbe10ac",
   "_src_reader": "5c67f684"
  },
  "adjective-965": {
@@ -5974,7 +5984,7 @@
   "translation_tr": "kendini beğenmiş, kibirli, burnu büyük",
   "example_tr": "Yeni sevgilisi yalnızca kendinden bahseden epey kendini beğenmiş biri.",
   "usage_note_tr": "Konuşma dilinde kullanılır, olumsuz anlam taşır. Aynı zamanda aufblasen (şişirmek) fiilinin bir biçimi: ein aufgeblasener Luftballon — şişirilmiş bir balon.",
-  "_src": "d5357af3",
+  "_src": "a01db0a1",
   "_src_reader": "49c0deee"
  },
  "adjective-1019": {
@@ -6145,7 +6155,7 @@
   "translation_tr": "ilgili, söz konusu, (adı) geçen",
   "example_tr": "Lütfen ilgili formu cumaya kadar sekreterliğe teslim edin.",
   "usage_note_tr": "Genellikle isimden önce (sıfat olarak) kullanılır. Ayrıca edat (+ Akkusativ): betreffend Ihre Anfrage — talebinizle ilgili olarak (iş yazışmalarında).",
-  "_src": "d47911f2",
+  "_src": "5b0eae6a",
   "_src_reader": "c2df8fa0"
  },
  "adjective-1046": {
@@ -6217,7 +6227,7 @@
   "translation_tr": "burjuva, kentsoylu, orta sınıf(tan); medeni (haklar, hukuk için); dar kafalı, sıradan",
   "example_tr": "Ailesi onun için evi ve ailesi olan sağlam bir orta sınıf hayatı istiyordu.",
   "usage_note_tr": "“Dar kafalı, sıradan” anlamında olumsuz.",
-  "_src": "3922f68f",
+  "_src": "bdb47731",
   "_src_reader": "2fec112d"
  },
  "adjective-1057": {
@@ -6408,8 +6418,8 @@
  "adjective-1086": {
   "translation_tr": "kibirli, kendini beğenmiş",
   "example_tr": "Kardeşim o kadar kendini beğenmiş ki hiçbir aynanın önünden bakmadan geçemez.",
-  "usage_note_tr": "Olumsuz anlamda kullanılır. Eskimekte olan kullanım: eitel (çekimlenmez) + isim — saf, katıksız: eitel Glück — katıksız mutluluk.",
-  "_src": "666fc74a",
+  "usage_note_tr": "Olumsuz anlamda kullanılır. Giderek eskiyen kullanım: eitel (çekimlenmez) + isim — saf, katıksız: eitel Glück — katıksız mutluluk.",
+  "_src": "0f3a88f4",
   "_src_reader": "47e12d2d"
  },
  "adjective-1087": {
@@ -6600,8 +6610,8 @@
  "adjective-1116": {
   "translation_tr": "(yükümlülüklere, sözleşmeye) bağlı, yükümlü; ciltli (kitap için); (bir şeye) bağlanmış; sevgilisi olan, boşta değil (ilişkisi olan insan için)",
   "example_tr": "Cep telefonu sözleşmeme daha iki yıl bağlıyım.",
-  "usage_note_tr": "Genellikle: an etwas gebunden sein — bir şeye bağlı olmak, bir şeye bağımlı olmak. in Leder gebunden — deri ciltli. “Bağlanmış” ve “ciltli” anlamları binden fiilinin biçimleridir.",
-  "_src": "f9a8875b",
+  "usage_note_tr": "Genellikle: an etwas gebunden sein — bir şeye bağlı olmak, bir şeye bağımlı olmak. in Leder gebunden — deri ciltli. Biçim olarak binden fiilinin Partizip II biçimidir.",
+  "_src": "fc62cee3",
   "_src_reader": "f0a0915e"
  },
  "adjective-1117": {
@@ -6683,7 +6693,7 @@
   "translation_tr": "yumuşak, pürüzsüz, esnek (cilt, saç, malzeme için); kıvrak, çevik (vücut, hareketler için); esnek, kaypak (kişi için)",
   "example_tr": "Bu krem cildi birkaç gün içinde yumuşacık ve pürüzsüz yapıyor.",
   "usage_note_tr": "Üçüncü anlamında sıklıkla olumsuz.",
-  "_src": "7e7db894",
+  "_src": "76810682",
   "_src_reader": "4d2ca6bd"
  },
  "adjective-1130": {
@@ -6786,7 +6796,7 @@
   "translation_tr": "tanrısal; ilahi, nefis (tat, ses için)",
   "example_tr": "Pek çok eski efsanede tanrısal güçler insanların hayatına karışır.",
   "usage_note_tr": "İkinci anlamında sıklıkla şaka yollu.",
-  "_src": "e85a20a4",
+  "_src": "fe4221ee",
   "_src_reader": "5c1406cb"
  },
  "adjective-1146": {
@@ -6866,7 +6876,7 @@
   "translation_tr": "kibirli, burnu büyük, mağrur",
   "example_tr": "Yeni komşu o kadar burnu büyük ki merdivende selam bile vermiyor.",
   "usage_note_tr": "Konuşma dilinde kullanılır, olumsuz anlam taşır.",
-  "_src": "a401d370",
+  "_src": "0d57b176",
   "_src_reader": "ff3cf08f"
  },
  "adjective-1159": {
@@ -6904,7 +6914,7 @@
   "translation_tr": "histerik, kendini kaybetmiş, aşırı gergin",
   "example_tr": "Hayranlar grubu histerik çığlıklarla karşıladı.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "3f36a977",
+  "_src": "f8a1a481",
   "_src_reader": "945d8519"
  },
  "adjective-1165": {
@@ -7001,7 +7011,7 @@
   "translation_tr": "dünyevi, bu dünyaya ait; Dünya'ya ait (Dünya gezegeniyle ilgili)",
   "example_tr": "Yaşlı keşiş için para ve mal gibi dünyevi şeylerin hiçbir önemi yoktu.",
   "usage_note_tr": "Edebî: den Weg alles Irdischen gehen — ölmek; (şaka yollu) kullanılmaz hâle gelmek.",
-  "_src": "dd57bfa7",
+  "_src": "bf88dd61",
   "_src_reader": "a8108495"
  },
  "adjective-1180": {
@@ -7047,7 +7057,7 @@
   "translation_tr": "soğukkanlı, sakin; acımasız, merhametsiz",
   "example_tr": "Penaltı atışlarında bile genç kalecimiz şaşırtıcı derecede soğukkanlı kaldı.",
   "usage_note_tr": "İkinci anlamında olumsuz.",
-  "_src": "8add8130",
+  "_src": "7359f44a",
   "_src_reader": "61670361"
  },
  "adjective-1187": {
@@ -7067,7 +7077,7 @@
   "translation_tr": "ufak şeylere takılan, kılı kırk yaran",
   "example_tr": "Kılı kırk yaran ev sahibimiz duvardaki her lekeden şikâyet ediyor.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "76457199",
+  "_src": "84ac0ff7",
   "_src_reader": "c98dd33e"
  },
  "adjective-1190": {
@@ -7190,7 +7200,7 @@
   "translation_tr": "pervasız, düşüncesiz, sorumsuz",
   "example_tr": "Paraya karşı sorumsuz tavrı yüzünden aile kısa sürede ağır borca girdi.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "dc09e6c1",
+  "_src": "4bb0b2ef",
   "_src_reader": "8edaa219"
  },
  "adjective-1209": {
@@ -7429,7 +7439,7 @@
   "translation_tr": "çılgınca, öfke uyandıran, saçma; sapkın, doğaya aykırı",
   "example_tr": "Düşününce kışın süpermarketten Şili çileği alınabilmesi aslında çılgınca.",
   "usage_note_tr": "“Çılgınca, saçma” anlamında konuşma dilinde; “sapkın” anlamında olumsuz, sıklıkla da hakaret içerir.",
-  "_src": "bc46d7ad",
+  "_src": "41f0b867",
   "_src_reader": "77cc5886"
  },
  "adjective-1246": {
@@ -7468,7 +7478,7 @@
   "translation_tr": "ilkel, çok basit; derme çatma, özensiz; ilkel, dar görüşlü (insan, görüşler için)",
   "example_tr": "Başlangıç için sadece sayıları toplayan çok ilkel bir program yeter.",
   "usage_note_tr": "“Derme çatma” anlamında sıklıkla olumsuz, “dar görüşlü” anlamında olumsuz.",
-  "_src": "8fb0d1d5",
+  "_src": "56030c35",
   "_src_reader": "0eb12173"
  },
  "adjective-1252": {
@@ -7617,7 +7627,7 @@
   "translation_tr": "eski püskü, yıpranmış; çok az, cüzi; alçak, adi; cimri, pinti",
   "example_tr": "İş görüşmesine kolları delik, eski püskü bir ceketle geldi.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "afb9726f",
+  "_src": "b1b4bea9",
   "_src_reader": "ab5b1080"
  },
  "adjective-1275": {
@@ -7637,7 +7647,7 @@
   "translation_tr": "şizofrenik, şizofreni hastası; çelişkili, saçma",
   "example_tr": "Şizofrenik bir hastalıkta erken tedavi özellikle önemlidir.",
   "usage_note_tr": "Mecaz anlamda sıklıkla olumsuz; bu kullanım bu hastalığı yaşayan insanları incitebilir.",
-  "_src": "3f62520b",
+  "_src": "4bd28759",
   "_src_reader": "c13a2dcb"
  },
  "adjective-1278": {
@@ -7717,7 +7727,7 @@
   "translation_tr": "kendini beğenmiş",
   "example_tr": "Ödülü kendini beğenmiş bir gülümsemeyle aldı.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "ba921dd3",
+  "_src": "3525a0c5",
   "_src_reader": "3f14700f"
  },
  "adjective-1291": {
@@ -7742,7 +7752,7 @@
   "translation_tr": "duygusal",
   "example_tr": "Eski fotoğrafları görünce babam epey duygusallaştı.",
   "usage_note_tr": "Sıklıkla olumsuz (aşırı duygusal, ağlak).",
-  "_src": "3a04e7f5",
+  "_src": "c4e207e3",
   "_src_reader": "2abd6bbf"
  },
  "adjective-1295": {
@@ -7799,7 +7809,7 @@
   "translation_tr": "dar kafalı, küçük burjuva, tutucu",
   "example_tr": "Çocuklarım sakin sitemizi korkunç derecede küçük burjuva buluyor.",
   "usage_note_tr": "Konuşma dilinde kullanılır, olumsuz anlam taşır.",
-  "_src": "fb76b915",
+  "_src": "7ca5262b",
   "_src_reader": "bc583418"
  },
  "adjective-1304": {
@@ -7846,7 +7856,7 @@
   "translation_tr": "steril; kısır; ruhsuz, soğuk (üslup, ortam için)",
   "example_tr": "Doktor bir paket steril eldiven açtı.",
   "usage_note_tr": "Üçüncü anlamında yazı dilinde, olumsuz.",
-  "_src": "1b8bf0f5",
+  "_src": "74d345a7",
   "_src_reader": "b8f92237"
  },
  "adjective-1311": {
@@ -7947,7 +7957,7 @@
   "translation_tr": "aptalca, akılsızca; anlamsız, boşuna",
   "example_tr": "O zaman aptalca bir karar verip arabamı çok ucuza sattım.",
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "2080acc0",
+  "_src": "f675b0e6",
   "_src_reader": "a12af4ae"
  },
  "adjective-1327": {
@@ -7965,9 +7975,9 @@
  },
  "adjective-1329": {
   "translation_tr": "rahat, sıcak (yuva gibi); yakın, içten",
-  "example_tr": "Akşam bütün aile şöminenin başında samimi bir aile ortamında oturuyordu.",
-  "usage_note_tr": "Edebî, eskimekte olan; sıklıkla şaka yollu.",
-  "_src": "f8a84003",
+  "example_tr": "Akşam bütün aile şöminenin başında içten bir aile ortamında oturuyordu.",
+  "usage_note_tr": "Edebî, giderek eskiyen; sıklıkla şaka yollu.",
+  "_src": "c45ff1d3",
   "_src_reader": "9ebe7709"
  },
  "adjective-1330": {
@@ -8007,7 +8017,7 @@
   "translation_tr": "(birinden / bir şeyden) bıkmış, usanmış",
   "example_tr": "Bir noktada sürekli trafik gürültüsünden bıktı ve köye taşındı.",
   "usage_note_tr": "Yalnızca jemandes / einer Sache (Genitiv) überdrüssig sein / werden kalıbında — birinden / bir şeyden bıkmak, usanmak.",
-  "_src": "04beecf1",
+  "_src": "f342d2ba",
   "_src_reader": "f2563bd2"
  },
  "adjective-1336": {
@@ -8033,7 +8043,7 @@
   "translation_tr": "yaramaz, coşkun, neşesi taşan, kendini kaptırmış; kibirli, mağrur",
   "example_tr": "Neşesi taşan çocuklar kıyafetleriyle göle atladı.",
   "usage_note_tr": "“Kibirli, mağrur” anlamında esk. (masallarda geçer).",
-  "_src": "071d7ad1",
+  "_src": "23717547",
   "_src_reader": "2ddf0412"
  },
  "adjective-1340": {
@@ -8164,7 +8174,7 @@
   "translation_tr": "ödenemeyecek kadar pahalı, fahiş fiyatlı; paha biçilmez; yeri doldurulamaz, altın değerinde (biri için)",
   "example_tr": "Şehir merkezinde daireler artık genç aileler için neredeyse ödenemeyecek kadar pahalı.",
   "usage_note_tr": "“Yeri doldurulamaz” anlamında (Du bist unbezahlbar!) konuşma dilinde, şaka yollu.",
-  "_src": "4f9b30b2",
+  "_src": "ff8378bc",
   "_src_reader": "6d6f78c7"
  },
  "adjective-1361": {
@@ -8220,7 +8230,7 @@
   "translation_tr": "rezil, görülmemiş; muazzam, inanılmaz; inanılmaz derecede, son derece",
   "example_tr": "Bence otelde bize bu kadar kaba davranılması rezalet.",
   "usage_note_tr": "“Rezil” anlamında olumsuz. Edebî: unerhörte Bitte — karşılık bulmamış bir rica.",
-  "_src": "e67ed0a6",
+  "_src": "0c67e2e8",
   "_src_reader": "b7c441f1"
  },
  "adjective-1370": {
@@ -8251,7 +8261,7 @@
   "translation_tr": "rezil, korkunç; muazzam, inanılmaz",
   "example_tr": "Komşu kadın ailemiz hakkında korkunç dedikodular yayıyor.",
   "usage_note_tr": "“Rezil” anlamında olumsuz.",
-  "_src": "72f510c2",
+  "_src": "b8a8e65c",
   "_src_reader": "598e4d8a"
  },
  "adjective-1375": {
@@ -8561,7 +8571,7 @@
   "translation_tr": "aşağılayıcı, yakışmayan (insana); layık olmayan (birine, bir şeye)",
   "example_tr": "Hastalar koridorda saatlerce aşağılayıcı koşullarda beklemek zorunda kaldı.",
   "usage_note_tr": "Genitiv'le: des Preises unwürdig — ödüle layık olmayan.",
-  "_src": "976ab60c",
+  "_src": "e652bbb7",
   "_src_reader": "a887781f"
  },
  "adjective-1424": {
@@ -8866,7 +8876,7 @@
   "translation_tr": "ayaklı (bir şeyin canlı örneği için)",
   "example_tr": "Kardeşim ayaklı bir şehir haritası, her sokağı biliyor.",
   "usage_note_tr": "Konuşma dilinde, şaka yollu. Yalnızca isimden önce gelir: ein wandelndes Lexikon — ayaklı ansiklopedi.",
-  "_src": "28449c37",
+  "_src": "d20ea4e3",
   "_src_reader": "1555ad98"
  },
  "adjective-1472": {
@@ -8959,7 +8969,7 @@
   "translation_tr": "mızmız, aşırı hassas; titiz, ince eleyip sık dokuyan; yapmacık, kasıntı",
   "example_tr": "Mızmız kardeşim en küçük bir çizikte bile sızlanıyor.",
   "usage_note_tr": "Olumsuz anlamda kullanılır. Kalıp ifade: nicht zimperlich sein — hiç çekinmemek, nazlanmamak.",
-  "_src": "9f0c56dd",
+  "_src": "11410c8f",
   "_src_reader": "18a5510a"
  },
  "adjective-1487": {
@@ -8991,14 +9001,14 @@
   "translation_tr": "geri kalmış (gelişimde)",
   "example_tr": "Eskiden bu tür çocuklara düpedüz geri kalmış denirdi.",
   "usage_note_tr": "Sıklıkla olumsuz (hakaret gibi algılanabilir). “Geride kalmış, geri kalan” anlamında zurückbleiben fiilinin bir biçimi.",
-  "_src": "c4ab061b",
+  "_src": "7e6a9cc1",
   "_src_reader": "59aff647"
  },
  "adjective-1492": {
   "translation_tr": "(birine) itici gelen, iğrenç gelen; (bir şeye) aykırı",
   "example_tr": "Uzun telefon görüşmeleri babama son derece itici gelir.",
   "usage_note_tr": "Edebî dilde kullanılır. Yalnızca yüklem olarak: jemandem zuwider sein — birine itici gelmek. Dativ'le edat olarak (isimden sonra gelir, edebî): dem Verbot zuwider — yasağa rağmen.",
-  "_src": "3b4ef997",
+  "_src": "2eabaaa8",
   "_src_reader": "7a992e67"
  },
  "adjective-1493": {
@@ -9237,7 +9247,7 @@
   "translation_tr": "bunamış, elden ayaktan düşmüş; yaşlılığa bağlı (yaşlılıkta ortaya çıkan)",
   "example_tr": "Dedem 95 yaşında ama zihni hâlâ çok açık, hiç bunamadı.",
   "usage_note_tr": "“Elden ayaktan düşmüş, bunamış” anlamında yazı dilinde kullanılır, sıklıkla olumsuz.",
-  "_src": "ba88068a",
+  "_src": "1cebb23c",
   "_src_reader": "a92a9249"
  },
  "adjective-1530": {
@@ -9338,7 +9348,7 @@
   "translation_tr": "kahrolası, lanet olası",
   "example_tr": "Bu kahrolası yazıcı yine çalışmıyor!",
   "usage_note_tr": "Kaba. Olumsuz anlamda kullanılır.",
-  "_src": "c297ab68",
+  "_src": "c01f7a1e",
   "_src_reader": "2952c4c1"
  },
  "adjective-1546": {
@@ -9357,8 +9367,8 @@
  "adjective-1548": {
   "translation_tr": "dolambaçlı, karışık; iç içe geçmiş",
   "example_tr": "Dar, dolambaçlı bir patika bizi ormanın içinden göle götürdü.",
-  "usage_note_tr": "Karıştırılmamalı: verschlungen — verschlingen (yutmak) fiilinin Partizip II biçimi.",
-  "_src": "0c8d24ea",
+  "usage_note_tr": "verschlingen “iç içe geçirmek” fiilinin Partizip II biçimi. Aynı biçim, verschlingen “yutmak” fiilinin de Partizip II biçimidir: Er hat das Brot verschlungen. — Ekmeği silip süpürdü.",
+  "_src": "2592af82",
   "_src_reader": "c3d2dd0a"
  },
  "adjective-1549": {
@@ -9398,7 +9408,7 @@
   "translation_tr": "çılgın, taşkın, ölçüsüz; kaba, müstehcen; korkunç, berbat, çirkin; dağınık, karmakarışık; ıssız, terk edilmiş",
   "example_tr": "Çılgın partiden sonra mutfağımız berbat görünüyordu.",
   "usage_note_tr": "“Çılgın”, “kaba”, “korkunç” anlamlarında olumsuz.",
-  "_src": "27e73f5f",
+  "_src": "475bb779",
   "_src_reader": "ce5abde8"
  },
  "adjective-1555": {
@@ -9412,7 +9422,7 @@
   "translation_tr": "aptalca, maskaraca, çocukça; önemsiz, değersiz",
   "example_tr": "Çocuklar öğretmenin arkasından aptalca suratlar yapıyordu.",
   "usage_note_tr": "“Aptalca” anlamında hafif olumsuz. “Önemsiz” anlamında konuşma dilinde kullanılır. Sei nicht albern! — Saçmalama! albern (fiil) — maskaralık etmek.",
-  "_src": "752b734e",
+  "_src": "4903df90",
   "_src_reader": "9fcc6c4a"
  },
  "adjective-1557": {
@@ -9452,7 +9462,7 @@
   "translation_tr": "(gewahr werden) fark etmek, görmek; bilincine varmak",
   "example_tr": "Birden pencerenin yanında bir karaltı fark etti.",
   "usage_note_tr": "Edebî dilde kullanılır. Yalnızca yüklem olarak, jemanden / etwas (ya da + Genitiv) gewahr werden ifadesinde — fark etmek, bilincine varmak. Masallarda: er ward nichts gewahr — hiçbir şey fark etmedi.",
-  "_src": "ee538d91",
+  "_src": "557e16f2",
   "_src_reader": "765e779b"
  },
  "adjective-1563": {
@@ -9837,7 +9847,7 @@
   "translation_tr": "birleşik; hemfikir, aynı görüşte",
   "example_tr": "Kavgadan sonra kardeşler sonunda yine hemfikirdi.",
   "usage_note_tr": "ein einiges Land — birleşik bir ülke; Wir sind uns in diesem Punkt einig. — Bu konuda hemfikiriz. sich (Dativ) einig sein — hemfikir olmak; sich einig werden — anlaşmaya varmak. Karıştırılmamalı: einige — birkaç.",
-  "_src": "02a19549",
+  "_src": "2c1b7067",
   "_src_reader": "ce94823d"
  },
  "adjective-1618": {
@@ -9855,17 +9865,17 @@
   "_src_reader": "19ee2816"
  },
  "adjective-1620": {
-  "translation_tr": "(konuş.) sadece, hep, bir sürü (= nur); (yaz.) saf, dürüst, içten",
-  "usage_note_tr": "“Sadece, hep” anlamında çekimlenmez, artikelsiz isimden önce gelir: lauter Lügen — yalandan başka bir şey değil, lauter nette Leute — hep hoş insanlar; vor lauter Freude — sevinçten. Yazı dilinde “saf, dürüst” anlamında çekilir: lauteres Gold — saf altın, die lautere Wahrheit — katıksız gerçek, ein lauterer Mensch — dürüst, namuslu bir insan, lautere Absichten — dürüst niyetler. Karıştırılmamalı: laut (yüksek sesli, daha yüksek sesle) kelimesinin biçimleri: mit lauter Stimme — yüksek sesle, Sprich lauter! — Daha yüksek sesle konuş!, immer lauter — gittikçe daha yüksek sesle, lauter als — bir şeyden daha yüksek sesle.",
+  "translation_tr": "(konuş.) sadece, hep, bir sürü (= nur); (edebî) saf, dürüst, içten",
+  "usage_note_tr": "“Sadece, hep” anlamında çekimlenmez, artikelsiz isimden önce gelir: lauter Lügen — yalandan başka bir şey değil, lauter nette Leute — hep hoş insanlar; vor lauter Freude — sevinçten. Edebî dilde “saf, dürüst” anlamında çekimlenir: lauteres Gold — saf altın, die lautere Wahrheit — katıksız gerçek, ein lauterer Mensch — dürüst, namuslu bir insan, lautere Absichten — dürüst niyetler. Karıştırılmamalı: laut (yüksek sesli, daha yüksek sesle) kelimesinin biçimleri: mit lauter Stimme — yüksek sesle, Sprich lauter! — Daha yüksek sesle konuş!, immer lauter — gittikçe daha yüksek sesle, lauter als — bir şeyden daha yüksek sesle.",
   "example_tr": "Sepette sadece çürük elmalar vardı.",
   "_src": "37a0e146",
   "_src_reader": "862ee8c4"
  },
  "adjective-1621": {
-  "translation_tr": "(yaz.) (birine) sıcak bakan, yakınlık duyan",
+  "translation_tr": "(edebî) (birine) sıcak bakan, yakınlık duyan",
   "example_tr": "O akşam şans ondan yanaydı.",
   "usage_note_tr": "Dativ'le: jemandem gewogen sein — birine sıcak bakmak, birine teveccüh göstermek. wiegen / wägen fiilinin Partizip II biçimi — tartılmış: Das Paket wurde gewogen.",
-  "_src": "383876e5",
+  "_src": "7107b63c",
   "_src_reader": "45397290"
  },
  "adjective-1622": {
@@ -9879,7 +9889,7 @@
   "translation_tr": "canı sıkılmış, kızgın",
   "example_tr": "Müşteriler uzun bekleme süresi yüzünden kızgındı.",
   "usage_note_tr": "verärgert über + Akkusativ — bir şey yüzünden canı sıkılmış, kızgın; sıklıkla fiilden sonra: verärgert reagieren — kızgınlıkla tepki vermek. Aynı zamanda verärgern fiilinin bir biçimi: Seine Antwort hat sie verärgert. — Onun (erkek) cevabı onu (kadın) kızdırdı.",
-  "_src": "0654b289",
+  "_src": "44c7ab38",
   "_src_reader": "a95d0ff8"
  },
  "adjective-1624": {

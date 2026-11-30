@@ -4,10 +4,10 @@
   "example_tr": "Büyük bir odaya ihtiyacımız var.",
   "additional_examples": [
    {
-    "example_tr": "Lütfen adını iri harflerle yaz."
+    "example_tr": "Lütfen başlığı çok iri harflerle yaz."
    }
   ],
-  "_src": "3e5f180d",
+  "_src": "c01831d3",
   "_src_reader": "bd988c87"
  },
  "adjective-041": {
@@ -2144,7 +2144,7 @@
  },
  "adjective-adverb-194": {
   "translation_tr": "sivriltilmiş, sivri uçlu; sivri; ucu sivrilene kadar",
-  "example_tr": "Sivri bıçağa dikkat et.",
+  "example_tr": "Sivri uçlu bıçağa dikkat et.",
   "additional_examples": [
    {
     "example_tr": "Kalem, ucu sivrilene kadar açıldı."
@@ -2753,10 +2753,10 @@
   "example_tr": "Bu yıl kış ılıman.",
   "additional_examples": [
    {
-    "example_tr": "Hâkim hoşgörüyle karar veriyor."
+    "example_tr": "Hâkim yumuşak bir şekilde hüküm veriyor."
    }
   ],
-  "_src": "4410f0a4",
+  "_src": "7416cacd",
   "_src_reader": "82dcfe98"
  },
  "adjective-adverb-250": {
@@ -3198,7 +3198,7 @@
     "example_tr": "Bitki otsu bitki olarak büyür."
    }
   ],
-  "_src": "55a354b8",
+  "_src": "17159930",
   "_src_reader": "a54dffaa"
  },
  "adjective-adverb-290": {
@@ -3339,7 +3339,7 @@
   "example_tr": "Sorunu konuya odaklanarak tartışıyoruz.",
   "additional_examples": [
    {
-    "example_tr": "Bu ölçülü ve nesnel bir cevaptı."
+    "example_tr": "Bu, konuya odaklı bir cevaptı."
    }
   ],
   "_src": "51626d40",
@@ -3779,7 +3779,7 @@
  },
  "adjective-adverb-342": {
   "translation_tr": "eksiksiz, tam; boşluk bırakmayan; baştan sona, tamamen",
-  "example_tr": "Eksiksiz bir belgelemeye ihtiyacımız var.",
+  "example_tr": "Eksiksiz, boşluk bırakmayan bir belgelemeye ihtiyacımız var.",
   "additional_examples": [
    {
     "example_tr": "Olayların akışı baştan sona belgelendi."
@@ -3878,7 +3878,7 @@
   "_src_reader": "2fa269ba"
  },
  "adjective-adverb-351": {
-  "translation_tr": "gerçek, sahici; asıl, orijinal; ilk hâliyle",
+  "translation_tr": "gerçek, sahici; asıl, orijinal (kopya değil); ilk hâliyle",
   "example_tr": "Bu belge gerçek.",
   "additional_examples": [
    {
@@ -4450,7 +4450,7 @@
     "example_tr": "Bu derin bir göl."
    }
   ],
-  "_src": "3e8c49f5",
+  "_src": "dfdda866",
   "_src_reader": "14aebab9"
  },
  "adjective-adverb-402": {
@@ -4466,13 +4466,13 @@
  },
  "adjective-adverb-403": {
   "translation_tr": "uzak; uzakta",
-  "example_tr": "Köy çok uzakta.",
+  "example_tr": "Yazlık ev sakin bir yerde, köyden biraz uzakta.",
   "additional_examples": [
    {
     "example_tr": "Uzak bir köyü ziyaret ediyoruz."
    }
   ],
-  "_src": "07dfdd88",
+  "_src": "bc93acf2",
   "_src_reader": "018eeae2"
  },
  "adjective-adverb-404": {
@@ -4572,7 +4572,7 @@
    }
   ],
   "usage_note_tr": "angrenzend an + Akkusativ — bir şeye bitişik.",
-  "_src": "e46e5685",
+  "_src": "e592f4d4",
   "_src_reader": "626e3b14"
  },
  "adjective-adverb-413": {
@@ -5017,7 +5017,7 @@
    }
   ],
   "usage_note_tr": "jemandem böse sein — birine kızgın olmak (Dativ).",
-  "_src": "d8121793",
+  "_src": "3670c0e0",
   "_src_reader": "adf2c373"
  },
  "adjective-121": {
@@ -5078,7 +5078,7 @@
  },
  "adjective-148": {
   "translation_tr": "katı; sert; ağır, zor (iş için); sıkı, gayretle",
-  "example_tr": "Oteldeki yatak çok sertti.",
+  "example_tr": "Oteldeki yatak çok katıydı.",
   "additional_examples": [
    {
     "example_tr": "Bütün yıl sıkı çalıştık."
@@ -5095,7 +5095,7 @@
     "example_tr": "Kazada ağır yaralandı."
    }
   ],
-  "_src": "81af9384",
+  "_src": "176cc9c3",
   "_src_reader": "027f75b3"
  },
  "adjective-161": {
@@ -5174,7 +5174,7 @@
    }
   ],
   "usage_note_tr": "neugierig auf + Akkusativ — bir şeyi öğrenmeyi / görmeyi merak etmek.",
-  "_src": "90b9c03e",
+  "_src": "45feb79f",
   "_src_reader": "2f88d397"
  },
  "adjective-242": {
@@ -5302,14 +5302,14 @@
  },
  "adjective-300": {
   "translation_tr": "öfkeli, hiddetli; çok kızgın; öfkeyle, hışımla",
-  "example_tr": "Patron bize çok kızgın.",
+  "example_tr": "Patron bize çok öfkeli.",
   "additional_examples": [
    {
     "example_tr": "Kapıyı hışımla çarptı."
    }
   ],
   "usage_note_tr": "wütend auf + Akkusativ — birine öfkeli, birine çok kızgın.",
-  "_src": "e2df323c",
+  "_src": "9ef73039",
   "_src_reader": "d51d09c1"
  },
  "adjective-302": {
@@ -5742,7 +5742,7 @@
    }
   ],
   "usage_note_tr": "Konuşma dilinde kullanılır; “rezil”, “alçak” anlamlarında olumsuz. sich mies fühlen — kendini kötü hissetmek.",
-  "_src": "9d9dd655",
+  "_src": "f530bbef",
   "_src_reader": "76fbfc10"
  },
  "adjective-adverb-456": {
@@ -5915,7 +5915,7 @@
    }
   ],
   "usage_note_tr": "Olumsuz anlamda kullanılır. Ayrıca: feig. Karıştırılmamalı: die Feige — incir.",
-  "_src": "ddaf1a45",
+  "_src": "54a6e59b",
   "_src_reader": "413d1e4e"
  },
  "adjective-adverb-471": {
@@ -6121,7 +6121,7 @@
    }
   ],
   "usage_note_tr": "Konuşma dilinde kullanılır; “lanet olası” anlamında ayrıca olumsuz. Ünlem olarak: Verflixt (noch mal)! — Kahretsin!",
-  "_src": "075deaa0",
+  "_src": "de6b8d66",
   "_src_reader": "6e9b1109"
  },
  "adjective-adverb-489": {
@@ -6155,7 +6155,7 @@
    }
   ],
   "usage_note_tr": "Olumsuz anlamda kullanılır.",
-  "_src": "024ab0ff",
+  "_src": "f5576999",
   "_src_reader": "b166e6f8"
  },
  "adjective-adverb-492": {
@@ -6234,7 +6234,7 @@
    }
   ],
   "usage_note_tr": "“sapkın” anlamında, insanlar ve eğilimleri için sıklıkla aşağılayıcıdır. “anormal, çılgınca (davranış, durum için)” anlamında ve pekiştirici olarak konuşma dilinde: abartig teuer — deli gibi pahalı.",
-  "_src": "2b9b3a8e",
+  "_src": "dc61ff48",
   "_src_reader": "25b4180d"
  },
  "adjective-adverb-499": {

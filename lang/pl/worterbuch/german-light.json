@@ -5,9 +5,9 @@
   "_src_reader": "7ef00a65"
  },
  "light-0002": {
-  "translation_pl": "naładowany; pot. wściekły",
-  "_src": "882f2c7a",
-  "_src_reader": "882f2c7a"
+  "translation_pl": "naładowany; (pot.) wściekły",
+  "_src": "4f044e90",
+  "_src_reader": "4f044e90"
  },
  "light-0003": {
   "translation_pl": "wbudowany, osadzony",
@@ -30,9 +30,9 @@
   "_src_reader": "547a970d"
  },
  "light-0009": {
-  "translation_pl": "pot. zamknięty; zamknięty (o sklepie); zapięty; środ. zalany w trupa",
-  "_src": "4c8cebdc",
-  "_src_reader": "4c8cebdc"
+  "translation_pl": "(pot.) zamknięty; zamknięty (o sklepie); zapięty; (pot.) zalany w trupa",
+  "_src": "1382e111",
+  "_src_reader": "1382e111"
  },
  "light-0010": {
   "translation_pl": "witaj!, witamy!",
@@ -40,9 +40,9 @@
   "_src_reader": "bc7b5904"
  },
  "light-0011": {
-  "translation_pl": "pot. najważniejsze, byle tylko",
-  "_src": "a7e1d661",
-  "_src_reader": "a7e1d661"
+  "translation_pl": "(pot.) najważniejsze, byle tylko",
+  "_src": "b09d2aa7",
+  "_src_reader": "b09d2aa7"
  },
  "light-0013": {
   "translation_pl": "płynnie się otworzyć, odsunąć się w bok",
@@ -65,7 +65,7 @@
   "_src_reader": "d8ddf709"
  },
  "light-0017": {
-  "translation_pl": "zewnętrzny; zewnętrzny, zagraniczny",
+  "translation_pl": "zewnętrzny; zewnętrzny (o polityce), zagraniczny",
   "_src": "b4c5059f",
   "_src_reader": "b4c5059f"
  },
@@ -95,9 +95,9 @@
   "_src_reader": "d0522b93"
  },
  "light-0027": {
-  "translation_pl": "pot. fajny, super; opanowany, niewzruszony",
-  "_src": "19997f19",
-  "_src_reader": "19997f19"
+  "translation_pl": "(pot.) fajny, super; opanowany, niewzruszony",
+  "_src": "24f545bf",
+  "_src_reader": "24f545bf"
  },
  "light-0028": {
   "translation_pl": "odliczanie",
@@ -140,14 +140,14 @@
   "_src_reader": "0d16a0b3"
  },
  "light-0036": {
-  "translation_pl": "pot. cholera!, kurczę!",
-  "_src": "2f83a00a",
-  "_src_reader": "2f83a00a"
+  "translation_pl": "(pot.) cholera!, kurczę!",
+  "_src": "ce95f3f8",
+  "_src_reader": "ce95f3f8"
  },
  "light-0037": {
-  "translation_pl": "pot. o rany!, no, no!",
-  "_src": "70a5178b",
-  "_src_reader": "70a5178b"
+  "translation_pl": "(pot.) o rany!, no, no!",
+  "_src": "c978ef3d",
+  "_src_reader": "c978ef3d"
  },
  "light-0039": {
   "translation_pl": "najbliższy",
@@ -155,9 +155,14 @@
   "_src_reader": "1ce7a639"
  },
  "light-0043": {
-  "translation_pl": "pot. kłuć, ukłuć",
-  "_src": "490f73a3",
-  "_src_reader": "490f73a3"
+  "translation_pl": "(pot.) kłuć, ukłuć",
+  "_src": "a8132b09",
+  "_src_reader": "a8132b09"
+ },
+ "light-0044": {
+  "translation_pl": "(pot.) kłuć, ukłuć",
+  "_src": "a8132b09",
+  "_src_reader": "a8132b09"
  },
  "light-0046": {
   "translation_pl": "rozwiązanie tymczasowe, prowizorka",
@@ -188,6 +193,11 @@
   "translation_pl": "odstęp, okres; zakres, rozpiętość",
   "_src": "a4cb08c7",
   "_src_reader": "a4cb08c7"
+ },
+ "light-0056": {
+  "translation_pl": "(biol.) gatunek",
+  "_src": "efe13837",
+  "_src_reader": "efe13837"
  },
  "light-0058": {
   "translation_pl": "siennik",
@@ -230,9 +240,9 @@
   "_src_reader": "e5d7b8bf"
  },
  "light-0067": {
-  "translation_pl": "pot. bałwan, głupek",
-  "_src": "c887338b",
-  "_src_reader": "c887338b"
+  "translation_pl": "(pot.) bałwan, głupek",
+  "_src": "f492e45d",
+  "_src_reader": "f492e45d"
  },
  "light-0068": {
   "translation_pl": "nieurodzaj",
@@ -369,6 +379,11 @@
   "_src": "87e63732",
   "_src_reader": "87e63732"
  },
+ "light-0108": {
+  "translation_pl": "(pot.) kujon, maniak komputerowy",
+  "_src": "e977418e",
+  "_src_reader": "e977418e"
+ },
  "light-0109": {
   "translation_pl": "grupa zadaniowa, grupa robocza",
   "_src": "c120eb27",
@@ -385,9 +400,9 @@
   "_src_reader": "43ccb817"
  },
  "light-0114": {
-  "translation_pl": "pot. mikrofon",
-  "_src": "32c4952a",
-  "_src_reader": "32c4952a"
+  "translation_pl": "(pot.) mikrofon",
+  "_src": "d37cc1fc",
+  "_src_reader": "d37cc1fc"
  },
  "light-0118": {
   "translation_pl": "jackpot",
@@ -428,19 +443,28 @@
   "translation_pl": "odległość, dystans, odstęp; odstęp czasu, interwał; dystans, rezerwa",
   "complements": [
    {
-    "note_pl": "odległość do kogoś, czegoś: Abstand zum Vordermann; odstęp czasu: der zeitliche Abstand zum letzten Treffen; dystans, rezerwa: Abstand zu den Kollegen halten"
-   },
-   {
-    "note_pl": "odległość od czegoś: Abstand von der Straße; odstęp czasu: im Abstand von zwei Jahren",
+    "note_pl": "odległość do kogoś, czegoś: Abstand zum Vordermann",
     "meaning_pl": "odległość, dystans, odstęp"
    },
    {
-    "note_pl": "odległość od czegoś: Abstand von der Straße; odstęp czasu: im Abstand von zwei Jahren",
+    "note_pl": "odległość od czegoś: Abstand von der Straße",
+    "meaning_pl": "odległość, dystans, odstęp"
+   },
+   {
+    "note_pl": "odstęp czasu do czegoś lub od czegoś: der zeitliche Abstand zum letzten Treffen",
     "meaning_pl": "odstęp czasu, interwał"
+   },
+   {
+    "note_pl": "odstęp (czasu) wynoszący ileś: im Abstand von zwei Jahren — w odstępie dwóch lat",
+    "meaning_pl": "odstęp czasu, interwał"
+   },
+   {
+    "note_pl": "dystans wobec kogoś: Abstand zu den Kollegen halten",
+    "meaning_pl": "dystans, rezerwa"
    }
   ],
-  "_src": "6e9e9677",
-  "_src_reader": "6e9e9677"
+  "_src": "0e2ae798",
+  "_src_reader": "0e2ae798"
  },
  "light-0126": {
   "translation_pl": "atak, napaść, natarcie; atak (w sporcie); napaści, ostra krytyka",
@@ -483,26 +507,26 @@
     "meaning_pl": "pogoń"
    },
    {
-    "note_pl": "polowanie na kogoś: die Jagd auf Hasen; pogoń za kimś: die Jagd auf den Täter",
+    "note_pl": "polowanie na kogoś: die Jagd auf Hasen",
     "meaning_pl": "polowanie"
    },
    {
-    "note_pl": "polowanie na kogoś: die Jagd auf Hasen; pogoń za kimś: die Jagd auf den Täter",
+    "note_pl": "pogoń za kimś: die Jagd auf den Täter",
     "meaning_pl": "pogoń"
    }
   ],
-  "_src": "8e0c8711",
-  "_src_reader": "8e0c8711"
+  "_src": "13b70490",
+  "_src_reader": "13b70490"
  },
  "light-0130": {
   "translation_pl": "skarga; pozew, powództwo; lament, narzekanie",
   "complements": [
    {
-    "note_pl": "skarga na kogoś, coś: Klagen über den Service; lament nad czymś: die Klage über den Verlust",
+    "note_pl": "skarga na kogoś, coś: Klagen über den Service",
     "meaning_pl": "skarga"
    },
    {
-    "note_pl": "skarga na kogoś, coś: Klagen über den Service; lament nad czymś: die Klage über den Verlust",
+    "note_pl": "lament nad czymś: die Klage über den Verlust",
     "meaning_pl": "lament, narzekanie"
    },
    {
@@ -510,8 +534,8 @@
     "meaning_pl": "pozew, powództwo"
    }
   ],
-  "_src": "3a0e10c6",
-  "_src_reader": "3a0e10c6"
+  "_src": "c8e090e5",
+  "_src_reader": "c8e090e5"
  },
  "light-0131": {
   "translation_pl": "sympatia, życzliwość; poparcie, aprobata",
@@ -557,16 +581,16 @@
   "translation_pl": "krzyk, zawołanie, wołanie; reputacja, sława; wezwanie, żądanie; powołanie na stanowisko",
   "complements": [
    {
-    "note_pl": "krzyk, wołanie o coś: der Ruf nach Hilfe; wezwanie do czegoś, żądanie: der Ruf nach Reformen",
+    "note_pl": "krzyk, wołanie o coś: der Ruf nach Hilfe",
     "meaning_pl": "krzyk, zawołanie, wołanie"
    },
    {
-    "note_pl": "krzyk, wołanie o coś: der Ruf nach Hilfe; wezwanie do czegoś, żądanie: der Ruf nach Reformen",
+    "note_pl": "wezwanie do czegoś, żądanie czegoś: der Ruf nach Reformen",
     "meaning_pl": "wezwanie, żądanie"
    }
   ],
-  "_src": "4848b1bf",
-  "_src_reader": "4848b1bf"
+  "_src": "cec7f3ff",
+  "_src_reader": "cec7f3ff"
  },
  "light-0136": {
   "translation_pl": "rezygnacja, odejście, wyrzeczenie się",
@@ -713,9 +737,9 @@
     "meaning_pl": "obrzydzenie, wstręt"
    }
   ],
-  "translation_pl": "obrzydzenie, wstręt; obrzydliwiec, wstręciuch",
-  "_src": "59748c76",
-  "_src_reader": "59748c76"
+  "translation_pl": "obrzydzenie, wstręt; (pot.) obrzydliwiec, wstręciuch",
+  "_src": "c8685f5c",
+  "_src_reader": "c8685f5c"
  },
  "light-0151": {
   "complements": [
@@ -799,9 +823,9 @@
   "_src_reader": "89f9c69c"
  },
  "light-0161": {
-  "translation_pl": "oparzenie słoneczne; książk. palące słońce, skwar",
-  "_src": "81e5f2b8",
-  "_src_reader": "81e5f2b8"
+  "translation_pl": "oparzenie słoneczne; (podn.) palące słońce, skwar",
+  "_src": "d189d8af",
+  "_src_reader": "d189d8af"
  },
  "light-0162": {
   "translation_pl": "miły, uroczy; przyjemny, łagodny; półsłodki",
@@ -844,9 +868,9 @@
   "_src_reader": "84d97e0b"
  },
  "light-0171": {
-  "translation_pl": "wapnieć; pokrywać się kamieniem; pot. dostawać sklerozy",
-  "_src": "9e2fa873",
-  "_src_reader": "9e2fa873"
+  "translation_pl": "wapnieć; pokrywać się kamieniem; (pot.) dostawać sklerozy",
+  "_src": "80583a79",
+  "_src_reader": "80583a79"
  },
  "light-0172": {
   "translation_pl": "profil krzyżowy",
@@ -859,14 +883,14 @@
   "_src_reader": "9d07d4c7"
  },
  "light-0174": {
-  "translation_pl": "bot. rozdzielnopłciowy",
-  "_src": "472d5c56",
-  "_src_reader": "472d5c56"
+  "translation_pl": "(bot.) rozdzielnopłciowy",
+  "_src": "0f1305e3",
+  "_src_reader": "0f1305e3"
  },
  "light-0175": {
-  "translation_pl": "sport. linia środkowa boiska; linia środkowa jezdni",
-  "_src": "0d7f2059",
-  "_src_reader": "0d7f2059"
+  "translation_pl": "(sport.) linia środkowa boiska; linia środkowa jezdni",
+  "_src": "8deb7154",
+  "_src_reader": "8deb7154"
  },
  "light-0176": {
   "translation_pl": "plastyczny, dający się ugniatać",
@@ -879,14 +903,14 @@
   "_src_reader": "cc71d713"
  },
  "light-0178": {
-  "translation_pl": "techn. cyrkiel traserski",
-  "_src": "ba3777c2",
-  "_src_reader": "ba3777c2"
+  "translation_pl": "(techn.) cyrkiel traserski",
+  "_src": "88ab5c2e",
+  "_src_reader": "88ab5c2e"
  },
  "light-0179": {
-  "translation_pl": "mat. rozstęp międzykwartylowy",
-  "_src": "9366e135",
-  "_src_reader": "9366e135"
+  "translation_pl": "(mat.) rozstęp międzykwartylowy",
+  "_src": "c152f462",
+  "_src_reader": "c152f462"
  },
  "light-0180": {
   "translation_pl": "nabieranie pewności siebie, autoafirmacja",
@@ -899,14 +923,14 @@
   "_src_reader": "ea4c4f65"
  },
  "light-0182": {
-  "translation_pl": "mor. żyroskopowy stabilizator kołysań",
-  "_src": "9f7c5393",
-  "_src_reader": "9f7c5393"
+  "translation_pl": "(mor.) żyroskopowy stabilizator kołysań",
+  "_src": "c983e0fb",
+  "_src_reader": "c983e0fb"
  },
  "light-0183": {
-  "translation_pl": "zaburzenie ruchu; med. zaburzenie ruchowe",
-  "_src": "ebf795ea",
-  "_src_reader": "ebf795ea"
+  "translation_pl": "zaburzenie ruchu; (med.) zaburzenie ruchowe",
+  "_src": "9d205d2b",
+  "_src_reader": "9d205d2b"
  },
  "light-0184": {
   "translation_pl": "związany z kondycją fizyczną",
@@ -914,9 +938,9 @@
   "_src_reader": "1cb3aa39"
  },
  "light-0185": {
-  "translation_pl": "bot. komonica",
-  "_src": "67a50afb",
-  "_src_reader": "67a50afb"
+  "translation_pl": "(bot.) komonica",
+  "_src": "5ca4b47c",
+  "_src_reader": "5ca4b47c"
  },
  "light-0186": {
   "translation_pl": "poryw wichury, tchnienie wichury",
@@ -949,9 +973,9 @@
   "_src_reader": "d38e5d11"
  },
  "light-0192": {
-  "translation_pl": "jęz. rozkład długości zdań",
-  "_src": "ac0531b2",
-  "_src_reader": "ac0531b2"
+  "translation_pl": "(jęz.) rozkład długości zdań",
+  "_src": "ca479bf5",
+  "_src_reader": "ca479bf5"
  },
  "light-0193": {
   "translation_pl": "władza dyscyplinarna",
@@ -964,9 +988,9 @@
   "_src_reader": "95061b2c"
  },
  "light-0195": {
-  "translation_pl": "fizjol. interoreceptor",
-  "_src": "7316d66f",
-  "_src_reader": "7316d66f"
+  "translation_pl": "(fizjol.) interoreceptor",
+  "_src": "fdba2e8d",
+  "_src_reader": "fdba2e8d"
  },
  "light-0196": {
   "translation_pl": "radiogram; rentgenogram",
@@ -1004,9 +1028,9 @@
   "_src_reader": "b4699bee"
  },
  "light-0203": {
-  "translation_pl": "fiz. ferrielektryczny",
-  "_src": "b95c0640",
-  "_src_reader": "b95c0640"
+  "translation_pl": "(fiz.) ferrielektryczny",
+  "_src": "5fbe8e06",
+  "_src_reader": "5fbe8e06"
  },
  "light-0204": {
   "translation_pl": "kotłownia, ciepłownia",
@@ -1014,9 +1038,9 @@
   "_src_reader": "05b1934a"
  },
  "light-0205": {
-  "translation_pl": "elektr. zwarcie doziemne",
-  "_src": "6ca59613",
-  "_src_reader": "6ca59613"
+  "translation_pl": "(elektr.) zwarcie doziemne",
+  "_src": "95fd7704",
+  "_src_reader": "95fd7704"
  },
  "light-0206": {
   "translation_pl": "osuszacz powietrza",
@@ -1029,19 +1053,19 @@
   "_src_reader": "fe66afcd"
  },
  "light-0208": {
-  "translation_pl": "techn. punktować, napunktowywać; łow. nęcić ziarnem",
-  "_src": "04ec622c",
-  "_src_reader": "04ec622c"
+  "translation_pl": "(techn.) punktować, napunktowywać; (łow.) nęcić ziarnem",
+  "_src": "bdaf704f",
+  "_src_reader": "bdaf704f"
  },
  "light-0209": {
-  "translation_pl": "med. meteoropatia, meteowrażliwość",
-  "_src": "e65c768d",
-  "_src_reader": "e65c768d"
+  "translation_pl": "(med.) meteoropatia, meteowrażliwość",
+  "_src": "0dff0540",
+  "_src_reader": "0dff0540"
  },
  "light-0210": {
-  "translation_pl": "bot. cebula morska",
-  "_src": "be53596f",
-  "_src_reader": "be53596f"
+  "translation_pl": "(bot.) cebula morska",
+  "_src": "f63c80fe",
+  "_src_reader": "f63c80fe"
  },
  "light-0212": {
   "translation_pl": "drewniana poręcz, drewniana balustrada",
@@ -1059,9 +1083,9 @@
   "_src_reader": "db778ddd"
  },
  "light-0215": {
-  "translation_pl": "mor. rejs trampowy; żegluga trampowa",
-  "_src": "82aa1557",
-  "_src_reader": "82aa1557"
+  "translation_pl": "(mor.) rejs trampowy; żegluga trampowa",
+  "_src": "ee725ccf",
+  "_src_reader": "ee725ccf"
  },
  "light-0216": {
   "translation_pl": "dodatek paszowy",
@@ -1089,9 +1113,9 @@
   "_src_reader": "b36768e3"
  },
  "light-0222": {
-  "translation_pl": "praw. szczególna ochrona ideowego charakteru organizacji",
-  "_src": "f9400d25",
-  "_src_reader": "f9400d25"
+  "translation_pl": "(praw.) szczególna ochrona ideowego charakteru organizacji",
+  "_src": "d8c49e50",
+  "_src_reader": "d8c49e50"
  },
  "light-0223": {
   "translation_pl": "hedging walutowy",
@@ -1114,9 +1138,9 @@
   "_src_reader": "7b263fbf"
  },
  "light-0227": {
-  "translation_pl": "techn. pilnik zdzierak",
-  "_src": "1a0b8f25",
-  "_src_reader": "1a0b8f25"
+  "translation_pl": "(techn.) pilnik zdzierak",
+  "_src": "2d0ff469",
+  "_src_reader": "2d0ff469"
  },
  "light-0228": {
   "translation_pl": "wyłącznik elektromagnetyczny; elektromagnes rozrusznika",
@@ -1139,19 +1163,19 @@
   "_src_reader": "f5433f7d"
  },
  "light-0232": {
-  "translation_pl": "med. środek wymiotny",
-  "_src": "bac0e426",
-  "_src_reader": "bac0e426"
+  "translation_pl": "(med.) środek wymiotny",
+  "_src": "3c0e4315",
+  "_src_reader": "3c0e4315"
  },
  "light-0233": {
-  "translation_pl": "med. środek wymiotny",
-  "_src": "bac0e426",
-  "_src_reader": "bac0e426"
+  "translation_pl": "(med.) środek wymiotny",
+  "_src": "3c0e4315",
+  "_src_reader": "3c0e4315"
  },
  "light-0234": {
-  "translation_pl": "med. środek wymiotny",
-  "_src": "8d5eb200",
-  "_src_reader": "8d5eb200"
+  "translation_pl": "(med.) środek wymiotny",
+  "_src": "3c0e4315",
+  "_src_reader": "3c0e4315"
  },
  "light-0235": {
   "translation_pl": "tylne światło, lampa tylna",
@@ -1164,9 +1188,9 @@
   "_src_reader": "e4faa1c1"
  },
  "light-0237": {
-  "translation_pl": "hist. patronat; patronat, opieka; rel. prawo patronatu",
-  "_src": "c32d3c16",
-  "_src_reader": "c32d3c16"
+  "translation_pl": "(hist.) patronat; patronat, opieka; (rel.) prawo patronatu",
+  "_src": "7aa1399e",
+  "_src_reader": "7aa1399e"
  },
  "light-0238": {
   "translation_pl": "krzyż przydrożny",
@@ -1174,9 +1198,9 @@
   "_src_reader": "751e95db"
  },
  "light-0239": {
-  "translation_pl": "brydż, gra karciana; muz. bridge, łącznik w piosence",
-  "_src": "6e579efe",
-  "_src_reader": "6e579efe"
+  "translation_pl": "brydż, gra karciana; (muz.) bridge, łącznik w piosence",
+  "_src": "f74f0703",
+  "_src_reader": "f74f0703"
  },
  "light-0241": {
   "translation_pl": "siadać okrakiem, dosiadać konia; dawać się nabrać, łapać się na haczyk",
@@ -1189,14 +1213,14 @@
   "_src_reader": "d2853852"
  },
  "light-0243": {
-  "translation_pl": "na szparkę, na wąską szczelinę",
+  "translation_pl": "szparka, wąska szczelina",
   "_src": "f425c206",
   "_src_reader": "f425c206"
  },
  "light-0244": {
-  "translation_pl": "przestarz. podkręcone wąsy z bródką w szpic",
-  "_src": "7ffd8ec3",
-  "_src_reader": "7ffd8ec3"
+  "translation_pl": "podkręcone wąsy z bródką w szpic",
+  "_src": "78ff3963",
+  "_src_reader": "78ff3963"
  },
  "light-0246": {
   "translation_pl": "wysoki, wysoko postawiony; podniosły, książkowy; radosny, odświętny",
@@ -1279,42 +1303,42 @@
   "_src_reader": "05fa3617"
  },
  "light-0263": {
-  "translation_pl": "równać się, być równym; być podobnym, przypominać; przestarz. wyrównywać, sprawdzać",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_pl": "równać się, być równym; być podobnym, przypominać",
+  "_src": "abd70a10",
+  "_src_reader": "abd70a10"
  },
  "light-0264": {
-  "translation_pl": "kopulacja, parzenie się; bot. szczepienie; przestarz. zaślubiny, ślub kościelny",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_pl": "kopulacja, parzenie się; (bot.) szczepienie; (przestarz.) zaślubiny, ślub kościelny",
+  "_src": "ae7ead41",
+  "_src_reader": "ae7ead41"
  },
  "light-0265": {
-  "translation_pl": "kopulować, spółkować; bot. szczepić; przestarz. udzielać ślubu",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_pl": "kopulować, spółkować; (bot.) szczepić; (przestarz.) udzielać ślubu",
+  "_src": "e438949a",
+  "_src_reader": "e438949a"
  },
  "light-0266": {
-  "translation_pl": "uwaga; przedmiot szczególnej uwagi; przestarz. cel, tarcza",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_pl": "uwaga; przedmiot szczególnej uwagi; (przestarz.) cel, tarcza",
+  "_src": "5803764c",
+  "_src_reader": "5803764c"
  },
  "light-0267": {
-  "translation_pl": "decydować się niechętnie, raczyć; przestarz. zadowalać się; przestarz. dostosowywać; przestarz. skłaniać, zmuszać",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_pl": "decydować się niechętnie, raczyć; (przestarz.) dostosowywać się, podporządkowywać się",
+  "_src": "195524d1",
+  "_src_reader": "195524d1"
  },
  "light-0268": {
-  "translation_pl": "przestarz. przychodzić do głowy; przestarz. zgadzać się, przyłączać się",
-  "_src": "fafed2a9",
-  "_src_reader": "fafed2a9"
+  "translation_pl": "(przestarz.) przychodzić do głowy; (przestarz.) zgadzać się, przyłączać się",
+  "_src": "cec9e7c0",
+  "_src_reader": "cec9e7c0"
  },
  "light-0269": {
-  "translation_pl": "lżyć, szkalować, oczerniać; przestarz. ogłaszać heretykiem",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_pl": "lżyć, szkalować, oczerniać; (przestarz.) ogłaszać heretykiem",
+  "_src": "a17ae205",
+  "_src_reader": "a17ae205"
  },
  "light-0270": {
-  "translation_pl": "zabiegać, ubiegać się, przypochlebiać się; przestarz. zalecać się, umizgać się; przestarz. czulić się, flirtować",
+  "translation_pl": "zabiegać, ubiegać się, przypochlebiać się; (przestarz.) zalecać się, umizgać się; (przestarz.) czulić się, flirtować",
   "complements": [
    {
     "note_pl": "zabiegać o coś (pejor.): Die Parteien buhlen um die Gunst der Wähler.",
@@ -1322,60 +1346,60 @@
    },
    {
     "note_pl": "(przestarz.) zalecać się, zabiegać o czyjąś miłość: Zwei Ritter buhlten um die schöne Gräfin.",
-    "meaning_pl": "przestarz. zalecać się, umizgać się"
+    "meaning_pl": "(przestarz.) zalecać się, umizgać się"
    },
    {
     "note_pl": "(przestarz.) flirtować, czulić się z kimś: Sie buhlte mit dem jungen Grafen.",
-    "meaning_pl": "przestarz. czulić się, flirtować"
+    "meaning_pl": "(przestarz.) czulić się, flirtować"
    }
   ],
-  "_src": "957cb348",
-  "_src_reader": "957cb348"
+  "_src": "c72d1b33",
+  "_src_reader": "c72d1b33"
  },
  "light-0271": {
-  "translation_pl": "potępiać, odrzucać; przestarz. zakazywać pod groźbą kary",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_pl": "(przestarz.) potępiać, odrzucać",
+  "_src": "79b64eb7",
+  "_src_reader": "79b64eb7"
  },
  "light-0272": {
-  "translation_pl": "gospodarka, ekonomia; ekonomia, teoria ekonomii; oszczędność, gospodarność; austr., przestarz. majątek ziemski, posiadłość",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_pl": "gospodarka, ekonomia; ekonomia, teoria ekonomii; oszczędność, gospodarność; (austr., przestarz.) majątek ziemski, posiadłość",
+  "_src": "0fa455e7",
+  "_src_reader": "0fa455e7"
  },
  "light-0273": {
-  "translation_pl": "żart. wywiadywać się, ustalać; szwajc. wojsk. rozpoznawać teren; przestarz. poświadczać, uznawać za autentyczny",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_pl": "(żart.) wywiadywać się, ustalać; (szwajc. wojsk.) rozpoznawać teren; poświadczać, uznawać za autentyczny",
+  "_src": "1c060428",
+  "_src_reader": "1c060428"
  },
  "light-0274": {
-  "translation_pl": "opłacać, wypłacać honorarium; wynagradzać, doceniać; bank. honorować weksel, czek",
-  "_src": "fee31406",
-  "_src_reader": "fee31406"
+  "translation_pl": "opłacać, wypłacać honorarium; wynagradzać, doceniać; (bank.) honorować weksel, czek",
+  "_src": "f4a04713",
+  "_src_reader": "f4a04713"
  },
  "light-0275": {
-  "translation_pl": "marnować czas; przestarz. sprzedawać za bezcen",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_pl": "(pot., pejor.) marnować czas",
+  "_src": "8a539743",
+  "_src_reader": "8a539743"
  },
  "light-0276": {
-  "translation_pl": "pot. działać, funkcjonować; przestarz. świecić lampą oliwną",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_pl": "(pot.) działać, funkcjonować",
+  "_src": "9b86accc",
+  "_src_reader": "9b86accc"
  },
  "light-0277": {
-  "translation_pl": "nagrywać, czytać do nagrania; namawiać, przekonywać; przestarz. sprzeciwiać się; przestarz. wstępować, odwiedzać",
-  "_src": "eae08e7b",
-  "_src_reader": "eae08e7b"
+  "translation_pl": "nagrywać, czytać do nagrania; namawiać, przekonywać; (przestarz.) sprzeciwiać się; (przestarz.) wstępować, odwiedzać",
+  "_src": "7f8c5faf",
+  "_src_reader": "7f8c5faf"
  },
  "light-0278": {
   "translation_pl": "olśniewająco, jasno, promiennie",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "_src": "38d4db50",
+  "_src_reader": "38d4db50"
  },
  "light-0279": {
-  "translation_pl": "jasny, słoneczny; promienny, rozpromieniony; fiz. promieniujący, promieniotwórczy",
-  "_src": "9b5c5462",
-  "_src_reader": "9b5c5462"
+  "translation_pl": "jasny, słoneczny; promienny, rozpromieniony; (fiz.) promieniujący, promieniotwórczy",
+  "_src": "99377988",
+  "_src_reader": "99377988"
  },
  "light-0280": {
   "translation_pl": "uczestniczący, zaangażowany; mający udział; zainteresowany",
@@ -1393,9 +1417,9 @@
   "_src_reader": "fdce0916"
  },
  "light-0281": {
-  "translation_pl": "austr. były, dawny",
-  "_src": "0010bf03",
-  "_src_reader": "0010bf03"
+  "translation_pl": "(austr.) były, dawny",
+  "_src": "fe94c12a",
+  "_src_reader": "fe94c12a"
  },
  "light-0282": {
   "translation_pl": "uznany, renomowany; oznaczony, wskazany; wydalony",
@@ -1408,14 +1432,14 @@
   "_src_reader": "40180c29"
  },
  "light-0284": {
-  "translation_pl": "dial. ona, oni, one, ją, ich, je",
-  "_src": "28357316",
-  "_src_reader": "28357316"
+  "translation_pl": "(dial.) ona, oni, one, ją, ich, je",
+  "_src": "1c7a6397",
+  "_src_reader": "1c7a6397"
  },
  "light-0285": {
-  "translation_pl": "dial. jemu, jego",
-  "_src": "0bdd1f6d",
-  "_src_reader": "0bdd1f6d"
+  "translation_pl": "(dial.) jemu, jego",
+  "_src": "a56e1282",
+  "_src_reader": "a56e1282"
  },
  "light-0286": {
   "complements": [
@@ -1597,15 +1621,15 @@
   "complements": [
    {
     "meaning_pl": "podejście (do trudnego tematu), zgłębianie",
-    "note_pl": "wsiadanie, wejście do czegoś: der Einstieg in den Bus; podejście do tematu: der Einstieg in diese Problematik; początek, wejście: der Einstieg ins Berufsleben, der Einstieg in den Markt"
+    "note_pl": "podejście do czegoś (do tematu): der Einstieg in diese Problematik"
    },
    {
     "meaning_pl": "początek, wejście (w coś)",
-    "note_pl": "wsiadanie, wejście do czegoś: der Einstieg in den Bus; podejście do tematu: der Einstieg in diese Problematik; początek, wejście: der Einstieg ins Berufsleben, der Einstieg in den Markt"
+    "note_pl": "początek czegoś, wejście w coś: der Einstieg in die Selbstständigkeit"
    }
   ],
-  "_src": "838badb1",
-  "_src_reader": "838badb1"
+  "_src": "935e8351",
+  "_src_reader": "935e8351"
  },
  "light-0306": {
   "translation_pl": "puszczać farbę, farbować; wpływać, udzielać się",
@@ -1668,15 +1692,15 @@
   "complements": [
    {
     "meaning_pl": "następować na przemian, przeplatać się",
-    "note_pl": "przeplatać się z czymś: Regen wechselt sich mit Sonnenschein ab."
+    "note_pl": "przeplatać się z czymś: Am Hang wechselt Wald mit Wiesen ab."
    },
    {
     "meaning_pl": "zmieniać się, wymieniać się (przy czymś)",
-    "note_pl": "zmieniać się z kimś: Ich wechsle mich beim Fahren mit meinem Bruder ab."
+    "note_pl": "zmieniać się z kimś: Er wechselt beim Fahren mit seiner Schwester ab."
    }
   ],
-  "_src": "e01fa747",
-  "_src_reader": "e01fa747"
+  "_src": "43adce9c",
+  "_src_reader": "43adce9c"
  },
  "light-0310": {
   "translation_pl": "być skierowanym, mieć na celu, celować",
@@ -1726,7 +1750,7 @@
   "_src_reader": "4ee40b82"
  },
  "light-0314": {
-  "translation_pl": "powstawać, pojawiać się, zrywać się, wchodzić w modę; płacić, pokrywać (koszty); odpowiadać, ponosić odpowiedzialność; radzić sobie, mierzyć się; równać się (z kimś), dorównywać; podnosić się, wstawać; (książk.) wracać do zdrowia, zdrowieć; (reg.) wychodzić na jaw, ujawniać się; lądować; odrabiać straty, nasilać atak (w sporcie); ukazywać się na horyzoncie (o statku)",
+  "translation_pl": "powstawać, pojawiać się, zrywać się, wchodzić w modę; płacić, pokrywać (koszty); odpowiadać, ponosić odpowiedzialność; radzić sobie, mierzyć się; równać się (z kimś), dorównywać; wstawać (na nogi), podnosić się (po upadku); (podn.) wracać do zdrowia, zdrowieć; (reg.) wychodzić na jaw, ujawniać się; lądować; odrabiać straty, nasilać atak (w sporcie); ukazywać się na horyzoncie (o statku)",
   "complements": [
    {
     "meaning_pl": "płacić, pokrywać (koszty)",
@@ -1760,10 +1784,10 @@
   "_src_reader": "0a7ad5bb"
  },
  "light-0316": {
-  "translation_pl": "(książk.) częstować, raczyć; oferować, prezentować, mieć się czym pochwalić; (przestarz.) usługiwać, obsługiwać (gości); (przestarz.) składać wizytę kurtuazyjną",
+  "translation_pl": "(podn.) częstować, raczyć; oferować, prezentować, mieć się czym pochwalić; (przestarz.) usługiwać, obsługiwać (gości); (przestarz.) składać wizytę kurtuazyjną",
   "complements": [
    {
-    "meaning_pl": "(książk.) częstować, raczyć",
+    "meaning_pl": "(podn.) częstować, raczyć",
     "note_pl": "częstować kogoś czymś: Die Gastgeberin wartet den Gästen mit einem Kuchen auf."
    },
    {
@@ -1771,8 +1795,8 @@
     "note_pl": "prezentować coś: Der Verein wartet mit einer Überraschung auf."
    }
   ],
-  "_src": "3a167917",
-  "_src_reader": "3a167917"
+  "_src": "c74d6374",
+  "_src_reader": "c74d6374"
  },
  "light-0317": {
   "translation_pl": "zwiększać objętość, rozciągać; poszerzać (granice); rozszerzać; przedłużać, przeciągać (w czasie)",
@@ -1795,10 +1819,10 @@
   "_src_reader": "05eb0d85"
  },
  "light-0318": {
-  "translation_pl": "(książk.) awansować, robić karierę; stawać się, wybijać się; (przestarz.) posuwać się naprzód, nacierać",
+  "translation_pl": "(podn.) awansować, robić karierę; stawać się, wybijać się; (przestarz.) posuwać się naprzód, nacierać",
   "complements": [
    {
-    "meaning_pl": "(książk.) awansować, robić karierę",
+    "meaning_pl": "(podn.) awansować, robić karierę",
     "note_pl": "awansować na jakieś stanowisko: Sie avancierte zur Abteilungsleiterin."
    },
    {
@@ -1806,8 +1830,8 @@
     "note_pl": "stać się kimś, czymś: Der Film avancierte zum Kassenschlager."
    }
   ],
-  "_src": "a4c9e139",
-  "_src_reader": "a4c9e139"
+  "_src": "bf706b6a",
+  "_src_reader": "bf706b6a"
  },
  "light-0319": {
   "translation_pl": "umożliwiać, czynić zdolnym",
@@ -1888,7 +1912,7 @@
   "_src_reader": "42a5fe88"
  },
  "light-0326": {
-  "translation_pl": "wysiadywać (pisklęta), siedzieć na jajach; (książk.) zalegać, prażyć (o upale); rozmyślać, łamać sobie głowę, ślęczeć; knuć, obmyślać (coś złego); (fiz.) powielać (paliwo jądrowe)",
+  "translation_pl": "wysiadywać (pisklęta), siedzieć na jajach; (podn.) zalegać, prażyć (o upale); rozmyślać, łamać sobie głowę, ślęczeć; knuć, obmyślać (coś złego); (fiz.) powielać (paliwo jądrowe)",
   "complements": [
    {
     "meaning_pl": "rozmyślać, łamać sobie głowę, ślęczeć",
@@ -1899,7 +1923,7 @@
   "_src_reader": "fc256dc1"
  },
  "light-0327": {
-  "translation_pl": "(książk.) odczuwać pragnienie, chcieć pić; (książk.) łaknąć, gorąco pragnąć",
+  "translation_pl": "(podn.) odczuwać pragnienie, chcieć pić; (podn.) łaknąć, gorąco pragnąć",
   "complements": [
    {
     "note_pl": "łaknąć czegoś: Das Volk dürstet nach Freiheit."
@@ -2066,9 +2090,9 @@
   "_src_reader": "af10d3c4"
  },
  "light-0339": {
-  "translation_pl": "(książk.) martwić, smucić",
+  "translation_pl": "(podn.) martwić, smucić",
   "reflexive": {
-   "translation_pl": "(książk.) smucić się, rozpaczać, zamartwiać się",
+   "translation_pl": "(podn.) smucić się, rozpaczać, zamartwiać się",
    "complements": [
     {
      "note_pl": "smucić się z powodu czegoś: Sie grämt sich über den Tod ihres Hundes."
@@ -2079,7 +2103,7 @@
   "_src_reader": "180f1a83"
  },
  "light-0340": {
-  "translation_pl": "zbliżać się, podchodzić; nadchodzić, zbliżać się (o czasie); sięgać, dosięgać, (przen.) dorównywać; docierać, uzyskiwać dostęp, zdobywać; graniczyć, zakrawać",
+  "translation_pl": "zbliżać się, podchodzić; nadchodzić (o czasie); sięgać, dosięgać, (przen.) dorównywać; docierać, uzyskiwać dostęp, zdobywać; graniczyć, zakrawać",
   "complements": [
    {
     "meaning_pl": "sięgać, dosięgać, (przen.) dorównywać",
@@ -2110,15 +2134,20 @@
  "light-0342": {
   "translation_pl": "(pot.) robić wrażenie, prezentować się; (pot.) rozdmuchiwać, wychwalać",
   "reflexive": {
-   "translation_pl": "(pot.) brać się, zabierać się, rzucać się (do pracy, na jedzenie); (pot.) rzucać się, napadać",
+   "translation_pl": "(pot.) brać się, zabierać się, rzucać się (do pracy, na jedzenie); (pot.) napadać (na kogoś)",
    "complements": [
     {
-     "note_pl": "rzucić się na coś, na kogoś: Er machte sich gleich über die Pizza her."
+     "note_pl": "rzucić się na coś (pracę, jedzenie): Er machte sich gleich über die Pizza her.",
+     "meaning_pl": "(pot.) brać się, zabierać się, rzucać się (do pracy, na jedzenie)"
+    },
+    {
+     "note_pl": "napadać na kogoś: Die Jungen machten sich über den Kleinen her.",
+     "meaning_pl": "(pot.) napadać (na kogoś)"
     }
    ]
   },
-  "_src": "6300bff4",
-  "_src_reader": "6300bff4"
+  "_src": "7432f2af",
+  "_src_reader": "7432f2af"
  },
  "light-0343": {
   "translation_pl": "pochodzić, wynikać, brać się",
@@ -2153,8 +2182,8 @@
     "note_pl": "napuszczać na kogoś: Er hetzte den Hund auf den Einbrecher."
    }
   ],
-  "_src": "78b03763",
-  "_src_reader": "78b03763"
+  "_src": "539d627a",
+  "_src_reader": "539d627a"
  },
  "light-0346": {
   "translation_pl": "wychodzić (na zewnątrz); być wysyłanym, rozsyłanym (na zewnątrz); prowadzić na zewnątrz (o wyjściu); prowadzić, ciągnąć się (o drodze); wychodzić (na coś), być zwróconym (o oknie, pokoju); wykraczać poza granice, przekraczać",
@@ -2221,7 +2250,7 @@
   "_src_reader": "d04f9640"
  },
  "light-0351": {
-  "translation_pl": "(książk.) korelować, pozostawać we wzajemnym związku; (książk.) zestawiać, ustalać korelację",
+  "translation_pl": "(podn.) korelować, pozostawać we wzajemnym związku; (podn.) zestawiać, ustalać korelację",
   "complements": [
    {
     "note_pl": "korelować z czymś: Der Preis korreliert mit der Nachfrage."
@@ -2231,7 +2260,7 @@
   "_src_reader": "e7196aad"
  },
  "light-0352": {
-  "translation_pl": "(książk.) wybierać, obierać (na zaszczytne miejsce, do zaszczytnego tytułu)",
+  "translation_pl": "(podn.) wybierać, obierać (na zaszczytne miejsce, do zaszczytnego tytułu)",
   "complements": [
    {
     "note_pl": "wybrać kogoś, coś kimś, czymś: Die Jury kürte den Film zum besten Werk des Festivals."
@@ -2287,18 +2316,18 @@
     "note_pl": "mówić źle o kimś: Die Nachbarn lästern über den neuen Mieter."
    }
   ],
-  "_src": "f179b14b",
-  "_src_reader": "f179b14b"
+  "_src": "6e2048e4",
+  "_src_reader": "6e2048e4"
  },
  "light-0357": {
-  "translation_pl": "nawoływać, usilnie nakłaniać (do czegoś); przypominać (o zobowiązaniu), wzywać do zapłaty (długu); (książk.) przypominać (o czymś)",
+  "translation_pl": "nawoływać, usilnie nakłaniać (do czegoś); przypominać (o zobowiązaniu), wzywać do zapłaty (długu); (podn.) przypominać (o czymś)",
   "complements": [
    {
     "meaning_pl": "przypominać (o zobowiązaniu), wzywać do zapłaty (długu)",
     "note_pl": "przypominać komuś o czymś (o zobowiązaniu): Sie mahnt ihn an seine Schulden."
    },
    {
-    "meaning_pl": "(książk.) przypominać (o czymś)",
+    "meaning_pl": "(podn.) przypominać (o czymś)",
     "note_pl": "przypominać o czymś: Das alte Denkmal mahnt an den Krieg."
    },
    {
@@ -2313,17 +2342,23 @@
   "translation_pl": "współpracować, uczestniczyć (w pracy); brać udział, występować (w spektaklu, koncercie); przyczyniać się, odgrywać rolę",
   "complements": [
    {
-    "note_pl": "uczestniczyć w czymś: Sie wirkt bei dem Projekt mit."
+    "note_pl": "uczestniczyć w czymś (w pracy, projekcie): Sie wirkt bei dem Projekt mit.",
+    "meaning_pl": "współpracować, uczestniczyć (w pracy)"
    },
    {
-    "note_pl": "uczestniczyć w czymś: Sie hat an dem Projekt mitgewirkt."
+    "note_pl": "uczestniczyć w tworzeniu czegoś: Sie hat an dem Buch mitgewirkt.",
+    "meaning_pl": "współpracować, uczestniczyć (w pracy)"
+   },
+   {
+    "note_pl": "przyczyniać się do czegoś, odgrywać rolę w czymś: Bei seiner Entscheidung wirkten viele Gründe mit.",
+    "meaning_pl": "przyczyniać się, odgrywać rolę"
    }
   ],
-  "_src": "628b9af3",
-  "_src_reader": "628b9af3"
+  "_src": "8c0e8d8d",
+  "_src_reader": "8c0e8d8d"
  },
  "light-0359": {
-  "translation_pl": "(książk.) naśmiewać się, drwić, podkpiwać",
+  "translation_pl": "(podn.) naśmiewać się, drwić, podkpiwać",
   "complements": [
    {
     "note_pl": "naśmiewać się z kogoś, czegoś: Sie mokiert sich über seinen Akzent."
@@ -2333,10 +2368,10 @@
   "_src_reader": "055e1826"
  },
  "light-0360": {
-  "translation_pl": "(książk.) rozmyślać, zastanawiać się; wracać myślami (do czegoś), oddawać się rozmyślaniom (o czymś)",
+  "translation_pl": "(podn.) rozmyślać, zastanawiać się; wracać myślami (do czegoś), oddawać się rozmyślaniom (o czymś)",
   "complements": [
    {
-    "meaning_pl": "(książk.) rozmyślać, zastanawiać się",
+    "meaning_pl": "(podn.) rozmyślać, zastanawiać się",
     "note_pl": "rozmyślać nad czymś: Er sinnt über die Frage nach."
    }
   ],
@@ -2370,7 +2405,7 @@
   "_src_reader": "23235b67"
  },
  "light-0363": {
-  "translation_pl": "(książk.) rywalizować, konkurować",
+  "translation_pl": "(podn.) rywalizować, konkurować",
   "complements": [
    {
     "note_pl": "rywalizować z kimś: Die Firma rivalisiert mit ihrem größten Konkurrenten."
@@ -2422,10 +2457,10 @@
   "_src_reader": "0f28ebd3"
  },
  "light-0367": {
-  "translation_pl": "(książk.) cierpieć, omdlewać (z pragnienia, głodu, upału); (książk.) tęsknić, usychać z tęsknoty",
+  "translation_pl": "(podn.) cierpieć, omdlewać (z pragnienia, głodu, upału); (podn.) tęsknić, usychać z tęsknoty",
   "complements": [
    {
-    "meaning_pl": "(książk.) tęsknić, usychać z tęsknoty",
+    "meaning_pl": "(podn.) tęsknić, usychać z tęsknoty",
     "note_pl": "tęsknić za kimś, czymś, łaknąć czegoś: Sie schmachtet nach einem Glas Wasser."
    }
   ],
@@ -2462,7 +2497,7 @@
   "_src_reader": "76ea0f44"
  },
  "light-0370": {
-  "translation_pl": "naśmiewać się, drwić, szydzić; (książk.) lekceważyć, nie liczyć się (z czymś); (książk.) wymykać się (opisowi, wyobraźni); (zool.) naśladować dźwięki (o ptakach)",
+  "translation_pl": "naśmiewać się, drwić, szydzić; (podn.) lekceważyć, nie liczyć się (z czymś); (podn.) wymykać się (opisowi, wyobraźni); (zool.) naśladować dźwięki (o ptakach)",
   "complements": [
    {
     "meaning_pl": "naśmiewać się, drwić, szydzić",
@@ -2507,7 +2542,7 @@
   "_src_reader": "26c0a6cf"
  },
  "light-0374": {
-  "translation_pl": "(książk.) dążyć, zabiegać",
+  "translation_pl": "(podn.) dążyć, zabiegać",
   "complements": [
    {
     "note_pl": "dążyć do czegoś: Er trachtet nach Ruhm."
@@ -2567,7 +2602,7 @@
   "_src_reader": "af9d6e88"
  },
  "light-0378": {
-  "translation_pl": "(książk.) kłaniać się, ukłonić się",
+  "translation_pl": "(podn.) kłaniać się, ukłonić się",
   "complements": [
    {
     "note_pl": "kłaniać się komuś: Er verneigt sich vor dem Publikum."
@@ -2611,15 +2646,16 @@
     "note_pl": "zamieniać coś na coś: Er vertauscht den Mantel gegen eine Jacke."
    },
    {
-    "meaning_pl": "zmieniać (jedno zajęcie na inne)",
-    "note_pl": "zmienić jedno zajęcie na inne: Sie vertauschte das Büro gegen das Atelier."
+    "note_pl": "zamieniać coś na coś (tak samo jak z gegen): Am Wochenende vertauscht er den Anzug mit einer Jeans.",
+    "meaning_pl": "zmieniać, zamieniać, wymieniać"
    },
    {
-    "note_pl": "zamieniać coś na coś: Er vertauscht den Mantel mit einer Jacke."
+    "meaning_pl": "zmieniać (jedno zajęcie na inne)",
+    "note_pl": "zmienić jedno zajęcie na inne: Sie vertauschte das Büro gegen das Atelier."
    }
   ],
-  "_src": "77c258d1",
-  "_src_reader": "77c258d1"
+  "_src": "41d5f985",
+  "_src_reader": "41d5f985"
  },
  "light-0382": {
   "translation_pl": "goić się, zabliźniać się (o ranie, bliźnie); zrastać się, stapiać się (w jedną całość); zarastać (roślinami); (reg.) wyrastać (z ubrania)",
@@ -2636,17 +2672,17 @@
   "_src_reader": "a9c79468"
  },
  "light-0383": {
-  "translation_pl": "przechowywać, chować (bezpiecznie); (reg.) zachować, odłożyć (na później); (przestarz.) trzymać w areszcie; (książk., przestarz.) strzec, zabezpieczać",
+  "translation_pl": "przechowywać, chować (bezpiecznie); (reg.) zachować, odłożyć (na później); (przestarz.) trzymać w areszcie; (podn., przestarz.) strzec, zabezpieczać",
   "reflexive": {
-   "translation_pl": "(książk.) protestować, stanowczo odrzucać",
+   "translation_pl": "(podn.) protestować, stanowczo odrzucać",
    "complements": [
     {
      "note_pl": "protestować przeciwko czemuś: Er verwahrt sich gegen den Vorwurf."
     }
    ]
   },
-  "_src": "f902af6d",
-  "_src_reader": "f902af6d"
+  "_src": "4157ffeb",
+  "_src_reader": "4157ffeb"
  },
  "light-0384": {
   "translation_pl": "zadziwiać, zdumiewać",
@@ -2683,7 +2719,7 @@
   "_src_reader": "b1a8d413"
  },
  "light-0387": {
-  "translation_pl": "(książk.) czuwać, nie spać; dyżurować (przy łóżku), nie spać (opiekując się kimś); pilnować, strzec (kogoś, czegoś)",
+  "translation_pl": "(podn.) czuwać, nie spać; dyżurować (przy łóżku), nie spać (opiekując się kimś); pilnować, strzec (kogoś, czegoś)",
   "complements": [
    {
     "meaning_pl": "pilnować, strzec (kogoś, czegoś)",
@@ -2812,7 +2848,7 @@
   "_src_reader": "d0a9c06b"
  },
  "light-0396": {
-  "translation_pl": "(bezosob.) strach bierze, ogarnia groza (kogoś); (książk.) świtać, dnieć; (rzad.) siwieć",
+  "translation_pl": "(bezosob.) strach bierze, ogarnia groza (kogoś); (podn.) świtać, dnieć; (rzad.) siwieć",
   "reflexive": {
    "translation_pl": "bać się, lękać się (czegoś)",
    "complements": [
@@ -2827,18 +2863,18 @@
     "note_pl": "ktoś czuje lęk przed czymś: Mir graut vor der Prüfung."
    }
   ],
-  "_src": "56845585",
-  "_src_reader": "56845585"
+  "_src": "e9b7fe79",
+  "_src_reader": "e9b7fe79"
  },
  "light-0397": {
   "translation_pl": "hartować",
   "complements": [
    {
-    "note_pl": "hartować (się), uodparniać (się) na coś: Er härtet sich gegen die Kälte ab."
+    "note_pl": "hartować, uodparniać kogoś na coś: Sie härtet die Kinder gegen die Kälte ab."
    }
   ],
-  "_src": "0a412836",
-  "_src_reader": "0a412836"
+  "_src": "4fda3a8d",
+  "_src_reader": "4fda3a8d"
  },
  "light-0398": {
   "translation_pl": "(pot.) do woli obgadywać, wieszać psy (na kimś)",
@@ -2922,7 +2958,7 @@
   "_src_reader": "3e828c85"
  },
  "light-0405": {
-  "translation_pl": "(książk.) wdać się (w kogoś), udać się (w kogoś)",
+  "translation_pl": "(podn.) wdać się (w kogoś), udać się (w kogoś)",
   "complements": [
    {
     "note_pl": "wdać się w kogoś: Die Tochter artet ganz nach dem Vater."
@@ -2962,7 +2998,7 @@
   "_src_reader": "f4e3da6b"
  },
  "light-0408": {
-  "translation_pl": "(książk.) wypatrywać, wyglądać (kogoś, czegoś)",
+  "translation_pl": "(podn.) wypatrywać, wyglądać (kogoś, czegoś)",
   "complements": [
    {
     "note_pl": "wypatrywać kogoś, czegoś: Sie blickte sehnsüchtig nach dem Boot aus."
@@ -3000,7 +3036,7 @@
   "_src_reader": "f4160457"
  },
  "light-0411": {
-  "translation_pl": "(książk.) obdarzać (czymś)",
+  "translation_pl": "(podn.) obdarzać (czymś)",
   "complements": [
    {
     "note_pl": "obdarzać czymś: Die Natur hat ihn mit großem Talent begabt."
@@ -3030,10 +3066,10 @@
   "_src_reader": "629f51e4"
  },
  "light-0414": {
-  "translation_pl": "stanąć dęba, gwałtownie się wyprostować; (książk.) buntować się, występować (przeciw czemuś)",
+  "translation_pl": "stanąć dęba, gwałtownie się wyprostować; (podn.) buntować się, występować (przeciw czemuś)",
   "complements": [
    {
-    "meaning_pl": "(książk.) buntować się, występować (przeciw czemuś)",
+    "meaning_pl": "(podn.) buntować się, występować (przeciw czemuś)",
     "note_pl": "buntować się przeciw czemuś: Er bäumte sich gegen das Urteil."
    }
   ],
@@ -3051,7 +3087,7 @@
   "_src_reader": "98045849"
  },
  "light-0416": {
-  "translation_pl": "(książk.) kroczyć, przechadzać się, iść (w określony sposób); iść w parze, wiązać się (z czymś)",
+  "translation_pl": "(podn.) kroczyć, przechadzać się, iść (w określony sposób); iść w parze, wiązać się (z czymś)",
   "complements": [
    {
     "meaning_pl": "iść w parze, wiązać się (z czymś)",
@@ -3142,11 +3178,11 @@
     "note_pl": "dowiadywać się z czegoś: Aus dem Brief ersehe ich, dass du kommst."
    }
   ],
-  "_src": "aba558b3",
-  "_src_reader": "aba558b3"
+  "_src": "fa0478d4",
+  "_src_reader": "fa0478d4"
  },
  "light-0423": {
-  "translation_pl": "(książk.) prosić (o coś), oficjalnie prosić, wzywać",
+  "translation_pl": "(podn.) prosić (o coś), oficjalnie prosić, wzywać (do zrobienia czegoś)",
   "complements": [
    {
     "note_pl": "prosić o coś: Wir ersuchen Sie um eine schnelle Antwort."
@@ -3198,7 +3234,7 @@
   "_src_reader": "09f9e776"
  },
  "light-0428": {
-  "translation_pl": "(książk.) brakować, nie starczać",
+  "translation_pl": "(podn.) brakować, nie starczać",
   "complements": [
    {
     "note_pl": "komuś brakuje czegoś: Es gebricht ihm an Geduld."
@@ -3246,7 +3282,7 @@
   "_src_reader": "a251c02a"
  },
  "light-0432": {
-  "translation_pl": "(książk.) czekać, oczekiwać",
+  "translation_pl": "(podn.) czekać, oczekiwać",
   "complements": [
    {
     "note_pl": "czekać na kogoś, na coś: Wir harrten auf seine Rückkehr."
@@ -3263,18 +3299,23 @@
     "note_pl": "oszczędnie gospodarować czymś: Wir müssen mit dem Wasser haushalten."
    }
   ],
-  "_src": "d0cab832",
-  "_src_reader": "d0cab832"
+  "_src": "0eeef3f1",
+  "_src_reader": "0eeef3f1"
  },
  "light-0434": {
   "translation_pl": "(pot.) zabierać się, brać się; (pot.) podrywać, przystawiać się",
   "complements": [
    {
-    "note_pl": "zabierać się do czegoś, przystawiać się do kogoś: Er machte sich an die Arbeit heran."
+    "note_pl": "zabierać się do czegoś: Er machte sich an die Arbeit heran.",
+    "meaning_pl": "(pot.) zabierać się, brać się"
+   },
+   {
+    "note_pl": "przystawiać się do kogoś: Er macht sich an jede neue Kollegin heran.",
+    "meaning_pl": "(pot.) podrywać, przystawiać się"
    }
   ],
-  "_src": "c225900c",
-  "_src_reader": "c225900c"
+  "_src": "460c704f",
+  "_src_reader": "460c704f"
  },
  "light-0435": {
   "translation_pl": "podchodzić, zbliżać się; stawać (przed kimś), pojawiać się; zwracać się (do kogoś); podchodzić (do sprawy), zabierać się",
@@ -3292,8 +3333,8 @@
     "meaning_pl": "podchodzić (do sprawy), zabierać się"
    }
   ],
-  "_src": "418d1b6a",
-  "_src_reader": "418d1b6a"
+  "_src": "8b680a9e",
+  "_src_reader": "8b680a9e"
  },
  "light-0436": {
   "translation_pl": "(pot.) rąbać, dziobać, stukać; (pot.) czepiać się, przyczepiać się",
@@ -3307,14 +3348,14 @@
   "_src_reader": "c9f6746a"
  },
  "light-0437": {
-  "translation_pl": "(książk.) odgrywać rolę, wchodzić w grę, wpływać; (sport.) zagrywać (piłkę do środka), podawać",
+  "translation_pl": "(podn.) odgrywać rolę, wchodzić w grę, wpływać; (sport.) zagrywać (piłkę do środka), podawać",
   "reflexive": {
    "translation_pl": "przebijać się (dzięki dobrej grze)"
   },
   "complements": [
    {
     "note_pl": "wpływać na coś: In die Entscheidung spielen viele Faktoren hinein.",
-    "meaning_pl": "(książk.) odgrywać rolę, wchodzić w grę, wpływać"
+    "meaning_pl": "(podn.) odgrywać rolę, wchodzić w grę, wpływać"
    }
   ],
   "_src": "2edc7cb0",
@@ -3349,11 +3390,11 @@
     "note_pl": "cierpieć na coś: Das Projekt krankt an zu wenig Geld."
    }
   ],
-  "_src": "6fabecd8",
-  "_src_reader": "6fabecd8"
+  "_src": "2ad3b537",
+  "_src_reader": "2ad3b537"
  },
  "light-0441": {
-  "translation_pl": "(książk.) łaknąć, usychać (z pragnienia)",
+  "translation_pl": "(podn.) łaknąć, usychać (z pragnienia)",
   "complements": [
    {
     "note_pl": "łaknąć czegoś: Die Wanderer lechzen nach Wasser."
@@ -3405,8 +3446,8 @@
     "note_pl": "walić w coś, trząść czymś: Jemand rammelt an der Tür."
    }
   ],
-  "_src": "136f19ed",
-  "_src_reader": "136f19ed"
+  "_src": "61e35d1f",
+  "_src_reader": "61e35d1f"
  },
  "light-0446": {
   "translation_pl": "wyrywać, rwać (len, chwasty, włosy z głowy); bić się, walczyć (wręcz)",
@@ -3449,11 +3490,11 @@
   "complements": [
    {
     "meaning_pl": "ocierać się, zawadzać, drapać się (o coś)",
-    "note_pl": "ocierać się o coś: Die Kuh schabt sich am Zaun."
+    "note_pl": "ocierać się, zawadzać o coś: Die Zweige schaben am Fenster."
    }
   ],
-  "_src": "847e4b30",
-  "_src_reader": "847e4b30"
+  "_src": "4a59d35f",
+  "_src_reader": "4a59d35f"
  },
  "light-0449": {
   "translation_pl": "(posp.) srać, wypróżniać się; (posp.) pierdzieć, puszczać bąki; (posp.) mieć w dupie (coś), olewać (coś)",
@@ -3463,8 +3504,8 @@
     "note_pl": "olewać coś: Ich scheiße auf seine Meinung."
    }
   ],
-  "_src": "a9ef3e15",
-  "_src_reader": "a9ef3e15"
+  "_src": "abebc331",
+  "_src_reader": "abebc331"
  },
  "light-0450": {
   "translation_pl": "wąchać, obwąchiwać, węszyć; wdychać (zapach); (pot.) próbować, zapoznawać się (na zajęciach próbnych)",
@@ -3508,7 +3549,7 @@
   "_src_reader": "0b696cdf"
  },
  "light-0454": {
-  "translation_pl": "(książk.) skłaniać się, ciążyć, mieć tendencję",
+  "translation_pl": "(podn.) skłaniać się, ciążyć, mieć tendencję",
   "complements": [
    {
     "note_pl": "skłaniać się ku czemuś: Er tendiert zu einer anderen Lösung."
@@ -3539,10 +3580,10 @@
   "_src_reader": "6954515c"
  },
  "light-0457": {
-  "translation_pl": "(wojsk., przestarz.) instruować (wartę przy zaciąganiu), zobowiązywać (do przestrzegania regulaminu); (pot.) zobowiązywać, zlecać; ogradzać (kratą)",
+  "translation_pl": "(wojsk., hist.) instruować (wartę przy zaciąganiu), zobowiązywać (do przestrzegania regulaminu); (pot.) zobowiązywać, zlecać; ogradzać (kratą)",
   "complements": [
    {
-    "meaning_pl": "(wojsk., przestarz.) instruować (wartę przy zaciąganiu), zobowiązywać (do przestrzegania regulaminu)",
+    "meaning_pl": "(wojsk., hist.) instruować (wartę przy zaciąganiu), zobowiązywać (do przestrzegania regulaminu)",
     "note_pl": "zobowiązywać do czegoś (wartę): Der Offizier vergattert die Soldaten zum Wachdienst."
    },
    {
@@ -3550,8 +3591,8 @@
     "note_pl": "zobowiązywać do czegoś: Die Mutter vergattert ihn zum Abwaschen."
    }
   ],
-  "_src": "8b70561e",
-  "_src_reader": "8b70561e"
+  "_src": "77dbe2f6",
+  "_src_reader": "77dbe2f6"
  },
  "light-0458": {
   "translation_pl": "napompowywać, napełniać (pompując)",
@@ -3564,20 +3605,20 @@
   "_src_reader": "9d6b9acc"
  },
  "light-0459": {
-  "translation_pl": "(książk.) uzbrajać, wyposażać (kogoś na trudną sytuację)",
+  "translation_pl": "(podn.) uzbrajać, wyposażać (kogoś na trudną sytuację)",
   "reflexive": {
-   "translation_pl": "(książk.) przygotowywać się, nastawiać się (na coś nieprzyjemnego); (książk.) uzbrajać się (w cierpliwość, odwagę)",
+   "translation_pl": "(podn.) przygotowywać się, nastawiać się (na coś nieprzyjemnego); (podn.) uzbrajać się (w cierpliwość, odwagę)",
    "complements": [
     {
-     "meaning_pl": "(książk.) przygotowywać się, nastawiać się (na coś nieprzyjemnego)",
+     "meaning_pl": "(podn.) przygotowywać się, nastawiać się (na coś nieprzyjemnego)",
      "note_pl": "przygotowywać się na coś: Wir wappnen uns für den Winter."
     },
     {
-     "meaning_pl": "(książk.) przygotowywać się, nastawiać się (na coś nieprzyjemnego)",
+     "meaning_pl": "(podn.) przygotowywać się, nastawiać się (na coś nieprzyjemnego)",
      "note_pl": "przygotować się na coś, zabezpieczyć się przed czymś: Sie wappnete sich gegen die Kritik."
     },
     {
-     "meaning_pl": "(książk.) uzbrajać się (w cierpliwość, odwagę)",
+     "meaning_pl": "(podn.) uzbrajać się (w cierpliwość, odwagę)",
      "note_pl": "uzbroić się w coś: Er wappnete sich mit Geduld."
     }
    ]
@@ -3614,7 +3655,7 @@
   "_src_reader": "0904ec90"
  },
  "light-0462": {
-  "translation_pl": "(książk.) wyprzedzać, przewyższać (kogoś w czymś)",
+  "translation_pl": "(podn.) wyprzedzać, przewyższać (kogoś w czymś)",
   "complements": [
    {
     "note_pl": "przewyższać w czymś: Sie tut es allen an Fleiß zuvor."
@@ -3688,5 +3729,25 @@
   ],
   "_src": "0f2a313c",
   "_src_reader": "0f2a313c"
+ },
+ "light-0467": {
+  "translation_pl": "przeklinanie; klątwa",
+  "_src": "1aaa1475",
+  "_src_reader": "1aaa1475"
+ },
+ "light-0468": {
+  "translation_pl": "Szwed",
+  "_src": "411e5a71",
+  "_src_reader": "411e5a71"
+ },
+ "light-0469": {
+  "translation_pl": "Szwedka",
+  "_src": "945f2c92",
+  "_src_reader": "945f2c92"
+ },
+ "light-0470": {
+  "translation_pl": "(med.) puszka mózgowa",
+  "_src": "dae535e8",
+  "_src_reader": "dae535e8"
  }
 }

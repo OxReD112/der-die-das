@@ -6,8 +6,8 @@
  },
  "light-0002": {
   "translation_tr": "doldurulmuş, şarj edilmiş; (konuş.) öfkeden kudurmuş",
-  "_src": "882f2c7a",
-  "_src_reader": "882f2c7a"
+  "_src": "4f044e90",
+  "_src_reader": "4f044e90"
  },
  "light-0003": {
   "translation_tr": "gömme, içine yerleştirilmiş",
@@ -40,14 +40,14 @@
   "_src_reader": "9a884740"
  },
  "light-0009": {
-  "translation_tr": "(konuş.) kapalı, kapanmış; kapalı (dükkân için); ilikli, fermuarı çekilmiş; (argo) zom, körkütük sarhoş",
-  "_src": "4c8cebdc",
-  "_src_reader": "4c8cebdc"
+  "translation_tr": "(konuş.) kapalı, kapanmış; kapalı (dükkân için); ilikli, fermuarı çekilmiş; (konuş.) zom, körkütük sarhoş",
+  "_src": "1382e111",
+  "_src_reader": "1382e111"
  },
  "light-0011": {
   "translation_tr": "(konuş.) önemli olan, yeter ki",
-  "_src": "a7e1d661",
-  "_src_reader": "a7e1d661"
+  "_src": "b09d2aa7",
+  "_src_reader": "b09d2aa7"
  },
  "light-0012": {
   "translation_tr": "-diği kadarıyla / -dığı kadarıyla; -diği sürece / -dığı sürece, eğer",
@@ -116,8 +116,8 @@
  },
  "light-0027": {
   "translation_tr": "(konuş.) havalı, süper; soğukkanlı, sakin",
-  "_src": "19997f19",
-  "_src_reader": "19997f19"
+  "_src": "24f545bf",
+  "_src_reader": "24f545bf"
  },
  "light-0028": {
   "translation_tr": "geri sayım",
@@ -161,13 +161,13 @@
  },
  "light-0036": {
   "translation_tr": "(konuş.) hay aksi!, kahretsin!",
-  "_src": "2f83a00a",
-  "_src_reader": "2f83a00a"
+  "_src": "ce95f3f8",
+  "_src_reader": "ce95f3f8"
  },
  "light-0037": {
   "translation_tr": "(konuş.) vay be!, vay canına!",
-  "_src": "70a5178b",
-  "_src_reader": "70a5178b"
+  "_src": "c978ef3d",
+  "_src_reader": "c978ef3d"
  },
  "light-0039": {
   "translation_tr": "en yakın",
@@ -186,13 +186,13 @@
  },
  "light-0043": {
   "translation_tr": "(konuş.) batmak, hafif hafif batmak",
-  "_src": "490f73a3",
-  "_src_reader": "490f73a3"
+  "_src": "a8132b09",
+  "_src_reader": "a8132b09"
  },
  "light-0044": {
   "translation_tr": "(konuş.) batmak, hafif hafif batmak",
-  "_src": "490f73a3",
-  "_src_reader": "490f73a3"
+  "_src": "a8132b09",
+  "_src_reader": "a8132b09"
  },
  "light-0045": {
   "translation_tr": "plastik poşet",
@@ -251,8 +251,8 @@
  },
  "light-0056": {
   "translation_tr": "(biy.) tür",
-  "_src": "ea21e879",
-  "_src_reader": "ea21e879"
+  "_src": "efe13837",
+  "_src_reader": "efe13837"
  },
  "light-0057": {
   "translation_tr": "anız; kirli sakal, sakal kılları",
@@ -306,8 +306,8 @@
  },
  "light-0067": {
   "translation_tr": "(konuş.) aptal, salak",
-  "_src": "c887338b",
-  "_src_reader": "c887338b"
+  "_src": "f492e45d",
+  "_src_reader": "f492e45d"
  },
  "light-0068": {
   "translation_tr": "kötü hasat",
@@ -501,8 +501,8 @@
  },
  "light-0108": {
   "translation_tr": "(konuş.) inek, bilgisayar kurdu",
-  "_src": "174ebb88",
-  "_src_reader": "174ebb88"
+  "_src": "e977418e",
+  "_src_reader": "e977418e"
  },
  "light-0109": {
   "translation_tr": "özel görev ekibi, çalışma grubu",
@@ -526,8 +526,8 @@
  },
  "light-0114": {
   "translation_tr": "(konuş.) mikrofon",
-  "_src": "32c4952a",
-  "_src_reader": "32c4952a"
+  "_src": "d37cc1fc",
+  "_src_reader": "d37cc1fc"
  },
  "light-0115": {
   "translation_tr": "mobil, tavana asılan süs",
@@ -588,19 +588,28 @@
   "translation_tr": "mesafe, uzaklık, ara; aralık, zaman aralığı; mesafeli olma, çekingenlik",
   "complements": [
    {
-    "note_tr": "birine / bir şeye olan mesafe: Abstand zum Vordermann; zaman aralığı: der zeitliche Abstand zum letzten Treffen; mesafeli olma: Abstand zu den Kollegen halten"
-   },
-   {
-    "note_tr": "bir şeyden uzaklık: Abstand von der Straße; zaman aralığı: im Abstand von zwei Jahren",
+    "note_tr": "birine / bir şeye olan mesafe: Abstand zum Vordermann",
     "meaning_tr": "mesafe, uzaklık, ara"
    },
    {
-    "note_tr": "bir şeyden uzaklık: Abstand von der Straße; zaman aralığı: im Abstand von zwei Jahren",
+    "note_tr": "bir şeyden uzaklık: Abstand von der Straße",
+    "meaning_tr": "mesafe, uzaklık, ara"
+   },
+   {
+    "note_tr": "bir şeye kadar / bir şeyden bu yana geçen süre: der zeitliche Abstand zum letzten Treffen",
     "meaning_tr": "aralık, zaman aralığı"
+   },
+   {
+    "note_tr": "belli bir süre arayla: im Abstand von zwei Jahren — iki yıl arayla",
+    "meaning_tr": "aralık, zaman aralığı"
+   },
+   {
+    "note_tr": "birine karşı mesafeli olma: Abstand zu den Kollegen halten",
+    "meaning_tr": "mesafeli olma, çekingenlik"
    }
   ],
-  "_src": "6e9e9677",
-  "_src_reader": "6e9e9677"
+  "_src": "0e2ae798",
+  "_src_reader": "0e2ae798"
  },
  "light-0126": {
   "translation_tr": "saldırı, taarruz, ileri harekât; (spor) atak, hücum; yüklenme, sert eleştiri",
@@ -643,26 +652,26 @@
     "meaning_tr": "kovalama, takip"
    },
    {
-    "note_tr": "birini avlama: die Jagd auf Hasen; birinin peşine düşme: die Jagd auf den Täter",
+    "note_tr": "birini avlama: die Jagd auf Hasen",
     "meaning_tr": "av, avcılık"
    },
    {
-    "note_tr": "birini avlama: die Jagd auf Hasen; birinin peşine düşme: die Jagd auf den Täter",
+    "note_tr": "birinin peşine düşme: die Jagd auf den Täter",
     "meaning_tr": "kovalama, takip"
    }
   ],
-  "_src": "8e0c8711",
-  "_src_reader": "8e0c8711"
+  "_src": "13b70490",
+  "_src_reader": "13b70490"
  },
  "light-0130": {
   "translation_tr": "şikâyet, yakınma; dava, mahkeme davası; ağıt, sızlanma",
   "complements": [
    {
-    "note_tr": "biri / bir şey hakkında şikâyet: Klagen über den Service; bir şey için ağıt: die Klage über den Verlust",
+    "note_tr": "biri / bir şey hakkında şikâyet: Klagen über den Service",
     "meaning_tr": "şikâyet, yakınma"
    },
    {
-    "note_tr": "biri / bir şey hakkında şikâyet: Klagen über den Service; bir şey için ağıt: die Klage über den Verlust",
+    "note_tr": "bir şey için ağıt: die Klage über den Verlust",
     "meaning_tr": "ağıt, sızlanma"
    },
    {
@@ -670,8 +679,8 @@
     "meaning_tr": "dava, mahkeme davası"
    }
   ],
-  "_src": "3a0e10c6",
-  "_src_reader": "3a0e10c6"
+  "_src": "c8e090e5",
+  "_src_reader": "c8e090e5"
  },
  "light-0131": {
   "translation_tr": "sempati, yakınlık; anlayış, onay",
@@ -717,16 +726,16 @@
   "translation_tr": "bağırma, sesleniş, çağırma; ün, şöhret; çağrı, talep; bir göreve davet",
   "complements": [
    {
-    "note_tr": "bir şey için bağırma, çağırma: der Ruf nach Hilfe; bir şey için çağrı, talep: der Ruf nach Reformen",
+    "note_tr": "bir şey için bağırma, çağırma: der Ruf nach Hilfe",
     "meaning_tr": "bağırma, sesleniş, çağırma"
    },
    {
-    "note_tr": "bir şey için bağırma, çağırma: der Ruf nach Hilfe; bir şey için çağrı, talep: der Ruf nach Reformen",
+    "note_tr": "bir şey için çağrı, bir şeyin talebi: der Ruf nach Reformen",
     "meaning_tr": "çağrı, talep"
    }
   ],
-  "_src": "4848b1bf",
-  "_src_reader": "4848b1bf"
+  "_src": "cec7f3ff",
+  "_src_reader": "cec7f3ff"
  },
  "light-0136": {
   "translation_tr": "vazgeçme, uzaklaşma, yüz çevirme",
@@ -802,7 +811,7 @@
   "_src_reader": "358a0a29"
  },
  "light-0143": {
-  "translation_tr": "güvenilirlik, güvenilecek biri olma",
+  "translation_tr": "güvenilirlik, (birine) güvenebilme",
   "complements": [
    {
     "note_tr": "birine güvenilebilme: Auf ihn ist Verlass."
@@ -873,9 +882,9 @@
     "meaning_tr": "tiksinti, iğrenme"
    }
   ],
-  "translation_tr": "tiksinti, iğrenme; itici kişi, iğrenç biri",
-  "_src": "59748c76",
-  "_src_reader": "59748c76"
+  "translation_tr": "tiksinti, iğrenme; (konuş.) itici kişi, iğrenç biri",
+  "_src": "c8685f5c",
+  "_src_reader": "c8685f5c"
  },
  "light-0151": {
   "complements": [
@@ -959,9 +968,9 @@
   "_src_reader": "89f9c69c"
  },
  "light-0161": {
-  "translation_tr": "güneş yanığı; (yaz.) yakıcı güneş, kavurucu sıcak",
-  "_src": "81e5f2b8",
-  "_src_reader": "81e5f2b8"
+  "translation_tr": "güneş yanığı; (edebî) yakıcı güneş, kavurucu sıcak",
+  "_src": "d189d8af",
+  "_src_reader": "d189d8af"
  },
  "light-0162": {
   "translation_tr": "sevimli, alımlı; hoş, yumuşak; yarı tatlı (şarap için)",
@@ -1010,8 +1019,8 @@
  },
  "light-0171": {
   "translation_tr": "kireçlenmek; kireç tutmak; (konuş.) bunamak",
-  "_src": "9e2fa873",
-  "_src_reader": "9e2fa873"
+  "_src": "80583a79",
+  "_src_reader": "80583a79"
  },
  "light-0172": {
   "translation_tr": "haç biçimli profil",
@@ -1025,13 +1034,13 @@
  },
  "light-0174": {
   "translation_tr": "(bot.) ayrı eşeyli, diklin",
-  "_src": "472d5c56",
-  "_src_reader": "472d5c56"
+  "_src": "0f1305e3",
+  "_src_reader": "0f1305e3"
  },
  "light-0175": {
   "translation_tr": "(spor) saha orta çizgisi; yolun orta çizgisi",
-  "_src": "0d7f2059",
-  "_src_reader": "0d7f2059"
+  "_src": "8deb7154",
+  "_src_reader": "8deb7154"
  },
  "light-0176": {
   "translation_tr": "yoğrulabilir, şekil verilebilir",
@@ -1045,13 +1054,13 @@
  },
  "light-0178": {
   "translation_tr": "(tekn.) markalama pergeli",
-  "_src": "ba3777c2",
-  "_src_reader": "ba3777c2"
+  "_src": "88ab5c2e",
+  "_src_reader": "88ab5c2e"
  },
  "light-0179": {
   "translation_tr": "(mat.) çeyrekler arası açıklık",
-  "_src": "9366e135",
-  "_src_reader": "9366e135"
+  "_src": "c152f462",
+  "_src_reader": "c152f462"
  },
  "light-0180": {
   "translation_tr": "kendine güven kazanma, kendini teyit etme",
@@ -1065,13 +1074,13 @@
  },
  "light-0182": {
   "translation_tr": "(denizcilik) gemi dengeleme jiroskobu",
-  "_src": "9f7c5393",
-  "_src_reader": "9f7c5393"
+  "_src": "c983e0fb",
+  "_src_reader": "c983e0fb"
  },
  "light-0183": {
   "translation_tr": "hareket bozulması, hareketin engellenmesi; (tıp) hareket bozukluğu",
-  "_src": "ebf795ea",
-  "_src_reader": "ebf795ea"
+  "_src": "9d205d2b",
+  "_src_reader": "9d205d2b"
  },
  "light-0184": {
   "translation_tr": "fiziksel kondisyonla ilgili",
@@ -1080,8 +1089,8 @@
  },
  "light-0185": {
   "translation_tr": "(bot.) gazal boynuzu",
-  "_src": "67a50afb",
-  "_src_reader": "67a50afb"
+  "_src": "5ca4b47c",
+  "_src_reader": "5ca4b47c"
  },
  "light-0186": {
   "translation_tr": "fırtına esintisi, fırtına soluğu",
@@ -1115,8 +1124,8 @@
  },
  "light-0192": {
   "translation_tr": "(dil.) cümle uzunluğu dağılımı",
-  "_src": "ac0531b2",
-  "_src_reader": "ac0531b2"
+  "_src": "ca479bf5",
+  "_src_reader": "ca479bf5"
  },
  "light-0193": {
   "translation_tr": "disiplin yetkisi",
@@ -1130,8 +1139,8 @@
  },
  "light-0195": {
   "translation_tr": "(fizyoloji) interoseptör",
-  "_src": "7316d66f",
-  "_src_reader": "7316d66f"
+  "_src": "fdba2e8d",
+  "_src_reader": "fdba2e8d"
  },
  "light-0196": {
   "translation_tr": "telsiz mesajı, radyogram; röntgen filmi",
@@ -1170,8 +1179,8 @@
  },
  "light-0203": {
   "translation_tr": "(fiz.) ferrielektrik",
-  "_src": "b95c0640",
-  "_src_reader": "b95c0640"
+  "_src": "5fbe8e06",
+  "_src_reader": "5fbe8e06"
  },
  "light-0204": {
   "translation_tr": "ısıtma santrali, bölgesel ısıtma tesisi",
@@ -1180,8 +1189,8 @@
  },
  "light-0205": {
   "translation_tr": "(elektrik) toprak kaçağı",
-  "_src": "6ca59613",
-  "_src_reader": "6ca59613"
+  "_src": "95fd7704",
+  "_src_reader": "95fd7704"
  },
  "light-0206": {
   "translation_tr": "nem alma cihazı",
@@ -1195,18 +1204,18 @@
  },
  "light-0208": {
   "translation_tr": "(tekn.) nokta zımbasıyla işaretlemek; (avcılık) tane yemle cezbetmek",
-  "_src": "04ec622c",
-  "_src_reader": "04ec622c"
+  "_src": "bdaf704f",
+  "_src_reader": "bdaf704f"
  },
  "light-0209": {
   "translation_tr": "(tıp) meteoropati, hava değişimine duyarlılık",
-  "_src": "e65c768d",
-  "_src_reader": "e65c768d"
+  "_src": "0dff0540",
+  "_src_reader": "0dff0540"
  },
  "light-0210": {
   "translation_tr": "(bot.) ada soğanı",
-  "_src": "be53596f",
-  "_src_reader": "be53596f"
+  "_src": "f63c80fe",
+  "_src_reader": "f63c80fe"
  },
  "light-0212": {
   "translation_tr": "ahşap korkuluk, ahşap tırabzan",
@@ -1225,8 +1234,8 @@
  },
  "light-0215": {
   "translation_tr": "(denizcilik) tarifesiz sefer; tarifesiz deniz taşımacılığı",
-  "_src": "82aa1557",
-  "_src_reader": "82aa1557"
+  "_src": "ee725ccf",
+  "_src_reader": "ee725ccf"
  },
  "light-0216": {
   "translation_tr": "yem katkı maddesi",
@@ -1255,8 +1264,8 @@
  },
  "light-0222": {
   "translation_tr": "(huk.) kuruluşun düşünsel yöneliminin özel korunması",
-  "_src": "f9400d25",
-  "_src_reader": "f9400d25"
+  "_src": "d8c49e50",
+  "_src_reader": "d8c49e50"
  },
  "light-0223": {
   "translation_tr": "kur riskinden korunma",
@@ -1280,8 +1289,8 @@
  },
  "light-0227": {
   "translation_tr": "(tekn.) kaba eğe",
-  "_src": "1a0b8f25",
-  "_src_reader": "1a0b8f25"
+  "_src": "2d0ff469",
+  "_src_reader": "2d0ff469"
  },
  "light-0228": {
   "translation_tr": "elektromanyetik şalter; marş otomatiği",
@@ -1305,18 +1314,18 @@
  },
  "light-0232": {
   "translation_tr": "(tıp) kusturucu ilaç",
-  "_src": "bac0e426",
-  "_src_reader": "bac0e426"
+  "_src": "3c0e4315",
+  "_src_reader": "3c0e4315"
  },
  "light-0233": {
   "translation_tr": "(tıp) kusturucu ilaç",
-  "_src": "bac0e426",
-  "_src_reader": "bac0e426"
+  "_src": "3c0e4315",
+  "_src_reader": "3c0e4315"
  },
  "light-0234": {
   "translation_tr": "(tıp) kusturucu ilaç",
-  "_src": "8d5eb200",
-  "_src_reader": "8d5eb200"
+  "_src": "3c0e4315",
+  "_src_reader": "3c0e4315"
  },
  "light-0235": {
   "translation_tr": "arka lamba",
@@ -1330,8 +1339,8 @@
  },
  "light-0237": {
   "translation_tr": "(tar.) patronaj; himaye, hamilik; (din) patronaj hakkı",
-  "_src": "c32d3c16",
-  "_src_reader": "c32d3c16"
+  "_src": "7aa1399e",
+  "_src_reader": "7aa1399e"
  },
  "light-0238": {
   "translation_tr": "yol kenarı haçı",
@@ -1340,8 +1349,8 @@
  },
  "light-0239": {
   "translation_tr": "briç, kâğıt oyunu; (müz.) köprü, şarkıda geçiş bölümü",
-  "_src": "6e579efe",
-  "_src_reader": "6e579efe"
+  "_src": "f74f0703",
+  "_src_reader": "f74f0703"
  },
  "light-0241": {
   "translation_tr": "ata binmek, eyere oturmak; kanmak, oltaya gelmek",
@@ -1359,9 +1368,9 @@
   "_src_reader": "f425c206"
  },
  "light-0244": {
-  "translation_tr": "(esk.) burma bıyık ve sivri keçi sakalı",
-  "_src": "7ffd8ec3",
-  "_src_reader": "7ffd8ec3"
+  "translation_tr": "burma bıyık ve sivri keçi sakalı",
+  "_src": "78ff3963",
+  "_src_reader": "78ff3963"
  },
  "light-0245": {
   "translation_tr": "puantiyeli, benekli; noktalı",
@@ -1454,39 +1463,39 @@
   "_src_reader": "05fa3617"
  },
  "light-0263": {
-  "translation_tr": "eşit olmak, denk olmak; benzemek, andırmak; (esk.) düzlemek, ayarını kontrol etmek",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_tr": "eşit olmak, denk olmak; benzemek, andırmak",
+  "_src": "abd70a10",
+  "_src_reader": "abd70a10"
  },
  "light-0264": {
   "translation_tr": "kopulasyon, çiftleşme; (bot.) aşılama; (esk.) nikâh, evlenme töreni",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "_src": "ae7ead41",
+  "_src_reader": "ae7ead41"
  },
  "light-0265": {
   "translation_tr": "çiftleşmek, cinsel ilişkiye girmek; (bot.) aşılamak; (esk.) nikâh kıymak",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "_src": "e438949a",
+  "_src_reader": "e438949a"
  },
  "light-0266": {
   "translation_tr": "dikkat; ilgi odağı; (esk.) hedef, hedef tahtası",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "_src": "5803764c",
+  "_src_reader": "5803764c"
  },
  "light-0267": {
-  "translation_tr": "isteksizce karar vermek, tenezzül etmek; (esk.) yetinmek; (esk.) uydurmak, uyarlamak; (esk.) zorlamak, mecbur etmek",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_tr": "isteksizce karar vermek, tenezzül etmek; (esk.) uyum sağlamak, boyun eğmek",
+  "_src": "195524d1",
+  "_src_reader": "195524d1"
  },
  "light-0268": {
   "translation_tr": "(esk.) akla gelmek; (esk.) onaylamak, katılmak",
-  "_src": "fafed2a9",
-  "_src_reader": "fafed2a9"
+  "_src": "cec9e7c0",
+  "_src_reader": "cec9e7c0"
  },
  "light-0269": {
   "translation_tr": "yerden yere vurmak, karalamak, iftira atmak; (esk.) sapkın ilan etmek",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "_src": "a17ae205",
+  "_src_reader": "a17ae205"
  },
  "light-0270": {
   "translation_tr": "elde etmeye çalışmak, peşinde koşmak, yaranmaya çalışmak; (esk.) kur yapmak, gönlünü çelmeye çalışmak; (esk.) sevişmek, cilveleşmek",
@@ -1504,53 +1513,53 @@
     "meaning_tr": "(esk.) sevişmek, cilveleşmek"
    }
   ],
-  "_src": "957cb348",
-  "_src_reader": "957cb348"
+  "_src": "c72d1b33",
+  "_src_reader": "c72d1b33"
  },
  "light-0271": {
-  "translation_tr": "kınamak, reddetmek; (esk.) ceza tehdidiyle yasaklamak",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_tr": "(esk.) kınamak, reddetmek",
+  "_src": "79b64eb7",
+  "_src_reader": "79b64eb7"
  },
  "light-0272": {
   "translation_tr": "ekonomi, ekonomik yapı; iktisat, ekonomi bilimi; tutumluluk, idarelilik; (Avusturya, esk.) çiftlik, malikâne",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "_src": "0fa455e7",
+  "_src_reader": "0fa455e7"
  },
  "light-0273": {
-  "translation_tr": "(şaka yollu) araştırıp öğrenmek, açıklığa kavuşturmak; (İsviçre, ask.) arazi keşfi yapmak; (esk.) tasdik etmek, gerçekliğini kabul etmek",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_tr": "(şaka yollu) araştırıp öğrenmek, açıklığa kavuşturmak; (İsviçre, ask.) arazi keşfi yapmak; tasdik etmek, gerçekliğini kabul etmek",
+  "_src": "1c060428",
+  "_src_reader": "1c060428"
  },
  "light-0274": {
   "translation_tr": "bir işin bedelini ödemek, ücret ödemek; ödüllendirmek, hakkını vermek; (bankacılık) senedi, çeki ödemek",
-  "_src": "fee31406",
-  "_src_reader": "fee31406"
+  "_src": "f4a04713",
+  "_src_reader": "f4a04713"
  },
  "light-0275": {
-  "translation_tr": "zamanı boşa harcamak; (esk.) yok pahasına satmak",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_tr": "(konuş., olumsuz) zamanı boşa harcamak",
+  "_src": "8a539743",
+  "_src_reader": "8a539743"
  },
  "light-0276": {
-  "translation_tr": "(konuş.) çalışmak, işlemek; (esk.) yağ lambasıyla aydınlatmak",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "translation_tr": "(konuş.) çalışmak, işlemek",
+  "_src": "9b86accc",
+  "_src_reader": "9b86accc"
  },
  "light-0277": {
   "translation_tr": "seslendirmek, sesle kaydetmek; birine dil dökmek, birini ikna etmeye çalışmak; (esk.) itiraz etmek; (esk.) uğramak, ziyaret etmek",
-  "_src": "eae08e7b",
-  "_src_reader": "eae08e7b"
+  "_src": "7f8c5faf",
+  "_src_reader": "7f8c5faf"
  },
  "light-0278": {
   "translation_tr": "göz kamaştırırcasına, parlak bir şekilde, ışıl ışıl",
-  "_src": "811c9dc5",
-  "_src_reader": "811c9dc5"
+  "_src": "38d4db50",
+  "_src_reader": "38d4db50"
  },
  "light-0279": {
   "translation_tr": "berrak, güneşli; parlayan, ışıl ışıl; (fiz.) ışınım yayan, radyoaktif",
-  "_src": "9b5c5462",
-  "_src_reader": "9b5c5462"
+  "_src": "99377988",
+  "_src_reader": "99377988"
  },
  "light-0280": {
   "translation_tr": "katılan, işin içinde olan; payı olan; ilgili, çıkarı olan",
@@ -1569,8 +1578,8 @@
  },
  "light-0281": {
   "translation_tr": "(Avusturya) eski, önceki",
-  "_src": "0010bf03",
-  "_src_reader": "0010bf03"
+  "_src": "fe94c12a",
+  "_src_reader": "fe94c12a"
  },
  "light-0282": {
   "translation_tr": "tanınmış, otorite sahibi; belirtilmiş, gösterilmiş; sınır dışı edilmiş",
@@ -1584,13 +1593,13 @@
  },
  "light-0284": {
   "translation_tr": "(yöresel) o (kadın), onlar, onu (kadın), onları",
-  "_src": "28357316",
-  "_src_reader": "28357316"
+  "_src": "1c7a6397",
+  "_src_reader": "1c7a6397"
  },
  "light-0285": {
   "translation_tr": "(yöresel) ona, onu (erkek)",
-  "_src": "0bdd1f6d",
-  "_src_reader": "0bdd1f6d"
+  "_src": "a56e1282",
+  "_src_reader": "a56e1282"
  },
  "light-0286": {
   "complements": [
@@ -1772,15 +1781,15 @@
   "complements": [
    {
     "meaning_tr": "(zor bir konuya) yaklaşım, konunun içine girme",
-    "note_tr": "bir şeye binme, bir şeye giriş: der Einstieg in den Bus; bir konuya yaklaşım: der Einstieg in diese Problematik; başlangıç, adım atma: der Einstieg ins Berufsleben, der Einstieg in den Markt"
+    "note_tr": "bir şeye yaklaşım (bir konuya): der Einstieg in diese Problematik"
    },
    {
     "meaning_tr": "başlangıç, (bir şeye) adım atma",
-    "note_tr": "bir şeye binme, bir şeye giriş: der Einstieg in den Bus; bir konuya yaklaşım: der Einstieg in diese Problematik; başlangıç, adım atma: der Einstieg ins Berufsleben, der Einstieg in den Markt"
+    "note_tr": "bir şeyin başlangıcı, bir şeye adım atma: der Einstieg in die Selbstständigkeit"
    }
   ],
-  "_src": "838badb1",
-  "_src_reader": "838badb1"
+  "_src": "935e8351",
+  "_src_reader": "935e8351"
  },
  "light-0306": {
   "translation_tr": "boya vermek, rengini bulaştırmak; etkilemek, bulaşmak",
@@ -1843,15 +1852,15 @@
   "complements": [
    {
     "meaning_tr": "sırayla değişmek, birbirini izlemek",
-    "note_tr": "bir şeyle sırayla değişmek: Regen wechselt sich mit Sonnenschein ab."
+    "note_tr": "bir şeyle sırayla değişmek: Am Hang wechselt Wald mit Wiesen ab."
    },
    {
     "meaning_tr": "nöbetleşmek, (bir işte) birbirinin yerine geçmek",
-    "note_tr": "biriyle nöbetleşmek: Ich wechsle mich beim Fahren mit meinem Bruder ab."
+    "note_tr": "biriyle nöbetleşmek: Er wechselt beim Fahren mit seiner Schwester ab."
    }
   ],
-  "_src": "e01fa747",
-  "_src_reader": "e01fa747"
+  "_src": "43adce9c",
+  "_src_reader": "43adce9c"
  },
  "light-0310": {
   "translation_tr": "yönelik olmak, amaçlamak, hedeflemek",
@@ -1901,7 +1910,7 @@
   "_src_reader": "4ee40b82"
  },
  "light-0314": {
-  "translation_tr": "ortaya çıkmak, belirmek, yükselmek, moda olmak; (masrafları) ödemek, karşılamak; sorumlu olmak, sorumluluğu üstlenmek; baş etmek, boy ölçüşmek; (biriyle) aynı düzeyde olmak, denk olmak; kalkmak, ayağa kalkmak; (yaz.) iyileşmek, sağlığına kavuşmak; (yöresel) anlaşılmak, açığa çıkmak; yere inmek; arayı kapatmak, baskıyı artırmak (spor); ufukta görünmek (gemi için)",
+  "translation_tr": "ortaya çıkmak, belirmek, yükselmek, moda olmak; (masrafları) ödemek, karşılamak; sorumlu olmak, sorumluluğu üstlenmek; baş etmek, boy ölçüşmek; (biriyle) aynı düzeyde olmak, denk olmak; ayağa kalkmak, (düştükten sonra) doğrulmak; (edebî) iyileşmek, sağlığına kavuşmak; (yöresel) anlaşılmak, açığa çıkmak; yere inmek; arayı kapatmak, baskıyı artırmak (spor); ufukta görünmek (gemi için)",
   "complements": [
    {
     "meaning_tr": "(masrafları) ödemek, karşılamak",
@@ -1935,10 +1944,10 @@
   "_src_reader": "0a7ad5bb"
  },
  "light-0316": {
-  "translation_tr": "(yaz.) ikram etmek, ağırlamak; sunmak, ortaya koymak, gösterecek bir şeyi olmak; (esk.) hizmet etmek, (misafirlere) bakmak; (esk.) nezaket ziyaretinde bulunmak",
+  "translation_tr": "(edebî) ikram etmek, ağırlamak; sunmak, ortaya koymak, gösterecek bir şeyi olmak; (esk.) hizmet etmek, (misafirlere) bakmak; (esk.) nezaket ziyaretinde bulunmak",
   "complements": [
    {
-    "meaning_tr": "(yaz.) ikram etmek, ağırlamak",
+    "meaning_tr": "(edebî) ikram etmek, ağırlamak",
     "note_tr": "birine bir şey ikram etmek: Die Gastgeberin wartet den Gästen mit einem Kuchen auf."
    },
    {
@@ -1946,8 +1955,8 @@
     "note_tr": "bir şey sunmak: Der Verein wartet mit einer Überraschung auf."
    }
   ],
-  "_src": "3a167917",
-  "_src_reader": "3a167917"
+  "_src": "c74d6374",
+  "_src_reader": "c74d6374"
  },
  "light-0317": {
   "translation_tr": "hacmini büyütmek, germek; (sınırları) genişletmek; yaymak; uzatmak, sürüncemede bırakmak (zaman olarak)",
@@ -1970,10 +1979,10 @@
   "_src_reader": "05eb0d85"
  },
  "light-0318": {
-  "translation_tr": "(yaz.) terfi etmek, görevde yükselmek; olmak, sivrilmek; (esk.) ilerlemek, ileri atılmak",
+  "translation_tr": "(edebî) terfi etmek, görevde yükselmek; olmak, sivrilmek; (esk.) ilerlemek, ileri atılmak",
   "complements": [
    {
-    "meaning_tr": "(yaz.) terfi etmek, görevde yükselmek",
+    "meaning_tr": "(edebî) terfi etmek, görevde yükselmek",
     "note_tr": "bir göreve terfi etmek: Sie avancierte zur Abteilungsleiterin."
    },
    {
@@ -1981,8 +1990,8 @@
     "note_tr": "bir şey olmak, bir şey hâline gelmek: Der Film avancierte zum Kassenschlager."
    }
   ],
-  "_src": "a4c9e139",
-  "_src_reader": "a4c9e139"
+  "_src": "bf706b6a",
+  "_src_reader": "bf706b6a"
  },
  "light-0319": {
   "translation_tr": "olanak sağlamak, yetkin kılmak",
@@ -2063,7 +2072,7 @@
   "_src_reader": "42a5fe88"
  },
  "light-0326": {
-  "translation_tr": "(yavru) çıkarmak, kuluçkaya yatmak; (yaz.) çökmek, kavurmak (sıcak için); düşünüp durmak, kafa yormak, üzerinde uğraşmak; (kötülük) planlamak, kafasında kurmak; (fiz.) (nükleer yakıt) üretmek",
+  "translation_tr": "(yavru) çıkarmak, kuluçkaya yatmak; (edebî) çökmek, kavurmak (sıcak için); düşünüp durmak, kafa yormak, üzerinde uğraşmak; (kötülük) planlamak, kafasında kurmak; (fiz.) (nükleer yakıt) üretmek",
   "complements": [
    {
     "meaning_tr": "düşünüp durmak, kafa yormak, üzerinde uğraşmak",
@@ -2074,7 +2083,7 @@
   "_src_reader": "fc256dc1"
  },
  "light-0327": {
-  "translation_tr": "(yaz.) susamak, su içmek istemek; (yaz.) can atmak, şiddetle arzulamak",
+  "translation_tr": "(edebî) susamak, su içmek istemek; (edebî) can atmak, şiddetle arzulamak",
   "complements": [
    {
     "note_tr": "bir şeye susamak, bir şeye can atmak: Das Volk dürstet nach Freiheit."
@@ -2241,9 +2250,9 @@
   "_src_reader": "af10d3c4"
  },
  "light-0339": {
-  "translation_tr": "(yaz.) üzmek, kederlendirmek",
+  "translation_tr": "(edebî) üzmek, kederlendirmek",
   "reflexive": {
-   "translation_tr": "(yaz.) kederlenmek, kahrolmak, dövünmek",
+   "translation_tr": "(edebî) kederlenmek, kahrolmak, dövünmek",
    "complements": [
     {
      "note_tr": "bir şey için kederlenmek: Sie grämt sich über den Tod ihres Hundes."
@@ -2254,7 +2263,7 @@
   "_src_reader": "180f1a83"
  },
  "light-0340": {
-  "translation_tr": "yaklaşmak, yanına gelmek; gelip çatmak, yaklaşmak (zaman için); uzanıp ulaşmak, erişmek, (mec.) denk olmak; ele geçirmek, erişim sağlamak, bulup buluşturmak; sınırına dayanmak, varmak",
+  "translation_tr": "yaklaşmak, yanına gelmek; gelip çatmak (zaman için); uzanıp ulaşmak, erişmek, (mec.) denk olmak; ele geçirmek, erişim sağlamak, bulup buluşturmak; sınırına dayanmak, varmak",
   "complements": [
    {
     "meaning_tr": "uzanıp ulaşmak, erişmek, (mec.) denk olmak",
@@ -2285,15 +2294,20 @@
  "light-0342": {
   "translation_tr": "(konuş.) etkileyici görünmek, göz doldurmak; (konuş.) abartmak, göklere çıkarmak",
   "reflexive": {
-   "translation_tr": "(konuş.) (bir işe) girişmek, koyulmak, (yemeğe) saldırmak; (konuş.) üzerine çullanmak, saldırmak",
+   "translation_tr": "(konuş.) (bir işe) girişmek, koyulmak, (yemeğe) saldırmak; (konuş.) (birine) saldırmak, (birinin) üzerine çullanmak",
    "complements": [
     {
-     "note_tr": "bir şeye / birine saldırmak: Er machte sich gleich über die Pizza her."
+     "note_tr": "(bir işe) girişmek, (yemeğe) saldırmak: Er machte sich gleich über die Pizza her.",
+     "meaning_tr": "(konuş.) (bir işe) girişmek, koyulmak, (yemeğe) saldırmak"
+    },
+    {
+     "note_tr": "birine saldırmak: Die Jungen machten sich über den Kleinen her.",
+     "meaning_tr": "(konuş.) (birine) saldırmak, (birinin) üzerine çullanmak"
     }
    ]
   },
-  "_src": "6300bff4",
-  "_src_reader": "6300bff4"
+  "_src": "7432f2af",
+  "_src_reader": "7432f2af"
  },
  "light-0343": {
   "translation_tr": "kaynaklanmak, ileri gelmek, bir şeyle açıklanmak",
@@ -2328,8 +2342,8 @@
     "note_tr": "birinin üzerine salmak: Er hetzte den Hund auf den Einbrecher."
    }
   ],
-  "_src": "78b03763",
-  "_src_reader": "78b03763"
+  "_src": "539d627a",
+  "_src_reader": "539d627a"
  },
  "light-0346": {
   "translation_tr": "(dışarı) çıkmak; gönderilmek, (dışarıya) dağıtılmak; dışarıya açılmak (çıkış için); uzanmak, gitmek (yol için); (bir yere) bakmak, (bir yöne) açılmak (pencere, oda için); sınırları aşmak, geçmek",
@@ -2396,7 +2410,7 @@
   "_src_reader": "d04f9640"
  },
  "light-0351": {
-  "translation_tr": "(yaz.) korelasyon içinde olmak, karşılıklı ilişkili olmak; (yaz.) ilişkilendirmek, korelasyon kurmak",
+  "translation_tr": "(edebî) korelasyon içinde olmak, karşılıklı ilişkili olmak; (edebî) ilişkilendirmek, korelasyon kurmak",
   "complements": [
    {
     "note_tr": "bir şeyle korelasyon içinde olmak: Der Preis korreliert mit der Nachfrage."
@@ -2406,7 +2420,7 @@
   "_src_reader": "e7196aad"
  },
  "light-0352": {
-  "translation_tr": "(yaz.) seçmek, belirlemek (bir onur, bir unvan için)",
+  "translation_tr": "(edebî) seçmek, belirlemek (bir onur, bir unvan için)",
   "complements": [
    {
     "note_tr": "bir şey olarak seçmek: Die Jury kürte den Film zum besten Werk des Festivals."
@@ -2462,18 +2476,18 @@
     "note_tr": "biri hakkında kötü konuşmak: Die Nachbarn lästern über den neuen Mieter."
    }
   ],
-  "_src": "f179b14b",
-  "_src_reader": "f179b14b"
+  "_src": "6e2048e4",
+  "_src_reader": "6e2048e4"
  },
  "light-0357": {
-  "translation_tr": "(bir şeye) çağırmak, ısrarla teşvik etmek; (bir yükümlülüğü) hatırlatmak, (borcun) ödenmesini istemek; (yaz.) (bir şeyi) anımsatmak",
+  "translation_tr": "(bir şeye) çağırmak, ısrarla teşvik etmek; (bir yükümlülüğü) hatırlatmak, (borcun) ödenmesini istemek; (edebî) (bir şeyi) anımsatmak",
   "complements": [
    {
     "meaning_tr": "(bir yükümlülüğü) hatırlatmak, (borcun) ödenmesini istemek",
     "note_tr": "birine bir şeyi (bir yükümlülüğü) hatırlatmak: Sie mahnt ihn an seine Schulden."
    },
    {
-    "meaning_tr": "(yaz.) (bir şeyi) anımsatmak",
+    "meaning_tr": "(edebî) (bir şeyi) anımsatmak",
     "note_tr": "bir şeyi anımsatmak: Das alte Denkmal mahnt an den Krieg."
    },
    {
@@ -2488,17 +2502,23 @@
   "translation_tr": "iş birliği yapmak, (bir işe) katılmak; (oyunda, konserde) sahne almak, rol almak; katkıda bulunmak, rol oynamak",
   "complements": [
    {
-    "note_tr": "bir şeye katılmak: Sie wirkt bei dem Projekt mit."
+    "note_tr": "bir şeye katılmak (bir işe, bir projeye): Sie wirkt bei dem Projekt mit.",
+    "meaning_tr": "iş birliği yapmak, (bir işe) katılmak"
    },
    {
-    "note_tr": "bir şeye katılmak: Sie hat an dem Projekt mitgewirkt."
+    "note_tr": "bir şeyin oluşturulmasına katılmak: Sie hat an dem Buch mitgewirkt.",
+    "meaning_tr": "iş birliği yapmak, (bir işe) katılmak"
+   },
+   {
+    "note_tr": "bir şeye katkıda bulunmak, bir şeyde rol oynamak: Bei seiner Entscheidung wirkten viele Gründe mit.",
+    "meaning_tr": "katkıda bulunmak, rol oynamak"
    }
   ],
-  "_src": "628b9af3",
-  "_src_reader": "628b9af3"
+  "_src": "8c0e8d8d",
+  "_src_reader": "8c0e8d8d"
  },
  "light-0359": {
-  "translation_tr": "(yaz.) alay etmek, alaya almak, istihza etmek",
+  "translation_tr": "(edebî) alay etmek, alaya almak, istihza etmek",
   "complements": [
    {
     "note_tr": "biriyle / bir şeyle alay etmek: Sie mokiert sich über seinen Akzent."
@@ -2508,10 +2528,10 @@
   "_src_reader": "055e1826"
  },
  "light-0360": {
-  "translation_tr": "(yaz.) düşünmek, düşünüp taşınmak; (bir şeyi) zihninde yeniden yaşamak, (bir şey hakkında) düşüncelere dalmak",
+  "translation_tr": "(edebî) düşünmek, düşünüp taşınmak; (bir şeyi) zihninde yeniden yaşamak, (bir şey hakkında) düşüncelere dalmak",
   "complements": [
    {
-    "meaning_tr": "(yaz.) düşünmek, düşünüp taşınmak",
+    "meaning_tr": "(edebî) düşünmek, düşünüp taşınmak",
     "note_tr": "bir şey hakkında düşünmek: Er sinnt über die Frage nach."
    }
   ],
@@ -2545,7 +2565,7 @@
   "_src_reader": "23235b67"
  },
  "light-0363": {
-  "translation_tr": "(yaz.) rekabet etmek, yarışmak",
+  "translation_tr": "(edebî) rekabet etmek, yarışmak",
   "complements": [
    {
     "note_tr": "biriyle rekabet etmek: Die Firma rivalisiert mit ihrem größten Konkurrenten."
@@ -2597,10 +2617,10 @@
   "_src_reader": "0f28ebd3"
  },
  "light-0367": {
-  "translation_tr": "(yaz.) (susuzluktan, açlıktan, sıcaktan) bunalmak, kıvranmak; (yaz.) hasret çekmek, özlemle yanıp tutuşmak",
+  "translation_tr": "(edebî) (susuzluktan, açlıktan, sıcaktan) bunalmak, kıvranmak; (edebî) hasret çekmek, özlemle yanıp tutuşmak",
   "complements": [
    {
-    "meaning_tr": "(yaz.) hasret çekmek, özlemle yanıp tutuşmak",
+    "meaning_tr": "(edebî) hasret çekmek, özlemle yanıp tutuşmak",
     "note_tr": "birine / bir şeye hasret çekmek, bir şeye can atmak: Sie schmachtet nach einem Glas Wasser."
    }
   ],
@@ -2637,7 +2657,7 @@
   "_src_reader": "76ea0f44"
  },
  "light-0370": {
-  "translation_tr": "alay etmek, alaya almak, dalga geçmek; (yaz.) (bir şeyi) hiçe saymak, umursamamak; (yaz.) (anlatıma, hayale) sığmamak; (hay. b.) ses taklit etmek (kuşlar için)",
+  "translation_tr": "alay etmek, alaya almak, dalga geçmek; (edebî) (bir şeyi) hiçe saymak, umursamamak; (edebî) (anlatıma, hayale) sığmamak; (hay. b.) ses taklit etmek (kuşlar için)",
   "complements": [
    {
     "meaning_tr": "alay etmek, alaya almak, dalga geçmek",
@@ -2682,7 +2702,7 @@
   "_src_reader": "26c0a6cf"
  },
  "light-0374": {
-  "translation_tr": "(yaz.) çabalamak, peşinde koşmak",
+  "translation_tr": "(edebî) çabalamak, peşinde koşmak",
   "complements": [
    {
     "note_tr": "bir şeyin peşinde koşmak: Er trachtet nach Ruhm."
@@ -2742,7 +2762,7 @@
   "_src_reader": "af9d6e88"
  },
  "light-0378": {
-  "translation_tr": "(yaz.) eğilerek selam vermek",
+  "translation_tr": "(edebî) eğilerek selam vermek",
   "complements": [
    {
     "note_tr": "birine eğilerek selam vermek: Er verneigt sich vor dem Publikum."
@@ -2786,15 +2806,16 @@
     "note_tr": "bir şeyi bir şeyle değiştirmek: Er vertauscht den Mantel gegen eine Jacke."
    },
    {
-    "meaning_tr": "(bir uğraşı başkasıyla) değişmek",
-    "note_tr": "bir uğraşı başkasıyla değişmek: Sie vertauschte das Büro gegen das Atelier."
+    "note_tr": "bir şeyi bir şeyle değiştirmek (gegen ile olduğu gibi): Am Wochenende vertauscht er den Anzug mit einer Jeans.",
+    "meaning_tr": "değiştirmek, yerine koymak, takas etmek"
    },
    {
-    "note_tr": "bir şeyi bir şeyle değiştirmek: Er vertauscht den Mantel mit einer Jacke."
+    "meaning_tr": "(bir uğraşı başkasıyla) değişmek",
+    "note_tr": "bir uğraşı başkasıyla değişmek: Sie vertauschte das Büro gegen das Atelier."
    }
   ],
-  "_src": "77c258d1",
-  "_src_reader": "77c258d1"
+  "_src": "41d5f985",
+  "_src_reader": "41d5f985"
  },
  "light-0382": {
   "translation_tr": "kapanmak, iyileşmek (yara, yara izi için); birbirine kaynamak, bütünleşmek (tek bir bütün olarak); (bitkilerle) kaplanmak; (yöresel) büyüyüp (giysisine) sığmamak",
@@ -2811,17 +2832,17 @@
   "_src_reader": "a9c79468"
  },
  "light-0383": {
-  "translation_tr": "(güvenle) saklamak, muhafaza etmek; (yöresel) bir kenara koymak, (sonraya) bırakmak; (esk.) gözaltında tutmak; (yaz.) (esk.) korumak, güvence altına almak",
+  "translation_tr": "(güvenle) saklamak, muhafaza etmek; (yöresel) bir kenara koymak, (sonraya) bırakmak; (esk.) gözaltında tutmak; (edebî) (esk.) korumak, güvence altına almak",
   "reflexive": {
-   "translation_tr": "(yaz.) itiraz etmek, kesinlikle reddetmek",
+   "translation_tr": "(edebî) itiraz etmek, kesinlikle reddetmek",
    "complements": [
     {
      "note_tr": "bir şeye itiraz etmek: Er verwahrt sich gegen den Vorwurf."
     }
    ]
   },
-  "_src": "f902af6d",
-  "_src_reader": "f902af6d"
+  "_src": "4157ffeb",
+  "_src_reader": "4157ffeb"
  },
  "light-0384": {
   "translation_tr": "şaşırtmak, hayrete düşürmek",
@@ -2858,7 +2879,7 @@
   "_src_reader": "b1a8d413"
  },
  "light-0387": {
-  "translation_tr": "(yaz.) uyanık olmak, uyumamak; (hasta başında) nöbet tutmak, (birine bakmak için) uyumamak; (birine / bir şeye) göz kulak olmak, (birini / bir şeyi) denetlemek",
+  "translation_tr": "(edebî) uyanık olmak, uyumamak; (hasta başında) nöbet tutmak, (birine bakmak için) uyumamak; (birine / bir şeye) göz kulak olmak, (birini / bir şeyi) denetlemek",
   "complements": [
    {
     "meaning_tr": "(birine / bir şeye) göz kulak olmak, (birini / bir şeyi) denetlemek",
@@ -2987,7 +3008,7 @@
   "_src_reader": "d0a9c06b"
  },
  "light-0396": {
-  "translation_tr": "(kişisiz) (birinin) ödü kopmak, (birinin) içi ürpermek; (yaz.) şafak sökmek, gün ağarmak; (nadiren) kırlaşmak",
+  "translation_tr": "(kişisiz) (birinin) ödü kopmak, (birinin) içi ürpermek; (edebî) şafak sökmek, gün ağarmak; (nadiren) kırlaşmak",
   "reflexive": {
    "translation_tr": "(bir şeyden) korkmak, dehşete düşmek",
    "complements": [
@@ -3002,18 +3023,18 @@
     "note_tr": "birinin bir şeyden ödü kopmak: Mir graut vor der Prüfung."
    }
   ],
-  "_src": "56845585",
-  "_src_reader": "56845585"
+  "_src": "e9b7fe79",
+  "_src_reader": "e9b7fe79"
  },
  "light-0397": {
   "translation_tr": "dayanıklı kılmak",
   "complements": [
    {
-    "note_tr": "(kendini) bir şeye karşı dayanıklı kılmak: Er härtet sich gegen die Kälte ab."
+    "note_tr": "birini bir şeye karşı dayanıklı kılmak: Sie härtet die Kinder gegen die Kälte ab."
    }
   ],
-  "_src": "0a412836",
-  "_src_reader": "0a412836"
+  "_src": "4fda3a8d",
+  "_src_reader": "4fda3a8d"
  },
  "light-0398": {
   "translation_tr": "(konuş.) doya doya dedikodu yapmak, (birinin) arkasından konuşmak",
@@ -3097,7 +3118,7 @@
   "_src_reader": "3e828c85"
  },
  "light-0405": {
-  "translation_tr": "(yaz.) (birine) çekmek, (birine) benzemek",
+  "translation_tr": "(edebî) (birine) çekmek, (birine) benzemek",
   "complements": [
    {
     "note_tr": "birine çekmek: Die Tochter artet ganz nach dem Vater."
@@ -3137,7 +3158,7 @@
   "_src_reader": "f4e3da6b"
  },
  "light-0408": {
-  "translation_tr": "(yaz.) (birini / bir şeyi) gözlemek, gözleriyle aramak",
+  "translation_tr": "(edebî) (birini / bir şeyi) gözlemek, gözleriyle aramak",
   "complements": [
    {
     "note_tr": "birini / bir şeyi gözlemek: Sie blickte sehnsüchtig nach dem Boot aus."
@@ -3175,7 +3196,7 @@
   "_src_reader": "f4160457"
  },
  "light-0411": {
-  "translation_tr": "(yaz.) (bir şeyle) donatmak, (birine bir şey) bahşetmek",
+  "translation_tr": "(edebî) (bir şeyle) donatmak, (birine bir şey) bahşetmek",
   "complements": [
    {
     "note_tr": "bir şeyle donatmak: Die Natur hat ihn mit großem Talent begabt."
@@ -3205,10 +3226,10 @@
   "_src_reader": "629f51e4"
  },
  "light-0414": {
-  "translation_tr": "şahlanmak, şaha kalkmak, aniden doğrulmak; (yaz.) (bir şeye) karşı koymak, (bir şeye) başkaldırmak",
+  "translation_tr": "şahlanmak, şaha kalkmak, aniden doğrulmak; (edebî) (bir şeye) karşı koymak, (bir şeye) başkaldırmak",
   "complements": [
    {
-    "meaning_tr": "(yaz.) (bir şeye) karşı koymak, (bir şeye) başkaldırmak",
+    "meaning_tr": "(edebî) (bir şeye) karşı koymak, (bir şeye) başkaldırmak",
     "note_tr": "bir şeye başkaldırmak: Er bäumte sich gegen das Urteil."
    }
   ],
@@ -3226,7 +3247,7 @@
   "_src_reader": "98045849"
  },
  "light-0416": {
-  "translation_tr": "(yaz.) azametle yürümek, dolaşmak, (belli bir şekilde) gitmek; (bir şeyle) birlikte görülmek, (bir şeyle) bağlantılı olmak",
+  "translation_tr": "(edebî) azametle yürümek, dolaşmak, (belli bir şekilde) gitmek; (bir şeyle) birlikte görülmek, (bir şeyle) bağlantılı olmak",
   "complements": [
    {
     "meaning_tr": "(bir şeyle) birlikte görülmek, (bir şeyle) bağlantılı olmak",
@@ -3317,11 +3338,11 @@
     "note_tr": "bir şeyden anlamak: Aus dem Brief ersehe ich, dass du kommst."
    }
   ],
-  "_src": "aba558b3",
-  "_src_reader": "aba558b3"
+  "_src": "fa0478d4",
+  "_src_reader": "fa0478d4"
  },
  "light-0423": {
-  "translation_tr": "(yaz.) (bir şeyi) rica etmek, resmî olarak talep etmek, çağrıda bulunmak",
+  "translation_tr": "(edebî) (bir şeyi) rica etmek, resmî olarak talep etmek, (bir şey yapmaya) çağırmak",
   "complements": [
    {
     "note_tr": "bir şeyi rica etmek: Wir ersuchen Sie um eine schnelle Antwort."
@@ -3373,7 +3394,7 @@
   "_src_reader": "09f9e776"
  },
  "light-0428": {
-  "translation_tr": "(yaz.) eksik olmak, yetmemek",
+  "translation_tr": "(edebî) eksik olmak, yetmemek",
   "complements": [
    {
     "note_tr": "birinde bir şey eksik olmak: Es gebricht ihm an Geduld."
@@ -3421,7 +3442,7 @@
   "_src_reader": "a251c02a"
  },
  "light-0432": {
-  "translation_tr": "(yaz.) beklemek, (birinin) yolunu gözlemek",
+  "translation_tr": "(edebî) beklemek, (birinin) yolunu gözlemek",
   "complements": [
    {
     "note_tr": "birini / bir şeyi beklemek: Wir harrten auf seine Rückkehr."
@@ -3438,18 +3459,23 @@
     "note_tr": "bir şeyi idareli kullanmak: Wir müssen mit dem Wasser haushalten."
    }
   ],
-  "_src": "d0cab832",
-  "_src_reader": "d0cab832"
+  "_src": "0eeef3f1",
+  "_src_reader": "0eeef3f1"
  },
  "light-0434": {
   "translation_tr": "(konuş.) (bir işe) koyulmak, girişmek; (konuş.) (birine) asılmak, sarkıntılık etmek",
   "complements": [
    {
-    "note_tr": "bir şeye koyulmak, birine asılmak: Er machte sich an die Arbeit heran."
+    "note_tr": "bir şeye koyulmak: Er machte sich an die Arbeit heran.",
+    "meaning_tr": "(konuş.) (bir işe) koyulmak, girişmek"
+   },
+   {
+    "note_tr": "birine asılmak: Er macht sich an jede neue Kollegin heran.",
+    "meaning_tr": "(konuş.) (birine) asılmak, sarkıntılık etmek"
    }
   ],
-  "_src": "c225900c",
-  "_src_reader": "c225900c"
+  "_src": "460c704f",
+  "_src_reader": "460c704f"
  },
  "light-0435": {
   "translation_tr": "yaklaşmak, yanına gelmek; (birinin) karşısına çıkmak, ortaya çıkmak; (birine) başvurmak; (işe) yaklaşmak, el atmak",
@@ -3467,8 +3493,8 @@
     "meaning_tr": "(işe) yaklaşmak, el atmak"
    }
   ],
-  "_src": "418d1b6a",
-  "_src_reader": "418d1b6a"
+  "_src": "8b680a9e",
+  "_src_reader": "8b680a9e"
  },
  "light-0436": {
   "translation_tr": "(konuş.) kesip durmak, gagalayıp durmak, vurup durmak; (konuş.) sürekli kusur bulmak, sataşmak",
@@ -3482,14 +3508,14 @@
   "_src_reader": "c9f6746a"
  },
  "light-0437": {
-  "translation_tr": "(yaz.) rol oynamak, karışmak, etkilemek; (spor) (topu içeri) atmak, pas vermek",
+  "translation_tr": "(edebî) rol oynamak, karışmak, etkilemek; (spor) (topu içeri) atmak, pas vermek",
   "reflexive": {
    "translation_tr": "(iyi oyunu sayesinde) kendine yer açmak"
   },
   "complements": [
    {
     "note_tr": "bir şeyi etkilemek: In die Entscheidung spielen viele Faktoren hinein.",
-    "meaning_tr": "(yaz.) rol oynamak, karışmak, etkilemek"
+    "meaning_tr": "(edebî) rol oynamak, karışmak, etkilemek"
    }
   ],
   "_src": "2edc7cb0",
@@ -3524,11 +3550,11 @@
     "note_tr": "bir şeyden muzdarip olmak: Das Projekt krankt an zu wenig Geld."
    }
   ],
-  "_src": "6fabecd8",
-  "_src_reader": "6fabecd8"
+  "_src": "2ad3b537",
+  "_src_reader": "2ad3b537"
  },
  "light-0441": {
-  "translation_tr": "(yaz.) can atmak, yanıp tutuşmak",
+  "translation_tr": "(edebî) can atmak, yanıp tutuşmak",
   "complements": [
    {
     "note_tr": "bir şeye can atmak: Die Wanderer lechzen nach Wasser."
@@ -3580,8 +3606,8 @@
     "note_tr": "bir şeyi yumruklamak, bir şeyi sarsmak: Jemand rammelt an der Tür."
    }
   ],
-  "_src": "136f19ed",
-  "_src_reader": "136f19ed"
+  "_src": "61e35d1f",
+  "_src_reader": "61e35d1f"
  },
  "light-0446": {
   "translation_tr": "(keteni, yabani otları, saçını başını) yolmak, koparmak; dövüşmek, (göğüs göğüse) boğuşmak",
@@ -3624,11 +3650,11 @@
   "complements": [
    {
     "meaning_tr": "(bir şeye) sürtünmek, (bir şeye) değmek, (bir şeye sürterek) kaşınmak",
-    "note_tr": "bir şeye sürtünmek: Die Kuh schabt sich am Zaun."
+    "note_tr": "bir şeye sürtünmek, bir şeye değmek: Die Zweige schaben am Fenster."
    }
   ],
-  "_src": "847e4b30",
-  "_src_reader": "847e4b30"
+  "_src": "4a59d35f",
+  "_src_reader": "4a59d35f"
  },
  "light-0449": {
   "translation_tr": "(kaba) sıçmak, dışkılamak; (kaba) osurmak, yellenmek; (kaba) (bir şeyi) umursamamak, (bir şeyi) iplememek",
@@ -3638,8 +3664,8 @@
     "note_tr": "bir şeyi iplememek: Ich scheiße auf seine Meinung."
    }
   ],
-  "_src": "a9ef3e15",
-  "_src_reader": "a9ef3e15"
+  "_src": "abebc331",
+  "_src_reader": "abebc331"
  },
  "light-0450": {
   "translation_tr": "koklamak, etrafını koklamak, havayı koklamak; (kokuyu) içine çekmek; (konuş.) denemek, (deneme dersinde) tanımak",
@@ -3683,7 +3709,7 @@
   "_src_reader": "0b696cdf"
  },
  "light-0454": {
-  "translation_tr": "(yaz.) meyletmek, yatkın olmak, eğilim göstermek",
+  "translation_tr": "(edebî) meyletmek, yatkın olmak, eğilim göstermek",
   "complements": [
    {
     "note_tr": "bir şeye eğilim göstermek: Er tendiert zu einer anderen Lösung."
@@ -3714,10 +3740,10 @@
   "_src_reader": "6954515c"
  },
  "light-0457": {
-  "translation_tr": "(ask., esk.) (nöbete başlayan nöbetçilere) talimat vermek, (yönetmeliğe uymakla) yükümlü kılmak; (konuş.) mecbur etmek, görevlendirmek; (parmaklıkla) çevirmek",
+  "translation_tr": "(ask., tar.) (nöbete başlayan nöbetçilere) talimat vermek, (yönetmeliğe uymakla) yükümlü kılmak; (konuş.) mecbur etmek, görevlendirmek; (parmaklıkla) çevirmek",
   "complements": [
    {
-    "meaning_tr": "(ask., esk.) (nöbete başlayan nöbetçilere) talimat vermek, (yönetmeliğe uymakla) yükümlü kılmak",
+    "meaning_tr": "(ask., tar.) (nöbete başlayan nöbetçilere) talimat vermek, (yönetmeliğe uymakla) yükümlü kılmak",
     "note_tr": "birini bir şeyle yükümlü kılmak (nöbetçiler için): Der Offizier vergattert die Soldaten zum Wachdienst."
    },
    {
@@ -3725,8 +3751,8 @@
     "note_tr": "birini bir şeyle görevlendirmek: Die Mutter vergattert ihn zum Abwaschen."
    }
   ],
-  "_src": "8b70561e",
-  "_src_reader": "8b70561e"
+  "_src": "77dbe2f6",
+  "_src_reader": "77dbe2f6"
  },
  "light-0458": {
   "translation_tr": "pompalamak, (pompalayarak) doldurmak",
@@ -3739,20 +3765,20 @@
   "_src_reader": "9d6b9acc"
  },
  "light-0459": {
-  "translation_tr": "(yaz.) silahlandırmak, (birini zor bir durum için) donatmak",
+  "translation_tr": "(edebî) silahlandırmak, (birini zor bir durum için) donatmak",
   "reflexive": {
-   "translation_tr": "(yaz.) (tatsız bir şeye) hazırlanmak, kendini hazırlamak; (yaz.) (sabrı, cesareti) kuşanmak",
+   "translation_tr": "(edebî) (tatsız bir şeye) hazırlanmak, kendini hazırlamak; (edebî) (sabrı, cesareti) kuşanmak",
    "complements": [
     {
-     "meaning_tr": "(yaz.) (tatsız bir şeye) hazırlanmak, kendini hazırlamak",
+     "meaning_tr": "(edebî) (tatsız bir şeye) hazırlanmak, kendini hazırlamak",
      "note_tr": "bir şeye hazırlanmak: Wir wappnen uns für den Winter."
     },
     {
-     "meaning_tr": "(yaz.) (tatsız bir şeye) hazırlanmak, kendini hazırlamak",
+     "meaning_tr": "(edebî) (tatsız bir şeye) hazırlanmak, kendini hazırlamak",
      "note_tr": "bir şeye hazırlanmak, bir şeyden korunmak: Sie wappnete sich gegen die Kritik."
     },
     {
-     "meaning_tr": "(yaz.) (sabrı, cesareti) kuşanmak",
+     "meaning_tr": "(edebî) (sabrı, cesareti) kuşanmak",
      "note_tr": "bir şeyi kuşanmak: Er wappnete sich mit Geduld."
     }
    ]
@@ -3789,7 +3815,7 @@
   "_src_reader": "0904ec90"
  },
  "light-0462": {
-  "translation_tr": "(yaz.) (birini bir şeyde) geçmek, (birinden bir şeyde) üstün olmak",
+  "translation_tr": "(edebî) (birini bir şeyde) geçmek, (birinden bir şeyde) üstün olmak",
   "complements": [
    {
     "note_tr": "bir şeyde birini geçmek: Sie tut es allen an Fleiß zuvor."
@@ -3863,5 +3889,25 @@
   ],
   "_src": "0f2a313c",
   "_src_reader": "0f2a313c"
+ },
+ "light-0467": {
+  "translation_tr": "lanetleme; lanet",
+  "_src": "1aaa1475",
+  "_src_reader": "1aaa1475"
+ },
+ "light-0468": {
+  "translation_tr": "İsveçli",
+  "_src": "411e5a71",
+  "_src_reader": "411e5a71"
+ },
+ "light-0469": {
+  "translation_tr": "İsveçli (kadın)",
+  "_src": "945f2c92",
+  "_src_reader": "945f2c92"
+ },
+ "light-0470": {
+  "translation_tr": "(tıp) kafatası",
+  "_src": "dae535e8",
+  "_src_reader": "dae535e8"
  }
 }

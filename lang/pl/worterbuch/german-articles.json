@@ -4,16 +4,16 @@
   "example_pl": "Kobieta daje dziecku piłkę.",
   "forms_note_pl": "Rodzajnik zgadza się z rzeczownikiem w rodzaju, liczbie i przypadku. W Genitivie rodzaju męskiego i nijakiego rzeczownik zwykle dostaje -s/-es (des Mannes), w Dativie Plural — -n, jeśli forma liczby mnogiej nie kończy się na -n lub -s (den Kindern, ale den Frauen, den Autos). Z przyimkami rodzajnik często łączy się w jedną formę: im = in dem, zum = zu dem, zur = zu der.",
   "usage_note_pl": "Rodzajnik stoi przed rzeczownikiem albo przed przymiotnikiem, po którym następuje rzeczownik: der Tisch, der alte Tisch. Jeśli der/die/das zastępuje rzeczownik („ten”, „który”), to jest zaimek — zob. zaimki der; formy denen, dessen, deren występują tylko w zaimku.",
-  "_src": "def4d87c",
-  "_src_reader": "ed0aa1e8"
+  "_src": "f89bf2b0",
+  "_src_reader": "d8005d7c"
  },
  "article-002": {
   "translation_pl": "rodzajnik nieokreślony (na polski zwykle się nie tłumaczy, czasem „jeden, pewien”)",
   "example_pl": "Mam pytanie.",
   "forms_note_pl": "W liczbie mnogiej rodzajnika nieokreślonego nie ma: ein Buch — Bücher. W Nominativie rodzaju męskiego oraz w Nominativie/Akkusativie rodzaju nijakiego — ein bez końcówki.",
   "usage_note_pl": "Rodzajnik stoi przed rzeczownikiem albo przed przymiotnikiem, po którym następuje rzeczownik: ein Tisch, ein alter Tisch. Jeśli einer/eine/eins (eines) stoi bez rzeczownika („jeden”, „ktoś”), to jest zaimek — zob. zaimek ein. Pod akcentem ein może oznaczać liczbę „jeden”.",
-  "_src": "e8ed3946",
-  "_src_reader": "8a6ae829"
+  "_src": "ac8ce2bf",
+  "_src_reader": "e5f2de50"
  },
  "article-003": {
   "translation_pl": "przeczenie przy rzeczowniku: żaden, ani jeden; nie",

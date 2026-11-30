@@ -3,73 +3,73 @@
   "translation_tr": "ben",
   "example_tr": "Berlin'de oturuyorum.",
   "forms_note_tr": "Genitiv nadiren kullanılır; günlük dilde genellikle Nominativ, Akkusativ ve Dativ gerekir.",
-  "_src": "7b805ed9",
-  "_src_reader": "32d7bbb8"
+  "_src": "a8f65b21",
+  "_src_reader": "52ab39b8"
  },
  "pronoun-002": {
   "translation_tr": "sen",
   "example_tr": "Bana yardım edebilirsin.",
   "usage_note_tr": "Dich ve dir dönüşlü olarak da kullanılır: Du wäschst dich. Du wäschst dir die Hände.",
   "forms_note_tr": "Genitiv nadiren kullanılır; günlük dilde genellikle Nominativ, Akkusativ ve Dativ gerekir.",
-  "_src": "dcb7a41b",
-  "_src_reader": "5fdd4138"
+  "_src": "57ce7383",
+  "_src_reader": "43b5eb38"
  },
  "pronoun-003": {
   "translation_tr": "o (erkek ya da eril isim yerine)",
   "example_tr": "Erkek kardeşim burada. Dışarıda bekliyor.",
   "forms_note_tr": "Genitiv nadiren kullanılır; günlük dilde genellikle Nominativ, Akkusativ ve Dativ gerekir.",
-  "_src": "6867a4b0",
-  "_src_reader": "1d7bb23a"
+  "_src": "6aab5d30",
+  "_src_reader": "ba1a503a"
  },
  "pronoun-004": {
   "translation_tr": "o (kadın ya da dişil isim yerine)",
   "example_tr": "Anna yorgun. Yatmaya gidiyor.",
   "forms_note_tr": "Genitiv nadiren kullanılır; günlük dilde genellikle Nominativ, Akkusativ ve Dativ gerekir.",
-  "_src": "17604d72",
-  "_src_reader": "9d659cf1"
+  "_src": "8ba1086a",
+  "_src_reader": "3a043af1"
  },
  "pronoun-005": {
   "translation_tr": "o (şey ya da nötr isim yerine)",
   "example_tr": "Telefon yeni. İyi çalışıyor.",
   "forms_note_tr": "Genitiv nadiren kullanılır; günlük dilde genellikle Nominativ, Akkusativ ve Dativ gerekir.",
-  "_src": "86518657",
-  "_src_reader": "a8e79248"
+  "_src": "b9772c4f",
+  "_src_reader": "34a50c48"
  },
  "pronoun-006": {
   "translation_tr": "biz",
   "example_tr": "Yarın Hamburg'a gidiyoruz.",
   "forms_note_tr": "Genitiv nadiren kullanılır; günlük dilde genellikle Nominativ, Akkusativ ve Dativ gerekir.",
-  "_src": "bf74e402",
-  "_src_reader": "83b2dbb7"
+  "_src": "0d405c7a",
+  "_src_reader": "9da235b7"
  },
  "pronoun-007": {
   "translation_tr": "siz (sen diye hitap edilen birkaç kişiye)",
   "example_tr": "Yarın siz de geliyor musunuz?",
   "forms_note_tr": "Genitiv nadiren kullanılır; günlük dilde genellikle Nominativ, Akkusativ ve Dativ gerekir.",
-  "_src": "3272d772",
-  "_src_reader": "754d8387"
+  "_src": "c72e025a",
+  "_src_reader": "010afd87"
  },
  "pronoun-008": {
   "translation_tr": "onlar",
   "example_tr": "Annemle babam evde. Birlikte yemek yapıyorlar.",
   "forms_note_tr": "Genitiv nadiren kullanılır; günlük dilde genellikle Nominativ, Akkusativ ve Dativ gerekir.",
-  "_src": "fb276b0d",
-  "_src_reader": "85d41599"
+  "_src": "b375329d",
+  "_src_reader": "ede3ff99"
  },
  "pronoun-009": {
   "translation_tr": "Siz (nezaket biçimi)",
   "example_tr": "Size yardım edebilir miyim?",
   "usage_note_tr": "Bir ya da birkaç kişiye nezaket biçimiyle hitap. Sie, Ihnen ve Ihrer büyük harfle yazılır; fiil çoğul biçimdedir.",
   "forms_note_tr": "Genitiv nadiren kullanılır; günlük dilde genellikle Nominativ, Akkusativ ve Dativ gerekir.",
-  "_src": "771a41f5",
-  "_src_reader": "7596e9ca"
+  "_src": "f05faa4d",
+  "_src_reader": "8b0c93ca"
  },
  "pronoun-010": {
   "translation_tr": "kişisiz “es” (sıklıkla çevrilmez)",
   "example_tr": "Bugün yağmur yağıyor.",
   "usage_note_tr": "Örneğin hava durumu için (es regnet) ve es gibt + Akkusativ yapısında (“var, bulunur”) kullanılır. Belirli bir ismin yerini tutmaz.",
-  "_src": "2e8ee1fe",
-  "_src_reader": "37ac8b73"
+  "_src": "1ffdb4c5",
+  "_src_reader": "a046d7fa"
  },
  "pronoun-011": {
   "translation_tr": "benim",
@@ -133,8 +133,8 @@
   "translation_tr": "kendine; kendini (dönüşlü zamir)",
   "example_tr": "Anna ellerini yıkıyor.",
   "usage_note_tr": "Zamir özneye gönderme yapar: Ich wasche mich (Akkusativ), ama Ich wasche mir die Hände (Dativ). Sich, Sie hitabında da küçük harfle yazılır.",
-  "_src": "30103dcd",
-  "_src_reader": "9053ff62"
+  "_src": "8404b133",
+  "_src_reader": "4eb3a204"
  },
  "pronoun-020": {
   "translation_tr": "insanlar; belirsiz kişi (sıklıkla edilgen ya da genel bir yapıyla karşılanır)",
@@ -147,21 +147,21 @@
   "translation_tr": "biri, birisi; kimse, herhangi biri",
   "example_tr": "Evde kimse var mı?",
   "forms_note_tr": "Akkusativ ve Dativ'de ekli ve eksiz biçimler olabilir.",
-  "_src": "f1badd86",
-  "_src_reader": "2e5a608e"
+  "_src": "6c78faba",
+  "_src_reader": "b0aaf8a2"
  },
  "pronoun-022": {
   "translation_tr": "hiç kimse",
   "example_tr": "Burada kimseyi tanımıyorum.",
   "forms_note_tr": "Akkusativ ve Dativ'de ekli ve eksiz biçimler olabilir.",
-  "_src": "07250b3b",
-  "_src_reader": "e8e53bf0"
+  "_src": "de42d71f",
+  "_src_reader": "1eeaa9fc"
  },
  "pronoun-023": {
   "translation_tr": "herhangi bir şey; bir şey; biraz",
-  "example_tr": "Bir şey içmek ister misin?",
+  "example_tr": "Herhangi bir şey içmek ister misin?",
   "usage_note_tr": "Çekimlenmez. Sıfattan önce: etwas Neues (“yeni bir şey”). Az miktar için: etwas Wasser.",
-  "_src": "b8d74f36",
+  "_src": "71cead2a",
   "_src_reader": "acd5fd4c"
  },
  "pronoun-024": {
@@ -194,16 +194,16 @@
   "translation_tr": "her ikisi; ikisi de",
   "example_tr": "İkisini de alıyoruz.",
   "usage_note_tr": "Genellikle çoğul: beide Kinder, die beiden Kinder. die kelimesinden sonra sıfat ekleri gelir: die beiden, der beiden, den beiden. Beides (“her ikisi de, hem biri hem öteki”) tekildir: Nominativ / Akkusativ'de beides, Dativ'de beidem; Genitiv yok.",
-  "_src": "3395ae23",
-  "_src_reader": "febde784"
+  "_src": "636bf08f",
+  "_src_reader": "6fee247c"
  },
  "pronoun-028": {
   "translation_tr": "her, her biri, herkes; herhangi bir",
   "example_tr": "Herkes bir parça pasta alacak.",
   "usage_note_tr": "Tekil kullanılır: jeder Tag, jede Woche, jedes Kind. Çoğulda “hepsi” için genellikle alle kullanılır.",
   "forms_note_tr": "Eril ya da nötr ismin önünde Genitiv'de jeden de olur: jedes/jeden Jahres.",
-  "_src": "7e9167c0",
-  "_src_reader": "5caed272"
+  "_src": "60d0b721",
+  "_src_reader": "4c54bfaf"
  },
  "pronoun-029": {
   "translation_tr": "bazıları; birkaç",
@@ -231,8 +231,8 @@
   "example_tr": "Bazıları trenle gitmeyi tercih ediyor.",
   "usage_note_tr": "Tekil ve çoğul kullanılır: mancher Mensch, manche Menschen; ayrıca manch ein Mensch.",
   "forms_note_tr": "Eril ve nötr tekil Genitiv biçimi ismin önünde kullanılır: manchen (daha seyrek manches) Missverständnisses.",
-  "_src": "c018d0d1",
-  "_src_reader": "401b83b4"
+  "_src": "1e882806",
+  "_src_reader": "08fba8a1"
  },
  "pronoun-033": {
   "translation_tr": "bu",
@@ -283,8 +283,8 @@
     "tr": "o, şu (dişil); onlar, şunlar; (daha önce söz edilen için) o (dişil), onlar"
    }
   ],
-  "_src": "5506c60a",
-  "_src_reader": "a2832f36"
+  "_src": "84a2d6db",
+  "_src_reader": "a09a8667"
  },
  "pronoun-038": {
   "translation_tr": "(eril isim için) … olan, ki o; (dişil isim için) … olan, ki o; (nötr isim için) … olan, ki o; (çoğul) … olanlar, ki onlar",
@@ -297,15 +297,15 @@
   "translation_tr": "hangi; hangisi (birkaç tanesinden)",
   "example_tr": "Hangisini almak istiyorsun?",
   "usage_note_tr": "Seçimle ilgili soru: Welcher Zug? Welches von diesen Büchern? Eril ya da nötr ismin önünde Genitiv'de welchen de olur: welchen Tages.",
-  "_src": "55808f68",
-  "_src_reader": "9920d30c"
+  "_src": "a213a939",
+  "_src_reader": "f2e1e10d"
  },
  "pronoun-040": {
   "translation_tr": "(eril isim için) … olan, ki o; (dişil isim için) … olan, ki o; (nötr isim için) … olan, ki o; (çoğul) … olanlar, ki onlar (ilgi zamiri)",
   "example_tr": "Bu, istasyona giden sokak.",
   "usage_note_tr": "İlgi cümlesinde der/die/das yerine kullanılan, daha çok yazı diline özgü biçim. İyelik bildiren Genitiv için welcher biçimleri yerine genellikle dessen ya da deren kullanılır.",
-  "_src": "d3bb1786",
-  "_src_reader": "e6bf8d30"
+  "_src": "e4bd24b9",
+  "_src_reader": "861ec557"
  },
  "pronoun-041": {
   "translation_tr": "kim",
@@ -318,16 +318,16 @@
   "translation_tr": "ne",
   "example_tr": "Ne yemek istiyorsun?",
   "usage_note_tr": "Bir şeyi ya da içeriği sorar. Edatla genellikle wo(r)- biçimleri kullanılır: womit, worüber. Wessen — nadir Genitiv; ayrı, olağan bir Dativ biçimi yok.",
-  "_src": "6293262c",
-  "_src_reader": "bf37a13c"
+  "_src": "586df596",
+  "_src_reader": "1e9d0f66"
  },
  "pronoun-043": {
   "translation_tr": "ne, ki (ilgi cümlesinde)",
   "example_tr": "Bildiğim her şey bu.",
   "usage_note_tr": "İlgi zamiri was örneğin alles, nichts ve das kelimelerinden sonra kullanılır ya da bütün bir cümleye bağlanır. Fiil yan cümlenin sonundadır.",
   "forms_note_tr": "Wessen — nadir Genitiv. Edatla genellikle wo(r)- biçimleri kullanılır, örneğin worüber. Ayrı, olağan bir Dativ biçimi yok.",
-  "_src": "f269fd0e",
-  "_src_reader": "a3090851"
+  "_src": "5e5503c8",
+  "_src_reader": "8b1162b7"
  },
  "pronoun-044": {
   "translation_tr": "bir tane; biri; belli olmayan biri (isimsiz)",
@@ -338,9 +338,9 @@
  },
  "pronoun-045": {
   "translation_tr": "hiçbir; hiçbiri, tek bir tane bile",
-  "example_tr": "Kalemim yok.",
+  "example_tr": "Kalemin var mı? – Hayır, hiçbir kalemim yok.",
   "usage_note_tr": "İsimden önce: kein Buch. İsimsiz: keiner, keine, keines/keins. Karıştırılmamalı: nicht — fiili ya da bir özelliği olumsuzlar.",
-  "_src": "194bc403",
+  "_src": "d7c74a66",
   "_src_reader": "e200ccad"
  },
  "pronoun-046": {
@@ -354,8 +354,8 @@
   "translation_tr": "nasıl bir; ne tür (çeşit ya da özellik için)",
   "example_tr": "Nasıl bir kitap okuyorsun?",
   "usage_note_tr": "Für burada Akkusativ istemez: Was für ein Mann kommt? (Nominativ). Hâl bütün öbeğin cümledeki görevine bağlıdır: Mit was für einem Auto fährst du? Çoğulda: was für Bücher; isimsiz: was für einer/eine/eins.",
-  "_src": "d07272f8",
-  "_src_reader": "cfceb64f"
+  "_src": "968a8850",
+  "_src_reader": "4bb60f23"
  },
  "pronoun-048": {
   "translation_tr": "çok",
@@ -369,7 +369,7 @@
     "tr": "birçok şey (in vielem — birçok bakımdan)"
    }
   ],
-  "_src": "f4fccb66",
+  "_src": "38583572",
   "_src_reader": "126c0051"
  },
  "pronoun-049": {
@@ -405,8 +405,8 @@
   "example_tr": "En son çıkan ışığı kapatır.",
   "forms_note_tr": "Bitişik yazılır: ilk kısmı der artikeli gibi, ikinci kısmı sıfat gibi çekilir.",
   "usage_note_tr": "der, die, das kelimelerinin pekiştirilmiş biçimi. Ardından genellikle yan cümle gelir: derjenige, der … — … olan kişi; diejenigen, die … — … olanlar. Daha seyrek Genitiv gelir: Mein Zimmer ist größer als dasjenige meines Bruders. — Benim odam kardeşimin odasından büyük.",
-  "_src": "1fef78dd",
-  "_src_reader": "e71199bb"
+  "_src": "f6f44690",
+  "_src_reader": "ae36fa62"
  },
  "pronoun-054": {
   "translation_tr": "bütün bunlar",
@@ -427,16 +427,16 @@
   "example_tr": "Biri şemsiyemi almış.",
   "forms_note_tr": "wer gibi çekilir; Genitiv neredeyse hiç kullanılmaz.",
   "usage_note_tr": "Konuşma dilinde kullanılır; irgendjemand ile aynı anlamdadır. nicht irgendwer — herhangi biri değil, sıradan biri değil.",
-  "_src": "6649a889",
-  "_src_reader": "d9240be7"
+  "_src": "804f0f46",
+  "_src_reader": "d49bcbb8"
  },
  "pronoun-057": {
   "translation_tr": "her türlü, herhangi bir (istisnasız)",
   "example_tr": "Kavgadan sonra şenliğe gitmeye hiç hevesi kalmamıştı.",
   "forms_note_tr": "dieser gibi çekilir; eril ve nötr Genitiv'de genellikle jeglichen (jeglichen Geschlechts), daha seyrek jegliches. Çoğul daha seyrek görülür: jegliche Ansprüche.",
   "usage_note_tr": "jeder kelimesinin pekiştirilmiş biçimi, daha çok soyut isimlerle: jegliche Hilfe — her türlü yardım, ohne jeglichen Zweifel — hiç şüphesiz. İsimsiz kullanımı (ein jeglicher — herkes) yazı diline özgü, eskimekte olan bir kullanımdır.",
-  "_src": "c69fa803",
-  "_src_reader": "31577003"
+  "_src": "43417d92",
+  "_src_reader": "91a79592"
  },
  "pronoun-058": {
   "translation_tr": "herhangi bir şey, bir şey (ne olursa olsun)",
@@ -469,7 +469,7 @@
   "example_tr": "Bu, bizim gibiler için fazlasıyla pahalı.",
   "forms_note_tr": "Genitiv kullanılmaz. unsereins — aynı anlam, çekimlenmez. Kadın için bazen — unsereine.",
   "usage_note_tr": "Konuşma dilinde kullanılır. Fiil 3. tekil kişide: Da kann unsereiner nicht mithalten. — Bizim gibiler buna ayak uyduramaz.",
-  "_src": "cb5ddb13",
-  "_src_reader": "add2a592"
+  "_src": "0578abd0",
+  "_src_reader": "952f06ff"
  }
 }

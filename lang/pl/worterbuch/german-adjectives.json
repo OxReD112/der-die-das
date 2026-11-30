@@ -14,7 +14,7 @@
  "adjective-010": {
   "translation_pl": "nieładny; brzydki",
   "example_pl": "Ten stary budynek nie jest brzydki.",
-  "_src": "4a7961c9",
+  "_src": "e068f333",
   "_src_reader": "8e500e84"
  },
  "adjective-013": {
@@ -206,7 +206,7 @@
     "example_pl": "Stara korona w muzeum jest wysadzana małymi rubinami."
    }
   ],
-  "_src": "c2717513",
+  "_src": "2a53a94c",
   "_src_reader": "dd4f473a"
  },
  "adjective-070": {
@@ -358,7 +358,7 @@
   "translation_pl": "pilny; pospieszny",
   "usage_note_pl": "es eilig haben — spieszyć się.",
   "example_pl": "To pilne, proszę, zadzwoń do mnie od razu.",
-  "_src": "80b01b99",
+  "_src": "a2c6d8a6",
   "_src_reader": "f60129e8"
  },
  "adjective-115": {
@@ -413,7 +413,7 @@
  },
  "adjective-124": {
   "translation_pl": "czarny; nielegalny (schwarzarbeiten)",
-  "example_pl": "Kawę piję czarną.",
+  "example_pl": "Piję czarną kawę.",
   "_src": "7c9e5996",
   "_src_reader": "eade49a7"
  },
@@ -603,7 +603,7 @@
   "translation_pl": "zły (pot.); kwaśny",
   "usage_note_pl": "sauer auf + Akkusativ — złościć się na kogoś.",
   "example_pl": "Jesteś na mnie zły / zła?",
-  "_src": "d472440a",
+  "_src": "3743a621",
   "_src_reader": "f7f750d9"
  },
  "adjective-162": {
@@ -659,7 +659,7 @@
   "translation_pl": "zależny (od czegoś); uzależniony",
   "usage_note_pl": "abhängig von + Dativ — zależny od czegoś.",
   "example_pl": "Nasza wycieczka zależy od pogody.",
-  "_src": "df4e4923",
+  "_src": "fb46a61e",
   "_src_reader": "f4e66d3e"
  },
  "adjective-172": {
@@ -708,7 +708,7 @@
   "translation_pl": "zwolniony (z czegoś)",
   "usage_note_pl": "Partizip II od befreien. befreit von + Dativ — zwolniony z czegoś.",
   "example_pl": "Jest zwolniony z wychowania fizycznego.",
-  "_src": "6ede3895",
+  "_src": "3b48d1e4",
   "_src_reader": "18ce4400"
  },
  "adjective-182": {
@@ -722,7 +722,7 @@
   "translation_pl": "zachwycony",
   "usage_note_pl": "begeistert von + Dativ — zachwycony czymś.",
   "example_pl": "Dzieci są zachwycone cyrkiem.",
-  "_src": "f1d28a1d",
+  "_src": "a0d2b8e4",
   "_src_reader": "16f271fe"
  },
  "adjective-184": {
@@ -741,8 +741,8 @@
  "adjective-186": {
   "translation_pl": "określony; przeznaczony (für); zdecydowany, stanowczy",
   "example_pl": "Zawsze spotykamy się w określony dzień miesiąca.",
-  "usage_note_pl": "bestimmt sein für — być przeznaczonym dla: Das Paket ist für dich bestimmt. „Stanowczo”: Er sagte freundlich, aber bestimmt: Nein. — Powiedział uprzejmie, ale stanowczo: nie. Także imiesłów od bestimmen — określać.",
-  "_src": "d858daa9",
+  "usage_note_pl": "bestimmt sein für — być przeznaczonym dla: Das Paket ist für dich bestimmt. „Stanowczo”: Er sagte freundlich, aber bestimmt: Nein. — Powiedział uprzejmie, ale stanowczo: nie. Także imiesłów czasownika bestimmen — określać.",
+  "_src": "5f56d137",
   "_src_reader": "9fd2dbd9"
  },
  "adjective-187": {
@@ -769,7 +769,7 @@
   "translation_pl": "wdzięczny",
   "usage_note_pl": "jemandem dankbar sein für + Akkusativ.",
   "example_pl": "Jesteśmy ci bardzo wdzięczni za pomoc.",
-  "_src": "221ffe3e",
+  "_src": "f82c31ab",
   "_src_reader": "0be42de7"
  },
  "adjective-191": {
@@ -794,7 +794,7 @@
   "translation_pl": "zgadzający się",
   "usage_note_pl": "einverstanden sein mit + Dativ. Nie występuje przed rzeczownikiem.",
   "example_pl": "Czy zgadza się Pan na to?",
-  "_src": "5e59ca88",
+  "_src": "14ff1e39",
   "_src_reader": "087a2c93"
  },
  "adjective-195": {
@@ -901,7 +901,7 @@
   "translation_pl": "odpowiedni; nadający się",
   "usage_note_pl": "geeignet für + Akkusativ — odpowiedni do czegoś.",
   "example_pl": "Mieszkanie dobrze się nadaje dla rodziny z dziećmi.",
-  "_src": "852def5c",
+  "_src": "ea1d4223",
   "_src_reader": "63607656"
  },
  "adjective-212": {
@@ -931,14 +931,14 @@
     "example_pl": "Gitara jest rozstrojona, bo struny nie są dobrze naciągnięte."
    }
   ],
-  "_src": "cd0ce75e",
+  "_src": "bd55dee7",
   "_src_reader": "87346c24"
  },
  "adjective-216": {
   "translation_pl": "zwykły; przyzwyczajony",
   "usage_note_pl": "etwas gewohnt sein (Akkusativ) — być przyzwyczajonym do czegoś: Ich bin das frühe Aufstehen gewohnt.",
   "example_pl": "Spotykamy się o zwykłej porze.",
-  "_src": "6da03006",
+  "_src": "ce22a883",
   "_src_reader": "54564552"
  },
  "adjective-218": {
@@ -985,7 +985,7 @@
   "translation_pl": "zainteresowany",
   "usage_note_pl": "interessiert an + Dativ — zainteresowany czymś.",
   "example_pl": "Interesujesz się polityką?",
-  "_src": "9350cb9b",
+  "_src": "e576e9cc",
   "_src_reader": "9220c5c8"
  },
  "adjective-226": {
@@ -1015,8 +1015,8 @@
   "_src_reader": "1785271e"
  },
  "adjective-230": {
-  "translation_pl": "chudy (o człowieku); niskotłuszczowy; chudy (o mięsie)",
-  "example_pl": "Mięso jest ładnie chude.",
+  "translation_pl": "chudy (o człowieku); niskotłuszczowy, chudy (o mięsie); postny",
+  "example_pl": "Mięso jest w sam raz chude.",
   "_src": "5aa08b3f",
   "_src_reader": "57621402"
  },
@@ -1085,7 +1085,7 @@
  "adjective-243": {
   "translation_pl": "ryczałtowo; wszystko wliczone; uogólniający (o opinii)",
   "example_pl": "Wycieczka kosztuje ryczałtowo 800 euro.",
-  "_src": "258a0986",
+  "_src": "df5defb3",
   "_src_reader": "b6a567fe"
  },
  "adjective-244": {
@@ -1186,7 +1186,7 @@
   "translation_pl": "winny",
   "usage_note_pl": "Tylko w wyrażeniu an etwas (Dativ) schuld sein. Rzeczownik die Schuld — wina.",
   "example_pl": "Kto jest winny wypadku?",
-  "_src": "778638c7",
+  "_src": "e9580438",
   "_src_reader": "a13b2b53"
  },
  "adjective-260": {
@@ -1231,7 +1231,7 @@
   "translation_pl": "dumny",
   "usage_note_pl": "stolz auf + Akkusativ — być dumnym z kogoś / czegoś.",
   "example_pl": "Jesteśmy dumni z naszej córki.",
-  "_src": "35161a27",
+  "_src": "bd08ba52",
   "_src_reader": "0bc3dca9"
  },
  "adjective-271": {
@@ -1250,7 +1250,7 @@
   "translation_pl": "uzależniony",
   "usage_note_pl": "süchtig nach + Dativ — uzależniony od czegoś.",
   "example_pl": "Jest uzależniony od gier komputerowych.",
-  "_src": "6ad8784c",
+  "_src": "34a8d5ff",
   "_src_reader": "adf55c19"
  },
  "adjective-274": {
@@ -1302,7 +1302,7 @@
   "translation_pl": "odpowiedzialny",
   "usage_note_pl": "verantwortlich für + Akkusativ — odpowiedzialny za coś.",
   "example_pl": "Kto jest odpowiedzialny za ten projekt?",
-  "_src": "597a81fa",
+  "_src": "78930dc5",
   "_src_reader": "c3c9e71b"
  },
  "adjective-285": {
@@ -1321,7 +1321,7 @@
   "translation_pl": "zakochany",
   "usage_note_pl": "verliebt in + Akkusativ — zakochany w kimś.",
   "example_pl": "Oboje są zakochani po uszy.",
-  "_src": "2eb318c4",
+  "_src": "e23b88b5",
   "_src_reader": "1c196f68"
  },
  "adjective-288": {
@@ -1341,7 +1341,7 @@
   "translation_pl": "spokrewniony; pokrewny",
   "usage_note_pl": "mit jemandem (Dativ) verwandt sein. Rzeczownik der / die Verwandte.",
   "example_pl": "Jesteś z nim spokrewniony / spokrewniona?",
-  "_src": "7283919a",
+  "_src": "e1244525",
   "_src_reader": "3494fe46"
  },
  "adjective-291": {
@@ -1374,7 +1374,7 @@
   "translation_pl": "wart (tyle a tyle); godny",
   "usage_note_pl": "etwas wert sein + Akkusativ: Das ist einen Besuch wert. Z Genitivem: Das ist nicht der Mühe wert.",
   "example_pl": "Stary samochód jest jeszcze wart 2000 euro.",
-  "_src": "fa0be6e7",
+  "_src": "0910af53",
   "_src_reader": "cf91bcaf"
  },
  "adjective-297": {
@@ -1405,7 +1405,7 @@
   "translation_pl": "odpowiedzialny (za coś)",
   "usage_note_pl": "zuständig für + Akkusativ — odpowiedzialny za coś (służbowo).",
   "example_pl": "Kto jest tu odpowiedzialny za rejestrację?",
-  "_src": "68aefb71",
+  "_src": "41b142b4",
   "_src_reader": "2a7d63b1"
  },
  "adjective-305": {
@@ -1434,9 +1434,9 @@
  },
  "adjective-311": {
   "translation_pl": "szkodliwy dla zdrowia; niezdrowy",
-  "usage_note_pl": "Także: ungesunder, am ungesundesten.",
+  "usage_note_pl": "Stopniowanie: ungesünder, am ungesündesten; rzadziej ungesunder, am ungesundesten.",
   "example_pl": "Za dużo cukru jest szkodliwe dla zdrowia.",
-  "_src": "b45f3b1d",
+  "_src": "a9f2f5fd",
   "_src_reader": "74ef4e03"
  },
  "adjective-312": {
@@ -1492,7 +1492,7 @@
   "translation_pl": "rozczarowany",
   "usage_note_pl": "Partizip II od enttäuschen. enttäuscht von + Dativ / über + Akkusativ — rozczarowany kimś / czymś.",
   "example_pl": "Jesteśmy rozczarowani hotelem.",
-  "_src": "5e07d334",
+  "_src": "b66ed57c",
   "_src_reader": "ddd7ed59"
  },
  "adjective-322": {
@@ -1519,21 +1519,21 @@
   "translation_pl": "zirytowany",
   "usage_note_pl": "Partizip II od nerven. Wyraz potoczny. genervt von + Dativ.",
   "example_pl": "Jest zirytowany hałasem z budowy.",
-  "_src": "be3f8abc",
+  "_src": "0df96afd",
   "_src_reader": "20e47232"
  },
  "adjective-326": {
   "translation_pl": "zszokowany",
   "usage_note_pl": "Partizip II od schocken; wyraz potoczny, w języku standardowym: schockiert. geschockt von + Dativ.",
   "example_pl": "Wszyscy byli zszokowani tą wiadomością.",
-  "_src": "edd66ea2",
+  "_src": "107147cf",
   "_src_reader": "776de416"
  },
  "adjective-327": {
   "translation_pl": "zestresowany; wykończony",
   "usage_note_pl": "Partizip II od stressen. gestresst von + Dativ.",
   "example_pl": "Przed Bożym Narodzeniem wielu ludzi jest zestresowanych.",
-  "_src": "ead8a518",
+  "_src": "cdc5fae9",
   "_src_reader": "2edbc98c"
  },
  "adjective-328": {
@@ -1553,14 +1553,14 @@
   "translation_pl": "nieprzyjemny; niesympatyczny",
   "usage_note_pl": "jemandem unsympathisch sein (Dativ).",
   "example_pl": "Nowy kolega wydaje mi się niesympatyczny.",
-  "_src": "879b76ef",
+  "_src": "7ae1fa2c",
   "_src_reader": "ef4ab82d"
  },
  "adjective-333": {
   "translation_pl": "niezadowolony",
   "usage_note_pl": "unzufrieden mit + Dativ — niezadowolony z czegoś.",
   "example_pl": "Wielu klientów jest niezadowolonych z obsługi.",
-  "_src": "ff22940a",
+  "_src": "f7261fcb",
   "_src_reader": "3a5ee761"
  },
  "adjective-334": {
@@ -1574,7 +1574,7 @@
   "translation_pl": "zaskoczony",
   "usage_note_pl": "Partizip II od überraschen. überrascht über + Akkusativ / von + Dativ.",
   "example_pl": "Byliśmy zaskoczeni, jak tanie było jedzenie.",
-  "_src": "1e0ef2f6",
+  "_src": "8f7fed62",
   "_src_reader": "a5f17700"
  },
  "adjective-336": {
@@ -1608,7 +1608,7 @@
   "translation_pl": "odczuwający zawroty głowy",
   "usage_note_pl": "Także: schwindelig. Zwykle z Dativem: Mir ist schwindlig.",
   "example_pl": "Kręci mi się w głowie.",
-  "_src": "b597fa95",
+  "_src": "279948f2",
   "_src_reader": "7f8d9051"
  },
  "adjective-341": {
@@ -1927,7 +1927,7 @@
   "_src_reader": "db924e14"
  },
  "adjective-399": {
-  "translation_pl": "biegle, na poziomie negocjacji biznesowych",
+  "translation_pl": "(o znajomości języka) na poziomie negocjacji biznesowych, biegły",
   "usage_note_pl": "Język CV i ogłoszeń o pracy: Englisch verhandlungssicher.",
   "example_pl": "Mówi biegle po angielsku, na poziomie negocjacji biznesowych.",
   "_src": "e4164683",
@@ -1963,14 +1963,14 @@
   "translation_pl": "(+ Dativ) zdolny poradzić sobie (z czymś); dorównujący (komuś), równorzędny",
   "example_pl": "Naprawdę poradzisz sobie z tym zadaniem?",
   "usage_note_pl": "Z Dativem, zwykle z sein, a także z sich fühlen / sich zeigen: jemandem / einer Sache gewachsen sein; sich einer Aufgabe gewachsen fühlen — czuć, że się podoła zadaniu. Także forma czasownika wachsen: Der Baum ist schnell gewachsen. — Drzewo szybko urosło.",
-  "_src": "8689f031",
+  "_src": "fed752f2",
   "_src_reader": "a3aca7d6"
  },
  "adjective-405": {
   "translation_pl": "zniszczony, zaniedbany; który się stoczył, podupadły",
   "example_pl": "Spędziliśmy noc w dość zaniedbanym hotelu przy dworcu.",
   "usage_note_pl": "Często pejoratywnie. Także forma czasownika herunterkommen: Sie ist gerade die Treppe heruntergekommen. — Właśnie zeszła po schodach.",
-  "_src": "570a54ee",
+  "_src": "a78055e8",
   "_src_reader": "5e44c16b"
  },
  "adjective-406": {
@@ -1991,7 +1991,7 @@
   "translation_pl": "zarośnięty",
   "example_pl": "Schodziliśmy nad jezioro wąską ścieżką zarośniętą paprocią.",
   "usage_note_pl": "mit + Dativ (lub von + Dativ): mit Wald überwachsen — zarośnięty lasem. Także forma czasownika überwachsen: Efeu überwächst langsam die ganze Mauer. — Bluszcz powoli porasta cały mur.",
-  "_src": "352bb4a8",
+  "_src": "71b0e4d0",
   "_src_reader": "dd2c59d4"
  },
  "adjective-409": {
@@ -2086,8 +2086,8 @@
   "translation_pl": "zakrwawiony, we krwi; krwawy; kompletny, absolutny (o nowicjuszu)",
   "example_pl": "Po meczu piłki nożnej mój syn miał zakrwawione kolano.",
   "usage_note_pl": "Stałe wyrażenie: ein blutiger Anfänger — kompletny nowicjusz.",
-  "_src": "659b7e3c",
-  "_src_reader": "d9cfcecb"
+  "_src": "26bbaa11",
+  "_src_reader": "02cdbf4a"
  },
  "adjective-423": {
   "translation_pl": "bystry, rozgarnięty, sprytny",
@@ -2247,15 +2247,15 @@
   "translation_pl": "idiotyczny, głupi",
   "example_pl": "To był idiotyczny pomysł, żeby jechać w góry bez kurtki.",
   "usage_note_pl": "Wyraz potoczny i pejoratywny.",
-  "_src": "29810c1b",
+  "_src": "5b4e301d",
   "_src_reader": "99f8bafb"
  },
  "adjective-448": {
   "translation_pl": "odizolowany, odcięty (od innych); pojedynczy, odosobniony",
   "example_pl": "Na wsi starsza kobieta często czuła się odizolowana.",
   "usage_note_pl": "Także forma czasownika isolieren: Das Haus ist gut isoliert. — Dom jest dobrze ocieplony.",
-  "_src": "5fcc54f1",
-  "_src_reader": "49c6ac16"
+  "_src": "535fa309",
+  "_src_reader": "b7e7ba80"
  },
  "adjective-449": {
   "translation_pl": "młodzieżowy, nastoletni; młodzieńczy, młodo wyglądający",
@@ -2268,7 +2268,7 @@
   "translation_pl": "dziecinny, infantylny",
   "example_pl": "Jego dziecinne żarty zaczynają mi działać na nerwy.",
   "usage_note_pl": "Zwykle pejoratywnie. Nie mylić z kindlich — dziecięcy (bez oceny).",
-  "_src": "6d3c098c",
+  "_src": "af22f722",
   "_src_reader": "1aa5bec5"
  },
  "adjective-451": {
@@ -2282,8 +2282,8 @@
   "translation_pl": "śmieszny, niedorzeczny; śmiechu warty, znikomy (o kwocie); śmiesznie (bardzo)",
   "example_pl": "W tym ogromnym kapeluszu wygląda naprawdę śmiesznie.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "5307d836",
-  "_src_reader": "2e2989bd"
+  "_src": "699d0117",
+  "_src_reader": "4c0ab2a8"
  },
  "adjective-453": {
   "translation_pl": "kulawy, sparaliżowany; ospały, powolny, nudny; nieprzekonujący, słaby; osłabły, zdrętwiały (ze zmęczenia)",
@@ -2294,7 +2294,7 @@
     "example_pl": "Jego argument był dość słaby, nikt nie dał się przekonać."
    }
   ],
-  "_src": "e1ba7ca3",
+  "_src": "40d6a635",
   "_src_reader": "687a5b26"
  },
  "adjective-454": {
@@ -2367,14 +2367,14 @@
   "translation_pl": "płaski, równy; przebity (o oponie); banalny, płaski (o dowcipie, słowach); osłupiały; wykończony, bez sił",
   "example_pl": "Okolica jest tu zupełnie płaska, idealna do jazdy na rowerze.",
   "usage_note_pl": "„Banalny” — pejoratywnie. platt sein (pot.): (1) być osłupiałym; (2) być wykończonym. einen Platten haben — złapać gumę.",
-  "_src": "1908594f",
+  "_src": "06616e65",
   "_src_reader": "7478e9b2"
  },
  "adjective-465": {
   "translation_pl": "spłukany, bez grosza; zbankrutowany",
   "example_pl": "Pod koniec miesiąca zwykle jestem spłukany / spłukana.",
   "usage_note_pl": "Wyraz potoczny; w znaczeniu „spłukany” — żartobliwie. Tylko jako orzecznik, nie odmienia się: Ich bin pleite. pleitegehen — zbankrutować.",
-  "_src": "a63075d5",
+  "_src": "49252743",
   "_src_reader": "a304d3c8"
  },
  "adjective-466": {
@@ -2386,8 +2386,8 @@
  "adjective-467": {
   "translation_pl": "religijny; wierzący, pobożny",
   "example_pl": "W naszej dzielnicy jest kilka wspólnot religijnych.",
-  "_src": "67502680",
-  "_src_reader": "f3e60457"
+  "_src": "78f21843",
+  "_src_reader": "2550654c"
  },
  "adjective-468": {
   "translation_pl": "pozostały",
@@ -2398,8 +2398,8 @@
  "adjective-469": {
   "translation_pl": "delikatny, łagodny, lekki; potulny, dobry; przytłumiony, stonowany; łagodnie nachylony",
   "example_pl": "Po treningu pozwalam sobie na delikatny masaż.",
-  "_src": "fed4942a",
-  "_src_reader": "35a8d97c"
+  "_src": "2d51e5c1",
+  "_src_reader": "a806e20f"
  },
  "adjective-470": {
   "translation_pl": "ohydny, obrzydliwy, okropny; okropnie (bardzo)",
@@ -2425,7 +2425,7 @@
   "translation_pl": "prosty, nieskomplikowany; niewyszukany, prymitywny; mało bystry, ograniczony",
   "example_pl": "Rozwiązanie było zupełnie proste, musieliśmy tylko wyciągnąć wtyczkę.",
   "usage_note_pl": "„Niewyszukany” — często pejoratywnie, „mało bystry” — pejoratywnie.",
-  "_src": "04f26133",
+  "_src": "829591f3",
   "_src_reader": "a1f535e1"
  },
  "adjective-474": {
@@ -2471,7 +2471,7 @@
   "translation_pl": "uparty, zawzięty; nieustępliwie, nie odstępując (od czegoś)",
   "example_pl": "Z moim upartym bratem po prostu nie da się dyskutować o polityce.",
   "usage_note_pl": "Wyraz potoczny, pejoratywny. Stałe wyrażenie: auf stur schalten — uprzeć się, nie iść na żadne ustępstwa.",
-  "_src": "83140c56",
+  "_src": "19e1a5dc",
   "_src_reader": "f72b4dcd"
  },
  "adjective-481": {
@@ -2544,8 +2544,8 @@
  "adjective-491": {
   "translation_pl": "nieszczery, nieuczciwy; nieuczciwy, mający lepkie ręce",
   "example_pl": "Nie lubię nieszczerych komplementów, lepiej powiedz mi prawdę.",
-  "_src": "458a458f",
-  "_src_reader": "f5ea0f23"
+  "_src": "7507ea28",
+  "_src_reader": "c9b7bb34"
  },
  "adjective-492": {
   "translation_pl": "niekompetentny, nieudolny; niezdolny (do czegoś)",
@@ -2611,8 +2611,8 @@
   "translation_pl": "zbity z tropu, zmieszany; splątany, zdezorientowany",
   "example_pl": "Po jego odpowiedzi pełnej sprzeczności byłem zupełnie zbity z tropu.",
   "usage_note_pl": "Także forma czasownika verwirren: Die Frage hat mich verwirrt. — To pytanie zbiło mnie z tropu.",
-  "_src": "f2b3eb2a",
-  "_src_reader": "1ae256ef"
+  "_src": "2dfec5dc",
+  "_src_reader": "108b6699"
  },
  "adjective-502": {
   "translation_pl": "korzystny, sprzyjający; twarzowy (o wyglądzie)",
@@ -2638,7 +2638,7 @@
   "translation_pl": "niechętny (czemuś), nieprzychylnie nastawiony",
   "example_pl": "Wielu starszych pracowników jest raczej niechętnie nastawionych do nowych programów komputerowych.",
   "usage_note_pl": "Zwykle z Dativem: einer Sache abgeneigt sein. nicht abgeneigt sein — nie mieć nic przeciwko temu.",
-  "_src": "7f78bcd7",
+  "_src": "58a752a4",
   "_src_reader": "7d293441"
  },
  "adjective-506": {
@@ -2670,7 +2670,7 @@
   "translation_pl": "akademicki, uniwersytecki, wyższy (o wykształceniu); suchy, oderwany od życia; czysto teoretyczny, jałowy (o pytaniu)",
   "example_pl": "Na to stanowisko potrzebne jest wyższe wykształcenie.",
   "usage_note_pl": "W znaczeniu „suchy, oderwany od życia” — pejoratywnie.",
-  "_src": "75d9e510",
+  "_src": "312be016",
   "_src_reader": "951d4032"
  },
  "adjective-511": {
@@ -2732,8 +2732,8 @@
  "adjective-520": {
   "translation_pl": "pobudzający, tonizujący; ciekawy, ożywiony (o rozmowie)",
   "example_pl": "Zielona herbata działa lekko pobudzająco.",
-  "_src": "9e8cea7b",
-  "_src_reader": "fe6d39d1"
+  "_src": "0723c9e3",
+  "_src_reader": "004b2f75"
  },
  "adjective-521": {
   "translation_pl": "poglądowy, żywy, obrazowy",
@@ -2854,7 +2854,7 @@
   "translation_pl": "banalny, oklepany; zwyczajny, prozaiczny",
   "example_pl": "Dialogi w tym filmie były niestety dość banalne.",
   "usage_note_pl": "Wyraz książkowy; w znaczeniu „banalny, oklepany” — pejoratywnie.",
-  "_src": "430d203b",
+  "_src": "2fc6533d",
   "_src_reader": "89757416"
  },
  "adjective-540": {
@@ -2975,11 +2975,21 @@
   "_src_reader": "9c6902e4"
  },
  "adjective-558": {
-  "translation_pl": "uzasadniony, słuszny, zasadny",
+  "translation_pl": "uzasadniony, słuszny, zasadny; mający prawo (do czegoś)",
   "example_pl": "To zasadne pytanie, na które chętnie odpowiem.",
-  "usage_note_pl": "Także forma czasownika berechtigen: zu etwas berechtigt sein — mieć prawo do czegoś.",
-  "_src": "e26f57f6",
-  "_src_reader": "5025bbab"
+  "usage_note_pl": "Także imiesłów czasownika berechtigen — dawać prawo.",
+  "complements": [
+   {
+    "meaning_pl": "mający prawo (do czegoś)",
+    "note_pl": "mieć prawo do czegoś: Mit diesem Ticket ist man zur Rückfahrt berechtigt."
+   },
+   {
+    "meaning_pl": "mający prawo (do czegoś)",
+    "note_pl": "+ bezokolicznik z zu: Nur Mitglieder sind berechtigt, an der Wahl teilzunehmen. — Tylko członkowie mają prawo uczestniczyć w wyborach."
+   }
+  ],
+  "_src": "93683e51",
+  "_src_reader": "4fbe4e1e"
  },
  "adjective-559": {
   "translation_pl": "skromny; prosty, niewyszukany; niewielki, skromny (o sumie, sukcesie); kiepski, marny",
@@ -3043,11 +3053,11 @@
   "_src_reader": "bfe525ab"
  },
  "adjective-568": {
-  "translation_pl": "uzbrojony; uzbrojony, zaopatrzony (w coś)",
+  "translation_pl": "uzbrojony; (przen.) uzbrojony, zaopatrzony (w coś)",
   "example_pl": "Przed wejściem do banku stało dwóch uzbrojonych ochroniarzy.",
   "usage_note_pl": "W znaczeniu „zaopatrzony (w coś)” — żartobliwie: mit einer Kamera bewaffnet — uzbrojony w aparat fotograficzny.",
-  "_src": "898f1144",
-  "_src_reader": "3962e7cc"
+  "_src": "f307f521",
+  "_src_reader": "9f80a467"
  },
  "adjective-569": {
   "translation_pl": "znamienny, charakterystyczny (für — dla)",
@@ -3095,7 +3105,7 @@
   "translation_pl": "biurokratyczny, administracyjny; biurokratyczny, formalistyczny",
   "example_pl": "Wniosek o wizę wiązał się z dużą biurokratyczną mitręgą.",
   "usage_note_pl": "W znaczeniu „biurokratyczny, formalistyczny” — pejoratywnie.",
-  "_src": "d1b7e45a",
+  "_src": "cfa7b6ec",
   "_src_reader": "bcfe5a7c"
  },
  "adjective-576": {
@@ -3153,7 +3163,7 @@
   "translation_pl": "służalczy, uniżony",
   "example_pl": "Z uniżonym ukłonem kelner otworzył drzwi bogatemu gościowi.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "e5f0370e",
+  "_src": "7e3087c8",
   "_src_reader": "ed3c2596"
  },
  "adjective-585": {
@@ -3276,7 +3286,7 @@
   "translation_pl": "dziwny, osobliwy; właściwy, typowy (dla kogoś)",
   "example_pl": "Po burzy nad wsią zawisła dziwna cisza.",
   "usage_note_pl": "W znaczeniu „właściwy” — z Dativem: mit der ihm eigentümlichen Ruhe — z właściwym mu spokojem.",
-  "_src": "14ee1062",
+  "_src": "1f07ff71",
   "_src_reader": "cbd83064"
  },
  "adjective-604": {
@@ -3295,7 +3305,7 @@
   "translation_pl": "zarozumiały, wyniosły, zadufany w sobie",
   "example_pl": "Jej zarozumiały kuzyn mówi tylko o swoim drogim samochodzie.",
   "usage_note_pl": "Wyraz pejoratywny. Także forma czasownika sich einbilden: eine eingebildete Krankheit — urojona choroba.",
-  "_src": "38b8a16f",
+  "_src": "a4da8f31",
   "_src_reader": "36e3417b"
  },
  "adjective-607": {
@@ -3332,7 +3342,7 @@
   "translation_pl": "żałosny, lichy, nędzny; źle, kiepsko (o samopoczuciu); podły, nikczemny; straszny, strasznie (wzmacnia)",
   "example_pl": "Rodzina latami mieszkała w nędznym mieszkaniu bez ogrzewania.",
   "usage_note_pl": "mir ist elend — źle się czuję. W znaczeniu „podły” — pejoratywnie; w znaczeniu „straszny, strasznie” — potocznie.",
-  "_src": "1ec774a0",
+  "_src": "2cb6edaa",
   "_src_reader": "18ba529e"
  },
  "adjective-613": {
@@ -3372,7 +3382,7 @@
   "translation_pl": "ograniczony, zaściankowy, o wąskich horyzontach",
   "example_pl": "Z tak zaściankowymi poglądami nie zajdziesz daleko w międzynarodowym zespole.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "5a52883c",
+  "_src": "9871699a",
   "_src_reader": "dae34d32"
  },
  "adjective-619": {
@@ -3405,7 +3415,7 @@
   "translation_pl": "żałosny, nędzny; beznadziejny, okropny (o jakości); podły, nikczemny; straszny, strasznie (wzmacnia)",
   "example_pl": "Ze starego młyna nad jeziorem została już tylko żałosna ruina.",
   "usage_note_pl": "W znaczeniu „podły, nikczemny” — pejoratywnie.",
-  "_src": "a05945f0",
+  "_src": "606c3ff6",
   "_src_reader": "72463b0b"
  },
  "adjective-624": {
@@ -3464,7 +3474,7 @@
   "translation_pl": "nastawiony na ekspansję, szybko się rozrastający, rosnący",
   "example_pl": "Sieć kawiarni realizuje ekspansywną strategię i co miesiąc otwiera nowe filie.",
   "usage_note_pl": "O człowieku „wylewny, żywiołowy” to po niemiecku temperamentvoll, überschwänglich, nie expansiv.",
-  "_src": "93319205",
+  "_src": "f01477bd",
   "_src_reader": "8dc1638f"
  },
  "adjective-633": {
@@ -3484,7 +3494,7 @@
   "translation_pl": "mdły, bez smaku; nudny, nieciekawy",
   "example_pl": "Do ryby był niestety tylko mdły sos z torebki.",
   "usage_note_pl": "Wyraz pejoratywny. Także: fade (podstawowa pisownia według Dudena).",
-  "_src": "e78d750a",
+  "_src": "9b9a1fe0",
   "_src_reader": "02725683"
  },
  "adjective-636": {
@@ -3537,7 +3547,7 @@
   "translation_pl": "pożyteczny, korzystny (dla czegoś)",
   "example_pl": "Ciągły hałas w biurze typu open space niezbyt sprzyja pracy.",
   "usage_note_pl": "Z Dativem lub z für: der Gesundheit förderlich sein — być korzystnym dla zdrowia.",
-  "_src": "f6fc3651",
+  "_src": "33d1b0ea",
   "_src_reader": "4672fe31"
  },
  "adjective-644": {
@@ -3557,7 +3567,7 @@
   "translation_pl": "wątpliwy, dyskusyjny; podejrzany, szemrany (o ludziach, lokalach)",
   "example_pl": "Firma sprzedaje swoje produkty dość wątpliwymi metodami.",
   "usage_note_pl": "W znaczeniu „podejrzany, szemrany” — pejoratywnie.",
-  "_src": "6105223e",
+  "_src": "d8e01ecc",
   "_src_reader": "c9cd35ce"
  },
  "adjective-647": {
@@ -3671,14 +3681,14 @@
   "translation_pl": "gadatliwy, rozgadany",
   "example_pl": "Nasza gadatliwa sąsiadka zawsze pierwsza wie, co się dzieje w budynku.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "81db8fbf",
+  "_src": "50ba4159",
   "_src_reader": "d41e45d8"
  },
  "adjective-665": {
   "translation_pl": "spuchnięty, opuchnięty; napuszony, górnolotny",
   "example_pl": "Ze spuchniętą kostką ledwo mógł chodzić.",
   "usage_note_pl": "W znaczeniu „napuszony” — pejoratywnie. Także forma czasownika schwellen — puchnąć.",
-  "_src": "884d940d",
+  "_src": "82632d5f",
   "_src_reader": "61c2f923"
  },
  "adjective-666": {
@@ -3711,14 +3721,14 @@
   "translation_pl": "pewien, określony; pewien, jakiś (o stopniu); niewątpliwy, pewny",
   "example_pl": "W pewnych sytuacjach mądrzej jest po prostu nic nie mówić.",
   "usage_note_pl": "Stałe wyrażenie: sich einer Sache (Genitiv) gewiss sein — być pewnym czegoś.",
-  "_src": "0125e7a9",
+  "_src": "defd51cb",
   "_src_reader": "485efda4"
  },
  "adjective-671": {
   "translation_pl": "afektowany, manieryczny, nienaturalny",
   "example_pl": "Mówiła afektowanym głosem, który zupełnie do niej nie pasował.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "3458bf3a",
+  "_src": "b13432cc",
   "_src_reader": "a2053037"
  },
  "adjective-672": {
@@ -3794,7 +3804,7 @@
   "translation_pl": "obłudny, nieszczery",
   "example_pl": "Po kłótni napisał do mnie obłudną wiadomość pełną komplementów.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "93bf7789",
+  "_src": "da6bc207",
   "_src_reader": "196fa4fa"
  },
  "adjective-684": {
@@ -3846,7 +3856,7 @@
   "translation_pl": "obłudny",
   "example_pl": "Jego obłudny uśmiech zdradzał, że nie mówi poważnie.",
   "usage_note_pl": "Wyraz przestarzały; dziś zwykle heuchlerisch.",
-  "_src": "695ab4bb",
+  "_src": "db1a1f1b",
   "_src_reader": "019614d8"
  },
  "adjective-692": {
@@ -3872,7 +3882,7 @@
   "translation_pl": "ignorancki, niezorientowany",
   "example_pl": "Pewien turysta ignorant głośno rozmawiał przez telefon w świątyni.",
   "usage_note_pl": "Wyraz książkowy, pejoratywny.",
-  "_src": "2fb7ebc8",
+  "_src": "a1d7a7fe",
   "_src_reader": "ef5a3e48"
  },
  "adjective-696": {
@@ -4116,7 +4126,7 @@
   "translation_pl": "skorumpowany, sprzedajny; przegniły (o systemie)",
   "example_pl": "W filmie dziennikarka demaskuje skorumpowanego policjanta.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "8576e04c",
+  "_src": "91ed6fca",
   "_src_reader": "8ff0a471"
  },
  "adjective-733": {
@@ -4155,7 +4165,7 @@
   "translation_pl": "kapryśny, humorzasty, zmienny w nastrojach",
   "example_pl": "Z naszym kapryśnym kocurem nigdy nie wiadomo, czy chce się przytulić, czy podrapać.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "26632398",
+  "_src": "42ff05ae",
   "_src_reader": "7c83ab32"
  },
  "adjective-739": {
@@ -4491,7 +4501,7 @@
   "translation_pl": "szczery, otwarty",
   "example_pl": "W szczerym wywiadzie aktorka opowiedziała o swoich lękach.",
   "usage_note_pl": "Żartobliwie: ein offenherziges Kleid — sukienka z głębokim dekoltem.",
-  "_src": "229cb7b1",
+  "_src": "b6df3763",
   "_src_reader": "c31642ea"
  },
  "adjective-791": {
@@ -4518,7 +4528,7 @@
   "translation_pl": "prawosławny; ortodoksyjny, ściśle przestrzegający zasad religii; ortodoksyjny, dogmatyczny (o poglądach)",
   "example_pl": "Prawosławni chrześcijanie w tym kraju obchodzą Boże Narodzenie dopiero 7 stycznia.",
   "usage_note_pl": "W trzecim znaczeniu — książkowo, często pejoratywnie.",
-  "_src": "84f23440",
+  "_src": "ec0458a6",
   "_src_reader": "6d271fab"
  },
  "adjective-795": {
@@ -4546,7 +4556,7 @@
   "translation_pl": "ostry, gryzący (o zapachu); natrętny, natarczywy",
   "example_pl": "W windzie wciąż unosił się ostry zapach dymu papierosowego.",
   "usage_note_pl": "W drugim znaczeniu — pejoratywnie.",
-  "_src": "a220596a",
+  "_src": "bc6ddfe0",
   "_src_reader": "d34ad60e"
  },
  "adjective-799": {
@@ -4560,7 +4570,7 @@
   "translation_pl": "peryferyjny, położony na obrzeżach; drugorzędny",
   "example_pl": "Czynsze w peryferyjnych dzielnicach są znacznie niższe niż w centrum.",
   "usage_note_pl": "Wyraz książkowy. Przestarzały wariant: peripherisch.",
-  "_src": "02e1bb17",
+  "_src": "2f60c279",
   "_src_reader": "72c1a04c"
  },
  "adjective-801": {
@@ -4626,7 +4636,7 @@
   "translation_pl": "prowincjonalny",
   "example_pl": "Wielu mieszkańców dużych miast podśmiewa się z rzekomo prowincjonalnego życia na wsi.",
   "usage_note_pl": "Zwykle pejoratywnie.",
-  "_src": "4061f46f",
+  "_src": "0874f0a9",
   "_src_reader": "a5050b2f"
  },
  "adjective-811": {
@@ -4673,7 +4683,7 @@
   "translation_pl": "rozmowny, gadatliwy",
   "example_pl": "Rozmowny taksówkarz opowiedział nam w czasie jazdy całą historię swojego życia.",
   "usage_note_pl": "Często pejoratywnie.",
-  "_src": "ecd3116e",
+  "_src": "849cc0a8",
   "_src_reader": "9fc6abb5"
  },
  "adjective-818": {
@@ -4747,7 +4757,7 @@
   "translation_pl": "bezceremonialny, nieliczący się z innymi; bezwzględny, bezlitosny",
   "example_pl": "Nasi sąsiedzi, którzy nie liczą się z nikim, prawie każdej nocy imprezują do trzeciej.",
   "usage_note_pl": "W znaczeniu „bezceremonialny” — pejoratywnie.",
-  "_src": "ae24c5dd",
+  "_src": "de4b6c17",
   "_src_reader": "752f4663"
  },
  "adjective-829": {
@@ -4818,7 +4828,7 @@
   "translation_pl": "mglisty, niejasny, nieprecyzyjny; gąbczasty, miękki; nalany, zwiotczały",
   "example_pl": "Na moje konkretne pytanie o pensję firma udzieliła tylko mglistej odpowiedzi.",
   "usage_note_pl": "W znaczeniach „mglisty” i „nalany” — pejoratywnie.",
-  "_src": "42bbdd7c",
+  "_src": "ef93a78a",
   "_src_reader": "6c902bad"
  },
  "adjective-840": {
@@ -4895,7 +4905,7 @@
   "translation_pl": "bezsumienny, pozbawiony skrupułów",
   "example_pl": "Pozbawieni skrupułów oszuści dzwonią do starszych ludzi i podają się za ich wnuków.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "1e445d72",
+  "_src": "af60cdd4",
   "_src_reader": "828dcce7"
  },
  "adjective-852": {
@@ -4928,7 +4938,7 @@
   "translation_pl": "drobiazgowy, małostkowy, kazuistyczny",
   "example_pl": "Swoimi drobiazgowymi zastrzeżeniami przeciągnął całe zebranie.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "880d9c7a",
+  "_src": "8f09390c",
   "_src_reader": "5a4aa212"
  },
  "adjective-857": {
@@ -4959,7 +4969,7 @@
   "translation_pl": "uparty, zatwardziały",
   "example_pl": "Mój uparty dziadek mimo bólu kolana nie chce iść do lekarza.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "6e1b38e5",
+  "_src": "43cb035b",
   "_src_reader": "87712f8d"
  },
  "adjective-862": {
@@ -5065,7 +5075,7 @@
   "translation_pl": "totalitarny",
   "example_pl": "Powieść Orwella „Rok 1984” pokazuje, jak totalitarny system kontroluje myśli ludzi.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "77f18d29",
+  "_src": "f0dd6ba7",
   "_src_reader": "8a2cbd51"
  },
  "adjective-878": {
@@ -5108,7 +5118,7 @@
   "translation_pl": "despotyczny, tyrański",
   "example_pl": "W baśni dziewczynka cierpi z powodu swojej despotycznej macochy.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "89f5f55c",
+  "_src": "a0475c3a",
   "_src_reader": "96588a7d"
  },
  "adjective-885": {
@@ -5439,7 +5449,7 @@
   "translation_pl": "zepsuty, nieświeży (o żywności); zepsuty, zdeprawowany (moralnie)",
   "example_pl": "W lodówce znalazłem już tylko zepsuty jogurt.",
   "usage_note_pl": "W znaczeniu „zdeprawowany” — podniośle, pejoratywnie. Także forma czasownika verderben — psuć (się).",
-  "_src": "2c3b17eb",
+  "_src": "ec8455cd",
   "_src_reader": "82455039"
  },
  "adjective-938": {
@@ -5493,7 +5503,7 @@
   "translation_pl": "kłamliwy; obłudny, fałszywy",
   "example_pl": "Mam definitywnie dość jego kłamliwych wymówek.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "39474702",
+  "_src": "89dcdd44",
   "_src_reader": "f8cefff9"
  },
  "adjective-946": {
@@ -5505,13 +5515,13 @@
  "adjective-947": {
   "translation_pl": "zamknięty (na klucz); zamknięty w sobie, skryty, nietowarzyski (o człowieku, twarzy)",
   "example_pl": "Zza zamkniętych drzwi dochodziły ciche głosy.",
-  "usage_note_pl": "„Zamknięty na klucz” — forma czasownika verschließen.",
+  "usage_note_pl": "W znaczeniu „zamknięty (na klucz)” — imiesłów czasownika verschließen.",
   "additional_examples": [
    {
     "example_pl": "Nasz nowy współlokator jest dość zamknięty w sobie i przeważnie siedzi w swoim pokoju."
    }
   ],
-  "_src": "79f1d794",
+  "_src": "86264da3",
   "_src_reader": "6aacd71f"
  },
  "adjective-948": {
@@ -5583,8 +5593,8 @@
   "translation_pl": "wizjonerski, dalekowzroczny, nowatorski; przypominający widzenie, nierzeczywisty",
   "example_pl": "Swoją wizjonerską koncepcją centrów miast bez samochodów architekt wyprzedzał swoje czasy.",
   "usage_note_pl": "Wyraz książkowy. Nie mylić z rzeczownikiem der Visionär — wizjoner.",
-  "_src": "d18fe2dc",
-  "_src_reader": "40533660"
+  "_src": "2ce38dd9",
+  "_src_reader": "77b1e371"
  },
  "adjective-959": {
   "translation_pl": "poprzedzający, poprzedni",
@@ -5610,7 +5620,7 @@
   "translation_pl": "leżący przed (czymś), położony przy brzegu",
   "example_pl": "Podczas odpływu do leżącej przy brzegu piaszczystej łachy można dojść pieszo.",
   "usage_note_pl": "Z Dativem: der Küste vorgelagert — położony u wybrzeży.",
-  "_src": "7cc8687e",
+  "_src": "7c53cf83",
   "_src_reader": "029f94f6"
  },
  "adjective-963": {
@@ -5624,7 +5634,7 @@
   "translation_pl": "wulgarny, prostacki, ordynarny; uproszczony, prymitywny",
   "example_pl": "Moja babcia nie lubi filmów z wulgarnym językiem.",
   "usage_note_pl": "Wyraz książkowy; w znaczeniu „wulgarny” — pejoratywnie.",
-  "_src": "e370882e",
+  "_src": "cfbe10ac",
   "_src_reader": "5c67f684"
  },
  "adjective-965": {
@@ -5974,7 +5984,7 @@
   "translation_pl": "nadęty, napuszony, zarozumiały",
   "example_pl": "Jej nowy chłopak to dość napuszony typ, który mówi tylko o sobie.",
   "usage_note_pl": "Wyraz potoczny, pejoratywny. Także forma czasownika aufblasen — nadmuchiwać: ein aufgeblasener Luftballon — nadmuchany balonik.",
-  "_src": "d5357af3",
+  "_src": "a01db0a1",
   "_src_reader": "49c0deee"
  },
  "adjective-1019": {
@@ -6145,7 +6155,7 @@
   "translation_pl": "odpowiedni, dany, (ten,) o którym mowa",
   "example_pl": "Proszę oddać odpowiedni formularz w sekretariacie do piątku.",
   "usage_note_pl": "Zwykle jako przydawka. Także przyimek (+ Akkusativ): betreffend Ihre Anfrage — w sprawie Państwa zapytania (w korespondencji handlowej).",
-  "_src": "d47911f2",
+  "_src": "5b0eae6a",
   "_src_reader": "c2df8fa0"
  },
  "adjective-1046": {
@@ -6217,7 +6227,7 @@
   "translation_pl": "burżuazyjny, mieszczański, (z) klasy średniej; obywatelski, cywilny (o prawach, prawie); drobnomieszczański, zaściankowy",
   "example_pl": "Rodzice chcieli, żeby prowadził stabilne mieszczańskie życie z domem i rodziną.",
   "usage_note_pl": "W znaczeniu „drobnomieszczański” — pejoratywnie.",
-  "_src": "3922f68f",
+  "_src": "bdb47731",
   "_src_reader": "2fec112d"
  },
  "adjective-1057": {
@@ -6409,7 +6419,7 @@
   "translation_pl": "próżny, zakochany w sobie",
   "example_pl": "Mój brat jest tak próżny, że nie może przejść obok żadnego lustra.",
   "usage_note_pl": "Wyraz pejoratywny. Wychodzące z użycia: eitel (nieodmienne) + rzeczownik — czysty, sam: eitel Glück — czyste szczęście.",
-  "_src": "666fc74a",
+  "_src": "0f3a88f4",
   "_src_reader": "47e12d2d"
  },
  "adjective-1087": {
@@ -6600,8 +6610,8 @@
  "adjective-1116": {
   "translation_pl": "związany (zobowiązaniami, umową), zobowiązany; oprawiony, w oprawie (o książce); przywiązany (do czegoś); zajęty (o człowieku w związku)",
   "example_pl": "Jeszcze przez dwa lata jestem związany umową z operatorem komórkowym.",
-  "usage_note_pl": "Zwykle: an etwas gebunden sein — być związanym czymś, zależeć od czegoś. in Leder gebunden — w skórzanej oprawie. „Przywiązany”, „oprawiony” — formy czasownika binden.",
-  "_src": "f9a8875b",
+  "usage_note_pl": "Zwykle: an etwas gebunden sein — być związanym czymś, zależeć od czegoś. in Leder gebunden — w skórzanej oprawie. Pod względem formy — imiesłów czasownika binden.",
+  "_src": "fc62cee3",
   "_src_reader": "f0a0915e"
  },
  "adjective-1117": {
@@ -6683,7 +6693,7 @@
   "translation_pl": "miękki, gładki, elastyczny (o skórze, włosach, materiale); gibki, giętki (o ciele, ruchach); elastyczny, wykrętny (o człowieku)",
   "example_pl": "Ten krem już po kilku dniach sprawia, że skóra staje się miękka i gładka.",
   "usage_note_pl": "W trzecim znaczeniu — często pejoratywnie.",
-  "_src": "7e7db894",
+  "_src": "76810682",
   "_src_reader": "4d2ca6bd"
  },
  "adjective-1130": {
@@ -6786,7 +6796,7 @@
   "translation_pl": "boski; boski, zachwycający (o smaku, głosie)",
   "example_pl": "W wielu dawnych podaniach boskie moce ingerują w życie ludzi.",
   "usage_note_pl": "W drugim znaczeniu często żartobliwie.",
-  "_src": "e85a20a4",
+  "_src": "fe4221ee",
   "_src_reader": "5c1406cb"
  },
  "adjective-1146": {
@@ -6866,7 +6876,7 @@
   "translation_pl": "wyniosły, zarozumiały, zadzierający nosa",
   "example_pl": "Nowa sąsiadka jest tak zarozumiała, że na klatce schodowej nawet nie mówi „dzień dobry”.",
   "usage_note_pl": "Wyraz potoczny, pejoratywny.",
-  "_src": "a401d370",
+  "_src": "0d57b176",
   "_src_reader": "ff3cf08f"
  },
  "adjective-1159": {
@@ -6904,7 +6914,7 @@
   "translation_pl": "histeryczny, rozhisteryzowany",
   "example_pl": "Fani powitali zespół histerycznym piskiem.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "3f36a977",
+  "_src": "f8a1a481",
   "_src_reader": "945d8519"
  },
  "adjective-1165": {
@@ -7001,7 +7011,7 @@
   "translation_pl": "ziemski, doczesny; ziemski (dotyczący planety Ziemia)",
   "example_pl": "Dla starego mnicha ziemskie sprawy, takie jak pieniądze i majątek, nie miały znaczenia.",
   "usage_note_pl": "Podniośle: den Weg alles Irdischen gehen — umrzeć; (żart.) zepsuć się, zużyć się.",
-  "_src": "dd57bfa7",
+  "_src": "bf88dd61",
   "_src_reader": "a8108495"
  },
  "adjective-1180": {
@@ -7047,7 +7057,7 @@
   "translation_pl": "opanowany, zachowujący zimną krew; bezlitosny, bezduszny",
   "example_pl": "Nawet w serii rzutów karnych nasz młody bramkarz pozostał zadziwiająco opanowany.",
   "usage_note_pl": "W drugim znaczeniu — pejoratywnie.",
-  "_src": "8add8130",
+  "_src": "7359f44a",
   "_src_reader": "61670361"
  },
  "adjective-1187": {
@@ -7067,7 +7077,7 @@
   "translation_pl": "małostkowy, drobiazgowy",
   "example_pl": "Nasz małostkowy właściciel mieszkania skarży się na każdą plamkę na ścianie.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "76457199",
+  "_src": "84ac0ff7",
   "_src_reader": "c98dd33e"
  },
  "adjective-1190": {
@@ -7190,7 +7200,7 @@
   "translation_pl": "lekkomyślny, nierozważny, nieodpowiedzialny",
   "example_pl": "Przez jego lekkomyślne obchodzenie się z pieniędzmi rodzina wkrótce miała duże długi.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "dc09e6c1",
+  "_src": "4bb0b2ef",
   "_src_reader": "8edaa219"
  },
  "adjective-1209": {
@@ -7429,7 +7439,7 @@
   "translation_pl": "chory, oburzający, absurdalny; zboczony, wynaturzony",
   "example_pl": "Właściwie to chore, że zimą w supermarkecie można kupić truskawki z Chile.",
   "usage_note_pl": "W znaczeniu „chory, absurdalny” — potocznie; w znaczeniu „zboczony” — pejoratywnie i często obraźliwie.",
-  "_src": "bc46d7ad",
+  "_src": "41f0b867",
   "_src_reader": "77cc5886"
  },
  "adjective-1246": {
@@ -7468,7 +7478,7 @@
   "translation_pl": "prymitywny, bardzo prosty; lichy, prowizoryczny; prymitywny, ograniczony (o człowieku, poglądach)",
   "example_pl": "Na początek wystarczy zupełnie prymitywny program, który tylko dodaje liczby.",
   "usage_note_pl": "W znaczeniu „lichy” — często pejoratywnie, w znaczeniu „ograniczony” — pejoratywnie.",
-  "_src": "8fb0d1d5",
+  "_src": "56030c35",
   "_src_reader": "0eb12173"
  },
  "adjective-1252": {
@@ -7617,7 +7627,7 @@
   "translation_pl": "wytarty, obdrapany; nędzny, marny; podły, nikczemny; skąpy, małostkowy",
   "example_pl": "Przyszedł na rozmowę kwalifikacyjną w wytartej kurtce z dziurami na rękawach.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "afb9726f",
+  "_src": "b1b4bea9",
   "_src_reader": "ab5b1080"
  },
  "adjective-1275": {
@@ -7637,7 +7647,7 @@
   "translation_pl": "schizofreniczny, chory na schizofrenię; sprzeczny, absurdalny",
   "example_pl": "Przy zaburzeniach schizofrenicznych szczególnie ważne jest wczesne leczenie.",
   "usage_note_pl": "W znaczeniu przenośnym — często pejoratywnie; takie użycie może urażać osoby chore na schizofrenię.",
-  "_src": "3f62520b",
+  "_src": "4bd28759",
   "_src_reader": "c13a2dcb"
  },
  "adjective-1278": {
@@ -7717,7 +7727,7 @@
   "translation_pl": "zadowolony z siebie",
   "example_pl": "Z uśmiechem pełnym samozadowolenia odebrał nagrodę.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "ba921dd3",
+  "_src": "3525a0c5",
   "_src_reader": "3f14700f"
  },
  "adjective-1291": {
@@ -7742,7 +7752,7 @@
   "translation_pl": "sentymentalny",
   "example_pl": "Na widok starych zdjęć mój ojciec zrobił się bardzo sentymentalny.",
   "usage_note_pl": "Często pejoratywnie (zbyt uczuciowy, ckliwy).",
-  "_src": "3a04e7f5",
+  "_src": "c4e207e3",
   "_src_reader": "2abd6bbf"
  },
  "adjective-1295": {
@@ -7799,7 +7809,7 @@
   "translation_pl": "drobnomieszczański, zaściankowy, konserwatywny",
   "example_pl": "Moje dzieci uważają nasze spokojne osiedle za okropnie drobnomieszczańskie.",
   "usage_note_pl": "Wyraz potoczny i pejoratywny.",
-  "_src": "fb76b915",
+  "_src": "7ca5262b",
   "_src_reader": "bc583418"
  },
  "adjective-1304": {
@@ -7846,7 +7856,7 @@
   "translation_pl": "sterylny; bezpłodny; bezduszny, chłodny (o stylu, wystroju)",
   "example_pl": "Lekarka otworzyła opakowanie sterylnych rękawiczek.",
   "usage_note_pl": "W trzecim znaczeniu — książkowo, pejoratywnie.",
-  "_src": "1b8bf0f5",
+  "_src": "74d345a7",
   "_src_reader": "b8f92237"
  },
  "adjective-1311": {
@@ -7947,7 +7957,7 @@
   "translation_pl": "głupi, nierozsądny; bezsensowny, daremny",
   "example_pl": "Wtedy podjąłem głupią decyzję i sprzedałem samochód za tanio.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "2080acc0",
+  "_src": "f675b0e6",
   "_src_reader": "a12af4ae"
  },
  "adjective-1327": {
@@ -7967,7 +7977,7 @@
   "translation_pl": "przytulny, swojski; bliski, serdeczny",
   "example_pl": "Wieczorem cała rodzina siedziała w ścisłym rodzinnym gronie przy kominku.",
   "usage_note_pl": "Wyraz podniosły, wychodzący z użycia; często żartobliwie.",
-  "_src": "f8a84003",
+  "_src": "c45ff1d3",
   "_src_reader": "9ebe7709"
  },
  "adjective-1330": {
@@ -8007,7 +8017,7 @@
   "translation_pl": "znużony, zmęczony (kimś, czymś)",
   "example_pl": "W pewnym momencie miała dość ciągłego hałasu ulicznego i przeprowadziła się na wieś.",
   "usage_note_pl": "Tylko w wyrażeniu jemandes / einer Sache (Genitiv) überdrüssig sein / werden — zmęczyć się kimś / czymś, mieć dość kogoś / czegoś.",
-  "_src": "04beecf1",
+  "_src": "f342d2ba",
   "_src_reader": "f2563bd2"
  },
  "adjective-1336": {
@@ -8033,7 +8043,7 @@
   "translation_pl": "swawolny, rozbrykany, zawadiacki, rozochocony ponad miarę; wyniosły, zarozumiały",
   "example_pl": "Rozbrykane dzieci wskoczyły do jeziora w ubraniach.",
   "usage_note_pl": "W znaczeniu „wyniosły, zarozumiały” — wyraz przestarzały (spotykany w baśniach).",
-  "_src": "071d7ad1",
+  "_src": "23717547",
   "_src_reader": "2ddf0412"
  },
  "adjective-1340": {
@@ -8164,7 +8174,7 @@
   "translation_pl": "niedostępny cenowo, niebotycznie drogi; bezcenny; niezastąpiony, na wagę złota (dla kogoś)",
   "example_pl": "W centrum miasta mieszkania stały się dla młodych rodzin niemal niedostępne cenowo.",
   "usage_note_pl": "W znaczeniu „niezastąpiony” (Du bist unbezahlbar!) — potocznie, żartobliwie.",
-  "_src": "4f9b30b2",
+  "_src": "ff8378bc",
   "_src_reader": "6d6f78c7"
  },
  "adjective-1361": {
@@ -8220,7 +8230,7 @@
   "translation_pl": "oburzający, niesłychany; ogromny, niewiarygodny; niewiarygodnie, niezmiernie",
   "example_pl": "Uważam, że to oburzające, jak nieuprzejmie potraktowano nas w hotelu.",
   "usage_note_pl": "W znaczeniu „oburzający” — pejoratywnie. W stylu podniosłym: unerhörte Bitte — niewysłuchana prośba.",
-  "_src": "e67ed0a6",
+  "_src": "0c67e2e8",
   "_src_reader": "b7c441f1"
  },
  "adjective-1370": {
@@ -8251,7 +8261,7 @@
   "translation_pl": "oburzający, potworny; ogromny, niewiarygodny",
   "example_pl": "Sąsiadka rozsiewa potworne plotki o naszej rodzinie.",
   "usage_note_pl": "W znaczeniu „oburzający” — pejoratywnie.",
-  "_src": "72f510c2",
+  "_src": "b8a8e65c",
   "_src_reader": "598e4d8a"
  },
  "adjective-1375": {
@@ -8561,7 +8571,7 @@
   "translation_pl": "upokarzający, niegodny (człowieka); niegodny (kogoś, czegoś)",
   "example_pl": "Pacjenci musieli godzinami czekać na korytarzu w upokarzających warunkach.",
   "usage_note_pl": "Z Genitivem: des Preises unwürdig — niegodny nagrody.",
-  "_src": "976ab60c",
+  "_src": "e652bbb7",
   "_src_reader": "a887781f"
  },
  "adjective-1424": {
@@ -8866,7 +8876,7 @@
   "translation_pl": "chodzący (o uosobieniu czegoś)",
   "example_pl": "Mój brat to chodzący plan miasta, zna każdą ulicę.",
   "usage_note_pl": "Wyraz potoczny, żartobliwy. Tylko przed rzeczownikiem: ein wandelndes Lexikon — chodząca encyklopedia.",
-  "_src": "28449c37",
+  "_src": "d20ea4e3",
   "_src_reader": "1555ad98"
  },
  "adjective-1472": {
@@ -8959,7 +8969,7 @@
   "translation_pl": "wydelikacony, przewrażliwiony; pełen skrupułów, delikatny; afektowany, pruderyjny",
   "example_pl": "Mój wydelikacony brat marudzi już przy najmniejszym zadrapaniu.",
   "usage_note_pl": "Wyraz pejoratywny. Stałe wyrażenie: nicht zimperlich sein — nie patyczkować się.",
-  "_src": "9f0c56dd",
+  "_src": "11410c8f",
   "_src_reader": "18a5510a"
  },
  "adjective-1487": {
@@ -8991,14 +9001,14 @@
   "translation_pl": "opóźniony (w rozwoju)",
   "example_pl": "Dawniej takie dzieci nazywano po prostu opóźnionymi.",
   "usage_note_pl": "Często pejoratywnie (może brzmieć obraźliwie). W znaczeniu „pozostały, który został w tyle” — forma czasownika zurückbleiben.",
-  "_src": "c4ab061b",
+  "_src": "7e6a9cc1",
   "_src_reader": "59aff647"
  },
  "adjective-1492": {
   "translation_pl": "wstrętny (komuś); sprzeczny (z czymś)",
   "example_pl": "Długie rozmowy telefoniczne są mojemu ojcu głęboko wstrętne.",
   "usage_note_pl": "Wyraz podniosły. Tylko jako orzecznik: jemandem zuwider sein — być komuś wstrętnym. Jako przyimek z Dativem (po rzeczowniku, podn.): dem Verbot zuwider — wbrew zakazowi.",
-  "_src": "3b4ef997",
+  "_src": "2eabaaa8",
   "_src_reader": "7a992e67"
  },
  "adjective-1493": {
@@ -9237,7 +9247,7 @@
   "translation_pl": "zdziecinniały, zniedołężniały; starczy (pojawiający się w starości)",
   "example_pl": "Mój dziadek ma 95 lat, a wciąż jest bystry i wcale nie zdziecinniały.",
   "usage_note_pl": "W znaczeniu „zniedołężniały, zdziecinniały” — książkowo, często pejoratywnie.",
-  "_src": "ba88068a",
+  "_src": "1cebb23c",
   "_src_reader": "a92a9249"
  },
  "adjective-1530": {
@@ -9338,7 +9348,7 @@
   "translation_pl": "pieprzony, zasrany",
   "example_pl": "Ta pieprzona drukarka znowu nie działa!",
   "usage_note_pl": "Wyraz pospolity. Wyraz pejoratywny.",
-  "_src": "c297ab68",
+  "_src": "c01f7a1e",
   "_src_reader": "2952c4c1"
  },
  "adjective-1546": {
@@ -9357,8 +9367,8 @@
  "adjective-1548": {
   "translation_pl": "kręty, zawiły; spleciony",
   "example_pl": "Wąska, kręta ścieżka prowadziła nas przez las do jeziora.",
-  "usage_note_pl": "Nie mylić z verschlungen — Partizip II od verschlingen „połykać”.",
-  "_src": "0c8d24ea",
+  "usage_note_pl": "Imiesłów czasownika verschlingen „splatać”. Ta sama forma — imiesłów czasownika verschlingen „połykać”: Er hat das Brot verschlungen. — Połknął chleb.",
+  "_src": "2592af82",
   "_src_reader": "c3d2dd0a"
  },
  "adjective-1549": {
@@ -9398,7 +9408,7 @@
   "translation_pl": "dziki, hulaszczy, rozpasany; ordynarny, nieprzyzwoity; okropny, straszny, paskudny; bezładny; pusty, opustoszały",
   "example_pl": "Po dzikiej imprezie nasza kuchnia wyglądała okropnie.",
   "usage_note_pl": "W znaczeniach „dziki”, „ordynarny”, „okropny” — pejoratywnie.",
-  "_src": "27e73f5f",
+  "_src": "475bb779",
   "_src_reader": "ce5abde8"
  },
  "adjective-1555": {
@@ -9412,7 +9422,7 @@
   "translation_pl": "głupi, głupkowaty, dziecinny; błahy, nieistotny",
   "example_pl": "Dzieci stroiły głupie miny za plecami nauczyciela.",
   "usage_note_pl": "W znaczeniu „głupi” — lekko pejoratywnie. W znaczeniu „błahy” — potocznie. Sei nicht albern! — Nie wygłupiaj się! Czasownik albern — wygłupiać się.",
-  "_src": "752b734e",
+  "_src": "4903df90",
   "_src_reader": "9fcc6c4a"
  },
  "adjective-1557": {
@@ -9452,7 +9462,7 @@
   "translation_pl": "(gewahr werden) zauważyć, ujrzeć; uświadomić sobie",
   "example_pl": "Nagle zauważyła ciemną postać przy oknie.",
   "usage_note_pl": "Wyraz podniosły. Tylko predykatywnie, w wyrażeniu jemanden / etwas (lub + Genitiv) gewahr werden — zauważyć, uświadomić sobie. W baśniach: er ward nichts gewahr — niczego nie zauważył.",
-  "_src": "ee538d91",
+  "_src": "557e16f2",
   "_src_reader": "765e779b"
  },
  "adjective-1563": {
@@ -9837,7 +9847,7 @@
   "translation_pl": "zjednoczony; zgodny, jednomyślny",
   "example_pl": "Po kłótni rodzeństwo wreszcie znów doszło do zgody.",
   "usage_note_pl": "ein einiges Land — zjednoczony kraj; Wir sind uns in diesem Punkt einig. — W tej kwestii się zgadzamy. sich (Dativ) einig sein — być jednomyślnymi; sich einig werden — dojść do porozumienia. Nie mylić z einige — kilka.",
-  "_src": "02a19549",
+  "_src": "2c1b7067",
   "_src_reader": "ce94823d"
  },
  "adjective-1618": {
@@ -9855,17 +9865,17 @@
   "_src_reader": "19ee2816"
  },
  "adjective-1620": {
-  "translation_pl": "(pot.) same, wyłącznie, mnóstwo (= nur); (książk.) czysty, uczciwy, szczery",
-  "usage_note_pl": "„same, wyłącznie” — nie odmienia się, przed rzeczownikiem bez rodzajnika: lauter Lügen — same kłamstwa, lauter nette Leute — sami mili ludzie; vor lauter Freude — z samej radości. Książk. „czysty, uczciwy” — odmienia się: lauteres Gold — czyste złoto, die lautere Wahrheit — szczera prawda, ein lauterer Mensch — uczciwy, porządny człowiek, lautere Absichten — uczciwe zamiary. Nie mylić z formami laut — głośny, głośniej: mit lauter Stimme — donośnym głosem, Sprich lauter! — Mów głośniej!, immer lauter — coraz głośniej, lauter als — głośniej niż.",
+  "translation_pl": "(pot.) same, wyłącznie, mnóstwo (= nur); (podn.) czysty, uczciwy, szczery",
+  "usage_note_pl": "„same, wyłącznie” — nie odmienia się, przed rzeczownikiem bez rodzajnika: lauter Lügen — same kłamstwa, lauter nette Leute — sami mili ludzie; vor lauter Freude — z samej radości. Podn. „czysty, uczciwy” — odmienia się: lauteres Gold — czyste złoto, die lautere Wahrheit — szczera prawda, ein lauterer Mensch — uczciwy, porządny człowiek, lautere Absichten — uczciwe zamiary. Nie mylić z formami laut — głośny, głośniej: mit lauter Stimme — donośnym głosem, Sprich lauter! — Mów głośniej!, immer lauter — coraz głośniej, lauter als — głośniej niż.",
   "example_pl": "W koszyku leżały same zgniłe jabłka.",
   "_src": "37a0e146",
   "_src_reader": "862ee8c4"
  },
  "adjective-1621": {
-  "translation_pl": "(książk.) przychylny, życzliwy (komuś)",
+  "translation_pl": "(podn.) przychylny, życzliwy (komuś)",
   "example_pl": "Tego wieczoru szczęście było mu przychylne.",
   "usage_note_pl": "Z Dativem: jemandem gewogen sein — sprzyjać komuś. Partizip II od wiegen / wägen — zważony: Das Paket wurde gewogen.",
-  "_src": "383876e5",
+  "_src": "7107b63c",
   "_src_reader": "45397290"
  },
  "adjective-1622": {
@@ -9879,7 +9889,7 @@
   "translation_pl": "zirytowany, rozgniewany",
   "example_pl": "Klienci byli zirytowani długim czasem oczekiwania.",
   "usage_note_pl": "verärgert über + Akkusativ — zirytowany, rozgniewany czymś (z powodu czegoś); często po czasowniku: verärgert reagieren — zareagować z irytacją. Także forma czasownika verärgern: Seine Antwort hat sie verärgert. — Jego odpowiedź ją rozgniewała.",
-  "_src": "0654b289",
+  "_src": "44c7ab38",
   "_src_reader": "a95d0ff8"
  },
  "adjective-1624": {

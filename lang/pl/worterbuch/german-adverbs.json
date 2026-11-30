@@ -180,9 +180,9 @@
  "adverb-030": {
   "translation_pl": "natomiast; za to; przeciw temu",
   "example_pl": "Mia lubi jeździć nad morze. Jej brat natomiast woli zostawać w górach.",
-  "usage_note_pl": "Drugie znaczenie — da + gegen, „przeciw temu”: Ich bin dagegen. — Jestem przeciw. Hast du etwas dagegen? — Nie masz nic przeciwko?",
-  "_src": "1b2c1a64",
-  "_src_reader": "85ef6606"
+  "usage_note_pl": "Trzecie znaczenie — da + gegen, „przeciw temu”: Ich bin dagegen. — Jestem przeciw. Hast du etwas dagegen? — Nie masz nic przeciwko?",
+  "_src": "604a28e6",
+  "_src_reader": "df540e6f"
  },
  "adverb-031": {
   "translation_pl": "dlatego; stamtąd",
@@ -345,11 +345,11 @@
   "_src_reader": "4976d27c"
  },
  "adverb-059": {
-  "translation_pl": "dawniej, kiedyś; wcześniej (o czasie)",
+  "translation_pl": "dawniej, kiedyś; wcześniej (niż coś), trochę wcześniej",
   "example_pl": "Dawniej mieszkałem w Berlinie.",
   "usage_note_pl": "Dwa znaczenia: „w przeszłości” (Früher war alles anders.) i stopień wyższy od früh — „wcześniej niż…” (Ich komme heute früher.).",
-  "_src": "02e72f75",
-  "_src_reader": "ffa3b4fb"
+  "_src": "8b480a1c",
+  "_src_reader": "59054aa8"
  },
  "adverb-060": {
   "translation_pl": "właśnie (teraz); dopiero co",
@@ -450,14 +450,14 @@
  "adverb-075": {
   "translation_pl": "kiedy",
   "example_pl": "Kiedy zaczyna się film?",
-  "usage_note_pl": "Wyraz pytający. W pytaniu zależnym czasownik stoi na końcu: Weißt du, wann der Film anfängt? „Kiedy” jako spójnik w zdaniach oznajmujących (np. w opowiadaniu o przeszłości) to als / wenn, nie wann.",
+  "usage_note_pl": "Wyraz pytający. W pytaniu zależnym czasownik stoi na końcu: Weißt du, wann der Film anfängt? wann — tylko w pytaniu (także zależnym). W zdaniu podrzędnym czasowym „kiedy” to spójniki: als — o przeszłości, jednorazowo; wenn — o teraźniejszości i przyszłości, a w przeszłości — o czymś powtarzającym się.",
   "extra_meanings": [
    {
     "pl": "kiedy, jeśli (= wenn)",
     "example_pl": "Kiedy zostaniesz królową, nie będziesz już musiała chodzić pieszo."
    }
   ],
-  "_src": "de150ee6",
+  "_src": "4d712a3b",
   "_src_reader": "e3e24af1"
  },
  "adverb-076": {
@@ -494,11 +494,11 @@
   "extra_meanings": [
    {
     "pl": "kiedy (= als)",
-    "example_pl": "Kiedy zobaczyła, że nie chcą jej nic podarować, wyszła za drzwi."
+    "example_pl": "Kiedy wrócił do domu, nikogo nie było."
    }
   ],
-  "_src": "af11a7cd",
-  "_src_reader": "cbdf51b4"
+  "_src": "5b3700af",
+  "_src_reader": "c57b507e"
  },
  "adverb-080": {
   "translation_pl": "gdzie",
@@ -518,14 +518,14 @@
   "translation_pl": "dokąd",
   "example_pl": "Dokąd jedziesz na urlop?",
   "usage_note_pl": "W mowie często się rozdziela: Wo fährst du hin? Po wohin przyimek zwykle łączy się z Akkusativem: in den Park.",
-  "_src": "d9e4c143",
+  "_src": "a8caa18a",
   "_src_reader": "4853003e"
  },
  "adverb-083": {
   "translation_pl": "obecnie; teraz",
   "example_pl": "Teraz pracuję w kawiarni.",
   "usage_note_pl": "Pisze się łącznie. Nie mylić z zur Zeit + Genitiv (rozdzielnie) — „za czasów”: zur Zeit Goethes.",
-  "_src": "a4e04e18",
+  "_src": "f84979c5",
   "_src_reader": "0129f60a"
  },
  "adverb-084": {
@@ -604,8 +604,8 @@
  "adverb-094": {
   "translation_pl": "wewnątrz; w pomieszczeniu, w domu",
   "example_pl": "Pada, dziś zostajemy w domu.",
-  "usage_note_pl": "Przeciwieństwo — draußen. Wyraz potoczny; bardziej neutralne — innen.",
-  "_src": "bbba1e2a",
+  "usage_note_pl": "Przeciwieństwo — draußen.",
+  "_src": "28d41647",
   "_src_reader": "c075d3d8"
  },
  "adverb-095": {
@@ -1185,8 +1185,8 @@
  "adverb-183": {
   "translation_pl": "sam (pot.)",
   "example_pl": "Chce to zrobić sama.",
-  "usage_note_pl": "Potoczny wariant selbst. Nie odmienia się: ich selber, wir selber. W znaczeniu „nawet” używa się tylko selbst. Rzadko (przestarz.) selber = selbe „ten sam”: an selber Stätte — w tym samym miejscu.",
-  "_src": "baa65499",
+  "usage_note_pl": "Potoczny wariant selbst. Nie odmienia się: ich selber, wir selber. W znaczeniu „nawet” używa się tylko selbst. Rzadko (przestarz. lub pot.) selber = selbe „ten sam”: an selber Stätte — w tym samym miejscu.",
+  "_src": "f763f10e",
   "_src_reader": "6a62ab5b"
  },
  "adverb-184": {
@@ -1304,7 +1304,7 @@
  },
  "adverb-204": {
   "translation_pl": "w ogóle; zupełnie",
-  "example_pl": "W ogóle nie mam czasu.",
+  "example_pl": "Zupełnie nie mam czasu.",
   "usage_note_pl": "Wzmacnia przeczenie: überhaupt nicht, überhaupt kein. W pytaniu: Hast du überhaupt Hunger? — Jesteś w ogóle głodny?",
   "_src": "e2d6efbf",
   "_src_reader": "0eab48ef"
@@ -1362,7 +1362,7 @@
   "translation_pl": "z obu stron; wzajemnie",
   "example_pl": "Umowa została podpisana przez obie strony.",
   "usage_note_pl": "Wyraz urzędowy. Także przyimek z Genitivem: beiderseits des Flusses — po obu stronach rzeki. Przymiotnik: beiderseitig — wzajemny.",
-  "_src": "ea41d934",
+  "_src": "71398fff",
   "_src_reader": "4be3517f"
  },
  "adverb-213": {
@@ -1392,7 +1392,7 @@
   "translation_pl": "na podstawie, opierając się na",
   "example_pl": "Na podstawie tych danych planujemy eksperyment.",
   "usage_note_pl": "W użyciu przysłówkowym: ausgehend von + Dativ — na podstawie, opierając się na.",
-  "_src": "876e1948",
+  "_src": "da7ff3a5",
   "_src_reader": "9038655d"
  },
  "adverb-216": {
@@ -1494,7 +1494,7 @@
   "translation_pl": "o imieniu",
   "example_pl": "W naszej grupie jest student o imieniu Jonas.",
   "usage_note_pl": "Stoi po rzeczowniku, przed imieniem. Urzędowo: namens + Genitiv „w imieniu”: namens des Vorstands.",
-  "_src": "8705fbb8",
+  "_src": "c97140f3",
   "_src_reader": "a784f0bf"
  },
  "adverb-230": {
@@ -1953,8 +1953,8 @@
   "translation_pl": "minął, za nami; obok",
   "example_pl": "Sesja wreszcie za nami.",
   "usage_note_pl": "Synonim vorbei, nieco bardziej książkowy. O miejscu — „obok”, częściej jako część czasownika: vorübergehen (przechodzić obok).",
-  "_src": "3a035746",
-  "_src_reader": "a0321fb9"
+  "_src": "2de94349",
+  "_src_reader": "75b222fc"
  },
  "adverb-295": {
   "translation_pl": "najlepiej, przeważnie",
@@ -2243,11 +2243,11 @@
   "_src_reader": "4cfeeaae"
  },
  "adverb-335": {
-  "translation_pl": "bądź łaskaw, łaskawie (w niegrzecznym żądaniu)",
+  "translation_pl": "(pot.) bądź łaskaw, łaskawie (w niegrzecznym żądaniu)",
   "example_pl": "Bądź łaskaw zamknąć drzwi!",
   "usage_note_pl": "Pot. Tylko w zirytowanych żądaniach, brzmi niegrzecznie — nie uprzejmie!",
-  "_src": "a603e427",
-  "_src_reader": "62acd4a9"
+  "_src": "26dcb8bd",
+  "_src_reader": "4e9e5a93"
  },
  "adverb-336": {
   "translation_pl": "prosto, wprost; bez ogródek",
@@ -2573,7 +2573,7 @@
   "_src_reader": "278f467d"
  },
  "adverb-382": {
-  "translation_pl": "w czym; w którym, gdzie",
+  "translation_pl": "w czym (pytanie); w którym, gdzie",
   "example_pl": "Na czym polega różnica między tymi dwiema taryfami?",
   "usage_note_pl": "wo + in. Często z bestehen, liegen: Worin besteht das Problem? W zdaniu względnym: das Haus, worin sie wohnte — dom, w którym mieszkała. O ludziach: in wem.",
   "_src": "c4fb4c1c",
@@ -2632,7 +2632,7 @@
   "translation_pl": "solo, solowo; sam, bez pary",
   "example_pl": "Po dziesięciu latach w zespole piosenkarka chce teraz występować solo.",
   "usage_note_pl": "Nie odmienia się. W Dudenie — nieodmienny przymiotnik. W znaczeniu „sam, bez pary” — potocznie, często żartobliwie: Ich bin zurzeit solo. Rzeczownik das Solo.",
-  "_src": "0c4290d4",
+  "_src": "33806aa4",
   "_src_reader": "cf6410d6"
  },
  "adverb-391": {
@@ -2646,7 +2646,7 @@
   "translation_pl": "rozsądnie, przezornie",
   "example_pl": "Stary młynarz przezornie zabrał trochę chleba na daleką drogę.",
   "usage_note_pl": "Wyraz przestarzały.",
-  "_src": "6c5bd3ff",
+  "_src": "4c7ef147",
   "_src_reader": "7fc4c2b7"
  },
  "adverb-393": {
@@ -2714,7 +2714,7 @@
   "translation_pl": "bez szwanku, bez uszkodzeń, w całości",
   "example_pl": "Mimo wyboistej drogi wszystkie kieliszki dotarły do nas w całości.",
   "usage_note_pl": "Także przyimek z Genitivem: unbeschadet der neuen Regeln — mimo nowych zasad.",
-  "_src": "f24d7905",
+  "_src": "5c54a8be",
   "_src_reader": "3386771b"
  },
  "adverb-403": {
@@ -2747,7 +2747,7 @@
   "translation_pl": "przez, na wylot; w ciągu, przez (cały)",
   "example_pl": "Słońce przebijało się przez gęste chmury.",
   "usage_note_pl": "W znaczeniu przestrzennym — w konstrukcji durch + Akkusativ + hindurch: durch den Park hindurch — (prosto) przez park. O czasie — po rzeczowniku w Akkusativie: den ganzen Tag hindurch — cały dzień, przez cały dzień. Także przedrostek czasowników: hindurchgehen.",
-  "_src": "f8943694",
+  "_src": "1ae5fbf6",
   "_src_reader": "a4a211b0"
  },
  "adverb-408": {
@@ -2916,11 +2916,11 @@
   "_src_reader": "6dd06c46"
  },
  "adverb-431": {
-  "translation_pl": "i tak, tak czy owak; (seit eh und je, wie eh und je) od niepamiętnych czasów, jak zawsze; (przestarz., spójnik = ehe) zanim",
+  "translation_pl": "i tak, tak czy owak; (seit eh und je, wie eh und je) od niepamiętnych czasów, jak zawsze; (pot., spójnik = ehe) zanim",
   "example_pl": "Weź śmiało parasol, i tak go nie potrzebuję.",
-  "usage_note_pl": "W znaczeniu „i tak” — potocznie (południe Niemiec, Austria) = sowieso. seit eh und je — od niepamiętnych czasów; wie eh und je — jak zawsze. Jako spójnik (przestarz.) eh = ehe „zanim”: eh ich gehe — zanim wyjdę.",
-  "_src": "00cb0d4a",
-  "_src_reader": "e2b673d1"
+  "usage_note_pl": "W znaczeniu „i tak” — potocznie (południe Niemiec, Austria) = sowieso. seit eh und je — od niepamiętnych czasów; wie eh und je — jak zawsze. Jako spójnik (pot.) eh = ehe „zanim”: eh ich gehe — zanim wyjdę.",
+  "_src": "5ef22018",
+  "_src_reader": "43024524"
  },
  "adverb-432": {
   "translation_pl": "niewątpliwie, z pewnością",
@@ -3022,7 +3022,7 @@
   "translation_pl": "dziękuję",
   "example_pl": "Dziękuję za piękne kwiaty!",
   "usage_note_pl": "Także: danke schön, danke sehr — bardzo dziękuję; Nein, danke. — Nie, dziękuję. Odpowiedź: Bitte! / Bitte schön! — Nie ma za co. Od ich danke (ja dziękuję); dziękować — danken (+ Dativ): Ich danke dir für alles.",
-  "_src": "74ee9234",
+  "_src": "f0bce015",
   "_src_reader": "d13f8615"
  },
  "adverb-446": {
@@ -3084,15 +3084,15 @@
  "adverb-454": {
   "translation_pl": "naprzeciw; przeciwny (czemuś)",
   "example_pl": "Dzieci wybiegły ojcu naprzeciw.",
-  "usage_note_pl": "Komu, czemu — Dativ, często po słowie: dem Vater entgegen — naprzeciw ojcu; Wbrew czemuś (entgegen allen Erwartungen) — przyimek. Część czasownika: entgegenkommen, entgegennehmen.",
-  "_src": "ee914571",
+  "usage_note_pl": "Komu, czemu — Dativ, często po słowie: dem Vater entgegen — naprzeciw ojcu; wbrew czemuś (entgegen allen Erwartungen) — przyimek. Część czasownika: entgegenkommen, entgegennehmen.",
+  "_src": "fb8fc572",
   "_src_reader": "85223979"
  },
  "adverb-455": {
   "translation_pl": "też, także; razem (z innymi)",
   "example_pl": "Przy zakładaniu klubu też byłem obecny.",
   "usage_note_pl": "Nie mylić z przyimkiem mit + Dativ (mit dem Bus). Przysłówek stoi bez rzeczownika, często przed dabei, dazu, daran: Das gehört mit dazu. — To też do tego należy. Das musst du mit berücksichtigen. — To też musisz uwzględnić. Ze stopniem najwyższym — „jeden z”: Sie ist mit die Beste. — Jest jedną z najlepszych. Kommst du mit? — to czasownik mitkommen.",
-  "_src": "97e88dd9",
+  "_src": "a8e02d42",
   "_src_reader": "3491b478"
  },
  "adverb-456": {

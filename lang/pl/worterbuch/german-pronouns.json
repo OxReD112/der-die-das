@@ -3,73 +3,73 @@
   "translation_pl": "ja",
   "example_pl": "Mieszkam w Berlinie.",
   "forms_note_pl": "Genitiv jest używany rzadko; w mowie codziennej zwykle potrzebne są Nominativ, Akkusativ i Dativ.",
-  "_src": "7b805ed9",
-  "_src_reader": "32d7bbb8"
+  "_src": "a8f65b21",
+  "_src_reader": "52ab39b8"
  },
  "pronoun-002": {
   "translation_pl": "ty",
   "example_pl": "Możesz mi pomóc.",
   "usage_note_pl": "Dich i dir są używane także zwrotnie: Du wäschst dich. Du wäschst dir die Hände.",
   "forms_note_pl": "Genitiv jest używany rzadko; w mowie codziennej zwykle potrzebne są Nominativ, Akkusativ i Dativ.",
-  "_src": "dcb7a41b",
-  "_src_reader": "5fdd4138"
+  "_src": "57ce7383",
+  "_src_reader": "43b5eb38"
  },
  "pronoun-003": {
   "translation_pl": "on",
   "example_pl": "Mój brat jest tutaj. Czeka na zewnątrz.",
   "forms_note_pl": "Genitiv jest używany rzadko; w mowie codziennej zwykle potrzebne są Nominativ, Akkusativ i Dativ.",
-  "_src": "6867a4b0",
-  "_src_reader": "1d7bb23a"
+  "_src": "6aab5d30",
+  "_src_reader": "ba1a503a"
  },
  "pronoun-004": {
   "translation_pl": "ona",
   "example_pl": "Anna jest zmęczona. Idzie spać.",
   "forms_note_pl": "Genitiv jest używany rzadko; w mowie codziennej zwykle potrzebne są Nominativ, Akkusativ i Dativ.",
-  "_src": "17604d72",
-  "_src_reader": "9d659cf1"
+  "_src": "8ba1086a",
+  "_src_reader": "3a043af1"
  },
  "pronoun-005": {
   "translation_pl": "ono",
   "example_pl": "Telefon jest nowy. Działa dobrze.",
   "forms_note_pl": "Genitiv jest używany rzadko; w mowie codziennej zwykle potrzebne są Nominativ, Akkusativ i Dativ.",
-  "_src": "86518657",
-  "_src_reader": "a8e79248"
+  "_src": "b9772c4f",
+  "_src_reader": "34a50c48"
  },
  "pronoun-006": {
   "translation_pl": "my",
   "example_pl": "Jutro jedziemy do Hamburga.",
   "forms_note_pl": "Genitiv jest używany rzadko; w mowie codziennej zwykle potrzebne są Nominativ, Akkusativ i Dativ.",
-  "_src": "bf74e402",
-  "_src_reader": "83b2dbb7"
+  "_src": "0d405c7a",
+  "_src_reader": "9da235b7"
  },
  "pronoun-007": {
   "translation_pl": "wy (do kilku osób, z którymi jest się na ty)",
   "example_pl": "Też przyjdziecie jutro?",
   "forms_note_pl": "Genitiv jest używany rzadko; w mowie codziennej zwykle potrzebne są Nominativ, Akkusativ i Dativ.",
-  "_src": "3272d772",
-  "_src_reader": "754d8387"
+  "_src": "c72e025a",
+  "_src_reader": "010afd87"
  },
  "pronoun-008": {
   "translation_pl": "oni, one",
   "example_pl": "Moi rodzice są w domu. Gotują razem.",
   "forms_note_pl": "Genitiv jest używany rzadko; w mowie codziennej zwykle potrzebne są Nominativ, Akkusativ i Dativ.",
-  "_src": "fb276b0d",
-  "_src_reader": "85d41599"
+  "_src": "b375329d",
+  "_src_reader": "ede3ff99"
  },
  "pronoun-009": {
   "translation_pl": "Pan / Pani / Państwo (forma grzecznościowa)",
   "example_pl": "Czy mogę Panu pomóc?",
   "usage_note_pl": "Forma grzecznościowa wobec jednej lub kilku osób. Sie, Ihnen i Ihrer pisze się wielką literą; czasownik ma formę liczby mnogiej.",
   "forms_note_pl": "Genitiv jest używany rzadko; w mowie codziennej zwykle potrzebne są Nominativ, Akkusativ i Dativ.",
-  "_src": "771a41f5",
-  "_src_reader": "7596e9ca"
+  "_src": "f05faa4d",
+  "_src_reader": "8b0c93ca"
  },
  "pronoun-010": {
   "translation_pl": "bezosobowe „es” (często się nie tłumaczy)",
   "example_pl": "Dziś pada deszcz.",
   "usage_note_pl": "Używa się go np. przy pogodzie (es regnet) i w es gibt + Akkusativ („jest, są”). Nie zastępuje konkretnego rzeczownika.",
-  "_src": "2e8ee1fe",
-  "_src_reader": "37ac8b73"
+  "_src": "1ffdb4c5",
+  "_src_reader": "a046d7fa"
  },
  "pronoun-011": {
   "translation_pl": "mój",
@@ -133,8 +133,8 @@
   "translation_pl": "sobie; się, siebie (zaimek zwrotny)",
   "example_pl": "Anna myje ręce.",
   "usage_note_pl": "Zaimek odnosi się do podmiotu: Ich wasche mich (Akkusativ), ale Ich wasche mir die Hände (Dativ). Sich pisze się małą literą także przy formie grzecznościowej Sie.",
-  "_src": "30103dcd",
-  "_src_reader": "9053ff62"
+  "_src": "8404b133",
+  "_src_reader": "4eb3a204"
  },
  "pronoun-020": {
   "translation_pl": "ludzie; nieokreślona osoba (często oddawana konstrukcją bezosobową)",
@@ -147,21 +147,21 @@
   "translation_pl": "ktoś",
   "example_pl": "Czy ktoś jest w domu?",
   "forms_note_pl": "W Akkusativie i Dativie możliwe są formy z końcówką i bez niej.",
-  "_src": "f1badd86",
-  "_src_reader": "2e5a608e"
+  "_src": "6c78faba",
+  "_src_reader": "b0aaf8a2"
  },
  "pronoun-022": {
   "translation_pl": "nikt",
   "example_pl": "Nikogo tu nie znam.",
   "forms_note_pl": "W Akkusativie i Dativie możliwe są formy z końcówką i bez niej.",
-  "_src": "07250b3b",
-  "_src_reader": "e8e53bf0"
+  "_src": "de42d71f",
+  "_src_reader": "1eeaa9fc"
  },
  "pronoun-023": {
   "translation_pl": "coś; trochę",
   "example_pl": "Chcesz się czegoś napić?",
   "usage_note_pl": "Nie odmienia się. Przed przymiotnikiem: etwas Neues („coś nowego”). O niewielkiej ilości: etwas Wasser.",
-  "_src": "b8d74f36",
+  "_src": "71cead2a",
   "_src_reader": "acd5fd4c"
  },
  "pronoun-024": {
@@ -194,16 +194,16 @@
   "translation_pl": "obaj, oba, oboje; obie",
   "example_pl": "Weźmiemy oba.",
   "usage_note_pl": "Zwykle liczba mnoga: beide Kinder, die beiden Kinder. Po die końcówki jak u przymiotnika: die beiden, der beiden, den beiden. Beides („jedno i drugie”) ma liczbę pojedynczą: beides w Nominativie/Akkusativie, beidem w Dativie; Genitivu nie ma.",
-  "_src": "3395ae23",
-  "_src_reader": "febde784"
+  "_src": "636bf08f",
+  "_src_reader": "6fee247c"
  },
  "pronoun-028": {
   "translation_pl": "każdy; dowolny",
   "example_pl": "Każdy dostanie kawałek ciasta.",
   "usage_note_pl": "Używa się w liczbie pojedynczej: jeder Tag, jede Woche, jedes Kind. W znaczeniu „wszyscy” w liczbie mnogiej zwykle używa się alle.",
   "forms_note_pl": "W Genitivie przed rzeczownikiem rodzaju męskiego lub nijakiego możliwe jest też jeden: jedes/jeden Jahres.",
-  "_src": "7e9167c0",
-  "_src_reader": "5caed272"
+  "_src": "60d0b721",
+  "_src_reader": "4c54bfaf"
  },
  "pronoun-029": {
   "translation_pl": "niektórzy; kilka",
@@ -231,8 +231,8 @@
   "example_pl": "Niektórzy wolą jeździć pociągiem.",
   "usage_note_pl": "Używa się w liczbie pojedynczej i mnogiej: mancher Mensch, manche Menschen; także manch ein Mensch.",
   "forms_note_pl": "Genitiv liczby pojedynczej rodzaju męskiego i nijakiego występuje przed rzeczownikiem: manchen (rzadziej manches) Missverständnisses.",
-  "_src": "c018d0d1",
-  "_src_reader": "401b83b4"
+  "_src": "1e882806",
+  "_src_reader": "08fba8a1"
  },
  "pronoun-033": {
   "translation_pl": "ten",
@@ -283,8 +283,8 @@
     "pl": "ta; ci, te; (o wspomnianym wcześniej) ona, oni, one"
    }
   ],
-  "_src": "5506c60a",
-  "_src_reader": "a2832f36"
+  "_src": "84a2d6db",
+  "_src_reader": "a09a8667"
  },
  "pronoun-038": {
   "translation_pl": "który; która; które; którzy, które",
@@ -297,15 +297,15 @@
   "translation_pl": "jaki; który (z kilku)",
   "example_pl": "Który chcesz wziąć?",
   "usage_note_pl": "Pytanie o wybór: Welcher Zug? Welches von diesen Büchern? W Genitivie przed rzeczownikiem rodzaju męskiego lub nijakiego możliwe jest też welchen: welchen Tages.",
-  "_src": "55808f68",
-  "_src_reader": "9920d30c"
+  "_src": "a213a939",
+  "_src_reader": "f2e1e10d"
  },
  "pronoun-040": {
   "translation_pl": "który; która; które; którzy, które (względny)",
   "example_pl": "To ulica, która prowadzi na dworzec.",
   "usage_note_pl": "Bardziej książkowy wariant der/die/das w zdaniu względnym. W Genitivie dzierżawczym zwykle używa się dessen lub deren zamiast form welcher.",
-  "_src": "d3bb1786",
-  "_src_reader": "e6bf8d30"
+  "_src": "e4bd24b9",
+  "_src_reader": "861ec557"
  },
  "pronoun-041": {
   "translation_pl": "kto",
@@ -318,16 +318,16 @@
   "translation_pl": "co",
   "example_pl": "Co chcesz zjeść?",
   "usage_note_pl": "Pytanie o rzecz lub treść. Z przyimkiem zwykle używa się form z wo(r)-: womit, worüber. Wessen — rzadki Genitiv; osobnej zwykłej formy Dativu nie ma.",
-  "_src": "6293262c",
-  "_src_reader": "bf37a13c"
+  "_src": "586df596",
+  "_src_reader": "1e9d0f66"
  },
  "pronoun-043": {
   "translation_pl": "co (w zdaniu względnym)",
   "example_pl": "To wszystko, co wiem.",
   "usage_note_pl": "Względne was występuje np. po alles, nichts i das albo odnosi się do całego zdania. Czasownik stoi na końcu zdania podrzędnego.",
   "forms_note_pl": "Wessen — rzadki Genitiv. Z przyimkiem zwykle używa się form z wo(r)-, np. worüber. Osobnej zwykłej formy Dativu nie ma.",
-  "_src": "f269fd0e",
-  "_src_reader": "a3090851"
+  "_src": "5e5503c8",
+  "_src_reader": "8b1162b7"
  },
  "pronoun-044": {
   "translation_pl": "jeden; ktoś; jakiś (bez rzeczownika)",
@@ -338,9 +338,9 @@
  },
  "pronoun-045": {
   "translation_pl": "żaden; ani jeden",
-  "example_pl": "Nie mam długopisu.",
+  "example_pl": "Masz długopis? — Nie, nie mam.",
   "usage_note_pl": "Przed rzeczownikiem: kein Buch. Bez rzeczownika: keiner, keine, keines/keins. Nie mylić z nicht, które neguje czasownik lub cechę.",
-  "_src": "194bc403",
+  "_src": "d7c74a66",
   "_src_reader": "e200ccad"
  },
  "pronoun-046": {
@@ -354,8 +354,8 @@
   "translation_pl": "co za; jaki (o rodzaju lub cechach)",
   "example_pl": "Jaką książkę czytasz?",
   "usage_note_pl": "Für nie wymaga tu Akkusativu: Was für ein Mann kommt? (Nominativ). Przypadek zależy od funkcji całego wyrażenia: Mit was für einem Auto fährst du? W liczbie mnogiej: was für Bücher; bez rzeczownika: was für einer/eine/eins.",
-  "_src": "d07272f8",
-  "_src_reader": "cfceb64f"
+  "_src": "968a8850",
+  "_src_reader": "4bb60f23"
  },
  "pronoun-048": {
   "translation_pl": "dużo, wiele",
@@ -369,7 +369,7 @@
     "pl": "wiele rzeczy (in vielem — pod wieloma względami)"
    }
   ],
-  "_src": "f4fccb66",
+  "_src": "38583572",
   "_src_reader": "126c0051"
  },
  "pronoun-049": {
@@ -405,8 +405,8 @@
   "example_pl": "Ten, kto wychodzi ostatni, gasi światło.",
   "forms_note_pl": "Pisze się łącznie: pierwsza część odmienia się jak rodzajnik der, druga — jak przymiotnik.",
   "usage_note_pl": "Wzmocnione der, die, das. Po nim zwykle stoi zdanie podrzędne: derjenige, der … — ten, kto …; diejenigen, die … — ci, którzy … Rzadziej — Genitiv: Mein Zimmer ist größer als dasjenige meines Bruders. — Mój pokój jest większy niż pokój brata.",
-  "_src": "1fef78dd",
-  "_src_reader": "e71199bb"
+  "_src": "f6f44690",
+  "_src_reader": "ae36fa62"
  },
  "pronoun-054": {
   "translation_pl": "to wszystko",
@@ -427,16 +427,16 @@
   "example_pl": "Ktoś zabrał mój parasol.",
   "forms_note_pl": "Odmienia się jak wer; Genitiv praktycznie nie jest używany.",
   "usage_note_pl": "Wyraz potoczny, to samo co irgendjemand. nicht irgendwer — nie byle kto.",
-  "_src": "6649a889",
-  "_src_reader": "d9240be7"
+  "_src": "804f0f46",
+  "_src_reader": "d49bcbb8"
  },
  "pronoun-057": {
   "translation_pl": "wszelki, jakikolwiek (bez wyjątku)",
   "example_pl": "Po kłótni straciła wszelką ochotę, żeby iść na przyjęcie.",
   "forms_note_pl": "Odmienia się jak dieser; w Genitivie rodzaju męskiego i nijakiego zwykle jeglichen (jeglichen Geschlechts), rzadziej jegliches. Liczba mnoga występuje rzadziej: jegliche Ansprüche.",
   "usage_note_pl": "Wzmocnione jeder, częściej z rzeczownikami abstrakcyjnymi: jegliche Hilfe — wszelka pomoc, ohne jeglichen Zweifel — ponad wszelką wątpliwość. Bez rzeczownika (ein jeglicher — każdy) — książkowe, wychodzące z użycia.",
-  "_src": "c69fa803",
-  "_src_reader": "31577003"
+  "_src": "43417d92",
+  "_src_reader": "91a79592"
  },
  "pronoun-058": {
   "translation_pl": "cokolwiek, coś (obojętnie co)",
@@ -469,7 +469,7 @@
   "example_pl": "Dla naszego brata to o wiele za drogie.",
   "forms_note_pl": "Genitiv nie jest używany. unsereins — to samo znaczenie, nie odmienia się. O kobiecie czasem — unsereine.",
   "usage_note_pl": "Wyraz potoczny. Czasownik — w 3. osobie liczby pojedynczej: Da kann unsereiner nicht mithalten. — Tu nasz brat nie nadąży.",
-  "_src": "cb5ddb13",
-  "_src_reader": "add2a592"
+  "_src": "0578abd0",
+  "_src_reader": "952f06ff"
  }
 }

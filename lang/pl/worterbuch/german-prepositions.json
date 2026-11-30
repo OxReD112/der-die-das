@@ -60,17 +60,17 @@
    }
   ],
   "usage_note_pl": "Czynność zaczęła się w przeszłości i trwa nadal, dlatego czasownik zwykle stoi w czasie Präsens: Ich wohne seit 2020 hier. Spójnik seit „odkąd” wprowadza zdanie podrzędne.",
-  "_src": "51077f43",
-  "_src_reader": "ff7f6c13",
   "see_also_pl": [
    {
     "id": "conjunction-020",
     "at": 2
    }
-  ]
+  ],
+  "_src": "686aedfa",
+  "_src_reader": "ff7f6c13"
  },
  "preposition-006": {
-  "translation_pl": "od, z (skąd); przez kogoś (strona bierna, imiesłów); o (opowiadać o, słyszeć o); przynależność (zamiast Genitivu)",
+  "translation_pl": "od, z (skąd); przez kogoś, przez coś (w stronie biernej, przy imiesłowie); o (opowiadać o, słyszeć o); przynależność (zamiast Genitivu)",
   "example_pl": "Prezent jest od mojej babci.",
   "government": [
    {
@@ -78,8 +78,8 @@
    }
   ],
   "forms_note_pl": "Forma ściągnięta: vom = von dem.",
-  "usage_note_pl": "Skąd: von der Arbeit, vom Arzt. Czas: von 9 bis 17 Uhr. O czym: Er erzählt von seiner Reise. Przynależność, zwłaszcza w języku potocznym: das Auto von meinem Bruder = das Auto meines Bruders. Kto wykonuje czynność — w stronie biernej i przy imiesłowie: Das Buch wurde von Kafka geschrieben. — Książka została napisana przez Kafkę; die von ihr geleitete Schule — szkoła, którą ona kieruje.",
-  "_src": "57d681cd",
+  "usage_note_pl": "Skąd: von der Arbeit — z pracy, vom Arzt — od lekarza. Czas: von 9 bis 17 Uhr — od 9.00 do 17.00. O czym: Er erzählt von seiner Reise. — Opowiada o swojej podróży. Przynależność, zwłaszcza w języku potocznym: das Auto von meinem Bruder = das Auto meines Bruders — samochód mojego brata. Kto wykonuje czynność — w stronie biernej i przy imiesłowie: Das Buch wurde von Kafka geschrieben. — Książka została napisana przez Kafkę; die von ihr geleitete Schule — szkoła, którą ona kieruje.",
+  "_src": "9c5a75b3",
   "_src_reader": "4427177d"
  },
  "preposition-007": {
@@ -137,8 +137,8 @@
    }
   ],
   "forms_note_pl": "Potoczna forma ściągnięta: durchs = durch das.",
-  "usage_note_pl": "Środek lub przyczyna: durch Zufall — przypadkiem. W stronie biernej czasem zamiast von: durch einen Sturm zerstört. Jeśli durch stoi na końcu zdania przy czasowniku (Halte durch!), jest częścią czasownika durchhalten, a nie przyimkiem.",
-  "_src": "a91b68a4",
+  "usage_note_pl": "Środek lub przyczyna: durch Zufall — przypadkiem. W stronie biernej czasem zamiast von: durch einen Sturm zerstört — zniszczony przez burzę. Jeśli durch stoi na końcu zdania przy czasowniku (Halte durch! — Wytrzymaj!), jest częścią czasownika durchhalten, a nie przyimkiem.",
+  "_src": "e93963d6",
   "_src_reader": "5d483ebb"
  },
  "preposition-011": {
@@ -162,8 +162,8 @@
     "note_pl": "przeciwko komuś, czemuś"
    }
   ],
-  "usage_note_pl": "Uderzenie: gegen die Wand — o ścianę, w ścianę. Przybliżony czas: gegen acht Uhr — około ósmej. Środek na coś: ein Mittel gegen Kopfschmerzen.",
-  "_src": "a52511c6",
+  "usage_note_pl": "Uderzenie: gegen die Wand — o ścianę, w ścianę. Przybliżony czas: gegen acht Uhr — około ósmej. Środek na coś: ein Mittel gegen Kopfschmerzen — środek na ból głowy.",
+  "_src": "90291b86",
   "_src_reader": "3fdcda50"
  },
  "preposition-013": {
@@ -175,7 +175,7 @@
    }
   ],
   "usage_note_pl": "Często bez rodzajnika: ohne Zucker, ohne Geld. ohne … zu + bezokolicznik (ohne zu fragen — nie pytając) — to spójnik.",
-  "_src": "9e549bd5",
+  "_src": "584c79ec",
   "_src_reader": "bb869b96"
  },
  "preposition-014": {
@@ -206,14 +206,14 @@
    }
   ],
   "usage_note_pl": "bis bald, bis morgen — do zobaczenia wkrótce, do jutra. bis auf + Akkusativ — „oprócz”: Alle bis auf einen waren da. Spójnik bis „dopóki nie, aż” wprowadza zdanie podrzędne.",
-  "_src": "3898fdc9",
-  "_src_reader": "90a7d2d1",
   "see_also_pl": [
    {
     "id": "conjunction-024",
     "at": 5
    }
-  ]
+  ],
+  "_src": "5abea8f6",
+  "_src_reader": "90a7d2d1"
  },
  "preposition-016": {
   "translation_pl": "wzdłuż",
@@ -245,8 +245,8 @@
    }
   ],
   "forms_note_pl": "Formy ściągnięte: am = an dem, ans = an das.",
-  "usage_note_pl": "Czas (kiedy?) — Dativ: am Montag, am Abend, am 3. Mai. Nad wodą, na skraju, przy drzwiach: am Meer, am Rand, an der Tür. Wiele czasowników wymaga an z określonym przypadkiem: denken an + Akkusativ, teilnehmen an + Dativ. Jeśli an stoi na końcu zdania przy czasowniku (Ich rufe dich an), jest częścią czasownika anrufen, a nie przyimkiem.",
-  "_src": "e3096db5",
+  "usage_note_pl": "Czas (kiedy?) — Dativ: am Montag, am Abend, am 3. Mai — w poniedziałek, wieczorem, 3 maja. Nad wodą, na skraju, przy drzwiach: am Meer, am Rand, an der Tür — nad morzem, na skraju, przy drzwiach. Wiele czasowników wymaga an z określonym przypadkiem: denken an + Akkusativ — myśleć o, teilnehmen an + Dativ — uczestniczyć w. Jeśli an stoi na końcu zdania przy czasowniku (Ich rufe dich an — Zadzwonię do ciebie), jest częścią czasownika anrufen, a nie przyimkiem.",
+  "_src": "3b32f62c",
   "_src_reader": "279a4b78"
  },
  "preposition-018": {
@@ -261,8 +261,8 @@
    }
   ],
   "forms_note_pl": "Forma ściągnięta: aufs = auf das.",
-  "usage_note_pl": "Miejsca i wydarzenia: auf der Post, auf eine Party. Język: auf Deutsch — po niemiecku. Wiele czasowników wymaga auf + Akkusativ: warten auf, sich freuen auf. Jeśli auf stoi na końcu zdania przy czasowniku (Ich stehe um sieben auf), jest częścią czasownika aufstehen, a nie przyimkiem.",
-  "_src": "4e5790cb",
+  "usage_note_pl": "Miejsca i wydarzenia: auf der Post — na poczcie, auf eine Party — na imprezę. Język: auf Deutsch — po niemiecku. Wiele czasowników wymaga auf + Akkusativ: warten auf — czekać na, sich freuen auf — z radością czekać na (coś, co ma nastąpić). Jeśli auf stoi na końcu zdania przy czasowniku (Ich stehe um sieben auf — Wstaję o siódmej), jest częścią czasownika aufstehen, a nie przyimkiem.",
+  "_src": "13d1c262",
   "_src_reader": "c4864739"
  },
  "preposition-019": {
@@ -390,8 +390,8 @@
    }
   ],
   "usage_note_pl": "Spójnik während „gdy, podczas gdy; natomiast” wprowadza zdanie podrzędne.",
-  "_src": "cdd56eab",
-  "_src_reader": "3afac1b8"
+  "_src": "03c47175",
+  "_src_reader": "291d63dd"
  },
  "preposition-027": {
   "translation_pl": "z powodu",
@@ -438,8 +438,8 @@
    }
   ],
   "usage_note_pl": "anstatt znaczy to samo i łączy się z tymi samymi przypadkami. statt … zu + bezokolicznik (statt zu arbeiten — zamiast pracować) — to spójnik.",
-  "_src": "2e8e0479",
-  "_src_reader": "a4e00f8f"
+  "_src": "d695d3d7",
+  "_src_reader": "911b0cbc"
  },
  "preposition-030": {
   "translation_pl": "w ciągu (o czasie); wewnątrz, w obrębie",
@@ -453,8 +453,8 @@
    }
   ],
   "usage_note_pl": "Miejsce: innerhalb der Stadt — w granicach miasta.",
-  "_src": "4e500e6e",
-  "_src_reader": "98b40f4d"
+  "_src": "4fdc6747",
+  "_src_reader": "3621befe"
  },
  "preposition-031": {
   "translation_pl": "poza, na zewnątrz; za (miastem)",
@@ -483,14 +483,14 @@
    }
   ],
   "usage_note_pl": "Rzeczownik bez rodzajnika zwykle bez końcówki: laut Gesetz. Przymiotnik laut — „głośny; głośno”.",
-  "_src": "dc9f87e0",
-  "_src_reader": "d562f202",
   "see_also_pl": [
    {
     "id": "adjective-019",
     "at": 2
    }
-  ]
+  ],
+  "_src": "2ed6b514",
+  "_src_reader": "d562f202"
  },
  "preposition-033": {
   "translation_pl": "dzięki",
@@ -518,18 +518,18 @@
     "note_pl": "tylko w stałych wyrażeniach z czasownikami ruchu"
    },
    {
-    "note_pl": "tylko außer Landes (wychodzące z użycia) i außer Hauses (książk.)"
+    "note_pl": "tylko außer Landes (przestarz.) i außer Hauses (książk.)"
    }
   ],
   "usage_note_pl": "Poza: außer Betrieb — nieczynny, außer Atem — bez tchu, außer Dienst — w stanie spoczynku. außer sich sein — nie posiadać się (z gniewu, radości), außer sich geraten (mir / mich) — wyjść z siebie. Spójnik außer (außer wenn, außer dass).",
-  "_src": "e001749f",
-  "_src_reader": "79faa785",
   "see_also_pl": [
    {
     "id": "conjunction-043",
     "at": 6
    }
-  ]
+  ],
+  "_src": "e001749f",
+  "_src_reader": "79faa785"
  },
  "preposition-035": {
   "translation_pl": "na, od (każdego); na (jednostkę czasu)",
@@ -558,8 +558,8 @@
    }
   ],
   "usage_note_pl": "Zwykle bez rodzajnika: per Post, per Bahn, per Telefon. Język handlowy: per 1. Mai — na dzień 1 maja, per Stück — za sztukę (lepiej pro Stück). mit jemandem per du sein — być z kimś na ty.",
-  "_src": "1d5bb22d",
-  "_src_reader": "3f5ea6f1"
+  "_src": "8a41b15e",
+  "_src_reader": "bfbfaa94"
  },
  "preposition-037": {
   "translation_pl": "włącznie z",
@@ -573,8 +573,8 @@
    }
   ],
   "usage_note_pl": "Rzeczownik bez rodzajnika w lp — bez końcówki: einschließlich Porto. Może stać także po rzeczowniku. Przysłówek: bis einschließlich Freitag — do piątku włącznie. Skrót: einschl.",
-  "_src": "c098b8f6",
-  "_src_reader": "0c670bc9"
+  "_src": "9244d0cb",
+  "_src_reader": "745228b8"
  },
  "preposition-038": {
   "translation_pl": "włącznie z",
@@ -588,8 +588,8 @@
    }
   ],
   "usage_note_pl": "Zwłaszcza w języku handlowym. Rzeczownik bez rodzajnika w lp — bez końcówki: inklusive Frühstück. Może stać po rzeczowniku: Frühstück inklusive. Przysłówek: bis inklusive Montag. Skrót: inkl.",
-  "_src": "f023b0f5",
-  "_src_reader": "0c670bc9"
+  "_src": "faf66d96",
+  "_src_reader": "745228b8"
  },
  "preposition-039": {
   "translation_pl": "wobec, zważywszy na; na widok, w obliczu",
@@ -603,8 +603,8 @@
    }
   ],
   "usage_note_pl": "Wyraz książkowy.",
-  "_src": "d3f2895a",
-  "_src_reader": "13273336"
+  "_src": "b724412d",
+  "_src_reader": "782af17d"
  },
  "preposition-040": {
   "translation_pl": "po, na podstawie, za pomocą",
@@ -618,8 +618,8 @@
    }
   ],
   "usage_note_pl": "Pisze się tylko łącznie.",
-  "_src": "d35fb875",
-  "_src_reader": "efdc241d"
+  "_src": "8031ee1c",
+  "_src_reader": "a63fa418"
  },
  "preposition-041": {
   "translation_pl": "zamiast",
@@ -633,8 +633,8 @@
    }
   ],
   "usage_note_pl": "Pisze się też rozdzielnie: an Stelle (Duden zaleca anstelle). Ale: an die Stelle von … treten — zająć miejsce. To samo znaczenie — statt.",
-  "_src": "13fd1394",
-  "_src_reader": "364db1a1"
+  "_src": "8c1e250b",
+  "_src_reader": "470e1670"
  },
  "preposition-042": {
   "translation_pl": "z powodu; na podstawie",
@@ -648,8 +648,8 @@
    }
   ],
   "usage_note_pl": "Pisze się też rozdzielnie: auf Grund (Duden zaleca aufgrund). aufgrund dessen — dlatego, z tego powodu. Brzmi bardziej oficjalnie niż wegen.",
-  "_src": "ebac3ba9",
-  "_src_reader": "cd596105"
+  "_src": "cb11e07c",
+  "_src_reader": "0c79e664"
  },
  "preposition-043": {
   "translation_pl": "odnośnie do, w sprawie",
@@ -663,8 +663,8 @@
    }
   ],
   "usage_note_pl": "Wyraz urzędowy: listy, dokumenty. Skrót: bez.",
-  "_src": "68bfbdf9",
-  "_src_reader": "acfa8933"
+  "_src": "c4e811a2",
+  "_src_reader": "fbae7380"
  },
  "preposition-044": {
   "translation_pl": "według, zgodnie z",
@@ -680,8 +680,8 @@
     "note_pl": "rzadko"
    }
   ],
-  "usage_note_pl": "Często w dokumentach i przepisach: gemäß § 5. Przymiotnik gemäß „odpowiedni” (eine dem Alter gemäße Aufgabe) — to inne słowo. W Szwajcarii pisze się gemäss.",
-  "_src": "b5612a0d",
+  "usage_note_pl": "Często w dokumentach i przepisach: gemäß § 5 — zgodnie z § 5. Przymiotnik gemäß „odpowiedni” (eine dem Alter gemäße Aufgabe — zadanie dostosowane do wieku) — to inne słowo. W Szwajcarii pisze się gemäss.",
+  "_src": "fbf418aa",
   "_src_reader": "6ad48807"
  },
  "preposition-045": {
@@ -708,8 +708,8 @@
    }
   ],
   "usage_note_pl": "Pisze się też rozdzielnie: mit Hilfe (Duden zaleca mithilfe).",
-  "_src": "4a4ade40",
-  "_src_reader": "d954da56"
+  "_src": "be5e59ed",
+  "_src_reader": "f1b8a047"
  },
  "preposition-047": {
   "translation_pl": "wbrew; przeciwko",
@@ -732,8 +732,8 @@
    }
   ],
   "usage_note_pl": "Wykrzyknienia: Um Himmels willen! Um Gottes willen! — Na miłość boską! Z zaimkami łącznie: um meinetwillen, um deinetwillen.",
-  "_src": "c2cf0c35",
-  "_src_reader": "f9ac89ee"
+  "_src": "47b80ca8",
+  "_src_reader": "f240e7ef"
  },
  "preposition-049": {
   "translation_pl": "po odliczeniu, minus",
@@ -747,8 +747,8 @@
    }
   ],
   "usage_note_pl": "Zwłaszcza w języku handlowym. Rzeczownik bez rodzajnika w lp — bez końcówki: abzüglich Rabatt. Przeciwieństwo — zuzüglich (plus).",
-  "_src": "89cb32e2",
-  "_src_reader": "4bf49d04"
+  "_src": "4dd7c025",
+  "_src_reader": "79f4b29d"
  },
  "preposition-050": {
   "translation_pl": "wskutek, z powodu",
@@ -762,8 +762,8 @@
    }
   ],
   "usage_note_pl": "Pisze się łącznie. Rozdzielnie in Folge — z rzędu: dreimal in Folge.",
-  "_src": "a4045e4f",
-  "_src_reader": "d021d838"
+  "_src": "9985cdce",
+  "_src_reader": "026fad01"
  },
  "preposition-051": {
   "translation_pl": "pośrodku, wśród",
@@ -777,8 +777,8 @@
    }
   ],
   "usage_note_pl": "Wyraz książkowy; w mowie — mitten in: mitten im Garten.",
-  "_src": "39225a4e",
-  "_src_reader": "8156e884"
+  "_src": "c60a9f1b",
+  "_src_reader": "2e2ea897"
  },
  "preposition-052": {
   "translation_pl": "razem z",
@@ -837,8 +837,8 @@
    }
   ],
   "usage_note_pl": "Pisze się też rozdzielnie: zu Gunsten (Duden zaleca zugunsten).",
-  "_src": "1ddb7d1c",
-  "_src_reader": "a4ebcbfd"
+  "_src": "45eec25f",
+  "_src_reader": "52da32d0"
  },
  "preposition-056": {
   "translation_pl": "dla (kogoś / czegoś), przez wzgląd na (kogoś / coś)",
@@ -879,8 +879,8 @@
    }
   ],
   "usage_note_pl": "Zwłaszcza w języku handlowym. Rzeczownik bez rodzajnika w lp — bez końcówki: zuzüglich Porto. Przeciwieństwo — abzüglich (minus). Skrót: zzgl.",
-  "_src": "fdc8410b",
-  "_src_reader": "9fe3e2fd"
+  "_src": "657e1618",
+  "_src_reader": "fb7b70a2"
  },
  "preposition-059": {
   "translation_pl": "razem z, z",
@@ -894,8 +894,8 @@
    }
   ],
   "usage_note_pl": "Rzeczownik bez rodzajnika w lp — bez końcówki: samt Zubehör. samt und sonders — wszyscy bez wyjątku. Forma wzmocniona — mitsamt. Nie mylić z rzeczownikiem der Samt (aksamit).",
-  "_src": "086cbf88",
-  "_src_reader": "7bc2e376"
+  "_src": "4d4609ed",
+  "_src_reader": "e9445c31"
  },
  "preposition-060": {
   "translation_pl": "ku, w kierunku",
@@ -906,7 +906,7 @@
    }
   ],
   "usage_note_pl": "Wyraz wychodzący z użycia (w książkach, baśniach, czasem żartobliwie); zwykle z nazwami stron świata i Himmel: gen Himmel — ku niebu. Dziś zwykle nach lub zu: nach Süden, zum Himmel.",
-  "_src": "c3e3526a",
+  "_src": "4690760c",
   "_src_reader": "b375ef0c"
  },
  "preposition-061": {
@@ -924,14 +924,14 @@
    }
   ],
   "usage_note_pl": "Przysłówek i przedrostek entgegen „naprzeciw” (jemandem entgegenkommen) — to inne słowo.",
-  "_src": "5283e6ed",
-  "_src_reader": "530a506c",
   "see_also_pl": [
    {
     "id": "adverb-454",
     "at": 1
    }
-  ]
+  ],
+  "_src": "fad1f1a8",
+  "_src_reader": "8ef112b9"
  },
  "preposition-062": {
   "translation_pl": "według, zgodnie z",
@@ -948,14 +948,14 @@
    }
   ],
   "usage_note_pl": "Przymiotnik i przysłówek entsprechend „odpowiedni; odpowiednio” (eine entsprechende Antwort) — to inne słowo.",
-  "_src": "5f54aade",
-  "_src_reader": "a2c384e9",
   "see_also_pl": [
    {
     "id": "adjective-adverb-391",
     "at": 1
    }
-  ]
+  ],
+  "_src": "5f54aade",
+  "_src_reader": "a2c384e9"
  },
  "preposition-063": {
   "translation_pl": "dla; z powodu",
@@ -966,14 +966,14 @@
    }
   ],
   "usage_note_pl": "Stoi tylko po słowie, książk. Przymiotnik halb (ein halber Liter) — to inne słowo.",
-  "_src": "a35f9355",
-  "_src_reader": "286e7bb2",
   "see_also_pl": [
    {
     "id": "adjective-adverb-120",
     "at": 1
    }
-  ]
+  ],
+  "_src": "3c73c364",
+  "_src_reader": "75e4fb35"
  },
  "preposition-064": {
   "translation_pl": "wbrew, na przekór",
@@ -984,14 +984,14 @@
    }
   ],
   "usage_note_pl": "Stoi tylko po słowie, książk. Przymiotnik zuwider „wstrętny” (jemandem zuwider sein) — to inne słowo.",
-  "_src": "0aaa920b",
-  "_src_reader": "12bce8bb",
   "see_also_pl": [
    {
     "id": "adjective-1492",
     "at": 1
    }
-  ]
+  ],
+  "_src": "4dbcb104",
+  "_src_reader": "364c51ca"
  },
  "preposition-065": {
   "translation_pl": "odnośnie do, co do",
@@ -1008,14 +1008,14 @@
    }
   ],
   "usage_note_pl": "Imiesłów i przymiotnik betreffend „odpowiedni, dany” (die betreffende Person) — to inne słowo.",
-  "_src": "dec8e327",
-  "_src_reader": "e817b84c",
   "see_also_pl": [
    {
     "id": "adjective-1045",
     "at": 1
    }
-  ]
+  ],
+  "_src": "dec8e327",
+  "_src_reader": "e817b84c"
  },
  "preposition-066": {
   "translation_pl": "wbrew, na przekór (komuś, czemuś)",
@@ -1026,7 +1026,7 @@
    }
   ],
   "usage_note_pl": "Wyrażenie dwuwyrazowe (Duden: jemandem, einer Sache zum Trotz — trotz, entgegen). Rzeczownik Trotz „upór” (aus Trotz) — to inne słowo.",
-  "_src": "c2413f07",
-  "_src_reader": "9790a10c"
+  "_src": "e2917a16",
+  "_src_reader": "19bfb103"
  }
 }

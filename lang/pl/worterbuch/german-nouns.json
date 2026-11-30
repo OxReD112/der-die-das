@@ -386,7 +386,7 @@
  },
  "noun-062": {
   "plural_note_pl": "Słowo nie ma formy liczby pojedynczej w znaczeniu „dziadkowie”: używa się tylko liczby mnogiej. Osobno: die Großmutter i der Großvater.",
-  "translation_pl": "dziadkowie; babcia i dziadek",
+  "translation_pl": "dziadkowie",
   "example_pl": "Moi dziadkowie mieszkają w Austrii.",
   "_src": "b66bbbc0",
   "_src_reader": "eb9f64ec"
@@ -398,7 +398,7 @@
   "_src_reader": "f40f7b02"
  },
  "noun-064": {
-  "translation_pl": "dłoń; ręka",
+  "translation_pl": "ręka, dłoń",
   "example_pl": "Trzyma szklankę w prawej ręce.",
   "_src": "2918ff14",
   "_src_reader": "37ec5b7e"
@@ -889,8 +889,8 @@
  "noun-143": {
   "translation_pl": "sąsiadka",
   "example_pl": "Nasza sąsiadka ma psa.",
-  "_src": "e318475d",
-  "_src_reader": "a7affd06"
+  "_src": "317073ce",
+  "_src_reader": "3f6dd633"
  },
  "noun-144": {
   "translation_pl": "wujek",
@@ -1106,19 +1106,19 @@
   "example_pl": "Jaki jest powód opóźnienia?",
   "complements": [
    {
-    "note_pl": "powód, podstawa czegoś: der Grund für die Verspätung",
+    "note_pl": "powód czegoś: der Grund für die Verspätung",
     "meaning_pl": "powód"
    },
    {
-    "note_pl": "powód, podstawa czegoś: der Grund für die Verspätung",
+    "note_pl": "podstawa czegoś: der Grund für diese Entscheidung",
     "meaning_pl": "podstawa"
    },
    {
-    "note_pl": "powód, podstawa do czegoś: kein Grund zur Panik, Grund zur Annahme",
+    "note_pl": "powód do czegoś: kein Grund zur Panik",
     "meaning_pl": "powód"
    },
    {
-    "note_pl": "powód, podstawa do czegoś: kein Grund zur Panik, Grund zur Annahme",
+    "note_pl": "podstawa do czegoś: Es gibt Grund zur Annahme, dass …",
     "meaning_pl": "podstawa"
    },
    {
@@ -1126,8 +1126,8 @@
     "note_pl": "+ bezokolicznik z zu: Es gibt keinen Grund, sich zu beschweren. — Nie ma powodu się skarżyć."
    }
   ],
-  "_src": "b98699ff",
-  "_src_reader": "7f305fc1"
+  "_src": "86f76f07",
+  "_src_reader": "a928aa69"
  },
  "noun-172": {
   "translation_pl": "cel; miejsce docelowe",
@@ -1900,11 +1900,11 @@
     "note_pl": "skarga na kogoś, coś"
    },
    {
-    "note_pl": "skarga do kogoś, do jakiejś instytucji"
+    "note_pl": "skarga do kogoś, do jakiejś instytucji: eine Beschwerde bei der Hausverwaltung"
    }
   ],
-  "_src": "4bfbef5c",
-  "_src_reader": "86b4d303"
+  "_src": "c11c66af",
+  "_src_reader": "d79fbcb0"
  },
  "noun-279": {
   "translation_pl": "umowa, kontrakt; traktat, umowa międzynarodowa",
@@ -2248,7 +2248,7 @@
  "noun-327": {
   "translation_pl": "wycieczka; spacer, przejażdżka; wypad za miasto",
   "example_pl": "W niedzielę jedziemy na wycieczkę nad jezioro.",
-  "_src": "3578720f",
+  "_src": "7db9c466",
   "_src_reader": "f10084ed"
  },
  "noun-328": {
@@ -2587,11 +2587,11 @@
   "_src_reader": "8a50b387"
  },
  "noun-377": {
-  "plural_note_pl": "Nie mylić z der Post, Plural: die Posts — wpis w mediach społecznościowych.",
   "translation_pl": "poczta",
   "example_pl": "Czy przyszła dziś do mnie poczta?",
-  "_src": "ae218a67",
-  "_src_reader": "b4681f1b"
+  "usage_note_pl": "Nie mylić z der Post, Plural: die Posts — wpis w mediach społecznościowych.",
+  "_src": "9686e67a",
+  "_src_reader": "35be21a6"
  },
  "noun-378": {
   "translation_pl": "pomieszczenie; pokój; przestrzeń",
@@ -3958,11 +3958,11 @@
   "_src_reader": "f16e17e0"
  },
  "noun-585": {
-  "plural_note_pl": "Występuje też forma Magen.",
+  "plural_note_pl": "Plural: die Mägen, rzadziej die Magen.",
   "translation_pl": "żołądek",
   "example_pl": "Niedobrze mi, boli mnie żołądek.",
-  "_src": "c4d6415e",
-  "_src_reader": "71841e93"
+  "_src": "553e58f7",
+  "_src_reader": "268be00e"
  },
  "noun-586": {
   "translation_pl": "drużyna; załoga (statku, samolotu)",
@@ -4825,7 +4825,7 @@
  "noun-716": {
   "translation_pl": "recepcja",
   "example_pl": "Klucz do pokoju dostanie Pan w recepcji.",
-  "_src": "28f50ea3",
+  "_src": "fb3d1899",
   "_src_reader": "5ef2257d"
  },
  "noun-717": {
@@ -4888,8 +4888,8 @@
  },
  "noun-726": {
   "translation_pl": "strona główna; strona internetowa",
-  "example_pl": "Godziny otwarcia znajdą Państwo na naszej stronie internetowej.",
-  "_src": "de63288d",
+  "example_pl": "Na stronie głównej muzeum jest link do sprzedaży biletów.",
+  "_src": "e0028de9",
   "_src_reader": "454251eb"
  },
  "noun-727": {
@@ -5058,8 +5058,8 @@
  },
  "noun-754": {
   "translation_pl": "obchód; spacer, zwiedzanie (miasta, muzeum)",
-  "example_pl": "Po obiedzie pójdziemy na spacer po starówce.",
-  "_src": "ffdeef50",
+  "example_pl": "Po obiedzie idziemy na spacer po starówce.",
+  "_src": "b2c54eed",
   "_src_reader": "03c3a01a"
  },
  "noun-755": {
@@ -5388,9 +5388,9 @@
  "noun-808": {
   "translation_pl": "rodzaj, gatunek; sposób, sposób bycia",
   "example_pl": "Jakiego rodzaju muzyki lubisz słuchać?",
-  "plural_note_pl": "W znaczeniu „charakter, natura” (Das ist nicht seine Art) występuje bez liczby mnogiej.",
-  "_src": "214dea89",
-  "_src_reader": "e888d2f4"
+  "plural_note_pl": "W znaczeniu „sposób bycia” (Das ist nicht seine Art) występuje bez liczby mnogiej.",
+  "_src": "4850cd1e",
+  "_src_reader": "750d79b7"
  },
  "noun-809": {
   "translation_pl": "azyl (polityczny); przytułek",
@@ -5466,9 +5466,9 @@
  "noun-817": {
   "translation_pl": "wyrażenie",
   "example_pl": "Nie znam tego wyrażenia. Co ono znaczy?",
-  "plural_note_pl": "W znaczeniu „sposób wyrażania się, styl” występuje bez liczby mnogiej. Ausdrucke — wydruki (inne słowo: der Ausdruck „wydruk”).",
-  "_src": "2b9c4dc4",
-  "_src_reader": "2b6d3ba7"
+  "plural_note_pl": "Ausdrucke — wydruki (inne słowo: der Ausdruck „wydruk”).",
+  "_src": "cca28a85",
+  "_src_reader": "3a3cd6c0"
  },
  "noun-818": {
   "translation_pl": "wyjazd; zjazd (z autostrady)",
@@ -5595,9 +5595,9 @@
  "noun-835": {
   "translation_pl": "budowa; plac budowy; budynek, budowla",
   "example_pl": "Budowa nowej szkoły potrwa dwa lata.",
-  "plural_note_pl": "W znaczeniach „budowa” i „plac budowy” — bez liczby mnogiej; Bauten — budynki. Forma Baue należy do znaczenia „nora (zwierzęcia)”.",
-  "_src": "172a0120",
-  "_src_reader": "7d5e1ddf"
+  "plural_note_pl": "W znaczeniach „budowa” i „plac budowy” — bez liczby mnogiej; Bauten — budynki.",
+  "_src": "73a8c2a5",
+  "_src_reader": "c17e8482"
  },
  "noun-836": {
   "translation_pl": "chłop, rolnik; pionek (w szachach)",
@@ -5697,12 +5697,12 @@
   "_src_reader": "237c86f9"
  },
  "noun-849": {
-  "translation_pl": "zajęcie; praca; zatrudnienie; zajmowanie się (czymś)",
+  "translation_pl": "zajęcie; praca; zatrudnienie; zgłębianie, rozważanie (czegoś)",
   "example_pl": "Czytanie to moje ulubione zajęcie w weekendy.",
   "plural_note_pl": "W znaczeniu „zatrudnienie (pracowników)” występuje bez liczby mnogiej.",
   "complements": [
    {
-    "meaning_pl": "zajmowanie się (czymś)",
+    "meaning_pl": "zgłębianie, rozważanie (czegoś)",
     "note_pl": "zajmowanie się czymś: die Beschäftigung mit Kunst"
    }
   ],
@@ -5754,9 +5754,8 @@
  "noun-857": {
   "translation_pl": "ruch; aktywność fizyczna",
   "example_pl": "Lekarz mówi, że potrzebuję więcej ruchu.",
-  "plural_note_pl": "W znaczeniu „wzruszenie, uczucie” zwykle występuje bez liczby mnogiej.",
-  "_src": "11184670",
-  "_src_reader": "49160b23"
+  "_src": "9400d10a",
+  "_src_reader": "7fee2b25"
  },
  "noun-858": {
   "translation_pl": "dowód",
@@ -5881,7 +5880,7 @@
  },
  "noun-877": {
   "translation_pl": "pierś; klatka piersiowa",
-  "example_pl": "Od wczoraj boli mnie w piersi.",
+  "example_pl": "Od wczoraj boli mnie w klatce piersiowej.",
   "plural_note_pl": "W znaczeniu „klatka piersiowa” występuje bez liczby mnogiej; Brüste — piersi kobiece.",
   "_src": "e5b6081f",
   "_src_reader": "fc63f0a3"
@@ -5964,7 +5963,7 @@
  "noun-890": {
   "translation_pl": "obywatel; mieszkaniec (miasta)",
   "example_pl": "Mieszkańcy miasta mogą wyrazić swoją opinię online.",
-  "_src": "6c214c1c",
+  "_src": "8d8b444e",
   "_src_reader": "9eb77591"
  },
  "noun-891": {
@@ -6126,8 +6125,8 @@
  "noun-915": {
   "translation_pl": "kobieta ze stopniem doktora (PhD); lekarka (pot.)",
   "example_pl": "Ma doktorat z chemii.",
-  "_src": "45ba3f5a",
-  "_src_reader": "e65b9754"
+  "_src": "9bd73416",
+  "_src_reader": "7892f3e4"
  },
  "noun-916": {
   "translation_pl": "kierowczyni",
@@ -6303,8 +6302,8 @@
  "noun-944": {
   "translation_pl": "opiekunka, wychowawczyni; opiekunka (prawna)",
   "example_pl": "Opiekunka przywiezie dzieci z powrotem o piątej.",
-  "_src": "85ebf4e3",
-  "_src_reader": "beea9903"
+  "_src": "7fac50bc",
+  "_src_reader": "cd4198dc"
  },
  "noun-945": {
   "translation_pl": "członkini rady zakładowej",
@@ -6565,14 +6564,14 @@
  "noun-982": {
   "translation_pl": "ciśnienie, presja; naciśnięcie",
   "example_pl": "Przed egzaminem jest pod dużą presją.",
-  "plural_note_pl": "W znaczeniach „naciśnięcie” i „presja, przymus” — bez liczby mnogiej; Drücke (rzadziej Drucke) — w fizyce. Der Druck „druk” — inne słowo (Plural Drucke).",
+  "plural_note_pl": "W znaczeniach „naciśnięcie” i „presja (na kogoś)” — bez liczby mnogiej; Drücke (rzadziej Drucke) — w fizyce. Der Druck „druk” — inne słowo (Plural Drucke).",
   "complements": [
    {
     "note_pl": "presja na kogoś, coś: Druck auf die Regierung; naciśnięcie czegoś: ein Druck auf den Knopf"
    }
   ],
-  "_src": "885a3cf9",
-  "_src_reader": "118d4511"
+  "_src": "dbe85973",
+  "_src_reader": "0be1ed8b"
  },
  "noun-983": {
   "translation_pl": "średnia",
@@ -6733,9 +6732,9 @@
  "noun-1008": {
   "translation_pl": "przyjęcie (uroczyste); recepcja; odbiór (sygnału), zasięg",
   "example_pl": "Po ceremonii ślubnej w hotelu odbędzie się małe przyjęcie.",
-  "plural_note_pl": "W znaczeniach „otrzymanie” i „odbiór sygnału” — bez liczby mnogiej; Empfänge — uroczyste przyjęcia.",
-  "_src": "c46433fb",
-  "_src_reader": "ae855177"
+  "plural_note_pl": "W znaczeniu „odbiór sygnału, zasięg” — bez liczby mnogiej; Empfänge — uroczyste przyjęcia.",
+  "_src": "2873a258",
+  "_src_reader": "5d2ab15c"
  },
  "noun-1009": {
   "translation_pl": "rekomendacja, rada",
@@ -7495,9 +7494,9 @@
  "noun-1116": {
   "translation_pl": "społeczność; wspólnota, jedność",
   "example_pl": "Na wsi wspólnota jest bardzo ważna.",
-  "plural_note_pl": "W znaczeniu „wspólne życie, jedność” występuje bez liczby mnogiej.",
-  "_src": "913ebfa0",
-  "_src_reader": "17c397da"
+  "plural_note_pl": "W znaczeniu „wspólnota, jedność” — bez liczby mnogiej.",
+  "_src": "870d3b3f",
+  "_src_reader": "f86295b9"
  },
  "noun-1117": {
   "translation_pl": "pokolenie",
@@ -7817,8 +7816,8 @@
   "translation_pl": "serce; kier (kolor w kartach)",
   "example_pl": "Serce bije mi bardzo szybko.",
   "usage_note_pl": "Deklinacja nietypowa: des Herzens, dem Herzen, Akkusativ das Herz.",
-  "_src": "18ab9f35",
-  "_src_reader": "cef716eb"
+  "_src": "91e65132",
+  "_src_reader": "9bab3324"
  },
  "noun-1164": {
   "translation_pl": "środek pomocniczy, materiał pomocniczy",
@@ -7886,9 +7885,9 @@
  "noun-1172": {
   "translation_pl": "humor",
   "example_pl": "Mój dziadek ma świetne poczucie humoru.",
-  "plural_note_pl": "W znaczeniach „poczucie humoru” i „dobry nastrój” występuje bez liczby mnogiej.",
-  "_src": "8603d48b",
-  "_src_reader": "f1b0f468"
+  "plural_note_pl": "Zwykle bez liczby mnogiej.",
+  "_src": "df2eb2d6",
+  "_src_reader": "2723e791"
  },
  "noun-1173": {
   "translation_pl": "kaszel",
@@ -8743,8 +8742,8 @@
  "noun-1302": {
   "translation_pl": "encyklopedia; słownik (przestarz.)",
   "example_pl": "Dawniej zaglądano do encyklopedii, dziś szuka się w internecie.",
-  "_src": "6e5ca8ed",
-  "_src_reader": "9f06fc71"
+  "_src": "d178fd6e",
+  "_src_reader": "bca67b62"
  },
  "noun-1303": {
   "translation_pl": "miłość",
@@ -9514,11 +9513,11 @@
   "_src_reader": "b5626cea"
  },
  "noun-1422": {
-  "translation_pl": "stan cywilny (urz.)",
+  "translation_pl": "stan cywilny (praw.)",
   "example_pl": "W formularzu pyta się o imię i nazwisko, adres i stan cywilny.",
   "usage_note_pl": "Wyraz urzędowy; zwykle mówi się der Familienstand.",
-  "_src": "48310bbf",
-  "_src_reader": "ec02f983"
+  "_src": "8e1d37c8",
+  "_src_reader": "0fd42b64"
  },
  "noun-1423": {
   "translation_pl": "patelnia",
@@ -9548,7 +9547,7 @@
  "noun-1427": {
   "translation_pl": "pielęgniarz, sanitariusz; opiekun (chorych, osób starszych); opiekun (w zoo itp.)",
   "example_pl": "Pielęgniarz pomaga staremu mężczyźnie wstać.",
-  "_src": "88d6af9e",
+  "_src": "0696fc46",
   "_src_reader": "9938f02b"
  },
  "noun-1428": {
@@ -10038,7 +10037,7 @@
   "_src_reader": "93cefb51"
  },
  "noun-1500": {
-  "translation_pl": "numer telefonu (urz.)",
+  "translation_pl": "numer telefonu",
   "example_pl": "Proszę podać swój numer telefonu.",
   "usage_note_pl": "Wyraz urzędowy; zwykle mówi się die Telefonnummer.",
   "_src": "2cab2533",
@@ -10437,7 +10436,7 @@
   "_src_reader": "68b3f4fe"
  },
  "noun-1557": {
-  "translation_pl": "siedzenie; miejsce; siedziba, centrala",
+  "translation_pl": "siedzenie; miejsce (w parlamencie, zarządzie); siedziba, centrala",
   "example_pl": "Siedzenie w samochodzie można przesunąć do tyłu.",
   "_src": "2d26e665",
   "_src_reader": "61cdce1c"
@@ -11219,8 +11218,8 @@
   "translation_pl": "typ, rodzaj; facet (pot.)",
   "example_pl": "Ten typ roweru nadaje się na długie wycieczki.",
   "usage_note_pl": "W znaczeniu „facet” — wyraz potoczny, poufały.",
-  "_src": "35e866b3",
-  "_src_reader": "7dac874b"
+  "_src": "9aba397e",
+  "_src_reader": "0fbf1e66"
  },
  "noun-1674": {
   "translation_pl": "sprawca; osoba, która popełniła przestępstwo",
@@ -11523,15 +11522,20 @@
   "example_pl": "Porównanie cen pomaga oszczędzać.",
   "complements": [
    {
-    "note_pl": "porównanie z czymś: ein Vergleich mit dem Vorjahr; ugoda z kimś: ein Vergleich mit den Gläubigern"
+    "note_pl": "porównanie z czymś: ein Vergleich mit dem Vorjahr",
+    "meaning_pl": "porównanie"
    },
    {
     "note_pl": "porównanie między czymś a czymś: ein Vergleich zwischen den beiden Ländern",
     "meaning_pl": "porównanie"
+   },
+   {
+    "note_pl": "ugoda z kimś: ein Vergleich mit den Gläubigern",
+    "meaning_pl": "ugoda"
    }
   ],
-  "_src": "05615147",
-  "_src_reader": "c55408a1"
+  "_src": "152348e0",
+  "_src_reader": "b84275d0"
  },
  "noun-1713": {
   "translation_pl": "przyjemność; rozrywka",
@@ -11559,24 +11563,24 @@
   "plural_note_pl": "W znaczeniu „warunki, okoliczności” występuje tylko w liczbie mnogiej: Verhältnisse.",
   "complements": [
    {
-    "note_pl": "stosunek do czegoś: ein entspanntes Verhältnis zum Geld; stosunki z kimś: sein Verhältnis zum Chef",
+    "note_pl": "stosunek czegoś do czegoś: das Verhältnis von Arbeit zu Freizeit",
     "meaning_pl": "stosunek, proporcja"
    },
    {
-    "note_pl": "stosunek do czegoś: ein entspanntes Verhältnis zum Geld; stosunki z kimś: sein Verhältnis zum Chef",
+    "note_pl": "stosunki z kimś, stosunek do czegoś: sein Verhältnis zum Chef; ein entspanntes Verhältnis zum Geld",
     "meaning_pl": "stosunki"
    },
    {
-    "note_pl": "proporcja między czymś a czymś: das Verhältnis zwischen Preis und Leistung; stosunki między kimś a kimś: das Verhältnis zwischen den Brüdern",
+    "note_pl": "proporcja między czymś a czymś: das Verhältnis zwischen Preis und Leistung",
     "meaning_pl": "stosunek, proporcja"
    },
    {
-    "note_pl": "proporcja między czymś a czymś: das Verhältnis zwischen Preis und Leistung; stosunki między kimś a kimś: das Verhältnis zwischen den Brüdern",
+    "note_pl": "stosunki między kimś a kimś: das Verhältnis zwischen den Brüdern",
     "meaning_pl": "stosunki"
    }
   ],
-  "_src": "844a5db7",
-  "_src_reader": "bf2f980f"
+  "_src": "c4f88604",
+  "_src_reader": "515e8900"
  },
  "noun-1716": {
   "translation_pl": "znak drogowy",
@@ -11883,9 +11887,9 @@
  "noun-1757": {
   "translation_pl": "reklama; pozyskiwanie klientów lub członków",
   "example_pl": "Tę reklamę butów często pokazują w telewizji.",
-  "plural_note_pl": "Reklama i dział reklamy — bez Plural. Duden podaje także Werbungen dla innych znaczeń słowa, np. zalotów (styl podniosły).",
-  "_src": "073ab3eb",
-  "_src_reader": "d29d568d"
+  "plural_note_pl": "Reklama i dział reklamy — bez Plural. Duden podaje także Werbungen dla innych znaczeń słowa, np. zalotów (podn.).",
+  "_src": "7a78a12a",
+  "_src_reader": "6978f6d4"
  },
  "noun-1758": {
   "translation_pl": "dzieło; fabryka; mechanizm",
@@ -12106,8 +12110,8 @@
   "example_pl": "Zabierz, proszę, te rzeczy ze stołu.",
   "usage_note_pl": "W znaczeniach „rzeczy, graty” i „bzdury” — wyraz potoczny, często z dezaprobatą.",
   "plural_note_pl": "W znaczeniach „rzeczy, graty” i „bzdury” nie ma Plural. Formę Zeuge Duden podaje dla innych, przestarzałych lub specjalistycznych znaczeń, np. tkanin lub ekwipunku. To nie jest Plural od Zeuge „świadek”.",
-  "_src": "f0d8e684",
-  "_src_reader": "eb16ce6f"
+  "_src": "efacb0b2",
+  "_src_reader": "9de3baa9"
  },
  "noun-1790": {
   "translation_pl": "świadek",
@@ -12147,16 +12151,16 @@
   "plural_note_pl": "Zugänge — wejścia, możliwości dostępu lub nowo przybyłe osoby/przedmioty. Napływ jako proces — bez Plural.",
   "complements": [
    {
-    "note_pl": "wejście, przejście do czegoś: der Zugang zum Garten; dostęp do czegoś: Zugang zum Internet",
+    "note_pl": "wejście, przejście do czegoś: der Zugang zum Garten",
     "meaning_pl": "wejście, przejście"
    },
    {
-    "note_pl": "wejście, przejście do czegoś: der Zugang zum Garten; dostęp do czegoś: Zugang zum Internet",
+    "note_pl": "dostęp do czegoś: Zugang zum Internet",
     "meaning_pl": "dostęp"
    }
   ],
-  "_src": "5c29615f",
-  "_src_reader": "27d5d416"
+  "_src": "93ac5c02",
+  "_src_reader": "9ddecd69"
  },
  "noun-1796": {
   "translation_pl": "dom rodzinny; dom, miejsce zamieszkania",
@@ -12499,8 +12503,8 @@
   "translation_pl": "procent; zniżka",
   "example_pl": "Dziesięć procent uczestników przyjeżdża rowerem.",
   "plural_note_pl": "Po liczebniku forma się nie zmienia: zehn Prozent. Prozente bez liczebnika może oznaczać udział w zysku lub zniżkę (pot.).",
-  "_src": "fc0bcbc0",
-  "_src_reader": "53e3f7a1"
+  "_src": "ee6a58cf",
+  "_src_reader": "bfe6e19e"
  },
  "noun-1844": {
   "translation_pl": "szkoła językowa",
@@ -13455,8 +13459,8 @@
   "translation_pl": "środki zapobiegawcze; zabezpieczenie na przyszłość, profilaktyka",
   "example_pl": "Co miesiąc odkłada pieniądze, żeby zabezpieczyć się na starość.",
   "plural_note_pl": "Liczba mnoga Vorsorgen występuje rzadko.",
-  "_src": "acea8d12",
-  "_src_reader": "5bb88400"
+  "_src": "061deb6c",
+  "_src_reader": "dcc7f22a"
  },
  "noun-1989": {
   "translation_pl": "głośność słyszalna tylko w obrębie pokoju",
@@ -13467,9 +13471,9 @@
  "noun-1990": {
   "translation_pl": "nadwaga; przekroczenie dopuszczalnej wagi; przewaga",
   "example_pl": "Lekarz rozmawia z nim o jego nadwadze.",
-  "plural_note_pl": "Nadwaga u człowieka i dominacja — bez Plural. Übergewichte — rzadka forma: przekroczenie wagi przesyłek lub przewaga pod względem znaczenia.",
-  "_src": "fdf97b41",
-  "_src_reader": "551d07fe"
+  "plural_note_pl": "Nadwaga i przewaga — bez lm; Übergewichte — rzadko, o przekroczeniu wagi przesyłek.",
+  "_src": "f281ac14",
+  "_src_reader": "b85bef83"
  },
  "noun-1991": {
   "translation_pl": "odwrócenie uwagi, rozrywka; odchylenie",
@@ -14061,16 +14065,16 @@
   "plural_note_pl": "Tolerancja wobec innych ludzi — bez Plural. Toleranzen odnosi się do odporności na wpływy lub do dopuszczalnych odchyleń.",
   "complements": [
    {
-    "note_pl": "tolerancja wobec kogoś, czegoś: Toleranz gegenüber Andersdenkenden; odporność na coś: die Toleranz gegenüber Alkohol",
+    "note_pl": "tolerancja wobec kogoś, czegoś: Toleranz gegenüber Andersdenkenden",
     "meaning_pl": "tolerancja"
    },
    {
-    "note_pl": "tolerancja wobec kogoś, czegoś: Toleranz gegenüber Andersdenkenden; odporność na coś: die Toleranz gegenüber Alkohol",
+    "note_pl": "odporność na coś: die Toleranz gegenüber Alkohol",
     "meaning_pl": "odporność na wpływy zewnętrzne"
    }
   ],
-  "_src": "72b8acf0",
-  "_src_reader": "efeeec15"
+  "_src": "86196559",
+  "_src_reader": "310c33f6"
  },
  "noun-2081": {
   "translation_pl": "przejście na inny system, zmiana; przestawienie; okrążenie",
@@ -14469,16 +14473,16 @@
   "declension_note_pl": "Także Glaube(n); Genitiv: des Glaubens.",
   "complements": [
    {
-    "note_pl": "wiara w kogoś, coś",
+    "note_pl": "wiara w kogoś, coś: der Glaube an das Gute",
     "meaning_pl": "przekonanie, wiara"
    },
    {
-    "note_pl": "wiara w kogoś, coś",
+    "note_pl": "wiara w Boga: der Glaube an Gott",
     "meaning_pl": "wiara religijna"
    }
   ],
-  "_src": "ed3e48cd",
-  "_src_reader": "fff4cdff"
+  "_src": "88438d5a",
+  "_src_reader": "88c30f8e"
  },
  "noun-2140": {
   "translation_pl": "równouprawnienie, zrównanie w prawach i pozycji",
@@ -15008,8 +15012,8 @@
   "example_pl": "Policja prowadzi śledztwo w sprawie przestępstwa.",
   "plural_note_pl": "Przestępczość jako całość — bez Plural. Verbrechen w liczbie mnogiej — poszczególne przestępstwa.",
   "usage_note_pl": "W znaczeniu „niedopuszczalny, skandaliczny czyn” — pejoratywnie.",
-  "_src": "89a63c58",
-  "_src_reader": "f002c04a"
+  "_src": "04f0b96e",
+  "_src_reader": "7a1fa7fc"
  },
  "noun-2218": {
   "translation_pl": "skazany",
@@ -15416,8 +15420,8 @@
   "example_pl": "Nowy przepis obowiązuje od poniedziałku.",
   "plural_note_pl": "Ustalenie, przeznaczenie i powołanie — bez Plural. Bestimmungen — przepisy, poszczególne określenia lub człony określające w zdaniu.",
   "usage_note_pl": "Miejsce przeznaczenia — znaczenie przestarzałe. Człon określający w zdaniu — językoznawstwo.",
-  "_src": "d2f988c9",
-  "_src_reader": "76b8b021"
+  "_src": "fea25bf5",
+  "_src_reader": "9d7ba50d"
  },
  "noun-2280": {
   "translation_pl": "oferta usług opiekuńczych",
@@ -16267,9 +16271,9 @@
  "noun-2415": {
   "translation_pl": "stoisko, stragan; miejsce do stania; pozycja stojąca; bezruch; stan; stan społeczny; boks w stajni",
   "example_pl": "Nasze stoisko znajduje się przy wejściu do hali wystawowej.",
-  "plural_note_pl": "Pozycja stojąca, bezruch, poziom rozwoju i stan — bez Plural. W znaczeniu miejsca do stania Plural występuje rzadko. Stände — stoiska handlowe i wystawowe, boksy w stajni lub stany społeczne.",
-  "_src": "2b8e1bd9",
-  "_src_reader": "994ff23c"
+  "plural_note_pl": "Pozycja stojąca, bezruch i stan — bez Plural. W znaczeniu miejsca do stania Plural występuje rzadko. Stände — stoiska handlowe i wystawowe, boksy w stajni lub stany społeczne.",
+  "_src": "0aafab7f",
+  "_src_reader": "411499f6"
  },
  "noun-2416": {
   "translation_pl": "startup, młode przedsiębiorstwo",
@@ -16928,8 +16932,8 @@
   "translation_pl": "zawroty głowy; oszustwo",
   "example_pl": "Przy wstawaniu odczuwa zawroty głowy.",
   "usage_note_pl": "W znaczeniu „oszustwo” — potocznie i pejoratywnie.",
-  "_src": "536c513e",
-  "_src_reader": "7d44ae78"
+  "_src": "86b45798",
+  "_src_reader": "dd2ee38e"
  },
  "noun-2520": {
   "translation_pl": "specjalizacja w określonej dziedzinie",
@@ -17055,8 +17059,8 @@
  },
  "noun-2540": {
   "translation_pl": "agentka; szpieg (o kobiecie); impresario (o kobiecie); przedstawicielka handlowa (przestarz.)",
-  "example_pl": "Agentka chowa dokumenty w swojej walizce.",
-  "_src": "7ac13803",
+  "example_pl": "Szpieg chowa dokumenty w swojej walizce.",
+  "_src": "f6d41dce",
   "_src_reader": "d12ac7b1"
  },
  "noun-2541": {
@@ -17160,11 +17164,12 @@
   "example_pl": "Ciemne chmury były oznaką nadciągającej burzy.",
   "complements": [
    {
-    "note_pl": "oznaka czegoś"
+    "note_pl": "oznaka czegoś: ein Anzeichen für eine Erkältung",
+    "meaning_pl": "oznaka"
    }
   ],
-  "_src": "f4d694a1",
-  "_src_reader": "8dafad8d"
+  "_src": "20a4962d",
+  "_src_reader": "c33fe789"
  },
  "noun-2556": {
   "translation_pl": "Arab; koń arabski",
@@ -17236,8 +17241,8 @@
   "translation_pl": "banda; paczka (żart.); banda (ogrodzenie boiska lub krawędź stołu do gry)",
   "example_pl": "Po kilku włamaniach policja schwytała bandę.",
   "usage_note_pl": "W znaczeniu „paczka ludzi” — często żartobliwie lub pejoratywnie.",
-  "_src": "8bc05e98",
-  "_src_reader": "75792b0e"
+  "_src": "27bd08ae",
+  "_src_reader": "85cb5bc8"
  },
  "noun-2565": {
   "translation_pl": "podstawa; fundament; baza; szeregowi członkowie organizacji",
@@ -17256,15 +17261,16 @@
   "example_pl": "Po długim dniu pracy poczuła potrzebę, żeby przez chwilę pobyć sama.",
   "complements": [
    {
-    "note_pl": "potrzeba czegoś"
+    "note_pl": "potrzeba czegoś: das Bedürfnis nach Ruhe",
+    "meaning_pl": "potrzeba"
    },
    {
     "meaning_pl": "potrzeba",
     "note_pl": "+ bezokolicznik z zu: Sie hatte das Bedürfnis, allein zu sein. — Czuła potrzebę, żeby pobyć sama."
    }
   ],
-  "_src": "af82fee9",
-  "_src_reader": "c54c68a6"
+  "_src": "e08722c1",
+  "_src_reader": "3741c4fe"
  },
  "noun-2568": {
   "translation_pl": "pośpiech; „pospiesz się!” (wezwanie)",
@@ -17278,11 +17284,12 @@
   "example_pl": "Dzieci wpadły w wielki zachwyt, kiedy zobaczyły domek na drzewie.",
   "complements": [
    {
-    "note_pl": "zamiłowanie do czegoś, zapał: seine Begeisterung für Fußball"
+    "note_pl": "zamiłowanie do czegoś, zapał: seine Begeisterung für Fußball",
+    "meaning_pl": "zachwyt"
    }
   ],
-  "_src": "5614080e",
-  "_src_reader": "381d5fa2"
+  "_src": "05434d10",
+  "_src_reader": "c7f656e8"
  },
  "noun-2570": {
   "translation_pl": "twierdzenie; stwierdzenie; utrzymanie swoich pozycji",
@@ -17432,7 +17439,7 @@
  "noun-2589": {
   "translation_pl": "bryła; lity blok; blok elektrowni",
   "example_pl": "Ciężka bryła granitu zatarasowała wąską ścieżkę.",
-  "_src": "85ffbe85",
+  "_src": "a636684c",
   "_src_reader": "ff5885d7"
  },
  "noun-2590": {
@@ -17546,8 +17553,8 @@
  "noun-2607": {
   "translation_pl": "dron; bezzałogowiec; truteń; darmozjad (pejor.)",
   "example_pl": "Dron fotografuje dach, żebyśmy mogli ocenić szkody.",
-  "_src": "a9d79c36",
-  "_src_reader": "85184fe0"
+  "_src": "eff2caf8",
+  "_src_reader": "13728a26"
  },
  "noun-2608": {
   "translation_pl": "dżungla; nieprzebyte zarośla; gąszcz (przen.)",
@@ -17559,8 +17566,8 @@
  "noun-2609": {
   "translation_pl": "przeprowadzenie; wykonanie; realizacja; przetworzenie (muz.)",
   "example_pl": "Przeprowadzenie ankiety trwało dłużej, niż planowano.",
-  "_src": "030c0d4f",
-  "_src_reader": "55fa2ed9"
+  "_src": "bba2d6d0",
+  "_src_reader": "2cc4ff01"
  },
  "noun-2610": {
   "translation_pl": "tuzin (dwanaście sztuk)",
@@ -17592,7 +17599,7 @@
   "translation_pl": "operacja; wyjazd do akcji; zastosowanie; zaangażowanie; stawka; wkładka; wejście (muz.)",
   "example_pl": "Podczas akcji po wichurze strażacy usuwali z drogi powalone drzewa.",
   "plural_note_pl": "W znaczeniach „zastosowanie” i „zaangażowanie” — bez liczby mnogiej.",
-  "_src": "f1986c00",
+  "_src": "78e7c8e6",
   "_src_reader": "01dac651"
  },
  "noun-2615": {
@@ -17659,7 +17666,7 @@
  },
  "noun-2624": {
   "translation_pl": "nić; nitka; cienka strużka",
-  "example_pl": "Czerwoną nitką przyszyła guzik z powrotem.",
+  "example_pl": "Czerwoną nicią przyszyła guzik z powrotem.",
   "_src": "d554f0ac",
   "_src_reader": "f8c73afc"
  },
@@ -17727,8 +17734,8 @@
  "noun-2635": {
   "translation_pl": "lotnik; samolot (pot.); zwierzę latające; kolarz sprinter",
   "example_pl": "Przed startem lotnik jeszcze raz sprawdził przyrządy.",
-  "_src": "2798f659",
-  "_src_reader": "f588e1fb"
+  "_src": "1e98fe4e",
+  "_src_reader": "4f8cd654"
  },
  "noun-2636": {
   "translation_pl": "lotniczka; kolarka sprinterka",
@@ -17737,7 +17744,7 @@
   "_src_reader": "0a1d1fc9"
  },
  "noun-2637": {
-  "translation_pl": "uchodźca; uchodźczyni",
+  "translation_pl": "uchodźca, uchodźczyni",
   "example_pl": "Po długiej rozłące uchodźca mógł wreszcie znów zobaczyć swoją rodzinę.",
   "_src": "10a337a2",
   "_src_reader": "ed11a9ba"
@@ -17859,8 +17866,8 @@
   "translation_pl": "krzyk; wrzaski; głośne narzekania",
   "example_pl": "Krzyk na podwórku obudził mnie o wiele za wcześnie.",
   "usage_note_pl": "Często pejoratywnie; głośne narzekania — znaczenie potoczne.",
-  "_src": "7721f6be",
-  "_src_reader": "19509fac"
+  "_src": "95fad7c0",
+  "_src_reader": "41e928ea"
  },
  "noun-2655": {
   "translation_pl": "duch; widmo",
@@ -17893,10 +17900,10 @@
   "_src_reader": "31c68870"
  },
  "noun-2660": {
-  "translation_pl": "równowaga; balans; równowaga ducha",
+  "translation_pl": "równowaga, balans; równowaga ducha",
   "example_pl": "Na wąskiej desce dziecko nie potrafiło jeszcze utrzymać równowagi.",
-  "_src": "71eed8e7",
-  "_src_reader": "44831825"
+  "_src": "14067242",
+  "_src_reader": "22737a5c"
  },
  "noun-2661": {
   "translation_pl": "większa część; główna część",
@@ -17948,8 +17955,8 @@
   "translation_pl": "haczyk; ptaszek (znak); szkopuł, haczyk (pot.); sierpowy (boks); hak (łow.)",
   "example_pl": "Na tym haczyku wisi kurtka dziecka.",
   "plural_note_pl": "W łowieckim znaczeniu kłów lochy występuje tylko Plural: Haken.",
-  "_src": "bab77134",
-  "_src_reader": "bf83ef35"
+  "_src": "a75a5fc9",
+  "_src_reader": "96a12270"
  },
  "noun-2669": {
   "translation_pl": "działanie; czyn; fabuła; przedsiębiorstwo handlowe (przestarz.)",
@@ -17974,8 +17981,8 @@
  "noun-2672": {
   "translation_pl": "sterta, kupa; mnóstwo (pot.); skupisko; grupa; oddział (wojsk.)",
   "example_pl": "Obok garażu leżała sterta starych desek.",
-  "_src": "56615f1f",
-  "_src_reader": "1eea3066"
+  "_src": "ddd063d2",
+  "_src_reader": "f57ff503"
  },
  "noun-2673": {
   "translation_pl": "danie główne",
@@ -17987,8 +17994,8 @@
   "translation_pl": "osoba prowadząca cudze gospodarstwo domowe; głowa rodziny; oszczędny gospodarz (przestarz.)",
   "example_pl": "W powieści historycznej gospodarstwo starego kupca prowadzi zarządca domu.",
   "usage_note_pl": "Wyraz przestarzały; także Haushalter. To nie jest współczesna nazwa zawodu.",
-  "_src": "eb6fba81",
-  "_src_reader": "d1d0cbee"
+  "_src": "590ae4a6",
+  "_src_reader": "9ba5a939"
  },
  "noun-2675": {
   "translation_pl": "gosposia; oszczędna gospodyni",
@@ -18058,8 +18065,8 @@
   "translation_pl": "rączka (mała ręka); smykałka (pot.)",
   "example_pl": "Niemowlę wyciągnęło rączkę do zabawki.",
   "usage_note_pl": "ein Händchen für etwas haben — mieć smykałkę do czegoś.",
-  "_src": "e03e4d96",
-  "_src_reader": "2010202a"
+  "_src": "02b778a5",
+  "_src_reader": "1891db11"
  },
  "noun-2686": {
   "translation_pl": "piekło; miejsce lub stan udręki; wnęka za piecem (reg.)",
@@ -18152,8 +18159,8 @@
  },
  "noun-2700": {
   "translation_pl": "kapitan statku; kapitan samolotu; kapitan drużyny",
-  "example_pl": "Kapitan poinformował pasażerów o opóźnionym przylocie.",
-  "_src": "b99a8227",
+  "example_pl": "Kapitan statku poinformował pasażerów o opóźnionym przybyciu.",
+  "_src": "60589cd1",
   "_src_reader": "7e044ebc"
  },
  "noun-2701": {
@@ -18247,8 +18254,8 @@
   "translation_pl": "wojownik; żołnierz (przestarz.)",
   "example_pl": "Wojownik w opowiadaniu nosi drewnianą tarczę.",
   "usage_note_pl": "W znaczeniu „żołnierz” — wyraz przestarzały; w odniesieniu do wojownika z plemienia lub postaci z opowieści słowo zachowuje zwykłe znaczenie.",
-  "_src": "d9f63b15",
-  "_src_reader": "4e971b8b"
+  "_src": "806c5cc8",
+  "_src_reader": "e157a19a"
  },
  "noun-2716": {
   "translation_pl": "wojowniczka; kobieta wojownik; kobieta żołnierz (przestarz.)",
@@ -18262,15 +18269,15 @@
   "example_pl": "Mój kumpel pomaga mi w sobotę przy przeprowadzce.",
   "plural_note_pl": "Kumpels — wariant potoczny; Kumpeln — austriacki.",
   "usage_note_pl": "W znaczeniu „kumpel” — potocznie; w znaczeniu „górnik” — określenie zawodowe.",
-  "_src": "f664870e",
-  "_src_reader": "1de581e6"
+  "_src": "85e004a7",
+  "_src_reader": "914a3e8f"
  },
  "noun-2718": {
   "translation_pl": "kumpela; kompanka (pot., żart.)",
   "example_pl": "Moja kumpela zna dobre miejsce na nasz piknik.",
   "usage_note_pl": "Wyraz potoczny, żartobliwy.",
-  "_src": "db80e9e9",
-  "_src_reader": "ebc8594e"
+  "_src": "9389a59d",
+  "_src_reader": "9074b368"
  },
  "noun-2719": {
   "translation_pl": "klatka dla zwierząt lub ptaków",
@@ -18384,13 +18391,13 @@
   "translation_pl": "mila; ulica z określonymi lokalami lub działalnością (pot.)",
   "example_pl": "Do następnej wsi musieliśmy przejść jeszcze milę.",
   "usage_note_pl": "Długość mili zależy od systemu: różne mile historyczne, międzynarodowa mila lądowa i mila morska nie są sobie równe.",
-  "_src": "d6835969",
-  "_src_reader": "8dac512b"
+  "_src": "4eb9926c",
+  "_src_reader": "7bf8bc52"
  },
  "noun-2736": {
   "translation_pl": "siły zbrojne; armia; wojsko (żołnierze jako ogół)",
-  "example_pl": "Po powodzi wojsko pomogło zbudować prowizoryczny most.",
-  "_src": "4bee7b9a",
+  "example_pl": "Po powodzi armia pomogła zbudować prowizoryczny most.",
+  "_src": "975885d8",
   "_src_reader": "84ec1db5"
  },
  "noun-2737": {
@@ -18439,8 +18446,8 @@
  "noun-2743": {
   "translation_pl": "myszka; kochanie (pieszcz.); czułe miejsce na łokciu (pot.)",
   "example_pl": "Mała myszka śmignęła pod szafę.",
-  "_src": "d60ab4e5",
-  "_src_reader": "1a0e95bb"
+  "_src": "0bcea36c",
+  "_src_reader": "b2d588e6"
  },
  "noun-2744": {
   "translation_pl": "mnich; mnich (dachówka wypukła); mnich (urządzenie do spuszczania wody ze stawu)",
@@ -18455,7 +18462,7 @@
   "_src_reader": "c1561905"
  },
  "noun-2746": {
-  "translation_pl": "morderczyni; zabójczyni",
+  "translation_pl": "morderczyni, zabójczyni",
   "example_pl": "W filmie morderczyni próbuje zatrzeć swoje ślady.",
   "_src": "7377012e",
   "_src_reader": "de327c06"
@@ -18502,8 +18509,8 @@
   "translation_pl": "nazista; narodowy socjalista (pot., pejor.)",
   "example_pl": "Na lekcji historii czytaliśmy o naziście, który po wojnie stanął przed sądem.",
   "usage_note_pl": "Wyraz potoczny i pejoratywny, może oznaczać osobę dowolnej płci. Forma żeńska Nazistin występuje rzadko.",
-  "_src": "2bb84662",
-  "_src_reader": "aba620c9"
+  "_src": "338e5a8c",
+  "_src_reader": "70d5a22d"
  },
  "noun-2754": {
   "translation_pl": "zazdrość",
@@ -18520,8 +18527,8 @@
   "translation_pl": "natręt; utrapienie; coś irytującego (pot.)",
   "example_pl": "W powieści sąsiedzi uważają wiecznie narzekającego mężczyznę za utrapienie.",
   "usage_note_pl": "Wyraz potoczny, ekspresywny; rodzaj gramatyczny die niezależnie od płci osoby.",
-  "_src": "d71b23a3",
-  "_src_reader": "3249210c"
+  "_src": "193639f2",
+  "_src_reader": "539db69b"
  },
  "noun-2756": {
   "translation_pl": "ciekawość",
@@ -18633,8 +18640,8 @@
   "translation_pl": "bankructwo; porażka; klapa (pot.)",
   "example_pl": "Po bankructwie firma musiała zamknąć wszystkie filie.",
   "usage_note_pl": "Wyraz potoczny.",
-  "_src": "03084dd9",
-  "_src_reader": "a640585b"
+  "_src": "ed8bc9f2",
+  "_src_reader": "7a1dac34"
  },
  "noun-2773": {
   "translation_pl": "komisariat policji; rejon komisariatu",
@@ -18749,8 +18756,8 @@
   "translation_pl": "wprawa nabyta dzięki doświadczeniu; rutyna, utarty sposób postępowania; rozkład służby na statku; podprogram",
   "example_pl": "Po wielu latach w zawodzie wykonuje takie zadania z dużą wprawą.",
   "usage_note_pl": "Czynność wykonywana mechanicznie, z przyzwyczajenia, może brzmieć pejoratywnie; pozostałe znaczenia specjalistyczne dotyczą żeglugi i programowania.",
-  "_src": "6c37290c",
-  "_src_reader": "8be31b4a"
+  "_src": "1a447662",
+  "_src_reader": "cddc0ad4"
  },
  "noun-2791": {
   "translation_pl": "zwrot; podanie do własnego bramkarza",
@@ -18841,8 +18848,8 @@
   "translation_pl": "bzdura, nonsens; niedorozwój umysłowy w przestarzałej terminologii medycznej",
   "example_pl": "Uważał tę propozycję za bzdurę, bo była zupełnie nierealistyczna.",
   "usage_note_pl": "W znaczeniu „bzdura” — potocznie, pejoratywnie. Znaczenie medyczne jest przestarzałe; w stosunku do ludzi słowo jest obraźliwe.",
-  "_src": "bed7784c",
-  "_src_reader": "d92029ed"
+  "_src": "3517f4ee",
+  "_src_reader": "1c59d7ff"
  },
  "noun-2805": {
   "translation_pl": "teściowa (matka męża); teściowa (matka żony)",
@@ -18913,15 +18920,15 @@
   "example_pl": "W powieści historycznej niewolnikowi udało się uciec z majątku ziemskiego.",
   "declension_note_pl": "Deklinacja słaba: den Sklaven · mit dem Sklaven · des Sklaven.",
   "usage_note_pl": "Człowiek zależny — często pejoratywne użycie przenośne; znaczenie seksualne — wyraz środowiskowy.",
-  "_src": "8072004f",
-  "_src_reader": "827d7ddc"
+  "_src": "024d7761",
+  "_src_reader": "7b3e1026"
  },
  "noun-2816": {
   "translation_pl": "niewolnica; kobieta zależna od kogoś lub czegoś; kobieta, którą podnieca seksualnie zadawany jej ból",
   "example_pl": "Niewolnica w filmie historycznym ma nadzieję na wyzwolenie.",
   "usage_note_pl": "Człowiek zależny — często pejoratywne użycie przenośne; znaczenie seksualne — wyraz środowiskowy.",
-  "_src": "db41dee4",
-  "_src_reader": "91f7d112"
+  "_src": "dd2dbe5e",
+  "_src_reader": "40824500"
  },
  "noun-2817": {
   "translation_pl": "solo w muzyce lub tańcu; solowy rajd w piłce nożnej; gra jednego przeciw pozostałym w kartach",
@@ -19025,8 +19032,8 @@
   "translation_pl": "tendencja; kierunek; skłonność; tendencyjność przekazu",
   "example_pl": "W liczbie odwiedzających dostrzegamy tendencję wzrostową.",
   "usage_note_pl": "Kierunki i nurty częściej występują w liczbie mnogiej; tendencyjny przekaz — często znaczenie pejoratywne.",
-  "_src": "09e89894",
-  "_src_reader": "77bd1b34"
+  "_src": "77c7df22",
+  "_src_reader": "4b96fe42"
  },
  "noun-2833": {
   "translation_pl": "terror, przemoc w celu zastraszenia; silny strach; ciągłe awantury; robienie hałasu o drobiazgi",
@@ -19107,16 +19114,16 @@
   "usage_note_pl": "Obejście lub galeria — znaczenie architektoniczne; okrężna trasa — rzadkie.",
   "complements": [
    {
-    "note_pl": "kontakt z kimś: der Umgang mit Kollegen; obchodzenie się z czymś: der Umgang mit Geld",
+    "note_pl": "kontakt z kimś: der Umgang mit Kollegen",
     "meaning_pl": "kontakt"
    },
    {
-    "note_pl": "kontakt z kimś: der Umgang mit Kollegen; obchodzenie się z czymś: der Umgang mit Geld",
+    "note_pl": "obchodzenie się z kimś, czymś: der Umgang mit Geld",
     "meaning_pl": "obchodzenie się z kimś lub czymś"
    }
   ],
-  "_src": "ae0a2fb1",
-  "_src_reader": "a9579c9e"
+  "_src": "93ef4c51",
+  "_src_reader": "7d4678fe"
  },
  "noun-2844": {
   "translation_pl": "realizacja; przeniesienie; przesadzenie rośliny; przekształcenie; artystyczne przetworzenie",
@@ -19657,9 +19664,9 @@
  "noun-2920": {
   "translation_pl": "alchemia",
   "example_pl": "Muzeum pokazuje przyrządy, których dawniej używano w alchemii.",
-  "usage_note_pl": "Także Alchimie — wariant z listy źródłowej. Historyczne określenie średniowiecznej chemii z mistycznymi i symbolicznymi wyobrażeniami.",
-  "_src": "49b480cb",
-  "_src_reader": "4e38ea64"
+  "usage_note_pl": "Także Alchimie. Historyczne określenie średniowiecznej chemii z mistycznymi i symbolicznymi wyobrażeniami.",
+  "_src": "7c600312",
+  "_src_reader": "3905bd15"
  },
  "noun-2921": {
   "translation_pl": "alegoria",
@@ -19710,15 +19717,15 @@
   "translation_pl": "chwalipięta; donosiciel",
   "example_pl": "Chwalipiętę w klubie można poznać po tym, że ciągle opowiada o swoich sukcesach.",
   "usage_note_pl": "Chwalipięta — znaczenie potoczne i pejoratywne.",
-  "_src": "9deadec2",
-  "_src_reader": "2aa5e10f"
+  "_src": "6e27db04",
+  "_src_reader": "ba4906c9"
  },
  "noun-2929": {
   "translation_pl": "chwalipięta (o kobiecie); donosicielka",
   "example_pl": "Chwalipięta twierdziła, że potrafi rozwiązać każde zadanie bez pomocy.",
   "usage_note_pl": "Chwalipięta — znaczenie potoczne i pejoratywne.",
-  "_src": "be22eb21",
-  "_src_reader": "9ae4089e"
+  "_src": "f819474f",
+  "_src_reader": "456225f8"
  },
  "noun-2930": {
   "translation_pl": "stosowność, adekwatność",
@@ -19871,8 +19878,8 @@
   "translation_pl": "wystudiowana poza lub gest; wewnętrzna postawa, maniera; poza baletowa attitude",
   "example_pl": "Ostentacyjnie swobodna poza aktora pasowała do jego roli.",
   "usage_note_pl": "Pierwsze znaczenie bywa pejoratywne; attitude to specjalna poza baletowa.",
-  "_src": "651e9a43",
-  "_src_reader": "e912b35c"
+  "_src": "902a6bd5",
+  "_src_reader": "58e4ac3e"
  },
  "noun-2952": {
   "translation_pl": "przegląd i opracowanie materiału; załatwienie zaległych spraw; przerobienie całych zapasów; odnowienie starego przedmiotu",
@@ -20517,8 +20524,8 @@
   "example_pl": "Byk stał na pastwisku obok obory.",
   "declension_note_pl": "Deklinacja słaba: den Bullen · mit dem Bullen · des Bullen.",
   "usage_note_pl": "Masywny mężczyzna — potocznie, zwykle pejoratywnie; policjant — potocznie, często obraźliwie; wpływowe stanowisko — żargon żołnierski; spekulant giełdowy — żargon giełdowy.",
-  "_src": "20fdb218",
-  "_src_reader": "4626381a"
+  "_src": "45b79d66",
+  "_src_reader": "3732df44"
  },
  "noun-3039": {
   "translation_pl": "metalowa pieczęć lub jej kapsuła; średniowieczny dokument z taką pieczęcią; bulla papieska",
@@ -20531,8 +20538,8 @@
   "example_pl": "Mały chłopiec pomógł babci nieść torbę.",
   "declension_note_pl": "Deklinacja słaba: den Burschen · mit dem Burschen · des Burschen.",
   "usage_note_pl": "Podejrzany typ — pejoratywnie; ordynans — znaczenie historyczne; członek korporacji — użycie studenckie; duże zwierzę — potocznie.",
-  "_src": "43547fd8",
-  "_src_reader": "c2a72ff5"
+  "_src": "031ee1b6",
+  "_src_reader": "546ab4a3"
  },
  "noun-3041": {
   "translation_pl": "złoczyńca; mały łobuziak",
@@ -21024,8 +21031,8 @@
   "example_pl": "Z próżności zataił, że potrzebował pomocy.",
   "usage_note_pl": "Próżność — pejoratywnie; marność i daremność — znaczenie podniosłe, wychodzące z użycia.",
   "plural_note_pl": "W znaczeniu marności lub daremności Plural występuje rzadko.",
-  "_src": "e9a99f2b",
-  "_src_reader": "59451f0f"
+  "_src": "ec299bc9",
+  "_src_reader": "50c827e5"
  },
  "noun-3111": {
   "translation_pl": "nieszczęście, cierpienie; nędza, bieda",
@@ -21313,8 +21320,8 @@
   "translation_pl": "tchórz",
   "example_pl": "Postać z powieści uważa się za tchórza, ponieważ uciekła przed niebezpieczeństwem.",
   "usage_note_pl": "Pejoratywne określenie osoby dowolnej płci.",
-  "_src": "3ea00c3c",
-  "_src_reader": "b7f72dd3"
+  "_src": "5ef4f0de",
+  "_src_reader": "e8f8b915"
  },
  "noun-3156": {
   "translation_pl": "ustalenie, określenie; ustalona reguła",
@@ -21551,8 +21558,8 @@
   "translation_pl": "sęp; chciwy, zachłanny człowiek",
   "example_pl": "Nad suchą równiną krążył sęp.",
   "usage_note_pl": "Chciwy człowiek — znaczenie potoczne i pejoratywne.",
-  "_src": "c3d373a9",
-  "_src_reader": "fa5c02db"
+  "_src": "255d077f",
+  "_src_reader": "5e25beb5"
  },
  "noun-3192": {
   "translation_pl": "bezmyślność, jałowość; pusta wypowiedź",
@@ -21652,8 +21659,8 @@
   "translation_pl": "czcza gadanina; plotki",
   "example_pl": "Niekończąca się gadanina o nieistotnych szczegółach przeciągała posiedzenie.",
   "usage_note_pl": "Wyraz potoczny i pejoratywny.",
-  "_src": "5bee28a6",
-  "_src_reader": "1ce8dc6c"
+  "_src": "66ebc120",
+  "_src_reader": "4c3e3b1a"
  },
  "noun-3207": {
   "translation_pl": "rozdrażnienie",
@@ -21804,8 +21811,8 @@
   "plural_note_pl": "Graphen — przy pisowni Graph; Grafen — przy pisowni Graf.",
   "usage_note_pl": "Także: Graf. Matematyka i nauki przyrodnicze.",
   "declension_note_pl": "Deklinacja: den Graphen · mit dem Graphen · des Graphen; rzadziej Genitiv des Graphs. Przy pisowni Graf: des Grafen, rzadziej des Grafs.",
-  "_src": "fddf7cfb",
-  "_src_reader": "9a348789"
+  "_src": "a27ac56a",
+  "_src_reader": "fc9c0d48"
  },
  "noun-3229": {
   "translation_pl": "przypadek graniczny, niejednoznaczny; przypadek szczególny",
@@ -21855,8 +21862,8 @@
   "translation_pl": "chciwość, żądza posiadania",
   "example_pl": "Z chciwości bohater powieści zataił znalezisko przed pozostałymi.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "da2dcc21",
-  "_src_reader": "c7be2433"
+  "_src": "86b4e0f3",
+  "_src_reader": "a6e5e969"
  },
  "noun-3237": {
   "translation_pl": "połowiczność, niedostateczne przekonanie lub zaangażowanie",
@@ -21977,8 +21984,8 @@
   "example_pl": "To, że pień był pusty w środku, stało się widoczne dopiero po ścięciu drzewa.",
   "plural_note_pl": "Zwykle występuje w liczbie pojedynczej.",
   "usage_note_pl": "Wewnętrzna pustka i płytkość — znaczenie pejoratywne.",
-  "_src": "390db208",
-  "_src_reader": "942f1be1"
+  "_src": "b2f41f8e",
+  "_src_reader": "636503e7"
  },
  "noun-3254": {
   "translation_pl": "homogenizacja cieczy; wyżarzanie ujednorodniające metalu; ujednolicenie",
@@ -22003,8 +22010,8 @@
   "translation_pl": "histeria jako historyczna diagnoza medyczna; pobudzenie nerwowe, nadmierne wzburzenie",
   "example_pl": "W historycznym podręczniku szczegółowo omówiono medyczne określenie „histeria”.",
   "usage_note_pl": "Znaczenie medyczne jest przestarzałe; pobudzenie nerwowe — użycie pejoratywne.",
-  "_src": "90713edd",
-  "_src_reader": "a15667e6"
+  "_src": "845a716f",
+  "_src_reader": "a3436984"
  },
  "noun-3258": {
   "translation_pl": "więzień, osoba zatrzymana",
@@ -22230,12 +22237,12 @@
   "translation_pl": "żargon określonej grupy; niechlujny sposób mówienia",
   "example_pl": "Techniczny żargon w podręczniku był dla początkujących trudny do zrozumienia.",
   "usage_note_pl": "Niechlujny sposób mówienia — znaczenie pejoratywne.",
-  "_src": "a2511489",
-  "_src_reader": "f7c455bd"
+  "_src": "bfdd475f",
+  "_src_reader": "933ba01b"
  },
  "noun-3291": {
   "translation_pl": "prawiczek lub dziewica; niezamężna dziewczyna; znak zodiaku Panna; osoba urodzona pod tym znakiem; gwiazdozbiór Panny; odbitka korektorska bez błędów",
-  "example_pl": "Bohater powieści pozostaje prawiczkiem aż do ślubu.",
+  "example_pl": "Bohaterka powieści pozostaje dziewicą aż do ślubu.",
   "plural_note_pl": "Znak zodiaku i gwiazdozbiór — bez Plural; Jungfrauen oznacza także osoby urodzone pod tym znakiem.",
   "usage_note_pl": "Pierwsze znaczenie odnosi się do osoby dowolnej płci. Niezamężna dziewczyna — znaczenie przestarzałe; Panna — astrologia i astronomia; odbitka korektorska — poligrafia.",
   "_src": "e44db549",
@@ -22276,8 +22283,8 @@
   "example_pl": "Zimna krew pomogła jej spokojnie podjąć decyzję w niebezpiecznej sytuacji.",
   "plural_note_pl": "Lm rzadko używana.",
   "usage_note_pl": "Bezlitosny spokój — znaczenie ekspresywne i pejoratywne.",
-  "_src": "fccf1fa4",
-  "_src_reader": "40c29bf2"
+  "_src": "278ab66e",
+  "_src_reader": "56f7c948"
  },
  "noun-3297": {
   "translation_pl": "towarzysz, kolega z pracy, szkoły, zabaw lub służby wojskowej",
@@ -22304,8 +22311,8 @@
   "example_pl": "Karykatura w gazecie przejaskrawiała rysy twarzy ministra.",
   "plural_note_pl": "Sztuka karykatury — bez Plural; pojedyncze rysunki lub wypaczone imitacje — Karikaturen.",
   "usage_note_pl": "Wypaczona imitacja — znaczenie pejoratywne.",
-  "_src": "b51d3910",
-  "_src_reader": "adfbea20"
+  "_src": "952553c6",
+  "_src_reader": "41b489b6"
  },
  "noun-3301": {
   "translation_pl": "karma, los uwarunkowany wcześniejszymi czynami; czyny decydujące o odrodzeniu",
@@ -22447,8 +22454,8 @@
   "translation_pl": "klisza, stereotyp; oklepany frazes",
   "example_pl": "Film gra ze stereotypem oszczędnego mieszkańca Szwabii.",
   "usage_note_pl": "Wyraz książkowy, pejoratywny. W żargonie drukarskim — klisza, forma drukowa.",
-  "_src": "605000b9",
-  "_src_reader": "c25e61f4"
+  "_src": "9cb684ef",
+  "_src_reader": "fcc457ce"
  },
  "noun-3322": {
   "translation_pl": "mądrość; rozwaga",
@@ -22462,8 +22469,8 @@
   "example_pl": "Chór składa się z czterdziestu chłopców w wieku od ośmiu do czternastu lat.",
   "usage_note_pl": "W zwykłej mowie — Junge; Knabe brzmi przestarzale, książkowo lub urzędowo (Knabenchor). Potocznie, żartobliwie: alter Knabe — staruszku.",
   "declension_note_pl": "Deklinacja słaba: den Knaben · mit dem Knaben · des Knaben.",
-  "_src": "f5d9c91c",
-  "_src_reader": "3ee8c3ba"
+  "_src": "83c0ec06",
+  "_src_reader": "012b5590"
  },
  "noun-3324": {
   "translation_pl": "kostka; knykieć",
@@ -22616,16 +22623,16 @@
   "plural_note_pl": "W znaczeniu „skupienie, ukierunkowanie na cel” — bez liczby mnogiej.",
   "complements": [
    {
-    "note_pl": "skupienie, koncentracja na czymś",
+    "note_pl": "skupienie, koncentracja na czymś: die Konzentration auf die Arbeit",
     "meaning_pl": "skupienie, koncentracja (uwagi)"
    },
    {
-    "note_pl": "skupienie, koncentracja na czymś",
+    "note_pl": "koncentracja (sił, środków) na czymś: die Konzentration auf das Kerngeschäft",
     "meaning_pl": "koncentracja (sił, kapitału)"
    }
   ],
-  "_src": "6e207ccd",
-  "_src_reader": "ad694848"
+  "_src": "5f7ad675",
+  "_src_reader": "db77ae60"
  },
  "noun-3347": {
   "translation_pl": "zepsucie moralne, demoralizacja; przekupywanie",
@@ -22701,8 +22708,8 @@
   "translation_pl": "kareta, powóz; stary samochód, gruchot",
   "example_pl": "Para młoda pojechała do kościoła karetą.",
   "usage_note_pl": "W znaczeniu „stary samochód” — potocznie, żartobliwie.",
-  "_src": "9978633a",
-  "_src_reader": "326ef943"
+  "_src": "965a1b24",
+  "_src_reader": "db30c113"
  },
  "noun-3357": {
   "translation_pl": "prześcieradło",
@@ -22772,7 +22779,7 @@
  "noun-3366": {
   "translation_pl": "sprawność, wydolność; wydajność, moc",
   "example_pl": "Wystarczająca ilość snu zwiększa sprawność.",
-  "_src": "56d8bb5c",
+  "_src": "b309490d",
   "_src_reader": "c1d02999"
  },
  "noun-3367": {
@@ -22871,8 +22878,8 @@
   "translation_pl": "żyzna nizina nadmorska, marsz (geogr.)",
   "example_pl": "Na żyznej nizinie nadmorskiej za wałem pasą się owce.",
   "usage_note_pl": "Płaska ziemia za wałami przeciwpowodziowymi na wybrzeżu Morza Północnego. Nie mylić z der Marsch — marsz.",
-  "_src": "a20b2311",
-  "_src_reader": "ce8c679b"
+  "_src": "40cf4c4f",
+  "_src_reader": "8c38bfc1"
  },
  "noun-3382": {
   "translation_pl": "miara, kryterium, standard; skala (mapy)",
@@ -22985,8 +22992,8 @@
   "translation_pl": "przeciętność",
   "example_pl": "Krytycy zarzucali filmowi przeciętność.",
   "usage_note_pl": "Zwykle pejoratywnie.",
-  "_src": "6a83c2c6",
-  "_src_reader": "586fcc42"
+  "_src": "1cd68250",
+  "_src_reader": "abc0ac84"
  },
  "noun-3398": {
   "translation_pl": "mnemotechnika, techniki zapamiętywania",
@@ -23142,8 +23149,8 @@
   "plural_note_pl": "Oberste — rzadziej. Stopień jako taki — bez liczby mnogiej.",
   "usage_note_pl": "Kobieta w tym stopniu — także Oberst (Frau Oberst); Oberstin w Dudenie — „żona pułkownika”.",
   "declension_note_pl": "Genitiv: des Obersts lub des Obersten.",
-  "_src": "5a727c7e",
-  "_src_reader": "8b947314"
+  "_src": "7e2e26ff",
+  "_src_reader": "26b9cb1f"
  },
  "noun-3418": {
   "translation_pl": "objawienie; ujawnienie, wyznanie",
@@ -23223,15 +23230,15 @@
   "translation_pl": "patos",
   "example_pl": "Polityk z wielkim patosem mówił o przyszłości kraju.",
   "usage_note_pl": "Wyraz książkowy, często pejoratywny.",
-  "_src": "19eccb4a",
-  "_src_reader": "b5a458ed"
+  "_src": "a949fafc",
+  "_src_reader": "9b9d8c73"
  },
  "noun-3430": {
   "translation_pl": "perfekcjonizm",
   "example_pl": "Jej perfekcjonizm kosztuje ją dużo czasu.",
   "usage_note_pl": "Wyraz lekko pejoratywny.",
-  "_src": "bebe5091",
-  "_src_reader": "c0f9472a"
+  "_src": "1c6f031f",
+  "_src_reader": "27e5bcdc"
  },
  "noun-3431": {
   "translation_pl": "obrzeża, peryferie; obwód (w geometrii); urządzenia peryferyjne",
@@ -23332,8 +23339,8 @@
   "example_pl": "Jego ciągłe przechwalanie się działa wszystkim na nerwy.",
   "plural_note_pl": "Przechwalanie się jako zachowanie — bez liczby mnogiej; Prahlereien — przechwałki.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "8c8a800c",
-  "_src_reader": "a55aeb92"
+  "_src": "3a0ca28a",
+  "_src_reader": "61da91f4"
  },
  "noun-3446": {
   "translation_pl": "precedens",
@@ -23491,8 +23498,8 @@
   "translation_pl": "męczarnia, męka",
   "example_pl": "Dla ludzi z lękiem wysokości jazda kolejką linową jest męką.",
   "usage_note_pl": "Żart.: die Qual der Wahl — klęska urodzaju.",
-  "_src": "757004ce",
-  "_src_reader": "9bed1ece"
+  "_src": "ba80dc82",
+  "_src_reader": "5170ca82"
  },
  "noun-3469": {
   "translation_pl": "kwalifikacja, awans do następnej rundy (zawodów); podnoszenie kwalifikacji",
@@ -23544,8 +23551,8 @@
   "translation_pl": "chciwość, zachłanność",
   "example_pl": "Chciwość menedżerów doprowadziła firmę do bankructwa.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "86fe284b",
-  "_src_reader": "38a28df2"
+  "_src": "c3cd17ed",
+  "_src_reader": "26826a54"
  },
  "noun-3476": {
   "translation_pl": "kolejność według ważności, hierarchia",
@@ -23613,8 +23620,8 @@
   "translation_pl": "upieranie się, że zawsze ma się rację, upór w sporze",
   "example_pl": "Przez jego upieranie się, że zawsze ma rację, każda dyskusja jest męcząca.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "5cca4c28",
-  "_src_reader": "bcb4436d"
+  "_src": "c60b42de",
+  "_src_reader": "21e7d2f3"
  },
  "noun-3486": {
   "translation_pl": "gadatliwość, rozmowność",
@@ -23680,8 +23687,8 @@
   "translation_pl": "randka; spotkanie (statków kosmicznych)",
   "example_pl": "Na ich pierwszą randkę zarezerwował stolik nad rzeką.",
   "usage_note_pl": "Wyraz wychodzący z użycia, dziś często żartobliwie; częściej mówi się Verabredung.",
-  "_src": "dcf4de05",
-  "_src_reader": "154038f2"
+  "_src": "cd9d9e4b",
+  "_src_reader": "275e2ede"
  },
  "noun-3496": {
   "translation_pl": "rentowność",
@@ -23860,8 +23867,8 @@
   "translation_pl": "obłuda, świętoszkowatość",
   "example_pl": "Złości mnie jej obłuda: wodę głosi, a wino pije.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "620834e4",
-  "_src_reader": "92ea56dc"
+  "_src": "a52dec12",
+  "_src_reader": "af5d81ba"
  },
  "noun-3523": {
   "translation_pl": "warstwa; warstwa społeczna; zmiana (w pracy)",
@@ -23893,15 +23900,15 @@
   "translation_pl": "rakieta, kij, pałka; awanturnik, chuligan; pałkarz (w baseballu)",
   "example_pl": "Do tenisa kupiłem sobie nową rakietę.",
   "usage_note_pl": "W znaczeniu „awanturnik, chuligan” — pejoratywnie. Reg.: trzepaczka (do ubijania).",
-  "_src": "3547c2b9",
-  "_src_reader": "25db4e01"
+  "_src": "fd309e0b",
+  "_src_reader": "1854b703"
  },
  "noun-3528": {
   "translation_pl": "awanturnica, chuliganka; zawodniczka odbijająca (w baseballu)",
   "example_pl": "Chuliganka została zatrzymana po bójce przed dyskoteką.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "58ffe152",
-  "_src_reader": "10d96b74"
+  "_src": "11ed9bb4",
+  "_src_reader": "3f723d82"
  },
  "noun-3529": {
   "translation_pl": "wniosek, konkluzja",
@@ -24032,8 +24039,8 @@
   "example_pl": "Bez fałszywej sentymentalności sprzedał dom swojego dzieciństwa.",
   "plural_note_pl": "Sentymentalność jako cecha — bez liczby mnogiej; Sentimentalitäten — sentymentalne gesty, „sentymenty”.",
   "usage_note_pl": "Często pejoratywnie.",
-  "_src": "eacf8203",
-  "_src_reader": "54c99281"
+  "_src": "fd1f3215",
+  "_src_reader": "f8d914af"
  },
  "noun-3548": {
   "translation_pl": "sekwencja, ciąg; epizod (filmu); sekwencja (w muzyce)",
@@ -24134,9 +24141,9 @@
  "noun-3562": {
   "translation_pl": "szafka (w koszarach, szatni)",
   "example_pl": "Jego szafka w koszarach była zawsze porządnie uprzątnięta.",
-  "usage_note_pl": "Także: der Spind.",
-  "_src": "ee9193e6",
-  "_src_reader": "40a1313a"
+  "usage_note_pl": "Także w rodzaju męskim: der Spind.",
+  "_src": "85dc5069",
+  "_src_reader": "edc737b5"
  },
  "noun-3563": {
   "translation_pl": "szpieg; wizjer (w drzwiach)",
@@ -24196,8 +24203,8 @@
   "translation_pl": "upór, zawziętość",
   "example_pl": "Z czystego uporu nie chciał przyznać się do swojego błędu.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "49132028",
-  "_src_reader": "b20a8f32"
+  "_src": "d5aaf6de",
+  "_src_reader": "87976794"
  },
  "noun-3572": {
   "translation_pl": "znaczenie, rola, miejsce (w systemie wartości)",
@@ -24391,8 +24398,8 @@
   "translation_pl": "tyrada, potok słów",
   "example_pl": "Po długiej tyradzie o polityce wściekły wyszedł z pokoju.",
   "usage_note_pl": "Wyraz książkowy, pejoratywny.",
-  "_src": "7bd65dc9",
-  "_src_reader": "9fe46f1a"
+  "_src": "b8fc3247",
+  "_src_reader": "f5d0fbac"
  },
  "noun-3601": {
   "translation_pl": "ospałość, lenistwo, inercja; bezwładność (fiz.)",
@@ -25038,11 +25045,11 @@
   "_src_reader": "9a0e9103"
  },
  "noun-3697": {
-  "translation_pl": "kobieta (przestarz., dziś — posp., lekcew.); żona (przestarz., żart.)",
+  "translation_pl": "kobieta (przestarz., dziś — posp., pejor.); żona (przestarz., żart.)",
   "example_pl": "W starych baśniach często pojawia się wyrażenie „Mann und Weib” — mężczyzna i kobieta.",
   "usage_note_pl": "Dziś brzmi grubiańsko lub lekceważąco; neutralnie — Frau. W dawnych tekstach — neutralne słowo „kobieta”.",
-  "_src": "9dc02b6c",
-  "_src_reader": "0b7a78bc"
+  "_src": "7ae9efd8",
+  "_src_reader": "c54dbbc8"
  },
  "noun-3698": {
   "translation_pl": "samica",
@@ -25406,8 +25413,8 @@
  "noun-3750": {
   "translation_pl": "pełzanie, czołganie się; służalczość (przen., pejor.)",
   "example_pl": "Po czołganiu się przez wąski tunel dzieci były całe brudne.",
-  "_src": "a453655d",
-  "_src_reader": "c258da6b"
+  "_src": "ead02f8b",
+  "_src_reader": "f7afc22d"
  },
  "noun-3751": {
   "translation_pl": "jazda konna",
@@ -25716,8 +25723,8 @@
     "note_pl": "dążenie do czegoś: das Streben nach Glück"
    }
   ],
-  "_src": "1f4f6373",
-  "_src_reader": "197986d9"
+  "_src": "ed6478f8",
+  "_src_reader": "a53592a2"
  },
  "noun-3798": {
   "translation_pl": "odczucie, uczucie; wyczucie",
@@ -25793,25 +25800,25 @@
   "_src_reader": "71efa5ef"
  },
  "noun-3809": {
-  "translation_pl": "spadek, spowolnienie (gospodarki)",
+  "translation_pl": "osłabienie, spadek (sił, gospodarki)",
   "example_pl": "Spadek popytu uderza przede wszystkim w małe firmy.",
   "usage_note_pl": "Termin ekonomiczny.",
-  "_src": "6af23550",
-  "_src_reader": "6f7436d6"
+  "_src": "33599c5e",
+  "_src_reader": "1494f798"
  },
  "noun-3810": {
-  "translation_pl": "występowanie w obronie, poparcie (kogoś, czegoś)",
+  "translation_pl": "występowanie w obronie, poparcie (kogoś, czegoś); wejście (czynność), wchodzenie",
   "example_pl": "Jej odważne występowanie w obronie praw lokatorów przysporzyło jej wiele szacunku.",
   "usage_note_pl": "Zwykle: Eintreten für + Akkusativ.",
-  "_src": "8d2f6f48",
-  "_src_reader": "53efc405"
+  "_src": "d0a78e44",
+  "_src_reader": "ba22046d"
  },
  "noun-3811": {
   "translation_pl": "zapominanie; zapomnienie",
   "example_pl": "Na zapominanie pomaga tylko regularne powtarzanie.",
-  "usage_note_pl": "Wyrażenie (książk.): dem Vergessen anheimfallen — pójść w zapomnienie.",
-  "_src": "f71f6e1b",
-  "_src_reader": "07b1dc81"
+  "usage_note_pl": "Wyrażenie (podn.): dem Vergessen anheimfallen — pójść w zapomnienie.",
+  "_src": "a22ebe11",
+  "_src_reader": "018a6b7b"
  },
  "noun-3812": {
   "translation_pl": "odbicie, (wierne) odwzorowanie, obraz",
@@ -25830,10 +25837,8 @@
  "noun-3814": {
   "translation_pl": "Ostatnia Wieczerza; komunia (w Kościele ewangelickim)",
   "example_pl": "Obraz Leonarda da Vinci „Ostatnia Wieczerza” znajduje się w Mediolanie.",
-  "plural_note_pl": "Lm Abendmahle — tylko w znaczeniu „kolacja”.",
-  "usage_note_pl": "W znaczeniu „kolacja” — wyraz podniosły, wychodzący z użycia.",
-  "_src": "cb6e748c",
-  "_src_reader": "dba57c40"
+  "_src": "35b427ce",
+  "_src_reader": "09d0a93a"
  },
  "noun-3815": {
   "translation_pl": "odprawa, odszkodowanie, odstępne",
@@ -25908,8 +25913,8 @@
   "translation_pl": "męty (społeczne), szumowiny",
   "example_pl": "Dla niego oszuści byli mętami społecznymi.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "dae79bf8",
-  "_src_reader": "3f7a2469"
+  "_src": "9535b50e",
+  "_src_reader": "9bca82e7"
  },
  "noun-3826": {
   "translation_pl": "egzamin końcowy; audyt (sprawozdania rocznego)",
@@ -26147,8 +26152,8 @@
   "example_pl": "Długo patrzył jej w twarz, nie mówiąc ani słowa.",
   "plural_note_pl": "W Austrii także: Angesichte.",
   "usage_note_pl": "Wyraz podniosły. Często: im Angesicht (+ Genitiv) — w obliczu czegoś.",
-  "_src": "07260e6d",
-  "_src_reader": "d566291c"
+  "_src": "247db0c9",
+  "_src_reader": "5457926a"
  },
  "noun-3862": {
   "translation_pl": "animacja; animacja (program rozrywkowy dla wczasowiczów)",
@@ -26328,7 +26333,7 @@
  "noun-3884": {
   "translation_pl": "architektura; struktura, budowa",
   "example_pl": "Szczególnie interesuje się architekturą baroku.",
-  "plural_note_pl": "W znaczeniu „sztuka budowania, architektura (epoki, stylu)” — bez lm.",
+  "plural_note_pl": "W znaczeniu „architektura” (jako sztuka, styl epoki) — bez lm.",
   "_src": "2ed6b81a",
   "_src_reader": "41066415"
  },
@@ -26354,15 +26359,15 @@
   "translation_pl": "lizus, wazeliniarz",
   "example_pl": "Wszyscy w biurze uważają go za lizusa, bo ciągle schlebia szefowi.",
   "usage_note_pl": "Wyraz pospolity i pejoratywny.",
-  "_src": "8e8c3d5d",
-  "_src_reader": "37df5d2f"
+  "_src": "b88edf43",
+  "_src_reader": "89403e69"
  },
  "noun-3889": {
   "translation_pl": "lizuska, wazeliniarka",
   "example_pl": "Uchodzi za lizuskę, ale tak naprawdę jest po prostu uprzejma.",
   "usage_note_pl": "Wyraz pospolity i pejoratywny.",
-  "_src": "f7d11a70",
-  "_src_reader": "34b3f14d"
+  "_src": "2b3de076",
+  "_src_reader": "2961f2d3"
  },
  "noun-3890": {
   "translation_pl": "artyleria",
@@ -26513,15 +26518,15 @@
   "translation_pl": "nadzorca, szpicel; stróż, obserwator",
   "example_pl": "Dziennikarz mógł podróżować po kraju tylko z państwowym nadzorcą.",
   "usage_note_pl": "W znaczeniu „nadzorca, szpicel” — pejoratywnie.",
-  "_src": "6f5c847f",
-  "_src_reader": "a480f2c8"
+  "_src": "0f9a17b5",
+  "_src_reader": "770287f6"
  },
  "noun-3913": {
   "translation_pl": "nadzorczyni; stróż (o kobiecie), obserwatorka",
   "example_pl": "Jego starsza siostra lubiła odgrywać rolę nadzorczyni.",
   "usage_note_pl": "W znaczeniu „nadzorczyni” — pejoratywnie.",
-  "_src": "efa42dd4",
-  "_src_reader": "14da29d7"
+  "_src": "46eb834a",
+  "_src_reader": "4742bbd1"
  },
  "noun-3914": {
   "translation_pl": "szczerość, uczciwość",
@@ -26885,10 +26890,10 @@
  "noun-3969": {
   "translation_pl": "obliczenie, wyliczenie; wyrachowanie, interesowność",
   "example_pl": "Według moich obliczeń pieniędzy wystarczy do końca miesiąca.",
-  "plural_note_pl": "W znaczeniu „wyrachowanie” — bez lm.",
-  "usage_note_pl": "W znaczeniu „wyrachowanie” — pejoratywnie.",
-  "_src": "c015ff49",
-  "_src_reader": "f73f7151"
+  "plural_note_pl": "W znaczeniu „wyrachowanie, interesowność” — bez lm.",
+  "usage_note_pl": "W znaczeniu „wyrachowanie, interesowność” — pejoratywnie.",
+  "_src": "ae666ab3",
+  "_src_reader": "5466486b"
  },
  "noun-3970": {
   "translation_pl": "cenny nabytek, korzyść; wzbogacenie",
@@ -26985,8 +26990,8 @@
   "translation_pl": "bestia, drapieżnik; potwór, zwyrodnialec",
   "example_pl": "W klatce głodna bestia niespokojnie krążyła tam i z powrotem.",
   "usage_note_pl": "Wyraz ekspresywny; o człowieku — pejoratywnie.",
-  "_src": "99357578",
-  "_src_reader": "74799447"
+  "_src": "4efa928e",
+  "_src_reader": "70d509f1"
  },
  "noun-3985": {
   "translation_pl": "ukaranie",
@@ -27054,16 +27059,16 @@
   "example_pl": "Między babcią a wnukiem istnieje bliska więź.",
   "complements": [
    {
-    "note_pl": "przywiązanie do kogoś, czegoś: die Bindung an die Familie; zobowiązanie, związanie czymś: die Bindung an den Vertrag",
+    "note_pl": "przywiązanie do kogoś, czegoś: die Bindung an die Familie",
     "meaning_pl": "przywiązanie, więź"
    },
    {
-    "note_pl": "przywiązanie do kogoś, czegoś: die Bindung an die Familie; zobowiązanie, związanie czymś: die Bindung an den Vertrag",
+    "note_pl": "zobowiązanie wobec czegoś, związanie czymś: die Bindung an den Vertrag",
     "meaning_pl": "zobowiązanie"
    }
   ],
-  "_src": "bb2859c8",
-  "_src_reader": "73dc5a93"
+  "_src": "a56ede3a",
+  "_src_reader": "53cf8485"
  },
  "noun-3996": {
   "translation_pl": "kontakt wzrokowy",
@@ -27379,8 +27384,8 @@
   "translation_pl": "dossier, akta; dossier (tematyczne), zbiór materiałów",
   "example_pl": "Wywiad założył obszerne dossier na temat polityka.",
   "usage_note_pl": "Przestarz. także: der Dossier.",
-  "_src": "33a319bc",
-  "_src_reader": "b469f5c6"
+  "_src": "078bec6c",
+  "_src_reader": "654daa66"
  },
  "noun-4045": {
   "translation_pl": "miejsce zdjęć",
@@ -27759,8 +27764,8 @@
   "translation_pl": "podbój, zdobycie; zdobycz, trofeum",
   "example_pl": "Zdobycie miasta trwało trzy miesiące.",
   "usage_note_pl": "Pot., żart.: seine neueste Eroberung — jego najnowszy podbój (o nowej sympatii).",
-  "_src": "4a7a3b5f",
-  "_src_reader": "6698f472"
+  "_src": "1ed42b8b",
+  "_src_reader": "4d70489c"
  },
  "noun-4100": {
   "translation_pl": "szantażysta",
@@ -27952,8 +27957,8 @@
   "translation_pl": "fasada; pozory, zewnętrzna otoczka",
   "example_pl": "Za okazałą fasadą kryje się nowoczesny budynek.",
   "usage_note_pl": "W znaczeniu „pozory” — często pejoratywnie.",
-  "_src": "fc1267e8",
-  "_src_reader": "aade9d22"
+  "_src": "60499c96",
+  "_src_reader": "6ecf225c"
  },
  "noun-4130": {
   "translation_pl": "redakcja, wersja, wariant (tekstu, filmu); opanowanie; oprawa (okularów), obramowanie; oprawka (żarówki)",
@@ -28476,8 +28481,8 @@
   "translation_pl": "gadanina, pustosłowie",
   "example_pl": "Nie mogę już słuchać jego gadaniny o piłce nożnej.",
   "usage_note_pl": "Wyraz potoczny, pejoratywny.",
-  "_src": "c11a9930",
-  "_src_reader": "aa1550f4"
+  "_src": "5dc88536",
+  "_src_reader": "537b4702"
  },
  "noun-4212": {
   "translation_pl": "wyraz twarzy, mina",
@@ -28526,8 +28531,8 @@
   "translation_pl": "areszt, zatrzymanie (przez policję); przechowanie, piecza",
   "example_pl": "Demonstrant spędził noc w areszcie policyjnym.",
   "usage_note_pl": "Przestarz.: das Gewahrsam — więzienie.",
-  "_src": "bb0706ab",
-  "_src_reader": "6190e5c2"
+  "_src": "791c77a3",
+  "_src_reader": "ba031f74"
  },
  "noun-4220": {
   "translation_pl": "zbiornik wodny",
@@ -28678,7 +28683,7 @@
  "noun-4243": {
   "translation_pl": "język hebrajski, iwrit; hebrajski (jako przedmiot nauczania)",
   "example_pl": "Od dwóch lat uczy się hebrajskiego, ponieważ chciałaby studiować w Izraelu.",
-  "usage_note_pl": "Także: das Hebräische. Nie mylić z przymiotnikiem hebräisch — hebrajski.",
+  "usage_note_pl": "Także: das Hebräische. Nie mylić z przymiotnikiem hebräisch — starohebrajski, hebrajski.",
   "_src": "29f24314",
   "_src_reader": "5cf1c881"
  },
@@ -28791,8 +28796,8 @@
   "translation_pl": "hipokryta, obłudnik",
   "example_pl": "Głosi oszczędność, a sam jeździ porsche — co za hipokryta!",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "345ca0b8",
-  "_src_reader": "dab8f607"
+  "_src": "a236cace",
+  "_src_reader": "b7ed63b1"
  },
  "noun-4262": {
   "translation_pl": "hipokrytka, obłudnica",
@@ -28874,8 +28879,8 @@
   "translation_pl": "horda, gromada, tłum; ażurowa skrzynka, regał (do przechowywania warzyw, owoców)",
   "example_pl": "Gromada dzieci ze śmiechem przemknęła przez szkolne podwórko.",
   "usage_note_pl": "W znaczeniu „horda, tłum” często pejoratywnie.",
-  "_src": "e6c62bd7",
-  "_src_reader": "29a5b617"
+  "_src": "42f7ead9",
+  "_src_reader": "13ae8919"
  },
  "noun-4275": {
   "translation_pl": "hormon",
@@ -29071,8 +29076,8 @@
   "translation_pl": "inwentarz, mienie, wyposażenie, sprzęt; spis inwentarza",
   "example_pl": "Całe wyposażenie starej gospody sprzedano na licytacji.",
   "usage_note_pl": "Żart.: zum lebenden Inventar gehören — należeć do inwentarza (o kimś, kto od dawna jest w firmie, lokalu).",
-  "_src": "461a68a1",
-  "_src_reader": "12ba9cb3"
+  "_src": "5b44d41f",
+  "_src_reader": "cbf97f75"
  },
  "noun-4306": {
   "translation_pl": "inwentaryzacja",
@@ -29181,8 +29186,8 @@
   "translation_pl": "kampania (polityczna, reklamowa itp.); sezon (w produkcji sezonowej, np. w cukrowni)",
   "example_pl": "Miasto prowadzi dużą kampanię zachęcającą do częstszej jazdy na rowerze.",
   "usage_note_pl": "Przestarz.: wyprawa wojenna.",
-  "_src": "ff0b5e45",
-  "_src_reader": "aa22ab2f"
+  "_src": "3af4903f",
+  "_src_reader": "2d05d3c9"
  },
  "noun-4323": {
   "translation_pl": "kandydatura, zgłoszenie (swojej) kandydatury",
@@ -29194,8 +29199,8 @@
   "translation_pl": "armata, działo; as, mistrz (w swojej dziedzinie); rewolwer",
   "example_pl": "Na dziedzińcu twierdzy wciąż stoją trzy stare armaty.",
   "usage_note_pl": "W znaczeniu „as” — potocznie; „rewolwer” — potocznie, żartobliwie. Pot.: unter aller Kanone — poniżej wszelkiej krytyki.",
-  "_src": "d5e04570",
-  "_src_reader": "3133dd2b"
+  "_src": "4a9a2be0",
+  "_src_reader": "026a101d"
  },
  "noun-4325": {
   "translation_pl": "kancelaria (adwokacka, notarialna), firma prawnicza, kancelaria (urzędu)",
@@ -29384,8 +29389,8 @@
   "translation_pl": "konsul (o kobiecie)",
   "example_pl": "Pani konsul otworzyła wystawę krótkim przemówieniem.",
   "usage_note_pl": "Przestarz.: żona konsula.",
-  "_src": "6ac1b769",
-  "_src_reader": "a9355aad"
+  "_src": "ba16c85f",
+  "_src_reader": "0808d46b"
  },
  "noun-4355": {
   "translation_pl": "soczewka kontaktowa",
@@ -29444,9 +29449,9 @@
  "noun-4363": {
   "translation_pl": "istota, stworzenie, stwór; (żałosna, nędzna) istota, kreatura; marionetka, (bezwolne) narzędzie (w czyichś rękach)",
   "example_pl": "W baśni w ciemnym lesie żyje dziwne stworzenie z trojgiem oczu.",
-  "usage_note_pl": "W znaczeniu „stworzenie (boże)” — książkowo; w znaczeniu „marionetka” — pejoratywnie.",
-  "_src": "d729152b",
-  "_src_reader": "3f05b92d"
+  "usage_note_pl": "W znaczeniu „istota, stworzenie” — książkowo; w znaczeniu „marionetka” — pejoratywnie.",
+  "_src": "e0994bdd",
+  "_src_reader": "7d3cd257"
  },
  "noun-4364": {
   "translation_pl": "obieg, cykl; krążenie krwi",
@@ -29513,8 +29518,8 @@
   "translation_pl": "żyrandol (duży, z wieloma ramionami)",
   "example_pl": "Nad stołem jadalnym wisi wspaniały kryształowy żyrandol.",
   "usage_note_pl": "Pot., żart.: jemandem geht ein Kronleuchter auf — kogoś olśniło.",
-  "_src": "accf4e09",
-  "_src_reader": "3769e2c7"
+  "_src": "3a63b9b7",
+  "_src_reader": "982c5241"
  },
  "noun-4374": {
   "translation_pl": "koronacja; ukoronowanie, kulminacja",
@@ -30115,8 +30120,8 @@
   "translation_pl": "nicpoń, człowiek do niczego",
   "example_pl": "Stary chłop nazwał swojego leniwego bratanka nicponiem.",
   "usage_note_pl": "Wyraz wychodzący z użycia; pejoratywny, często jako obelga.",
-  "_src": "c3ab277e",
-  "_src_reader": "c2a41c2c"
+  "_src": "e2326760",
+  "_src_reader": "2e1b7d1a"
  },
  "noun-4468": {
   "translation_pl": "porażka, przegrana, niepowodzenie",
@@ -30267,9 +30272,9 @@
  "noun-4490": {
   "translation_pl": "cząstka (substancji)",
   "example_pl": "Nowy filtr usuwa z powietrza prawie wszystkie cząstki.",
-  "usage_note_pl": "Zwłaszcza w języku specjalistycznym. Także: der Partikel; w języku specjalistycznym także die Partikel (lm Partikeln).",
-  "_src": "db2a0291",
-  "_src_reader": "2042bde3"
+  "usage_note_pl": "Wyraz z języka specjalistycznego. Rodzaj: das lub der Partikel (lm die Partikel), także die Partikel (lm die Partikeln). Nie mylić: die Partikel (lm die Partikeln) — partykuła (w gramatyce).",
+  "_src": "8e91a577",
+  "_src_reader": "8dda9f69"
  },
  "noun-4491": {
   "translation_pl": "partykuła (w gramatyce)",
@@ -30481,8 +30486,8 @@
   "translation_pl": "zysk, korzyść",
   "example_pl": "Koncern myśli tylko o zysku, a nie o środowisku.",
   "usage_note_pl": "Często pejoratywnie.",
-  "_src": "0cbcf67d",
-  "_src_reader": "258857d9"
+  "_src": "fff8b963",
+  "_src_reader": "4c485337"
  },
  "noun-4525": {
   "translation_pl": "programowanie",
@@ -30663,8 +30668,8 @@
   "translation_pl": "reżim (polityczny)",
   "example_pl": "Po upadku reżimu wielu uchodźców wróciło do ojczyzny.",
   "usage_note_pl": "Zwykle pejoratywnie.",
-  "_src": "9c3ad611",
-  "_src_reader": "ee6dc668"
+  "_src": "fc5fac9f",
+  "_src_reader": "17b35d1e"
  },
  "noun-4553": {
   "translation_pl": "reżyser",
@@ -30993,8 +30998,8 @@
   "translation_pl": "aktorstwo, zawód aktora; gra, udawanie",
   "example_pl": "Po studiach chciała całkowicie poświęcić się aktorstwu.",
   "usage_note_pl": "Wyraz potoczny. W znaczeniu „udawanie” — także pejoratywnie.",
-  "_src": "74256b6e",
-  "_src_reader": "7af55f7a"
+  "_src": "2ab41844",
+  "_src_reader": "2834b298"
  },
  "noun-4605": {
   "translation_pl": "nieśmiałość, lękliwość; płochliwość (zwierząt)",
@@ -31016,8 +31021,8 @@
   "translation_pl": "los, dola; przeznaczenie, fatum",
   "example_pl": "Los zaginionych alpinistów do dziś nie został wyjaśniony.",
   "plural_note_pl": "W znaczeniu „fatum (siła wyższa)” bez lm.",
-  "_src": "3d91313a",
-  "_src_reader": "485824c5"
+  "_src": "992b24c6",
+  "_src_reader": "c0d944eb"
  },
  "noun-4607": {
   "translation_pl": "sędzia (w sporcie), arbiter; sędzia polubowny, rozjemca",
@@ -31091,15 +31096,15 @@
   "example_pl": "W baśni złoczyńca zostaje na końcu ukarany za swoje czyny.",
   "usage_note_pl": "Wyraz pejoratywny.",
   "declension_note_pl": "Deklinacja słaba: den Schurken · mit dem Schurken · des Schurken.",
-  "_src": "85327a99",
-  "_src_reader": "bf3dce60"
+  "_src": "5cf5b0f7",
+  "_src_reader": "7765da06"
  },
  "noun-4618": {
   "translation_pl": "łajdaczka, łotrzyca",
   "example_pl": "W nowym filmie szpiegowskim gra elegancką łotrzycę.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "cb4d0c50",
-  "_src_reader": "eeb821e8"
+  "_src": "e8e67956",
+  "_src_reader": "dc6c6c9e"
  },
  "noun-4619": {
   "translation_pl": "broń palna",
@@ -31248,11 +31253,11 @@
   "_src_reader": "b768203f"
  },
  "noun-4642": {
-  "translation_pl": "solidarność, jedność; solidarność, wzajemne wsparcie",
+  "translation_pl": "solidarność, jedność; wzajemne wsparcie, wzajemna pomoc",
   "example_pl": "Po powodzi sąsiedzi okazali wielką solidarność z poszkodowanymi rodzinami.",
   "usage_note_pl": "Wyraz książkowy.",
-  "_src": "098b768a",
-  "_src_reader": "3c4130c3"
+  "_src": "cc557d42",
+  "_src_reader": "721be03f"
  },
  "noun-4643": {
   "translation_pl": "Układ Słoneczny",
@@ -31354,8 +31359,8 @@
   "example_pl": "Na kubku jest zabawne powiedzenie o kawie.",
   "plural_note_pl": "W znaczeniu „pusty frazes” zwykle w lm.",
   "usage_note_pl": "W znaczeniu „pusty frazes” — potocznie, pejoratywnie; w znaczeniu „powiedzonko” — potocznie. Stałe wyrażenie: Sprüche klopfen — przechwalać się (pot., pejor.).",
-  "_src": "7b430501",
-  "_src_reader": "b24c7e10"
+  "_src": "2c0f8949",
+  "_src_reader": "73d5754c"
  },
  "noun-4659": {
   "translation_pl": "spłuczka, spłukiwanie (w toalecie); płukanie (narządów); przepłukiwanie (techn.); odżywka (do włosów)",
@@ -31560,8 +31565,8 @@
   "translation_pl": "podmiot; podmiot (istota myśląca, działająca); typ, indywiduum (o człowieku)",
   "example_pl": "W tym zdaniu podmiot wyjątkowo stoi na końcu.",
   "usage_note_pl": "W znaczeniu „typ (o człowieku)” — pejoratywnie.",
-  "_src": "41391d69",
-  "_src_reader": "e3a334c3"
+  "_src": "62ccb097",
+  "_src_reader": "3ab48b4d"
  },
  "noun-4690": {
   "translation_pl": "samobójstwo",
@@ -31606,9 +31611,9 @@
  "noun-4696": {
   "translation_pl": "maskowanie, kamuflaż",
   "example_pl": "Zielone futro służy leniwcowi za kamuflaż w lesie deszczowym.",
-  "plural_note_pl": "W znaczeniu „maskowanie (czynność)” — bez lm.",
-  "_src": "b223f996",
-  "_src_reader": "23e0b786"
+  "plural_note_pl": "W znaczeniu „maskowanie” (jako czynność) — bez lm.",
+  "_src": "6386136d",
+  "_src_reader": "a055f49d"
  },
  "noun-4697": {
   "translation_pl": "tatuaż; tatuowanie",
@@ -32032,8 +32037,8 @@
   "translation_pl": "fiołek; siniak pod okiem",
   "example_pl": "W marcu w ogrodzie kwitną już pierwsze fiołki.",
   "usage_note_pl": "W znaczeniu „siniak pod okiem” — potocznie, żartobliwie.",
-  "_src": "4905755e",
-  "_src_reader": "b85f3074"
+  "_src": "7d77b4f0",
+  "_src_reader": "39b7cef2"
  },
  "noun-4761": {
   "translation_pl": "pogarda",
@@ -32230,8 +32235,8 @@
   "translation_pl": "marnotrawstwo, marnowanie",
   "example_pl": "To marnotrawstwo, tak po prostu wyrzucać cały chleb.",
   "usage_note_pl": "Wyraz lekko pejoratywny.",
-  "_src": "6a79b381",
-  "_src_reader": "42b6a069"
+  "_src": "6c7a0daf",
+  "_src_reader": "f5bb9ee7"
  },
  "noun-4790": {
   "translation_pl": "spisek",
@@ -32565,8 +32570,8 @@
   "example_pl": "Powieść opowiada o kobiecości i wzorcach ról płciowych w XIX wieku.",
   "plural_note_pl": "W podanych znaczeniach bez lm.",
   "usage_note_pl": "W znaczeniu „płeć piękna” — żartobliwie.",
-  "_src": "d579b79e",
-  "_src_reader": "e1651bbe"
+  "_src": "0fc9ca2a",
+  "_src_reader": "c567acca"
  },
  "noun-4839": {
   "translation_pl": "kadzidło; dym kadzidła",
@@ -32603,8 +32608,8 @@
   "translation_pl": "ważniak, ten, kto pozuje na kogoś ważnego",
   "example_pl": "Nie słuchaj go, to tylko ważniak, który lubi się przechwalać.",
   "usage_note_pl": "Wyraz potoczny, pejoratywny.",
-  "_src": "e33e6341",
-  "_src_reader": "4a089730"
+  "_src": "0034bb6f",
+  "_src_reader": "201ad336"
  },
  "noun-4845": {
   "translation_pl": "ważniaczka, ta, która pozuje na kogoś ważnego",
@@ -32658,8 +32663,8 @@
   "translation_pl": "pośmiewisko; postać z dowcipów",
   "example_pl": "W tym głupim kapeluszu wygląda jak błazen.",
   "usage_note_pl": "W znaczeniu „pośmiewisko” — potocznie, pejoratywnie.",
-  "_src": "39cd4073",
-  "_src_reader": "a4422df3"
+  "_src": "06fcf1bd",
+  "_src_reader": "1705c33d"
  },
  "noun-4854": {
   "translation_pl": "dobrobyt, dostatek",
@@ -32738,8 +32743,8 @@
   "translation_pl": "strata czasu",
   "example_pl": "To spotkanie bez jasnego porządku obrad było czystą stratą czasu.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "716cb35e",
-  "_src_reader": "d8097b86"
+  "_src": "dfb0b4b8",
+  "_src_reader": "a3a69310"
  },
  "noun-4867": {
   "translation_pl": "komórka (biol.); cela (więzienna, zakonna); komórka (plastra miodu, organizacji); budka telefoniczna; ogniwo (baterii)",
@@ -32895,8 +32900,8 @@
   "example_pl": "Według starego przesądu czarny kot przynosi nieszczęście.",
   "usage_note_pl": "Wyraz pejoratywny.",
   "declension_note_pl": "Odmienia się jak Gedanke: den Aberglauben · mit dem Aberglauben · des Aberglaubens. Także: der Aberglauben.",
-  "_src": "6dd41bf5",
-  "_src_reader": "b259e8af"
+  "_src": "8e030f0b",
+  "_src_reader": "d2c1fde9"
  },
  "noun-4890": {
   "translation_pl": "środek przeczyszczający",
@@ -33266,8 +33271,8 @@
   "translation_pl": "(wstrętne) stworzenie, bestia; jędza, zołza, drań; (przeklęte) ustrojstwo",
   "example_pl": "Komary były tak dokuczliwe, że całą noc uganiałem się za tymi bestiami.",
   "usage_note_pl": "Wyraz potoczny, pejoratywny.",
-  "_src": "8b4892bf",
-  "_src_reader": "03270466"
+  "_src": "3f40cc59",
+  "_src_reader": "40637670"
  },
  "noun-4946": {
   "translation_pl": "bluźnierstwo",
@@ -33698,8 +33703,8 @@
   "example_pl": "Na zdjęciu rentgenowskim było widać niewielkie złamanie nadgarstka.",
   "plural_note_pl": "W znaczeniu „pismo” bez lm.",
   "usage_note_pl": "Stałe wyrażenie (przestarz.): mit jemandem Fraktur reden — mówić z kimś bez ogródek.",
-  "_src": "d5d5d482",
-  "_src_reader": "c6712f30"
+  "_src": "e0e8cfca",
+  "_src_reader": "7ec91f68"
  },
  "noun-5012": {
   "translation_pl": "częstotliwość (drgań, fal); częstotliwość, okresowość (powtarzania się); częstość tętna",
@@ -33807,8 +33812,8 @@
   "translation_pl": "małżonka, narzeczona",
   "example_pl": "W starym wierszu rycerz tęskni za swoją daleką małżonką.",
   "usage_note_pl": "Wyraz przestarzały, poetycki.",
-  "_src": "f3cd6ad3",
-  "_src_reader": "44b9f990"
+  "_src": "b17ce3d3",
+  "_src_reader": "83f6fffa"
  },
  "noun-5029": {
   "translation_pl": "małżonka",
@@ -33829,15 +33834,15 @@
   "translation_pl": "rzeź, masakra",
   "example_pl": "Historyk opisuje bitwę jako bezsensowną rzeź bez zwycięzców.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "37817e95",
-  "_src_reader": "5f65aa4f"
+  "_src": "966a0fab",
+  "_src_reader": "aefd9609"
  },
  "noun-5032": {
   "translation_pl": "żandarmeria",
   "example_pl": "W Austrii żandarmerię połączono z policją w 2005 roku.",
   "usage_note_pl": "Przestarz.; w Austrii — oficjalna nazwa do 2005 roku.",
-  "_src": "fd054b34",
-  "_src_reader": "6b31b31d"
+  "_src": "a42c6c34",
+  "_src_reader": "81add59f"
  },
  "noun-5033": {
   "translation_pl": "prokurator generalny (przy wyższym sądzie krajowym)",
@@ -33978,8 +33983,8 @@
   "translation_pl": "grubianin, cham",
   "example_pl": "Jakiś grubianin w autobusie po prostu odepchnął mnie na bok.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "833ff50a",
-  "_src_reader": "ee07b864"
+  "_src": "bd755cbc",
+  "_src_reader": "7bbde392"
  },
  "noun-5054": {
   "translation_pl": "arcymistrz (szachy); wielki mistrz (zakonu); wielki mistrz (loży masońskiej); mistrz, koryfeusz",
@@ -34064,8 +34069,8 @@
   "translation_pl": "urojenie, fantazja, mrzonka",
   "example_pl": "Jego plan, żeby przepłynąć Atlantyk na tratwie, to czysta mrzonka.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "28e1ec08",
-  "_src_reader": "51b5dd13"
+  "_src": "66582f3e",
+  "_src_reader": "32b4c905"
  },
  "noun-5067": {
   "translation_pl": "głęboki szacunek, poważanie",
@@ -34136,8 +34141,8 @@
   "translation_pl": "jednostka, indywidualność; (pejor.) typ, indywiduum; osobnik",
   "example_pl": "Szkoła powinna wspierać każde dziecko jako indywidualność z własnymi mocnymi stronami.",
   "usage_note_pl": "Wyraz książkowy; w znaczeniu „typ, indywiduum” — często pejoratywnie.",
-  "_src": "189ca23b",
-  "_src_reader": "d3d2cd2c"
+  "_src": "c5c754db",
+  "_src_reader": "b18fcab0"
  },
  "noun-5078": {
   "translation_pl": "piekło, koszmar (miejsce, wydarzenie, stan); piekło, otchłań piekielna",
@@ -34171,8 +34176,8 @@
   "translation_pl": "inscenizacja (spektaklu); inscenizacja, wyreżyserowane widowisko",
   "example_pl": "Nowoczesna inscenizacja opery podzieliła publiczność.",
   "usage_note_pl": "W znaczeniu „wyreżyserowane widowisko” — często pejoratywnie.",
-  "_src": "ecd478eb",
-  "_src_reader": "685c6174"
+  "_src": "01cef881",
+  "_src_reader": "29105e06"
  },
  "noun-5083": {
   "translation_pl": "uczciwość, prawość, nieprzekupność; integralność, nienaruszalność (terytorium)",
@@ -34224,15 +34229,15 @@
   "translation_pl": "truchło, padlina, ścierwo; (pejor.) ciało, doczesna powłoka",
   "example_pl": "Na poboczu leżało truchło potrąconej sarny.",
   "usage_note_pl": "W znaczeniu „doczesna powłoka” — pejoratywnie.",
-  "_src": "7bef3b77",
-  "_src_reader": "73da7d01"
+  "_src": "3ca06a4b",
+  "_src_reader": "9002cf75"
  },
  "noun-5091": {
   "translation_pl": "kaliber; (pot.) kaliber, format, pokrój; kaliber (przyrząd pomiarowy)",
   "example_pl": "Do polowania na dziki myśliwy używa większego kalibru.",
   "usage_note_pl": "W znaczeniu „przyrząd pomiarowy” — wychodzący z użycia; w znaczeniu „pokrój, format” — potocznie, często pejoratywnie.",
-  "_src": "39e73aac",
-  "_src_reader": "d92be750"
+  "_src": "30a62bca",
+  "_src_reader": "7b328b36"
  },
  "noun-5092": {
   "translation_pl": "kapitulacja, poddanie się; akt kapitulacji; kapitulacja, rezygnacja z walki",
@@ -34255,10 +34260,10 @@
  "noun-5095": {
   "translation_pl": "kawaleria, konnica; kawalerzyści",
   "example_pl": "W filmie kawaleria interweniuje w ostatniej sekundzie i ratuje osadników.",
-  "plural_note_pl": "W znaczeniu „kawalerzyści” bez lm.",
+  "plural_note_pl": "Jako rzeczownik zbiorowy („kawalerzyści”) — bez lm.",
   "usage_note_pl": "Wyraz historyczny.",
-  "_src": "d09129da",
-  "_src_reader": "471cb571"
+  "_src": "7588b9ca",
+  "_src_reader": "c4feb8b1"
  },
  "noun-5096": {
   "translation_pl": "reakcja łańcuchowa; (przen.) reakcja łańcuchowa (wydarzeń)",
@@ -34748,15 +34753,15 @@
   "example_pl": "Mój wujek uważa się za wielkiego poetę i na każde urodziny pisze wiersz.",
   "usage_note_pl": "Wyraz książkowy, wychodzący z użycia; w pozostałych przypadkach — żartobliwie.",
   "declension_note_pl": "Deklinacja słaba: den Poeten · mit dem Poeten · des Poeten.",
-  "_src": "20ad8423",
-  "_src_reader": "ac457851"
+  "_src": "7c827973",
+  "_src_reader": "b260db1d"
  },
  "noun-5171": {
   "translation_pl": "poetka",
   "example_pl": "Mała poetka wyrecytowała na szkolnej uroczystości swój własny wiersz.",
   "usage_note_pl": "Wyraz książkowy, wychodzący z użycia; w pozostałych przypadkach — żartobliwie.",
-  "_src": "334198bf",
-  "_src_reader": "de47a636"
+  "_src": "d0081c77",
+  "_src_reader": "e18cd548"
  },
  "noun-5172": {
   "translation_pl": "portret; portret, sylwetka (o człowieku)",
@@ -34828,8 +34833,8 @@
   "example_pl": "W czasach prohibicji w USA alkohol potajemnie podawano w piwnicznych barach.",
   "plural_note_pl": "W znaczeniu „prohibicja” — bez lm.",
   "usage_note_pl": "W znaczeniu „zakaz” — przestarz.",
-  "_src": "1ab3f4a4",
-  "_src_reader": "43432c97"
+  "_src": "61cffc84",
+  "_src_reader": "57a63dfd"
  },
  "noun-5182": {
   "translation_pl": "proroctwo, przepowiednia; przepowiadanie",
@@ -35129,8 +35134,8 @@
   "example_pl": "W wielu krajach niewolnictwa zakazano dopiero w XIX wieku.",
   "plural_note_pl": "Lm rzadko używana; w znaczeniu „niewolnictwo” — bez lm.",
   "usage_note_pl": "W znaczeniu „niewolnictwo” — zwłaszcza o przeszłości; w znaczeniach przenośnych często pejoratywnie.",
-  "_src": "1b01d09d",
-  "_src_reader": "2ba68c35"
+  "_src": "5e53a383",
+  "_src_reader": "d492454b"
  },
  "noun-5226": {
   "translation_pl": "rzeźba, posąg; rzeźba (rodzaj sztuki), rzeźbiarstwo",
@@ -35413,15 +35418,15 @@
   "translation_pl": "wichrzyciel, awanturnik, prowodyr zamieszek",
   "example_pl": "Bramkarz w ogóle nie wpuścił znanych awanturników do klubu.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "d66dea7b",
-  "_src_reader": "466cd2b8"
+  "_src": "29625c7d",
+  "_src_reader": "d94b2cce"
  },
  "noun-5270": {
   "translation_pl": "wichrzycielka, awanturnica",
   "example_pl": "Nauczycielka niesłusznie uważała moją siostrę za awanturnicę.",
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "ee1fef8e",
-  "_src_reader": "9b4b1132"
+  "_src": "01166c48",
+  "_src_reader": "6f2f9994"
  },
  "noun-5271": {
   "translation_pl": "nieśmiertelność; życie po śmierci, nieśmiertelność duszy",
@@ -35484,8 +35489,8 @@
   "translation_pl": "rozpusta, rozwiązłość",
   "example_pl": "W średniowieczu za rozpustę można było zostać wygnanym z miasta.",
   "usage_note_pl": "Przestarz.",
-  "_src": "e1dcd80b",
-  "_src_reader": "d02d9e8f"
+  "_src": "0f0eb0eb",
+  "_src_reader": "50c19f57"
  },
  "noun-5281": {
   "translation_pl": "rdzenny mieszkaniec, tubylec",
@@ -35757,8 +35762,8 @@
   "translation_pl": "berło; władza, panowanie",
   "example_pl": "W muzeum złote berło królowej leży za grubą szybą.",
   "usage_note_pl": "Także: der Zepter. Stałe wyrażenie (żart.): das Zepter schwingen — rządzić wszystkim, komenderować.",
-  "_src": "a9636229",
-  "_src_reader": "6b93d600"
+  "_src": "0b04dc2f",
+  "_src_reader": "24251d7c"
  },
  "noun-5323": {
   "translation_pl": "niszczyciel, burzyciel; niszczyciel (okręt wojenny); ciężki myśliwiec (w czasie drugiej wojny światowej)",
@@ -35997,7 +36002,7 @@
   "_src_reader": "e2d42de3"
  },
  "noun-5359": {
-  "translation_pl": "czeladnik; (pot., często lekcew.) typ, gość",
+  "translation_pl": "czeladnik; (często pejor.) typ, gość",
   "example_pl": "Po nauce zawodu przez trzy lata pracował jako czeladnik.",
   "declension_note_pl": "Deklinacja słaba: der Geselle, den / dem / des Gesellen.",
   "extra_meanings": [
@@ -36006,8 +36011,8 @@
     "example_pl": "Wędrowiec i jego wierny towarzysz ruszyli dalej."
    }
   ],
-  "_src": "d47d9146",
-  "_src_reader": "533eb711"
+  "_src": "1ca1f338",
+  "_src_reader": "20a64a57"
  },
  "noun-5360": {
   "translation_pl": "wół",
@@ -36039,12 +36044,12 @@
   "_src_reader": "f6afdaf0"
  },
  "noun-5364": {
-  "translation_pl": "wiedza, nauka (Erdkunde); (książk., przestarz.) wieść, wiadomość",
+  "translation_pl": "wiedza, nauka (Erdkunde); (podn., przestarz.) wieść, wiadomość",
   "example_pl": "Wieść o jego zwycięstwie szybko rozeszła się po całym kraju.",
   "plural_note_pl": "Lm rzadko używana.",
   "usage_note_pl": "W wyrazach złożonych — nauka, dziedzina wiedzy: Erdkunde — geografia, Heimatkunde — wiedza o regionie, Naturkunde — przyrodoznawstwo. Nie mylić z der Kunde — klient, kupujący (lm także die Kunden).",
-  "_src": "0fa57197",
-  "_src_reader": "5bd2fd30"
+  "_src": "ed662cf1",
+  "_src_reader": "37f27966"
  },
  "noun-5365": {
   "translation_pl": "państwo, imperium; królestwo (das Reich der Tiere)",
@@ -36078,8 +36083,8 @@
   "translation_pl": "uwaga, ostrożność (przestarz.); ósemka (cyfra)",
   "example_pl": "Uważaj, przy gołoledzi stopnie są niebezpieczne!",
   "usage_note_pl": "Tylko w wyrażeniach: Acht geben (achtgeben) — uważać; sich in Acht nehmen — strzec się; etw. außer Acht lassen — przeoczyć coś, nie uwzględnić czegoś. Drugie znaczenie — cyfra, figura „ósemka”: die Form einer Acht; liczba mnoga die Achten — tylko w tym znaczeniu. Nie mylić z liczebnikiem acht — osiem.",
-  "_src": "3df5ce00",
-  "_src_reader": "1267bd40"
+  "_src": "ca02f755",
+  "_src_reader": "419e0d95"
  },
  "noun-5370": {
   "translation_pl": "światełko; świeczka, świeczuszka",
@@ -36089,7 +36094,7 @@
   "_src_reader": "eebe3b11"
  },
  "noun-5371": {
-  "translation_pl": "(książk.) gałązka, pęd, witka",
+  "translation_pl": "(podn.) gałązka, pęd, witka",
   "example_pl": "Ogrodniczka ścięła młody pęd z jabłoni.",
   "usage_note_pl": "Rodzaj nijaki: das Reis, die Reiser. Także (ogrodn.) zraz. Nie mylić z der Reis — ryż (lp). Por. das Reisig — chrust.",
   "_src": "c118cdd6",
@@ -36140,9 +36145,9 @@
  "noun-5375": {
   "translation_pl": "(przestarz.) warkocz (z włosów)",
   "example_pl": "Babcia nosiła siwe warkocze upięte wokół głowy.",
-  "usage_note_pl": "Książk., przestarz.; dziś zwykle der Zopf. Tak u braci Grimm: Da ließ Rapunzel die Haarflechten herab — I Roszpunka spuściła warkocze. Por. die Flechte (przestarz.) — warkocz; dziś — porost.",
-  "_src": "0c68b8a5",
-  "_src_reader": "9686ae97"
+  "usage_note_pl": "Książk., przestarz.; dziś zwykle der Zopf. Tak u braci Grimm: Da ließ Rapunzel die Haarflechten herab — I Roszpunka spuściła warkocze. Por. die Flechte (podn., przestarz.) — warkocz; dziś — porost.",
+  "_src": "1335d8f5",
+  "_src_reader": "caa37403"
  },
  "noun-5376": {
   "translation_pl": "(reg.) policzek",
@@ -36189,11 +36194,11 @@
   "_src_reader": "194f1d58"
  },
  "noun-5382": {
-  "translation_pl": "(pot., pejor.) motłoch, hołota; (przestarz.) paczka; talia (kart)",
+  "translation_pl": "(pot., pejor.) motłoch, hołota; talia (kart)",
   "example_pl": "Z tą hołotą nie chcę mieć nic wspólnego.",
-  "usage_note_pl": "Motłoch — wyraz pospolity, bez lm. Dawne „paczka, wiązka” (= der Pack, der Packen): ein Pack Karten, das ganze Pack — talia kart (tak w „Alicji”); dziś — ein Kartenspiel, ein Spiel Karten.",
-  "_src": "927ea3ae",
-  "_src_reader": "721017e0"
+  "usage_note_pl": "Motłoch — wyraz pospolity, bez lm. „Paczka, wiązka” — inne słowo: der Pack, der Packen. Talia: ein Pack Karten, das ganze Pack — talia kart (tak w „Alicji”); dziś — ein Kartenspiel, ein Spiel Karten.",
+  "_src": "b6cec35b",
+  "_src_reader": "b9ed93b5"
  },
  "noun-5383": {
   "plural_note_pl": "Lm — przysięgli: z rodzajnikiem die Geschworenen; bez rodzajnika zwölf Geschworene.",
@@ -36217,5 +36222,19 @@
   "example_pl": "Pamięć mojego telefonu znowu jest pełna.",
   "_src": "e3c917d4",
   "_src_reader": "83b46a1b"
+ },
+ "noun-5386": {
+  "translation_pl": "pewien (krótki) czas, chwila",
+  "example_pl": "Poczekaj, proszę, chwilę, zaraz skończę.",
+  "usage_note_pl": "Zwykle: eine Weile — przez jakiś czas, chwilę; nach einer Weile — po pewnym czasie; vor einer Weile — jakiś czas temu.",
+  "_src": "fbcb5b2e",
+  "_src_reader": "da8ebcdc"
+ },
+ "noun-5387": {
+  "translation_pl": "skarb, kosztowności; (pot.) kochanie (często jako zwrot do kogoś); skarb, cenna rzecz (o czymś, co jest komuś bardzo drogie); (pot.) złoto, cudo (o człowieku); (przestarz.) ukochany, ukochana",
+  "example_pl": "Dzieci zakopały w ogrodzie skarb.",
+  "usage_note_pl": "W zwrotach do kogoś — zarówno do mężczyzny, jak i do kobiety: Schatz, kommst du? Zdrobnienie: das Schätzchen.",
+  "_src": "77b92483",
+  "_src_reader": "01bdab50"
  }
 }

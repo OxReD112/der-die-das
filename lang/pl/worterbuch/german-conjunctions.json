@@ -214,7 +214,7 @@
    "Czynność trwa nadal — czas teraźniejszy.",
    "Przyimek z Dativem: seit einem Jahr — od roku."
   ],
-  "_src": "eed1a46a",
+  "_src": "3eff4211",
   "_src_reader": "be303895"
  },
  "conjunction-021": {
@@ -249,10 +249,10 @@
   "translation_pl": "dopóki nie; aż",
   "example_pl": "Czekaj tutaj, dopóki nie wrócę.",
   "notes_pl": [
-   "Po polsku „dopóki nie”, w niemieckim bez przeczenia.",
+   "Po polsku „dopóki nie”, w niemieckim bez przeczenia: Warte, bis ich komme. — Poczekaj, dopóki nie przyjdę.",
    "Przyimek: bis Montag — do poniedziałku."
   ],
-  "_src": "36b15e4c",
+  "_src": "c731765e",
   "_src_reader": "b4409263"
  },
  "conjunction-025": {
@@ -262,7 +262,7 @@
    "Przeciwstawienie: Er ist ruhig, während sie viel redet.",
    "Przyimek z Genitivem: während des Urlaubs — podczas urlopu."
   ],
-  "_src": "16ef3eac",
+  "_src": "afb039a1",
   "_src_reader": "ece0575e"
  },
  "conjunction-026": {
@@ -330,14 +330,14 @@
    "Tylko jeśli podmiot jest ten sam co w zdaniu nadrzędnym; inaczej — ohne dass.",
    "Przyimek ohne + Akkusativ: ohne Geld."
   ],
-  "_src": "92ff51f7",
-  "_src_reader": "aa4b8a3e",
   "see_also_pl": [
    {
     "id": "preposition-013",
     "at": 1
    }
-  ]
+  ],
+  "_src": "3e40e2f2",
+  "_src_reader": "aa4b8a3e"
  },
  "conjunction-034": {
   "translation_pl": "zamiast",
@@ -347,14 +347,14 @@
    "Tylko jeśli podmiot jest ten sam co w zdaniu nadrzędnym; inaczej — anstatt dass.",
    "Przyimek statt + Genitiv: statt des Autos."
   ],
-  "_src": "2d081b4f",
-  "_src_reader": "e3720d93",
   "see_also_pl": [
    {
     "id": "preposition-029",
     "at": 1
    }
-  ]
+  ],
+  "_src": "ac2484a6",
+  "_src_reader": "e3720d93"
  },
  "conjunction-035": {
   "translation_pl": "jeśli, pod warunkiem że",
@@ -446,7 +446,7 @@
    "Jako spójnik nie zmienia przypadku: Niemand außer ich selbst hat einen Schlüssel (częściej używa się przyimka: niemand außer mir).",
    "Przyimek außer + Dativ."
   ],
-  "_src": "efd8e9b6",
+  "_src": "13e59117",
   "_src_reader": "2f1c573b"
  },
  "conjunction-044": {
@@ -494,7 +494,7 @@
    "Często Konjunktiv II: …, ohne dass es jemand bemerkt hätte.",
    "Przyimek ohne + Akkusativ."
   ],
-  "_src": "08363485",
+  "_src": "018102be",
   "_src_reader": "098d4180"
  },
  "conjunction-048": {
@@ -526,14 +526,14 @@
    "Warianty: anderseits, andrerseits.",
    "andererseits występuje też samodzielnie: „z drugiej strony” — zob. przysłówek andererseits."
   ],
-  "_src": "28ece3d0",
-  "_src_reader": "047c1ea8",
   "see_also_pl": [
    {
     "id": "adverb-121",
     "at": 2
    }
-  ]
+  ],
+  "_src": "28ece3d0",
+  "_src_reader": "047c1ea8"
  },
  "conjunction-051": {
   "translation_pl": "ledwie …, gdy",
@@ -543,14 +543,14 @@
    "kaum dass „ledwie tylko” — wychodzi z użycia.",
    "Nie mylić: kaum älter als ich — ledwie starszy ode mnie (przysłówek kaum)."
   ],
-  "_src": "90610a3c",
-  "_src_reader": "9e45ad79",
   "see_also_pl": [
    {
     "id": "adverb-040",
     "at": 2
    }
-  ]
+  ],
+  "_src": "90610a3c",
+  "_src_reader": "9e45ad79"
  },
  "conjunction-052": {
   "translation_pl": "raz …, raz",

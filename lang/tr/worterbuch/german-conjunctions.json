@@ -214,7 +214,7 @@
    "Eylem sürüyor — şimdiki zaman.",
    "Dativ alan edat: seit einem Jahr — bir yıldır."
   ],
-  "_src": "eed1a46a",
+  "_src": "3eff4211",
   "_src_reader": "be303895"
  },
  "conjunction-021": {
@@ -249,10 +249,10 @@
   "translation_tr": "-ene kadar / -ana kadar; -inceye kadar / -ıncaya kadar",
   "example_tr": "Ben dönene kadar burada bekle.",
   "notes_tr": [
-   "Almancada olumsuzluk yoktur, Türkçedeki “-ene kadar” gibi: bis ich zurückkomme — ben dönene kadar.",
+   "Almancada olumsuzluk yoktur, Türkçedeki “-ene kadar” gibi: Warte, bis ich komme. — Ben gelene kadar bekle.",
    "Edat: bis Montag — pazartesiye kadar."
   ],
-  "_src": "36b15e4c",
+  "_src": "c731765e",
   "_src_reader": "b4409263"
  },
  "conjunction-025": {
@@ -262,7 +262,7 @@
    "Karşıtlık: Er ist ruhig, während sie viel redet.",
    "Genitiv alan edat: während des Urlaubs — tatil sırasında."
   ],
-  "_src": "16ef3eac",
+  "_src": "afb039a1",
   "_src_reader": "ece0575e"
  },
  "conjunction-026": {
@@ -320,14 +320,14 @@
    "da ile kurulan yan cümle genellikle başta gelir, sebep çoğu zaman zaten bilinir. Yeni bir sebep daha çok weil ile verilir.",
    "da zarfı: “orada, burada, o zaman”."
   ],
-  "_src": "ea7389a1",
-  "_src_reader": "28563f72",
   "see_also_tr": [
    {
     "id": "adverb-054",
     "at": 1
    }
-  ]
+  ],
+  "_src": "ea7389a1",
+  "_src_reader": "28563f72"
  },
  "conjunction-033": {
   "translation_tr": "(bir şey) yapmadan, -meden / -madan; -meksizin / -maksızın",
@@ -336,14 +336,14 @@
    "Yalnızca özne ana cümledekiyle aynıysa; değilse — ohne dass.",
    "ohne edatı + Akkusativ: ohne Geld."
   ],
-  "_src": "92ff51f7",
-  "_src_reader": "aa4b8a3e",
   "see_also_tr": [
    {
     "id": "preposition-013",
     "at": 1
    }
-  ]
+  ],
+  "_src": "3e40e2f2",
+  "_src_reader": "aa4b8a3e"
  },
  "conjunction-034": {
   "translation_tr": "-mek yerine / -mak yerine",
@@ -353,14 +353,14 @@
    "Yalnızca özne ana cümledekiyle aynıysa; değilse — anstatt dass.",
    "statt edatı + Genitiv: statt des Autos."
   ],
-  "_src": "2d081b4f",
-  "_src_reader": "e3720d93",
   "see_also_tr": [
    {
     "id": "preposition-029",
     "at": 1
    }
-  ]
+  ],
+  "_src": "ac2484a6",
+  "_src_reader": "e3720d93"
  },
  "conjunction-035": {
   "translation_tr": "-mesi şartıyla / -ması şartıyla, eğer",
@@ -452,7 +452,7 @@
    "Bağlaç olarak hâli değiştirmez: Niemand außer ich selbst hat einen Schlüssel (edat daha yaygındır: niemand außer mir).",
    "außer edatı + Dativ."
   ],
-  "_src": "efd8e9b6",
+  "_src": "13e59117",
   "_src_reader": "2f1c573b"
  },
  "conjunction-044": {
@@ -500,7 +500,7 @@
    "Çoğu zaman Konjunktiv II: …, ohne dass es jemand bemerkt hätte.",
    "ohne edatı + Akkusativ."
   ],
-  "_src": "08363485",
+  "_src": "018102be",
   "_src_reader": "098d4180"
  },
  "conjunction-048": {
@@ -532,14 +532,14 @@
    "Başka biçimler: anderseits, andrerseits.",
    "andererseits tek başına da kullanılır: “öte yandan” — bkz. andererseits zarfı."
   ],
-  "_src": "28ece3d0",
-  "_src_reader": "047c1ea8",
   "see_also_tr": [
    {
     "id": "adverb-121",
     "at": 2
    }
-  ]
+  ],
+  "_src": "28ece3d0",
+  "_src_reader": "047c1ea8"
  },
  "conjunction-051": {
   "translation_tr": "henüz … -mişti ki / -mıştı ki, -er -mez / -ar -maz",
@@ -549,14 +549,14 @@
    "kaum dass “… -er -mez” — eskimekte olan.",
    "Karıştırılmamalı: kaum älter als ich — benden pek büyük sayılmaz (kaum zarfı)."
   ],
-  "_src": "90610a3c",
-  "_src_reader": "9e45ad79",
   "see_also_tr": [
    {
     "id": "adverb-040",
     "at": 2
    }
-  ]
+  ],
+  "_src": "90610a3c",
+  "_src_reader": "9e45ad79"
  },
  "conjunction-052": {
   "translation_tr": "bir …, bir … (bazen …, bazen …)",

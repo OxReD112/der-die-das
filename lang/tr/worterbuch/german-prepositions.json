@@ -60,14 +60,14 @@
    }
   ],
   "usage_note_tr": "Eylem geçmişte başlamış ve hâlâ sürüyor, bu yüzden fiil genellikle Präsens zamanındadır: Ich wohne seit 2020 hier. Bağlaç olan seit (“…-diğinden beri”) yan cümle başlatır.",
-  "_src": "51077f43",
-  "_src_reader": "ff7f6c13",
   "see_also_tr": [
    {
     "id": "conjunction-020",
     "at": 2
    }
-  ]
+  ],
+  "_src": "686aedfa",
+  "_src_reader": "ff7f6c13"
  },
  "preposition-006": {
   "translation_tr": "birinden, bir yerden (nereden); biri tarafından (Passiv, ortaç); bir şey hakkında, bir şeyden (anlatmak, duymak); birinin, bir şeyin (aitlik, Genitiv yerine)",
@@ -78,8 +78,8 @@
    }
   ],
   "forms_note_tr": "Birleşik biçim: vom = von dem.",
-  "usage_note_tr": "Nereden: von der Arbeit, vom Arzt. Zaman: von 9 bis 17 Uhr. Ne hakkında: Er erzählt von seiner Reise. Aitlik, özellikle konuşma dilinde: das Auto von meinem Bruder = das Auto meines Bruders. Kim tarafından yapıldığı — Passiv cümlede ve ortaçla: Das Buch wurde von Kafka geschrieben. — Kitap Kafka tarafından yazıldı; die von ihr geleitete Schule — onun (kadın) yönettiği okul.",
-  "_src": "57d681cd",
+  "usage_note_tr": "Nereden: von der Arbeit — işten, vom Arzt — doktordan. Zaman: von 9 bis 17 Uhr — saat 9.00'dan 17.00'ye kadar. Ne hakkında: Er erzählt von seiner Reise. — Yolculuğundan söz ediyor. Aitlik, özellikle konuşma dilinde: das Auto von meinem Bruder = das Auto meines Bruders — erkek kardeşimin arabası. Kim tarafından yapıldığı — Passiv cümlede ve ortaçla: Das Buch wurde von Kafka geschrieben. — Kitap Kafka tarafından yazıldı; die von ihr geleitete Schule — onun (kadın) yönettiği okul.",
+  "_src": "9c5a75b3",
   "_src_reader": "4427177d"
  },
  "preposition-007": {
@@ -137,8 +137,8 @@
    }
   ],
   "forms_note_tr": "Konuşma dilinde birleşik biçim: durchs = durch das.",
-  "usage_note_tr": "Araç ya da sebep: durch Zufall — tesadüfen. Passiv cümlede bazen von yerine: durch einen Sturm zerstört. durch cümlenin sonunda bir fiille birlikte duruyorsa (Halte durch!), edat değil, durchhalten fiilinin bir parçasıdır.",
-  "_src": "a91b68a4",
+  "usage_note_tr": "Araç ya da sebep: durch Zufall — tesadüfen. Passiv cümlede bazen von yerine: durch einen Sturm zerstört — bir fırtına yüzünden yıkılmış. durch cümlenin sonunda bir fiille birlikte duruyorsa (Halte durch! — Dayan!), edat değil, durchhalten fiilinin bir parçasıdır.",
+  "_src": "e93963d6",
   "_src_reader": "5d483ebb"
  },
  "preposition-011": {
@@ -162,8 +162,8 @@
     "note_tr": "birine, bir şeye karşı"
    }
   ],
-  "usage_note_tr": "Çarpma: gegen die Wand — duvara. Yaklaşık zaman: gegen acht Uhr — saat sekiz sularında. Bir şeye karşı ilaç: ein Mittel gegen Kopfschmerzen.",
-  "_src": "a52511c6",
+  "usage_note_tr": "Çarpma: gegen die Wand — duvara. Yaklaşık zaman: gegen acht Uhr — saat sekiz sularında. Bir şeye karşı ilaç: ein Mittel gegen Kopfschmerzen — baş ağrısına karşı ilaç.",
+  "_src": "90291b86",
   "_src_reader": "3fdcda50"
  },
  "preposition-013": {
@@ -175,7 +175,7 @@
    }
   ],
   "usage_note_tr": "Genellikle artikelsiz: ohne Zucker, ohne Geld. ohne … zu + mastar (ohne zu fragen — sormadan) bir bağlaçtır.",
-  "_src": "9e549bd5",
+  "_src": "584c79ec",
   "_src_reader": "bb869b96"
  },
  "preposition-014": {
@@ -206,14 +206,14 @@
    }
   ],
   "usage_note_tr": "bis bald, bis morgen — görüşmek üzere, yarın görüşürüz. bis auf + Akkusativ — “hariç”: Alle bis auf einen waren da. Bağlaç olan bis (“…-ene kadar”) yan cümle başlatır.",
-  "_src": "3898fdc9",
-  "_src_reader": "90a7d2d1",
   "see_also_tr": [
    {
     "id": "conjunction-024",
     "at": 5
    }
-  ]
+  ],
+  "_src": "5abea8f6",
+  "_src_reader": "90a7d2d1"
  },
  "preposition-016": {
   "translation_tr": "bir şey boyunca",
@@ -245,8 +245,8 @@
    }
   ],
   "forms_note_tr": "Birleşik biçimler: am = an dem, ans = an das.",
-  "usage_note_tr": "Zaman (ne zaman?) — Dativ: am Montag, am Abend, am 3. Mai. Su, kenar, kapı yanında: am Meer, am Rand, an der Tür. Birçok fiil an edatını belirli bir hâlle ister: denken an + Akkusativ, teilnehmen an + Dativ. an cümlenin sonunda bir fiille birlikte duruyorsa (Ich rufe dich an), edat değil, anrufen fiilinin bir parçasıdır.",
-  "_src": "e3096db5",
+  "usage_note_tr": "Zaman (ne zaman?) — Dativ: am Montag, am Abend, am 3. Mai — pazartesi günü, akşamleyin, 3 Mayıs'ta. Su, kenar, kapı yanında: am Meer, am Rand, an der Tür — deniz kenarında, kenarda, kapıda. Birçok fiil an edatını belirli bir hâlle ister: denken an + Akkusativ — birini / bir şeyi düşünmek, teilnehmen an + Dativ — bir şeye katılmak. an cümlenin sonunda bir fiille birlikte duruyorsa (Ich rufe dich an — Seni ararım), edat değil, anrufen fiilinin bir parçasıdır.",
+  "_src": "3b32f62c",
   "_src_reader": "279a4b78"
  },
  "preposition-018": {
@@ -261,8 +261,8 @@
    }
   ],
   "forms_note_tr": "Birleşik biçim: aufs = auf das.",
-  "usage_note_tr": "Yerler ve etkinlikler: auf der Post, auf eine Party. Dil: auf Deutsch — Almanca. Birçok fiil auf + Akkusativ ister: warten auf, sich freuen auf. auf cümlenin sonunda bir fiille birlikte duruyorsa (Ich stehe um sieben auf), edat değil, aufstehen fiilinin bir parçasıdır.",
-  "_src": "4e5790cb",
+  "usage_note_tr": "Yerler ve etkinlikler: auf der Post — postanede, auf eine Party — bir partiye. Dil: auf Deutsch — Almanca. Birçok fiil auf + Akkusativ ister: warten auf — birini / bir şeyi beklemek, sich freuen auf — bir şeyi dört gözle beklemek. auf cümlenin sonunda bir fiille birlikte duruyorsa (Ich stehe um sieben auf — Yedide kalkarım), edat değil, aufstehen fiilinin bir parçasıdır.",
+  "_src": "13d1c262",
   "_src_reader": "c4864739"
  },
  "preposition-019": {
@@ -390,8 +390,8 @@
    }
   ],
   "usage_note_tr": "Bağlaç olan während (“…-ken; oysa”) yan cümle başlatır.",
-  "_src": "cdd56eab",
-  "_src_reader": "3afac1b8"
+  "_src": "03c47175",
+  "_src_reader": "291d63dd"
  },
  "preposition-027": {
   "translation_tr": "bir şey yüzünden, bir şeyden dolayı",
@@ -438,8 +438,8 @@
    }
   ],
   "usage_note_tr": "anstatt aynı anlama gelir ve aynı hâlleri alır. statt … zu + mastar (statt zu arbeiten — çalışacağına) bir bağlaçtır.",
-  "_src": "2e8e0479",
-  "_src_reader": "a4e00f8f"
+  "_src": "d695d3d7",
+  "_src_reader": "911b0cbc"
  },
  "preposition-030": {
   "translation_tr": "bir süre içinde (zaman için); bir şeyin içinde, bir şeyin sınırları içinde",
@@ -453,8 +453,8 @@
    }
   ],
   "usage_note_tr": "Yer: innerhalb der Stadt — şehir sınırları içinde.",
-  "_src": "4e500e6e",
-  "_src_reader": "98b40f4d"
+  "_src": "4fdc6747",
+  "_src_reader": "3621befe"
  },
  "preposition-031": {
   "translation_tr": "bir şeyin dışında, bir şeyin sınırları dışında; bir yerin dışında (şehir dışında)",
@@ -483,14 +483,14 @@
    }
   ],
   "usage_note_tr": "Artikelsiz isim genellikle çekim eki almaz: laut Gesetz. laut sıfatı — “yüksek sesli; yüksek sesle”.",
-  "_src": "dc9f87e0",
-  "_src_reader": "d562f202",
   "see_also_tr": [
    {
     "id": "adjective-019",
     "at": 2
    }
-  ]
+  ],
+  "_src": "2ed6b514",
+  "_src_reader": "d562f202"
  },
  "preposition-033": {
   "translation_tr": "bir şey sayesinde",
@@ -518,18 +518,18 @@
     "note_tr": "yalnızca hareket fiilleriyle kalıp ifadelerde"
    },
    {
-    "note_tr": "yalnızca außer Landes (eskimekte olan) ve außer Hauses (yaz.)"
+    "note_tr": "yalnızca außer Landes (esk.) ve außer Hauses (yaz.)"
    }
   ],
   "usage_note_tr": "Dışında: außer Betrieb — çalışmıyor, außer Atem — nefes nefese, außer Dienst — emekli. außer sich sein — çılgına dönmüş olmak (öfkeden, heyecandan), außer sich geraten (mir / mich) — kendini kaybetmek. Bağlaç olan außer (außer wenn, außer dass).",
-  "_src": "e001749f",
-  "_src_reader": "79faa785",
   "see_also_tr": [
    {
     "id": "conjunction-043",
     "at": 6
    }
-  ]
+  ],
+  "_src": "e001749f",
+  "_src_reader": "79faa785"
  },
  "preposition-035": {
   "translation_tr": "bir şey başına, her biri için; bir zaman biriminde (saatte, günde)",
@@ -558,8 +558,8 @@
    }
   ],
   "usage_note_tr": "Genellikle artikelsiz: per Post, per Bahn, per Telefon. Ticaret dili: per 1. Mai — 1 Mayıs itibarıyla, per Stück — tanesi (daha iyisi: pro Stück). mit jemandem per du sein — biriyle senli benli olmak.",
-  "_src": "1d5bb22d",
-  "_src_reader": "3f5ea6f1"
+  "_src": "8a41b15e",
+  "_src_reader": "bfbfaa94"
  },
  "preposition-037": {
   "translation_tr": "bir şey dâhil",
@@ -573,8 +573,8 @@
    }
   ],
   "usage_note_tr": "Tekil artikelsiz isim çekim eki almaz: einschließlich Porto. İsimden sonra da gelebilir. Zarf: bis einschließlich Freitag — cumaya kadar, cuma dâhil. Kısaltma: einschl.",
-  "_src": "c098b8f6",
-  "_src_reader": "0c670bc9"
+  "_src": "9244d0cb",
+  "_src_reader": "745228b8"
  },
  "preposition-038": {
   "translation_tr": "bir şey dâhil",
@@ -588,8 +588,8 @@
    }
   ],
   "usage_note_tr": "Özellikle ticaret dilinde. Tekil artikelsiz isim çekim eki almaz: inklusive Frühstück. İsimden sonra da gelebilir: Frühstück inklusive. Zarf: bis inklusive Montag. Kısaltma: inkl.",
-  "_src": "f023b0f5",
-  "_src_reader": "0c670bc9"
+  "_src": "faf66d96",
+  "_src_reader": "745228b8"
  },
  "preposition-039": {
   "translation_tr": "bir şey göz önüne alındığında, bir şeyi dikkate alarak; bir şeyi görünce, bir şey karşısında",
@@ -603,8 +603,8 @@
    }
   ],
   "usage_note_tr": "Yazı dilinde kullanılır.",
-  "_src": "d3f2895a",
-  "_src_reader": "13273336"
+  "_src": "b724412d",
+  "_src_reader": "782af17d"
  },
  "preposition-040": {
   "translation_tr": "bir şeye dayanarak, bir şeyden, bir şeyin yardımıyla",
@@ -618,8 +618,8 @@
    }
   ],
   "usage_note_tr": "Yalnızca bitişik yazılır.",
-  "_src": "d35fb875",
-  "_src_reader": "efdc241d"
+  "_src": "8031ee1c",
+  "_src_reader": "a63fa418"
  },
  "preposition-041": {
   "translation_tr": "birinin yerine, bir şeyin yerine",
@@ -633,8 +633,8 @@
    }
   ],
   "usage_note_tr": "Ayrı da yazılır: an Stelle (Duden sözlüğü anstelle yazımını önerir). Ama: an die Stelle von … treten — birinin yerini almak. Aynı anlamda — statt.",
-  "_src": "13fd1394",
-  "_src_reader": "364db1a1"
+  "_src": "8c1e250b",
+  "_src_reader": "470e1670"
  },
  "preposition-042": {
   "translation_tr": "bir şey yüzünden, bir şeyden dolayı; bir şeye dayanarak",
@@ -648,8 +648,8 @@
    }
   ],
   "usage_note_tr": "Ayrı da yazılır: auf Grund (Duden sözlüğü aufgrund yazımını önerir). aufgrund dessen — bu yüzden, bu sebeple. wegen kelimesinden daha resmî duyulur.",
-  "_src": "ebac3ba9",
-  "_src_reader": "cd596105"
+  "_src": "cb11e07c",
+  "_src_reader": "0c79e664"
  },
  "preposition-043": {
   "translation_tr": "bir şeyle ilgili olarak, bir şey hakkında",
@@ -663,8 +663,8 @@
    }
   ],
   "usage_note_tr": "Resmî dilde kullanılır: mektuplarda, belgelerde. Kısaltma: bez.",
-  "_src": "68bfbdf9",
-  "_src_reader": "acfa8933"
+  "_src": "c4e811a2",
+  "_src_reader": "fbae7380"
  },
  "preposition-044": {
   "translation_tr": "bir şeye göre, bir şeye uygun olarak",
@@ -680,8 +680,8 @@
     "note_tr": "nadir"
    }
   ],
-  "usage_note_tr": "Belgelerde ve yönetmeliklerde sık: gemäß § 5. gemäß sıfatı — “uygun” (eine dem Alter gemäße Aufgabe) — başka bir kelimedir. İsviçre'de gemäss yazılır.",
-  "_src": "b5612a0d",
+  "usage_note_tr": "Belgelerde ve yönetmeliklerde sık: gemäß § 5 — § 5 uyarınca. gemäß sıfatı — “uygun” (eine dem Alter gemäße Aufgabe — yaşa uygun bir görev) — başka bir kelimedir. İsviçre'de gemäss yazılır.",
+  "_src": "fbf418aa",
   "_src_reader": "6ad48807"
  },
  "preposition-045": {
@@ -708,8 +708,8 @@
    }
   ],
   "usage_note_tr": "Ayrı da yazılır: mit Hilfe (Duden sözlüğü mithilfe yazımını önerir).",
-  "_src": "4a4ade40",
-  "_src_reader": "d954da56"
+  "_src": "be5e59ed",
+  "_src_reader": "f1b8a047"
  },
  "preposition-047": {
   "translation_tr": "bir şeye rağmen, bir şeye aykırı olarak; bir şeye karşı",
@@ -732,8 +732,8 @@
    }
   ],
   "usage_note_tr": "Ünlemler: Um Himmels willen! Um Gottes willen! — Aman Allahım! Zamirlerle bitişik yazılır: um meinetwillen, um deinetwillen.",
-  "_src": "c2cf0c35",
-  "_src_reader": "f9ac89ee"
+  "_src": "47b80ca8",
+  "_src_reader": "f240e7ef"
  },
  "preposition-049": {
   "translation_tr": "bir şey düşülerek, eksi bir şey",
@@ -747,8 +747,8 @@
    }
   ],
   "usage_note_tr": "Özellikle ticaret dilinde. Tekil artikelsiz isim çekim eki almaz: abzüglich Rabatt. Karşıt anlamlısı: zuzüglich (artı).",
-  "_src": "89cb32e2",
-  "_src_reader": "4bf49d04"
+  "_src": "4dd7c025",
+  "_src_reader": "79f4b29d"
  },
  "preposition-050": {
   "translation_tr": "bir şeyin sonucu olarak, bir şey yüzünden",
@@ -762,8 +762,8 @@
    }
   ],
   "usage_note_tr": "Bitişik yazılır. Ayrı yazılan in Folge — “art arda”: dreimal in Folge.",
-  "_src": "a4045e4f",
-  "_src_reader": "d021d838"
+  "_src": "9985cdce",
+  "_src_reader": "026fad01"
  },
  "preposition-051": {
   "translation_tr": "bir şeyin ortasında, bir şeyin arasında",
@@ -777,8 +777,8 @@
    }
   ],
   "usage_note_tr": "Yazı dilinde kullanılır; konuşmada — mitten in: mitten im Garten.",
-  "_src": "39225a4e",
-  "_src_reader": "8156e884"
+  "_src": "c60a9f1b",
+  "_src_reader": "2e2ea897"
  },
  "preposition-052": {
   "translation_tr": "bir şeyle birlikte",
@@ -837,8 +837,8 @@
    }
   ],
   "usage_note_tr": "Ayrı da yazılır: zu Gunsten (Duden sözlüğü zugunsten yazımını önerir).",
-  "_src": "1ddb7d1c",
-  "_src_reader": "a4ebcbfd"
+  "_src": "45eec25f",
+  "_src_reader": "52da32d0"
  },
  "preposition-056": {
   "translation_tr": "birinin / bir şeyin hatırına, birinin gönlü için",
@@ -879,8 +879,8 @@
    }
   ],
   "usage_note_tr": "Özellikle ticaret dilinde. Tekil artikelsiz isim çekim eki almaz: zuzüglich Porto. Karşıt anlamlısı: abzüglich (eksi). Kısaltma: zzgl.",
-  "_src": "fdc8410b",
-  "_src_reader": "9fe3e2fd"
+  "_src": "657e1618",
+  "_src_reader": "fb7b70a2"
  },
  "preposition-059": {
   "translation_tr": "bir şeyle birlikte, biriyle",
@@ -894,8 +894,8 @@
    }
   ],
   "usage_note_tr": "Tekil artikelsiz isim çekim eki almaz: samt Zubehör. samt und sonders — istisnasız hepsi. Vurgulu biçimi — mitsamt. Karıştırılmamalı: der Samt — kadife (isim).",
-  "_src": "086cbf88",
-  "_src_reader": "7bc2e376"
+  "_src": "4d4609ed",
+  "_src_reader": "e9445c31"
  },
  "preposition-060": {
   "translation_tr": "bir şeye doğru, bir yöne doğru",
@@ -905,8 +905,8 @@
     "note_tr": "bir şeye doğru; genellikle artikelsiz"
    }
   ],
-  "usage_note_tr": "Eskimekte olan kelime (kitaplarda, masallarda, bazen şaka yollu); genellikle yönlerle ve Himmel ile: gen Himmel — göğe doğru. Bugün genellikle nach ya da zu: nach Süden, zum Himmel.",
-  "_src": "c3e3526a",
+  "usage_note_tr": "Giderek eskiyen bir kelime (kitaplarda, masallarda, bazen şaka yollu); genellikle yönlerle ve Himmel ile: gen Himmel — göğe doğru. Bugün genellikle nach ya da zu: nach Süden, zum Himmel.",
+  "_src": "4690760c",
   "_src_reader": "b375ef0c"
  },
  "preposition-061": {
@@ -924,14 +924,14 @@
    }
   ],
   "usage_note_tr": "entgegen zarfı ve ön eki — “karşılamaya, karşı yönde” (jemandem entgegenkommen) — başka bir kelimedir.",
-  "_src": "5283e6ed",
-  "_src_reader": "530a506c",
   "see_also_tr": [
    {
     "id": "adverb-454",
     "at": 1
    }
-  ]
+  ],
+  "_src": "fad1f1a8",
+  "_src_reader": "8ef112b9"
  },
  "preposition-062": {
   "translation_tr": "bir şeye uygun olarak, bir şeye göre",
@@ -948,14 +948,14 @@
    }
   ],
   "usage_note_tr": "entsprechend sıfatı ve zarfı — “uygun; buna göre” (eine entsprechende Antwort) — başka bir kelimedir.",
-  "_src": "5f54aade",
-  "_src_reader": "a2c384e9",
   "see_also_tr": [
    {
     "id": "adjective-adverb-391",
     "at": 1
    }
-  ]
+  ],
+  "_src": "5f54aade",
+  "_src_reader": "a2c384e9"
  },
  "preposition-063": {
   "translation_tr": "bir şey için, bir şey adına; bir şey yüzünden",
@@ -966,14 +966,14 @@
    }
   ],
   "usage_note_tr": "Yalnızca kelimenin arkasında durur (yaz.). halb sıfatı (ein halber Liter) başka bir kelimedir.",
-  "_src": "a35f9355",
-  "_src_reader": "286e7bb2",
   "see_also_tr": [
    {
     "id": "adjective-adverb-120",
     "at": 1
    }
-  ]
+  ],
+  "_src": "3c73c364",
+  "_src_reader": "75e4fb35"
  },
  "preposition-064": {
   "translation_tr": "bir şeye rağmen, bir şeye karşı gelerek",
@@ -984,14 +984,14 @@
    }
   ],
   "usage_note_tr": "Yalnızca kelimenin arkasında durur (yaz.). zuwider sıfatı — “itici, tiksindirici” (jemandem zuwider sein) — başka bir kelimedir.",
-  "_src": "0aaa920b",
-  "_src_reader": "12bce8bb",
   "see_also_tr": [
    {
     "id": "adjective-1492",
     "at": 1
    }
-  ]
+  ],
+  "_src": "4dbcb104",
+  "_src_reader": "364c51ca"
  },
  "preposition-065": {
   "translation_tr": "bir şeyle ilgili olarak, bir şeye dair",
@@ -1008,14 +1008,14 @@
    }
   ],
   "usage_note_tr": "betreffend ortacı ve sıfatı — “ilgili, söz konusu” (die betreffende Person) — başka bir kelimedir.",
-  "_src": "dec8e327",
-  "_src_reader": "e817b84c",
   "see_also_tr": [
    {
     "id": "adjective-1045",
     "at": 1
    }
-  ]
+  ],
+  "_src": "dec8e327",
+  "_src_reader": "e817b84c"
  },
  "preposition-066": {
   "translation_tr": "bir şeye rağmen, birine inat",
@@ -1026,7 +1026,7 @@
    }
   ],
   "usage_note_tr": "İki kelimelik ifade (Duden sözlüğünde: jemandem, einer Sache zum Trotz — trotz, entgegen). Trotz ismi — “inat” (aus Trotz) — başka bir kelimedir.",
-  "_src": "c2413f07",
-  "_src_reader": "9790a10c"
+  "_src": "e2917a16",
+  "_src_reader": "19bfb103"
  }
 }

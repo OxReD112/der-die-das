@@ -44,7 +44,7 @@
    "Rzadziej: in Hinblick auf. Ze zdaniem podrzędnym: im Hinblick darauf, dass … — biorąc pod uwagę to, że …",
    "Wyrażenie książkowe; w mowie potocznej częściej wegen, was … angeht."
   ],
-  "_src": "3a3cecda",
+  "_src": "d7124e85",
   "_src_reader": "3c28caad"
  },
  "expression-005": {
@@ -104,7 +104,7 @@
    "Was gibt's? — Co się stało? O co chodzi? Was gibt es heute zum Essen? — Co mamy dziś do jedzenia?",
    "Das gibt's doch nicht! — Niemożliwe!"
   ],
-  "_src": "2dfc378a",
+  "_src": "1a468c89",
   "_src_reader": "e69fbea9"
  },
  "expression-010": {
@@ -169,7 +169,7 @@
    "Dokąd: ins Freie — na dwór, na zewnątrz: Die Kinder liefen ins Freie.",
    "Nie mylić: im freien Fall — w swobodnym spadku (freien — przymiotnik frei, małą literą); freien (przestarz.) — starać się o rękę."
   ],
-  "_src": "fe6fa70b",
+  "_src": "24ffd4a4",
   "_src_reader": "66b79391"
  },
  "expression-016": {
@@ -307,10 +307,10 @@
   "translation_pl": "jeden po drugim, po kolei",
   "example_pl": "Goście żegnali się jeden po drugim.",
   "notes_pl": [
-   "Formy: eine nach der anderen, eins nach dem anderen; także einer nach dem andern (książk., pot.).",
+   "Formy: eine nach der anderen, eins nach dem anderen; także einer nach dem andern (w języku książkowym i potocznym).",
    "Z rzeczownikiem: ein Glas nach dem anderen — szklanka za szklanką."
   ],
-  "_src": "bcc57263",
+  "_src": "dae89190",
   "_src_reader": "4d589eab"
  },
  "expression-032": {
@@ -326,7 +326,7 @@
     "note_pl": "bać się kogoś, czegoś: Sie hat Angst vor Spinnen."
    }
   ],
-  "_src": "7ad62a3c",
+  "_src": "4e5407b0",
   "_src_reader": "2831b222"
  },
  "expression-033": {
@@ -346,7 +346,7 @@
    "Zaimek zwrotny w Dativie: Ich lasse mir Zeit. Lassen Sie sich Zeit!",
    "Nie mylić: jemandem Zeit lassen — dać komuś czas: Lass mir ein wenig mehr Zeit."
   ],
-  "_src": "2c877f02",
+  "_src": "f385dd73",
   "_src_reader": "f0df20d8"
  },
  "expression-035": {
@@ -391,7 +391,7 @@
    "Pisownia sprzed reformy z 1996 r.: in acht nehmen (tak u Grimmów).",
    "Por. Acht geben (achtgeben) — zwracać uwagę, uważać."
   ],
-  "_src": "e9cdad66",
+  "_src": "e15bde1f",
   "_src_reader": "64d516d0"
  },
  "expression-037": {
@@ -402,7 +402,7 @@
    "Z nicht: Er wusste sich in seiner Not nicht zu helfen. — W potrzebie nie wiedział, co robić.",
    "Nie mylić: jemandem nicht zu helfen wissen — nie wiedzieć, jak komuś pomóc."
   ],
-  "_src": "5c8345ab",
+  "_src": "3ce0b32e",
   "_src_reader": "008f5cc8"
  },
  "expression-038": {
@@ -413,7 +413,7 @@
    "Geben Sie sich keine Mühe! — Proszę się nie fatygować!",
    "Por.: sich (Dativ) die Mühe machen, etwas zu tun — zadać sobie trud, żeby coś zrobić."
   ],
-  "_src": "16646909",
+  "_src": "d775a52d",
   "_src_reader": "88df6168"
  },
  "expression-039": {
@@ -424,7 +424,7 @@
    "Czym — mit + Dativ.",
    "jemandem die Zeit vertreiben — zabawiać kogoś, umilać komuś czas."
   ],
-  "_src": "e6fde67a",
+  "_src": "6fa30678",
   "_src_reader": "518d9741"
  },
  "expression-040": {
@@ -434,7 +434,7 @@
    "Zaimek w Dativie: Ich muss mir mal die Beine vertreten.",
    "Także: sich (Dativ) die Füße vertreten."
   ],
-  "_src": "8a118b42",
+  "_src": "4dacf3e6",
   "_src_reader": "8b51d3fe"
  },
  "expression-041": {
@@ -442,10 +442,10 @@
   "example_pl": "U babci zawsze mogliśmy się najeść do syta.",
   "notes_pl": [
    "Czym — an + Dativ: sich an Kirschen satt essen.",
-   "O zwierzętach, o ludziach — ordynarnie: sich satt fressen (Du hast dich satt gefressen).",
+   "O zwierzętach — sich satt fressen; w stosunku do ludzi brzmi to ordynarnie: Du hast dich satt gefressen. — Nażarłeś się.",
    "Por.: satt sein — być sytym; etwas satt haben — mieć (czegoś) po dziurki w nosie."
   ],
-  "_src": "62fb1dd2",
+  "_src": "03600399",
   "_src_reader": "621426dd"
  },
  "expression-042": {
@@ -465,7 +465,7 @@
    "Zaimek w Dativie. Także: sich den Weg bahnen. Przez co — durch + Akkusativ: sich einen Weg durch das Gestrüpp bahnen.",
    "Nie mylić: jemandem den Weg bahnen — utorować komuś drogę."
   ],
-  "_src": "470a7ee8",
+  "_src": "7058c4aa",
   "_src_reader": "5fffe752"
  },
  "expression-044": {
@@ -475,7 +475,7 @@
    "Zaimek w Dativie: Ich fasste mir ein Herz.",
    "Por.: sich fassen — wziąć się w garść."
   ],
-  "_src": "c3f8918c",
+  "_src": "e25a2a8b",
   "_src_reader": "ad9425c2"
  },
  "expression-045": {
@@ -485,7 +485,7 @@
    "Zaimek w Dativie: Gib dir einen Ruck! — Zbierz się w sobie!",
    "Między einen a Ruck może stać przymiotnik: sich einen kleinen Ruck geben."
   ],
-  "_src": "7cb5968f",
+  "_src": "f12cc77c",
   "_src_reader": "2a967135"
  },
  "expression-046": {
@@ -495,7 +495,7 @@
    "Zaimek w Dativie: Ich schlug mir an die Stirn. Także gegen / vor die Stirn; sich mit der Hand an die Stirn schlagen.",
    "Gest nagłego olśnienia lub irytacji („ach tak!”, „jak mogłem zapomnieć!”). Nie mylić: sich (Dativ) an die Stirn tippen — popukać się w czoło („zwariowałeś”)."
   ],
-  "_src": "f55afed7",
+  "_src": "6791f57d",
   "_src_reader": "251fff5e"
  },
  "expression-047": {
@@ -523,10 +523,10 @@
   "translation_pl": "zastanawiać się; martwić się (o kogoś, coś)",
   "example_pl": "Zastanawiam się nad przyszłością.",
   "notes_pl": [
-   "Zaimek w Dativie. O czym — über + Akkusativ: Mach dir keine Gedanken! — Nie martw się! Nie przejmuj się!",
+   "Zaimek w Dativie. O czym — über + Akkusativ: Sie macht sich Gedanken über die Zukunft. — Zastanawia się nad przyszłością. Mach dir keine Gedanken! — Nie martw się! Nie przejmuj się!",
    "sich (Dativ) Sorgen machen — martwić się (osobne wyrażenie)."
   ],
-  "_src": "fc7ccc81",
+  "_src": "60235952",
   "_src_reader": "f0932447"
  },
  "expression-050": {
@@ -542,8 +542,8 @@
     "note_pl": "naśmiewać się z kogoś, czegoś: Mach dich nicht über mich lustig!"
    }
   ],
-  "_src": "58906822",
-  "_src_reader": "cca5b8a1"
+  "_src": "73694e4b",
+  "_src_reader": "f4a6bb9f"
  },
  "expression-051": {
   "translation_pl": "mieć nadzieję (na coś), robić sobie nadzieje",
@@ -552,7 +552,7 @@
    "Zaimek w Dativie. Na co — auf + Akkusativ: Sie macht sich Hoffnungen auf die Stelle.",
    "Nie mylić: jemandem Hoffnungen machen — robić komuś nadzieję: Er hat mir Hoffnungen gemacht."
   ],
-  "_src": "a139cba3",
+  "_src": "9734eee9",
   "_src_reader": "1e67f7b6"
  },
  "expression-052": {
@@ -562,7 +562,7 @@
    "Zaimek w Dativie. Bez sich: seinem Ärger / seiner Wut Luft machen — dać upust swojemu gniewowi.",
    "Uwolnić się: Endlich machte er sich Luft und sprang heraus. — W końcu się uwolnił i wyskoczył na zewnątrz."
   ],
-  "_src": "7ff8519f",
+  "_src": "bf98aea2",
   "_src_reader": "1987dcf7"
  },
  "expression-053": {
@@ -599,7 +599,7 @@
    "Zaimek w Dativie. Mach dir keine Mühe! — Nie fatyguj się! sich viel Mühe machen — bardzo się natrudzić.",
    "Por.: sich (Dativ) Mühe geben — starać się (osobne wyrażenie)."
   ],
-  "_src": "b7121617",
+  "_src": "3f7b682d",
   "_src_reader": "75184b1c"
  },
  "expression-057": {
@@ -615,7 +615,7 @@
   "translation_pl": "martwić się, niepokoić się (o kogoś, coś)",
   "example_pl": "Martwię się o brata.",
   "notes_pl": [
-   "Zaimek w Dativie. O kogo, o co — um + Akkusativ: Mach dir keine Sorgen! — Nie martw się!",
+   "Zaimek w Dativie. O kogo, o co — um + Akkusativ: Ich mache mir Sorgen um dich. — Martwię się o ciebie. Mach dir keine Sorgen! — Nie martw się!",
    "Nie mylić: jemandem Sorgen machen — niepokoić, martwić kogoś: Das macht mir Sorgen. — To mnie niepokoi."
   ],
   "complements": [
@@ -623,7 +623,7 @@
     "note_pl": "martwić się o kogoś, coś: Mach dir keine Sorgen um mich!"
    }
   ],
-  "_src": "1b686856",
+  "_src": "9185e62b",
   "_src_reader": "fb4a8889"
  },
  "expression-059": {
@@ -639,7 +639,7 @@
     "note_pl": "wiedzieć o czymś, być poinformowanym o czymś: Weißt du über den Termin Bescheid?"
    }
   ],
-  "_src": "26b9b420",
+  "_src": "5faf9b38",
   "_src_reader": "975af2bf"
  },
  "expression-060": {
@@ -650,7 +650,7 @@
    "Komu — Dativ: Es geht ihm nur ums Geld. — Liczą się dla niego tylko pieniądze.",
    "Nie mylić: Es geht um acht los. — Zaczyna się o ósmej; Wie geht es dir? — Jak się masz?"
   ],
-  "_src": "8199045a",
+  "_src": "07d347bb",
   "_src_reader": "56a218fc"
  },
  "expression-061": {
@@ -749,7 +749,7 @@
    "Pot. Także: dicht dran sein. Blisko czego — an + Dativ: Wir sind ganz nah an der Lösung dran. — Jesteśmy bardzo blisko rozwiązania.",
    "Nie mylić: dran sein — (czyjaś) kolej."
   ],
-  "_src": "0ec56dba",
+  "_src": "824aa85f",
   "_src_reader": "0fef780c"
  },
  "expression-071": {
@@ -772,7 +772,7 @@
    "nicht wissen, wie man mit jemandem dran ist — nie wiedzieć, czego się po kimś spodziewać.",
    "Nie mylić: gut drauf sein — być w dobrym nastroju."
   ],
-  "_src": "4742258b",
+  "_src": "c93743dd",
   "_src_reader": "7aae3ea2"
  },
  "expression-073": {
@@ -791,7 +791,7 @@
    "Także: die Entscheidung treffen, keine Entscheidung treffen, Entscheidungen treffen; książk. eine Entscheidung fällen. O czym — über + Akkusativ.",
    "Nie mylić: Die Entscheidung traf ihn hart. — Decyzja mocno go dotknęła (treffen „dotknąć”)."
   ],
-  "_src": "24a76574",
+  "_src": "04d1877b",
   "_src_reader": "ab79a3f8"
  },
  "expression-075": {
@@ -811,7 +811,7 @@
    "Przeciwko czemu — gegen + Akkusativ: Maßnahmen gegen den Lärm treffen. Także: eine Maßnahme treffen; Maßnahmen ergreifen.",
    "Nie mylić: Die Maßnahmen treffen vor allem Familien. — Działania dotykają przede wszystkim rodziny (treffen „dotknąć”)."
   ],
-  "_src": "198783c9",
+  "_src": "36c33aee",
   "_src_reader": "8c278d98"
  },
  "expression-077": {
@@ -887,7 +887,7 @@
   "notes_pl": [
    "Ironicznie, o kolejnej przykrości. Komu — Dativ: Das hat ihm gerade noch gefehlt. Nie mylić: Das fehlte noch! — Jeszcze czego!"
   ],
-  "_src": "978201ac",
+  "_src": "a941ae5f",
   "_src_reader": "634e55b6"
  },
  "expression-085": {
@@ -968,7 +968,7 @@
   "notes_pl": [
    "Książk.; Genitiv: guter Dinge. Także bez sein: Er zog guter Dinge weiter. — Wesoło ruszył dalej."
   ],
-  "_src": "06caa150",
+  "_src": "52fe5e49",
   "_src_reader": "7b4d689f"
  },
  "expression-094": {
@@ -1031,7 +1031,7 @@
   "notes_pl": [
    "Kogo — Akkusativ: jemanden ums Leben bringen. Strona bierna: ums Leben gebracht werden. sich ums Leben bringen — odebrać sobie życie."
   ],
-  "_src": "e145a3f2",
+  "_src": "ea5c7afd",
   "_src_reader": "f989258b"
  },
  "expression-101": {
@@ -1056,10 +1056,10 @@
   "translation_pl": "mieć się na baczności; strzec się (kogoś, czegoś — vor + Dativ)",
   "example_pl": "Strzeż się tego człowieka!",
   "notes_pl": [
-   "Także z zaimkiem dzierżawczym: auf seiner Hut sein. die Hut (książk.) — ochrona; nie mylić z der Hut — kapelusz: auf dem Hut — na kapeluszu."
+   "Także z zaimkiem dzierżawczym: auf seiner Hut sein. die Hut (podn.) — ochrona; nie mylić z der Hut — kapelusz: auf dem Hut — na kapeluszu."
   ],
-  "_src": "a53adac2",
-  "_src_reader": "8c44093b"
+  "_src": "9bde93e6",
+  "_src_reader": "d2aa9ae7"
  },
  "expression-104": {
   "translation_pl": "wykończyć, zniszczyć (kogoś); skończyć (z czymś)",
@@ -1067,7 +1067,7 @@
   "notes_pl": [
    "Pot., żart.; komu — Dativ: jemandem den Garaus machen."
   ],
-  "_src": "d766c130",
+  "_src": "9cd67faf",
   "_src_reader": "b28fa553"
  },
  "expression-105": {
@@ -1114,7 +1114,7 @@
   "notes_pl": [
    "Pot.; za kim, za czym — Dativ: hinter jemandem her sein. Nie mylić: hinter jemandem herlaufen — biec za kimś (dosłownie); es ist lange her — to było dawno."
   ],
-  "_src": "7d61c2fe",
+  "_src": "86ed5fa5",
   "_src_reader": "0c83611c"
  },
  "expression-110": {
@@ -1123,7 +1123,7 @@
   "notes_pl": [
    "Komu — w Dativie: mir ist …, ihm war … Na co ma się ochotę — nach + Dativ: Mir ist nicht nach Feiern zumute. Pisze się też: zu Mute. Czasownik zumuten („wymagać zbyt wiele”) — inne słowo."
   ],
-  "_src": "2fbc59f5",
+  "_src": "16d733bf",
   "_src_reader": "7f930dc1"
  },
  "expression-111": {
@@ -1141,7 +1141,7 @@
   "notes_pl": [
    "Komu — Dativ: Wie geht es Ihnen? Wie geht es deinem Bruder? Pot.: Wie geht’s? Odpowiedź: Danke, gut. / Es geht. — Tak sobie. Wie geht es weiter? — co dalej? (nie o samopoczuciu). Odpowiedź „dobrze / źle” — es geht jemandem gut / schlecht."
   ],
-  "_src": "cba4c5e0",
+  "_src": "e037b98d",
   "_src_reader": "09f7ced4"
  },
  "expression-113": {
@@ -1150,7 +1150,7 @@
   "notes_pl": [
    "Komu — Dativ: Mir geht es gut. Ihm geht’s besser. Dawniej: es ging ihm wohl — dobrze mu się żyło. Pytanie — wie geht es (dir)? Nie mylić: Es geht gut aus — dobrze się kończy (ausgehen); Es geht um … — chodzi o …"
   ],
-  "_src": "70005323",
+  "_src": "38686cde",
   "_src_reader": "ce396dc9"
  },
  "expression-114": {
@@ -1159,7 +1159,7 @@
   "notes_pl": [
    "Książk., praw. Na kogo — über + Akkusativ: das Urteil über jemanden sprechen. Strona bierna: Das Urteil wurde gesprochen. Podobnie: ein Urteil fällen."
   ],
-  "_src": "e7b52d49",
+  "_src": "f5fe9a6a",
   "_src_reader": "11341fee"
  },
  "expression-115": {
@@ -1186,7 +1186,7 @@
   "notes_pl": [
    "Komu — w Dativie; na co — auf + Akkusativ. jemandem falsche Hoffnungen machen — robić komuś złudne nadzieje. Nie mylić: sich (Dativ) Hoffnungen machen — mieć nadzieję."
   ],
-  "_src": "a4ebe462",
+  "_src": "f246cafe",
   "_src_reader": "9de78d13"
  },
  "expression-118": {
@@ -1195,7 +1195,7 @@
   "notes_pl": [
    "Z czym — mit + Dativ. Zgodnie z normą — wielką literą: Ernst machen (Ernst — rzeczownik); w tekstach często także ernst machen. Traktować poważnie — ernst nehmen. Nie mylić: ein ernstes Gesicht machen — zrobić poważną minę."
   ],
-  "_src": "70f9aef9",
+  "_src": "1b1aba4e",
   "_src_reader": "fbbd566b"
  },
  "expression-119": {
@@ -1223,7 +1223,7 @@
    "Komu — Dativ: jemandem etwas übel nehmen. Pisze się też łącznie: übelnehmen, übelgenommen.",
    "Nie mylić: mir ist übel — jest mi niedobrze."
   ],
-  "_src": "5e4b7969",
+  "_src": "67cafe0a",
   "_src_reader": "17d03cc6"
  },
  "expression-122": {
@@ -1246,7 +1246,7 @@
     "note_pl": "zwrócić czyjąś uwagę na coś: Er machte mich auf den Fehler aufmerksam."
    }
   ],
-  "_src": "8c5454eb",
+  "_src": "4ffb4bad",
   "_src_reader": "ab23fa91"
  },
  "expression-124": {
@@ -1274,27 +1274,27 @@
   "notes_pl": [
    "Pot. Częściej z ganz, völlig: ganz aus dem Häuschen sein. Z czego — vor + Dativ: vor Freude aus dem Häuschen sein. aus dem Häuschen geraten — wpaść w zachwyt, rozemocjonować się; jemanden aus dem Häuschen bringen — wprawić kogoś w zachwyt. Dosłownie „z domku”: Er trat aus dem Häuschen — to nie jest wyrażenie."
   ],
-  "_src": "e188e8d9",
+  "_src": "21b35ec0",
   "_src_reader": "34b7a356"
  },
  "expression-127": {
   "translation_pl": "przypadkiem spotkać (kogoś), wpaść (na kogoś)",
   "example_pl": "Wczoraj przypadkiem wpadłem na niego w supermarkecie.",
   "notes_pl": [
-   "Kogo — Dativ: jemandem über den Weg laufen. Dosłownie: Die Katze lief über den Weg — kot przebiegł przez drogę.",
+   "jemandem — Dativ: jemandem über den Weg laufen. Dosłownie: Die Katze lief über den Weg — kot przebiegł przez drogę.",
    "Nie mylić: jemandem nicht über den Weg trauen — nie ufać komuś za grosz."
   ],
-  "_src": "f71a76fb",
+  "_src": "c38ccdfe",
   "_src_reader": "5caabe38"
  },
  "expression-128": {
   "translation_pl": "nie ufać (komuś) za grosz",
   "example_pl": "Nowemu sąsiadowi nie ufam za grosz.",
   "notes_pl": [
-   "Komu — Dativ; prawie zawsze z przeczeniem: nicht, kaum (pot. keinen Meter).",
+   "jemandem — Dativ; prawie zawsze z przeczeniem: nicht, kaum (pot. keinen Meter).",
    "Nie mylić: jemandem über den Weg laufen — przypadkiem spotkać."
   ],
-  "_src": "3ee5c018",
+  "_src": "cdd07e43",
   "_src_reader": "0548e6ce"
  },
  "expression-129": {
@@ -1304,7 +1304,7 @@
    "Komu — Dativ. Perfekt z sein: ist mir ans Herz gewachsen. Także an das Herz.",
    "Nie mylić: jemandem etwas ans Herz legen — gorąco coś komuś polecać."
   ],
-  "_src": "865b4b53",
+  "_src": "621db17a",
   "_src_reader": "105abe03"
  },
  "expression-130": {
@@ -1314,7 +1314,7 @@
    "Komu — Dativ. Perfekt z sein: Die Probleme sind ihr über den Kopf gewachsen.",
    "Dosłownie: Der Sohn ist dem Vater über den Kopf gewachsen — syn przerósł ojca."
   ],
-  "_src": "a5853d6e",
+  "_src": "82aecb15",
   "_src_reader": "fd8ad9a9"
  },
  "expression-131": {
@@ -1324,7 +1324,7 @@
    "Kogo — Akkusativ. Perfekt: hat … im Stich gelassen.",
    "O pamięci, sprzęcie: Mein Gedächtnis ließ mich im Stich. — Pamięć mnie zawiodła."
   ],
-  "_src": "8833943d",
+  "_src": "ccd347b8",
   "_src_reader": "cecf1b88"
  },
  "expression-132": {
@@ -1342,7 +1342,7 @@
   "notes_pl": [
    "Zaimek w Dativie: ich lasse mir nichts anmerken. Czego nie okazać — Akkusativ: Er ließ sich seine Angst nicht anmerken. ohne sich etwas anmerken zu lassen — nie dając nic po sobie poznać. Bez przeczenia: sich etwas anmerken lassen — zdradzić się (to nie jest wyrażenie)."
   ],
-  "_src": "6d5c3967",
+  "_src": "8610f52f",
   "_src_reader": "282f92ba"
  },
  "expression-134": {
@@ -1351,7 +1351,7 @@
   "notes_pl": [
    "Co — Akkusativ lub dass …: Er ließ seine Unzufriedenheit durchblicken. Nie mylić: durchblicken (pot.) — orientować się, rozumieć: Ich blicke da nicht durch."
   ],
-  "_src": "c1bfe909",
+  "_src": "a7415f60",
   "_src_reader": "8ca6846b"
  },
  "expression-135": {
@@ -1370,7 +1370,7 @@
   "notes_pl": [
    "Zaimek w Dativie: ich lasse mir … nicht entgehen. Co — Akkusativ: Sie ließ sich die Gelegenheit nicht entgehen. Bez przeczenia — przepuścić: Da hast du dir etwas entgehen lassen! — Dużo straciłeś!"
   ],
-  "_src": "31fa222b",
+  "_src": "350938b7",
   "_src_reader": "b588c351"
  },
  "expression-137": {
@@ -1379,7 +1379,7 @@
   "notes_pl": [
    "Zaimek w Dativie: ich lasse mir das durch den Kopf gehen. Bez lassen: etwas geht jemandem durch den Kopf — (myśl) przychodzi komuś do głowy, chodzi komuś po głowie (inne wyrażenie)."
   ],
-  "_src": "dd87e276",
+  "_src": "a7aaa2bd",
   "_src_reader": "a39fa8b0"
  },
  "expression-138": {
@@ -1397,7 +1397,7 @@
   "notes_pl": [
    "Zaimek w Dativie: ich lasse mir etwas einfallen. Lass dir was einfallen! — Wymyśl coś! Bez lassen: etwas fällt jemandem ein — (coś) przychodzi komuś do głowy."
   ],
-  "_src": "55e9c966",
+  "_src": "389affeb",
   "_src_reader": "92c4c257"
  },
  "expression-140": {
@@ -1406,7 +1406,7 @@
   "notes_pl": [
    "Zaimek w Dativie: ich lasse mir das nicht zweimal sagen. Tak samo: sich nicht zweimal bitten lassen — nie dać się dwa razy prosić (zaimek w Akkusativie: ich lasse mich nicht zweimal bitten)."
   ],
-  "_src": "fa12fb0f",
+  "_src": "111d5409",
   "_src_reader": "6de2b466"
  },
  "expression-141": {
@@ -1416,7 +1416,7 @@
    "Zaimek w Dativie: ich lasse mir den Kuchen schmecken. Życzenie: Lass es dir schmecken! / Lasst es euch schmecken! / Lassen Sie es sich schmecken! — Smacznego!",
    "Często z gut: Lass es dir gut schmecken! Przestarzała pisownia łączna — gutschmecken, wohlschmecken (Grimm)."
   ],
-  "_src": "8f866383",
+  "_src": "90748130",
   "_src_reader": "7e6c9276"
  },
  "expression-142": {
@@ -1425,7 +1425,7 @@
   "notes_pl": [
    "Komu — Dativ: Er hat mir einen Bären aufgebunden. Także: sich keinen Bären aufbinden lassen — nie dać się nabrać: Ich lasse mir doch keinen Bären aufbinden!"
   ],
-  "_src": "eabc9d9a",
+  "_src": "0cf905ff",
   "_src_reader": "a25ad8cd"
  },
  "expression-143": {
@@ -1552,7 +1552,7 @@
   "notes_pl": [
    "+ Akkusativ: in Bezug auf das Thema. Także: in Bezug darauf."
   ],
-  "_src": "49657e55",
+  "_src": "85bcbafc",
   "_src_reader": "9ea25bfa"
  },
  "expression-157": {
@@ -1597,7 +1597,7 @@
   "notes_pl": [
    "Komu — Dativ: Es wäre mir nie in den Sinn gekommen. — Nigdy by mi to nie przyszło do głowy."
   ],
-  "_src": "58cfc60b",
+  "_src": "05ddeeac",
   "_src_reader": "ead433db"
  },
  "expression-162": {
@@ -1631,9 +1631,9 @@
   "translation_pl": "(gehen) zginąć, przepaść; (richten) doprowadzić do zguby, zrujnować",
   "example_pl": "Bez wody rośliny szybko giną.",
   "notes_pl": [
-   "Także zu Grunde. zugrunde gehen — zginąć; jemanden / etwas zugrunde richten — doprowadzić do zguby. zugrunde liegen — leżeć u podstaw."
+   "Także zu Grunde. Nie mylić: zugrunde liegen — leżeć u podstaw."
   ],
-  "_src": "06aeea09",
+  "_src": "0a30f20d",
   "_src_reader": "45752f15"
  },
  "expression-166": {
@@ -1642,7 +1642,7 @@
   "notes_pl": [
    "Czemu — Dativ: Dem Plan liegt eine Idee zugrunde. Także die zugrunde liegenden Daten — dane wyjściowe. Nie mylić: zugrunde gehen / richten — zginąć / doprowadzić do zguby."
   ],
-  "_src": "ee85ba51",
+  "_src": "5d788cc4",
   "_src_reader": "7875aa36"
  },
  "expression-167": {
@@ -1651,7 +1651,7 @@
   "notes_pl": [
    "Pot.; auf + Akkusativ: Ich stehe auf Jazz. Sie steht auf ihn. Da steh ich total drauf. Nie mylić: auf dem Stuhl stehen — stać na krześle (Dativ); Auf dem Schild steht … — na tabliczce jest napisane."
   ],
-  "_src": "1dd4b453",
+  "_src": "71124c15",
   "_src_reader": "25e0c392"
  },
  "expression-168": {
@@ -1669,7 +1669,7 @@
   "notes_pl": [
    "Komu — Dativ: Er ist mir in die Quere gekommen."
   ],
-  "_src": "2c7a9e23",
+  "_src": "82fd117a",
   "_src_reader": "d1defb87"
  },
  "expression-170": {
@@ -1714,8 +1714,8 @@
   "notes_pl": [
    "etwas unter Dach und Fach bringen — doprowadzić do końca; unter Dach und Fach sein — być załatwionym; (dosł.) pod dachem."
   ],
-  "_src": "86aae962",
-  "_src_reader": "46ac52a8"
+  "_src": "871f9333",
+  "_src_reader": "4ffef6b9"
  },
  "expression-175": {
   "translation_pl": "zrealizować, wprowadzić w życie",
@@ -1846,7 +1846,7 @@
   "notes_pl": [
    "Czego — von + Dativ: Ich habe die Nase voll von dir."
   ],
-  "_src": "4d02f67e",
+  "_src": "f73af1db",
   "_src_reader": "c6624cd5"
  },
  "expression-190": {
@@ -1876,7 +1876,7 @@
   "notes_pl": [
    "Z kimś / czymś — mit + Dativ: mit der Vergangenheit reinen Tisch machen."
   ],
-  "_src": "0d8aabff",
+  "_src": "481cf318",
   "_src_reader": "26022445"
  },
  "expression-194": {
@@ -1939,7 +1939,7 @@
   "notes_pl": [
    "Po czyjej stronie — für + Akkusativ, przeciw komu — gegen."
   ],
-  "_src": "b1c39947",
+  "_src": "971460d4",
   "_src_reader": "749dd63f"
  },
  "expression-202": {
@@ -1952,13 +1952,13 @@
   "_src_reader": "257efc1e"
  },
  "expression-203": {
-  "translation_pl": "(książk.) wyrzec się (czegoś), porzucić; wypuścić",
-  "example_pl": "Porzucił wszelką nadzieję.",
+  "translation_pl": "wypuścić, puścić; wyrzec się (czegoś), porzucić",
+  "example_pl": "Po trzecim liście z odmową porzuciła ten plan.",
   "notes_pl": [
    "Nie mylić: jemanden nach Hause fahren lassen — puścić (kogoś) do domu; das Auto fahren lassen — dać poprowadzić samochód."
   ],
-  "_src": "6f056118",
-  "_src_reader": "88518998"
+  "_src": "ef1a3d60",
+  "_src_reader": "8ef7a54b"
  },
  "expression-204": {
   "translation_pl": "łamać sobie głowę (nad czymś)",
@@ -1971,7 +1971,7 @@
     "note_pl": "łamać sobie głowę nad czymś: Sie zerbricht sich den Kopf über die Aufgabe."
    }
   ],
-  "_src": "64212d2c",
+  "_src": "fe60b57f",
   "_src_reader": "2dbaaf22"
  },
  "expression-205": {
@@ -1990,7 +1990,7 @@
    "Wir sind uns einig. — Jesteśmy zgodni. Die Experten sind sich nicht einig, ob … — Eksperci są podzieleni co do tego, czy …",
    "Co do czego — über + Akkusativ lub darin: Wir sind uns über den Preis einig. Zaimek zwrotny — w Dativie (uns, euch, sich), zwykle o kilku osobach. Dojść do porozumienia — sich einig werden."
   ],
-  "_src": "caaa0f55",
+  "_src": "0dc87a4d",
   "_src_reader": "16a60c6d"
  },
  "expression-207": {
@@ -2000,7 +2000,7 @@
    "Die Parteien wurden sich schnell einig. — Strony szybko doszły do porozumienia. Co do czego — über + Akkusativ: Wir sind uns über den Preis einig geworden.",
    "Zaimek zwrotny — w Dativie (uns, euch, sich). Być jednomyślnym — sich einig sein."
   ],
-  "_src": "3ea76031",
+  "_src": "deab6f7d",
   "_src_reader": "50072bc6"
  },
  "expression-208": {
@@ -2010,7 +2010,7 @@
    "Pisownia rozdzielna przyimka aufgrund (obie formy są poprawne). Z Genitivem (auf Grund der Lage) lub z von + Dativ (auf Grund von Fehlern).",
    "Nie mylić: auf Grund laufen — osiąść na mieliźnie; einer Sache auf den Grund gehen — dotrzeć do sedna sprawy."
   ],
-  "_src": "52ea5aae",
+  "_src": "f0083fcc",
   "_src_reader": "981c035e"
  },
  "expression-209": {
@@ -2075,7 +2075,7 @@
   "notes_pl": [
    "Zaimek zwrotny — w Dativie, kogo / co — Akkusativ. Podobnie: jdn. / etw. los sein, loswerden."
   ],
-  "_src": "18a90b7e",
+  "_src": "96496e2c",
   "_src_reader": "a3630501"
  },
  "expression-216": {
@@ -2095,7 +2095,7 @@
    "Kogo / co — w Akkusativie: Ich bin ihn los. Bez dopełnienia — los „coś się dzieje”: Was ist los? (to nie to wyrażenie).",
    "Pot. o pieniądzach, rzeczach — stracić, zgubić: Jetzt bin ich 50 Euro los. — Teraz mam o 50 euro mniej."
   ],
-  "_src": "f327633b",
+  "_src": "b9cd64f8",
   "_src_reader": "4552b41c"
  },
  "expression-218": {
@@ -2123,7 +2123,7 @@
   "notes_pl": [
    "Kogo — w Dativie. Podobnie: sich (Dativ) etw. zu Herzen nehmen — wziąć sobie do serca."
   ],
-  "_src": "d0707a4e",
+  "_src": "67d9684d",
   "_src_reader": "c36a84e8"
  },
  "expression-221": {
@@ -2132,7 +2132,7 @@
   "notes_pl": [
    "Zaimek zwrotny — w Dativie: Ich nehme es mir zu Herzen. Podobnie: jdm. zu Herzen gehen — wzruszyć."
   ],
-  "_src": "1637db79",
+  "_src": "82f55acc",
   "_src_reader": "43f4e65a"
  },
  "expression-222": {
@@ -2177,7 +2177,7 @@
   "notes_pl": [
    "Komu — w Dativie. Po polsku podobnie: jaka mucha cię ugryzła."
   ],
-  "_src": "bf3f508f",
+  "_src": "9533992c",
   "_src_reader": "67cad528"
  },
  "expression-227": {
@@ -2186,7 +2186,7 @@
   "notes_pl": [
    "Pejoratywnie. Warianty: den Mantel / das Mäntelchen nach dem Wind(e) hängen / drehen / kehren."
   ],
-  "_src": "42cf5bd4",
+  "_src": "82469016",
   "_src_reader": "19f9d4bc"
  },
  "expression-228": {
@@ -2222,7 +2222,7 @@
   "notes_pl": [
    "Komu — w Dativie; często es → 's: geht dir's an den Kragen."
   ],
-  "_src": "e79f193b",
+  "_src": "17c67b9a",
   "_src_reader": "c1c41ba7"
  },
  "expression-232": {
@@ -2235,12 +2235,12 @@
   "_src_reader": "8fc33fe0"
  },
  "expression-233": {
-  "translation_pl": "nie przywiązywać wagi; (nie) przepadać za czymś",
+  "translation_pl": "nie przywiązywać wagi; nie przepadać za czymś",
   "example_pl": "Nie przepadam za słodyczami.",
   "notes_pl": [
    "Mach dir nichts draus! — Nie przejmuj się! Zaimek zwrotny stoi w Dativie."
   ],
-  "_src": "8167ca92",
+  "_src": "f17e3185",
   "_src_reader": "307d59da"
  },
  "expression-234": {
@@ -2316,7 +2316,7 @@
    "Harry Potter und der Stein der Weisen — „Harry Potter i Kamień Filozoficzny”.",
    "Przen. (podn.): den Stein der Weisen gefunden haben — znaleźć rozwiązanie wszystkich problemów; często z przeczeniem: Das ist auch nicht der Stein der Weisen."
   ],
-  "_src": "2c95f9f7",
+  "_src": "891c9fc0",
   "_src_reader": "68afe278"
  },
  "expression-242": {
@@ -2336,7 +2336,7 @@
    "lauter to tu nie „głośniej”, tylko „sam, wyłącznie” (nie odmienia się): vor lauter Freude — z radości, vor lauter Arbeit — przez masę pracy.",
    "Powiedzenie: den Wald vor [lauter] Bäumen nicht sehen (żart.) — nie widzieć lasu spoza drzew."
   ],
-  "_src": "43354cfc",
+  "_src": "01e22494",
   "_src_reader": "58ae109e"
  },
  "expression-244": {
@@ -2367,13 +2367,13 @@
   "_src_reader": "fe1991b5"
  },
  "expression-247": {
-  "translation_pl": "(przestarz.) nie posiadać się (z radości itp.)",
+  "translation_pl": "nie posiadać się (z radości itp.)",
   "example_pl": "Kiedy syn wrócił do domu, matka nie posiadała się z radości.",
   "notes_pl": [
-   "Zwykle z vor + Dativ: vor Freude, vor Angst, vor Zorn. Dziś: außer sich sein (vor Freude). W Dudenie tego wyrażenia nie ma (wissen 4: „in der Lage sein, etwas zu tun” + zu-Infinitiv — sich zu helfen wissen); występuje u Grimmów."
+   "Zwykle z vor + Dativ: vor Freude, vor Angst, vor Zorn. Dziś: außer sich sein (vor Freude). Występuje w baśniach braci Grimm."
   ],
-  "_src": "b9dba791",
-  "_src_reader": "796e2fe7"
+  "_src": "fe763695",
+  "_src_reader": "d1dc1a86"
  },
  "expression-248": {
   "translation_pl": "(przestarz.) urodzić, powić",
@@ -2381,8 +2381,8 @@
   "notes_pl": [
    "die Wochen — przestarz.: połóg (das Wochenbett): in den Wochen liegen — leżeć w połogu."
   ],
-  "_src": "c22924b3",
-  "_src_reader": "fcfdee97"
+  "_src": "7217ec1c",
+  "_src_reader": "594c2dd0"
  },
  "expression-249": {
   "translation_pl": "(przestarz.) jeszcze do tego daleko, nie ma pośpiechu; nic nie szkodzi, jakoś to będzie",
@@ -2394,13 +2394,13 @@
   "_src_reader": "242587c7"
  },
  "expression-250": {
-  "translation_pl": "(książk.) ponad miarę, nadzwyczaj",
+  "translation_pl": "ponad miarę, nadzwyczaj",
   "example_pl": "Królewna była nadzwyczaj piękna.",
   "notes_pl": [
    "Także über alle Maßen. Zwykle przed przymiotnikiem: über die Maßen glücklich — niewymownie szczęśliwy. Dawna pisownia: über die Maaßen. Nie mylić: über die Massen — o masach."
   ],
-  "_src": "35455140",
-  "_src_reader": "9bb44e09"
+  "_src": "a025572f",
+  "_src_reader": "b569ac2c"
  },
  "expression-251": {
   "translation_pl": "od nowa, znowu",
@@ -2453,7 +2453,7 @@
   "notes_pl": [
    "Para: im engeren Sinne — w wąskim znaczeniu. Także im weitesten Sinne — w najszerszym znaczeniu. Tu weiteren — stopień wyższy od weit „szeroki”, a nie weitere „kolejny, dalszy”."
   ],
-  "_src": "0eb78671",
+  "_src": "8b2a33f1",
   "_src_reader": "f6e932ea"
  },
  "expression-257": {
@@ -2480,16 +2480,16 @@
   "notes_pl": [
    "Pożegnanie, gdy następne spotkanie jest już umówione lub milcząco zakładane. Bis dann also! Nie mylić: Bis dann ist alles erledigt. — Do tego czasu wszystko będzie gotowe (bis dann „do tego czasu”, w znaczeniu dosłownym)."
   ],
-  "_src": "0abc15e3",
+  "_src": "1b1396b6",
   "_src_reader": "42bc25ad"
  },
  "expression-260": {
   "translation_pl": "(pot.) do zobaczenia wkrótce, do zobaczenia niedługo",
   "example_pl": "Dziękuję za piękny wieczór! Do zobaczenia wkrótce!",
   "notes_pl": [
-   "Duden: bis bald!; auf bald! — potoczna formuła pożegnania. Termin nie jest określony: „kiedyś niedługo”."
+   "Także: auf bald! Potoczna formuła pożegnania. Termin nie jest określony: „kiedyś niedługo”."
   ],
-  "_src": "f2235630",
+  "_src": "ba8bd3c6",
   "_src_reader": "99f245fa"
  },
  "expression-261": {
@@ -2505,19 +2505,19 @@
   "translation_pl": "(pot.) do jutra",
   "example_pl": "Na dziś kończymy. Do jutra!",
   "notes_pl": [
-   "Także: Bis morgen früh! — do jutra rana; Bis morgen Abend! — do jutrzejszego wieczoru. Nie mylić: Die Ausstellung läuft bis morgen. — Wystawa trwa do jutra; Bis morgen soll alles fertig sein. — Do jutra wszystko ma być gotowe (w znaczeniu dosłownym).",
-   "W odpowiedzi na pytanie „do kiedy?” — zwykłe „do”: Bis wann bleibst du? — Bis morgen. (To wyrażenie otworzy się i tutaj: po jednej części nie da się ich odróżnić.)"
+   "Także: Bis morgen früh! — do jutra rana; Bis morgen Abend! — do jutrzejszego wieczoru. Nie mylić: Die Ausstellung läuft bis morgen. — Wystawa trwa do jutra; Bis morgen soll alles fertig sein. — Do jutra wszystko ma być gotowe.",
+   "W odpowiedzi na pytanie „do kiedy?” — zwykłe „do”: Bis wann bleibst du? — Bis morgen."
   ],
-  "_src": "8ecb997e",
+  "_src": "a674f306",
   "_src_reader": "1b1572f6"
  },
  "expression-263": {
   "translation_pl": "z daleka",
   "example_pl": "Wieżę kościoła widać już z daleka.",
   "notes_pl": [
-   "Pisze się też małą literą: von weitem. Także aus der Ferne. Nie mylić: ein Mann von weitem Blick — człowiek o szerokich horyzontach (weitem — przymiotnik). Por. bei Weitem — znacznie, o wiele."
+   "Pisze się też wielką literą: von Weitem. Także aus der Ferne. Nie mylić: ein Mann von weitem Blick — człowiek o szerokich horyzontach (weitem — przymiotnik). Por. bei Weitem — znacznie, o wiele."
   ],
-  "_src": "4e79f303",
+  "_src": "2394871a",
   "_src_reader": "7fc17697"
  },
  "expression-264": {
@@ -2530,13 +2530,13 @@
   "_src_reader": "a3fcf866"
  },
  "expression-265": {
-  "translation_pl": "(przestarz., podn.) przybierać pozę, puszyć się",
+  "translation_pl": "(podn.) przybierać pozę, puszyć się",
   "example_pl": "Młody skryba lubił przybierać pozę uczonego.",
   "notes_pl": [
-   "Często z przymiotnikiem: sich ein vornehmes / gelehrtes Ansehen geben — przybierać wyniosłą / uczoną minę; sich das Ansehen geben, als ob … — udawać, że …; Ich gebe mir ein Ansehen (Dativ). Tutaj das Ansehen = wygląd, powierzchowność (przestarz.). Nie mylić: Ansehen genießen — cieszyć się szacunkiem; das Ansehen — autorytet, prestiż."
+   "Często z przymiotnikiem: sich ein vornehmes / gelehrtes Ansehen geben — przybierać wyniosłą / uczoną minę; sich das Ansehen geben, als ob … — udawać, że …; Ich gebe mir ein Ansehen (Dativ). Tutaj das Ansehen = wygląd, powierzchowność (podn., przestarz.). Nie mylić: Ansehen genießen — cieszyć się szacunkiem; das Ansehen — autorytet, prestiż."
   ],
-  "_src": "1daeee71",
-  "_src_reader": "5385c7bf"
+  "_src": "f73cc65d",
+  "_src_reader": "213dab95"
  },
  "expression-266": {
   "translation_pl": "niezbyt, nie do końca, niespecjalnie",
@@ -2688,7 +2688,7 @@
   "notes_pl": [
    "Zaimek zwrotny — w Dativie: ich rede mir, du redest dir … etwas von der Seele. Zamiast etwas — alles, das, seinen Kummer lub zdanie podrzędne (was …). Por. sich etwas von der Seele schreiben — wylać z siebie żale w liście."
   ],
-  "_src": "f70cddd3",
+  "_src": "aab6329c",
   "_src_reader": "9138f360"
  },
  "expression-283": {
@@ -2697,7 +2697,7 @@
   "notes_pl": [
    "Zaimek zwrotny — w Dativie. Por. sich etwas von der Seele reden — wygadać się."
   ],
-  "_src": "4b213181",
+  "_src": "7c425b2c",
   "_src_reader": "6c4c7c51"
  },
  "expression-284": {
@@ -2746,13 +2746,13 @@
   "_src_reader": "feab4e1e"
  },
  "expression-289": {
-  "translation_pl": "nie mieć nic wspólnego (z kimś, czymś); (hier) nie mieć czego szukać (tutaj)",
+  "translation_pl": "nie mieć nic wspólnego (z kimś, czymś); (hier) nie mieć tu czego szukać",
   "example_pl": "Z tą sprawą nie mam nic wspólnego.",
   "notes_pl": [
    "Du hast hier nichts zu schaffen — nie masz tu czego szukać. Nie mylić: jemandem zu schaffen machen — dawać się komuś we znaki: Die Hitze macht mir zu schaffen."
   ],
-  "_src": "e7c0999a",
-  "_src_reader": "6ddfe11d"
+  "_src": "5f56f1c0",
+  "_src_reader": "d8a3613b"
  },
  "expression-290": {
   "translation_pl": "być w dobrych stosunkach (z kimś)",
@@ -2796,7 +2796,7 @@
   "notes_pl": [
    "Także außer sich geraten — stracić panowanie nad sobą. Zaimek zwrotny — w Dativie: Ich war außer mir."
   ],
-  "_src": "e439b400",
+  "_src": "6dc45911",
   "_src_reader": "63d050d7"
  },
  "expression-295": {
@@ -2950,7 +2950,7 @@
   "_src_reader": "99d3d324"
  },
  "expression-315": {
-  "translation_pl": "na całym świecie, wszędzie; (w pytaniach) … u licha, … na litość boską",
+  "translation_pl": "na całym świecie, wszędzie; (w pytaniach, dla wzmocnienia) u licha, na litość boską",
   "example_pl": "Co ty tam, u licha, zrobiłeś?",
   "notes_pl": [
    "Nie mylić: in alle Welt — po całym świecie."
@@ -3082,7 +3082,7 @@
    "Co — w Akkusativie: Ich habe die ewigen Ausreden satt. Z sein — zwykle z es: Ich bin es satt. Bez dopełnienia — satt sein „być sytym”: Ich bin satt (to nie to wyrażenie).",
    "Pisze się też łącznie: satthaben. Por. sich satt essen — najeść się do syta; etw. satt bekommen / kriegen — przesycić się (czymś). Pot. Sonne / Geld satt — pod dostatkiem, w obfitości (to nie to wyrażenie)."
   ],
-  "_src": "920bbeea",
+  "_src": "6f5df82b",
   "_src_reader": "44621ccc"
  },
  "expression-332": {
@@ -3162,9 +3162,9 @@
   "translation_pl": "o rany!, a to dopiero!; o mój Boże!",
   "example_pl": "O rany, mało brakowało!",
   "notes_pl": [
-   "Pot., wykrzyknienie zdziwienia, irytacji lub zachwytu. Także Mensch!: Mensch, ist das schön! Samo Mann, na początku zdania to często zwrot do kogoś („mężu”, „stary”): Mann, steh auf! — tu wyrażenie nie jest rozpoznawane."
+   "Pot., wykrzyknienie zdziwienia, irytacji lub zachwytu. Także Mensch!: Mensch, ist das schön! Samo Mann, na początku zdania to często zwrot do kogoś („mężu”, „stary”): Mann, steh auf!."
   ],
-  "_src": "c7c6e2d6",
+  "_src": "f6a246ef",
   "_src_reader": "d792fadd"
  },
  "expression-341": {
@@ -3479,7 +3479,7 @@
   "notes_pl": [
    "Pot. Pytanie upewniające na końcu zdania: mówiący prosi o potwierdzenie tego, co powiedział. Por. nicht wahr? (neutralnie), ne? / gell? (pot., reg.). Nie mylić: Tee oder Kaffee? — spójnik „czy”, „albo”."
   ],
-  "_src": "99a253c2",
+  "_src": "e0bfca2b",
   "_src_reader": "f50ac384"
  },
  "expression-376": {
@@ -3497,7 +3497,7 @@
   "notes_pl": [
    "Pot. Ze zdziwieniem lub wyrzutem. Osoba — in + Akkusativ: in dich, in ihn (jak po polsku: w ciebie, w niego)."
   ],
-  "_src": "b0e08855",
+  "_src": "f4384666",
   "_src_reader": "487eb0e8"
  },
  "expression-378": {
@@ -3506,7 +3506,7 @@
   "notes_pl": [
    "Podmiotem jest myśl, pomysł, pytanie; komu — w Dativie (może go nie być). Perfekt z sein: Mir ist ein Gedanke durch den Kopf geschossen. Podobnie: jdm. fällt etw. ein. Nie mylić: jdm. durch den Kopf schießen — strzelić komuś w głowę."
   ],
-  "_src": "3b2cdb9b",
+  "_src": "14d8ec3a",
   "_src_reader": "5a57a47b"
  },
  "expression-379": {
@@ -3515,7 +3515,7 @@
   "notes_pl": [
    "Pot. Na kogo — w Dativie, kogo — w Akkusativie: jdm. die Polizei / das Finanzamt / die Hunde auf den Hals hetzen."
   ],
-  "_src": "07e746e8",
+  "_src": "f2734d56",
   "_src_reader": "dfddb423"
  },
  "expression-380": {
@@ -3551,7 +3551,7 @@
   "notes_pl": [
    "Od pierwszej i ostatniej litery alfabetu greckiego (alfa i omega). Często z Genitivem: das A und O jeder Beziehung."
   ],
-  "_src": "ff491bdc",
+  "_src": "bd91cd41",
   "_src_reader": "3d6989b1"
  },
  "expression-384": {
@@ -3587,7 +3587,7 @@
   "notes_pl": [
    "Pot. Komu — w Dativie (ihm, mir …). Czasownik: rutschen, fallen; rzadziej sinken. Także sein / ihr Herz."
   ],
-  "_src": "9b28dcb4",
+  "_src": "c685f9b7",
   "_src_reader": "43ebd5be"
  },
  "expression-388": {
@@ -3623,7 +3623,7 @@
   "notes_pl": [
    "Pot., łagodniejsze niż verdammt!. Jako przymiotnik — verflixt schwer „diabelnie trudno” — to nie jest wykrzyknienie."
   ],
-  "_src": "3563ae65",
+  "_src": "5b92cef0",
   "_src_reader": "e7a28cca"
  },
  "expression-392": {
@@ -3641,7 +3641,7 @@
   "notes_pl": [
    "auf + Akkusativ: einen Blick auf etw. werfen. Między einen a Blick mogą stać przymiotniki: einen kurzen / langen Blick werfen. Podobnie: jdm. einen Blick zuwerfen — rzucić komuś spojrzenie."
   ],
-  "_src": "0dd75000",
+  "_src": "2c37eebb",
   "_src_reader": "7afeb6ad"
  },
  "expression-394": {
@@ -3657,9 +3657,9 @@
   "translation_pl": "krytykować, poddawać krytyce (kogoś, coś)",
   "example_pl": "Opozycja krytykuje nową ustawę.",
   "notes_pl": [
-   "Neutralne, częściej w języku pisanym; często pojawia się w wiadomościach. Z przymiotnikiem: scharfe / heftige / leise Kritik üben. Przedmiot krytyki — an + D: Kritik an der Regierung üben. Selbstkritik üben — uprawiać samokrytykę, przyznawać się do swoich błędów."
+   "Neutralne, częściej w języku pisanym; często pojawia się w wiadomościach. Z przymiotnikiem: scharfe / heftige / leise Kritik üben. Przedmiot krytyki — an + Dativ: Kritik an der Regierung üben. Selbstkritik üben — uprawiać samokrytykę, przyznawać się do swoich błędów."
   ],
-  "_src": "3052b0f1",
+  "_src": "3f535b06",
   "_src_reader": "b7792568"
  },
  "expression-396": {
@@ -3684,9 +3684,9 @@
   "translation_pl": "czy to … czy, niezależnie od tego, czy … czy",
   "example_pl": "Czy to lato, czy zima, codziennie jeździ na rowerze.",
   "notes_pl": [
-   "Tutaj — tylko wyliczenie bez własnego czasownika, zwykle na początku zdania: Ob jung oder alt – alle machen mit. Z czasownikiem (Ob es regnet oder schneit, wir gehen) — to samo znaczenie, ale nie jest tu omawiane. Nie mylić z pytaniem zależnym: Ich weiß nicht, ob er kommt oder nicht — „nie wiem, czy przyjdzie, czy nie”."
+   "Zwykle — wyliczenie bez własnego czasownika, na początku zdania: Ob jung oder alt – alle machen mit. — Czy młodzi, czy starzy — wszyscy biorą udział. Z czasownikiem — to samo znaczenie: Ob es regnet oder schneit, wir gehen. Nie mylić z pytaniem zależnym: Ich weiß nicht, ob er kommt oder nicht — „nie wiem, czy przyjdzie, czy nie”."
   ],
-  "_src": "d12a77c6",
+  "_src": "9a37b985",
   "_src_reader": "b47ae732"
  },
  "expression-399": {
@@ -3695,7 +3695,7 @@
   "notes_pl": [
    "Neutralne. (1) „już nic poza”: Er isst nur noch Gemüse. (2) „zostało tylko”: Es sind nur noch zwei Tage bis Weihnachten; Ich muss nur noch schnell einkaufen. Ze stopniem wyższym — co innego: Das macht es nur noch schlimmer — „tylko jeszcze gorzej”. (Nur noch) Haut und Knochen sein — osobne wyrażenie."
   ],
-  "_src": "1234f534",
+  "_src": "86b58797",
   "_src_reader": "7d163f54"
  },
  "expression-400": {
@@ -3758,7 +3758,7 @@
   "notes_pl": [
    "Pot. Także ze zdaniem podrzędnym: Es sieht danach aus, dass / als ob … — wygląda na to, że … Tak samo z rzeczownikiem: Es sieht nach Regen aus — zanosi się na deszcz (aussehen nach + Dativ). Nie mylić: Danach sah er aus dem Fenster. — Potem wyjrzał przez okno (danach „potem”); Er sieht danach müde aus — potem wygląda na zmęczonego."
   ],
-  "_src": "0d1853ed",
+  "_src": "a84ecaf8",
   "_src_reader": "c1965792"
  },
  "expression-407": {
@@ -3767,7 +3767,7 @@
   "notes_pl": [
    "Pot. O tym, co słychać albo co ktoś powiedział. Z rzeczownikiem: Das klingt nach einer guten Idee — brzmi jak dobry pomysł (klingen nach + Dativ). Nie mylić: Es klingt danach, als ob … — danach wprowadza tu zdanie podrzędne („brzmi tak, jakby …”); Danach klang die Musik anders. — Potem muzyka brzmiała inaczej."
   ],
-  "_src": "ca8b2c70",
+  "_src": "35ff01f1",
   "_src_reader": "293b9c16"
  },
  "expression-408": {
@@ -3803,7 +3803,7 @@
   "notes_pl": [
    "Zwykle o czymś nieprzyjemnym lub o czymś, co nie miało wyjść na jaw. Komu — w Dativie: mir, ihm, dem Chef."
   ],
-  "_src": "a1935e6c",
+  "_src": "08e359af",
   "_src_reader": "fda6d51a"
  },
  "expression-412": {
@@ -3812,7 +3812,7 @@
   "notes_pl": [
    "Komu — w Dativie: dem Verletzten zu Hilfe kommen. Także zu Hilfe eilen — pospieszyć z pomocą."
   ],
-  "_src": "e818eb9c",
+  "_src": "5c8bcb47",
   "_src_reader": "b159a8d5"
  },
  "expression-413": {
@@ -3938,7 +3938,7 @@
   "translation_pl": "za jednym zamachem, naraz",
   "example_pl": "Rozwiązał wszystkie problemy za jednym zamachem.",
   "notes_pl": [
-   "Kwalifikator w Dudenie — veraltend (wychodzące z użycia). Znane z baśni braci Grimm: Sieben auf einen Streich — „Siedmiu za jednym zamachem”.",
+   "Kwalifikator w Dudenie — veraltend (przestarz.). Znane z baśni braci Grimm: Sieben auf einen Streich — „Siedmiu za jednym zamachem”.",
    "Nie mylić: auf einen Streich hereinfallen — dać się nabrać na żart, na psikusa (der Streich — psota, psikus)."
   ],
   "_src": "917b7b05",
@@ -3952,7 +3952,7 @@
    "Por. an jemandes Stelle (w Dativie) — na czyimś miejscu: An deiner Stelle würde ich warten.",
    "Nie mylić: auf der Stelle treten (pot.) — dreptać w miejscu."
   ],
-  "_src": "a2c74a40",
+  "_src": "b6e07e07",
   "_src_reader": "86f59aae"
  },
  "expression-428": {
@@ -3976,26 +3976,26 @@
   "_src_reader": "18cc4a5e"
  },
  "expression-430": {
-  "translation_pl": "mówiąc wprost, bez ogródek",
+  "translation_pl": "(pot.) mówiąc wprost, bez ogródek",
   "example_pl": "Mówiąc wprost, to znaczy: przegraliśmy.",
   "notes_pl": [
-   "Kwalifikator w Dudenie — umgangssprachlich (pot.). Także po prostu auf Deutsch."
+   "Także po prostu auf Deutsch."
   ],
-  "_src": "36998892",
-  "_src_reader": "81380301"
+  "_src": "58768665",
+  "_src_reader": "5761a01f"
  },
  "expression-431": {
   "translation_pl": "uczestniczyć (w czymś); wykazywać zainteresowanie (kimś, czymś); współczuć (komuś), przejmować się (czymś)",
   "example_pl": "Całe miasto przejmowało się jej losem.",
   "notes_pl": [
-   "Także Anteil zeigen (przestarz.), Anteil bekunden (książk.). Nie mylić: seinen Anteil nehmen — wziąć swoją część."
+   "Także Anteil zeigen (przestarz.), Anteil bekunden (podn.). Nie mylić: seinen Anteil nehmen — wziąć swoją część."
   ],
   "complements": [
    {
     "note_pl": "uczestniczyć w czymś; wykazywać zainteresowanie kimś, czymś; współczuć komuś, przejmować się czymś: Sie nimmt regen Anteil an der Politik."
    }
   ],
-  "_src": "b37dbb5c",
+  "_src": "b889f146",
   "_src_reader": "d72cf0f1"
  },
  "expression-432": {
@@ -4048,7 +4048,7 @@
     "note_pl": "brać przykład z kogoś, czegoś: Von ihr kannst du dir eine Scheibe abschneiden."
    }
   ],
-  "_src": "8eba1c55",
+  "_src": "67bc9932",
   "_src_reader": "de514af5"
  },
  "expression-436": {
@@ -4120,9 +4120,9 @@
   "translation_pl": "(austr.) radzić sobie, wiązać koniec z końcem",
   "example_pl": "Przy tej emeryturze ledwo wiąże koniec z końcem.",
   "notes_pl": [
-   "Także das / sein Auslangen haben. Z czym — mit + Dativ (w Dudenie przyimka nie podano, dlatego bez pary)."
+   "Także das / sein Auslangen haben. Z czym — mit + Dativ."
   ],
-  "_src": "98d4dee5",
+  "_src": "4462fe49",
   "_src_reader": "ed12838b"
  },
  "expression-441": {
@@ -4146,7 +4146,7 @@
    "Z zaimkiem dzierżawczym lub z Genitivem: zu seinen Gunsten, zu seines Freundes Gunsten. Das muss zu ihren Gunsten gesagt werden. — Trzeba jej oddać sprawiedliwość.",
    "Nie mylić: przyimek zugunsten (zu Gunsten) + Genitiv — na korzyść kogoś, czegoś: zugunsten der Kinder."
   ],
-  "_src": "184f6554",
+  "_src": "08cf0552",
   "_src_reader": "4a5726ad"
  },
  "expression-443": {
@@ -4157,17 +4157,17 @@
    "Por. jdn., sich auf die Beine bringen / stellen — postawić (kogoś, siebie) na nogi; jdm. auf die Beine helfen — pomóc (komuś) wstać; wieder auf den Beinen sein — znów być na nogach.",
    "Nie mylić: sich auf die Beine machen — wyruszyć w drogę; etw. auf die Beine stellen — zorganizować; es kommt auf die Beine an — wszystko zależy od nóg (ankommen auf)."
   ],
-  "_src": "e53d2d3b",
-  "_src_reader": "4646c9ba"
+  "_src": "581c558e",
+  "_src_reader": "cff81b71"
  },
  "expression-444": {
-  "translation_pl": "(książk.) wybaczyć (komuś) i ponownie przyjąć (do swojego grona), przywrócić (kogoś) do łask",
+  "translation_pl": "(podn.) wybaczyć (komuś) i ponownie przyjąć (do swojego grona), przywrócić (kogoś) do łask",
   "example_pl": "Po jego przeprosinach rodzina wybaczyła mu i ponownie go przyjęła.",
   "notes_pl": [
    "Zwykle z wieder; często w stronie biernej: Er wurde wieder in Gnaden aufgenommen.",
-   "Por. in Gnaden — łaskawie, życzliwie; bei jdm. in (hohen) Gnaden stehen (książk., przestarz.) — być w (wielkich) łaskach u kogoś."
+   "Por. in Gnaden — łaskawie, życzliwie; bei jdm. in (hohen) Gnaden stehen (podn., przestarz.) — być w (wielkich) łaskach u kogoś."
   ],
-  "_src": "b813065e",
+  "_src": "35bdccb5",
   "_src_reader": "6da5f7ec"
  },
  "expression-445": {
@@ -4177,7 +4177,7 @@
    "Dativ: an meiner / deiner / seiner / ihrer … Stelle — zwykle z trybem przypuszczającym (würde, wäre, hätte, möchte …): Ich möchte nicht an seiner Stelle sein. — Nie chciałbym być na jego miejscu.",
    "Nie mylić: an jds. Stelle treten (Akkusativ: an seine Stelle treten) — zająć czyjeś miejsce; anstelle / an Stelle von — zamiast; auf der Stelle — natychmiast."
   ],
-  "_src": "0648d77d",
+  "_src": "4f67955f",
   "_src_reader": "2a903a70"
  },
  "expression-446": {
@@ -4195,10 +4195,10 @@
   "translation_pl": "twarzą w twarz (osobiście); twarzą w twarz (przez wideo, widząc się na ekranie)",
   "example_pl": "Lepiej będzie omówić to twarzą w twarz.",
   "notes_pl": [
-   "Angesicht — książk. „twarz” (Duden: gehoben); często jdm. von Angesicht zu Angesicht gegenüberstehen — stać z kimś twarzą w twarz.",
+   "Angesicht — podn. „twarz” (Duden: gehoben); często jdm. von Angesicht zu Angesicht gegenüberstehen — stać z kimś twarzą w twarz.",
    "Nie mylić: jdn. von Angesicht kennen — znać kogoś z widzenia; im Angesicht (+ Genitiv) — w obliczu (czegoś), wobec."
   ],
-  "_src": "89d4fef6",
+  "_src": "9ab33df5",
   "_src_reader": "8adf0935"
  },
  "expression-448": {
@@ -4208,8 +4208,8 @@
    "Także sich (Dativ) keinen Rat (mehr) wissen: Sie wusste sich keinen Rat mehr. Twierdząco: (sich) Rat wissen — znać wyjście.",
    "Podobnie: weder aus noch ein wissen, ratlos sein. Nie mylić: jdm. keinen Rat geben — nie udzielić komuś rady; der Rat — także rada (organ): Der Rat weiß noch nichts."
   ],
-  "_src": "0bf6c847",
-  "_src_reader": "0023efb1"
+  "_src": "c1cff83b",
+  "_src_reader": "21fbe865"
  },
  "expression-449": {
   "translation_pl": "we wszystkie strony, wszędzie",
@@ -4247,17 +4247,16 @@
   "notes_pl": [
    "Zaimek w Dativie, zgodny z osobą podmiotu: Ich lasse mit mir reden. Lässt du mit dir reden?"
   ],
-  "_src": "e3e2e3b8",
+  "_src": "c58ef3b7",
   "_src_reader": "b3f3f6da"
  },
  "expression-453": {
   "translation_pl": "(przestarz.) prosić (kogoś) na chrzestnego",
   "example_pl": "Młynarz poprosił sąsiada, żeby został chrzestnym.",
   "notes_pl": [
-   "Przestarzałe. Jeszcze jedno wyrażenie: Gevatter stehen — być chrzestnym.",
-   "Słowniki podają tylko bitten. Wariantów z laden ani einladen nie ma ani w Dudenie, ani w DWDS."
+   "Przestarzałe. Jeszcze jedno wyrażenie: Gevatter stehen — być chrzestnym."
   ],
-  "_src": "e76fe898",
+  "_src": "5eae85c1",
   "_src_reader": "d46c9383"
  },
  "expression-454": {
@@ -4275,16 +4274,16 @@
   "notes_pl": [
    "Także: beide Hände voll zu tun haben. Z czym — mit + Dativ: Mit den Zwillingen hat sie alle Hände voll zu tun. — Z bliźniakami nie ma lekko."
   ],
-  "_src": "4ae36de1",
+  "_src": "50cf15d4",
   "_src_reader": "40446ee0"
  },
  "expression-456": {
   "translation_pl": "otwarcie zajmować stanowisko",
   "example_pl": "W debacie nad nową ustawą partia wreszcie otwarcie zajęła stanowisko.",
   "notes_pl": [
-   "Nie chodzi tu o prawdziwą flagę: „Flagge zeigen” znaczy jasno i stanowczo pokazać, po czyjej jesteś stronie. Dosłownie — „pokazać flagę” (wzorem angielskiego to show the flag)."
+   "Nie chodzi tu o prawdziwą flagę: „Flagge zeigen” znaczy jasno i stanowczo pokazać, po czyjej jesteś stronie. Dosłownie — „pokazać flagę”."
   ],
-  "_src": "e1bbd6d7",
+  "_src": "ab1c822c",
   "_src_reader": "bd255cce"
  },
  "expression-457": {
@@ -4293,7 +4292,25 @@
   "notes_pl": [
    "Dosłownie — „cały czas za nosem”. Bywa też bez immer, z zaimkiem dzierżawczym zamiast rodzajnika: seiner Nase nach. Nase stoi tu w Dativie, a nach — po nim (jak w meiner Meinung nach)."
   ],
-  "_src": "f5994291",
+  "_src": "0685f7ce",
   "_src_reader": "7bc9f9ba"
+ },
+ "expression-458": {
+  "translation_pl": "(pot.) wykręcić się, wybrnąć (z kłopotliwej sytuacji)",
+  "example_pl": "Szybką odpowiedzią wybrnęła z kłopotu.",
+  "notes_pl": [
+   "Często z przysłówkiem: geschickt, elegant. Perfekt z haben: Er hat sich aus der Affäre gezogen."
+  ],
+  "_src": "9bcbd3b1",
+  "_src_reader": "eb5a7124"
+ },
+ "expression-459": {
+  "translation_pl": "pociągać za sobą, mieć za skutek; ciągnąć, wlec za sobą",
+  "example_pl": "Każde opóźnienie pociąga za sobą nowe problemy.",
+  "notes_pl": [
+   "Podmiot — przyczyna, dopełnienie w Akkusativie — skutek; nach sich zwykle na końcu: Das wird Folgen nach sich ziehen."
+  ],
+  "_src": "80fc967c",
+  "_src_reader": "cfc5ac86"
  }
 }

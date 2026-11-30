@@ -2,7 +2,7 @@
  "lang": "tr",
  "name": "Türkçe",
  "format_version": 1,
- "version": "56b84aa2c9ae",
+ "version": "b848e4e191a7",
  "source_commit": "dc73eb0623e4b3efa638752fb2ec583a55f492a2",
  "exercise_files": {
   "partikeln__sentences": {
@@ -160,8 +160,8 @@
   "example-senses": {
    "source": "deutsch-home/wortschatz/example-senses.json",
    "key": "id",
-   "items": 5473,
-   "done": 5473
+   "items": 5432,
+   "done": 5432
   }
  },
  "files": {
@@ -234,8 +234,8 @@
    "done": 129
   },
   "wortschatz/example-senses.json": {
-   "items": 5473,
-   "done": 5473
+   "items": 5432,
+   "done": 5432
   },
   "worterbuch/german-adjective-adverbs.json": {
    "items": 603,
@@ -244,7 +244,7 @@
   },
   "worterbuch/german-adjectives.json": {
    "items": 1529,
-   "texts": 3712,
+   "texts": 3716,
    "done": 1529
   },
   "worterbuch/german-adverbs.json": {
@@ -263,9 +263,9 @@
    "done": 58
   },
   "worterbuch/german-expressions.json": {
-   "items": 457,
-   "texts": 1533,
-   "done": 457
+   "items": 459,
+   "texts": 1538,
+   "done": 459
   },
   "worterbuch/german-function-words.json": {
    "items": 50,
@@ -273,14 +273,14 @@
    "done": 50
   },
   "worterbuch/german-light.json": {
-   "items": 466,
-   "texts": 934,
-   "done": 454
+   "items": 469,
+   "texts": 954,
+   "done": 458
   },
   "worterbuch/german-nouns.json": {
-   "items": 5377,
-   "texts": 13411,
-   "done": 5377
+   "items": 5379,
+   "texts": 13420,
+   "done": 5379
   },
   "worterbuch/german-numerals.json": {
    "items": 24,
@@ -299,7 +299,7 @@
   },
   "worterbuch/german-verbs.json": {
    "items": 2800,
-   "texts": 10610,
+   "texts": 10634,
    "done": 2800
   },
   "ui.json": {

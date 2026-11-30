@@ -4,10 +4,10 @@
   "example_pl": "Potrzebujemy dużego pokoju.",
   "additional_examples": [
    {
-    "example_pl": "Napisz, proszę, swoje imię dużymi literami."
+    "example_pl": "Napisz, proszę, tytuł bardzo dużymi literami."
    }
   ],
-  "_src": "3e5f180d",
+  "_src": "c01831d3",
   "_src_reader": "bd988c87"
  },
  "adjective-041": {
@@ -1854,7 +1854,7 @@
   "example_pl": "To jednoznaczna odpowiedź.",
   "additional_examples": [
    {
-    "example_pl": "Znak można wyraźnie rozpoznać."
+    "example_pl": "Znak można jednoznacznie rozpoznać."
    }
   ],
   "_src": "18ebc41b",
@@ -2753,10 +2753,10 @@
   "example_pl": "Mamy łagodną zimę.",
   "additional_examples": [
    {
-    "example_pl": "Sędzia wydaje łagodny wyrok."
+    "example_pl": "Sędzia orzeka łagodnie."
    }
   ],
-  "_src": "4410f0a4",
+  "_src": "7416cacd",
   "_src_reader": "82dcfe98"
  },
  "adjective-adverb-250": {
@@ -3195,10 +3195,10 @@
   "example_pl": "To roślina zielna.",
   "additional_examples": [
    {
-    "example_pl": "Roślina rośnie jako zielna, bez zdrewniałej łodygi."
+    "example_pl": "Roślina rośnie jako zielna."
    }
   ],
-  "_src": "55a354b8",
+  "_src": "17159930",
   "_src_reader": "a54dffaa"
  },
  "adjective-adverb-290": {
@@ -3878,7 +3878,7 @@
   "_src_reader": "2fa269ba"
  },
  "adjective-adverb-351": {
-  "translation_pl": "autentyczny; oryginalny; w pierwotnej postaci",
+  "translation_pl": "autentyczny; oryginalny (nie kopia); w pierwotnej postaci",
   "example_pl": "Ten dokument jest autentyczny.",
   "additional_examples": [
    {
@@ -4450,7 +4450,7 @@
     "example_pl": "To głębokie jezioro."
    }
   ],
-  "_src": "3e8c49f5",
+  "_src": "dfdda866",
   "_src_reader": "14aebab9"
  },
  "adjective-adverb-402": {
@@ -4466,13 +4466,13 @@
  },
  "adjective-adverb-403": {
   "translation_pl": "odległy; daleko",
-  "example_pl": "Wieś leży daleko.",
+  "example_pl": "Domek letniskowy stoi w cichym miejscu, nieco z dala od wsi.",
   "additional_examples": [
    {
     "example_pl": "Odwiedzamy odległą wieś."
    }
   ],
-  "_src": "07dfdd88",
+  "_src": "bc93acf2",
   "_src_reader": "018eeae2"
  },
  "adjective-adverb-404": {
@@ -4572,7 +4572,7 @@
    }
   ],
   "usage_note_pl": "angrenzend an + Akkusativ — przylegający do czegoś.",
-  "_src": "e46e5685",
+  "_src": "e592f4d4",
   "_src_reader": "626e3b14"
  },
  "adjective-adverb-413": {
@@ -5017,7 +5017,7 @@
    }
   ],
   "usage_note_pl": "jemandem böse sein — gniewać się na kogoś (Dativ).",
-  "_src": "d8121793",
+  "_src": "3670c0e0",
   "_src_reader": "adf2c373"
  },
  "adjective-121": {
@@ -5095,7 +5095,7 @@
     "example_pl": "Został ciężko ranny w wypadku."
    }
   ],
-  "_src": "81af9384",
+  "_src": "176cc9c3",
   "_src_reader": "027f75b3"
  },
  "adjective-161": {
@@ -5174,7 +5174,7 @@
    }
   ],
   "usage_note_pl": "neugierig auf + Akkusativ — ciekawy czegoś, chcący się czegoś dowiedzieć / coś zobaczyć.",
-  "_src": "90b9c03e",
+  "_src": "45feb79f",
   "_src_reader": "2f88d397"
  },
  "adjective-242": {
@@ -5309,7 +5309,7 @@
    }
   ],
   "usage_note_pl": "wütend auf + Akkusativ — wściekły na kogoś, bardzo zły na kogoś.",
-  "_src": "e2df323c",
+  "_src": "9ef73039",
   "_src_reader": "d51d09c1"
  },
  "adjective-302": {
@@ -5742,7 +5742,7 @@
    }
   ],
   "usage_note_pl": "Wyraz potoczny; w znaczeniach „paskudny”, „podły” — pejoratywnie. sich mies fühlen — źle się czuć.",
-  "_src": "9d9dd655",
+  "_src": "f530bbef",
   "_src_reader": "76fbfc10"
  },
  "adjective-adverb-456": {
@@ -5915,7 +5915,7 @@
    }
   ],
   "usage_note_pl": "Wyraz pejoratywny. Także: feig. Nie mylić z die Feige — figa.",
-  "_src": "ddaf1a45",
+  "_src": "54a6e59b",
   "_src_reader": "413d1e4e"
  },
  "adjective-adverb-471": {
@@ -6121,7 +6121,7 @@
    }
   ],
   "usage_note_pl": "Wyraz potoczny; w znaczeniu „cholerny” — także pejoratywnie. Wykrzyknienie: Verflixt (noch mal)! — Do diabła!",
-  "_src": "075deaa0",
+  "_src": "de6b8d66",
   "_src_reader": "6e9b1109"
  },
  "adjective-adverb-489": {
@@ -6155,7 +6155,7 @@
    }
   ],
   "usage_note_pl": "Wyraz pejoratywny.",
-  "_src": "024ab0ff",
+  "_src": "f5576999",
   "_src_reader": "b166e6f8"
  },
  "adjective-adverb-492": {
@@ -6234,7 +6234,7 @@
    }
   ],
   "usage_note_pl": "W znaczeniu „zboczony” o ludziach i ich skłonnościach — często obraźliwie. W znaczeniu „chory, nienormalny (o zachowaniu, sytuacji)” i jako wzmocnienie — potocznie: abartig teuer — szalenie drogo.",
-  "_src": "2b9b3a8e",
+  "_src": "dc61ff48",
   "_src_reader": "25b4180d"
  },
  "adjective-adverb-499": {
@@ -6747,7 +6747,7 @@
     "example_pl": "Słuchał z napięciem, żeby nie uronić ani słowa."
    }
   ],
-  "usage_note_pl": "O sytuacji, stosunkach, nerwach: Die Lage ist angespannt. — Sytuacja jest napięta. Przysłówek — z napięciem, uważnie: angespannt zuhören. Od anspannen — napinać (siły, mięśnie). Nie mylić z gespannt — z zaciekawieniem, w oczekiwaniu: gespannt zuhören — słuchać z zapartym tchem.",
+  "usage_note_pl": "O sytuacji, stosunkach, nerwach: Die Lage ist angespannt. — Sytuacja jest napięta. Przysłówek — z napięciem, w skupieniu: angespannt zuhören. Od anspannen — napinać (siły, mięśnie). Nie mylić z gespannt — z zaciekawieniem, w oczekiwaniu: gespannt zuhören — słuchać z zapartym tchem.",
   "_src": "87892caa",
   "_src_reader": "ff21cdd5"
  }

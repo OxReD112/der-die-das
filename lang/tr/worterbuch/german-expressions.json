@@ -44,7 +44,7 @@
    "Daha nadiren: in Hinblick auf. Yan cümleyle: im Hinblick darauf, dass … — … olduğunu göz önünde bulundurarak.",
    "Yazı dilinde kullanılır; konuşma dilinde daha çok wegen, was … angeht."
   ],
-  "_src": "3a3cecda",
+  "_src": "d7124e85",
   "_src_reader": "3c28caad"
  },
  "expression-005": {
@@ -104,7 +104,7 @@
    "Was gibt's? — Ne oldu? Ne var? Was gibt es heute zum Essen? — Bugün yemekte ne var?",
    "Das gibt's doch nicht! — Olamaz!"
   ],
-  "_src": "2dfc378a",
+  "_src": "1a468c89",
   "_src_reader": "e69fbea9"
  },
  "expression-010": {
@@ -133,7 +133,7 @@
   "translation_tr": "ileri geri, bir o yana bir bu yana; bir yukarı bir aşağı",
   "example_tr": "Koridorda sinirli sinirli ileri geri yürüdü.",
   "notes_tr": [
-   "auf und ab gehen / laufen / schreiten (auch: auf- und abgehen) — ileri geri yürümek, volta atmak; aynı anlamda: auf und nieder.",
+   "auf und ab gehen / laufen / schreiten (ayrıca: auf- und abgehen) — ileri geri yürümek, volta atmak; aynı anlamda: auf und nieder.",
    "Bir yukarı bir aşağı: Der Ball hüpfte auf und ab.",
    "Karıştırılmamalı: das Auf und Ab (büyük harfle) — iniş çıkışlar."
   ],
@@ -169,7 +169,7 @@
    "Nereye: ins Freie — dışarıya, açık havaya: Die Kinder liefen ins Freie.",
    "Karıştırılmamalı: im freien Fall — serbest düşüşte (freien — frei sıfatı, küçük harfle); freien (esk.) — kız istemek, evlenme teklif etmek."
   ],
-  "_src": "fe6fa70b",
+  "_src": "24ffd4a4",
   "_src_reader": "66b79391"
  },
  "expression-016": {
@@ -307,10 +307,10 @@
   "translation_tr": "birer birer, sırayla",
   "example_tr": "Misafirler birer birer vedalaştı.",
   "notes_tr": [
-   "Biçimler: eine nach der anderen, eins nach dem anderen; ayrıca einer nach dem andern (yaz., konuş.).",
+   "Biçimler: eine nach der anderen, eins nach dem anderen; ayrıca einer nach dem andern (hem yazı dilinde hem konuşma dilinde).",
    "İsimle: ein Glas nach dem anderen — bardak bardak, bardak üstüne bardak."
   ],
-  "_src": "bcc57263",
+  "_src": "dae89190",
   "_src_reader": "4d589eab"
  },
  "expression-032": {
@@ -326,7 +326,7 @@
     "note_tr": "birinden / bir şeyden korkmak: Sie hat Angst vor Spinnen."
    }
   ],
-  "_src": "7ad62a3c",
+  "_src": "4e5407b0",
   "_src_reader": "2831b222"
  },
  "expression-033": {
@@ -346,7 +346,7 @@
    "Dönüşlü zamir Dativ'de: Ich lasse mir Zeit. Lassen Sie sich Zeit!",
    "Karıştırılmamalı: jemandem Zeit lassen — birine zaman tanımak: Lass mir ein wenig mehr Zeit."
   ],
-  "_src": "2c877f02",
+  "_src": "f385dd73",
   "_src_reader": "f0df20d8"
  },
  "expression-035": {
@@ -391,7 +391,7 @@
    "1996 reformundan önceki yazım: in acht nehmen (Grimm metinlerinde böyle).",
    "Krş. Acht geben (achtgeben) — dikkat etmek, dikkatli olmak."
   ],
-  "_src": "e9cdad66",
+  "_src": "e15bde1f",
   "_src_reader": "64d516d0"
  },
  "expression-037": {
@@ -402,7 +402,7 @@
    "nicht ile: Er wusste sich in seiner Not nicht zu helfen. — Başı dertteyken ne yapacağını bilemedi.",
    "Karıştırılmamalı: jemandem nicht zu helfen wissen — birine nasıl yardım edeceğini bilmemek."
   ],
-  "_src": "5c8345ab",
+  "_src": "3ce0b32e",
   "_src_reader": "008f5cc8"
  },
  "expression-038": {
@@ -413,7 +413,7 @@
    "Geben Sie sich keine Mühe! — Zahmet etmeyin!",
    "Krş.: sich (Dativ) die Mühe machen, etwas zu tun — bir şeyi yapma zahmetine girmek."
   ],
-  "_src": "16646909",
+  "_src": "d775a52d",
   "_src_reader": "88df6168"
  },
  "expression-039": {
@@ -424,7 +424,7 @@
    "Bir şeyle — mit + Dativ.",
    "jemandem die Zeit vertreiben — birini eğlendirmek, birinin vakit geçirmesine yardım etmek."
   ],
-  "_src": "e6fde67a",
+  "_src": "6fa30678",
   "_src_reader": "518d9741"
  },
  "expression-040": {
@@ -434,7 +434,7 @@
    "Zamir Dativ'de: Ich muss mir mal die Beine vertreten.",
    "Ayrıca: sich (Dativ) die Füße vertreten."
   ],
-  "_src": "8a118b42",
+  "_src": "4dacf3e6",
   "_src_reader": "8b51d3fe"
  },
  "expression-041": {
@@ -442,10 +442,10 @@
   "example_tr": "Büyükannemde her zaman karnımızı iyice doyurabilirdik.",
   "notes_tr": [
    "Bir şeyle — an + Dativ: sich an Kirschen satt essen.",
-   "Hayvanlar için; insanlar için kaba: sich satt fressen (Du hast dich satt gefressen).",
+   "Hayvanlar için — sich satt fressen; insanlar için kullanılınca kaba: Du hast dich satt gefressen. — Hayvan gibi tıkındın.",
    "Krş.: satt sein — tok olmak; etwas satt haben — bir şeyden bıkmış olmak, bir şeyden gına gelmek."
   ],
-  "_src": "62fb1dd2",
+  "_src": "03600399",
   "_src_reader": "621426dd"
  },
  "expression-042": {
@@ -465,7 +465,7 @@
    "Zamir Dativ'de. Ayrıca: sich den Weg bahnen. Bir şeyin içinden — durch + Akkusativ: sich einen Weg durch das Gestrüpp bahnen.",
    "Karıştırılmamalı: jemandem den Weg bahnen — birine yol açmak."
   ],
-  "_src": "470a7ee8",
+  "_src": "7058c4aa",
   "_src_reader": "5fffe752"
  },
  "expression-044": {
@@ -475,7 +475,7 @@
    "Zamir Dativ'de: Ich fasste mir ein Herz.",
    "Krş.: sich fassen — kendini toplamak."
   ],
-  "_src": "c3f8918c",
+  "_src": "e25a2a8b",
   "_src_reader": "ad9425c2"
  },
  "expression-045": {
@@ -485,7 +485,7 @@
    "Zamir Dativ'de: Gib dir einen Ruck! — Kendini topla!",
    "einen ile Ruck arasında sıfat olabilir: sich einen kleinen Ruck geben."
   ],
-  "_src": "7cb5968f",
+  "_src": "f12cc77c",
   "_src_reader": "2a967135"
  },
  "expression-046": {
@@ -495,7 +495,7 @@
    "Zamir Dativ'de: Ich schlug mir an die Stirn. Ayrıca gegen / vor die Stirn; sich mit der Hand an die Stirn schlagen.",
    "Ani bir fark ediş ya da hayıflanma hareketi (“ah, tabii ya!”, “nasıl unuttum!”). Karıştırılmamalı: sich (Dativ) an die Stirn tippen — parmağıyla alnına dokunmak (“sen kafayı mı yedin”)."
   ],
-  "_src": "f55afed7",
+  "_src": "6791f57d",
   "_src_reader": "251fff5e"
  },
  "expression-047": {
@@ -523,10 +523,10 @@
   "translation_tr": "düşünmek, kafa yormak; (biri / bir şey için) endişelenmek",
   "example_tr": "Gelecek hakkında kafa yoruyorum.",
   "notes_tr": [
-   "Zamir Dativ'de. Bir şey hakkında — über + Akkusativ: Mach dir keine Gedanken! — Merak etme! Kafana takma!",
+   "Zamir Dativ'de. Bir şey hakkında — über + Akkusativ: Sie macht sich Gedanken über die Zukunft. — Geleceğe kafa yoruyor. Mach dir keine Gedanken! — Merak etme! Kafana takma!",
    "sich (Dativ) Sorgen machen — endişelenmek (ayrı bir ifade)."
   ],
-  "_src": "fc7ccc81",
+  "_src": "60235952",
   "_src_reader": "f0932447"
  },
  "expression-050": {
@@ -542,8 +542,8 @@
     "note_tr": "biriyle / bir şeyle alay etmek: Mach dich nicht über mich lustig!"
    }
   ],
-  "_src": "58906822",
-  "_src_reader": "cca5b8a1"
+  "_src": "73694e4b",
+  "_src_reader": "f4a6bb9f"
  },
  "expression-051": {
   "translation_tr": "(bir şey için) umutlanmak, umut beslemek",
@@ -552,7 +552,7 @@
    "Zamir Dativ'de. Bir şey için — auf + Akkusativ: Sie macht sich Hoffnungen auf die Stelle.",
    "Karıştırılmamalı: jemandem Hoffnungen machen — birini umutlandırmak: Er hat mir Hoffnungen gemacht."
   ],
-  "_src": "a139cba3",
+  "_src": "9734eee9",
   "_src_reader": "1e67f7b6"
  },
  "expression-052": {
@@ -562,7 +562,7 @@
    "Zamir Dativ'de. sich olmadan: seinem Ärger / seiner Wut Luft machen — öfkesini dışa vurmak.",
    "Kurtulmak: Endlich machte er sich Luft und sprang heraus. — Sonunda kurtuldu ve dışarı fırladı."
   ],
-  "_src": "7ff8519f",
+  "_src": "bf98aea2",
   "_src_reader": "1987dcf7"
  },
  "expression-053": {
@@ -599,7 +599,7 @@
    "Zamir Dativ'de. Mach dir keine Mühe! — Zahmet etme! sich viel Mühe machen — çok uğraşmak.",
    "Krş.: sich (Dativ) Mühe geben — çaba göstermek (ayrı bir ifade)."
   ],
-  "_src": "b7121617",
+  "_src": "3f7b682d",
   "_src_reader": "75184b1c"
  },
  "expression-057": {
@@ -615,7 +615,7 @@
   "translation_tr": "(biri / bir şey için) endişelenmek, kaygılanmak",
   "example_tr": "Kardeşim için endişeleniyorum.",
   "notes_tr": [
-   "Zamir Dativ'de. Biri / bir şey için — um + Akkusativ: Mach dir keine Sorgen! — Merak etme!",
+   "Zamir Dativ'de. Biri / bir şey için — um + Akkusativ: Ich mache mir Sorgen um dich. — Senin için endişeleniyorum. Mach dir keine Sorgen! — Merak etme!",
    "Karıştırılmamalı: jemandem Sorgen machen — birini endişelendirmek, kaygılandırmak: Das macht mir Sorgen. — Bu beni endişelendiriyor."
   ],
   "complements": [
@@ -623,7 +623,7 @@
     "note_tr": "biri / bir şey için endişelenmek: Mach dir keine Sorgen um mich!"
    }
   ],
-  "_src": "1b686856",
+  "_src": "9185e62b",
   "_src_reader": "fb4a8889"
  },
  "expression-059": {
@@ -639,7 +639,7 @@
     "note_tr": "bir şeyden haberdar olmak, bir şey hakkında bilgisi olmak: Weißt du über den Termin Bescheid?"
    }
   ],
-  "_src": "26b9b420",
+  "_src": "5faf9b38",
   "_src_reader": "975af2bf"
  },
  "expression-060": {
@@ -650,7 +650,7 @@
    "Kime — Dativ'de: Es geht ihm nur ums Geld. — Onun tek derdi para.",
    "Karıştırılmamalı: Es geht um acht los. — Saat sekizde başlıyor; Wie geht es dir? — Nasılsın?"
   ],
-  "_src": "8199045a",
+  "_src": "07d347bb",
   "_src_reader": "56a218fc"
  },
  "expression-061": {
@@ -749,7 +749,7 @@
    "Konuşma dilinde kullanılır. Ayrıca: dicht dran sein. Bir şeye — an + Dativ: Wir sind ganz nah an der Lösung dran. — Çözüme çok yaklaştık.",
    "Karıştırılmamalı: dran sein — (birinin) sırası olmak."
   ],
-  "_src": "0ec56dba",
+  "_src": "824aa85f",
   "_src_reader": "0fef780c"
  },
  "expression-071": {
@@ -772,7 +772,7 @@
    "nicht wissen, wie man mit jemandem dran ist — birinden ne beklemesi gerektiğini bilmemek.",
    "Karıştırılmamalı: gut drauf sein — keyfi yerinde olmak."
   ],
-  "_src": "4742258b",
+  "_src": "c93743dd",
   "_src_reader": "7aae3ea2"
  },
  "expression-073": {
@@ -791,7 +791,7 @@
    "Ayrıca: die Entscheidung treffen, keine Entscheidung treffen, Entscheidungen treffen; yaz. eine Entscheidung fällen. Ne hakkında — über + Akkusativ",
    "Karıştırılmamalı: Die Entscheidung traf ihn hart. — Karar onu çok sarstı (treffen “sarsmak, etkilemek”)."
   ],
-  "_src": "24a76574",
+  "_src": "04d1877b",
   "_src_reader": "ab79a3f8"
  },
  "expression-075": {
@@ -811,7 +811,7 @@
    "Bir şeye karşı — gegen + Akkusativ: Maßnahmen gegen den Lärm treffen. Ayrıca: eine Maßnahme treffen; Maßnahmen ergreifen.",
    "Karıştırılmamalı: Die Maßnahmen treffen vor allem Familien. — Önlemler en çok aileleri etkiliyor (treffen “etkilemek, vurmak”)."
   ],
-  "_src": "198783c9",
+  "_src": "36c33aee",
   "_src_reader": "8c278d98"
  },
  "expression-077": {
@@ -887,7 +887,7 @@
   "notes_tr": [
    "Alay yollu, yeni bir aksilik için. Kime — Dativ'de: Das hat ihm gerade noch gefehlt. Karıştırılmamalı: Das fehlte noch! — Daha neler!"
   ],
-  "_src": "978201ac",
+  "_src": "a941ae5f",
   "_src_reader": "634e55b6"
  },
  "expression-085": {
@@ -968,7 +968,7 @@
   "notes_tr": [
    "Yazı dilinde kullanılır; Genitiv: guter Dinge. Ayrıca sein olmadan: Er zog guter Dinge weiter. — Neşeyle yoluna devam etti."
   ],
-  "_src": "06caa150",
+  "_src": "52fe5e49",
   "_src_reader": "7b4d689f"
  },
  "expression-094": {
@@ -1031,7 +1031,7 @@
   "notes_tr": [
    "Kimi — Akkusativ'de: jemanden ums Leben bringen. Edilgen çatı: ums Leben gebracht werden. sich ums Leben bringen — canına kıymak."
   ],
-  "_src": "e145a3f2",
+  "_src": "ea5c7afd",
   "_src_reader": "f989258b"
  },
  "expression-101": {
@@ -1053,13 +1053,13 @@
   "_src_reader": "47f65219"
  },
  "expression-103": {
-  "translation_tr": "tetikte olmak; sakınmak (birinden, bir şeyden — vor + Dativ)",
-  "example_tr": "Bu adamdan sakın!",
+  "translation_tr": "tetikte olmak; (birine / bir şeye — vor + Dativ) karşı dikkatli olmak",
+  "example_tr": "Bu adama karşı dikkatli ol!",
   "notes_tr": [
-   "İyelik zamiriyle de: auf seiner Hut sein. die Hut (yaz.) — koruma; karıştırılmamalı: der Hut — şapka: auf dem Hut — şapkanın üstünde."
+   "İyelik zamiriyle de: auf seiner Hut sein. die Hut (edebî) — koruma; karıştırılmamalı: der Hut — şapka: auf dem Hut — şapkanın üstünde."
   ],
-  "_src": "a53adac2",
-  "_src_reader": "8c44093b"
+  "_src": "9bde93e6",
+  "_src_reader": "d2aa9ae7"
  },
  "expression-104": {
   "translation_tr": "birinin işini bitirmek, birini mahvetmek; bir şeye son vermek",
@@ -1067,7 +1067,7 @@
   "notes_tr": [
    "Konuş., şaka yollu; kime — Dativ'de: jemandem den Garaus machen."
   ],
-  "_src": "d766c130",
+  "_src": "9cd67faf",
   "_src_reader": "b28fa553"
  },
  "expression-105": {
@@ -1114,7 +1114,7 @@
   "notes_tr": [
    "Konuş.; kimin, neyin peşinde — Dativ'de: hinter jemandem her sein. Karıştırılmamalı: hinter jemandem herlaufen — birinin arkasından koşmak (gerçek anlamda); es ist lange her — bu çok uzun zaman önceydi."
   ],
-  "_src": "7d61c2fe",
+  "_src": "86ed5fa5",
   "_src_reader": "0c83611c"
  },
  "expression-110": {
@@ -1123,7 +1123,7 @@
   "notes_tr": [
    "Kime — Dativ'de: mir ist …, ihm war … Canının ne istediği — nach + Dativ: Mir ist nicht nach Feiern zumute. Şöyle de yazılır: zu Mute. zumuten fiili (“birinden fazlasını beklemek”) başka bir kelimedir."
   ],
-  "_src": "2fbc59f5",
+  "_src": "16d733bf",
   "_src_reader": "7f930dc1"
  },
  "expression-111": {
@@ -1141,7 +1141,7 @@
   "notes_tr": [
    "Kime — Dativ'de: Wie geht es Ihnen? Wie geht es deinem Bruder? Konuşma dilinde: Wie geht’s? Cevap: Danke, gut. / Es geht. — Şöyle böyle. Wie geht es weiter? — sonra ne olacak? (sağlık için değil). “İyiyim / kötüyüm” cevabı — es geht jemandem gut / schlecht."
   ],
-  "_src": "cba4c5e0",
+  "_src": "e037b98d",
   "_src_reader": "09f7ced4"
  },
  "expression-113": {
@@ -1150,7 +1150,7 @@
   "notes_tr": [
    "Kime — Dativ'de: Mir geht es gut. Ihm geht’s besser. Eski kullanım: es ging ihm wohl — hâli vakti yerindeydi. Soru — wie geht es (dir)? Karıştırılmamalı: Es geht gut aus — iyi biter (ausgehen); Es geht um … — söz konusu olan …"
   ],
-  "_src": "70005323",
+  "_src": "38686cde",
   "_src_reader": "ce396dc9"
  },
  "expression-114": {
@@ -1159,7 +1159,7 @@
   "notes_tr": [
    "Yaz., huk. Kimin hakkında — über + Akkusativ: das Urteil über jemanden sprechen. Edilgen çatı: Das Urteil wurde gesprochen. Benzer: ein Urteil fällen."
   ],
-  "_src": "e7b52d49",
+  "_src": "f5fe9a6a",
   "_src_reader": "11341fee"
  },
  "expression-115": {
@@ -1186,7 +1186,7 @@
   "notes_tr": [
    "Kime — Dativ'de; ne konusunda — auf + Akkusativ jemandem falsche Hoffnungen machen — birini boş yere umutlandırmak. Karıştırılmamalı: sich (Dativ) Hoffnungen machen — umut etmek."
   ],
-  "_src": "a4ebe462",
+  "_src": "f246cafe",
   "_src_reader": "9de78d13"
  },
  "expression-118": {
@@ -1195,7 +1195,7 @@
   "notes_tr": [
    "Neyle — mit + Dativ. Kurala göre büyük harfle: Ernst machen (Ernst — isim); metinlerde sık sık ernst machen de görülür. Ciddiye almak — ernst nehmen. Karıştırılmamalı: ein ernstes Gesicht machen — ciddi bir yüz ifadesi takınmak."
   ],
-  "_src": "70f9aef9",
+  "_src": "1b1aba4e",
   "_src_reader": "fbbd566b"
  },
  "expression-119": {
@@ -1223,7 +1223,7 @@
    "Kime — Dativ'de: jemandem etwas übel nehmen. Bitişik de yazılır: übelnehmen, übelgenommen.",
    "Karıştırılmamalı: mir ist übel — midem bulanıyor."
   ],
-  "_src": "5e4b7969",
+  "_src": "67cafe0a",
   "_src_reader": "17d03cc6"
  },
  "expression-122": {
@@ -1246,7 +1246,7 @@
     "note_tr": "birinin dikkatini bir şeye çekmek: Er machte mich auf den Fehler aufmerksam."
    }
   ],
-  "_src": "8c5454eb",
+  "_src": "4ffb4bad",
   "_src_reader": "ab23fa91"
  },
  "expression-124": {
@@ -1274,27 +1274,27 @@
   "notes_tr": [
    "Konuşma dilinde kullanılır. Daha çok ganz, völlig ile: ganz aus dem Häuschen sein. Neyden — vor + Dativ: vor Freude aus dem Häuschen sein. aus dem Häuschen geraten — coşmak, heyecana kapılmak; jemanden aus dem Häuschen bringen — birini coşturmak. Gerçek anlamda (“küçük evden”): Er trat aus dem Häuschen — kalıp ifade değil."
   ],
-  "_src": "e188e8d9",
+  "_src": "21b35ec0",
   "_src_reader": "34b7a356"
  },
  "expression-127": {
   "translation_tr": "birine rastlamak, birinin karşısına çıkmak",
   "example_tr": "Dün süpermarkette ona tesadüfen rastladım.",
   "notes_tr": [
-   "Kime — Dativ'de: jemandem über den Weg laufen. Gerçek anlamda: Die Katze lief über den Weg — kedi yolun karşısına geçti.",
+   "jemandem — Dativ: jemandem über den Weg laufen. Gerçek anlamda: Die Katze lief über den Weg — kedi yolun karşısına geçti.",
    "Karıştırılmamalı: jemandem nicht über den Weg trauen — birine zerre kadar güvenmemek."
   ],
-  "_src": "f71a76fb",
+  "_src": "c38ccdfe",
   "_src_reader": "5caabe38"
  },
  "expression-128": {
   "translation_tr": "birine zerre kadar güvenmemek",
   "example_tr": "Yeni komşuya zerre kadar güvenmiyorum.",
   "notes_tr": [
-   "Kime — Dativ'de; neredeyse her zaman olumsuz cümlede: nicht, kaum (konuş. keinen Meter).",
+   "jemandem — Dativ; neredeyse her zaman olumsuz cümlede: nicht, kaum (konuş. keinen Meter).",
    "Karıştırılmamalı: jemandem über den Weg laufen — birine tesadüfen rastlamak."
   ],
-  "_src": "3ee5c018",
+  "_src": "cdd07e43",
   "_src_reader": "0548e6ce"
  },
  "expression-129": {
@@ -1304,7 +1304,7 @@
    "Kime — Dativ'de. Perfekt sein ile: ist mir ans Herz gewachsen. Ayrıca: an das Herz.",
    "Karıştırılmamalı: jemandem etwas ans Herz legen — birine bir şeyi önemle tavsiye etmek."
   ],
-  "_src": "865b4b53",
+  "_src": "621db17a",
   "_src_reader": "105abe03"
  },
  "expression-130": {
@@ -1314,7 +1314,7 @@
    "Kime — Dativ'de. Perfekt sein ile: Die Probleme sind ihr über den Kopf gewachsen.",
    "Gerçek anlamda: Der Sohn ist dem Vater über den Kopf gewachsen — oğul boyca babasını geçti."
   ],
-  "_src": "a5853d6e",
+  "_src": "82aecb15",
   "_src_reader": "fd8ad9a9"
  },
  "expression-131": {
@@ -1324,7 +1324,7 @@
    "Kimi — Akkusativ'de. Perfekt: hat … im Stich gelassen.",
    "Hafıza, makine için: Mein Gedächtnis ließ mich im Stich. — Hafızam beni yarı yolda bıraktı."
   ],
-  "_src": "8833943d",
+  "_src": "ccd347b8",
   "_src_reader": "cecf1b88"
  },
  "expression-132": {
@@ -1342,7 +1342,7 @@
   "notes_tr": [
    "Zamir Dativ'de: ich lasse mir nichts anmerken. Neyin belli edilmediği — Akkusativ'de: Er ließ sich seine Angst nicht anmerken. ohne sich etwas anmerken zu lassen — belli etmeden. Olumsuzluk olmadan: sich etwas anmerken lassen — kendini ele vermek (kalıp ifade değil)."
   ],
-  "_src": "6d5c3967",
+  "_src": "8610f52f",
   "_src_reader": "282f92ba"
  },
  "expression-134": {
@@ -1351,7 +1351,7 @@
   "notes_tr": [
    "Ne — Akkusativ'de ya da dass …: Er ließ seine Unzufriedenheit durchblicken. Karıştırılmamalı: durchblicken (konuş.) — anlamak, kavramak: Ich blicke da nicht durch."
   ],
-  "_src": "c1bfe909",
+  "_src": "a7415f60",
   "_src_reader": "8ca6846b"
  },
  "expression-135": {
@@ -1370,7 +1370,7 @@
   "notes_tr": [
    "Zamir Dativ'de: ich lasse mir … nicht entgehen. Ne — Akkusativ'de: Sie ließ sich die Gelegenheit nicht entgehen. Olumsuzluk olmadan — kaçırmak: Da hast du dir etwas entgehen lassen! — Çok şey kaçırdın!"
   ],
-  "_src": "31fa222b",
+  "_src": "350938b7",
   "_src_reader": "b588c351"
  },
  "expression-137": {
@@ -1379,7 +1379,7 @@
   "notes_tr": [
    "Zamir Dativ'de: ich lasse mir das durch den Kopf gehen. lassen olmadan: etwas geht jemandem durch den Kopf — (bir düşünce) birinin aklından geçmek, aklından çıkmamak (başka bir ifade)."
   ],
-  "_src": "dd87e276",
+  "_src": "a7aaa2bd",
   "_src_reader": "a39fa8b0"
  },
  "expression-138": {
@@ -1397,7 +1397,7 @@
   "notes_tr": [
    "Zamir Dativ'de: ich lasse mir etwas einfallen. Lass dir was einfallen! — Bir şeyler bul! lassen olmadan: etwas fällt jemandem ein — bir şey birinin aklına gelmek."
   ],
-  "_src": "55e9c966",
+  "_src": "389affeb",
   "_src_reader": "92c4c257"
  },
  "expression-140": {
@@ -1406,7 +1406,7 @@
   "notes_tr": [
    "Zamir Dativ'de: ich lasse mir das nicht zweimal sagen. Aynı şekilde: sich nicht zweimal bitten lassen — naz yapmamak (zamir Akkusativ'de: ich lasse mich nicht zweimal bitten)."
   ],
-  "_src": "fa12fb0f",
+  "_src": "111d5409",
   "_src_reader": "6de2b466"
  },
  "expression-141": {
@@ -1416,7 +1416,7 @@
    "Zamir Dativ'de: ich lasse mir den Kuchen schmecken. Dilek olarak: Lass es dir schmecken! / Lasst es euch schmecken! / Lassen Sie es sich schmecken! — Afiyet olsun!",
    "Sıklıkla gut ile: Lass es dir gut schmecken! Eski bitişik yazım — gutschmecken, wohlschmecken (Grimm)."
   ],
-  "_src": "8f866383",
+  "_src": "90748130",
   "_src_reader": "7e6c9276"
  },
  "expression-142": {
@@ -1425,7 +1425,7 @@
   "notes_tr": [
    "Kime — Dativ'de: Er hat mir einen Bären aufgebunden. Ayrıca: sich keinen Bären aufbinden lassen — kanmamak, kendini kandırtmamak: Ich lasse mir doch keinen Bären aufbinden!"
   ],
-  "_src": "eabc9d9a",
+  "_src": "0cf905ff",
   "_src_reader": "a25ad8cd"
  },
  "expression-143": {
@@ -1552,7 +1552,7 @@
   "notes_tr": [
    "+ Akkusativ: in Bezug auf das Thema. Ayrıca: in Bezug darauf."
   ],
-  "_src": "49657e55",
+  "_src": "85bcbafc",
   "_src_reader": "9ea25bfa"
  },
  "expression-157": {
@@ -1597,7 +1597,7 @@
   "notes_tr": [
    "Kime — Dativ: Es wäre mir nie in den Sinn gekommen. — Bu hiç aklıma gelmezdi."
   ],
-  "_src": "58cfc60b",
+  "_src": "05ddeeac",
   "_src_reader": "ead433db"
  },
  "expression-162": {
@@ -1631,9 +1631,9 @@
   "translation_tr": "(gehen) yok olmak, mahvolmak; (richten) mahvetmek, batırmak",
   "example_tr": "Susuz kalan bitkiler çabucak mahvolur.",
   "notes_tr": [
-   "Şöyle de yazılır: zu Grunde. zugrunde gehen — yok olmak; jemanden / etwas zugrunde richten — mahvetmek. zugrunde liegen — temelinde yatmak."
+   "Şöyle de yazılır: zu Grunde. Karıştırılmamalı: zugrunde liegen — temelinde yatmak."
   ],
-  "_src": "06aeea09",
+  "_src": "0a30f20d",
   "_src_reader": "45752f15"
  },
  "expression-166": {
@@ -1642,7 +1642,7 @@
   "notes_tr": [
    "Neyin temelinde — Dativ'de: Dem Plan liegt eine Idee zugrunde. Ayrıca: die zugrunde liegenden Daten — temel veriler. Karıştırılmamalı: zugrunde gehen / richten — yok olmak / mahvetmek."
   ],
-  "_src": "ee85ba51",
+  "_src": "5d788cc4",
   "_src_reader": "7875aa36"
  },
  "expression-167": {
@@ -1651,7 +1651,7 @@
   "notes_tr": [
    "Konuş.; auf + Akkusativ: Ich stehe auf Jazz. Sie steht auf ihn. Da steh ich total drauf. Karıştırılmamalı: auf dem Stuhl stehen — sandalyenin üstünde durmak (Dativ); Auf dem Schild steht … — tabelada … yazıyor."
   ],
-  "_src": "1dd4b453",
+  "_src": "71124c15",
   "_src_reader": "25e0c392"
  },
  "expression-168": {
@@ -1669,7 +1669,7 @@
   "notes_tr": [
    "Kime — Dativ'de: Er ist mir in die Quere gekommen."
   ],
-  "_src": "2c7a9e23",
+  "_src": "82fd117a",
   "_src_reader": "d1defb87"
  },
  "expression-170": {
@@ -1714,8 +1714,8 @@
   "notes_tr": [
    "etwas unter Dach und Fach bringen — bir şeyi sonuna kadar götürmek; unter Dach und Fach sein — halledilmiş olmak; (kelimesi kelimesine) çatı altında."
   ],
-  "_src": "86aae962",
-  "_src_reader": "46ac52a8"
+  "_src": "871f9333",
+  "_src_reader": "4ffef6b9"
  },
  "expression-175": {
   "translation_tr": "gerçekleştirmek, hayata geçirmek",
@@ -1846,7 +1846,7 @@
   "notes_tr": [
    "Neyden — von + Dativ: Ich habe die Nase voll von dir."
   ],
-  "_src": "4d02f67e",
+  "_src": "f73af1db",
   "_src_reader": "c6624cd5"
  },
  "expression-190": {
@@ -1876,7 +1876,7 @@
   "notes_tr": [
    "Biriyle / bir şeyle — mit + Dativ: mit der Vergangenheit reinen Tisch machen."
   ],
-  "_src": "0d8aabff",
+  "_src": "481cf318",
   "_src_reader": "26022445"
  },
  "expression-194": {
@@ -1939,7 +1939,7 @@
   "notes_tr": [
    "Kimden yana — für + Akkusativ, kime karşı — gegen."
   ],
-  "_src": "b1c39947",
+  "_src": "971460d4",
   "_src_reader": "749dd63f"
  },
  "expression-202": {
@@ -1952,13 +1952,13 @@
   "_src_reader": "257efc1e"
  },
  "expression-203": {
-  "translation_tr": "(yaz.) bir şeyden vazgeçmek, bir şeyi bırakmak; salıvermek",
-  "example_tr": "Bütün umutlarından vazgeçti.",
+  "translation_tr": "salıvermek, serbest bırakmak; bir şeyden vazgeçmek, bir şeyi bırakmak",
+  "example_tr": "Üçüncü ret mektubundan sonra o plandan vazgeçti.",
   "notes_tr": [
    "Karıştırılmamalı: jemanden nach Hause fahren lassen — birinin eve gitmesine izin vermek; das Auto fahren lassen — arabayı başkasına kullandırmak."
   ],
-  "_src": "6f056118",
-  "_src_reader": "88518998"
+  "_src": "ef1a3d60",
+  "_src_reader": "8ef7a54b"
  },
  "expression-204": {
   "translation_tr": "bir şey üzerinde kafa patlatmak",
@@ -1971,7 +1971,7 @@
     "note_tr": "bir şey üzerinde kafa patlatmak: Sie zerbricht sich den Kopf über die Aufgabe."
    }
   ],
-  "_src": "64212d2c",
+  "_src": "fe60b57f",
   "_src_reader": "2dbaaf22"
  },
  "expression-205": {
@@ -1990,7 +1990,7 @@
    "Wir sind uns einig. — Aynı fikirdeyiz. Die Experten sind sich nicht einig, ob … — Uzmanlar, … konusunda farklı düşünüyor.",
    "Ne konusunda — über + Akkusativ ya da darin: Wir sind uns über den Preis einig. Dönüşlü zamir Dativ'de (uns, euch, sich), genellikle birkaç kişi için. Anlaşmak — sich einig werden."
   ],
-  "_src": "caaa0f55",
+  "_src": "0dc87a4d",
   "_src_reader": "16a60c6d"
  },
  "expression-207": {
@@ -2000,7 +2000,7 @@
    "Die Parteien wurden sich schnell einig. — Taraflar çabucak anlaştı. Ne konusunda — über + Akkusativ: Wir sind uns über den Preis einig geworden.",
    "Dönüşlü zamir Dativ'de (uns, euch, sich). Aynı fikirde olmak — sich einig sein."
   ],
-  "_src": "3ea76031",
+  "_src": "deab6f7d",
   "_src_reader": "50072bc6"
  },
  "expression-208": {
@@ -2010,7 +2010,7 @@
    "aufgrund edatının ayrı yazılışı (ikisi de doğru). Genitiv'le (auf Grund der Lage) ya da von + Dativ'le (auf Grund von Fehlern).",
    "Karıştırılmamalı: auf Grund laufen — karaya oturmak; einer Sache auf den Grund gehen — bir şeyin özüne inmek."
   ],
-  "_src": "52ea5aae",
+  "_src": "f0083fcc",
   "_src_reader": "981c035e"
  },
  "expression-209": {
@@ -2075,7 +2075,7 @@
   "notes_tr": [
    "Dönüşlü zamir Dativ'de, kimi / neyi — Akkusativ. Benzer: jdn. / etw. los sein, loswerden."
   ],
-  "_src": "18a90b7e",
+  "_src": "96496e2c",
   "_src_reader": "a3630501"
  },
  "expression-216": {
@@ -2095,7 +2095,7 @@
    "Kimi / neyi — Akkusativ: Ich bin ihn los. Nesnesiz — los “bir şey oluyor”: Was ist los? (bu, o ifade değil).",
    "Konuşma dilinde: para, eşya için — kaybetmek, bir şeyden olmak: Jetzt bin ich 50 Euro los. — 50 avrom gitti."
   ],
-  "_src": "f327633b",
+  "_src": "b9cd64f8",
   "_src_reader": "4552b41c"
  },
  "expression-218": {
@@ -2123,7 +2123,7 @@
   "notes_tr": [
    "Kime — Dativ'de. Benzer: sich (Dativ) etw. zu Herzen nehmen — bir şeyi kafasına takmak."
   ],
-  "_src": "d0707a4e",
+  "_src": "67d9684d",
   "_src_reader": "c36a84e8"
  },
  "expression-221": {
@@ -2132,7 +2132,7 @@
   "notes_tr": [
    "Dönüşlü zamir Dativ'de: Ich nehme es mir zu Herzen. Benzer: jdm. zu Herzen gehen — birinin yüreğine dokunmak."
   ],
-  "_src": "1637db79",
+  "_src": "82f55acc",
   "_src_reader": "43f4e65a"
  },
  "expression-222": {
@@ -2175,9 +2175,9 @@
   "translation_tr": "birinin keyfi kaçık olmak, yatağın ters tarafından kalkmış olmak (bir şeye bozulmuş)",
   "example_tr": "Neyin var, yatağın ters tarafından mı kalktın?",
   "notes_tr": [
-   "Kime — Dativ'de. ≈ “yatağın ters tarafından kalkmak”."
+   "Kime — Dativ'de."
   ],
-  "_src": "bf3f508f",
+  "_src": "9533992c",
   "_src_reader": "67cad528"
  },
  "expression-227": {
@@ -2186,7 +2186,7 @@
   "notes_tr": [
    "Olumsuz anlamda kullanılır. Biçimleri: den Mantel / das Mäntelchen nach dem Wind(e) hängen / drehen / kehren."
   ],
-  "_src": "42cf5bd4",
+  "_src": "82469016",
   "_src_reader": "19f9d4bc"
  },
  "expression-228": {
@@ -2222,7 +2222,7 @@
   "notes_tr": [
    "Kime — Dativ'de; sıklıkla es → 's: geht dir's an den Kragen."
   ],
-  "_src": "e79f193b",
+  "_src": "17c67b9a",
   "_src_reader": "c1c41ba7"
  },
  "expression-232": {
@@ -2240,7 +2240,7 @@
   "notes_tr": [
    "Mach dir nichts draus! — Kafana takma! Dönüşlü zamir Dativ'de."
   ],
-  "_src": "8167ca92",
+  "_src": "f17e3185",
   "_src_reader": "307d59da"
  },
  "expression-234": {
@@ -2316,7 +2316,7 @@
    "Harry Potter und der Stein der Weisen — “Harry Potter ve Felsefe Taşı”.",
    "Mec. (edebî): den Stein der Weisen gefunden haben — bütün sorunların çözümünü bulmak; sıklıkla olumsuz cümlede: Das ist auch nicht der Stein der Weisen."
   ],
-  "_src": "2c95f9f7",
+  "_src": "891c9fc0",
   "_src_reader": "68afe278"
  },
  "expression-242": {
@@ -2336,7 +2336,7 @@
    "lauter burada “daha yüksek sesle” değil, “sırf, yalnızca” anlamındadır (çekimlenmez): vor lauter Freude — sevinçten, vor lauter Arbeit — iş yoğunluğundan.",
    "Deyim: den Wald vor [lauter] Bäumen nicht sehen (şaka yollu) — ağaçlara bakmaktan ormanı görememek."
   ],
-  "_src": "43354cfc",
+  "_src": "01e22494",
   "_src_reader": "58ae109e"
  },
  "expression-244": {
@@ -2367,13 +2367,13 @@
   "_src_reader": "fe1991b5"
  },
  "expression-247": {
-  "translation_tr": "(esk.) kendinden geçmek (sevinçten vb.)",
+  "translation_tr": "kendinden geçmek (sevinçten vb.)",
   "example_tr": "Oğlu eve dönünce anne sevinçten kendinden geçti.",
   "notes_tr": [
-   "Genellikle vor + Dativ'le: vor Freude, vor Angst, vor Zorn. Bugün: außer sich sein (vor Freude). Duden sözlüğünde bu kalıp yok (wissen 4: “in der Lage sein, etwas zu tun” + zu-Infinitiv — sich zu helfen wissen); Grimm masallarında geçer."
+   "Genellikle vor + Dativ'le: vor Freude, vor Angst, vor Zorn. Bugün: außer sich sein (vor Freude). Grimm Kardeşler'in masallarında geçer."
   ],
-  "_src": "b9dba791",
-  "_src_reader": "796e2fe7"
+  "_src": "fe763695",
+  "_src_reader": "d1dc1a86"
  },
  "expression-248": {
   "translation_tr": "(esk.) doğurmak, doğum yapmak",
@@ -2381,8 +2381,8 @@
   "notes_tr": [
    "die Wochen — (esk.) lohusalık dönemi (das Wochenbett): in den Wochen liegen — lohusa yatmak."
   ],
-  "_src": "c22924b3",
-  "_src_reader": "fcfdee97"
+  "_src": "7217ec1c",
+  "_src_reader": "594c2dd0"
  },
  "expression-249": {
   "translation_tr": "(esk.) daha çok var, acelesi yok; zararı yok, geçer",
@@ -2394,13 +2394,13 @@
   "_src_reader": "242587c7"
  },
  "expression-250": {
-  "translation_tr": "(yaz.) son derece, ölçüsüzce",
+  "translation_tr": "son derece, ölçüsüzce",
   "example_tr": "Prenses son derece güzeldi.",
   "notes_tr": [
    "Ayrıca über alle Maßen. Genellikle sıfattan önce gelir: über die Maßen glücklich — tarif edilemeyecek kadar mutlu. Eski yazım: über die Maaßen. Karıştırılmamalı: über die Massen — kitleler hakkında."
   ],
-  "_src": "35455140",
-  "_src_reader": "9bb44e09"
+  "_src": "a025572f",
+  "_src_reader": "b569ac2c"
  },
  "expression-251": {
   "translation_tr": "yeniden, baştan",
@@ -2453,7 +2453,7 @@
   "notes_tr": [
    "Karşıt anlamlısı: im engeren Sinne — dar anlamda. Ayrıca im weitesten Sinne — en geniş anlamda. Burada weiteren — weit “geniş” sıfatının karşılaştırma derecesi, weitere “daha, başka” değil."
   ],
-  "_src": "0eb78671",
+  "_src": "8b2a33f1",
   "_src_reader": "f6e932ea"
  },
  "expression-257": {
@@ -2480,16 +2480,16 @@
   "notes_tr": [
    "Bir sonraki buluşma belli olduğunda ya da ima edildiğinde kullanılan veda sözü. Bis dann also! Karıştırılmamalı: Bis dann ist alles erledigt. — O zamana kadar her şey hazır olur (bis dann “o zamana kadar”, ayrı kelimeler olarak)."
   ],
-  "_src": "0abc15e3",
+  "_src": "1b1396b6",
   "_src_reader": "42bc25ad"
  },
  "expression-260": {
   "translation_tr": "(konuş.) yakında görüşürüz, yakında görüşmek üzere",
   "example_tr": "Güzel akşam için teşekkürler! Yakında görüşürüz!",
   "notes_tr": [
-   "Duden: bis bald!; auf bald! — konuşma dilinde veda kalıbı. Bir tarih belirtilmez: “yakında bir ara”."
+   "Ayrıca: auf bald! Konuşma dilinde veda kalıbı. Bir tarih belirtilmez: “yakında bir ara”."
   ],
-  "_src": "f2235630",
+  "_src": "ba8bd3c6",
   "_src_reader": "99f245fa"
  },
  "expression-261": {
@@ -2505,19 +2505,19 @@
   "translation_tr": "(konuş.) yarın görüşürüz",
   "example_tr": "Bugünlük bu kadar. Yarın görüşürüz!",
   "notes_tr": [
-   "Ayrıca: Bis morgen früh! — yarın sabah görüşürüz; Bis morgen Abend! — yarın akşam görüşürüz. Karıştırılmamalı: Die Ausstellung läuft bis morgen. — Sergi yarına kadar sürüyor; Bis morgen soll alles fertig sein. — Yarına kadar her şey hazır olmalı (ayrı kelimeler olarak).",
-   "“Ne zamana kadar?” sorusunun cevabında — sıradan “kadar” anlamında: Bis wann bleibst du? — Bis morgen. (Bu ifade burada da açılır: tek bir parçaya bakarak ikisi ayırt edilemez.)"
+   "Ayrıca: Bis morgen früh! — yarın sabah görüşürüz; Bis morgen Abend! — yarın akşam görüşürüz. Karıştırılmamalı: Die Ausstellung läuft bis morgen. — Sergi yarına kadar sürüyor; Bis morgen soll alles fertig sein. — Yarına kadar her şey hazır olmalı.",
+   "“Ne zamana kadar?” sorusunun cevabında — sıradan “kadar” anlamında: Bis wann bleibst du? — Bis morgen."
   ],
-  "_src": "8ecb997e",
+  "_src": "a674f306",
   "_src_reader": "1b1572f6"
  },
  "expression-263": {
   "translation_tr": "uzaktan",
   "example_tr": "Kilisenin kulesi daha uzaktan görünüyor.",
   "notes_tr": [
-   "Küçük harfle de yazılır: von weitem. Ayrıca aus der Ferne. Karıştırılmamalı: ein Mann von weitem Blick — geniş görüşlü bir adam (weitem — sıfat). Krş. bei Weitem — çok daha, kat kat."
+   "Büyük harfle de yazılır: von Weitem. Ayrıca aus der Ferne. Karıştırılmamalı: ein Mann von weitem Blick — geniş görüşlü bir adam (weitem — sıfat). Krş. bei Weitem — çok daha, kat kat."
   ],
-  "_src": "4e79f303",
+  "_src": "2394871a",
   "_src_reader": "7fc17697"
  },
  "expression-264": {
@@ -2530,13 +2530,13 @@
   "_src_reader": "a3fcf866"
  },
  "expression-265": {
-  "translation_tr": "(esk., edebî) bir hava takınmak, kendini büyük göstermek",
+  "translation_tr": "(edebî) bir hava takınmak, kendini büyük göstermek",
   "example_tr": "Genç kâtip bilgin havalarına girmeyi severdi.",
   "notes_tr": [
-   "Sıklıkla sıfatla: sich ein vornehmes / gelehrtes Ansehen geben — ağırbaşlı / bilgin havası takınmak; sich das Ansehen geben, als ob … — sanki … gibi davranmak; Ich gebe mir ein Ansehen (Dativ). Burada das Ansehen = görünüş, dış görünüm (esk.). Karıştırılmamalı: Ansehen genießen — saygı görmek; das Ansehen — itibar, prestij."
+   "Sıklıkla sıfatla: sich ein vornehmes / gelehrtes Ansehen geben — ağırbaşlı / bilgin havası takınmak; sich das Ansehen geben, als ob … — sanki … gibi davranmak; Ich gebe mir ein Ansehen (Dativ). Burada das Ansehen = görünüş, dış görünüm (edebî, esk.). Karıştırılmamalı: Ansehen genießen — saygı görmek; das Ansehen — itibar, prestij."
   ],
-  "_src": "1daeee71",
-  "_src_reader": "5385c7bf"
+  "_src": "f73cc65d",
+  "_src_reader": "213dab95"
  },
  "expression-266": {
   "translation_tr": "pek … değil, … sayılmaz, çok da … değil",
@@ -2688,7 +2688,7 @@
   "notes_tr": [
    "Dönüşlü zamir Dativ'de: ich rede mir, du redest dir … etwas von der Seele. etwas yerine alles, das, seinen Kummer ya da bir yan cümle (was …) gelebilir. Krş. sich etwas von der Seele schreiben — yazarak içini dökmek."
   ],
-  "_src": "f70cddd3",
+  "_src": "aab6329c",
   "_src_reader": "9138f360"
  },
  "expression-283": {
@@ -2697,7 +2697,7 @@
   "notes_tr": [
    "Dönüşlü zamir Dativ'de. Krş. sich etwas von der Seele reden — konuşarak içini dökmek."
   ],
-  "_src": "4b213181",
+  "_src": "7c425b2c",
   "_src_reader": "6c4c7c51"
  },
  "expression-284": {
@@ -2746,13 +2746,13 @@
   "_src_reader": "feab4e1e"
  },
  "expression-289": {
-  "translation_tr": "biriyle / bir şeyle hiçbir ilgisi olmamak; (hier) işi olmamak (burada)",
+  "translation_tr": "biriyle / bir şeyle hiçbir ilgisi olmamak; (hier) burada işi olmamak",
   "example_tr": "Bu işle hiçbir ilgim yok.",
   "notes_tr": [
    "Du hast hier nichts zu schaffen — burada işin yok. Karıştırılmamalı: jemandem zu schaffen machen — birine sıkıntı vermek: Die Hitze macht mir zu schaffen."
   ],
-  "_src": "e7c0999a",
-  "_src_reader": "6ddfe11d"
+  "_src": "5f56f1c0",
+  "_src_reader": "d8a3613b"
  },
  "expression-290": {
   "translation_tr": "biriyle arası iyi olmak",
@@ -2796,7 +2796,7 @@
   "notes_tr": [
    "Ayrıca außer sich geraten — çileden çıkmak. Dönüşlü zamir Dativ'de: Ich war außer mir."
   ],
-  "_src": "e439b400",
+  "_src": "6dc45911",
   "_src_reader": "63d050d7"
  },
  "expression-295": {
@@ -2950,7 +2950,7 @@
   "_src_reader": "99d3d324"
  },
  "expression-315": {
-  "translation_tr": "bütün dünyada, her yerde; (sorularda) Allah aşkına, … acaba",
+  "translation_tr": "bütün dünyada, her yerde; (sorularda, pekiştirme için) Allah aşkına",
   "example_tr": "Allah aşkına, orada ne yaptın sen?",
   "notes_tr": [
    "Karıştırılmamalı: in alle Welt — dünyanın dört bir yanına."
@@ -3082,7 +3082,7 @@
    "Ne — Akkusativ'de: Ich habe die ewigen Ausreden satt. sein ile — genellikle es ile: Ich bin es satt. Nesnesiz — satt sein “tok olmak”: Ich bin satt (bu, o ifade değil).",
    "Şöyle de yazılır: satthaben. Krş. sich satt essen — doyasıya yemek; etw. satt bekommen / kriegen — bir şeyden usanmak. Konuşma dilinde: Sonne / Geld satt — bol bol, bolca (bu, o ifade değil)."
   ],
-  "_src": "920bbeea",
+  "_src": "6f5df82b",
   "_src_reader": "44621ccc"
  },
  "expression-332": {
@@ -3162,9 +3162,9 @@
   "translation_tr": "vay be!, vay canına!; of, Allah'ım!",
   "example_tr": "Of, Allah'ım, kıl payıydı!",
   "notes_tr": [
-   "Konuşma dilinde; şaşkınlık, sıkıntı ya da hayranlık ünlemi. Ayrıca Mensch! ile: Mensch, ist das schön! Cümle başında tek başına Mann, sıklıkla hitaptır (“koca”, “ahbap”): Mann, steh auf! — bu ifade olarak tanınmaz."
+   "Konuşma dilinde; şaşkınlık, sıkıntı ya da hayranlık ünlemi. Ayrıca Mensch! ile: Mensch, ist das schön! Cümle başında tek başına Mann, sıklıkla hitaptır (“koca”, “ahbap”): Mann, steh auf!"
   ],
-  "_src": "c7c6e2d6",
+  "_src": "f6a246ef",
   "_src_reader": "d792fadd"
  },
  "expression-341": {
@@ -3479,7 +3479,7 @@
   "notes_tr": [
    "Konuşma dilinde kullanılır. Cümle sonuna eklenen soru: konuşan, söylediğinin onaylanmasını ister. Krş. nicht wahr? (nötr üslup), ne? / gell? (konuş., yöresel). Karıştırılmamalı: Tee oder Kaffee? — “veya” bağlacı."
   ],
-  "_src": "99a253c2",
+  "_src": "e0bfca2b",
   "_src_reader": "f50ac384"
  },
  "expression-376": {
@@ -3497,7 +3497,7 @@
   "notes_tr": [
    "Konuşma dilinde; şaşkınlık ya da sitemle. Türkçede yönelme hâli (sana, ona), Almancada in + Akkusativ: in dich, in ihn."
   ],
-  "_src": "b0e08855",
+  "_src": "f4384666",
   "_src_reader": "487eb0e8"
  },
  "expression-378": {
@@ -3506,7 +3506,7 @@
   "notes_tr": [
    "Özne düşünce, fikir, sorudur; kime — Dativ'de (olmayabilir). Perfekt sein ile: Mir ist ein Gedanke durch den Kopf geschossen. Benzer: jdm. fällt etw. ein. Karıştırılmamalı: jdm. durch den Kopf schießen — birini başından vurmak."
   ],
-  "_src": "3b2cdb9b",
+  "_src": "14d8ec3a",
   "_src_reader": "5a57a47b"
  },
  "expression-379": {
@@ -3515,7 +3515,7 @@
   "notes_tr": [
    "Konuşma dilinde kullanılır. Kime — Dativ'de, kimi — Akkusativ'de: jdm. die Polizei / das Finanzamt / die Hunde auf den Hals hetzen."
   ],
-  "_src": "07e746e8",
+  "_src": "f2734d56",
   "_src_reader": "dfddb423"
  },
  "expression-380": {
@@ -3551,7 +3551,7 @@
   "notes_tr": [
    "Yunan alfabesinin ilk ve son harfinden gelir (alfa ve omega). Sıklıkla Genitiv'le: das A und O jeder Beziehung."
   ],
-  "_src": "ff491bdc",
+  "_src": "bd91cd41",
   "_src_reader": "3d6989b1"
  },
  "expression-384": {
@@ -3587,7 +3587,7 @@
   "notes_tr": [
    "Konuşma dilinde kullanılır. Kime — Dativ'de (ihm, mir …). Fiil: rutschen, fallen; daha nadiren sinken. Ayrıca: sein / ihr Herz."
   ],
-  "_src": "9b28dcb4",
+  "_src": "c685f9b7",
   "_src_reader": "43ebd5be"
  },
  "expression-388": {
@@ -3623,7 +3623,7 @@
   "notes_tr": [
    "Konuşma dilinde; verdammt! ünleminden daha yumuşak. Sıfat olarak — verflixt schwer “müthiş zor” — bu, ünlem değil."
   ],
-  "_src": "3563ae65",
+  "_src": "5b92cef0",
   "_src_reader": "e7a28cca"
  },
  "expression-392": {
@@ -3641,7 +3641,7 @@
   "notes_tr": [
    "auf + Akkusativ: einen Blick auf etw. werfen. Blick ile fiil arasında sıfat gelebilir: einen kurzen / langen Blick werfen. Benzer: jdm. einen Blick zuwerfen — birine bir bakış atmak."
   ],
-  "_src": "0dd75000",
+  "_src": "2c37eebb",
   "_src_reader": "7afeb6ad"
  },
  "expression-394": {
@@ -3659,7 +3659,7 @@
   "notes_tr": [
    "Nötr üslupta, daha çok yazı dilinde; haberlerde sık geçer. Sıfatla: scharfe / heftige / leise Kritik üben. Eleştirilen şey — an + Dativ: Kritik an der Regierung üben. Selbstkritik üben — özeleştiri yapmak, kendi hatalarını kabul etmek."
   ],
-  "_src": "3052b0f1",
+  "_src": "3f535b06",
   "_src_reader": "b7792568"
  },
  "expression-396": {
@@ -3684,9 +3684,9 @@
   "translation_tr": "ister … ister, … olsun … olsun",
   "example_tr": "İster yaz ister kış, her gün bisiklete biniyor.",
   "notes_tr": [
-   "Burada yalnızca kendi fiili olmayan sıralama, genellikle cümle başında: Ob jung oder alt – alle machen mit. Fiille (Ob es regnet oder schneit, wir gehen) — anlam aynı, ama buraya girmez. Dolaylı soruyla karıştırılmamalı: Ich weiß nicht, ob er kommt oder nicht — “gelip gelmeyeceği”."
+   "Genellikle kendi fiili olmayan sıralama, cümle başında: Ob jung oder alt – alle machen mit. — Genç olsun yaşlı olsun, herkes katılıyor. Fiille de anlam aynıdır: Ob es regnet oder schneit, wir gehen. Karıştırılmamalı: dolaylı soru — Ich weiß nicht, ob er kommt oder nicht — “gelip gelmeyeceği”."
   ],
-  "_src": "d12a77c6",
+  "_src": "9a37b985",
   "_src_reader": "b47ae732"
  },
  "expression-399": {
@@ -3695,7 +3695,7 @@
   "notes_tr": [
    "Nötr üslupta kullanılır. (1) “artık … dışında hiçbir şey”: Er isst nur noch Gemüse. (2) “sadece … kaldı”: Es sind nur noch zwei Tage bis Weihnachten; Ich muss nur noch schnell einkaufen. Karşılaştırma derecesiyle başka anlam: Das macht es nur noch schlimmer — “daha da kötüleştirir”. (Nur noch) Haut und Knochen sein — ayrı bir ifade."
   ],
-  "_src": "1234f534",
+  "_src": "86b58797",
   "_src_reader": "7d163f54"
  },
  "expression-400": {
@@ -3758,7 +3758,7 @@
   "notes_tr": [
    "Konuşma dilinde kullanılır. Yan cümleyle de: Es sieht danach aus, dass / als ob … — öyle görünüyor ki … İsimle de: Es sieht nach Regen aus — yağmur yağacak gibi (aussehen nach + Dativ). Karıştırılmamalı: Danach sah er aus dem Fenster. — Sonra pencereden dışarı baktı (danach “sonra”); Er sieht danach müde aus — bundan sonra yorgun görünüyor."
   ],
-  "_src": "0d1853ed",
+  "_src": "a84ecaf8",
   "_src_reader": "c1965792"
  },
  "expression-407": {
@@ -3767,7 +3767,7 @@
   "notes_tr": [
    "Konuşma dilinde kullanılır. Duyulan ya da söylenen şey için. İsimle: Das klingt nach einer guten Idee — iyi bir fikir gibi geliyor (klingen nach + Dativ). Karıştırılmamalı: Es klingt danach, als ob … — burada danach yan cümleyi başlatır (“sanki … gibi geliyor”); Danach klang die Musik anders. — Sonra müzik farklı çaldı."
   ],
-  "_src": "ca8b2c70",
+  "_src": "35ff01f1",
   "_src_reader": "293b9c16"
  },
  "expression-408": {
@@ -3803,7 +3803,7 @@
   "notes_tr": [
    "Genellikle tatsız ya da duyulmaması gereken bir şey için. Kime — Dativ'de: mir, ihm, dem Chef."
   ],
-  "_src": "a1935e6c",
+  "_src": "08e359af",
   "_src_reader": "fda6d51a"
  },
  "expression-412": {
@@ -3812,7 +3812,7 @@
   "notes_tr": [
    "Kime — Dativ'de: dem Verletzten zu Hilfe kommen. Aynı şekilde zu Hilfe eilen — yardıma koşmak."
   ],
-  "_src": "e818eb9c",
+  "_src": "5c8bcb47",
   "_src_reader": "b159a8d5"
  },
  "expression-413": {
@@ -3938,7 +3938,7 @@
   "translation_tr": "bir hamlede, tek seferde",
   "example_tr": "Bütün sorunları bir hamlede çözdü.",
   "notes_tr": [
-   "Duden işareti — veraltend (giderek eskiyen). Grimm kardeşlerin masalından bilinir: Sieben auf einen Streich — “Bir vuruşta yedi”.",
+   "Duden işareti — veraltend (esk.). Grimm Kardeşler'in masalından bilinir: Sieben auf einen Streich — “Bir vuruşta yedi”.",
    "Karıştırılmamalı: auf einen Streich hereinfallen — bir şakaya, oyuna kanmak (der Streich — haylazlık, oyun)."
   ],
   "_src": "917b7b05",
@@ -3952,7 +3952,7 @@
    "Krş. an jemandes Stelle (Dativ'de) — birinin yerinde: An deiner Stelle würde ich warten.",
    "Karıştırılmamalı: auf der Stelle treten (konuş.) — yerinde saymak."
   ],
-  "_src": "a2c74a40",
+  "_src": "b6e07e07",
   "_src_reader": "86f59aae"
  },
  "expression-428": {
@@ -3976,26 +3976,26 @@
   "_src_reader": "18cc4a5e"
  },
  "expression-430": {
-  "translation_tr": "açıkçası, lafı dolandırmadan, işin Türkçesi",
+  "translation_tr": "(konuş.) açıkçası, lafı dolandırmadan, işin Türkçesi",
   "example_tr": "İşin Türkçesi şu: kaybettik.",
   "notes_tr": [
-   "Duden işareti — umgangssprachlich (konuş.). Aynı şekilde yalnızca auf Deutsch."
+   "Aynı şekilde yalnızca auf Deutsch."
   ],
-  "_src": "36998892",
-  "_src_reader": "81380301"
+  "_src": "58768665",
+  "_src_reader": "5761a01f"
  },
  "expression-431": {
   "translation_tr": "(bir şeye) katılmak; (biriyle / bir şeyle) ilgilenmek; (birine / bir şeye) üzülmek, (birinin) acısını paylaşmak",
   "example_tr": "Bütün şehir onun başına gelenlere üzüldü.",
   "notes_tr": [
-   "Aynı şekilde Anteil zeigen (esk.), Anteil bekunden (yaz.). Karıştırılmamalı: seinen Anteil nehmen — payını almak."
+   "Aynı şekilde Anteil zeigen (esk.), Anteil bekunden (edebî). Karıştırılmamalı: seinen Anteil nehmen — payını almak."
   ],
   "complements": [
    {
     "note_tr": "bir şeye katılmak; biriyle / bir şeyle ilgilenmek; birine / bir şeye üzülmek: Sie nimmt regen Anteil an der Politik."
    }
   ],
-  "_src": "b37dbb5c",
+  "_src": "b889f146",
   "_src_reader": "d72cf0f1"
  },
  "expression-432": {
@@ -4048,7 +4048,7 @@
     "note_tr": "birini / bir şeyi örnek almak: Von ihr kannst du dir eine Scheibe abschneiden."
    }
   ],
-  "_src": "8eba1c55",
+  "_src": "67bc9932",
   "_src_reader": "de514af5"
  },
  "expression-436": {
@@ -4120,9 +4120,9 @@
   "translation_tr": "(Avusturya) idare etmek, iki yakasını bir araya getirmek",
   "example_tr": "Bu emekli maaşıyla iki yakasını zor bir araya getiriyor.",
   "notes_tr": [
-   "Aynı şekilde das / sein Auslangen haben. Neyle — mit + Dativ (Duden sözlüğünde edat verilmemiş)."
+   "Aynı şekilde das / sein Auslangen haben. Neyle — mit + Dativ."
   ],
-  "_src": "98d4dee5",
+  "_src": "4462fe49",
   "_src_reader": "ed12838b"
  },
  "expression-441": {
@@ -4146,7 +4146,7 @@
    "İyelik zamiriyle ya da Genitiv'le: zu seinen Gunsten, zu seines Freundes Gunsten. Das muss zu ihren Gunsten gesagt werden. — Onun hakkını teslim etmek için bunu söylemek gerek.",
    "Karıştırılmamalı: zugunsten (zu Gunsten) edatı + Genitiv — birinin / bir şeyin lehine: zugunsten der Kinder."
   ],
-  "_src": "184f6554",
+  "_src": "08cf0552",
   "_src_reader": "4a5726ad"
  },
  "expression-443": {
@@ -4157,17 +4157,17 @@
    "Krş. jdn., sich auf die Beine bringen / stellen — (birini, kendini) ayağa kaldırmak; jdm. auf die Beine helfen — (birinin) kalkmasına yardım etmek; wieder auf den Beinen sein — yeniden ayakta olmak.",
    "Karıştırılmamalı: sich auf die Beine machen — yola çıkmak; etw. auf die Beine stellen — düzenlemek, kurmak; es kommt auf die Beine an — her şey bacaklara bağlı (ankommen auf)."
   ],
-  "_src": "e53d2d3b",
-  "_src_reader": "4646c9ba"
+  "_src": "581c558e",
+  "_src_reader": "cff81b71"
  },
  "expression-444": {
-  "translation_tr": "(yaz.) (birini) affedip yeniden (aralarına) kabul etmek, (birine) yeniden teveccüh göstermek",
+  "translation_tr": "(edebî) (birini) affedip yeniden (aralarına) kabul etmek, (birine) yeniden teveccüh göstermek",
   "example_tr": "Özür dilemesinden sonra ailesi onu affedip yeniden aralarına kabul etti.",
   "notes_tr": [
    "Genellikle wieder ile; sıklıkla edilgen çatıda: Er wurde wieder in Gnaden aufgenommen.",
-   "Krş. in Gnaden — lütufkâr bir şekilde, teveccühle; bei jdm. in (hohen) Gnaden stehen (yaz., esk.) — birinin (büyük) teveccühünü kazanmış olmak."
+   "Krş. in Gnaden — lütufkâr bir şekilde, teveccühle; bei jdm. in (hohen) Gnaden stehen (edebî, esk.) — birinin (büyük) teveccühünü kazanmış olmak."
   ],
-  "_src": "b813065e",
+  "_src": "35bdccb5",
   "_src_reader": "6da5f7ec"
  },
  "expression-445": {
@@ -4177,7 +4177,7 @@
    "Dativ'de: an meiner / deiner / seiner / ihrer … Stelle — genellikle Konjunktiv II ile (würde, wäre, hätte, möchte …): Ich möchte nicht an seiner Stelle sein. — Onun yerinde olmak istemezdim.",
    "Karıştırılmamalı: an jds. Stelle treten (Akkusativ'le: an seine Stelle treten) — birinin yerini almak; anstelle / an Stelle von — -in yerine; auf der Stelle — hemen, derhâl."
   ],
-  "_src": "0648d77d",
+  "_src": "4f67955f",
   "_src_reader": "2a903a70"
  },
  "expression-446": {
@@ -4195,10 +4195,10 @@
   "translation_tr": "yüz yüze (canlı olarak); yüz yüze (görüntülü görüşmede, birbirini ekranda görerek)",
   "example_tr": "Bunu yüz yüze konuşsak daha iyi olur.",
   "notes_tr": [
-   "Angesicht — yaz. “yüz” (Duden: gehoben); sıklıkla jdm. von Angesicht zu Angesicht gegenüberstehen — biriyle yüz yüze gelmek.",
+   "Angesicht — edebî “yüz” (Duden: gehoben); sıklıkla jdm. von Angesicht zu Angesicht gegenüberstehen — biriyle yüz yüze gelmek.",
    "Karıştırılmamalı: jdn. von Angesicht kennen — birini sima olarak tanımak; im Angesicht (+ Genitiv) — bir şeyin karşısında, bir şey göz önünde bulundurulduğunda."
   ],
-  "_src": "89d4fef6",
+  "_src": "9ab33df5",
   "_src_reader": "8adf0935"
  },
  "expression-448": {
@@ -4208,8 +4208,8 @@
    "Aynı şekilde sich (Dativ) keinen Rat (mehr) wissen: Sie wusste sich keinen Rat mehr. Olumlu biçimde: (sich) Rat wissen — çıkış yolunu bilmek.",
    "Benzer: weder aus noch ein wissen, ratlos sein. Karıştırılmamalı: jdm. keinen Rat geben — birine tavsiye vermemek; der Rat — ayrıca kurul, meclis: Der Rat weiß noch nichts."
   ],
-  "_src": "0bf6c847",
-  "_src_reader": "0023efb1"
+  "_src": "c1cff83b",
+  "_src_reader": "21fbe865"
  },
  "expression-449": {
   "translation_tr": "dört bir yana, her yere",
@@ -4247,17 +4247,16 @@
   "notes_tr": [
    "Zamir Dativ'de, özneye göre değişir: Ich lasse mit mir reden. Lässt du mit dir reden?"
   ],
-  "_src": "e3e2e3b8",
+  "_src": "c58ef3b7",
   "_src_reader": "b3f3f6da"
  },
  "expression-453": {
   "translation_tr": "(esk.) (birinden) vaftiz babası / annesi olmasını istemek",
   "example_tr": "Değirmenci komşusundan vaftiz babası olmasını istedi.",
   "notes_tr": [
-   "Eskimiş kullanım. Başka bir ifade: Gevatter stehen — vaftiz babası / annesi olmak.",
-   "Sözlükler yalnızca bitten fiilini verir. laden ya da einladen ile kullanım ne Duden ne de DWDS sözlüğünde bulunur."
+   "Eskimiş kullanım. Başka bir ifade: Gevatter stehen — vaftiz babası / annesi olmak."
   ],
-  "_src": "e76fe898",
+  "_src": "5eae85c1",
   "_src_reader": "d46c9383"
  },
  "expression-454": {
@@ -4275,16 +4274,16 @@
   "notes_tr": [
    "Ayrıca: beide Hände voll zu tun haben. Neyle — mit + Dativ: Mit den Zwillingen hat sie alle Hände voll zu tun. — İkizlerle başa çıkmakta zorlanıyor."
   ],
-  "_src": "4ae36de1",
+  "_src": "50cf15d4",
   "_src_reader": "40446ee0"
  },
  "expression-456": {
   "translation_tr": "tavrını açıkça ortaya koymak, safını belli etmek",
   "example_tr": "Yeni yasa tartışmasında parti sonunda tavrını açıkça ortaya koydu.",
   "notes_tr": [
-   "Buradaki bayrak gerçek bir bayrak değil: “Flagge zeigen”, kimin tarafında olduğunu açıkça ve kararlılıkla göstermek demektir. Kelimesi kelimesine — “bayrak göstermek” (İngilizce to show the flag ifadesinden)."
+   "Buradaki bayrak gerçek bir bayrak değil: “Flagge zeigen”, kimin tarafında olduğunu açıkça ve kararlılıkla göstermek demektir. Kelimesi kelimesine — “bayrak göstermek”."
   ],
-  "_src": "e1bbd6d7",
+  "_src": "ab1c822c",
   "_src_reader": "bd255cce"
  },
  "expression-457": {
@@ -4293,7 +4292,25 @@
   "notes_tr": [
    "Kelimesi kelimesine — “hep burnun ardından”. immer olmadan da kullanılır, artikel yerine iyelik zamiriyle de: seiner Nase nach. Nase burada Dativ'de, nach ondan sonra gelir (meiner Meinung nach gibi)."
   ],
-  "_src": "f5994291",
+  "_src": "0685f7ce",
   "_src_reader": "7bc9f9ba"
+ },
+ "expression-458": {
+  "translation_tr": "(konuş.) paçayı kurtarmak, (zor durumdan) sıyrılmak",
+  "example_tr": "Hızlı bir cevapla paçayı kurtardı.",
+  "notes_tr": [
+   "Sıklıkla bir zarfla: geschickt, elegant. Perfekt haben ile: Er hat sich aus der Affäre gezogen."
+  ],
+  "_src": "9bcbd3b1",
+  "_src_reader": "eb5a7124"
+ },
+ "expression-459": {
+  "translation_tr": "bir şeyi beraberinde getirmek, bir şeye yol açmak; bir şeyi arkasından sürüklemek, peşinden çekmek",
+  "example_tr": "Her gecikme yeni sorunları beraberinde getiriyor.",
+  "notes_tr": [
+   "Özne — sebep, Akkusativ'deki nesne — sonuç; nach sich genellikle sonda gelir: Das wird Folgen nach sich ziehen."
+  ],
+  "_src": "80fc967c",
+  "_src_reader": "cfc5ac86"
  }
 }

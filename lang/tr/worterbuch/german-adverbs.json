@@ -181,8 +181,8 @@
   "translation_tr": "buna karşılık, aksine; öte yandan; buna karşı",
   "example_tr": "Mia denize gitmeyi sever. Erkek kardeşi buna karşılık dağlarda kalmayı tercih eder.",
   "usage_note_tr": "“Buna karşı” anlamında — da + gegen: Ich bin dagegen. — Ben karşıyım. Hast du etwas dagegen? — Bir itirazın var mı?",
-  "_src": "1b2c1a64",
-  "_src_reader": "85ef6606"
+  "_src": "604a28e6",
+  "_src_reader": "df540e6f"
  },
  "adverb-031": {
   "translation_tr": "bu yüzden, bu nedenle; oradan",
@@ -345,11 +345,11 @@
   "_src_reader": "4976d27c"
  },
  "adverb-059": {
-  "translation_tr": "eskiden, önceleri; daha erken",
+  "translation_tr": "eskiden, önceleri; (bir şeyden) daha erken, biraz daha erken",
   "example_tr": "Eskiden Berlin'de oturuyordum.",
   "usage_note_tr": "İki kullanımı vardır: “geçmişte” (Früher war alles anders.) ve früh kelimesinin karşılaştırma derecesi — “daha erken” (Ich komme heute früher.).",
-  "_src": "02e72f75",
-  "_src_reader": "ffa3b4fb"
+  "_src": "8b480a1c",
+  "_src_reader": "59054aa8"
  },
  "adverb-060": {
   "translation_tr": "tam şu anda, şu sırada; az önce, demin",
@@ -450,14 +450,14 @@
  "adverb-075": {
   "translation_tr": "ne zaman",
   "example_tr": "Film ne zaman başlıyor?",
-  "usage_note_tr": "Soru kelimesi. Dolaylı soruda fiil sona gider: Weißt du, wann der Film anfängt? Geçmişi anlatırken “-diğinde / -dığında” için — als / wenn bağlaçları, wann değil.",
+  "usage_note_tr": "Soru kelimesi. Dolaylı soruda fiil sona gider: Weißt du, wann der Film anfängt? wann — yalnızca soruda (dolaylı soruda da). Zaman yan cümlesinde “-diğinde / -dığında” için bağlaçlar kullanılır: als — geçmişte, bir kez olan; wenn — şimdiki ve gelecek zamanda, geçmişte ise tekrarlanan olaylarda.",
   "extra_meanings": [
    {
     "tr": "-diğinde / -dığında, eğer (= wenn)",
     "example_tr": "Kraliçe olduğunda artık yürümek zorunda kalmayacaksın."
    }
   ],
-  "_src": "de150ee6",
+  "_src": "4d712a3b",
   "_src_reader": "e3e24af1"
  },
  "adverb-076": {
@@ -494,11 +494,11 @@
   "extra_meanings": [
    {
     "tr": "-diğinde / -dığında, -ince / -ınca (= als)",
-    "example_tr": "Ona hiçbir şey hediye etmek istemediklerini görünce kapıdan çıkıp gitti."
+    "example_tr": "Eve geldiğinde kimse yoktu."
    }
   ],
-  "_src": "af11a7cd",
-  "_src_reader": "cbdf51b4"
+  "_src": "5b3700af",
+  "_src_reader": "c57b507e"
  },
  "adverb-080": {
   "translation_tr": "nerede",
@@ -518,14 +518,14 @@
   "translation_tr": "nereye",
   "example_tr": "Tatilde nereye gidiyorsun?",
   "usage_note_tr": "Konuşmada genellikle ayrılır: Wo fährst du hin? wohin kelimesinden sonra edat genellikle Akkusativ'le kullanılır: in den Park.",
-  "_src": "d9e4c143",
+  "_src": "a8caa18a",
   "_src_reader": "4853003e"
  },
  "adverb-083": {
   "translation_tr": "şu sıralar; şu anda",
   "example_tr": "Şu anda bir kafede çalışıyorum.",
   "usage_note_tr": "Bitişik yazılır. Karıştırılmamalı: zur Zeit + Genitiv (ayrı yazılır) — “… zamanında”: zur Zeit Goethes.",
-  "_src": "a4e04e18",
+  "_src": "f84979c5",
   "_src_reader": "0129f60a"
  },
  "adverb-084": {
@@ -604,8 +604,8 @@
  "adverb-094": {
   "translation_tr": "içinde; içeride (kapalı alanda)",
   "example_tr": "Yağmur yağıyor, bugün içeride kalıyoruz.",
-  "usage_note_tr": "Karşıt anlamlısı: draußen. Konuşma dilinde kullanılır; daha nötr — innen.",
-  "_src": "bbba1e2a",
+  "usage_note_tr": "Karşıt anlamlısı: draußen.",
+  "_src": "28d41647",
   "_src_reader": "c075d3d8"
  },
  "adverb-095": {
@@ -1185,8 +1185,8 @@
  "adverb-183": {
   "translation_tr": "kendisi (konuş.)",
   "example_tr": "Bunu kendisi yapmak istiyor.",
-  "usage_note_tr": "selbst kelimesinin konuşma dilindeki biçimi. Değişmez: ich selber, wir selber. “Bile” anlamında yalnızca selbst kullanılır. Nadiren (esk.) selber = selbe “aynı”: an selber Stätte — aynı yerde.",
-  "_src": "baa65499",
+  "usage_note_tr": "selbst kelimesinin konuşma dilindeki biçimi. Değişmez: ich selber, wir selber. “Bile” anlamında yalnızca selbst kullanılır. Nadiren (esk. ya da konuş.) selber = selbe “aynı”: an selber Stätte — aynı yerde.",
+  "_src": "f763f10e",
   "_src_reader": "6a62ab5b"
  },
  "adverb-184": {
@@ -1227,7 +1227,7 @@
  },
  "adverb-191": {
   "translation_tr": "birbirinden; birbiri hakkında",
-  "example_tr": "Uzun zamandır birbirimizden haber alamadık.",
+  "example_tr": "Uzun zamandır birbirimiz hakkında hiçbir şey duymadık.",
   "usage_note_tr": "von + einander. Aynı şekilde: miteinander, nebeneinander.",
   "_src": "01e9f7a8",
   "_src_reader": "3c5157f5"
@@ -1362,7 +1362,7 @@
   "translation_tr": "her iki taraftan, her iki tarafta; karşılıklı olarak",
   "example_tr": "Sözleşme her iki tarafça imzalandı.",
   "usage_note_tr": "Resmî dilde kullanılır. Ayrıca Genitiv alan edat: beiderseits des Flusses — nehrin iki yakasında. Sıfat: beiderseitig — karşılıklı.",
-  "_src": "ea41d934",
+  "_src": "71398fff",
   "_src_reader": "4be3517f"
  },
  "adverb-213": {
@@ -1392,7 +1392,7 @@
   "translation_tr": "bir şeyden yola çıkarak",
   "example_tr": "Bu verilerden yola çıkarak deneyi planlıyoruz.",
   "usage_note_tr": "Zarf olarak kullanımda: ausgehend von + Dativ — bir şeyden yola çıkarak.",
-  "_src": "876e1948",
+  "_src": "da7ff3a5",
   "_src_reader": "9038655d"
  },
  "adverb-216": {
@@ -1494,7 +1494,7 @@
   "translation_tr": "adında, isimli",
   "example_tr": "Grubumuzda Jonas adında bir öğrenci var.",
   "usage_note_tr": "İsimden sonra, özel addan önce gelir. Resmî dilde namens + Genitiv — “adına”: namens des Vorstands.",
-  "_src": "8705fbb8",
+  "_src": "c97140f3",
   "_src_reader": "a784f0bf"
  },
  "adverb-230": {
@@ -1953,8 +1953,8 @@
   "translation_tr": "bitti, geride kaldı; yanından, önünden (geçerek)",
   "example_tr": "Sınav dönemi nihayet geride kaldı.",
   "usage_note_tr": "Eş anlamlısı: vorbei, biraz daha yazı diline özgü. Yer için — “yanından”, daha çok fiilin parçası olarak: vorübergehen (yanından geçmek).",
-  "_src": "3a035746",
-  "_src_reader": "a0321fb9"
+  "_src": "2de94349",
+  "_src_reader": "75b222fc"
  },
  "adverb-295": {
   "translation_tr": "tercihen, daha çok",
@@ -2243,11 +2243,11 @@
   "_src_reader": "4cfeeaae"
  },
  "adverb-335": {
-  "translation_tr": "artık, lütfen (sert bir talepte)",
+  "translation_tr": "(konuş.) artık, lütfen (sert bir talepte)",
   "example_tr": "Kapıyı kapat artık!",
   "usage_note_tr": "Konuşma dilinde kullanılır. Yalnızca sinirli taleplerde; kaba duyulur, nazik değil!",
-  "_src": "a603e427",
-  "_src_reader": "62acd4a9"
+  "_src": "26dcb8bd",
+  "_src_reader": "4e9e5a93"
  },
  "adverb-336": {
   "translation_tr": "doğruca, dosdoğru; açıkça, lafı dolandırmadan",
@@ -2632,7 +2632,7 @@
   "translation_tr": "solo, tek başına; yalnız, sevgilisi olmadan",
   "example_tr": "Grupta geçen on yıldan sonra şarkıcı artık solo sahneye çıkmak istiyor.",
   "usage_note_tr": "Çekimlenmez. Duden sözlüğünde — çekimsiz sıfat. “Yalnız, sevgilisi olmadan” anlamında konuşma dilinde, sıklıkla şaka yollu: Ich bin zurzeit solo. İsim: das Solo.",
-  "_src": "0c4290d4",
+  "_src": "33806aa4",
   "_src_reader": "cf6410d6"
  },
  "adverb-391": {
@@ -2646,7 +2646,7 @@
   "translation_tr": "akıllıca, ileriyi düşünerek",
   "example_tr": "Yaşlı değirmenci uzun yol için akıllıca yanına biraz ekmek almıştı.",
   "usage_note_tr": "Eskimiş kullanım.",
-  "_src": "6c5bd3ff",
+  "_src": "4c7ef147",
   "_src_reader": "7fc4c2b7"
  },
  "adverb-393": {
@@ -2714,7 +2714,7 @@
   "translation_tr": "sağ salim, hasarsız, sapasağlam",
   "example_tr": "Sarsıntılı yolculuğa rağmen bütün kadehler bize sapasağlam ulaştı.",
   "usage_note_tr": "Ayrıca Genitiv alan edat: unbeschadet der neuen Regeln — yeni kurallara rağmen.",
-  "_src": "f24d7905",
+  "_src": "5c54a8be",
   "_src_reader": "3386771b"
  },
  "adverb-403": {
@@ -2747,7 +2747,7 @@
   "translation_tr": "içinden, arasından geçerek; boyunca (bütün … boyunca)",
   "example_tr": "Güneş kalın bulutların arasından parlıyordu.",
   "usage_note_tr": "Mekân anlamında — durch + Akkusativ + hindurch çerçevesinde: durch den Park hindurch — parkın (tam) içinden. Zaman için — Akkusativ'deki isimden sonra: den ganzen Tag hindurch — bütün gün, gün boyunca. Ayrıca fiil ön eki: hindurchgehen.",
-  "_src": "f8943694",
+  "_src": "1ae5fbf6",
   "_src_reader": "a4a211b0"
  },
  "adverb-408": {
@@ -2916,11 +2916,11 @@
   "_src_reader": "6dd06c46"
  },
  "adverb-431": {
-  "translation_tr": "zaten, nasılsa; (seit eh und je, wie eh und je) ezelden beri, her zamanki gibi; (esk., bağlaç = ehe) -meden önce / -madan önce",
+  "translation_tr": "zaten, nasılsa; (seit eh und je, wie eh und je) ezelden beri, her zamanki gibi; (konuş., bağlaç = ehe) -meden önce / -madan önce",
   "example_tr": "Şemsiyeyi rahatça alabilirsin, bana zaten lazım değil.",
-  "usage_note_tr": "“Zaten” anlamında konuşma dilinde (Güney Almanya, Avusturya) = sowieso. seit eh und je — ezelden beri; wie eh und je — her zamanki gibi. Bağlaç olarak (esk.) eh = ehe “-meden önce”: eh ich gehe — ben gitmeden önce.",
-  "_src": "00cb0d4a",
-  "_src_reader": "e2b673d1"
+  "usage_note_tr": "“Zaten” anlamında konuşma dilinde (Güney Almanya, Avusturya) = sowieso. seit eh und je — ezelden beri; wie eh und je — her zamanki gibi. Bağlaç olarak (konuş.) eh = ehe “-meden önce”: eh ich gehe — ben gitmeden önce.",
+  "_src": "5ef22018",
+  "_src_reader": "43024524"
  },
  "adverb-432": {
   "translation_tr": "şüphesiz, mutlaka",
@@ -3022,7 +3022,7 @@
   "translation_tr": "teşekkürler, sağ ol",
   "example_tr": "Güzel çiçekler için teşekkürler!",
   "usage_note_tr": "Ayrıca: danke schön, danke sehr — çok teşekkürler; Nein, danke. — Hayır, teşekkürler. Cevap: Bitte! / Bitte schön! — Rica ederim. Kökeni: ich danke (teşekkür ederim); teşekkür etmek — danken (+ Dativ): Ich danke dir für alles.",
-  "_src": "74ee9234",
+  "_src": "f0bce015",
   "_src_reader": "d13f8615"
  },
  "adverb-446": {
@@ -3085,14 +3085,14 @@
   "translation_tr": "karşılamaya, (birine) doğru; (bir şeye) karşıt, aykırı",
   "example_tr": "Çocuklar babalarını karşılamaya koştu.",
   "usage_note_tr": "Kime, neye — Dativ'de, sıklıkla kelimeden sonra: dem Vater entgegen — babayı karşılamaya. Bir şeye rağmen (entgegen allen Erwartungen) — edat. Fiilin parçası: entgegenkommen, entgegennehmen.",
-  "_src": "ee914571",
+  "_src": "fb8fc572",
   "_src_reader": "85223979"
  },
  "adverb-455": {
   "translation_tr": "de / da, dahi; birlikte (başkalarıyla)",
   "example_tr": "Derneğin kuruluşunda ben de oradaydım.",
   "usage_note_tr": "Karıştırılmamalı: mit + Dativ edatı (mit dem Bus). Zarf isimsiz kullanılır, sıklıkla dabei, dazu, daran kelimelerinden önce: Das gehört mit dazu. — Bu da buna dâhil. Das musst du mit berücksichtigen. — Bunu da hesaba katmalısın. Üstünlük derecesiyle — “… biri”: Sie ist mit die Beste. — O (kadın) en iyilerden biri. Kommst du mit? — bu, mitkommen fiilidir.",
-  "_src": "97e88dd9",
+  "_src": "a8e02d42",
   "_src_reader": "3491b478"
  },
  "adverb-456": {
