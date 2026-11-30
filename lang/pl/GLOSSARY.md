@@ -311,7 +311,7 @@ EN «(female)» стоит ≈ 500 раз, RU «(женщина)» — 160 (в �
 
 **Служебные слова** (дополнение к §11)
 
-- -то / -нибудь польский не различает — одно слово: jemand → *ktoś*; etwas → *coś; trochę*; irgendwann → *kiedyś*. Помету RU сохраняем: einst → *kiedyś, niegdyś; kiedyś (w przyszłości)*.
+- -то / -нибудь польский обычно не различает — одно слово (*ktoś, coś, kiedyś*). Но если в карточке это **отдельные значения** (RU «-то; -нибудь», EN «someone; anyone» — читалка берёт значение по номеру), значение «-нибудь» уточняем: *ktoś (w pytaniach), ktokolwiek*, *coś (w pytaniach), cokolwiek*. Порядок — как в RU / EN: jemand → *ktoś; ktoś (w pytaniach), ktokolwiek*; etwas → *coś (w pytaniach), cokolwiek; coś; trochę*. «Неважно кто / что» — *ktoś, ktokolwiek (obojętnie kto)* (irgendwer), *cokolwiek, coś (obojętnie co)* (irgendetwas). irgendwann → *kiedyś*. Помету RU сохраняем: einst → *kiedyś, niegdyś; kiedyś (w przyszłości)*. (Уточнено 30.11 по просьбе «Польской Worterbuch».)
 - denn → *bo*; weil → *ponieważ*; da (союз) → *skoro, jako że* (не *ponieważ*: weil и da в RU различаются).
 - sondern → *tylko (nie …, tylko …)*; nicht nur … sondern auch → *nie tylko …, ale i*.
 - mit → *z; pociągiem, autobusem itp. (o transporcie); za pomocą* (начало — как в Fester Kasus: *z; pociągiem (o transporcie)*). Транспорт и инструмент — narzędnik без предлога: *mit dem Bus — autobusem*, *mit dem Messer — nożem*.
