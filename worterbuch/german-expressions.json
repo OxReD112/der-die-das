@@ -42050,11 +42050,11 @@
     "type": "Ausdruck",
     "group": "fixed_expression",
     "word": "etwas fahren lassen",
-    "translation_ru": "отказаться (от чего-либо), бросить; выпустить",
-    "translation_en": "to give up, to abandon; to let go (of)",
-    "example_de": "Er ließ alle Hoffnung fahren.",
-    "example_ru": "Он оставил всякую надежду.",
-    "example_en": "He abandoned all hope.",
+    "translation_ru": "выпустить, отпустить; отказаться (от чего-либо), бросить",
+    "translation_en": "to let go (of); to give up, to abandon",
+    "example_de": "Nach dem dritten Absagebrief ließ sie den Plan fahren.",
+    "example_ru": "После третьего письма с отказом она бросила этот план.",
+    "example_en": "After the third rejection letter she gave up the plan.",
     "notes_ru": [
       "Не путать: jemanden nach Hause fahren lassen — отпустить (кого-либо) домой; das Auto fahren lassen — дать вести машину."
     ],
@@ -42062,7 +42062,7 @@
       "Do not confuse: jemanden nach Hause fahren lassen — to let someone go home; das Auto fahren lassen — to let someone drive the car."
     ],
     "related_ids": [],
-    "source_url": "https://www.duden.de/rechtschreibung/fahren",
+    "source_url": "https://www.duden.de/rechtschreibung/fahren_lassen",
     "wortschatz_excluded": true,
     "match": [
       {
@@ -71997,6 +71997,104 @@
         "Er zog sich aus dem Wasser.",
         "Sie zog den Wagen aus der Garage.",
         "Er hatte eine Affäre mit ihr."
+      ]
+    }
+  },
+  {
+    "id": "expression-459",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "etwas nach sich ziehen",
+    "translation_ru": "влечь за собой, иметь последствием; тянуть, тащить за собой",
+    "translation_en": "to entail, to result in, to bring about; to pull along behind one",
+    "example_de": "Jede Verspätung zieht weitere Probleme nach sich.",
+    "example_ru": "Каждая задержка влечёт за собой новые проблемы.",
+    "example_en": "Every delay entails further problems.",
+    "notes_ru": [
+      "Подлежащее — причина, дополнение в Akkusativ — следствие; nach sich обычно в конце: Das wird Folgen nach sich ziehen."
+    ],
+    "notes_en": [
+      "The subject is the cause, the Akkusativ object the consequence; nach sich usually comes last: Das wird Folgen nach sich ziehen."
+    ],
+    "related_ids": [
+      "verb-747"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/ziehen",
+    "source": "Duden, ziehen 1: «hinter sich her in der eigenen Bewegungsrichtung in gleichmäßiger Bewegung fortbewegen»; «‹in übertragener Bedeutung:› etwas nach sich ziehen (etwas zur Folge haben)»; в «Rechtschreibung»: «nach sich ziehen»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "ziehe",
+              "ziehst",
+              "zieht",
+              "ziehen",
+              "zog",
+              "zogst",
+              "zogen",
+              "zogt",
+              "zöge",
+              "zögest",
+              "zögen",
+              "zöget",
+              "ziehet",
+              "ziehest"
+            ]
+          },
+          {
+            "form": "nach sich"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0
+      },
+      {
+        "parts": [
+          {
+            "form": "nach sich"
+          },
+          {
+            "form": [
+              "ziehe",
+              "ziehst",
+              "zieht",
+              "ziehen",
+              "zog",
+              "zogst",
+              "zogen",
+              "zogt",
+              "zöge",
+              "zögest",
+              "zögen",
+              "zöget",
+              "ziehet",
+              "ziehest",
+              "gezogen"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Jede Verspätung zieht weitere Probleme nach sich.",
+        "Der Fehler zog hohe Kosten nach sich.",
+        "Das wird Folgen nach sich ziehen.",
+        "Ich glaube, dass das Probleme nach sich zieht.",
+        "Der Streit hat eine Klage nach sich gezogen.",
+        "Sie zog das Kind nach sich."
+      ],
+      "negative": [
+        "Sie zog sich nach dem Essen zurück.",
+        "Er zog nach Berlin.",
+        "Er zog den Wagen hinter sich her.",
+        "Nach sich selbst fragte er nicht."
       ]
     }
   }

@@ -6195,7 +6195,8 @@
         "note_en": "to move out of somewhere",
         "direction": true
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-117",
@@ -7687,7 +7688,8 @@
           "en": 2
         }
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-147",
@@ -11627,7 +11629,8 @@
           "en": 1
         }
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-215",
@@ -13377,7 +13380,8 @@
       {
         "id": "verb-246"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-2567",
@@ -13435,7 +13439,8 @@
       {
         "id": "verb-246"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-246",
@@ -13494,7 +13499,8 @@
         "ihr": "besteht",
         "sie": "bestehen"
       }
-    }
+    },
+    "no_accusative": true
   },
   {
     "id": "verb-247",
@@ -14049,7 +14055,8 @@
         "id": "verb-2736",
         "text": "einziehen"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-2736",
@@ -14494,7 +14501,8 @@
         "id": "verb-267",
         "text": "hängen"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-267",
@@ -23848,7 +23856,8 @@
         "ihr": "brecht",
         "Sie": "brechen Sie"
       }
-    }
+    },
+    "no_accusative": true
   },
   {
     "id": "verb-456",
@@ -26394,7 +26403,8 @@
       {
         "id": "verb-511"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-511",
@@ -32043,7 +32053,8 @@
           "en": 1
         }
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-627",
@@ -33574,7 +33585,8 @@
       {
         "id": "verb-2559"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-653",
@@ -34029,7 +34041,8 @@
           "en": 2
         }
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-660",
@@ -34298,7 +34311,8 @@
         "ihr": "trocknetet",
         "sie": "trockneten"
       }
-    }
+    },
+    "no_accusative": true
   },
   {
     "id": "verb-665",
@@ -35011,7 +35025,8 @@
         "id": "verb-2722",
         "text": "umgehen"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-2722",
@@ -38823,7 +38838,8 @@
       {
         "id": "verb-747"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-749",
@@ -40360,7 +40376,8 @@
       {
         "id": "verb-781"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-781",
@@ -41758,7 +41775,8 @@
       {
         "id": "verb-809"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-809",
@@ -43665,7 +43683,8 @@
         "ihr": "geht ein",
         "sie": "gehen ein"
       }
-    }
+    },
+    "no_accusative": true
   },
   {
     "id": "verb-846",
@@ -45149,7 +45168,8 @@
         "ihr": "heiltet",
         "sie": "heilten"
       }
-    }
+    },
+    "no_accusative": true
   },
   {
     "id": "verb-878",
@@ -46181,7 +46201,8 @@
         "id": "verb-897",
         "text": "jagen"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-898",
@@ -46609,7 +46630,8 @@
         "ihr": "kipptet",
         "sie": "kippten"
       }
-    }
+    },
+    "no_accusative": true
   },
   {
     "id": "verb-907",
@@ -47047,7 +47069,8 @@
         "id": "verb-913",
         "text": "knallen"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-914",
@@ -48866,7 +48889,8 @@
         "ihr": "reißt",
         "sie": "reißen"
       }
-    }
+    },
+    "no_accusative": true
   },
   {
     "id": "verb-952",
@@ -50653,7 +50677,8 @@
           "en": 2
         }
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-989",
@@ -50938,7 +50963,8 @@
         "id": "verb-996",
         "text": "sich trauen"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-995",
@@ -70861,7 +70887,8 @@
       {
         "id": "verb-1417"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-1419",
@@ -75387,7 +75414,8 @@
       {
         "id": "verb-1508"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-1510",
@@ -78153,7 +78181,8 @@
       {
         "id": "verb-1567"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-1569",
@@ -78790,7 +78819,8 @@
       {
         "id": "verb-1580"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-1582",
@@ -79772,7 +79802,8 @@
       {
         "id": "verb-1600"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-1602",
@@ -81420,7 +81451,8 @@
         "ihr": "reißt aus",
         "sie": "reißen aus"
       }
-    }
+    },
+    "no_accusative": true
   },
   {
     "id": "verb-1639",
@@ -81572,7 +81604,8 @@
       {
         "id": "verb-1642"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-1642",
@@ -87868,7 +87901,8 @@
           "en": 2
         }
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-1777",
@@ -88043,7 +88077,8 @@
           "en": 5
         }
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-1780",
@@ -108238,7 +108273,8 @@
         "Sie": "treten Sie über"
       }
     },
-    "reading_frequency": 2.6
+    "reading_frequency": 2.6,
+    "no_accusative": true
   },
   {
     "id": "verb-2205",
@@ -109208,7 +109244,8 @@
           "en": 2
         }
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-2739",
@@ -127132,7 +127169,8 @@
       {
         "id": "verb-2618"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-2618",
@@ -131739,7 +131777,8 @@
         "id": "verb-2726",
         "text": "übergeht, hat übergangen"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-2726",
@@ -133034,7 +133073,8 @@
         "id": "verb-2770",
         "text": "fegen"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-2780",
@@ -133428,7 +133468,8 @@
         "id": "verb-2788",
         "text": "nachziehen"
       }
-    ]
+    ],
+    "no_accusative": true
   },
   {
     "id": "verb-2790",
