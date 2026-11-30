@@ -305,7 +305,7 @@
     event.preventDefault();
     const result = M.submit(input.value);
     steps = [];
-    if (result.kind === "entry") selected = result.card;
+    if (result.kind === "entry") { selected = result.card; input.blur(); } // the card in sight, as after a row (30.11)
     render();
   });
   document.addEventListener("deutsch:translationlang", render);

@@ -23,9 +23,10 @@
      isExactMatch(card, query)
 
    What an input leads to — { kind, … }:
-     decide(query) → { kind: "empty" } | { kind: "loading" } | { kind: "entry", card } (exactly one exact match) |
-                     { kind: "list", matches } | { kind: "none" }        — typing in the field
-     submit(query) → the same; «Enter»: one exact match, or else the only match, opens the card
+     decide(query) → { kind: "empty" } | { kind: "loading" } | { kind: "list", matches } | { kind: "none" }
+                     — typing in the field: always the list (30.11.2026; before, one exact match opened its card)
+     submit(query) → the same, or { kind: "entry", card }: «Enter» / «Suchen» on the keyboard opens one exact match,
+                     or else the only match
      back(query)   → the same; «‹ Zurück zur Suche»: the list whenever there are matches (even one exact)
      30.11.2026 (Alena): a link in a card (Ausdrücke, Siehe auch, a word in a note) opens another card one step deeper;
      the back row then says «‹ Zurück» (TEXT.backStep, the same short word for every card — names can be very long)
@@ -287,9 +288,9 @@
   function decide(query) {
     if (!String(query || "").trim()) return { kind: "empty" };
     if (!entries) return { kind: "loading" };
+    // 30.11.2026 (Alena): typing always shows the list — a whole match is its first row, not an opened card (you may
+    // not have finished the word: «Haus» on the way to «Hausaufgabe»); a card opens from a row or from «Enter» (submit)
     const matches = findMatches(query);
-    const exact = matches.filter(item => isExactMatch(item, query));
-    if (exact.length === 1) return { kind: "entry", card: exact[0] };
     if (matches.length) return { kind: "list", matches };
     return { kind: "none" };
   }
