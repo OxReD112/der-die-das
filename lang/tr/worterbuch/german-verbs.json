@@ -148,7 +148,7 @@
  },
  "verb-014": {
   "translation_tr": "yemek; yemek yemek",
-  "example_tr": "Altı buçukta yemek yiyoruz.",
+  "example_tr": "Akşam yemeğini saat altı buçukta yiyoruz.",
   "_src": "cfb9cdc5",
   "_src_reader": "0ad904fc"
  },
@@ -1052,7 +1052,7 @@
  },
  "verb-091": {
   "translation_tr": "hatırlamak, anımsamak; aklında olmak, unutmamak",
-  "example_tr": "İlk kursumuzu hatırlıyor musun?",
+  "example_tr": "İlk kursumuz aklında mı?",
   "complements": [
    {
     "note_tr": "birini / bir şeyi hatırlamak"
@@ -3423,7 +3423,7 @@
  "verb-289": {
   "translation_tr": "yalan söylemek; yalan atmak",
   "usage_note_tr": "Karıştırılmamalı: liegen — yatmak (lag, gelegen).",
-  "example_tr": "Bence yalan söylüyor.",
+  "example_tr": "Bence yalan atıyor.",
   "_src": "2efac965",
   "_src_reader": "594f5c57"
  },
@@ -7479,7 +7479,7 @@
  "verb-664": {
   "translation_tr": "kurumak; tamamen kurumak",
   "usage_note_tr": "Duden sözlüğü haben ile kullanımı da kabul eder: hat getrocknet.",
-  "example_tr": "Çamaşırlar güneşte çabucak kurudu.",
+  "example_tr": "Çamaşırlar güneşte çabucak tamamen kurudu.",
   "_src": "f02b2cc3",
   "_src_reader": "dc0bafb9"
  },

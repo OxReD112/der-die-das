@@ -6,12 +6,12 @@
    "pl": "angielski: "
   },
   {
-   "en": "dated",
+   "en": "archaic",
    "ru": "устар.",
    "pl": "przestarz."
   },
   {
-   "en": "dated",
+   "en": "archaic",
    "ru": "устаревшее",
    "pl": "przestarzałe"
   },
@@ -19,16 +19,6 @@
    "en": "dated",
    "ru": "устаревающее",
    "pl": "wychodzące z użycia"
-  },
-  {
-   "en": "formal",
-   "ru": "книжн.",
-   "pl": "książk."
-  },
-  {
-   "en": "formal",
-   "ru": "книжное",
-   "pl": "książkowe"
   },
   {
    "en": "Superlative form",
@@ -1239,6 +1229,21 @@
    "en": "{0}-fold",
    "ru": "в {0} раза",
    "pl": "{0}-krotny"
+  },
+  {
+   "en": "dated",
+   "ru": "устарев.",
+   "pl": "wych. z użycia"
+  },
+  {
+   "en": "elevated",
+   "ru": "высок.",
+   "pl": "podn."
+  },
+  {
+   "en": "elevated",
+   "ru": "высокое",
+   "pl": "podniosłe"
   }
  ],
  "pronouns": [

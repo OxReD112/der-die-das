@@ -2386,7 +2386,7 @@
  },
  "adjective-adverb-216": {
   "translation_tr": "gevşek; sabitlenmemiş, oynak; gevşek bir şekilde",
-  "example_tr": "Vida gevşek.",
+  "example_tr": "Vida gevşek bir şekilde takılı.",
   "additional_examples": [
    {
     "example_tr": "Gevşek vidanın sıkılması gerekiyor."
@@ -5595,7 +5595,7 @@
  },
  "adverb-193": {
   "translation_tr": "tahminen; öngörülere göre; beklenen, tahmini",
-  "example_tr": "Tren tahminen on dakika rötarlı gelecek.",
+  "example_tr": "Tren öngörülere göre on dakika rötarlı gelecek.",
   "additional_examples": [
    {
     "example_tr": "Tahmini varış saati 14.00."

@@ -144,7 +144,7 @@
   "_src_reader": "7f8d7dd7"
  },
  "pronoun-021": {
-  "translation_pl": "ktoś",
+  "translation_pl": "ktoś; ktoś (w pytaniach), ktokolwiek",
   "example_pl": "Czy ktoś jest w domu?",
   "forms_note_pl": "W Akkusativie i Dativie możliwe są formy z końcówką i bez niej.",
   "_src": "6c78faba",
@@ -158,7 +158,7 @@
   "_src_reader": "1eeaa9fc"
  },
  "pronoun-023": {
-  "translation_pl": "coś; trochę",
+  "translation_pl": "coś (w pytaniach), cokolwiek; coś; trochę",
   "example_pl": "Chcesz się czegoś napić?",
   "usage_note_pl": "Nie odmienia się. Przed przymiotnikiem: etwas Neues („coś nowego”). O niewielkiej ilości: etwas Wasser.",
   "_src": "71cead2a",

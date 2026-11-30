@@ -6,14 +6,19 @@
    "tr": "İngilizce: "
   },
   {
-   "en": "dated",
+   "en": "archaic",
    "ru": "устар.",
    "tr": "esk."
   },
   {
-   "en": "dated",
+   "en": "archaic",
    "ru": "устаревшее",
    "tr": "eskimiş"
+  },
+  {
+   "en": "dated",
+   "ru": "устарев.",
+   "tr": "esk."
   },
   {
    "en": "dated",
@@ -21,14 +26,14 @@
    "tr": "giderek eskiyen"
   },
   {
-   "en": "formal",
-   "ru": "книжн.",
-   "tr": "yaz."
+   "en": "elevated",
+   "ru": "высок.",
+   "tr": "edebî"
   },
   {
-   "en": "formal",
-   "ru": "книжное",
-   "tr": "yazı dili"
+   "en": "elevated",
+   "ru": "высокое",
+   "tr": "edebî dil"
   },
   {
    "en": "one and a half",

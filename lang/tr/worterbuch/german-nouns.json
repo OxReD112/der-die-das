@@ -1538,7 +1538,7 @@
  },
  "noun-228": {
   "translation_tr": "okul öğrencisi; öğrenci",
-  "example_tr": "Sınıfta 25 öğrenci var.",
+  "example_tr": "Sınıfta 25 okul öğrencisi var.",
   "_src": "4e48d968",
   "_src_reader": "2fafa01f"
  },
@@ -6088,7 +6088,7 @@
  },
  "noun-909": {
   "translation_tr": "müşteri (kadın); alıcı (kadın)",
-  "example_tr": "Müşteri ayakkabıları değiştirmek istiyor.",
+  "example_tr": "Alıcı ayakkabıları değiştirmek istiyor.",
   "_src": "facc2ae5",
   "_src_reader": "ec4550b1"
  },
@@ -18312,7 +18312,7 @@
  },
  "noun-2724": {
   "translation_tr": "ceset; ölü beden; hayvan leşi (daha nadiren)",
-  "example_tr": "Polis cesedi ancak ertesi sabah buldu.",
+  "example_tr": "Polis ölü bedeni ancak ertesi sabah buldu.",
   "_src": "39324423",
   "_src_reader": "f2533ea1"
  },
