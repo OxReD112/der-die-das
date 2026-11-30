@@ -72097,5 +72097,794 @@
         "Nach sich selbst fragte er nicht."
       ]
     }
+  },
+  {
+    "id": "expression-460",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "Wert auf etwas legen",
+    "translation_ru": "придавать значение (чему-либо), считать (что-либо) важным",
+    "translation_en": "to attach importance to something, to set great store by something",
+    "example_de": "Unser Lehrer legt viel Wert auf eine saubere Handschrift.",
+    "example_ru": "Наш учитель придаёт большое значение аккуратному почерку.",
+    "example_en": "Our teacher attaches great importance to neat handwriting.",
+    "notes_ru": [
+      "auf + Akkusativ; часто с großen, viel, keinen: Darauf lege ich keinen Wert. — Мне это неважно."
+    ],
+    "notes_en": [
+      "auf + Akkusativ; often with großen, viel, keinen: Darauf lege ich keinen Wert. — That doesn't matter to me."
+    ],
+    "related_ids": [
+      "noun-1760",
+      "verb-159"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Wert",
+    "source": "Duden, Wert 3, Wendungen: «Wert auf etwas legen (etwas für sehr wichtig halten, einer Sache für sich selbst Bedeutung beimessen)»; в «Rechtschreibung»: «auf etwas Wert legen»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          },
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative"
+          },
+          {
+            "form": "auf",
+            "next": "word"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          },
+          {
+            "form": "auf",
+            "next": "word"
+          },
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2
+      },
+      {
+        "parts": [
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative"
+          },
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          },
+          {
+            "form": "auf",
+            "next": "word"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0
+      },
+      {
+        "parts": [
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative"
+          },
+          {
+            "form": "auf",
+            "next": "word"
+          },
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0
+      },
+      {
+        "parts": [
+          {
+            "form": "auf",
+            "next": "word"
+          },
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          },
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2
+      },
+      {
+        "parts": [
+          {
+            "form": "auf",
+            "next": "word"
+          },
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative"
+          },
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          },
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative"
+          },
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          },
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          },
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2
+      },
+      {
+        "parts": [
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative"
+          },
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          },
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0
+      },
+      {
+        "parts": [
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative"
+          },
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          },
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          },
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          },
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          },
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative"
+          },
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er legt Wert auf Ordnung.",
+        "Sie legte großen Wert darauf.",
+        "Ich weiß, dass er darauf Wert legt.",
+        "Auf Pünktlichkeit legt sie großen Wert.",
+        "Darauf lege ich keinen Wert.",
+        "Er hat immer viel Wert auf Details gelegt.",
+        "Man muss Wert auf Qualität legen.",
+        "Es ist wichtig, Wert auf Details zu legen.",
+        "Auf Pünktlichkeit wird großer Wert gelegt.",
+        "Das ist etwas, worauf ich Wert lege.",
+        "Sie legt besonderen Wert darauf, dass alle pünktlich sind.",
+        "Großen Wert legt er auf Pünktlichkeit.",
+        "Er legt keinen Wert mehr darauf.",
+        "Wert legt sie nur auf eines.",
+        "Sie legen viel mehr Wert auf Qualität als auf den Preis.",
+        "Unser Lehrer legt viel Wert auf eine saubere Handschrift.",
+        "Sie legt Wert auf \"gute Manieren\"."
+      ],
+      "negative": [
+        "Er legt das Buch auf den Tisch.",
+        "Der Wert liegt auf dem Tisch.",
+        "Sie legten den Wert auf zehn Euro fest.",
+        "Der Wert wurde auf zehn Euro festgelegt.",
+        "Er legt den Wert des Hauses offen.",
+        "Er legt Wert auf.",
+        "Sie legt den Hörer auf.",
+        "Er legt die Werte auf eine Liste.",
+        "Er legte Wert und Würde ab.",
+        "Wer Wert legt, wartet auf ihn.",
+        "Er legt den Wert auf null.",
+        "Sie legten diesen Wert auf die Waage.",
+        "Er legt seinen Wert auf den Tisch.",
+        "Der Wert, den er auf Ordnung legt, ist groß.",
+        "Er legt Wert, und sie wartet darauf.",
+        "Er legt den Stellenwert auf den Tisch.",
+        "Er legt den größten Wert auf Ordnung.",
+        "Er legt Wert auf, und sie geht."
+      ]
+    }
+  },
+  {
+    "id": "expression-461",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "um jeden Preis",
+    "translation_ru": "любой ценой, во что бы то ни стало",
+    "translation_en": "at any cost, at all costs",
+    "example_de": "Sie wollte das Spiel um jeden Preis gewinnen.",
+    "example_ru": "Она хотела выиграть игру любой ценой.",
+    "example_en": "She wanted to win the game at all costs.",
+    "notes_ru": [
+      "Противоположное: um keinen Preis — ни за что."
+    ],
+    "notes_en": [
+      "Opposite: um keinen Preis — not for anything."
+    ],
+    "related_ids": [
+      "noun-099",
+      "expression-223"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Preis",
+    "source": "Duden, Preis: «um jeden Preis (unbedingt)»; «um keinen Preis (ganz bestimmt nicht; auf keinen Fall)»; в «Rechtschreibung»: «um jeden, keinen Preis»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "um",
+              "Um"
+            ],
+            "not_um_zu": true
+          },
+          {
+            "form": "jeden Preis",
+            "not_next": [
+              "des",
+              "der",
+              "eines",
+              "einer",
+              "von",
+              "vom"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1,
+        "pair_window": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er will um jeden Preis gewinnen.",
+        "Um jeden Preis wollte sie dabei sein.",
+        "Die Partei will die Wahl um jeden Preis gewinnen.",
+        "Er kämpfte um jeden Preis, um zu gewinnen.",
+        "Sie ist stolz um jeden Preis."
+      ],
+      "negative": [
+        "Der Kampf um jeden Preis des Turniers war hart.",
+        "Er kämpft um den Preis.",
+        "Um keinen Preis gebe ich auf.",
+        "Um jeden Preis der Welt würde ich das nicht tun.",
+        "Er kämpfte, um jeden Preis zu gewinnen."
+      ]
+    }
+  },
+  {
+    "id": "expression-462",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "auf Dauer",
+    "translation_ru": "навсегда, на постоянной основе; в долгосрочной перспективе, со временем",
+    "translation_en": "permanently, for good; in the long run, over time",
+    "example_de": "So viel Kaffee ist auf Dauer nicht gesund.",
+    "example_ru": "Столько кофе со временем вредит здоровью.",
+    "example_en": "That much coffee isn't healthy in the long run.",
+    "notes_ru": [
+      "Во втором значении также auf die Dauer. Первое значение: eine Lösung auf Dauer — постоянное решение."
+    ],
+    "notes_en": [
+      "In the second sense also auf die Dauer. First sense: eine Lösung auf Dauer — a permanent solution."
+    ],
+    "related_ids": [
+      "noun-903"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Dauer",
+    "source": "Duden, Dauer 2, Wendungen: «auf Dauer (1. für unbegrenzte Zeit … 2. auf die Dauer …)»; «auf die Dauer (eine längere Zeit lang, auf längere Sicht …)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "auf",
+              "Auf"
+            ]
+          },
+          {
+            "form": [
+              "Dauer",
+              "die Dauer"
+            ],
+            "not_next": [
+              "des",
+              "eines",
+              "von",
+              "vom",
+              "der",
+              "einer"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1,
+        "pair_window": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Das ist auf Dauer zu teuer.",
+        "Auf Dauer hält das keiner aus.",
+        "Wir suchen eine Lösung auf Dauer.",
+        "Auf die Dauer wird das langweilig.",
+        "Er war stolz auf Dauer."
+      ],
+      "negative": [
+        "Er achtet auf die Dauer des Vertrags.",
+        "Die Dauer ist zu lang."
+      ]
+    }
+  },
+  {
+    "id": "expression-463",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "auf Anhieb",
+    "translation_ru": "сразу, с первого раза, с ходу",
+    "translation_en": "straight away, at the first attempt, right off",
+    "example_de": "Er hat die Führerscheinprüfung auf Anhieb bestanden.",
+    "example_ru": "Он сдал экзамен на права с первого раза.",
+    "example_en": "He passed his driving test at the first attempt.",
+    "notes_ru": [
+      "Также auf den ersten Anhieb."
+    ],
+    "notes_en": [
+      "Also auf den ersten Anhieb."
+    ],
+    "related_ids": [],
+    "source_url": "https://www.duden.de/rechtschreibung/Anhieb",
+    "source": "Duden, Anhieb, Wendungen: «auf [den ersten] Anhieb (beim ersten Versuch, sofort, gleich zu Beginn …)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "auf",
+              "Auf"
+            ]
+          },
+          {
+            "form": [
+              "Anhieb",
+              "den ersten Anhieb"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1,
+        "pair_window": false
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er hat die Prüfung auf Anhieb bestanden.",
+        "Auf Anhieb verstand sie alles.",
+        "Das war ein Erfolg auf Anhieb.",
+        "Er hatte Lust auf Anhieb.",
+        "Er hat es auf den ersten Anhieb geschafft.",
+        "Er freute sich auf Anhieb."
+      ],
+      "negative": [
+        "Er hat den Anhieb verpasst."
+      ]
+    }
+  },
+  {
+    "id": "expression-464",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "um Haaresbreite",
+    "translation_ru": "чуть (было) не, едва не, едва-едва; (с отрицанием) ни на йоту",
+    "translation_en": "by a hair's breadth, very nearly; (with a negation) not an inch",
+    "example_de": "Um Haaresbreite hätte der Bus das Kind erwischt.",
+    "example_ru": "Автобус чуть не сбил ребёнка.",
+    "example_en": "The bus came within a hair's breadth of hitting the child.",
+    "notes_ru": [
+      "Обычно с Konjunktiv II: … wäre, hätte … С отрицанием: nicht um Haaresbreite nachgeben — не уступить ни на йоту."
+    ],
+    "notes_en": [
+      "Usually with Konjunktiv II: … wäre, hätte … With a negation: nicht um Haaresbreite nachgeben — not to give an inch."
+    ],
+    "related_ids": [],
+    "source_url": "https://www.duden.de/rechtschreibung/Haaresbreite",
+    "source": "Duden, Haaresbreite, Wendungen: «um Haaresbreite (1. um eine winzige Kleinigkeit [in Bezug auf eine unangenehme oder gefährliche Situation] … 2. ein ganz klein wenig; nur ein wenig [in Bezug auf jemandes Standpunkt o. Ä.] …)»; в «Rechtschreibung»: «nur in um Haaresbreite»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "um",
+              "Um"
+            ]
+          },
+          {
+            "form": "Haaresbreite"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1,
+        "pair_window": false
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er entging um Haaresbreite einem Unfall.",
+        "Um Haaresbreite wäre es passiert.",
+        "Das war ein Sieg um Haaresbreite.",
+        "Er wich nicht um Haaresbreite von seinem Plan ab."
+      ],
+      "negative": [
+        "Er gewann um eine Haaresbreite."
+      ]
+    }
+  },
+  {
+    "id": "expression-465",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "an Ort und Stelle",
+    "translation_ru": "на своём месте; прямо на месте, тут же",
+    "translation_en": "in place, in position; on the spot, there and then",
+    "example_de": "Der Schaden wurde gleich an Ort und Stelle repariert.",
+    "example_ru": "Поломку устранили прямо на месте.",
+    "example_en": "The damage was repaired on the spot.",
+    "notes_ru": [
+      "Близко к vor Ort — на месте (событий)."
+    ],
+    "notes_en": [
+      "Close to vor Ort — on the spot (of events)."
+    ],
+    "related_ids": [
+      "noun-372",
+      "noun-385",
+      "expression-146"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Ort_Platz_Stelle_Ortschaft",
+    "source": "Duden, Ort 1.1, Wendungen: «an Ort und Stelle (1. an der für etwas vorgesehenen Stelle … 2. unmittelbar, direkt am Ort des Geschehens; sofort …)»; в «Rechtschreibung»: «an Ort und Stelle»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "an",
+              "An"
+            ]
+          },
+          {
+            "form": "Ort und Stelle"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1,
+        "pair_window": false
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Die Polizei war sofort an Ort und Stelle.",
+        "An Ort und Stelle wurde entschieden.",
+        "Wir brauchen die Hilfe an Ort und Stelle."
+      ],
+      "negative": [
+        "Er denkt an Ort und Zeit.",
+        "Er kam an einen Ort und blieb."
+      ]
+    }
   }
 ]
