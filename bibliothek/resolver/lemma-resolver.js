@@ -2119,7 +2119,7 @@ function apostropheText(text) {
       let f = complementFactCache.get(x);
       if (f) return f;
       const pattern = String(x.pattern || ""), trimmed = pattern.trim();
-      const m = GOV_PATTERN.exec(trimmed), gov = m ? {preps:m[1].split(/\s*\/\s*/u), case:m[2]} : null;
+      const m = GOV_PATTERN.exec(trimmed), gov = m ? {preps:m[1].split(/\s*\/\s*/u), case:m[2], noDaForm:x.no_da_form === true} : null;
       f = Object.freeze({element:x, pattern, trimmed,
         gov, pair:gov && gov.preps.length === 1 ? {prep:gov.preps[0], case:gov.case} : null,
         first:norm(pattern.split(/\s+/u)[0]),
@@ -2127,6 +2127,7 @@ function apostropheText(text) {
         head:norm(pattern.split(/\s*\+\s*/u)[0]), infinitive:/\+\s*Infinitiv\b/u.test(pattern),
         meaningRu:x.meaning_ru ? String(x.meaning_ru).trim() : "", meaningEn:x.meaning_en ? String(x.meaning_en).trim() : "",
         correlativeOnly:x.correlative_only === true, direction:x.direction === true, regard:x.frame === "regard", prepRequired:x.prep_required === true,
+        noDaForm:x.no_da_form === true,
         requiresAny:x.requires_any, noObject:x.no_object,
         impersonal:typeof x.impersonal === "string" && x.impersonal.trim() ? x.impersonal.trim() : null});
       complementFactCache.set(x, f);
@@ -2136,6 +2137,11 @@ function apostropheText(text) {
     const complementFacts = list => Array.isArray(list) ? list.map(complementFact).filter(Boolean) : [];
     // the patterns of a card's own complements (the choice of a card reads the card's whole frame: bare cases, zu, several prepositions)
     const cardPatterns = c => complementFacts(c.item.complements || []).map(f => f.pattern);
+    // The prepositions a da(r)- / wo(r)- form stands for in these complements — those of every pattern («an / bei + Dativ» → an, bei;
+    // «nach + Dativ / in + Akkusativ» → nach, in), not of an element marked no_da_form: a direction «куда», whose «туда» is dahin /
+    // dorthin, not danach, darin (ziehen nach / in, auswandern; advisor 29.11).
+    const daFormPrepositions = complements => complementFacts(complements || []).filter(f => !f.noDaForm)
+      .flatMap(f => f.pattern.split(/\s*\/\s*/u).map(alt => norm(alt.trim().split(/\s*\+\s*|\s+/u)[0]))).filter(Boolean);
     // The light records of the dictionary supplement (worterbuch/german-light.json: id, word, pos — the external dictionary's parts of
     // speech, gender?, plural?, forms?, translation_en, translation_ru?, auxiliary?, complements?, reflexive?, separable_prefix?). They are
     // not cards: (1) our card stays above everything (a record never takes part in our cards' readings); (2) a record with the same «word +
@@ -11253,7 +11259,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const shownCaseFits = (c,p) => { const at = words.filter(x => x.w === p);
         return !TWO_WAY_PREPOSITION.test(p) || !caseOfPattern(c,p).length && !context.finiteAlone || !at.length || at.some(x => phraseCaseFits(c,p,x.i)); };
       // Does the preposition p of the card count in the part (in the clause with a case its form fits, or contracted)?
-      const prepCounts = (c,p) => (((clauseWords.has(p) && shownCaseFits(c,p)) || contractedAcc(c,p)) && !(daStart && looseAfter && daStart.w.match(DA_PREP)[1] === p && !words.some(x => x.w === p))) && !(p === "für" && accPrep(c).includes("für") &&
+      const prepCounts = (c,p) => ((((prepWords.some(x => x.w === p) || daPreps.includes(p) && daFormPrepositions(c.item.complements).includes(p)) && shownCaseFits(c,p)) || contractedAcc(c,p)) && !(daStart && looseAfter && daStart.w.match(DA_PREP)[1] === p && !words.some(x => x.w === p))) && !(p === "für" && accPrep(c).includes("für") &&
         !words.some(x => x.w === "für" && predicateAfter(x.i)) && !(daPreps.includes("für") && free.some(x => OBJ_PRON.test(x.w))));
       // a noun phrase after the verb outside a prepositional phrase (zog den Schlitten nach Hause, stieß den Besen gegen die Wand)
       // may be the object: then the preposition of a sein card decides nothing.
@@ -17499,7 +17505,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const daPrep = w => (w.match(PRONOMINAL_ADVERB) || [])[1];
         const withPrep = f.participles.filter(c => !(c.item.complements || []).some(comp => comp.pattern === "Akkusativ") &&
           (f.clauseIndices.some(i => accPrep(c).includes(norm(f.tokens[i][0])) && predicate(i)) ||
-           f.clauseIndices.some(i => cardPrepositions(c).includes(daPrep(norm(f.tokens[i][0])))) && clause.some(w => /^(?:was|nichts|etwas|viel|wenig|alles|es|das|mich|dich|ihn|sie)$/u.test(w))));
+           f.clauseIndices.some(i => daFormPrepositions(c.item.complements).includes(daPrep(norm(f.tokens[i][0])))) && clause.some(w => /^(?:was|nichts|etwas|viel|wenig|alles|es|das|mich|dich|ihn|sie)$/u.test(w))));
         if (withPrep.length === 1) return f.choose(withPrep,"participle-with-accusative-object");
         const transitive = f.participles.filter(c => (c.item.complements || []).some(comp => comp.pattern === "Akkusativ"));
         return transitive.length ? f.choose(transitive,"participle-with-accusative-object") : undefined;
@@ -25863,7 +25869,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // A time phrase that opens the clause (Bald darauf kam er, Und gleich darauf …,
       // Ein paar Tage darauf …) decides on its own; inside the clause the time word may modify the verb (Er wies kurz darauf
       // hin, Ich möchte kurz darauf eingehen), so any verb of the clause that governs auf keeps «на это».
-      const aufCard = e => (e?.complements || []).some(x => /(?:^|[\s/])auf\b/u.test(String(x.pattern || "")));
+      const aufCard = e => daFormPrepositions(e?.complements).includes("auf");
       const clauseWords = new Set(tokens.slice(begin,end).map(t => norm(t[0])));
       const LEAD = {test:w => isDemContraction(w) || /^(?:schon|erst|noch|auch|jedoch|zeit|kurze|und|oder|aber|doch|da|so|dann|nun|als|wie|denn|bald|gleich|kurz|wenig|alsbald|sogleich|tags|nicht|lange|ein|eine|einen|einem|paar|einige|wenige|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|\d+|tage|tagen|jahre|wochen|monate|stunden|minuten|augenblicke?|augenblick|morgen|abend|nacht|tag|woche|jahr)$/u.test(w)};
       const opensTime = tokens.slice(begin,at).every(t => LEAD.test(norm(t[0])));
@@ -25924,7 +25930,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (at < 0) return result;
       let end = at + 1; while (end < tokens.length && !GAP_SENTENCE_DASHES_ELLIPSIS_QUOTES_ALL.test(tokenGap(sentence,tokens,end-1,end))) end++;
       let begin = partStartAt(sentence,tokens,at,byMarks(GAP_SENTENCE_DASHES_ELLIPSIS_QUOTES_ALL));
-      // (nach + Dativ as the object only — not a direction «nach / in + …»; a particle closing the part makes another verb: richteten
+      // (a nach pair with its da(r)- form only — not a direction, no_da_form: zog danach nach Berlin; a particle closing the part makes another verb: richteten
       // sich … ein, machten sich … auf, zog … aus)
       // (aussehen — a form of sehen with aus in the part — or klingen with danach not opening its part:
       // «похоже на то» first, by the card's sense mark «looks-like» (es sah nicht danach aus, wobei es gar nicht danach klang); danach
@@ -25937,7 +25943,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           return {...result, selected, preferred:result.preferred === c ? selected : result.preferred, candidates:(result.candidates || []).map(x => x === c ? selected : x)};
         } }
       // Has the card a nach + case complement?
-      const nachCard = e => (e?.complements || []).some(x => /^nach\s*\+/u.test(String(x.pattern || "").trim()));
+      const nachCard = e => daFormPrepositions(e?.complements).includes("nach");
       const partWords = tokens.slice(begin,end).map(t => norm(t[0]));
       const closing = WORD_FORMATION_PARTICLES.has(partWords.at(-1) || "") || /^(?:ein|auf|zu|an|aus|ab|mit|vor|weg|fort|zurück|her|hin)$/u.test(partWords.at(-1) || "");
       const byData = tokens.slice(begin,end).some((t,i) => begin+i !== at && ((forms.get(norm(t[0])) || []).some(e => e.type === "Verb" && nachCard(e) && !closing) ||
@@ -26380,7 +26386,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (a da(r)- / wo(r)- form of the preposition stands for its group, of any case — Damit hatte er nicht gerechnet, Worauf wartest du?;
         // not right after und / oder / aber, where it is the connecting adverb — und damit einen Rekord gebrochen «тем самым»; not after a
         // time sign, where it is the adverb of time — Kurz darauf hörten sie einen Schrei, am Tag darauf)
-        else if (preps.includes(pronominalPreposition(w)) && !(k > 0 && [...COORDINATORS_WITHOUT_COMMA, "aber"].includes(norm(tokens[k-1][0])) || timeDistanceBeforeDaForm(tokens, k))) {
+        else if (!gov.noDaForm && preps.includes(pronominalPreposition(w)) && !(k > 0 && [...COORDINATORS_WITHOUT_COMMA, "aber"].includes(norm(tokens[k-1][0])) || timeDistanceBeforeDaForm(tokens, k))) {
           // (the da(r)- form is the whole group: it may close the part — Er freut sich seit Tagen darauf —, and a time noun before it is
           // the duration, not a noun it belongs to — die ganze Zeit damit gerechnet)
           p = pronominalPreposition(w); c = kase; daForm = true; }
@@ -26399,9 +26405,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         { let n = k + 1; while (n <= b && n <= k + 4 && !/^\p{Lu}/u.test(tokens[n][0])) n++;
           if (n <= b && /^\p{Lu}/u.test(tokens[n][0]) && (/(?:zeit|tag|nacht|stunde|woche|jahr|monat|abend|morgen|mittag)$/u.test(norm(tokens[n][0])) ||
             /^(?:glück|beispiel|teil|schluss|schluß|ende|anfang|beginn|hause|haus|fuß|fuss|recht|unrecht|zeit|stande|tisch)$/u.test(norm(tokens[n][0])))) continue; }
-        // (a group right after a noun is the noun's — der Brief von meiner Mutter)
+        // (a group right after a noun is the noun's — der Brief von meiner Mutter —, not where the chosen card's pair lights it: the
+        // grammar line and the order agree — teilt das Brot mit seinem Bruder)
         // (the impersonal es-complement before the noun's pair — dass es nach der Wahl zu einer Einigung kommt)
-        if (!impersonal && k > a && /^\p{Lu}/u.test(tokens[k-1][0]) && !clauseInitial(sentence, tokens[k-1].index) && !(daForm && nounClassSets?.time.has(norm(tokens[k-1][0]))) && (forms.get(norm(tokens[k-1][0])) || []).some(e => e.type === "Nomen")) continue;
+        if (!impersonal && k > a && !lit?.has(tokens[k].index) && /^\p{Lu}/u.test(tokens[k-1][0]) && !clauseInitial(sentence, tokens[k-1].index) && !(daForm && nounClassSets?.time.has(norm(tokens[k-1][0]))) && (forms.get(norm(tokens[k-1][0])) || []).some(e => e.type === "Nomen")) continue;
         return true;
       }
       return false;
@@ -26490,7 +26497,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const field = c.construction?.id === "reflexive-verb" && item.reflexive && typeof item.reflexive === "object" ? item.reflexive : null;
       if (field && Array.isArray(field.complements)) {
         const k = pick(field.translation_ru, field.complements, field.translation_en);
-        if (k >= 0) {
+        // (another element of the same pattern on an earlier meaning of the field — both raised: the field's order, as a card's two rows below)
+        const fieldRu = String(field.translation_ru || "").split(";").map(x => x.trim());
+        const earlier = k > 0 && complementFacts(field.complements).some(f => f.element !== row && f.trimmed === complementFact(row).trimmed && (i => i >= 0 && i < k)(fieldRu.indexOf(f.meaningRu)));
+        if (k >= 0 && !earlier) {
           const selected = {...c, fieldSenseFirst:k, fieldSenseFirstEn:enOf(field.translation_en), senseEvidence:"government",
             senseMark:senseMarkOf(item, {field:"reflexive", rows:[row], mode:"first"})};
           return {...result, selected, preferred:result.preferred === c ? selected : result.preferred, candidates:(result.candidates || []).map(x => x === c ? selected : x)};
@@ -26526,12 +26536,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (!c || !item || !Array.isArray(item.complements)) return result;
       const tokens = sharedTokens(String(context?.sentence || ""), 'prepMissingSensesLast');
       const present = new Set(tokens.map(t => basePreposition(t[0])));
-      const prepAt = prep => present.has(prep) || tokens.some(t => pronominalPreposition(t[0]) === prep || norm(t[0]) === `${prep}einander`);
+      const prepAt = (prep, daForm = true) => present.has(prep) || tokens.some(t => daForm && pronominalPreposition(t[0]) === prep || norm(t[0]) === `${prep}einander`);
       const facts = complementFacts(item.complements);
       const down = (text, key, raised) => {
         const parts = String(text || "").split(";").map(x => x.trim()).filter(Boolean);
         const at = parts.map((m, i) => { const own = facts.filter(f => String(f.element[key] || "").trim() === m);
-          return own.length && own.every(f => f.prepRequired && f.gov) && !own.some(f => f.gov.preps.some(prepAt)) && !raised.has(i) ? i : -1; })
+          return own.length && own.every(f => f.prepRequired && f.gov) && !own.some(f => f.gov.preps.some(prep => prepAt(prep, !f.noDaForm))) && !raised.has(i) ? i : -1; })
           .filter(i => i >= 0);
         return at.length && at.length < parts.length ? at : null; };
       const ru = down(item.translation_ru, "meaning_ru", new Set([c.senseFirst, ...(c.sensesFirst || [])]));

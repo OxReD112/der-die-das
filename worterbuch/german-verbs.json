@@ -5816,7 +5816,8 @@
       {
         "pattern": "nach / zu + Dativ",
         "note_ru": "куда? — отправиться куда-либо",
-        "note_en": "where to? — to set off for somewhere"
+        "note_en": "where to? — to set off for somewhere",
+        "no_da_form": true
       }
     ],
     "separable_prefix": "auf",
@@ -21993,7 +21994,8 @@
       {
         "pattern": "nach / in + …",
         "note_ru": "эмигрировать куда-либо (nach Kanada, in die USA)",
-        "note_en": "to emigrate to somewhere (nach Kanada, in die USA)"
+        "note_en": "to emigrate to somewhere (nach Kanada, in die USA)",
+        "no_da_form": true
       }
     ],
     "lookup_forms": {
@@ -25072,7 +25074,8 @@
       {
         "pattern": "nach / in + …",
         "note_ru": "иммигрировать куда-либо (nach Deutschland, in die Schweiz)",
-        "note_en": "to immigrate to somewhere (nach Deutschland, in die Schweiz)"
+        "note_en": "to immigrate to somewhere (nach Deutschland, in die Schweiz)",
+        "no_da_form": true
       }
     ],
     "lookup_forms": {
@@ -38753,9 +38756,19 @@
     "see_also": [
       {
         "id": "verb-748",
-        "text": "ziehen"
+        "text": "ziehen",
+        "field": "usage_note"
       }
-    ]
+    ],
+    "reflexive": {
+      "translation_ru": "тянуться, пролегать, простираться (о дороге, границе, горах); затягиваться, длиться (о деле, времени); коробиться (о дереве, раме); вытаскивать, подтягивать себя (из воды, наверх)",
+      "translation_en": "to stretch, to run, to extend (of a road, a border, mountains); to drag on, to last (of a matter, time); to warp (of wood, a frame); to pull oneself (out of the water, up)",
+      "example_de": "Der Weg zieht sich durch den ganzen Wald.",
+      "example_ru": "Тропа тянется через весь лес.",
+      "example_en": "The path runs through the whole forest.",
+      "note_ru": "Das Gespräch zog sich bis Mitternacht. — Разговор затянулся до полуночи. Er zog sich an der Leiter nach oben. — Он подтянулся и забрался по лестнице наверх. Perfekt — с haben: Die Sitzung hat sich lange gezogen. Оборот: sich aus der Affäre ziehen — выкрутиться.",
+      "note_en": "Das Gespräch zog sich bis Mitternacht. — The conversation dragged on until midnight. Er zog sich an der Leiter nach oben. — He pulled himself up the ladder. Perfekt with haben: Die Sitzung hat sich lange gezogen. Idiom: sich aus der Affäre ziehen — to wriggle out of it."
+    }
   },
   {
     "id": "verb-748",
@@ -38792,7 +38805,8 @@
       {
         "pattern": "nach / in + … / zu + Dativ",
         "note_ru": "переехать куда-либо (nach Berlin, in eine größere Wohnung) или к кому-либо",
-        "note_en": "to move to somewhere (nach Berlin, in eine größere Wohnung) or to someone's place"
+        "note_en": "to move to somewhere (nach Berlin, in eine größere Wohnung) or to someone's place",
+        "no_da_form": true
       }
     ],
     "lookup_forms": {
@@ -45868,7 +45882,7 @@
   {
     "id": "verb-893",
     "infinitive": "hochgehen",
-    "translation_ru": "(разг.) подниматься (наверх); взрываться; вспыхивать (от гнева), выходить из себя",
+    "translation_ru": "(разг.) подниматься (наверх); взрываться; вспылить, вспыхивать (от гнева), выходить из себя",
     "translation_en": "(colloquial) to go up(stairs); to explode; to blow up (with anger)",
     "auxiliary": "sein",
     "usage_note_ru": "Er geht bei jeder Kleinigkeit hoch. — Он вспыхивает из-за каждой мелочи.",
@@ -51018,8 +51032,8 @@
   {
     "id": "verb-2619",
     "infinitive": "sich getrauen",
-    "translation_ru": "(высок.) осмелиться, решиться",
-    "translation_en": "(elevated) to dare, to venture",
+    "translation_ru": "осмелиться, решиться",
+    "translation_en": "to dare, to venture",
     "auxiliary": "haben",
     "usage_note_ru": "Обычно с отрицанием и zu + Infinitiv; с направлением: Er getraute sich nicht aus dem Haus. — Он не решался выйти из дома. Местоимение чаще в Akkusativ (Ich getraue mich nicht), реже в Dativ. Обычнее sich trauen. Слабый, без ge-: getraute sich, hat sich getraut.",
     "usage_note_en": "Usually negative, with zu + infinitive; with a direction: Er getraute sich nicht aus dem Haus. — He didn't dare leave the house. The pronoun is mostly Akkusativ (Ich getraue mich nicht), less often Dativ. sich trauen is more usual. Weak, no ge-: getraute sich, hat sich getraut.",
@@ -62669,8 +62683,8 @@
   {
     "id": "verb-1239",
     "infinitive": "gelangen",
-    "translation_ru": "(высок.) попадать, добираться; приходить (к чему-либо)",
-    "translation_en": "(elevated) to get to, to reach; to come to",
+    "translation_ru": "(высок.) попадать, добираться; (высок.) приходить (к чему-либо)",
+    "translation_en": "(elevated) to get to, to reach; (elevated) to come to",
     "auxiliary": "sein",
     "usage_note_ru": "zu etwas gelangen — приходить к чему-либо (выводу, убеждению).",
     "usage_note_en": "zu etwas gelangen — to come to something (a conclusion, a conviction).",
@@ -93830,7 +93844,8 @@
       {
         "pattern": "nach + Ländername / in + Akkusativ",
         "note_ru": "расширять деятельность куда-либо, выходить на рынок какой-либо страны (nach Skandinavien, in die USA)",
-        "note_en": "to expand into a country, a market (nach Skandinavien, in die USA)"
+        "note_en": "to expand into a country, a market (nach Skandinavien, in die USA)",
+        "no_da_form": true
       }
     ],
     "lookup_forms": {
@@ -101853,7 +101868,8 @@
       {
         "pattern": "nach / zu + Dativ",
         "note_ru": "совершить паломничество куда-либо",
-        "note_en": "to make a pilgrimage to"
+        "note_en": "to make a pilgrimage to",
+        "no_da_form": true
       }
     ],
     "lookup_forms": {

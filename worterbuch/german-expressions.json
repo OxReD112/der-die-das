@@ -24053,7 +24053,7 @@
     "group": "verbal_expression",
     "word": "auf der Hut sein",
     "translation_ru": "быть настороже; остерегаться (кого-, чего-либо — vor + Dativ)",
-    "translation_en": "to be on one's guard (against)",
+    "translation_en": "to be on one's guard; to beware (of someone, something — vor + Dativ)",
     "example_de": "Sei auf der Hut vor diesem Mann!",
     "example_ru": "Остерегайся этого человека!",
     "example_en": "Be on your guard against that man!",
@@ -42051,7 +42051,7 @@
     "group": "fixed_expression",
     "word": "etwas fahren lassen",
     "translation_ru": "отказаться (от чего-либо), бросить; выпустить",
-    "translation_en": "to let go of, to give up, to abandon",
+    "translation_en": "to give up, to abandon; to let go (of)",
     "example_de": "Er ließ alle Hoffnung fahren.",
     "example_ru": "Он оставил всякую надежду.",
     "example_en": "He abandoned all hope.",
@@ -71795,6 +71795,208 @@
         "Er schaute nach der Nase des Hundes.",
         "Er rümpfte die Nase.",
         "Er griff sich an die Nase nach dem Essen."
+      ]
+    }
+  },
+  {
+    "id": "expression-458",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "sich (mit etwas) aus der Affäre ziehen",
+    "translation_ru": "(разг.) выкрутиться, выпутаться (из неприятного положения)",
+    "translation_en": "(colloquial) to wriggle out of it, to get out of a tight spot",
+    "example_de": "Mit einer schnellen Antwort zog sie sich aus der Affäre.",
+    "example_ru": "Быстрым ответом она выкрутилась.",
+    "example_en": "With a quick answer she got herself out of the tight spot.",
+    "notes_ru": [
+      "Часто с наречием: geschickt, elegant. Perfekt — с haben: Er hat sich aus der Affäre gezogen."
+    ],
+    "notes_en": [
+      "Often with an adverb: geschickt, elegant. Perfekt with haben: Er hat sich aus der Affäre gezogen."
+    ],
+    "related_ids": [
+      "verb-747",
+      "noun-4897"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Affaere",
+    "source": "Duden, Affäre 1, Wendungen: «sich [mit etwas] aus der Affäre ziehen (umgangssprachlich: … aus einer unangenehmen Situation herauswinden)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "ziehe",
+              "zog",
+              "zöge"
+            ]
+          },
+          {
+            "form": "mich"
+          },
+          {
+            "form": "aus der"
+          },
+          {
+            "form": "Affäre"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 3
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "ziehst",
+              "zogst",
+              "zieh",
+              "ziehe",
+              "zögest",
+              "ziehest"
+            ]
+          },
+          {
+            "form": "dich"
+          },
+          {
+            "form": "aus der"
+          },
+          {
+            "form": "Affäre"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 3
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "ziehe",
+              "zieht",
+              "zog",
+              "ziehen",
+              "zogen",
+              "zöge",
+              "zögen"
+            ]
+          },
+          {
+            "form": "sich"
+          },
+          {
+            "form": "aus der"
+          },
+          {
+            "form": "Affäre"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 3
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "ziehen",
+              "zogen",
+              "zögen"
+            ]
+          },
+          {
+            "form": "uns"
+          },
+          {
+            "form": "aus der"
+          },
+          {
+            "form": "Affäre"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 3
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "zieht",
+              "zogt",
+              "zöget",
+              "ziehet"
+            ]
+          },
+          {
+            "form": "euch"
+          },
+          {
+            "form": "aus der"
+          },
+          {
+            "form": "Affäre"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 3
+      },
+      {
+        "parts": [
+          {
+            "reflexive": true
+          },
+          {
+            "form": "aus der"
+          },
+          {
+            "form": "Affäre"
+          },
+          {
+            "form": [
+              "ziehen",
+              "ziehe",
+              "ziehst",
+              "zieht",
+              "zog",
+              "zogst",
+              "zogen",
+              "zogt",
+              "zöge",
+              "zögest",
+              "zögen",
+              "zöget",
+              "zieh",
+              "ziehet",
+              "ziehest",
+              "gezogen"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Mit einer schnellen Antwort zog sie sich aus der Affäre.",
+        "Er hat sich geschickt aus der Affäre gezogen.",
+        "Wie ziehst du dich aus der Affäre?",
+        "Wir ziehen uns elegant aus der Affäre.",
+        "Ich weiß, dass sie sich aus der Affäre zieht.",
+        "Er versuchte, sich mit einer Ausrede aus der Affäre zu ziehen.",
+        "Zieht euch aus der Affäre!"
+      ],
+      "negative": [
+        "Die Affäre war bald vorbei.",
+        "Er zog sich aus dem Wasser.",
+        "Sie zog den Wagen aus der Garage.",
+        "Er hatte eine Affäre mit ihr."
       ]
     }
   }

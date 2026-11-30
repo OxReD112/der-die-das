@@ -2450,8 +2450,8 @@
   "id": "light-0267",
   "word": "bequemen",
   "pos": "verb",
-  "translation_ru": "решаться нехотя, соизволить; (устар.) приспосабливать",
-  "translation_en": "to deign, to bring oneself (reluctantly); (archaic) to adapt"
+  "translation_ru": "решаться нехотя, соизволить; (устар.) приспосабливаться, подчиняться",
+  "translation_en": "to deign, to bring oneself (reluctantly); (archaic) to adapt oneself, to comply"
  },
  {
   "id": "light-0268",
@@ -2508,8 +2508,8 @@
   "id": "light-0271",
   "word": "verpönen",
   "pos": "verb",
-  "translation_ru": "осуждать, отвергать",
-  "translation_en": "to condemn, to reject"
+  "translation_ru": "(устарев.) осуждать, отвергать",
+  "translation_en": "(dated) to condemn, to reject"
  },
  {
   "id": "light-0272",
@@ -2536,8 +2536,8 @@
   "id": "light-0275",
   "word": "vertrödeln",
   "pos": "verb",
-  "translation_ru": "тратить попусту время",
-  "translation_en": "to dawdle away (time)"
+  "translation_ru": "(разг., неодобр.) тратить попусту время",
+  "translation_en": "(colloquial, derogatory) to dawdle away (time)"
  },
  {
   "id": "light-0276",
