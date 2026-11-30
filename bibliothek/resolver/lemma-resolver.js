@@ -210,6 +210,8 @@
   const GAP_SENTENCE_OPEN_BRACKET_DASHES_ELLIPSIS_QUOTES_ALL = /[.,;:!?»«"“”„(–—…]/u;  // 9×
   const GAP_SENTENCE_NO_COMMA_QUOTES_ALL = /[.!?:;«»„“”"]/u;  // 6×
   const GAP_ONLY_QUOTES_ALL = /[»«„“”"]/u;  // 6×
+  // A gap of only a comma, a quotation mark (GAP_ONLY_QUOTES_ALL) before it and / or after it too: „Ich habe“, sagte er, „geschlafen.“
+  const COMMA_WITH_QUOTES_GAP = new RegExp(`^\\s*${GAP_ONLY_QUOTES_ALL.source}?\\s*,\\s*${GAP_ONLY_QUOTES_ALL.source}?\\s*$`, "u");
   const GAP_SENTENCE_DASHES_ELLIPSIS_QUOTES_ALL = /[,.!?;:–—…»«"“”„]/u;  // 11×
   const GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_GUILLEMETS_HIGH_HIGHCLOSE_STRAIGHT = /[,;:.!?…»«"“”()–—]/u;  // 5×
   const GAP_SENTENCE_BRACKETS_QUOTES_HIGH_HIGHCLOSE_LOW_STRAIGHT = /[,;:.!?“”„"()]/u;  // 3×
@@ -679,6 +681,10 @@
   // The lower-case word at token i ('' beyond the sentence).
   function wordAt(tokens, i) {
     return norm(tokens[i]?.[0] ?? "");
+  }
+  // The token indices from start to end, both included ([] when end < start).
+  function indexRange(start, end) {
+    return Array.from({length: Math.max(0, end - start + 1)}, (_, k) => start + k);
   }
   // The span of token i: {text, start, end}.
   function tokenSpan(tokens, i) {
@@ -2104,6 +2110,62 @@ function apostropheText(text) {
     const vpIndexCache = new WeakMap(), pairRowIndex = new WeakMap();
     // The rows of the list of pairs for one verb base (sich and case ignored), from a per-list index.
     function vpRows(list, key) { if (!list) return []; let m = vpIndexCache.get(list); if (!m) { m = new Map(); for (const r of list) { const k = norm(String(r[0])).replace(/^sich\s+/u,''); let a = m.get(k); if (!a) m.set(k, a = []); a.push(r); } vpIndexCache.set(list, m); } return m.get(key) || []; }
+    // Preposition + article contractions come from the preposition cards
+    // (german-prepositions.json, field contractions): one source for every rule.
+    const contractionForms = Object.freeze(Object.fromEntries(entries.filter(e => e.type === "preposition")
+      .flatMap(e => Object.entries(e.contractions || {}).map(([short,full]) => [norm(short),norm(full).split(/\s+/u)]))));
+    // Preposition spellings (and their contractions) come from the preposition cards — those that open a group before their noun; a card
+    // that only follows its word (halber, zuwider, zum Trotz) opens none (ein halber Meter).
+    const prepositions = new Set([...entries.filter(e => e.type === "preposition" && (e.government || []).some(g => g.position !== "after"))
+      .flatMap(e => [e.word,...(e.search_forms || [])].map(norm)),
+      ...Object.keys(contractionForms)]);
+    // patternPrepositionCases — the one reading of the prepositions of a complement pattern and the cases each takes (advisor 30.11).
+    // The pattern is split at «/»; «p + Kasus» closes a group — the prepositions before it with no case of their own take that case
+    // (in / auf + Akkusativ: in and auf); «…» right after a preposition is the nine two-way prepositions (TWO_WAY_PREPOSITION: in / auf /
+    // an … + Dativ — also hinter, neben, über, unter, vor, zwischen; not bei, zu, nach); a bare case right after a group of one
+    // preposition is a second case of it (an + Akkusativ / Dativ); a bare case before any preposition is an object and is left out
+    // (Dativ / an + Akkusativ); «p + …», «p + Ländername» — p with no case (nach / in + …); «bis zu» is one preposition. Gives
+    // {groups:[{preps, cases, open}], objects} — open: «…» read; objects: the bare cases left out — and null for any other pattern (dass
+    // …, Akkusativ + zu + Infinitiv, aus + Dativ / Dativ, a word that is no preposition): the caller reads it as before (advisor 30.11).
+    const prepositionCasesCache = new Map();
+    function patternPrepositionCases(pattern) {
+      const key = String(pattern || "").trim();
+      if (prepositionCasesCache.has(key)) return prepositionCasesCache.get(key);
+      const TWO_WAY = TWO_WAY_PREPOSITION.source.match(/\(\?:([^)]*)\)/u)[1].split("|");
+      const CASE = "(Akkusativ|Dativ|Genitiv|Nominativ)", PREP = "((?:bis )?[a-zäöüß]+)";
+      const isPrep = w => w.split(" ").every(x => prepositions.has(x));
+      const groups = [], objects = [];
+      let pending = [], pendingOpen = false, last = null, read = key !== "";
+      for (const seg of key.split(/\s*\/\s*/u)) {
+        let m;
+        if ((m = new RegExp(`^${PREP}\\s*(…)?\\s*\\+\\s*${CASE}$`, "u").exec(seg)) && isPrep(m[1])) {
+          last = {preps:[...new Set([...pending, m[1], ...(m[2] ? TWO_WAY : [])])], cases:[m[3]], open:pendingOpen || !!m[2]};
+          groups.push(last); pending = []; pendingOpen = false; continue;
+        }
+        if ((m = new RegExp(`^${CASE}$`, "u").exec(seg))) {
+          if (pending.length) { read = false; break; }
+          if (!groups.length) { objects.push(m[1]); continue; }
+          if (last && last.preps.length === 1 && !last.cases.includes(m[1])) { last.cases.push(m[1]); last = null; continue; }
+          read = false; break;
+        }
+        if ((m = new RegExp(`^${PREP}\\s*(…)?$`, "u").exec(seg)) && isPrep(m[1])) {
+          pending.push(m[1], ...(m[2] ? TWO_WAY : [])); pendingOpen ||= !!m[2]; last = null; continue;
+        }
+        if ((m = new RegExp(`^${PREP}\\s*\\+\\s*(?:…|\\p{Lu}\\p{Ll}*name)$`, "u").exec(seg)) && isPrep(m[1])) {
+          groups.push({preps:[...new Set([...pending, m[1]])], cases:[], open:false}); pending = []; pendingOpen = false; last = null; continue;
+        }
+        read = false; break;
+      }
+      if (read && pending.length) groups.push({preps:[...new Set(pending)], cases:[], open:pendingOpen});
+      const out = read ? {groups, objects} : null;
+      prepositionCasesCache.set(key, out);
+      return out;
+    }
+    // The cases a list pattern gives the preposition p (patternPrepositionCases), or null for a pattern it does not read.
+    function patternCasesOf(pattern, p) {
+      const r = patternPrepositionCases(pattern);
+      return r && r.groups.filter(g => g.preps.includes(p)).flatMap(g => g.cases);
+    }
     // complementFact — the one source of the facts of a pair: an element of `complements` (a card of ours — verb, noun, adjective,
     // expression —, its field reflexive, a light record) read once — its pattern and its conditions (correlative_only, direction,
     // requires_any, no_object, impersonal, frame: "regard", prep_required, meaning_ru / meaning_en). The pattern is read once: gov — «prep + Kasus» or
@@ -2119,7 +2181,13 @@ function apostropheText(text) {
       let f = complementFactCache.get(x);
       if (f) return f;
       const pattern = String(x.pattern || ""), trimmed = pattern.trim();
-      const m = GOV_PATTERN.exec(trimmed), gov = m ? {preps:m[1].split(/\s*\/\s*/u), case:m[2], noDaForm:x.no_da_form === true} : null;
+      // (gov — a pattern of one group of prepositions with one case and nothing else, by patternPrepositionCases; the «…» of the two-way
+      // prepositions, a bare object or a second group make no gov — a list names places or ways, no pair; a pattern it does not read
+      // — by GOV_PATTERN, as before)
+      const read = patternPrepositionCases(trimmed), one = read?.groups.length === 1 && !read.objects.length && read.groups[0];
+      const m = read ? null : GOV_PATTERN.exec(trimmed);
+      const gov = one && !one.open && one.cases.length === 1 ? {preps:one.preps, case:one.cases[0], noDaForm:x.no_da_form === true} :
+        m ? {preps:m[1].split(/\s*\/\s*/u), case:m[2], noDaForm:x.no_da_form === true} : null;
       f = Object.freeze({element:x, pattern, trimmed,
         gov, pair:gov && gov.preps.length === 1 ? {prep:gov.preps[0], case:gov.case} : null,
         first:norm(pattern.split(/\s+/u)[0]),
@@ -2978,10 +3046,6 @@ function apostropheText(text) {
       return entry;
     }
     const grammaticalWords = new Set(['ich','du','er','sie','es','wir','ihr','man','wer','mich','mir','dich','dir','sich','uns','euch','der','die','das','den','dem','des','ein','eine','einen','einem','einer','eines','zu','und','oder','aber','denn','sondern','doch','weil','dass','daß','wenn','ob','als','bevor','nachdem']);
-    // Preposition + article contractions come from the preposition cards
-    // (german-prepositions.json, field contractions): one source for every rule.
-    const contractionForms = Object.freeze(Object.fromEntries(entries.filter(e => e.type === "preposition")
-      .flatMap(e => Object.entries(e.contractions || {}).map(([short,full]) => [norm(short),norm(full).split(/\s+/u)]))));
     // The article inside a contraction (zum → dem).
     const contractionArticle = form => contractionForms[norm(form)]?.[1];
     // The preposition inside a contraction (zum → zu).
@@ -3011,11 +3075,6 @@ function apostropheText(text) {
     // (single-case and two-way), read from the cards' government records.
     const dativePrepositions = new Set(entries.filter(e => e.type === "preposition" && (e.government || []).some(g =>
       g.case === "Dativ" && g.position === "before" && g.status === "standard" && !g.combined_with)).map(e => norm(e.word)));
-    // Preposition spellings (and their contractions) come from the preposition cards — those that open a group before their noun; a card
-    // that only follows its word (halber, zuwider, zum Trotz) opens none (ein halber Meter).
-    const prepositions = new Set([...entries.filter(e => e.type === "preposition" && (e.government || []).some(g => g.position !== "after"))
-      .flatMap(e => [e.word,...(e.search_forms || [])].map(norm)),
-      ...Object.keys(contractionForms)]);
     // The preposition inside a da(r)- / wo(r)- form of any preposition card (damit → mit, darauf → auf, worüber → über); null otherwise.
     // (r before a vowel only — dabei, daran; no darmit)
     const pronominalPreposition = form => { const m = /^(?:da|wo)(r(?=[aeiouäöü]))?(\p{Ll}+)$/u.exec(norm(form));
@@ -7534,12 +7593,16 @@ function apostropheText(text) {
         // verbs of the chain (unterstützt werden).
         // (opener "finite": a relative / conjunction there opens a clause only with a finite form after it — …, das Auto genommen; …, das
         // getan? are no clauses: the short insertions below)
+        // (the last token of the part after the comma behind token b)
+        const partEndAfter = b => { let e = b+1; while (e+1 < tokens.length && !partStopsAfter(sentence,tokens,e)) e++; return e; };
+        // (is the verb at token v, after the comma behind token b, a zu-infinitive — zu before it, or a joined one: einzuschließen?)
+        const zuInfinitiveAt = (v, b) => v > b+1 && norm(tokens[v-1][0]) === "zu" || zuForms.has(norm(tokens[v][0])) || rowsOf(v).some(r => /zu/u.test(String(r.kind)));
         const chainClosesAfter = (b, opener = "any") => {
-          let e = b+1; while (e+1 < tokens.length && !partStopsAfter(sentence,tokens,e)) e++;
+          const e = partEndAfter(b);
           if (insertedClauseOpenerAt(sentence,tokens,b+1) && (opener === "any" || tokens.slice(b+2,e+1).some((t,n) => lowFinite(b+2+n) && !chainVerb(b+2+n)))) return false;
           let v = -1;
           for (let i = b+1; i <= e; i++) { if (chainVerb(i) && !auxWord(i)) { v = i; break; } if (lowFinite(i)) return false; }
-          if (v < 0 || v > b+1 && norm(tokens[v-1][0]) === "zu" || zuForms.has(norm(tokens[v][0])) || rowsOf(v).some(r => /zu/u.test(String(r.kind)))) return false;
+          if (v < 0 || zuInfinitiveAt(v,b)) return false;
           return !tokens.slice(v+1,e+1).some(t => !/^(?:werden|sein|haben|worden|gewesen|geworden|gehabt|können|müssen|dürfen|sollen|wollen|mögen|lassen)$/u.test(norm(t[0])));
         };
         // «, wie (bereits …) participle,» inside a part: an insertion for the chains and the reflexive search alike — not after so / ebenso /
@@ -7578,13 +7641,13 @@ function apostropheText(text) {
             if (aux < 0 || tokens.slice(aux+1,a+1).some((t,n) => chainVerb(aux+1+n))) continue; }
           // (3) after the second comma: the part closes in its verb (chainClosesAfter; the reflexive search below)
           if (head === "reflexive") {
-            let e = b+1; while (e+1 < tokens.length && !partStopsAfter(sentence,tokens,e)) e++;
+            const e = partEndAfter(b);
             if (insertedClauseOpenerAt(sentence,tokens,b+1)) continue;
             // (the last word of the part is its verb, finite too — a subordinate clause, verb last: die sich, wenn man … nachdenkt, in der
             // Erinnerung ungeordnet aufhäufen; no finite form before it on the way: a participle used as an adjective is no verb of a clause)
             const v = lowFinite(e) || chainVerb(e) ? e : -1;
             if (v < 0 || tokens.slice(b+1,v).some((t,n) => lowFinite(b+1+n) && !chainVerb(b+1+n))) continue;
-            if (v > b+1 && norm(tokens[v-1][0]) === "zu" || zuForms.has(norm(tokens[v][0])) || rowsOf(v).some(r => /zu/u.test(String(r.kind)))) continue;
+            if (zuInfinitiveAt(v,b)) continue;
           } else if (!chainClosesAfter(b)) continue;
           out.push([a,b]);
         }
@@ -7595,8 +7658,8 @@ function apostropheText(text) {
       // there: a comma after anything else may be a list or an apposition (Sie war jung, schön, verwöhnt; Er hat Bücher, Hefte, Stifte
       // gekauft). Quotation marks may stand at the commas („Ich habe“, sagte er, „geschlafen.“). After the second comma as above (3).
       if (head === "chain") {
-        // (a comma, quotation marks beside it too, after token i)
-        const commaAt = i => i+1 < tokens.length && /^\s*[“”"«»]?\s*,\s*[„“"»«]?\s*$/u.test(clauseGapAfter(sentence,tokens,i));
+        // (a comma, a quotation mark beside it too, after token i)
+        const commaAt = i => i+1 < tokens.length && COMMA_WITH_QUOTES_GAP.test(clauseGapAfter(sentence,tokens,i));
         // (a finite auxiliary / modal at token i — lowercase, or opening the sentence when its subject pronoun follows: Hast du, …; a capital
         // word right before the comma may be another word — Wart, the imperative of warten, not ihr wart)
         const auxAt = (i, capital) => i >= 0 && (/^\p{Ll}/u.test(tokens[i][0]) || capital && i === 0) && rowsOf(i).some(r => r.kind === "finite" && AUXILIARY.has(norm(r.base || "")));
@@ -7609,7 +7672,7 @@ function apostropheText(text) {
           if (tokens.slice(h,head).some((t,n) => chainVerb(h+n))) continue;
           let b = a+1; while (b+1 < tokens.length && b-a <= 8 && !commaAt(b) && !partStopsAfter(sentence,tokens,b)) b++;
           if (!commaAt(b) || b+1 >= tokens.length) continue;
-          const inner = [...Array(b - a).keys()].map(d => a+1+d);
+          const inner = indexRange(a+1, b);
           // (a finite verb of the insertion: not a determiner — meine Freunde —, not the infinitive after zu)
           const finite = inner.filter(i => (lowFinite(i) || rowsOf(i).some(r => r.kind === "imperative")) && !DETERMINER_WORD.test(norm(tokens[i][0])) && norm(tokens[i-1][0]) !== "zu");
           const mainClause = inner.length <= 5 && finite.length === 1 && finite[0] !== b && !inner.some(i => i !== finite[0] && chainVerb(i));
@@ -10623,9 +10686,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (index < 0) return true;
       const BOUNDARY = {test: w => w !== "doch" && clauseBoundaries.werden.has(w)};
       let {start, end} = partSpanAt(sentence,tokens,index,{marks:GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL, words:BOUNDARY, subordinators:false, openerOut:true});
-      // (the prepositions of each complement: «gegen / in + Akkusativ» — gegen and in, both with the accusative)
-      const own = cardPatterns(card)
-        .flatMap(q => { const m = /^([a-zäöü\s\/]+?)\s*\+\s*(Akkusativ|Dativ)/u.exec(q.trim()); return m ? m[1].split(/\s*\/\s*/u).map(p => [norm(p.trim()),m[2]]) : []; });
+      // (the prepositions of each complement with their accusative / dative, by patternPrepositionCases: «gegen / in + Akkusativ» — gegen
+      // and in, both with the accusative; a pattern it does not read — its first group, as before)
+      const own = cardPatterns(card).flatMap(q => { const read = patternPrepositionCases(q);
+        if (read) return read.groups.flatMap(g => g.cases.filter(c => c === "Akkusativ" || c === "Dativ").flatMap(c => g.preps.map(p => [p,c])));
+        const m = /^([a-zäöü\s\/]+?)\s*\+\s*(Akkusativ|Dativ)/u.exec(q.trim()); return m ? m[1].split(/\s*\/\s*/u).map(p => [norm(p.trim()),m[2]]) : []; });
       return directionSignIn(tokens,start,end,{skip:new Set([index]),own});
     }
     // The Partizip II of a card (the last word of its perfect_form: hat bestanden → bestanden).
@@ -10922,9 +10987,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // zur Größe zurückführen); not im / am / vom / beim — a place, a time or a noun's attribute far more often: im Extremfall,
       // Anzeichen vom Schnatz.
       const contractedPreposition = w => contractionCaseOf(w) === "Akkusativ" || contractionPrepositionOf(w) === "zu" ? contractionPrepositionOf(w) : undefined;
-      // The cases a card's pattern gives the preposition p.
-      const caseOfPattern = (c,p) => cardPatterns(c).flatMap(q => q.split(/\s*\/\s*/u))
-        .map(q => new RegExp(`^${p}\\s*\\+\\s*(Akkusativ|Dativ)`,"u").exec(q.trim())?.[1]).filter(Boolean);
+      // The accusative / dative a card's patterns give the preposition p (patternCasesOf; a pattern it does not read — p right before its
+      // case, as before).
+      const caseOfPattern = (c,p) => cardPatterns(c).flatMap(q => (patternCasesOf(q,p) ?? q.split(/\s*\/\s*/u)
+        .map(alt => new RegExp(`^${p}\\s*\\+\\s*(Akkusativ|Dativ|Genitiv|Nominativ)`,"u").exec(alt.trim())?.[1]).filter(Boolean))
+        .filter(k => k === "Akkusativ" || k === "Dativ"));
       // The case of the preposition group at token i.
       const phraseCase = i => prepositionPhraseCase(tokens,i,end);
       // Does the group of the two-way preposition p at token i fit the card's case? A group that shows no case fits; for a finite form
@@ -11028,7 +11095,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // The complement patterns of a card.
       const patterns = c => cardPatterns(c);
       // The prepositions of the card's patterns (not the case names).
-      const preps = c => new Set(patterns(c).flatMap(p => p.split("+").slice(0,-1).join("+").split(/[\/+…]/u)).map(x => norm(x.trim())).filter(x => x && !/^(?:akkusativ|dativ)$/u.test(x)));
+      const preps = c => new Set(patterns(c).flatMap(p => { const read = patternPrepositionCases(p);
+        return read ? read.groups.flatMap(g => g.preps) : p.split("+").slice(0,-1).join("+").split(/[\/+…]/u).map(x => norm(x.trim())).filter(x => x && !/^(?:akkusativ|dativ)$/u.test(x)); }));
       // The only element of the list, or null.
       const pick = list => list.length === 1 ? list[0] : null;
       // Words inside a prepositional phrase (am Morgen, in die Garage) are not objects.
@@ -11434,10 +11502,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (einziehen, ins / ans / aufs is in / an / auf + the accusative — it counts for a card whose complement is that
       // preposition with the accusative: ob er ins Weiße Haus einziehen kann — «въезжать», in + Akkusativ)
       // Does a contraction of the part give p with the case of the card's pattern (ins … for «p + Akkusativ», zum / zur for «zu + Dativ»)?
-      const contractedAcc = (c,p) => prepWords.some(x => contractedPreposition(x.w) === p && contractionCaseOf(x.w) === "Akkusativ") &&
-        patterns(c).some(q => q.split(/\s*\/\s*/u).some(alt => new RegExp(`^${p}\\s*\\+\\s*Akkusativ`,"u").test(alt.trim()))) ||
-        prepWords.some(x => contractedPreposition(x.w) === p && contractionCaseOf(x.w) === "Dativ") &&
-        patterns(c).some(q => q.split(/\s*\/\s*/u).some(alt => new RegExp(`^${p}\\s*\\+\\s*Dativ`,"u").test(alt.trim())));
+      const contractedAcc = (c,p) => prepWords.some(x => contractedPreposition(x.w) === p && caseOfPattern(c,p).includes(contractionCaseOf(x.w)));
       // (with more pairs in our cards — eingehen in + Akkusativ beside eingehen auf —: a two-way preposition counts
       // for a card only when the case its group shows fits the card's pattern — ging in seiner Würdigung … auf … ein: in + Dativ is no
       // «входить во что-либо»)
@@ -11752,8 +11817,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // right after the participle — hätte ich sofort das Gehöft verlassen, hätte seine Mannschaft Anweisungen gebraucht, hätten wir darauf
       // geachtet, hätten bewiesen, dass …; not Der Laden hätte geöffnet (the noun is the subject); the request branch gern + adjective stays)
       // (a reflexive sich in the part keeps the reflexive group — als hätte sich … eine Faust um sein Herz geschlossen)
-      if ([...Array(end - start + 1).keys()].some(n => wordAt(tokens,(n + start)) === "sich")) return false;
-      const nominative = [...Array(end - start + 1).keys()].some(n => n + start !== head && NOMINATIVE_SUBJECT_PRONOUN.test(wordAt(tokens,(n + start))));
+      if (indexRange(start, end).some(i => wordAt(tokens,i) === "sich")) return false;
+      const nominative = indexRange(start, end).some(i => i !== head && NOMINATIVE_SUBJECT_PRONOUN.test(wordAt(tokens,i)));
       let groups = 0, open = false;
       for (let i = start; i <= end; i++) {
         if (i === head || i === tail) { open = false; continue; }
@@ -15033,7 +15098,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const gap = tokenGap(sentence,tokens,b-1,b).trim();
         if (opener < 0 && !/^[,;–—]$/u.test(gap)) return false;
         const before = partSpanAt(sentence,tokens,b-1,FINITE_ALONE_PART);
-        const span = [...Array(before.end - before.start + 1).keys()].map(d => before.start + d);
+        const span = indexRange(before.start, before.end);
         // (the finite haben / sein / werden of token k)
         const auxiliaryAt = k => verbRowsAt(tokens,k).filter(r => r.kind === "finite" && ["haben","sein","werden"].includes(r.base)).map(r => r.base);
         const aux = span.flatMap(auxiliaryAt);
@@ -15063,10 +15128,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     function ownTypesAt(tokens, i) {
       return new Set((forms.get(norm(tokens[i][0])) || []).map(e => e.type));
     }
-    // The prepositions of a card's complement patterns («an + Dativ» → an).
+    // The prepositions of a card's complement patterns («an + Dativ» → an; «in / auf / an … + Dativ» → the nine two-way prepositions),
+    // by patternPrepositionCases; a pattern it does not read — the words before its first «+», as before.
     function cardPrepositions(c) {
-      return cardPatterns(c).filter(p => /[a-zäöü]\s*\+/u.test(p))
-        .flatMap(p => p.split("+")[0].split(/[\/…]/u)).map(x => norm(x.trim())).filter(Boolean);
+      return cardPatterns(c).flatMap(p => { const read = patternPrepositionCases(p);
+        return read ? read.groups.flatMap(g => g.preps) : /[a-zäöü]\s*\+/u.test(p) ? p.split("+")[0].split(/[\/…]/u).map(x => norm(x.trim())).filter(Boolean) : []; });
     }
     // The verb analyses of token i (verbRowsOf of its lower-case word).
     function verbRowsAt(tokens, i) {
@@ -17750,15 +17816,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         while (right < tokens.length-1 && !boundary(right,right+1)) right++;
         // (a short insertion or a finished clause between two commas right before the part — insertedClauseSpans — joins the part to
         // the one before it, as the chain does; its own words stay out: Das Haus war, wie immer, verlassen = Das Haus war verlassen)
-        const inserted = new Set();
-        for (let span; (span = insertedClauseSpans(f.sentence,tokens,"chain").find(([a,b]) => b+1 === left && a < index)); ) {
+        const inserted = new Set(), spans = insertedClauseSpans(f.sentence,tokens,"chain");
+        for (let span; (span = spans.find(([a,b]) => b+1 === left && a < index)); ) {
           for (let i = span[0]+1; i <= span[1]; i++) inserted.add(i);
           left = span[0]; while (left > 0 && !boundary(left-1,left)) left--;
         }
         // only the participle's own part of the sentence counts (Zeig dich – ich bin bewaffnet; du würdest –
         // Dumbledore war so besorgt): words beyond a comma or dash belong to another verb.
         // (the clause indices of the tapped part; with an insertion also the words of the part before it — its finite verb: war)
-        const joined = inserted.size ? [...Array(Math.min(...inserted) - left).keys()].map(d => left + d) : [];
+        const joined = inserted.size ? indexRange(left, Math.min(...inserted) - 1) : [];
         const others = [...new Set([...f.clauseIndices, ...joined])].filter(i => i !== index && i >= left && i <= right && !inserted.has(i));
         // Does token i match the expression?
         const isWord = (i,re) => re.test(norm(tokens[i][0]));
