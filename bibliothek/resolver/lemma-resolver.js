@@ -7527,6 +7527,21 @@ function apostropheText(text) {
         const chainVerb = i => /^\p{Ll}/u.test(tokens[i][0]) && rowsOf(i).some(r => ["participle","infinitive"].includes(r.kind));
         // Is token i an auxiliary (haben / sein / werden, worden, geworden, gewesen, gehabt)?
         const auxWord = i => rowsOf(i).some(r => AUXILIARY.has(norm(r.base || "")) ) || AUXILIARY.has(norm(tokens[i][0])) || /^(?:worden|geworden|gewesen|gehabt)$/u.test(norm(tokens[i][0]));
+        // (3) of a chain: after the second comma behind token b the part closes in a participle / infinitive. Not when that part is a
+        // clause of its own — it opens with a relative / conjunction (…, die ich je gesehen habe), a finite form stands before the verb (…,
+        // dann wollen wir den Weg schon finden) or follows it (…, von welchen sie essen sollten); not a zu-infinitive, also the joined one
+        // (ihn in den Schrank einzuschließen: it belongs to the inserted clause or to a phrase of its own); after the verb only non-finite
+        // verbs of the chain (unterstützt werden).
+        // (opener "finite": a relative / conjunction there opens a clause only with a finite form after it — …, das Auto genommen; …, das
+        // getan? are no clauses: the short insertions below)
+        const chainClosesAfter = (b, opener = "any") => {
+          let e = b+1; while (e+1 < tokens.length && !partStopsAfter(sentence,tokens,e)) e++;
+          if (insertedClauseOpenerAt(sentence,tokens,b+1) && (opener === "any" || tokens.slice(b+2,e+1).some((t,n) => lowFinite(b+2+n) && !chainVerb(b+2+n)))) return false;
+          let v = -1;
+          for (let i = b+1; i <= e; i++) { if (chainVerb(i) && !auxWord(i)) { v = i; break; } if (lowFinite(i)) return false; }
+          if (v < 0 || v > b+1 && norm(tokens[v-1][0]) === "zu" || zuForms.has(norm(tokens[v][0])) || rowsOf(v).some(r => /zu/u.test(String(r.kind)))) return false;
+          return !tokens.slice(v+1,e+1).some(t => !/^(?:werden|sein|haben|worden|gewesen|geworden|gehabt|können|müssen|dürfen|sollen|wollen|mögen|lassen)$/u.test(norm(t[0])));
+        };
         // «, wie (bereits …) participle,» inside a part: an insertion for the chains and the reflexive search alike — not after so / ebenso /
         // genauso of the same part (the comparison so … wie)
         for (let a = 0; a+2 < tokens.length; a++) {
@@ -7561,25 +7576,46 @@ function apostropheText(text) {
           else { for (let i = h; i <= a; i++) if (rowsOf(i).some(r => r.kind === "finite" && AUXILIARY.has(norm(r.base || ""))) && /^\p{Ll}/u.test(tokens[i][0]) || i === h && rowsOf(i).some(r => r.kind === "finite" && AUXILIARY.has(norm(r.base || "")))) aux = i;
             // (no verb of the chain after it yet, an auxiliary infinitive included — Musst also ganz schön bescheuert sein, wenn …)
             if (aux < 0 || tokens.slice(aux+1,a+1).some((t,n) => chainVerb(aux+1+n))) continue; }
-          // (3) after the second comma: the part closes in a participle / infinitive, then only verbs of the chain
-          let e = b+1; while (e+1 < tokens.length && !partStopsAfter(sentence,tokens,e)) e++;
-          // (not when the part after the second comma is a clause of its own — it opens with a relative / conjunction (…, die ich je gesehen
-          // habe), a finite form stands before the verb (…, dann wollen wir den Weg schon finden), or a finite form follows it (…, von welchen sie
-          // essen sollten); after the verb only non-finite verbs of the chain: unterstützt werden)
-          if (insertedClauseOpenerAt(sentence,tokens,b+1)) continue;
-          let v = -1;
-          // (the reflexive search: the last word of the part is its verb, finite too — a subordinate clause, verb last: die sich, wenn
-          // man … nachdenkt, in der Erinnerung ungeordnet aufhäufen)
-          if (head === "reflexive") { if (lowFinite(e) || chainVerb(e)) v = e;
-            // (no finite form before it on the way: a participle used as an adjective is no verb of a clause — ungeordnet aufhäufen)
-            if (v < 0 || tokens.slice(b+1,v).some((t,n) => lowFinite(b+1+n) && !chainVerb(b+1+n))) continue; }
-          else for (let i = b+1; i <= e; i++) { if (chainVerb(i) && !auxWord(i)) { v = i; break; } if (lowFinite(i)) { v = -2; break; } }
-          // (not a zu-infinitive, also the joined one — ihn in den Schrank einzuschließen, ein Einhorn abzuschlachten: it belongs to the
-          // inserted clause or to a phrase of its own)
-          if (v < 0 || v > b+1 && norm(tokens[v-1][0]) === "zu" || zuForms.has(norm(tokens[v][0])) || rowsOf(v).some(r => /zu/u.test(String(r.kind)))) continue;
-          if (head !== "reflexive" && tokens.slice(v+1,e+1).some(t => !/^(?:werden|sein|haben|worden|gewesen|geworden|gehabt|können|müssen|dürfen|sollen|wollen|mögen|lassen)$/u.test(norm(t[0])))) continue;
+          // (3) after the second comma: the part closes in its verb (chainClosesAfter; the reflexive search below)
+          if (head === "reflexive") {
+            let e = b+1; while (e+1 < tokens.length && !partStopsAfter(sentence,tokens,e)) e++;
+            if (insertedClauseOpenerAt(sentence,tokens,b+1)) continue;
+            // (the last word of the part is its verb, finite too — a subordinate clause, verb last: die sich, wenn man … nachdenkt, in der
+            // Erinnerung ungeordnet aufhäufen; no finite form before it on the way: a participle used as an adjective is no verb of a clause)
+            const v = lowFinite(e) || chainVerb(e) ? e : -1;
+            if (v < 0 || tokens.slice(b+1,v).some((t,n) => lowFinite(b+1+n) && !chainVerb(b+1+n))) continue;
+            if (v > b+1 && norm(tokens[v-1][0]) === "zu" || zuForms.has(norm(tokens[v][0])) || rowsOf(v).some(r => /zu/u.test(String(r.kind)))) continue;
+          } else if (!chainClosesAfter(b)) continue;
           out.push([a,b]);
         }
+      // (advisor 30.11) a short insertion between two commas right after the finite auxiliary / modal, or after it and its subject pronoun
+      // (Er hat, kaum angekommen, geschlafen; Gestern hat er, …; Wer hat, sag mir, das getan?): (a) no finite verb of its own, at most 8
+      // words — kaum angekommen, trotz allem, meine Freunde und ich, ohne zu fragen (the word after zu is an infinitive); (b) an inserted
+      // main clause, at most 5 words, one finite verb not last and no participle / infinitive — so scheint es, glaube ich, sag mir. Only
+      // there: a comma after anything else may be a list or an apposition (Sie war jung, schön, verwöhnt; Er hat Bücher, Hefte, Stifte
+      // gekauft). Quotation marks may stand at the commas („Ich habe“, sagte er, „geschlafen.“). After the second comma as above (3).
+      if (head === "chain") {
+        // (a comma, quotation marks beside it too, after token i)
+        const commaAt = i => i+1 < tokens.length && /^\s*[“”"«»]?\s*,\s*[„“"»«]?\s*$/u.test(clauseGapAfter(sentence,tokens,i));
+        // (a finite auxiliary / modal at token i — lowercase, or opening the sentence when its subject pronoun follows: Hast du, …; a capital
+        // word right before the comma may be another word — Wart, the imperative of warten, not ihr wart)
+        const auxAt = (i, capital) => i >= 0 && (/^\p{Ll}/u.test(tokens[i][0]) || capital && i === 0) && rowsOf(i).some(r => r.kind === "finite" && AUXILIARY.has(norm(r.base || "")));
+        for (let a = 0; a+2 < tokens.length; a++) {
+          if (!commaAt(a) || out.some(([x]) => x === a)) continue;
+          const head = auxAt(a,false) ? a : auxAt(a-1,true) && /^(?:ich|du|er|sie|es|wir|ihr|man)$/u.test(norm(tokens[a][0])) ? a-1 : -1;
+          if (head < 0) continue;
+          // (an auxiliary closing a verb-last part has its verb already before it — wenn sie versucht hatten, …: no chain to go on)
+          let h = head; while (h > 0 && !commaAt(h-1) && !partStopsAfter(sentence,tokens,h-1)) h--;
+          if (tokens.slice(h,head).some((t,n) => chainVerb(h+n))) continue;
+          let b = a+1; while (b+1 < tokens.length && b-a <= 8 && !commaAt(b) && !partStopsAfter(sentence,tokens,b)) b++;
+          if (!commaAt(b) || b+1 >= tokens.length) continue;
+          const inner = [...Array(b - a).keys()].map(d => a+1+d);
+          // (a finite verb of the insertion: not a determiner — meine Freunde —, not the infinitive after zu)
+          const finite = inner.filter(i => (lowFinite(i) || rowsOf(i).some(r => r.kind === "imperative")) && !DETERMINER_WORD.test(norm(tokens[i][0])) && norm(tokens[i-1][0]) !== "zu");
+          const mainClause = inner.length <= 5 && finite.length === 1 && finite[0] !== b && !inner.some(i => i !== finite[0] && chainVerb(i));
+          if ((finite.length === 0 || mainClause) && chainClosesAfter(b,"finite")) out.push([a,b]);
+        }
+      }
       return out;
     }
     // The quoted names / titles of the sentence (see above): a Map from the token before the opening mark to the last quoted word.
@@ -10702,12 +10738,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // (the words after zu are infinitives) — the infinitive has no subject, so its one group Nom / Akk is the object. Silent: no comma
     // and no such word (Sie bittet die Kinder zu kommen — the group may be bitten's), um / ohne right before the group (prepositions with
     // the Akkusativ too: um die Welt zu ziehen, ohne die Kunden zu bestehen), a part opening the sentence (Die Prüfung zu bestehen, war …).
-    const ZU_INFINITIVE_OPENER = /^(?:statt|anstatt|um|ohne)$/u;
     function accusativeObjectOfZuInfinitive(sentence, tokens, at) {
       const {start, end} = partSpanAt(sentence,tokens,at,FINITE_ALONE_PART);
       const zu = k => k >= start && k <= end && norm(tokens[k][0]) === "zu";
       if (!zu(at - 1) && !zu(at + 1)) return false;
-      const opener = ZU_INFINITIVE_OPENER.test(norm(tokens[start][0]));
+      const opener = ZU_INFINITIVE_OPENERS.includes(norm(tokens[start][0]));
       if (!opener && !(start > 0 && /,/u.test(tokenGap(sentence,tokens,start-1,start)))) return false;
       for (let j = start; j <= end; j++) if (j !== at && !zu(j - 1) && finiteVerbToken(tokens[j])) return false;
       const first = opener ? start + 1 : start, counted = first <= end ? countedGroups(sentence, tokens, first, end, at) : null;
@@ -17713,9 +17748,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const boundary = (a,b) => GAP_MARKS_COMMA_SEMICOLON_COLON_BRACKETS_DASHES_QUOTES_ALL.test(tokenGap(f.sentence,tokens,a,b));
         while (left > 0 && !boundary(left-1,left)) left--;
         while (right < tokens.length-1 && !boundary(right,right+1)) right++;
+        // (a short insertion or a finished clause between two commas right before the part — insertedClauseSpans — joins the part to
+        // the one before it, as the chain does; its own words stay out: Das Haus war, wie immer, verlassen = Das Haus war verlassen)
+        const inserted = new Set();
+        for (let span; (span = insertedClauseSpans(f.sentence,tokens,"chain").find(([a,b]) => b+1 === left && a < index)); ) {
+          for (let i = span[0]+1; i <= span[1]; i++) inserted.add(i);
+          left = span[0]; while (left > 0 && !boundary(left-1,left)) left--;
+        }
         // only the participle's own part of the sentence counts (Zeig dich – ich bin bewaffnet; du würdest –
         // Dumbledore war so besorgt): words beyond a comma or dash belong to another verb.
-        const others = f.clauseIndices.filter(i => i !== index && i >= left && i <= right);
+        // (the clause indices of the tapped part; with an insertion also the words of the part before it — its finite verb: war)
+        const joined = inserted.size ? [...Array(Math.min(...inserted) - left).keys()].map(d => left + d) : [];
+        const others = [...new Set([...f.clauseIndices, ...joined])].filter(i => i !== index && i >= left && i <= right && !inserted.has(i));
         // Does token i match the expression?
         const isWord = (i,re) => re.test(norm(tokens[i][0]));
         if (others.some(i => isWord(i,/^(?:werde|wirst|wird|werden|werdet|wurde|wurdest|wurden|wurdet|ward|wardst|würde|würdest|würden|würdet|worden)$/u)) &&
@@ -17725,7 +17769,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // form of the other verb in the segment does not prove a Perfekt of this one.
         const seinAt = i => i >= 0 && i < tokens.length && SEIN_FINITE_OR_GEWESEN.test(norm(tokens[i][0]));
         if (verbs.some(c => auxiliaryOf(c) !== "sein") && !seinAt(index+1) &&
-            tokens.slice(left,right+1).some((t,k) => left+k !== index && haben.test(norm(t[0])))) return undefined;
+            tokens.slice(left,right+1).some((t,k) => left+k !== index && !inserted.has(left+k) && haben.test(norm(t[0])))) return undefined;
         // the same for a sein-verb: a finite sein form in the part may close its Perfekt (Daraus ist ein
         // Streit erwachsen — erwachsen, sein) — not decided here, as a haben form for a haben-verb.
         // (deren Türen von dekorierten Trumeaus getrennt sind) an agent von / vom before the participle in its part is a
@@ -17738,6 +17782,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const isSein = k => SEIN_FINITE_WORD.test(norm(tokens[k][0]));
         if (adjectives.every(c => !c.item?.von_agent_ok) && tokens.slice(left,index).some((t,d) => {
           const k = left+d;
+          if (inserted.has(k)) return false;
           if (basePreposition(norm(t[0])) !== "von" || tokens.slice(k+1,index).some(u => norm(u[0]) === "aus")) return false;
           // before the finite sein of a verb-second clause only a von-group right after a noun is no sign — it belongs to that
           // noun (Die Rede vom Präsidenten war …); a von-group opening the clause is (Von seinen Eltern war er getrennt — the window)
@@ -17745,7 +17790,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           return tokens.slice(left,k).some((_,e) => isSein(left+e)) || tokens.slice(index+1,right+1).some((_,e) => isSein(index+1+e));
         })) return undefined;
         if (verbs.some(c => auxiliaryOf(c) === "sein") &&
-            tokens.slice(left,right+1).some((t,k) => left+k !== index && SEIN_FINITE_WORD.test(norm(t[0])))) return undefined;
+            tokens.slice(left,right+1).some((t,k) => left+k !== index && !inserted.has(left+k) && SEIN_FINITE_WORD.test(norm(t[0])))) return undefined;
         // The other finite verb must stand inside the same comma segment
         // (…, das Arbeitgeber zur Lohnfortzahlung verpflichtet.).
         // A word right before a capital is attributive (bei berechtigten Zweifeln).
