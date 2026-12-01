@@ -95,8 +95,8 @@
   const FILES = Object.freeze([
     { file: "german-nouns.json", version: "20261129-wn-x269-ar287-1", type: "noun" },
     { file: "german-verbs.json", version: "20261130-wn-x273-new-meanings-3", type: "verb" },
-    { file: "german-adjectives.json", version: "20261129-wn-x265-case-names-1", type: "adjective" },
-    { file: "german-adverbs.json", version: "20261129-wn-x265-case-names-1", type: "adverb" },
+    { file: "german-adjectives.json", version: "20261130-wn-x277-gefasst-pair-1", type: "adjective" },
+    { file: "german-adverbs.json", version: "20261130-wn-x276-governed-marks-2", type: "adverb" },
     { file: "german-conjunctions.json", version: "20261129-wn-x265-case-names-1", type: "conjunction" },
     { file: "german-pronouns.json", version: "20261129-wn-x265-case-names-1", type: "pronoun" },
     { file: "german-prepositions.json", version: "20261126-wn-x246-function-hidden-2", type: "preposition" },

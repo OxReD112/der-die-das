@@ -17060,7 +17060,9 @@
     "participle_default": "verb",
     "complements": [
       {
-        "pattern": "auf + Akkusativ"
+        "pattern": "auf + Akkusativ",
+        "meaning_ru": "готовый (к чему-либо)",
+        "meaning_en": "prepared (for something)"
       }
     ]
   },

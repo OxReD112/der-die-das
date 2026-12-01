@@ -20504,7 +20504,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // as a preposition does)
       const alsCard = norm(String(card.lemma || card.word || '')) === 'als' && /^(?:Konjunktion|conjunction|conj)$/iu.test(String(card.pos || ''));
       const type = canonicalPos(card.pos), isVerb = type === 'Verb', isPreposition = card.pos === 'preposition' || type === 'prep' || alsCard;
-      const participleCard = !isVerb && !isPreposition && type === 'Adjektiv' && participleWord;
+      // (a contraction — am, zum — takes an adjective's pair only: am Unfall schuld, bereit zum Aufbruch; advisor 30.11, step 3)
+      const contractionCard = card.pos === 'contraction';
+      // (an adjective card with its own pair — enttäuscht von, bekannt für — takes the adjective's path, also when its word is a participle)
+      const adjectiveOwn = !isVerb && !isPreposition && !contractionCard && type === 'Adjektiv' && /^\p{Ll}/u.test(String(word)) &&
+        complementFacts(card.item?.complements || []).some(f => f.pair && f.pair.case !== 'Nominativ');
+      const participleCard = !isVerb && !isPreposition && type === 'Adjektiv' && participleWord && !adjectiveOwn;
       // (a noun made from a verb takes its verb's pairs — the nominalized infinitive (das Warten auf den
       // Bus) and the noun in -ung (die Beteiligung an der Studie): the pair's preposition right after the noun. No new data: the verb's
       // rows of the list, else the complements of its own card)
@@ -20534,10 +20539,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // pair too; the display adds it after the chain's marks and lights the preposition with the chain)
       // A reflexive card keeps its own construction with the complement (sich freuen + auf) —.
       // (an adjective's pair of ours — stolz auf, verliebt in, geeignet für — on the adjective and on the
-      // preposition; a participle card keeps its verb's path)
-      const adjectiveCard = !isVerb && !isPreposition && !participleCard && type === 'Adjektiv' && /^\p{Ll}/u.test(String(word)) &&
-        complementFacts(card.item?.complements || []).some(f => f.pair && f.pair.case !== 'Nominativ');
-      if (!isVerb && !isPreposition && !participleCard && !nounLink && !adjectiveCard || isVerb && card.construction?.id === 'reflexive-verb' && card.construction.complement) return;
+      // preposition; a participle card without a pair of its own keeps its verb's path)
+      const adjectiveCard = adjectiveOwn;
+      if (!isVerb && !isPreposition && !contractionCard && !participleCard && !nounLink && !adjectiveCard || isVerb && card.construction?.id === 'reflexive-verb' && card.construction.complement) return;
       const chainVerb = isVerb && card.construction && card.construction.id !== 'separable-verb';
       let list;
       try { list = await fallback.verbPrepositions(); } catch (_) { return; }
@@ -20560,9 +20564,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (participleCard) participleInChain = indices.some(i => i !== selected && /^\p{Ll}/u.test(tokens[i][0]) &&
         verbRowsAt(tokens,i).some(a => a.kind === 'finite' && ['werden','haben'].includes(norm(a.base || ''))));
       if (participleInChain) return;
-      // (a window is decided only with a form of sein in the part — waren an der Studie beteiligt; not a participle of
-      // manner without it: fügte er an Harry gewandt hinzu — gewandt «ловкий» is another word)
-      if (fromWindow && !indices.some(i => i !== selected && /^\p{Ll}/u.test(tokens[i][0]) &&
+      // (a window is decided only with a form of sein in the part — waren an der Studie beteiligt — or with no finite verb in it and the
+      // part opened by a preposition or by the word — Von dem Schlag ganz überrascht, … (not das den Arbeitgeber zur Lohnfortzahlung
+      // verpflichtet: the word itself is the finite verb); not a participle of manner beside another verb: fügte er an Harry gewandt hinzu —
+      // gewandt «ловкий» is another word)
+      if (fromWindow && (indices.some(i => i !== selected && /^\p{Ll}/u.test(tokens[i][0]) && verbRowsAt(tokens,i).some(a => a.kind === 'finite')) ||
+          !(selected === clause.start || PREPOSITION_TOKEN.test(norm(tokens[clause.start][0])))) &&
+        !indices.some(i => i !== selected && /^\p{Ll}/u.test(tokens[i][0]) &&
         verbRowsAt(tokens,i).some(a => a.kind === 'finite' && norm(a.base || '') === 'sein'))) return;
       // The lemma without sich.
       const base = value => norm(value).replace(/^sich\s+/u,'');
@@ -20784,11 +20792,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // the adjective's pair: our adjective card, uninflected (predicative: ist stolz auf, ist in ihn verliebt), with
       // its own complement «prep + Kasus»; the preposition right after it, or before it when the adjective closes the part with sein /
       // werden / bleiben in it. A verb's pair on the same preposition blocks it (no window)
-      if (isPreposition || adjectiveCard) {
-        // The pair facts of our adjective card at j (see above).
+      if (isPreposition || contractionCard || adjectiveCard) {
+        // The pair facts of our adjective card at j (see above): [adjective, prep, case, attributive] — the uninflected form, or an inflected
+        // one right before a capital word of the part (der für diese Fragen zuständige Minister: the adjective before its noun).
         const adjectiveRows = j => { if (!/^\p{Ll}/u.test(tokens[j][0])) return []; const w = norm(tokens[j][0]);
-          return (forms.get(w) || []).filter(e => e.type === 'Adjektiv' && norm(String(e.word || '')) === w).flatMap(e => complementFacts(e.complements || [])
-            .filter(f => f.pair && f.pair.case !== 'Nominativ').map(f => [w, f.pair.prep, f.pair.case])); };
+          const beforeNoun = indices.includes(j + 1) && /^\p{Lu}/u.test(tokens[j+1][0]);
+          const entries = [...(forms.get(w) || []), ...(beforeNoun ? ['e','en','er','es','em'].filter(x => w.endsWith(x)).flatMap(x => lemmas.get(w.slice(0, -x.length)) || []) : [])];
+          return [...new Set(entries)].filter(e => e.type === 'Adjektiv' && (norm(String(e.word || '')) === w ||
+            beforeNoun && ['e','en','er','es','em'].some(x => norm(String(e.word || '')) + x === w))).flatMap(e => complementFacts(e.complements || [])
+            .filter(f => f.pair && f.pair.case !== 'Nominativ').map(f => [norm(String(e.word)), f.pair.prep, f.pair.case, norm(String(e.word)) !== w])); };
+        // Is there no finite verb in the part but the word at j (Von dem Schlag ganz überrascht, …; Hervorragend geeignet für …)?
+        const noFiniteBut = j => !indices.some(i => i !== j && /^\p{Ll}/u.test(tokens[i][0]) && verbRowsAt(tokens,i).some(a => a.kind === 'finite'));
         // Is a copula among the tokens ids (bases: sein / werden / bleiben, or sein / bleiben for a participle — werden with it is its passive)?
         const copulaIn = (ids, bases) => ids.some(i => /^\p{Ll}/u.test(tokens[i][0]) && (verbAnalyses.get(norm(tokens[i][0])) || []).some(a => bases.includes(norm(a.base || ''))));
         const copula = copulaIn(indices, COPULAS);
@@ -20796,7 +20810,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const closesPart = j => indices.filter(i => i > j).every(i => /^\p{Ll}/u.test(tokens[i][0]) && verbRowsAt(tokens,i).some(a => ['finite','infinitive','participle'].includes(a.kind)));
         for (const j of (adjectiveCard ? [selected] : indices)) {
           const own = adjectiveRows(j); if (!own.length) continue;
-          for (const p of (isPreposition ? [selected] : indices)) {
+          for (const p of (isPreposition || contractionCard ? [selected] : indices)) {
             if (p === j || zuParticle(p) || adverbialForm(p) || !(prepositions.has(norm(tokens[p][0])) || contractionCaseOf(norm(tokens[p][0])))) continue;
             // (werden with a participle is its passive — ward mit dem Glückskind vermählt: no adjective pair)
             const participleJ = (verbAnalyses.get(norm(tokens[j][0])) || []).some(a => a.kind === 'participle');
@@ -20812,13 +20826,30 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // by the form not to tell, so no pair of the adjective; it stays with a copula in the part (war stolz auf), and for the
             // adjective opening its part (gespannt auf das Ergebnis, wartete er), not a member of a series)
             const apart = j === clause.start && !series || j > 0 && /[,;:–—(]\s*$/u.test(tokenGap(clause.sentence,tokens,j-1,j));
-            if (!(p === j + 1 && (copulaJ || apart) || p < j && copulaJ && closesPart(j))) continue;
+            // (no finite verb in the part counts as a copula — Hervorragend geeignet für …; a word that may itself be the finite verb —
+            // überrascht, verpflichtet — only with its group opening the part or itself opening it: Von dem Schlag ganz überrascht, …; not a
+            // member of a series after und — lebte vergnügt und zufrieden mit ihm)
+            const finiteCapable = verbRowsAt(tokens, j).some(a => a.kind === 'finite');
+            const bare = noFiniteBut(j) && !series && (!finiteCapable || apart || p === clause.start && p < j);
+            // (an adjective written before the verb it forms with it — bereit gestellt, fest gehalten — is that verb's particle: no pair)
+            const nextVerb = j + 1 <= clause.end ? verbRowsAt(tokens, j + 1) : [];
+            if (nextVerb.some(a => (lemmas.get(norm(tokens[j][0]) + norm(a.base || '')) || []).some(e => e.type === 'Verb'))) continue;
+            // (the adjective before its noun: its group right after its own article, the group closing with a noun or a pronoun — das mit
+            // dem Kaiser verwandte Haus; not a group before the article — mit den ihm bekannten Leuten, für die zuständigen Behörden)
+            const attributive = own[0][3];
+            const groupEnd = norm(tokens[j-1]?.[0] ?? '');
+            // (a noun right before the group with its own pair on the same preposition is a second claimant — Versuche mit Modellen once
+            // Versuch has the pair: no adjective's pair; advisor 30.11)
+            if (p < j && p > clause.start && indices.includes(p - 1) && /^\p{Lu}/u.test(tokens[p-1][0]) && nounOwnPairOn(tokens[p-1][0], prepositionAt(p))) continue;
+            if (attributive ? !(p < j - 1 && p > clause.start && DETERMINER_WORD.test(norm(tokens[p-1][0])) && indices.includes(p - 1) &&
+                (/^\p{Lu}/u.test(tokens[j-1][0]) || !!OBJECT_PRONOUN_CASE[groupEnd])) :
+              !(p === j + 1 && (copulaJ || apart || bare) || p < j && (copulaJ || bare) && closesPart(j))) continue;
             // (a Partizip I of a verb closing the part after the group — gespannt auf jedes Geräusch
             // achtend — takes the group: achten auf, no pair of the adjective)
             const closing = norm(tokens[clause.end][0]);
             if (p > j && clause.end > p + 1 && /^\p{Ll}+end$/u.test(tokens[clause.end][0]) && (lemmas.get(closing.slice(0, -1)) || []).some(e => e.type === 'Verb')) continue;
             const rows = own.filter(r => r[1] === prepositionAt(p));
-            if (rows.length) links.push({v:j, p, verbBase:rows[0][0], rows, adjective:true});
+            if (rows.length) links.push({v:j, p, verbBase:rows[0][0], rows, adjective:true, attributive:own[0][3]});
           }
         }
       }
@@ -20856,6 +20887,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       for (let k = links.length-1; k >= 0; k--) { const l = links[k], particle = detachedParticleAt(l.v);
         if (particle && !l.verbBase.startsWith(particle) && links.some(o => o.v === l.v && o.verbBase === particle + l.verbBase)) links.splice(k,1); }
       const mine = links.filter(l => (isVerb || participleCard || nounLink || adjectiveCard ? l.v : l.p) === selected && (!isVerb || l.verbBase === base(card.lemma)) &&
+        (!contractionCard || l.adjective) &&
         (!isVerb || card.construction?.id !== 'separable-verb' || detachedParticleAt(l.v) && l.verbBase.startsWith(detachedParticleAt(l.v))));
       // One pair in the clause; the same preposition or verb in another pair blocks.
       // A partner and a topic of one verb (mit + über, bei + für / über) do not block each
@@ -20921,8 +20953,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (!nominalObject && !adjectiveNoun && !predicateAdjective) return null;
         // (c) A preposition right after a standalone der / die / das belongs to it (der mit dem Hütchen).
         // A relative der after a comma is the subject of its own clause (…, der an nichts Böses dachte).
-        // (not das / die … as the object of a «считать» frame — Ich halte das für eine gute Idee, dass er das für richtig hält)
-        if (p > 0 && DER_PRONOUNS.includes(norm(tokens[p-1][0])) && p-1 !== v && !regardFrame(verbBase,prepositionAt(p)) &&
+        // (not das / die … as the object of a «считать» frame — Ich halte das für eine gute Idee, dass er das für richtig hält; not the
+        // article of an adjective before its noun with the group between — der für diese Fragen zuständige Minister)
+        if (p > 0 && DER_PRONOUNS.includes(norm(tokens[p-1][0])) && p-1 !== v && !regardFrame(verbBase,prepositionAt(p)) && !(link.attributive && v > p) &&
             !(p > 1 && /,\s*[»«"„“‚‘]?\s*$/u.test(tokenGap(clause.sentence,tokens,p-2,p-1)))) return null;
         // (d) A detached particle closing the clause makes it another verb (hält … von … zurück).
         let last = tokens[clause.end];
@@ -21157,7 +21190,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (on the preposition, the pair needs the verb word to be read as a verb in its place — not einige
       // (einigen), meine (meinen), bestimmten (bestimmen) before their nouns)
       // (an adjective's pair needs its word read as the adjective; an expression's — its own match, no check here)
-      if (isPreposition && !chosen[0].expression) {
+      if ((isPreposition || contractionCard) && !chosen[0].expression) {
         const wantPos = chosen[0].adjective ? 'Adjektiv' : 'Verb';
         try {
           const at = await resolveInternal(tokens[v][0],{...context,tokenOffset:tokens[v].index,noVerbPrepositionLink:true});
@@ -24459,7 +24492,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const prep = prepAt !== undefined ? norm(tokens[prepAt][0]) : "";
         const nounBefore = prepAt > 0 && !spanAt.includes(prepAt - 1) && /^\p{Lu}/u.test(tokens[prepAt-1][0]) && prepAt - 1 > 0;
         if (prepAt !== undefined && !ownVerb && group && pairWindow !== false && (await verbPairOnPreposition(sentence, prepAt, new Set(spanAt), shown) ||
-            pairWindow === true && (nounBefore && nounOwnPairOn(tokens[prepAt-1][0], prep) || await pairClaimantInPart({...context, tokenOffset:tokens[prepAt].index}, prepAt, prep, "", true))))
+            pairWindow === true && (nounBefore && nounOwnPairOn(tokens[prepAt-1][0], prep) || await pairClaimantInPart({...context, tokenOffset:tokens[prepAt].index}, prepAt, prep, "", -1))))
           return {...resolution, preferred:rest[0], selected:null, status:"ambiguous", evidence:"expression-or-verb-pair", candidates:[rest[0], candidate]};
       }
       // a construction the form does not make sure (split_choice / adjacent_choice) is offered in a choice, the word's own reading first.
@@ -25980,8 +26013,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // A second claimant of the preposition at k (advisor 30.11): a verb or an adjective of the part, not the noun before it, whose card or
     // row of the pairs list has a pair with the preposition prep and the case kase (any case when kase is empty) — wartete mit großer
     // Hoffnung auf den Bus (warten auf), freute sich voller Lust auf (sich freuen auf), bat aus Angst um Hilfe (bitten um).
-    // `withWordBefore` — the word right before the preposition counts too (an expression's window: Er war stolz auf Dauer).
-    async function pairClaimantInPart(context, k, prep, kase, withWordBefore = false) {
+    // (the word owning the pair at owner — the noun right before the preposition, or the adjective of a da(r)- form — is no claimant;
+    // owner -1: every word counts, the word right before the preposition too — an expression's window: Er war stolz auf Dauer)
+    async function pairClaimantInPart(context, k, prep, kase, owner = k - 1) {
       const tokens = sharedTokens(String(context.sentence || ''), 'nounPairOnPreposition');
       const clause = verbalClause(tokens[k][0], context, 'nounPairOnPreposition', clauseBoundaries.verbGroup);
       if (!clause) return false;
@@ -25992,13 +26026,45 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const hasPair = complements => complementFacts(complements || []).some(f => f.pair && f.pair.prep === prep && (!kase || f.pair.case === kase) &&
         !f.direction && !f.correlativeOnly && !f.impersonal);
       return clause.indices.some(i => {
-        if (i >= k - (withWordBefore ? 0 : 1) && i <= k || !/^\p{Ll}/u.test(clause.tokens[i][0])) return false;
+        if (i === owner || i === k || !/^\p{Ll}/u.test(clause.tokens[i][0])) return false;
         const w = norm(clause.tokens[i][0]);
         const bases = (verbAnalyses.get(w) || []).filter(a => ['finite','infinitive','participle'].includes(a.kind)).map(a => norm(a.base || '').replace(/^sich\s+/u,''));
         return bases.some(b => vpRows(list, b).some(([, p, c]) => p === prep && (!kase || c === kase)) ||
             (lemmas.get(b) || []).some(e => e.type === 'Verb' && hasPair(e.complements))) ||
           (forms.get(w) || []).some(e => e.type === 'Adjektiv' && hasPair(e.complements));
       });
+    }
+    // The pair of a noun or an adjective on its da(r)- form (advisor 30.11, step 2): the da(r)- form right after a noun with the pair
+    // (Hunger danach), or near an adjective with the pair — at most two words between, none a verb form — in a part with a copula or no
+    // other finite verb (gierig danach, ist aber damit nicht zufrieden), puts the da(r)- form's meaning marked governed-preposition first,
+    // as danachSense does for a verb; a window of the word takes its adverb card. Not damit opening its part, not a time word before
+    // darauf / danach / davor, not with a verb or an adjective of the part that has a pair on the same preposition (pairClaimantInPart).
+    async function daFormNounPair(context, result) {
+      const adverb = result?.selected || (result?.candidates || []).find(c => c.source === 'main' && canonicalPos(c.pos) === 'Adverb');
+      if (!adverb || adverb.source !== 'main' || canonicalPos(adverb.pos) !== 'Adverb' || adverb.senseEvidence || !Number.isInteger(context?.tokenOffset)) return result;
+      const sentence = String(context.sentence || ''), tokens = sharedTokens(sentence, 'daFormNounPair');
+      const k = tokens.findIndex(t => t.index === context.tokenOffset), prep = k >= 0 ? pronominalPreposition(tokens[k][0]) : '';
+      if (!prep || !/^da/u.test(norm(tokens[k][0])) || timeDistanceBeforeDaForm(tokens, k) || norm(tokens[k][0]) === 'damit' && damitOpensPart(sentence, tokens, k)) return result;
+      const clause = verbalClause(tokens[k][0], context, 'daFormNounPair', clauseBoundaries.verbGroup);
+      if (!clause) return result;
+      const takes = complements => daFormPrepositions(complements).includes(prep);
+      // the noun right before the da(r)- form, our card or a light record
+      const nounOwner = k - 1 >= 0 && clause.indices.includes(k - 1) && /^\p{Lu}/u.test(tokens[k-1][0]) && /^\s+$/u.test(tokenGap(sentence, tokens, k - 1, k)) &&
+        ((forms.get(norm(tokens[k-1][0])) || []).some(e => e.type === 'Nomen' && takes(e.complements)) || takes(lightByWordPos.get(`${norm(tokens[k-1][0])}|noun`)?.complements)) ? k - 1 : -1;
+      // an adjective of the part with the pair, near the da(r)- form, only lowercase words between and none a verb form, a copula or no other finite verb in the part
+      const finiteAt = i => verbRowsAt(tokens, i).some(a => a.kind === 'finite');
+      const adjectiveOwner = nounOwner >= 0 ? -1 : clause.indices.find(j => j !== k && Math.abs(j - k) <= 3 && /^\p{Ll}/u.test(tokens[j][0]) &&
+        (forms.get(norm(tokens[j][0])) || []).some(e => e.type === 'Adjektiv' && norm(String(e.word || '')) === norm(tokens[j][0]) && takes(e.complements)) &&
+        clause.indices.filter(i => i > Math.min(j, k) && i < Math.max(j, k)).every(i => /^\p{Ll}/u.test(tokens[i][0]) && !verbRowsAt(tokens, i).length) &&
+        (clause.indices.some(i => i !== j && /^\p{Ll}/u.test(tokens[i][0]) && (verbAnalyses.get(norm(tokens[i][0])) || []).some(a => COPULAS.includes(norm(a.base || '')))) ||
+          !clause.indices.some(i => i !== j && i !== k && finiteAt(i)))) ?? -1;
+      const owner = nounOwner >= 0 ? nounOwner : adjectiveOwner;
+      if (owner < 0 || await pairClaimantInPart(context, k, prep, '', owner)) return result;
+      const marked = adverb.item ? senseMarkPlaces(adverb.item, 'governed-preposition') : null;
+      const selected = marked && (marked.ru > 0 || marked.en > 0) ? {...adverb, senseFirst:Math.max(marked.ru, 0), ...(marked.en >= 0 ? {senseFirstEn:marked.en} : {}),
+        senseEvidence:'governed-preposition', senseMark:marked.mark} : adverb;
+      if (selected === result.selected) return result;
+      return keepDecision(result, {...result, candidates:(result.candidates || []).map(c => c === adverb ? selected : c), preferred:selected, selected, status:'resolved'});
     }
     async function nounPairOnPreposition(context, result, pipeline) {
       const card = result?.selected || (result?.candidates || []).find(prepositionCard);
@@ -26063,7 +26129,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Release the sentence's shared context (and the partial sources when none is left).
       const release=()=>{if(--active.references===0)activeContexts.delete(sentence);if(!activeContexts.size)clearPartialSources();};
       // The pipeline of one tap: the resolution and every step after the card choice, in order (see above).
-      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>englishByParts(result));
+      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>englishByParts(result));
       // the first variant of a hyphen stub whose whole word is known; else «part of a word» for a function word, else.
       const known=r=>r&&r.status!=='unresolved'&&r.selected;
       // (E-Mail- und Telefonkontakt → E-Mail-Kontakt) a whole word with a hyphen that no dictionary lists is

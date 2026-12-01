@@ -1510,8 +1510,8 @@
   {
     "id": "adverb-132",
     "word": "danach",
-    "translation_ru": "после этого, потом; (глагол + nach) об этом, к этому, по этому; (es sieht danach aus / es klingt danach) похоже на то",
-    "translation_en": "afterwards, after that; (verb + nach) about it, for it; (es sieht danach aus / es klingt danach) it looks / sounds like it",
+    "translation_ru": "после этого, потом; об этом, к этому, по этому (спрашивать, стремиться, тосковать); (es sieht danach aus / es klingt danach) похоже на то",
+    "translation_en": "afterwards, after that; about it, for it (to ask, to strive, to long); (es sieht danach aus / es klingt danach) it looks / sounds like it",
     "word_order_pattern": "danach · **Verb** · Subjekt · …",
     "example_de": "Wir gehen ins Kino und danach essen wir etwas.",
     "example_ru": "Мы пойдём в кино, а потом что-нибудь поедим.",
@@ -1526,8 +1526,8 @@
     "sense_marks": [
       {
         "rule": "governed-preposition",
-        "meaning_ru": "(глагол + nach) об этом, к этому, по этому",
-        "meaning_en": "(verb + nach) about it, for it"
+        "meaning_ru": "об этом, к этому, по этому (спрашивать, стремиться, тосковать)",
+        "meaning_en": "about it, for it (to ask, to strive, to long)"
       },
       {
         "rule": "looks-like",
@@ -2899,7 +2899,14 @@
     "example_en": "Dinner is at eight; before that we'll go for a walk.",
     "usage_note_ru": "da + vor: о месте и времени, а также с глаголами с vor вместо vor + вещь: Angst haben vor → Ich habe Angst davor. warnen vor → Ich habe dich davor gewarnt. О людях: vor ihm, vor ihr.",
     "usage_note_en": "da + vor: about place and time, and with verbs with vor instead of vor + a thing: Angst haben vor → Ich habe Angst davor. warnen vor → Ich habe dich davor gewarnt. For people: vor ihm, vor ihr.",
-    "example_cloze": "Um acht gibt es Abendessen, {{c1::davor}} gehen wir noch spazieren."
+    "example_cloze": "Um acht gibt es Abendessen, {{c1::davor}} gehen wir noch spazieren.",
+    "sense_marks": [
+      {
+        "rule": "governed-preposition",
+        "meaning_ru": "этого (бояться), от этого (предостерегать)",
+        "meaning_en": "of it, against it"
+      }
+    ]
   },
   {
     "id": "adverb-247",
@@ -5303,7 +5310,14 @@
     "example_en": "I was ill, that's why I couldn't come.",
     "example_cloze": "Ich war krank, {{c1::darum}} konnte ich nicht kommen.",
     "usage_note_ru": "Заменяет um + вещь; для людей — um + местоимение (um ihn). С глаголами с um: darum bitten — просить об этом, sich darum kümmern — позаботиться об этом. Es geht darum, dass … — Речь о том, что … Darum! — Потому! Разговорно: drum.",
-    "usage_note_en": "Replaces um + a thing; for people use um + pronoun (um ihn). With verbs taking um: darum bitten — to ask for it, sich darum kümmern — to take care of it. Es geht darum, dass … — The point is that … Darum! — Because! Colloquially: drum."
+    "usage_note_en": "Replaces um + a thing; for people use um + pronoun (um ihn). With verbs taking um: darum bitten — to ask for it, sich darum kümmern — to take care of it. Es geht darum, dass … — The point is that … Darum! — Because! Colloquially: drum.",
+    "sense_marks": [
+      {
+        "rule": "governed-preposition",
+        "meaning_ru": "об этом, о том (просить, заботиться)",
+        "meaning_en": "for it, about it (to ask, to take care)"
+      }
+    ]
   },
   {
     "id": "adverb-439",
