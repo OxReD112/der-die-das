@@ -10769,7 +10769,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // path right after it (die Elbe hinab, die Treppe hinunter), a genitive right after a noun (an attribute: die Boote der Fischer).
     // Silent: a copula (sein, werden, bleiben, heißen), sich in the part, a verb of INFINITIVE_SUBJECT_VERBS beside the tapped one
     // (lassen, sehen, hören …: Er sah das Eis brechen), a tapped word that is no verb, es before the finite verb opening the part (Es kommen die
-    // Gäste), two groups joined (und / oder / sowie …, a comma). alle / beide / selbst / selber / allein after the subject are no group.
+    // Gäste), two groups joined (und / oder / sowie …, a comma; noch and auch only with weder / a negation and sowohl before them).
+    // alle / beide / selbst / selber / allein after the subject are no group.
     // (the words that make the group before them a path in the Akkusativ — die Treppe hinunter, die Küste entlang; not the direction
     // words in general of sameInfinitiveSenseFrame: die Schafe hinaus, die Tür zurück keep an object)
     const PATH_AFTER_GROUP = /^(?:hinab|hinauf|hinunter|herauf|herunter|hinüber|entlang|hoch)$/u;
@@ -10779,6 +10780,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // (the quantity words and the cardinal numbers — the words of their reading elsewhere: \p{L}+zehn, \p{L}*zig, … hundert, … tausend)
     const QUANTITY_DETERMINER = /^(?:viele|einige|mehrere|wenige|manche|beide|alle|\d+|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{Ll}+zehn|dreißig|\p{Ll}+zig|\p{Ll}*hundert|\p{Ll}*tausend)$/u;
     const GROUPS_JOINED = /^(?:und|oder|sowie|sowohl|als|auch|bzw|beziehungsweise|noch|weder)$/u;
+    // (noch joins two groups only after weder or a negation before it in the part — weder … noch, kein Brot noch Wasser; auch only
+    // with sowohl before it — sowohl … als auch; else they are adverbs: Abends hing der Vater noch / auch die Taschen über die Schulter)
+    const JOIN_NEEDS_BEFORE = new Map([["noch", /^(?:weder|nicht|nie|kein|keine|keinen|keinem|keiner|keines)$/u], ["auch", /^sowohl$/u]]);
     // The group at token i of the part (to its last token `end`): {last, cases} — the cases its form allows (a determiner agreeing
     // with the noun's gender and number), `uncounted` for a group of time, measure or a path; null when no group starts there.
     function nominativeAccusativeGroupAt(tokens, i, end) {
@@ -10787,12 +10791,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (die / das stand alone when no noun or adjective follows — die die Hirten treiben: the first die the relative pronoun)
       if (NOMINATIVE_ACCUSATIVE_PRONOUN.test(w) && !(DETERMINER_WORD.test(w) && (/^\p{Lu}/u.test(next) || /^\p{Ll}+e[nrsm]?$/u.test(next) && !finiteVerbToken(tokens[i+1]) && norm(next) !== w)))
         return {last:i, cases:new Set(["nominative","accusative"])};
-      // (a capital quantity word only opening its sentence: Zwei Schülerinnen …, not Leipzig)
-      const quantity = QUANTITY_DETERMINER.test(w) && (/^[\p{Ll}\d]/u.test(tokens[i][0]) || i === 0);
+      // (a capital quantity word only opening its sentence: Zwei Schülerinnen …, not Leipzig; ein paar — not declined, a quantity word as
+      // zwei: Er hing ein paar Taschen über die Schulter; ein Paar Schuhe is the noun das Paar)
+      const einPaar = w === "ein" && i < end && tokens[i+1][0] === "paar";
+      const quantity = einPaar || QUANTITY_DETERMINER.test(w) && (/^[\p{Ll}\d]/u.test(tokens[i][0]) || i === 0);
       const features = quantity ? [{case:"nominative",number:"plural"},{case:"accusative",number:"plural"}] : DETERMINER_WORD.test(w) ? determinerFeatures(w) : null;
       if (!features?.length) return null;
-      let k = i + 1, measure = false;
-      while (k <= end && /^\p{Ll}/u.test(tokens[k][0]) && !finiteVerbToken(tokens[k]) && /(?:e|en|er|es|em)$/u.test(norm(tokens[k][0]))) { if (/^(?:ganz|halb)/u.test(norm(tokens[k][0]))) measure = true; k++; }
+      // (the adjectives before the noun; paar after a determiner as one: die paar Taschen)
+      let k = i + (einPaar ? 2 : 1), measure = false;
+      while (k <= end && /^\p{Ll}/u.test(tokens[k][0]) && !finiteVerbToken(tokens[k]) && (tokens[k][0] === "paar" || /(?:e|en|er|es|em)$/u.test(norm(tokens[k][0])))) { if (/^(?:ganz|halb)/u.test(norm(tokens[k][0]))) measure = true; k++; }
       if (k > end || !/^\p{Lu}/u.test(tokens[k][0])) return null;
       const n = norm(tokens[k][0]);
       const classes = nounClassSets || EMPTY_NOUN_CLASSES;
@@ -10873,7 +10880,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (!attribute && !g.uncounted) {
           const before = groups.filter(x => !x.out).pop();
           // (joined groups, or the groups of two clauses: aber / doch / denn … between them — Ich wollte bleiben aber die Familie zog …)
-          if (before && (/,/u.test(tokenGap(sentence,tokens,before.last,j)) || tokens.slice(before.last+1,j).some(t => GROUPS_JOINED.test(norm(t[0])) || CLAUSE_COORDINATOR_WORD.test(norm(t[0]))))) return null;
+          const joins = m => { const t = norm(tokens[m][0]), needed = JOIN_NEEDS_BEFORE.get(t);
+            return GROUPS_JOINED.test(t) && (!needed || tokens.slice(start,m).some(x => needed.test(norm(x[0])))) || CLAUSE_COORDINATOR_WORD.test(t); };
+          if (before && (/,/u.test(tokenGap(sentence,tokens,before.last,j)) || indexRange(before.last+1, j-1).some(joins))) return null;
           groups.push({...g, first:j});
         } else groups.push({...g, first:j, out:true});
         j = g.last;
