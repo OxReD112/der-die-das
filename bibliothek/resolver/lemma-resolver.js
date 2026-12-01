@@ -23416,12 +23416,98 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
                 // or with a reading in the case of the part (`phrase_case`) that agrees with the noun group (jeden Bescheid,
                 // diese / welche Flagge, solche Hoffnungen); otherwise the pronoun subject (damit jeder Bescheid weiß, Weiß dieser
                 // Bescheid?, wenn jeder Flagge zeigt) — the phrase ends there)
-                const familyFeatures = !ARTICLE_WORD.test(w) && !POSSESSIVE_WORD.test(w) && determinerFeatures(tokens[j][0]);
+                // (with `phrase_case` the articles too (advisor 30.11): der / ein- is the noun's article only after a preposition, in
+                // the part's case agreeing with the noun group, or (c) opening a main clause with the noun right before its finite verb
+                // (Der Ernst macht mir Angst, Ein Bescheid weiß nichts); otherwise the pronoun subject — dass der Bescheid weiß, ob einer
+                // Bescheid weiß, Weiß einer Bescheid?)
+                // `article_always: true` — der / ein- before the noun is always its article, never the pronoun subject (Was sagt der
+                // Bescheid?, Sagt der Bescheid? — jemandem Bescheid sagen; advisor 1.12)
+                // (c) for any determiner (reviewer 1.12): opening a main clause — also after und / aber / doch / oder of our cards —
+                // with the noun right before its finite verb, the determiner is the noun's own: Jeder Bescheid sagt etwas anderes,
+                // Ihr / Dieser Bescheid gibt keine Auskunft, Euer Bescheid weiß nichts. kein- only when it does not agree with the
+                // noun group in the accusative alone: the fronted object stays the expression (Keinen Bescheid gab er mir), the
+                // nominative is the subject (Kein Bescheid gibt Auskunft), and nominative-or-accusative (Keine Flagge zeigt …) is
+                // the noun, never a wrong card
+                const coordinator = k => k >= 0 && (forms.get(keys[k]) || []).some(e => e.type === 'Konjunktion' && conjunctionKind(e) === 'coordinating');
+                const opensAt = k => k === 0 || clause[k-1] !== clause[k] || opening[k];
+                // (the chain's first determiner opens: Ein solcher / Kein solcher / Ein jeder Bescheid gibt …; a determiner is any
+                // word with a table — determinerFeatures: irgendein, solcher, derselbe, derjenige, jeglicher too — and so / solch
+                // before the indefinite article is one determiner with it: So ein / Solch ein Bescheid weiß nichts) (advisor 1.12)
+                const indefinite = k => (articleCardsByForm.get(keys[k]) || []).some(card => card.grammar?.article_kind === "indefinite");
+                const isDeterminer = k => DETERMINER_WORD.test(keys[k]) || POSSESSIVE_WORD.test(keys[k]) || !!determinerFeatures(tokens[k][0]) ||
+                  (keys[k] === "so" || keys[k] === "solch") && k + 1 < keys.length && clause[k+1] === clause[k] && indefinite(k+1);
+                let first = j;
+                while (first > 0 && clause[first-1] === clause[i] && isDeterminer(first-1)) first--;
+                // (an adverb of our cards before the chain — a focus particle: gar, fast, nur, auch, sogar, noch — belongs to the
+                // same constituent; a main clause has only one before its finite verb: Nur dieser / Gar kein / Auch der Bescheid
+                // gibt …; a subordinate clause opens with its conjunction or relative word, never with the adverb — so a word that
+                // is also a conjunction of our cards is no particle here: damit jeder Bescheid weiß, da jeder Bescheid weiß) (reviewer 1.12)
+                // (an uninflected adjective before a determiner can only be adverbial: Genau / Allein dieser Bescheid; a preposition
+                // + -em word is an adverbial unit, as elsewhere in the resolver: Vor allem / Seit langem dieser Bescheid)
+                const adverb = k => {
+                  const entries = forms.get(keys[k]) || [];
+                  if (entries.some(e => e.type === 'Konjunktion')) return false;
+                  return entries.some(e => e.type === 'Adverb' || e.type === 'Partikel' || e.type === 'Adjektiv' && norm(e.word) === keys[k]);
+                };
+                const emAdverbial = k => k > 0 && clause[k-1] === clause[i] && /em$/u.test(keys[k]) && prepositions.has(keys[k-1]);
+                if (first < j && emAdverbial(first)) first--;
+                // (a word that opens a subordinate part — a question word, a relative word, a subordinator with its verb-final sign
+                // (opensSubordinatePartAt): Wie / Wo / Warum / Seit / Während / Bis jeder Bescheid weiß, … — is no particle: the
+                // part is subordinate, and (c) does not hold) (advisor 1.12)
+                let subordinate = false;
+                while (first > 0 && clause[first-1] === clause[i]) {
+                  if (opensSubordinatePartAt(sentence, tokens, first-1)) { subordinate = true; break; }
+                  if (adverb(first-1)) first--;
+                  else if (emAdverbial(first-1)) first -= 2;
+                  else break;
+                }
+                if (isDeterminer(j) && !subordinate && (opensAt(first) || coordinator(first-1) && opensAt(first-1)) && clause[i+1] === clause[i] && personalVerbForm(tokens[i+1][0])) {
+                  const negative = (articleCardsByForm.get(w) || []).some(card => card.grammar?.article_kind === "negative");
+                  const features = negative && determinerFeatures(tokens[j][0]);
+                  const group = features ? await nounGroupAfter(sentence, tokens, j, {determiner:false, consumer:'constructionAt'}) : null;
+                  const objectOnly = group?.readings && agreeingFeatures(features, group, new Set(["accusative"])).length &&
+                    !agreeingFeatures(features, group, new Set(["nominative"])).length;
+                  if (!objectOnly) { article = true; continue; }
+                }
+                const isArticle = ARTICLE_WORD.test(w) && !POSSESSIVE_WORD.test(w) && !part.article_always;
+                const familyFeatures = (!ARTICLE_WORD.test(w) || part.phrase_case && isArticle) && !POSSESSIVE_WORD.test(w) && determinerFeatures(tokens[j][0]);
                 if (familyFeatures && !(articleCardsByForm.get(w) || []).some(card => card.grammar?.article_kind === "negative")) {
-                  if (j > 0 && clause[j-1] === clause[i] && prepositions.has(keys[j-1])) { article = true; continue; }
-                  const cases = part.phrase_case ? new Set([].concat(part.phrase_case)) : null;
-                  const group = cases ? await nounGroupAfter(sentence, tokens, j, {determiner:false, consumer:'constructionAt'}) : null;
-                  if (group?.readings && agreeingFeatures(familyFeatures, group, cases).length) { article = true; continue; }
+                  // (a preposition that opens a subordinate part here is the subordinator: Seit / Während / Bis jeder Bescheid weiß, …)
+                  if (j > 0 && clause[j-1] === clause[i] && prepositions.has(keys[j-1]) && !opensSubordinatePartAt(sentence, tokens, j-1)) { article = true; continue; }
+                  // agreeing in any case but the nominative is the noun's own article — in the part's case (jeden Bescheid) or in
+                  // another, so the group is not the expression's noun (Er macht dieser Hoffnung ein Ende — dative); agreeing only
+                  // in the nominative is the pronoun subject (Weiß dieser Bescheid?, dass jeder Bescheid weiß) (advisor 1.12)
+                  // (another case than the part's only with a noun of a known gender: jeder Ernst — Ernst is a name too, its group
+                  // has no gender — is no dative of jeder; Heute macht jeder Ernst stays the expression) (reviewer 1.12)
+                  const own = part.phrase_case ? new Set([].concat(part.phrase_case)) : null;
+                  const other = part.phrase_case ? new Set(["accusative", "dative", "genitive"].filter(c => !own.has(c))) : null;
+                  const group = own ? await nounGroupAfter(sentence, tokens, j, {determiner:false, consumer:'constructionAt'}) : null;
+                  const known = group?.readings ? {...group, readings: group.readings.filter(r => r.gender)} : null;
+                  if (group?.readings && (agreeingFeatures(familyFeatures, group, own).length ||
+                      known.readings.length && agreeingFeatures(familyFeatures, known, other).length)) { article = true; continue; }
+                  // (the stopping rule of the advisor, 1.12: syntax is not parsed further here. The pronoun subject only when no
+                  // other group stands with the noun in its part, up to a coordinating conjunction of our cards: a word of a pronoun
+                  // card, a determiner or a noun (keine Auskunft, alles, das, ihm recht, nichts) is such a group — an unclear
+                  // position, and an unclear position is the noun: Deshalb gibt dieser Bescheid keine Auskunft, Dann gibt dieser
+                  // Bescheid ihm recht, warum dieser Bescheid nichts sagt. Verb forms and adverbs pass (dass einer Wert darauf legt);
+                  // a preposition ends the look — a prepositional group or the expression's own preposition (Weiß jeder Bescheid
+                  // über alles?, warum jeder Wert auf Stil legt))
+                  // After the part's finite verb (Heute gibt dieser Bescheid …) any word after the noun but a verb form is unclear —
+                  // nein, recht, genug, mehr, klar, zu denken (zu before a verb is no preposition) (reviewer 1.12).
+                  const verbAt = k => (forms.get(keys[k]) || []).some(e => e.type === 'Verb');
+                  let verbBefore = false;
+                  for (let k = j - 1; k >= 0 && clause[k] === clause[i] && !verbBefore; k--) verbBefore = !!personalVerbForm(tokens[k][0]);
+                  let object = false;
+                  for (let k = i + 1; k < keys.length && clause[k] === clause[i]; k++) {
+                    if (coordinator(k)) break;
+                    const zuVerb = keys[k] === "zu" && k + 1 < keys.length && clause[k+1] === clause[i] && verbAt(k+1);
+                    // (da(r)- / wo(r)- + a preposition of our cards is the preposition's group: Dann legt jeder Wert darauf)
+                    const pronominal = /^(?:da|wo)r?(\p{Ll}+)$/u.exec(keys[k]);
+                    if (prepositions.has(keys[k]) && !zuVerb || pronominal && prepositions.has(pronominal[1])) break;
+                    if (verbBefore ? zuVerb || !verbAt(k) :
+                        (forms.get(keys[k]) || []).some(e => e.type === 'Pronomen') || determinerFeatures(tokens[k][0]) || /^\p{Lu}/u.test(tokens[k][0])) { object = true; break; }
+                  }
+                  if (object) { article = true; continue; }
                   break;
                 }
                 if (DETERMINER_WORD.test(w) && (!possessiveStem.test(w) || POSSESSIVE_WORD.test(w))) {
@@ -23546,6 +23632,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // these separable verbs (stellte es vor sich hin — hinstellen, not the expression): the nearest finite / imperative verb
             // before the pattern in its clause, with the last part as particle, is in the list.
             if (m.not_separable_verb && separableTwin(m, flat)) return;
+            // `not_separable: true` — not the expression when the code of separable verbs makes a separable verb of its verb in this
+            // part (its particle at the end: Er gibt Bescheid weiter — weitergeben; advisor 1.12), no list of particles of its own
+            if (m.not_separable && flat.some(k => /^\p{Ll}/u.test(tokens[k][0]) &&
+                separableCandidates(tokens[k][0], {sentence, tokenOffset:tokens[k].index}).length)) return;
             // `no_finite_between: true` — no finite verb of the clause between the
             // first and the last part (outside the parts): a concessive W … auch immer has its verb after the parts (Welche Bücher er auch
             // immer liest, …), a question has it inside (Wo warst du auch immer?, Was machst du auch immer für Sachen?). Any lowercase form
