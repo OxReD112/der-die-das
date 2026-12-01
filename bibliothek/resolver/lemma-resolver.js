@@ -16648,6 +16648,31 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     }
     // a word written wholly in capitals (ÖFFNEN SIE DAS PAKET): no noun pair is read from it (articleNounLink, grammarNounFacts)
     const allCapsWord = w => String(w).length > 1 && String(w) === String(w).toUpperCase();
+    // (advisor 30.11) A word of a run of capitals: it and a neighbour are written wholly in capitals (letters, not digits), only a space
+    // or a punctuation mark between them — a shout or a heading (WIE KANNST DU ES WAGEN; SCHÜLER AUS DEM BETT), where a capital is no
+    // sign of a noun. A lone word in capitals among ordinary words (Der WAGEN steht dort), a heading of one word (ACHTUNG) and an
+    // abbreviation (Die USA und die EU) are none.
+    const capsRunWord = (sentence, tokens, i) => {
+      const caps = k => !!tokens[k] && /\p{Lu}/u.test(tokens[k][0]) && allCapsWord(tokens[k][0]);
+      return caps(i) && [i-1, i+1].some(k => caps(k) && /^[\s,;:–—-]*$/u.test(tokenGap(sentence, tokens, Math.min(i,k), Math.max(i,k))));
+    };
+    // (advisor 30.11) A sign of a noun for a word of a run of capitals, as the capital is none there: right before it (a space only) a
+    // determiner (SHOUT_DETERMINER) or a declined adjective — a form in -e / -en / -em / -er / -es of an adjective card (GUTEN MORGEN, FROHE
+    // WEIHNACHTEN; ICH WILL GUT ESSEN has no ending); or und / oder between it and a plain noun — a word with such a sign, after a
+    // preposition (FÜR LEIB UND LEBEN) or with a noun card and no verb reading (BROT UND LEBEN; not ESSEN UND TRINKEN, both may be verbs).
+    const capsRunNounSign = (sentence, tokens, i) => {
+      const spaced = (a, b) => !!tokens[a] && !!tokens[b] && /^\s+$/u.test(tokenGap(sentence, tokens, a, b));
+      const adjective = l => [l, l.slice(0,-1), l.slice(0,-2)].some(st => (lemmas.get(st) || forms.get(st) || []).some(e => e.type === "Adjektiv"));
+      const before = k => spaced(k-1, k) && (SHOUT_DETERMINER.test(norm(tokens[k-1][0])) ||
+        /(?:e|en|em|er|es)$/u.test(norm(tokens[k-1][0])) && adjective(norm(tokens[k-1][0])));
+      // (a plain noun: a sign before it, a preposition other than zu before it — FÜR LEIB —, or a noun card and no verb reading)
+      const plainNoun = k => !!tokens[k] && (before(k) || spaced(k-1, k) && prepositions.has(norm(tokens[k-1][0])) && norm(tokens[k-1][0]) !== "zu" ||
+        !verbAnalyses.has(norm(tokens[k][0])) &&
+        [...(lemmas.get(norm(tokens[k][0])) || []), ...(forms.get(norm(tokens[k][0])) || [])].some(e => e.type === "Nomen"));
+      const joined = (k, d) => /^(?:und|oder)$/u.test(norm(tokens[k+d]?.[0] || "")) && spaced(Math.min(k,k+d), Math.max(k,k+d)) &&
+        spaced(Math.min(k+d,k+2*d), Math.max(k+d,k+2*d)) && plainNoun(k+2*d);
+      return before(i) || joined(i,-1) || joined(i,1);
+    };
     // The article + noun pair of the tapped word: the article before the noun (or the noun after the article) with the gender, case and
     // number their forms agree on; none for a word written wholly in capitals. afterComma — the pair may start after a comma.
     async function articleNounLink(word, context, afterComma = false) {
@@ -17098,6 +17123,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Keep homographic verbs/adjectives available for manual correction.
       'internal-capital-noun'(f) {
         if (!f.nouns.length || !/^[A-ZÄÖÜ]/u.test(f.word) || f.startsUtterance) return undefined;
+        // (a word of a run of capitals: its capital is no sign of a noun — WIE KANNST DU ES WAGEN, … ZU BEDROHEN; the other rules decide,
+        // as for the lowercase word; where the form does not decide — the window; a determiner, a declined adjective or und / oder with a
+        // plain noun stays a sign of a noun — capsRunNounSign)
+        if (capsRunWord(f.sentence, f.tokens, f.index) && !capsRunNounSign(f.sentence, f.tokens, f.index)) return undefined;
         // (a verse line — Sie sprach, sie hielte viel von mir, Wenn ich nur schwimmen könnt'!; …; Jetzt sind sie
         // hier; O schnell) a capital right after , / ; whose lowercase spelling is our function word — a conjunction, an adverb, a particle,
         // an interjection, a preposition — and no own noun of this spelling: the capital opens a line of verse, not a noun; the word is read
@@ -26207,11 +26236,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
         // (only a word with no answer now — «not found», a window or an external abbreviation; HERZOG VON ANHALT keeps its name)
         if(r?.selected&&!abbreviation(r.selected))return r;
-        const answers=[];
+        const answers=[];let lowerWindow=null;
         for(const form of [lower(word),title(word)]){let x=null;try{x=await pipeline(form,{...context,sentence:spell(form),capsProbe:true});}catch(_){x=null;}
-          if(x&&x.selected&&!abbreviation(x.selected)){if(form===lower(word))Object.defineProperty(x,'lowerProbe',{value:true,enumerable:false,configurable:true});answers.push(x);}}
-        // Do two results select the same card?
-        const same=(x,y)=>window.BibliothekVocabulary.identity(x.selected)===window.BibliothekVocabulary.identity(y.selected);
+          if(x&&x.selected&&!abbreviation(x.selected)){if(form===lower(word))Object.defineProperty(x,'lowerProbe',{value:true,enumerable:false,configurable:true});answers.push(x);}
+          // (the lowercase spelling whose reading is a window of own cards is an answer too — das Auto fahren: two cards of fahren — so
+          // the capitalised spelling's noun is not taken alone: SIE KANN DAS AUTO FAHREN is no «das Fahren»; advisor 30.11; an expression
+          // of the run is still taken — UND DER STEIN DER WEISEN)
+          else if(form===lower(word)&&x&&!x.selected&&(x.candidates||[]).filter(c=>c.source==='main').length>1)
+            lowerWindow=x;}
+        if(lowerWindow&&answers.length&&answers.every(x=>x.selected?.pos!=='Ausdruck'))answers.push(lowerWindow);
+        // Do two results select the same card? (a window selects none)
+        const same=(x,y)=>!!x.selected&&!!y.selected&&window.BibliothekVocabulary.identity(x.selected)===window.BibliothekVocabulary.identity(y.selected);
         if(answers.length&&answers.every(x=>same(x,answers[0])))return keepDecision(answers[0],{...answers[0],evidence:answers[0].evidence||'caps-run-ordinary-spelling'});
         // (UND DER STEIN DER WEISEN: the lowercase spelling closes an expression of the run — der Stein der Weisen — while the
         // title-case one breaks it (Der in mid-sentence): the expression, as for every other word of the run)
