@@ -9539,8 +9539,13 @@
    }
   ],
   "usage_note_pl": "auf etwas gefasst sein — być przygotowanym na coś (zwykle nieprzyjemnego). Także forma czasownika fassen — chwytać, łapać: Der Dieb wurde gefasst. — Złodziej został złapany.",
-  "_src": "1746b9fa",
-  "_src_reader": "1234971d"
+  "complements": [
+   {
+    "meaning_pl": "przygotowany (na coś)"
+   }
+  ],
+  "_src": "e9d35f4e",
+  "_src_reader": "308711d5"
  },
  "adjective-1573": {
   "translation_pl": "bystry, rozgarnięty, rezolutny",

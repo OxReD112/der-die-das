@@ -4312,5 +4312,176 @@
   ],
   "_src": "80fc967c",
   "_src_reader": "cfc5ac86"
+ },
+ "expression-460": {
+  "translation_tr": "(bir şeye) önem vermek, (bir şeyi) önemli saymak",
+  "example_tr": "Öğretmenimiz düzgün bir el yazısına çok önem veriyor.",
+  "notes_tr": [
+   "auf + Akkusativ; sıklıkla großen, viel, keinen ile: Darauf lege ich keinen Wert. — Bu benim için önemli değil."
+  ],
+  "_src": "eb806179",
+  "_src_reader": "be45d42e"
+ },
+ "expression-461": {
+  "translation_tr": "ne pahasına olursa olsun, mutlaka",
+  "example_tr": "Maçı ne pahasına olursa olsun kazanmak istiyordu.",
+  "notes_tr": [
+   "Karşıt anlamlısı: um keinen Preis — asla, hiçbir şekilde."
+  ],
+  "_src": "ae8811bf",
+  "_src_reader": "f72e3bbb"
+ },
+ "expression-462": {
+  "translation_tr": "temelli, kalıcı olarak; uzun vadede, zamanla",
+  "example_tr": "Bu kadar çok kahve uzun vadede sağlıklı değil.",
+  "notes_tr": [
+   "İkinci anlamda ayrıca: auf die Dauer. Birinci anlam: eine Lösung auf Dauer — kalıcı bir çözüm."
+  ],
+  "_src": "fb554bea",
+  "_src_reader": "1b849d57"
+ },
+ "expression-463": {
+  "translation_tr": "hemen, ilk denemede, bir çırpıda",
+  "example_tr": "Ehliyet sınavını ilk denemede geçti.",
+  "notes_tr": [
+   "Ayrıca: auf den ersten Anhieb."
+  ],
+  "_src": "323bc75f",
+  "_src_reader": "b32f69e9"
+ },
+ "expression-464": {
+  "translation_tr": "az kalsın, neredeyse, kıl payı; (olumsuz cümlede) bir milim bile",
+  "example_tr": "Otobüs az kalsın çocuğa çarpıyordu.",
+  "notes_tr": [
+   "Genellikle Konjunktiv II ile: … wäre, hätte … Olumsuz cümlede: nicht um Haaresbreite nachgeben — bir milim bile geri adım atmamak."
+  ],
+  "_src": "39e6c258",
+  "_src_reader": "68f892a8"
+ },
+ "expression-465": {
+  "translation_tr": "yerli yerinde; hemen orada, olduğu yerde",
+  "example_tr": "Hasar hemen orada onarıldı.",
+  "notes_tr": [
+   "Benzer: vor Ort — yerinde (olayların yaşandığı yerde)."
+  ],
+  "_src": "bbf14d98",
+  "_src_reader": "c9363e58"
+ },
+ "expression-466": {
+  "translation_tr": "(birine) haber vermek, bildirmek; (konuş.) (birine) ağzının payını vermek, (birini) azarlamak",
+  "example_tr": "Daha fazlasını öğrenir öğrenmez sana haber veririm.",
+  "notes_tr": [
+   "İkinci anlamda — sitemle: Dem Vermieter habe ich wegen der Heizung ordentlich Bescheid gesagt. — Kalorifer yüzünden ev sahibine ağzının payını güzelce verdim. Birinci anlamda benzer: Bescheid geben."
+  ],
+  "_src": "d2682f7d",
+  "_src_reader": "37568279"
+ },
+ "expression-467": {
+  "translation_tr": "(birine) haber vermek, bildirmek, (birini) haberdar etmek",
+  "example_tr": "Cumartesi vaktin olup olmadığını bana haber ver.",
+  "notes_tr": [
+   "Benzer: jemandem Bescheid sagen (birinci anlamda)."
+  ],
+  "_src": "bdabcb81",
+  "_src_reader": "7c485a68"
+ },
+ "expression-468": {
+  "translation_tr": "birincisi … ikincisi, bir yandan … öte yandan",
+  "example_tr": "Birincisi paramız yok, ikincisi vaktimiz yok.",
+  "notes_tr": [
+   "Ayrıca: zum einen … zum andern."
+  ],
+  "_src": "e5e66a80",
+  "_src_reader": "3a539b95"
+ },
+ "expression-469": {
+  "translation_tr": "en kötü ihtimalle, gerekirse",
+  "example_tr": "En kötü ihtimalle geceyi annemlerde de geçirebiliriz.",
+  "notes_tr": [
+   "Anlamca benzer: notfalls."
+  ],
+  "_src": "5beca9b7",
+  "_src_reader": "e7c1df85"
+ },
+ "expression-470": {
+  "translation_tr": "neyse ki",
+  "example_tr": "Neyse ki hafta sonu yağmur yağmadı.",
+  "notes_tr": [
+   "glücklicherweise ile aynı anlamda. Ayrıca: zu meinem Glück — şansıma."
+  ],
+  "_src": "4c1b5412",
+  "_src_reader": "4e3792f1"
+ },
+ "expression-471": {
+  "translation_tr": "kısmen, bir ölçüde",
+  "example_tr": "Cevaplar yalnızca kısmen doğruydu.",
+  "notes_tr": [
+   "Kısaltma: z. T. Tekrarlanınca: zum Teil … zum Teil — kısmen …, kısmen …"
+  ],
+  "_src": "51222803",
+  "_src_reader": "1c7e9dd1"
+ },
+ "expression-472": {
+  "translation_tr": "(bir şeyin) hemen ardından; (birini / bir şeyi) örnek alarak, (birinin / bir şeyin) izinden giderek",
+  "example_tr": "Konserin hemen ardından küçük bir resepsiyon verildi.",
+  "notes_tr": [
+   "an + Akkusativ. Karıştırılmamalı: der Anschluss an das Netz — şebekeye bağlantı (isim)."
+  ],
+  "_src": "e1dfaa8d",
+  "_src_reader": "45dc4de9"
+ },
+ "expression-473": {
+  "translation_tr": "(birinden / bir şeyden) farklı olarak, (birinin / bir şeyin) aksine",
+  "example_tr": "Kardeşinin aksine futbol oynamayı seviyor.",
+  "notes_tr": [
+   "zu + Dativ. stehen ile: im / in Gegensatz zu etwas stehen — (bir şeyle) çelişmek, uyuşmamak."
+  ],
+  "_src": "a7c0e1f7",
+  "_src_reader": "0eff20f1"
+ },
+ "expression-474": {
+  "translation_tr": "(bir şeyle) birlikte, bir arada; (biriyle) ortaklaşa",
+  "example_tr": "Bu ilaç alkolle birlikte alınmamalı.",
+  "notes_tr": [
+   "mit + Dativ. Karıştırılmamalı: mit jemandem in Verbindung stehen, treten — (biriyle) bağlantıda olmak, bağlantı kurmak."
+  ],
+  "_src": "977b280d",
+  "_src_reader": "76ffd63e"
+ },
+ "expression-475": {
+  "translation_tr": "(bir şey) nedeniyle, (bir şeyi) dikkate alarak, göz önünde bulundurarak",
+  "example_tr": "Kötü hava nedeniyle şenlik ertelendi.",
+  "notes_tr": [
+   "in Anbetracht dessen, dass … — … olduğunu dikkate alarak"
+  ],
+  "_src": "2f65cb51",
+  "_src_reader": "cffb1b41"
+ },
+ "expression-476": {
+  "translation_tr": "(birinin / bir şeyin) adına",
+  "example_tr": "Bütün bölüm adına sizi tebrik ediyorum.",
+  "notes_tr": [
+   "Ayrıca in jemandes Namen: in meinem Namen — benim adıma."
+  ],
+  "_src": "81f85a17",
+  "_src_reader": "d3ce63b9"
+ },
+ "expression-477": {
+  "translation_tr": "(bir şey) şeklinde, biçiminde",
+  "example_tr": "Şirket primi hediye çeki şeklinde ödüyor.",
+  "notes_tr": [
+   "Daha çok in Form von; Genitiv'le: in Form eines Briefes — mektup şeklinde. Karıştırılmamalı: gut in Form sein — formda olmak."
+  ],
+  "_src": "4e52ead0",
+  "_src_reader": "79a5ea0c"
+ },
+ "expression-478": {
+  "translation_tr": "(resmî) (bir şey) sırasında, kapsamında, (bir şeyle) bağlantılı olarak",
+  "example_tr": "Tadilat çalışmaları sırasında çatı da yenilendi.",
+  "notes_tr": [
+   "Genitiv'le. Karıştırılmamalı: im Zug — trende."
+  ],
+  "_src": "db700fc7",
+  "_src_reader": "45f77e02"
  }
 }

@@ -786,10 +786,14 @@
   "complements": [
    {
     "note_tr": "birine yetmemek; birinde eksik olmak"
+   },
+   {
+    "meaning_tr": "eksik olmak, yetmemek",
+    "note_tr": "bir şey için eksik olmak: Zum Kuchen fehlen uns noch zwei Eier. — Kek için iki yumurtamız daha eksik. Ayrıca für ile: Für ein neues Fahrrad fehlen mir noch fünfzig Euro. — Yeni bir bisiklet için elli avrom daha eksik."
    }
   ],
-  "_src": "c73f8946",
-  "_src_reader": "8b330f0e"
+  "_src": "a598d194",
+  "_src_reader": "487fed74"
  },
  "verb-072": {
   "translation_tr": "kutlamak",
@@ -1879,16 +1883,16 @@
   "_src_reader": "565ad772"
  },
  "verb-161": {
-  "translation_tr": "durmak, yatmak (yatay olarak); bulunmak",
-  "usage_note_tr": "Güney Almanya'da, Avusturya'da ve İsviçre'de Perfekt sein ile: ist gelegen.",
+  "translation_tr": "durmak, yatmak (yatay olarak); bulunmak; (birine) bağlı olmak, (birinden / bir şeyden) kaynaklanmak",
+  "usage_note_tr": "Güney Almanya'da, Avusturya'da ve İsviçre'de Perfekt sein ile: ist gelegen. Bağlı olmak, kaynaklanmak — genellikle kişisiz, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — Projenin başarılı olup olmaması artık size bağlı.",
   "example_tr": "Telefon masanın üstünde duruyor.",
   "complements": [
    {
     "note_tr": "nerede? — yer: Dativ'le Wechselpräposition"
    }
   ],
-  "_src": "cbe170a4",
-  "_src_reader": "ac97f57e"
+  "_src": "34bff173",
+  "_src_reader": "0eb075ac"
  },
  "verb-162": {
   "translation_tr": "kiralamak; kira ile tutmak",
@@ -3175,16 +3179,16 @@
   "_src_reader": "ebc35c39"
  },
  "verb-266": {
-  "translation_tr": "asılı olmak, asılı durmak",
-  "usage_note_tr": "Asmak — hängen (hängte, gehängt). Güney Almanya'da, Avusturya'da ve İsviçre'de Perfekt sein ile: ist gehangen.",
+  "translation_tr": "asılı olmak, asılı durmak; (birine / bir şeye) düşkün olmak, gönülden bağlı olmak",
+  "usage_note_tr": "Asmak — hängen (hängte, gehängt). Güney Almanya'da, Avusturya'da ve İsviçre'de Perfekt sein ile: ist gehangen. Düşkün olmak — an + Dativ: Er hängt sehr an seinem alten Fahrrad. — Eski bisikletine çok düşkün.",
   "example_tr": "Tablo kanepenin üstünde asılı.",
   "complements": [
    {
     "note_tr": "nerede? — yer: Wechselpräposition, Dativ'le"
    }
   ],
-  "_src": "92245352",
-  "_src_reader": "2dc3695f"
+  "_src": "f8612284",
+  "_src_reader": "ff12337d"
  },
  "verb-267": {
   "translation_tr": "asmak",
@@ -3695,16 +3699,16 @@
   "_src_reader": "86f979e9"
  },
  "verb-319": {
-  "translation_tr": "oturtmak; yerleştirmek; koymak",
-  "usage_note_tr": "Oturmak — sich setzen. Sonuç: sitzen.",
+  "translation_tr": "oturtmak; yerleştirmek; koymak; (birine / bir şeye) bel bağlamak",
+  "usage_note_tr": "Oturmak — sich setzen. Sonuç: sitzen. Bel bağlamak — auf + Akkusativ: Der Trainer setzt auf junge Spieler. — Antrenör genç oyunculara bel bağlıyor.",
   "example_tr": "Bebeği bebek arabasına oturtuyor.",
   "complements": [
    {
     "note_tr": "nereye? — yön: Wechselpräposition, Akkusativ'le"
    }
   ],
-  "_src": "bcfcfd32",
-  "_src_reader": "f2d55ce3"
+  "_src": "a5fb56ac",
+  "_src_reader": "0b35369a"
  },
  "verb-320": {
   "translation_tr": "oturmak",
@@ -9349,7 +9353,8 @@
     "note_tr": "birini eğitmek; bir şeyi geliştirmek"
    },
    {
-    "note_tr": "birini bir meslek için yetiştirmek: jemanden zum Koch ausbilden"
+    "meaning_tr": "(uzmanları) yetiştirmek, eğitmek",
+    "note_tr": "birini bir meslek için yetiştirmek, eğitmek: Die Firma bildet ihn zum Elektriker aus. — Şirket onu elektrikçi olarak yetiştiriyor. Ayrıca als ile: als Elektriker ausbilden"
    }
   ],
   "reflexive": {
@@ -9363,8 +9368,8 @@
     "at": 2
    }
   ],
-  "_src": "0e2a322b",
-  "_src_reader": "cc96734b"
+  "_src": "881189bc",
+  "_src_reader": "2dc91bd4"
  },
  "verb-829": {
   "translation_tr": "oluşmak, meydana gelmek",
@@ -9933,11 +9938,15 @@
   "example_tr": "Pencerenin önündeki inşaat gürültüsü çalışmama engel oluyor.",
   "complements": [
    {
-    "note_tr": "birinin bir şey yapmasına engel olmak (jemanden am Arbeiten hindern; Almancada kişi Akkusativ'de, Türkçede ise “birinin … -mesine / -masına”)"
+    "note_tr": "birini (kişi Akkusativ'de, Türkçedeki “birine engel olmak” gibi değil)"
+   },
+   {
+    "meaning_tr": "(birinin bir şey yapmasına) engel olmak, engellemek",
+    "note_tr": "birinin bir şey yapmasına engel olmak: Der Lärm hinderte ihn am Einschlafen. — Gürültü uyumasına engel oldu."
    }
   ],
-  "_src": "41bc9f3e",
-  "_src_reader": "df4c9627"
+  "_src": "c6af90c8",
+  "_src_reader": "c9962c89"
  },
  "verb-887": {
   "translation_tr": "(oraya, bir araçla) gitmek",
@@ -13741,11 +13750,11 @@
   "example_tr": "“Çok yorgunum” diye fısıldadı çocuk ve hemen uyudu.",
   "complements": [
    {
-    "note_tr": "birine (kulağına) fısıldamak"
+    "note_tr": "birine (kulağına) fısıldamak: jemandem etwas ins Ohr hauchen"
    }
   ],
-  "_src": "2e8a88ca",
-  "_src_reader": "63107a72"
+  "_src": "ea3b5db4",
+  "_src_reader": "05f1f1f8"
  },
  "verb-1250": {
   "translation_tr": "bastırmak, engellemek, frenlemek",
@@ -15290,11 +15299,18 @@
   "example_tr": "Şiddetli yağmur, organizatörleri konseri salona taşımaya sevk etti.",
   "complements": [
    {
-    "note_tr": "birini bir şey yapmaya / bir şeye sevk etmek"
+    "note_tr": "birini bir şey yapmaya sevk etmek"
+   },
+   {
+    "note_tr": "birini; bir şeyi (bir şeyin yapılmasını sağlamak): eine Reparatur veranlassen"
+   },
+   {
+    "meaning_tr": "(bir şeye) yöneltmek, sevk etmek",
+    "note_tr": "birini bir şeye sevk etmek: Der Streit veranlasste ihn zur Kündigung. — Tartışma onu istifaya sevk etti."
    }
   ],
-  "_src": "c8862354",
-  "_src_reader": "9cf5ff36"
+  "_src": "c1c3434b",
+  "_src_reader": "83601f35"
  },
  "verb-1415": {
   "translation_tr": "somut olarak göstermek, örneklendirmek",
@@ -16310,11 +16326,15 @@
   "example_tr": "Doktorum bana tropiklere seyahat etmememi şiddetle tavsiye etti.",
   "complements": [
    {
-    "note_tr": "birine bir şeyi tavsiye etmemek"
+    "note_tr": "birine"
+   },
+   {
+    "meaning_tr": "tavsiye etmemek, yapmamasını öğütlemek",
+    "note_tr": "bir şeyi tavsiye etmemek: Der Arzt riet mir vom Joggen bei Hitze ab. — Doktor sıcakta koşmamamı tavsiye etti."
    }
   ],
-  "_src": "4d19f3c6",
-  "_src_reader": "6c5728eb"
+  "_src": "dff70d18",
+  "_src_reader": "80985925"
  },
  "verb-1507": {
   "translation_tr": "(masrafların) hesabını vermek, hesap görmek; (mec.) hesaplaşmak",
@@ -17965,15 +17985,19 @@
   "example_tr": "Prömiyerden sonra yönetmen bütün ekibi bizzat tebrik etti.",
   "complements": [
    {
-    "note_tr": "birini bir şey için tebrik etmek"
+    "note_tr": "birini"
+   },
+   {
+    "meaning_tr": "tebrik etmek",
+    "note_tr": "bir şey için tebrik etmek: Wir beglückwünschen dich zur bestandenen Prüfung. — Sınavı geçtiğin için seni tebrik ederiz."
    }
   ],
   "reflexive": {
    "translation_tr": "bir şeyle gurur duymakta sonuna kadar haklı olmak",
    "note_tr": "sich zu etwas beglückwünschen können"
   },
-  "_src": "9b6a0d51",
-  "_src_reader": "04179ae4"
+  "_src": "c7699749",
+  "_src_reader": "93d94fdc"
  },
  "verb-1683": {
   "translation_tr": "affetmek, cezasını bağışlamak",
@@ -24171,11 +24195,15 @@
   "example_tr": "Şanslı bir tesadüf, genç oyuncunun ilk büyük rolüne kavuşmasına yardım etti.",
   "complements": [
    {
-    "note_tr": "birinin bir şeye kavuşmasına yardım etmek"
+    "note_tr": "birine"
+   },
+   {
+    "meaning_tr": "(birinin bir şeye kavuşmasına, bir şeyi elde etmesine) yardım etmek",
+    "note_tr": "birinin bir şeye kavuşmasına, bir şeyi elde etmesine yardım etmek: Sein Fleiß verhalf ihm zu einer guten Note. — Çalışkanlığı iyi bir not almasına yardım etti."
    }
   ],
-  "_src": "bd17e323",
-  "_src_reader": "c93d5c75"
+  "_src": "c4d72089",
+  "_src_reader": "e08770c7"
  },
  "verb-2268": {
   "translation_tr": "yolunu kaybetmek, yolunu şaşırmak; (yanlışlıkla bir yere) girmek, sapmak",
@@ -26258,11 +26286,15 @@
     "note_tr": "birini bir şey yapmaya zorlamak"
    },
    {
-    "note_tr": "birini bir şeye mecbur bırakmak (zum Rücktritt)"
+    "note_tr": "birini"
+   },
+   {
+    "meaning_tr": "mecbur bırakmak",
+    "note_tr": "birini bir şeye mecbur bırakmak: Die Krankheit zwang sie zu einer langen Pause. — Hastalık onu uzun bir ara vermeye mecbur bıraktı."
    }
   ],
-  "_src": "629f550e",
-  "_src_reader": "98d2655e"
+  "_src": "32e6b852",
+  "_src_reader": "ce16acba"
  },
  "verb-2460": {
   "translation_tr": "(birini) sıkmak, (birini) bıktırmak",
@@ -26270,14 +26302,11 @@
   "example_tr": "Uzun konuşma öğrencilerin çoğunu epey sıktı.",
   "complements": [
    {
-    "note_tr": "birini sıkmak"
-   },
-   {
-    "note_tr": "birini bir şeyle sıkmak (mit Einzelheiten)"
+    "note_tr": "birini sıkmak; bir şeyle — mit: Er langweilte uns mit seinen Urlaubsfotos. — Tatil fotoğraflarıyla bizi sıktı."
    }
   ],
-  "_src": "dab94d1c",
-  "_src_reader": "3130219d"
+  "_src": "971b20fc",
+  "_src_reader": "83c555fd"
  },
  "verb-2461": {
   "translation_tr": "(heceyi, kelimeyi) tane tane telaffuz etmek, sesle belirginleştirmek; (edebî) vurgulamak, ön plana çıkarmak",

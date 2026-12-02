@@ -786,10 +786,14 @@
   "complements": [
    {
     "note_pl": "brakować komuś; ktoś ma czegoś za mało"
+   },
+   {
+    "meaning_pl": "brakować",
+    "note_pl": "brakować do czegoś: Zum Kuchen fehlen uns noch zwei Eier. — Do ciasta brakuje nam jeszcze dwóch jajek. Także z für: Für ein neues Fahrrad fehlen mir noch fünfzig Euro. — Na nowy rower brakuje mi jeszcze pięćdziesięciu euro."
    }
   ],
-  "_src": "c73f8946",
-  "_src_reader": "8b330f0e"
+  "_src": "a598d194",
+  "_src_reader": "487fed74"
  },
  "verb-072": {
   "translation_pl": "świętować",
@@ -1879,16 +1883,16 @@
   "_src_reader": "565ad772"
  },
  "verb-161": {
-  "translation_pl": "leżeć; znajdować się",
-  "usage_note_pl": "W południowych Niemczech, w Austrii i Szwajcarii Perfekt z sein: ist gelegen.",
+  "translation_pl": "leżeć; znajdować się; zależeć (od kogoś), być spowodowanym (przez kogoś, coś)",
+  "usage_note_pl": "W południowych Niemczech, w Austrii i Szwajcarii Perfekt z sein: ist gelegen. Zależeć, być spowodowanym — zwykle bezosobowo, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — To, czy projekt się uda, zależy teraz od was.",
   "example_pl": "Telefon leży na stole.",
   "complements": [
    {
     "note_pl": "gdzie? — miejsce: Wechselpräposition z Dativem"
    }
   ],
-  "_src": "cbe170a4",
-  "_src_reader": "ac97f57e"
+  "_src": "34bff173",
+  "_src_reader": "0eb075ac"
  },
  "verb-162": {
   "translation_pl": "wynajmować (od kogoś)",
@@ -3175,16 +3179,16 @@
   "_src_reader": "ebc35c39"
  },
  "verb-266": {
-  "translation_pl": "wisieć",
-  "usage_note_pl": "Wieszać — hängen (hängte, gehängt). Na południu Niemiec, w Austrii i Szwajcarii Perfekt z sein: ist gehangen.",
+  "translation_pl": "wisieć; być przywiązanym (do kogoś, czegoś)",
+  "usage_note_pl": "Wieszać — hängen (hängte, gehängt). Na południu Niemiec, w Austrii i Szwajcarii Perfekt z sein: ist gehangen. Być przywiązanym — an + Dativ: Er hängt sehr an seinem alten Fahrrad. — Jest bardzo przywiązany do swojego starego roweru.",
   "example_pl": "Obraz wisi nad kanapą.",
   "complements": [
    {
     "note_pl": "gdzie? — miejsce: Wechselpräposition z Dativem"
    }
   ],
-  "_src": "92245352",
-  "_src_reader": "2dc3695f"
+  "_src": "f8612284",
+  "_src_reader": "ff12337d"
  },
  "verb-267": {
   "translation_pl": "wieszać",
@@ -3695,16 +3699,16 @@
   "_src_reader": "86f979e9"
  },
  "verb-319": {
-  "translation_pl": "sadzać; stawiać; kłaść",
-  "usage_note_pl": "Siadać — sich setzen. Rezultat: sitzen.",
+  "translation_pl": "sadzać; stawiać; kłaść; stawiać (na kogoś, coś)",
+  "usage_note_pl": "Siadać — sich setzen. Rezultat: sitzen. Stawiać na kogoś, coś — auf + Akkusativ: Der Trainer setzt auf junge Spieler. — Trener stawia na młodych zawodników.",
   "example_pl": "Sadza dziecko w wózku.",
   "complements": [
    {
     "note_pl": "dokąd? — kierunek: Wechselpräposition z Akkusativem"
    }
   ],
-  "_src": "bcfcfd32",
-  "_src_reader": "f2d55ce3"
+  "_src": "a5fb56ac",
+  "_src_reader": "0b35369a"
  },
  "verb-320": {
   "translation_pl": "siadać",
@@ -9349,7 +9353,8 @@
     "note_pl": "kształcić kogoś; rozwijać coś"
    },
    {
-    "note_pl": "kształcić kogoś na kogoś: jemanden zum Koch ausbilden"
+    "meaning_pl": "kształcić, szkolić (specjalistów)",
+    "note_pl": "szkolić, kształcić kogoś na kogoś: Die Firma bildet ihn zum Elektriker aus. — Firma szkoli go na elektryka. Także als: als Elektriker ausbilden"
    }
   ],
   "reflexive": {
@@ -9363,8 +9368,8 @@
     "at": 2
    }
   ],
-  "_src": "0e2a322b",
-  "_src_reader": "cc96734b"
+  "_src": "881189bc",
+  "_src_reader": "2dc91bd4"
  },
  "verb-829": {
   "translation_pl": "tworzyć się, powstawać",
@@ -9532,14 +9537,14 @@
     "note_pl": "wejść do czegoś: Dieser Tag ist in die Geschichte eingegangen."
    }
   ],
-  "_src": "21f325b9",
-  "_src_reader": "96c73ac1",
   "see_also_pl": [
    {
     "id": "verb-845",
     "at": 3
    }
-  ]
+  ],
+  "_src": "21f325b9",
+  "_src_reader": "96c73ac1"
  },
  "verb-845": {
   "translation_pl": "zgadzać się (na coś); szczegółowo omawiać (coś), odpowiadać (na pytanie)",
@@ -9939,11 +9944,15 @@
   "example_pl": "Hałas z budowy za oknem przeszkadza mi w pracy.",
   "complements": [
    {
-    "note_pl": "przeszkadzać komuś w robieniu czegoś (jemanden am Arbeiten hindern; po polsku — komu?)"
+    "note_pl": "komuś"
+   },
+   {
+    "meaning_pl": "przeszkadzać (komuś w robieniu czegoś), utrudniać",
+    "note_pl": "przeszkadzać komuś w robieniu czegoś: Der Lärm hinderte ihn am Einschlafen. — Hałas przeszkadzał mu w zaśnięciu."
    }
   ],
-  "_src": "41bc9f3e",
-  "_src_reader": "df4c9627"
+  "_src": "c6af90c8",
+  "_src_reader": "c9962c89"
  },
  "verb-887": {
   "translation_pl": "jechać, pojechać (tam)",
@@ -13747,11 +13756,11 @@
   "example_pl": "„Jestem taki zmęczony” — wyszeptało dziecko i od razu zasnęło.",
   "complements": [
    {
-    "note_pl": "szepnąć komuś (do ucha)"
+    "note_pl": "szepnąć komuś (do ucha): jemandem etwas ins Ohr hauchen"
    }
   ],
-  "_src": "2e8a88ca",
-  "_src_reader": "63107a72"
+  "_src": "ea3b5db4",
+  "_src_reader": "05f1f1f8"
  },
  "verb-1250": {
   "translation_pl": "tłumić, powstrzymywać, hamować",
@@ -15296,11 +15305,18 @@
   "example_pl": "Silny deszcz skłonił organizatorów do przeniesienia koncertu do hali.",
   "complements": [
    {
-    "note_pl": "skłaniać kogoś do (zrobienia) czegoś"
+    "note_pl": "skłaniać kogoś do zrobienia czegoś"
+   },
+   {
+    "note_pl": "kogoś; coś (zlecić coś): eine Reparatur veranlassen"
+   },
+   {
+    "meaning_pl": "skłaniać (do czegoś)",
+    "note_pl": "skłaniać kogoś do czegoś: Der Streit veranlasste ihn zur Kündigung. — Kłótnia skłoniła go do odejścia z pracy."
    }
   ],
-  "_src": "c8862354",
-  "_src_reader": "9cf5ff36"
+  "_src": "c1c3434b",
+  "_src_reader": "83601f35"
  },
  "verb-1415": {
   "translation_pl": "obrazowo pokazywać, ilustrować",
@@ -16316,11 +16332,15 @@
   "example_pl": "Moja lekarka stanowczo odradziła mi podróż w tropiki.",
   "complements": [
    {
-    "note_pl": "odradzać komuś coś"
+    "note_pl": "komuś"
+   },
+   {
+    "meaning_pl": "odradzać",
+    "note_pl": "odradzać coś: Der Arzt riet mir vom Joggen bei Hitze ab. — Lekarz odradził mi bieganie w upale."
    }
   ],
-  "_src": "4d19f3c6",
-  "_src_reader": "6c5728eb"
+  "_src": "dff70d18",
+  "_src_reader": "80985925"
  },
  "verb-1507": {
   "translation_pl": "rozliczać (wydatki), rozliczać się; (przen.) wyrównywać rachunki",
@@ -17971,15 +17991,19 @@
   "example_pl": "Po premierze reżyser osobiście pogratulował całemu zespołowi.",
   "complements": [
    {
-    "note_pl": "gratulować komuś czegoś"
+    "note_pl": "komuś"
+   },
+   {
+    "meaning_pl": "gratulować",
+    "note_pl": "gratulować czegoś: Wir beglückwünschen dich zur bestandenen Prüfung. — Gratulujemy ci zdanego egzaminu."
    }
   ],
   "reflexive": {
    "translation_pl": "mieć wszelkie powody do dumy z czegoś",
    "note_pl": "sich zu etwas beglückwünschen können"
   },
-  "_src": "9b6a0d51",
-  "_src_reader": "04179ae4"
+  "_src": "c7699749",
+  "_src_reader": "93d94fdc"
  },
  "verb-1683": {
   "translation_pl": "ułaskawić",
@@ -24177,11 +24201,15 @@
   "example_pl": "Szczęśliwy przypadek pomógł młodemu aktorowi zdobyć pierwszą dużą rolę.",
   "complements": [
    {
-    "note_pl": "pomóc komuś zdobyć coś"
+    "note_pl": "komuś"
+   },
+   {
+    "meaning_pl": "pomóc (komuś osiągnąć, zdobyć coś)",
+    "note_pl": "pomóc komuś zdobyć coś, osiągnąć coś: Sein Fleiß verhalf ihm zu einer guten Note. — Pracowitość pomogła mu zdobyć dobrą ocenę."
    }
   ],
-  "_src": "bd17e323",
-  "_src_reader": "c93d5c75"
+  "_src": "c4d72089",
+  "_src_reader": "e08770c7"
  },
  "verb-2268": {
   "translation_pl": "zabłądzić, zgubić drogę; (przypadkiem) zawędrować (dokądś)",
@@ -26264,11 +26292,15 @@
     "note_pl": "zmuszać kogoś do zrobienia czegoś"
    },
    {
-    "note_pl": "zmuszać kogoś do czegoś (zum Rücktritt)"
+    "note_pl": "kogoś"
+   },
+   {
+    "meaning_pl": "zmuszać (o okolicznościach)",
+    "note_pl": "zmuszać kogoś do czegoś: Die Krankheit zwang sie zu einer langen Pause. — Choroba zmusiła ją do długiej przerwy."
    }
   ],
-  "_src": "629f550e",
-  "_src_reader": "98d2655e"
+  "_src": "32e6b852",
+  "_src_reader": "ce16acba"
  },
  "verb-2460": {
   "translation_pl": "nudzić (kogoś), zanudzać",
@@ -26276,14 +26308,11 @@
   "example_pl": "Długi wykład dość mocno znudził większość studentów.",
   "complements": [
    {
-    "note_pl": "znudzić kogoś"
-   },
-   {
-    "note_pl": "zanudzać kogoś czymś (mit Einzelheiten)"
+    "note_pl": "znudzić kogoś; czymś — mit: Er langweilte uns mit seinen Urlaubsfotos. — Zanudzał nas swoimi zdjęciami z urlopu."
    }
   ],
-  "_src": "dab94d1c",
-  "_src_reader": "3130219d"
+  "_src": "971b20fc",
+  "_src_reader": "83c555fd"
  },
  "verb-2461": {
   "translation_pl": "wyraźnie wymawiać, akcentować (sylabę, słowo); (podn.) podkreślać, uwydatniać",

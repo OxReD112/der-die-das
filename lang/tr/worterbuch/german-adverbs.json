@@ -845,21 +845,21 @@
   "_src_reader": "3fb085f5"
  },
  "adverb-132": {
-  "translation_tr": "bundan sonra, sonra; (fiil + nach) bunu, buna, bunun hakkında, buna göre; (es sieht danach aus / es klingt danach) öyle görünüyor, öyle anlaşılıyor",
+  "translation_tr": "bundan sonra, sonra; bunun hakkında, buna, bunu (sormak, can atmak, özlemek); (es sieht danach aus / es klingt danach) öyle görünüyor, öyle anlaşılıyor",
   "example_tr": "Sinemaya gidiyoruz, sonra da bir şeyler yiyeceğiz.",
   "notes_tr": [
    "danach = da + nach, nach + şey yerine geçer: Er fragt nach dem Weg. → Er fragt danach."
   ],
   "sense_marks": [
    {
-    "meaning_tr": "(fiil + nach) bunu, buna, bunun hakkında, buna göre"
+    "meaning_tr": "bunun hakkında, buna, bunu (sormak, can atmak, özlemek)"
    },
    {
     "meaning_tr": "(es sieht danach aus / es klingt danach) öyle görünüyor, öyle anlaşılıyor"
    }
   ],
-  "_src": "b5fe1afc",
-  "_src_reader": "ba0999e0"
+  "_src": "29bae3a6",
+  "_src_reader": "db45cbca"
  },
  "adverb-134": {
   "translation_tr": "bu yüzden",
@@ -1620,8 +1620,13 @@
   "translation_tr": "bundan önce, ondan önce; onun önünde, önde (yer için); bundan (korkmak), buna karşı (uyarmak)",
   "example_tr": "Saat sekizde akşam yemeği var, ondan önce biraz yürüyüş yapacağız.",
   "usage_note_tr": "da + vor: yer ve zaman için, ayrıca vor ile kullanılan fiillerde vor + şey yerine: Angst haben vor → Ich habe Angst davor. warnen vor → Ich habe dich davor gewarnt. İnsanlar için: vor ihm, vor ihr.",
-  "_src": "fdcf92b5",
-  "_src_reader": "e11f8e9b"
+  "sense_marks": [
+   {
+    "meaning_tr": "bundan (korkmak), buna karşı (uyarmak)"
+   }
+  ],
+  "_src": "bb2a466c",
+  "_src_reader": "a8360394"
  },
  "adverb-247": {
   "translation_tr": "senin yüzünden; senin için, senin hatırın için",
@@ -2973,8 +2978,13 @@
   "translation_tr": "bu yüzden, bu nedenle; bunu, bununla (rica etmek, ilgilenmek); bunun etrafında",
   "example_tr": "Hastaydım, bu yüzden gelemedim.",
   "usage_note_tr": "um + nesne yerine geçer; insanlar için — um + zamir (um ihn). um alan fiillerle: darum bitten — bunu rica etmek, sich darum kümmern — bununla ilgilenmek. Es geht darum, dass … — Mesele şu ki … Darum! — Öyle işte! Konuşma dilinde: drum.",
-  "_src": "5deb1f97",
-  "_src_reader": "0cee2848"
+  "sense_marks": [
+   {
+    "meaning_tr": "bunu, bununla (rica etmek, ilgilenmek)"
+   }
+  ],
+  "_src": "455c745c",
+  "_src_reader": "43b16001"
  },
  "adverb-439": {
   "translation_tr": "bunun altında, onun altında (bunun altına); aralarında, bunlar dâhil; (miktar için) daha az, daha düşük",

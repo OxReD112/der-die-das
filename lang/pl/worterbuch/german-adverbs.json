@@ -845,21 +845,21 @@
   "_src_reader": "3fb085f5"
  },
  "adverb-132": {
-  "translation_pl": "po tym, potem; (czasownik + nach) o to, do tego, według tego; (es sieht danach aus / es klingt danach) na to wygląda",
+  "translation_pl": "po tym, potem; o to, do tego, za tym (pytać, dążyć, tęsknić); (es sieht danach aus / es klingt danach) na to wygląda",
   "example_pl": "Pójdziemy do kina, a potem coś zjemy.",
   "notes_pl": [
    "danach = da + nach, zastępuje nach + rzecz: Er fragt nach dem Weg. → Er fragt danach."
   ],
   "sense_marks": [
    {
-    "meaning_pl": "(czasownik + nach) o to, do tego, według tego"
+    "meaning_pl": "o to, do tego, za tym (pytać, dążyć, tęsknić)"
    },
    {
     "meaning_pl": "(es sieht danach aus / es klingt danach) na to wygląda"
    }
   ],
-  "_src": "b5fe1afc",
-  "_src_reader": "ba0999e0"
+  "_src": "29bae3a6",
+  "_src_reader": "db45cbca"
  },
  "adverb-134": {
   "translation_pl": "dlatego",
@@ -1620,8 +1620,13 @@
   "translation_pl": "przedtem, wcześniej; przed nim, z przodu (o miejscu); tego (bać się), przed tym (ostrzegać)",
   "example_pl": "O ósmej jest kolacja, przedtem jeszcze pójdziemy na spacer.",
   "usage_note_pl": "da + vor: o miejscu i czasie, a także przy czasownikach z vor zamiast vor + rzecz: Angst haben vor → Ich habe Angst davor. warnen vor → Ich habe dich davor gewarnt. O ludziach: vor ihm, vor ihr.",
-  "_src": "fdcf92b5",
-  "_src_reader": "e11f8e9b"
+  "sense_marks": [
+   {
+    "meaning_pl": "tego (bać się), przed tym (ostrzegać)"
+   }
+  ],
+  "_src": "bb2a466c",
+  "_src_reader": "a8360394"
  },
  "adverb-247": {
   "translation_pl": "przez ciebie; dla ciebie",
@@ -2973,8 +2978,13 @@
   "translation_pl": "dlatego, z tego powodu; o to (prosić, troszczyć się); wokół tego",
   "example_pl": "Byłem chory, dlatego nie mogłem przyjść.",
   "usage_note_pl": "Zastępuje um + rzecz; o ludziach — um + zaimek (um ihn). Z czasownikami z um: darum bitten — prosić o to, sich darum kümmern — zatroszczyć się o to. Es geht darum, dass … — Chodzi o to, że … Darum! — Bo tak! Potocznie: drum.",
-  "_src": "5deb1f97",
-  "_src_reader": "0cee2848"
+  "sense_marks": [
+   {
+    "meaning_pl": "o to (prosić, troszczyć się)"
+   }
+  ],
+  "_src": "455c745c",
+  "_src_reader": "43b16001"
  },
  "adverb-439": {
   "translation_pl": "pod tym, pod nim (pod to); wśród nich, w tym; (o wielkości) mniej, niżej",

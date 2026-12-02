@@ -9539,8 +9539,13 @@
    }
   ],
   "usage_note_tr": "auf etwas gefasst sein — bir şeye hazırlıklı olmak (genellikle hoş olmayan bir şeye). Aynı zamanda fassen fiilinin bir biçimi — tutmak, yakalamak: Der Dieb wurde gefasst. — Hırsız yakalandı.",
-  "_src": "1746b9fa",
-  "_src_reader": "1234971d"
+  "complements": [
+   {
+    "meaning_tr": "(bir şeye) hazırlıklı"
+   }
+  ],
+  "_src": "e9d35f4e",
+  "_src_reader": "308711d5"
  },
  "adjective-1573": {
   "translation_tr": "zeki, uyanık, açıkgöz",

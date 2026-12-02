@@ -4312,5 +4312,176 @@
   ],
   "_src": "80fc967c",
   "_src_reader": "cfc5ac86"
+ },
+ "expression-460": {
+  "translation_pl": "przywiązywać wagę (do czegoś), uważać (coś) za ważne",
+  "example_pl": "Nasz nauczyciel przywiązuje dużą wagę do starannego pisma.",
+  "notes_pl": [
+   "auf + Akkusativ; często z großen, viel, keinen: Darauf lege ich keinen Wert. — Nie zależy mi na tym."
+  ],
+  "_src": "eb806179",
+  "_src_reader": "be45d42e"
+ },
+ "expression-461": {
+  "translation_pl": "za wszelką cenę, bez względu na wszystko",
+  "example_pl": "Chciała za wszelką cenę wygrać tę grę.",
+  "notes_pl": [
+   "Przeciwieństwo: um keinen Preis — za nic (w świecie)."
+  ],
+  "_src": "ae8811bf",
+  "_src_reader": "f72e3bbb"
+ },
+ "expression-462": {
+  "translation_pl": "na zawsze, na stałe; na dłuższą metę, z czasem",
+  "example_pl": "Tyle kawy na dłuższą metę nie jest zdrowe.",
+  "notes_pl": [
+   "W drugim znaczeniu także auf die Dauer. Pierwsze znaczenie: eine Lösung auf Dauer — stałe rozwiązanie."
+  ],
+  "_src": "fb554bea",
+  "_src_reader": "1b849d57"
+ },
+ "expression-463": {
+  "translation_pl": "od razu, za pierwszym razem, z marszu",
+  "example_pl": "Zdał egzamin na prawo jazdy za pierwszym razem.",
+  "notes_pl": [
+   "Także auf den ersten Anhieb."
+  ],
+  "_src": "323bc75f",
+  "_src_reader": "b32f69e9"
+ },
+ "expression-464": {
+  "translation_pl": "o mało (co) nie, omal nie, o włos; (z przeczeniem) ani na jotę",
+  "example_pl": "Autobus o mały włos nie potrącił dziecka.",
+  "notes_pl": [
+   "Zwykle z Konjunktiv II: … wäre, hätte … Z przeczeniem: nicht um Haaresbreite nachgeben — nie ustąpić ani na jotę."
+  ],
+  "_src": "39e6c258",
+  "_src_reader": "68f892a8"
+ },
+ "expression-465": {
+  "translation_pl": "na swoim miejscu; na miejscu, od razu",
+  "example_pl": "Usterkę naprawiono od razu na miejscu.",
+  "notes_pl": [
+   "Podobnie: vor Ort — na miejscu (wydarzeń)."
+  ],
+  "_src": "bbf14d98",
+  "_src_reader": "c9363e58"
+ },
+ "expression-466": {
+  "translation_pl": "dać znać, powiedzieć (komuś); (pot.) wygarnąć (komuś), zbesztać",
+  "example_pl": "Dam ci znać, jak tylko dowiem się czegoś więcej.",
+  "notes_pl": [
+   "W drugim znaczeniu — z wyrzutem: Dem Vermieter habe ich wegen der Heizung ordentlich Bescheid gesagt. — Z powodu ogrzewania ostro wygarnąłem właścicielowi mieszkania, co myślę. W pierwszym znaczeniu podobnie: Bescheid geben."
+  ],
+  "_src": "d2682f7d",
+  "_src_reader": "37568279"
+ },
+ "expression-467": {
+  "translation_pl": "dać znać, powiedzieć (komuś), zawiadomić (kogoś)",
+  "example_pl": "Daj mi znać, czy masz czas w sobotę.",
+  "notes_pl": [
+   "Podobnie: jemandem Bescheid sagen (w pierwszym znaczeniu)."
+  ],
+  "_src": "bdabcb81",
+  "_src_reader": "7c485a68"
+ },
+ "expression-468": {
+  "translation_pl": "po pierwsze … po drugie, z jednej strony … z drugiej strony",
+  "example_pl": "Po pierwsze, brakuje nam pieniędzy, po drugie, nie mamy czasu.",
+  "notes_pl": [
+   "Także zum einen … zum andern."
+  ],
+  "_src": "e5e66a80",
+  "_src_reader": "3a539b95"
+ },
+ "expression-469": {
+  "translation_pl": "w ostateczności, w najgorszym razie",
+  "example_pl": "W ostateczności możemy też przenocować u moich rodziców.",
+  "notes_pl": [
+   "Podobnie: notfalls."
+  ],
+  "_src": "5beca9b7",
+  "_src_reader": "e7c1df85"
+ },
+ "expression-470": {
+  "translation_pl": "na szczęście",
+  "example_pl": "Na szczęście w weekend nie padało.",
+  "notes_pl": [
+   "To samo co glücklicherweise. Także zu meinem Glück — na moje szczęście."
+  ],
+  "_src": "4c1b5412",
+  "_src_reader": "4e3792f1"
+ },
+ "expression-471": {
+  "translation_pl": "częściowo, po części",
+  "example_pl": "Odpowiedzi były poprawne tylko częściowo.",
+  "notes_pl": [
+   "Skrót: z. T. Przy powtórzeniu: zum Teil … zum Teil — częściowo …, częściowo …"
+  ],
+  "_src": "51222803",
+  "_src_reader": "1c7e9dd1"
+ },
+ "expression-472": {
+  "translation_pl": "zaraz po (czymś); na wzór (kogoś, czegoś), w ślad za (kimś, czymś)",
+  "example_pl": "Zaraz po koncercie odbyło się małe przyjęcie.",
+  "notes_pl": [
+   "an + Akkusativ. Nie mylić: der Anschluss an das Netz — podłączenie do sieci (rzeczownik)."
+  ],
+  "_src": "e1dfaa8d",
+  "_src_reader": "45dc4de9"
+ },
+ "expression-473": {
+  "translation_pl": "w odróżnieniu od, w przeciwieństwie do (kogoś, czegoś)",
+  "example_pl": "W odróżnieniu od brata lubi grać w piłkę nożną.",
+  "notes_pl": [
+   "zu + Dativ. Ze stehen: im / in Gegensatz zu etwas stehen — przeczyć (czemuś), pozostawać w sprzeczności (z czymś)."
+  ],
+  "_src": "a7c0e1f7",
+  "_src_reader": "0eff20f1"
+ },
+ "expression-474": {
+  "translation_pl": "razem z, w połączeniu z (czymś); we współpracy z (kimś)",
+  "example_pl": "Tego leku nie wolno przyjmować razem z alkoholem.",
+  "notes_pl": [
+   "mit + Dativ. Nie mylić: mit jemandem in Verbindung stehen, treten — utrzymywać kontakt, skontaktować się (z kimś)."
+  ],
+  "_src": "977b280d",
+  "_src_reader": "76ffd63e"
+ },
+ "expression-475": {
+  "translation_pl": "ze względu na, zważywszy na, biorąc pod uwagę (coś)",
+  "example_pl": "Ze względu na złą pogodę festyn przełożono.",
+  "notes_pl": [
+   "in Anbetracht dessen, dass … — zważywszy na to, że …"
+  ],
+  "_src": "2f65cb51",
+  "_src_reader": "cffb1b41"
+ },
+ "expression-476": {
+  "translation_pl": "w imieniu (kogoś, czegoś)",
+  "example_pl": "Gratuluję Panu w imieniu całego działu.",
+  "notes_pl": [
+   "Także in jemandes Namen: in meinem Namen — w moim imieniu."
+  ],
+  "_src": "81f85a17",
+  "_src_reader": "d3ce63b9"
+ },
+ "expression-477": {
+  "translation_pl": "w postaci, w formie (czegoś)",
+  "example_pl": "Firma wypłaca premię w postaci bonów podarunkowych.",
+  "notes_pl": [
+   "Częściej in Form von; z Genitivem: in Form eines Briefes — w formie listu. Nie mylić: gut in Form sein — być w dobrej formie."
+  ],
+  "_src": "4e52ead0",
+  "_src_reader": "79a5ea0c"
+ },
+ "expression-478": {
+  "translation_pl": "(urz.) w toku, w ramach (czegoś), w związku z (czymś)",
+  "example_pl": "W toku przebudowy wymieniono także dach.",
+  "notes_pl": [
+   "Z Genitivem. Nie mylić z im Zug — w pociągu."
+  ],
+  "_src": "db700fc7",
+  "_src_reader": "45f77e02"
  }
 }
