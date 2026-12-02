@@ -20622,8 +20622,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // direction-adverb — before the preposition or closing the part; without the list — no word of the class
     const wordClass = name => ({test:w => !!wordClassSets?.get(name)?.has(norm(String(w)))});
     const DIRECTION_BEFORE_PREPOSITION = wordClass("direction-adverb");
-    // a number word (zwei … zwölf, -zehn, -zig, -hundert, -tausend) — a quantity before a unit (timeGroupAt)
-    const CARDINAL_WORD = /^(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{L}+zehn|\p{L}*zig|\p{L}*hundert|\p{L}*tausend)$/u;
+    // a number word (zwei … zwölf, -zehn, the tens — zwanzig … neunzig, not einzig / witzig —, -hundert, -tausend): a quantity before a
+    // unit (timeGroupAt), the start of a group after a preposition (pairCase)
+    const CARDINAL_WORD = /^(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{L}+zehn|\p{L}*(?:(?:zwan|vier|fünf|sech|sieb|acht|neun)zig|dreißig)|\p{L}*hundert|\p{L}*tausend)$/u;
     // A time sign right before a da(r)- form at k makes it the adverb of time, not the group of a pair: only darauf / danach / davor;
     // the word before it of time-before-da-form (kurz darauf; lange only after nicht — nicht lange darauf), or a time noun of
     // data/noun-classes.json whose group shows a distance — a time-distance-determiner, a number, a preposition (zwei Wochen danach,
@@ -21236,7 +21237,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const pairCase = (link) => { const {v,p,rows,verbBase} = link;
         // (the preposition twice in the part — the link goes to the one whose shown case agrees with the pair, when every other one
         // shows another case: Er wartete auf dem Bahnsteig auf den Zug / auf dich; mit dem Mann mit dem Hut — no link)
-        const same = indices.filter(i => prepositionAt(i) === prepositionAt(p) && (i === p || !adverbialForm(i)) && !(i === clause.end && i !== p && detachedParticleAt(v) === norm(tokens[i][0]) && verbBase.startsWith(norm(tokens[i][0]))));
+        // (the verb's own infinitive particle zu right before it is no preposition — sich zum Marktführer zu entwickeln, advisor 2.12)
+        const same = indices.filter(i => prepositionAt(i) === prepositionAt(p) && (i === p || !adverbialForm(i)) && !(i === v - 1 && i !== p && norm(tokens[i][0]) === 'zu') && !(i === clause.end && i !== p && detachedParticleAt(v) === norm(tokens[i][0]) && verbBase.startsWith(norm(tokens[i][0]))));
         if (same.length !== 1) {
           const want = [...new Set(rows.map(r => r[2]))];
           if (want.length !== 1 || shownCase(p) !== want[0] || same.some(q => q !== p && (!shownCase(q) || shownCase(q) === want[0]))) return null;
@@ -21249,7 +21251,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // phrase of manner (sprach sie mit zornigem Blick).
         const objectWord = norm(object[0]);
         const nominalObject = /^\p{Lu}/u.test(object[0]) || objectCase[objectWord] || determinerFeatures(object[0]) || contractionCaseOf(norm(tokens[p][0])) ||
-          (forms.get(objectWord) || []).some(e => ['Pronomen','article','num'].includes(e.type)) || ['nichts','etwas','alles','was','wen','wem','dessen','deren','ihn','sie','es','uns','euch'].includes(objectWord);
+          (forms.get(objectWord) || []).some(e => ['Pronomen','article','num'].includes(e.type)) || ['nichts','etwas','alles','was','wen','wem','dessen','deren','ihn','sie','es','uns','euch'].includes(objectWord) ||
+          // (a number word opens its group as a determiner does — für vier Gäste, auf zwei Freunde; a measure or a time after it stays
+          // no pair by timeGroupAt — advisor 2.12)
+          CARDINAL_WORD.test(objectWord);
         // (adjectives before the noun — sah sie für lebendige Kohlen an, als degradierte Mythen angesehen)
         // (only in the «считать» frame: a manner phrase — sprach mit zornigem Blick — and von after a noun stay without a pair)
         const adjectiveNoun = regardFrame(verbBase,prepositionAt(p)) && /^\p{Ll}+(?:e|en|er|es|em)$/u.test(object[0]) && [p+2,p+3].some(k => k <= clause.end && /^\p{Lu}/u.test(tokens[k][0]) &&

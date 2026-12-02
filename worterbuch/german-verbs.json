@@ -14227,23 +14227,13 @@
           "meaning_en": "to develop, to evolve",
           "note_ru": "развиться во что-либо, стать чем-либо: Die kleine Stadt hat sich zu einem Zentrum entwickelt.",
           "note_en": "to develop into something: Die kleine Stadt hat sich zu einem Zentrum entwickelt.",
-          "source": "Duden entwickeln 3.1: „einen Betrieb zur Fabrik entwickeln“; 3.2: „Japan hat sich zu einer Industriemacht entwickelt“",
+          "source": "Duden entwickeln 3.2: „Japan hat sich zu einer Industriemacht entwickelt“",
           "source_kind": "duden"
         }
       ]
     },
-    "complements": [
-      {
-        "pattern": "zu + Dativ",
-        "source": "учебный список",
-        "source_kind": "учебный список",
-        "source_meaning": "Duden: einen Betrieb zur Fabrik entwickeln",
-        "meaning_ru": "развивать",
-        "meaning_en": "to develop",
-        "note_ru": "развивать что-либо до чего-либо, превращать во что-либо: Sie entwickelte die kleine Werkstatt zu einer Fabrik.",
-        "note_en": "to develop something into something: Sie entwickelte die kleine Werkstatt zu einer Fabrik."
-      }
-    ]
+    "usage_note_ru": "Без sich, с zu — развивать до чего-либо, превращать во что-либо: Sie entwickelte die kleine Werkstatt zu einer Fabrik. Не путать с zu при существительном (назначение): ein Verfahren zur Behandlung entwickeln — разработать метод лечения.",
+    "usage_note_en": "Without sich, with zu — to develop something into something: Sie entwickelte die kleine Werkstatt zu einer Fabrik. Not to be confused with zu after a noun (purpose): ein Verfahren zur Behandlung entwickeln — to develop a method of treatment."
   },
   {
     "id": "verb-261",
