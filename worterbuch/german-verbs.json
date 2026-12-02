@@ -31420,6 +31420,22 @@
     },
     "complements": [
       {
+        "pattern": "zu + Dativ",
+        "meaning_ru": "хватать",
+        "meaning_en": "to be enough",
+        "note_ru": "хватать на что-либо, для чего-либо: Die Zeit reicht nicht zum Mittagessen. — Времени на обед не хватает.",
+        "note_en": "to be enough for something: Die Zeit reicht nicht zum Mittagessen. — There isn't enough time for lunch.",
+        "no_object": "Akkusativ"
+      },
+      {
+        "pattern": "für + Akkusativ",
+        "meaning_ru": "хватать",
+        "meaning_en": "to be enough",
+        "note_ru": "хватать на кого-, что-либо: Die Suppe reicht für vier Personen. — Супа хватит на четверых.",
+        "note_en": "to be enough for someone, something: Die Suppe reicht für vier Personen. — There is enough soup for four people.",
+        "no_object": "Akkusativ"
+      },
+      {
         "pattern": "Akkusativ",
         "required": true,
         "meaning_ru": "передавать (подавать)",

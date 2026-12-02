@@ -21143,6 +21143,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const noun = (k, groups) => (forms.get(norm(tokens[k][0])) || []).some(e => e.type === 'Nomen') || groups.some(g => g.pos === 'noun');
         if (!noun(p-1, before) && !noun(p+1, after) && after.some(g => g.pos === 'name')) placeNameAt.add(p);
       }
+      // (the count of two groups for a pair with «no_object: Akkusativ» reads the external readings of the verb's part — warmed here)
+      for (const l of links) if (l.rows.some(r => r[3]?.no_object === 'Akkusativ')) {
+        const {start, end} = partSpanAt(clause.sentence, tokens, l.v, FINITE_ALONE_PART); await warmExternalNounReadings(tokens, start, end); }
       // Does the pair of the link agree with the case its group shows (one case pairs, two-way prepositions, the preposition twice)?
       const pairCase = (link) => { const {v,p,rows,verbBase} = link;
         // (the preposition twice in the part — the link goes to the one whose shown case agrees with the pair, when every other one
@@ -21220,6 +21223,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const noObject = new Set(rows.map(r => r[3]?.no_object).filter(Boolean));
         if (noObject.size && indices.some(i => i !== p+1 && !(i > 0 && PREPOSITION_TOKEN.test(norm(tokens[i-1][0]))) && noObject.has(shownObjectCase(i)))) return null;
         if (noObject.has('Akkusativ')) {
+          // (the count of two groups, advisor 2.12 — accusativeObjectByTwoGroups: two groups Nom / Akk in the verb's part, one of them the
+          // object in the Akkusativ, also where neither shows it — Er reichte ihr die Hand zum Gruß, Zum Abschied reichte sie ihm die Hand:
+          // reichen «передавать», no reichen zu; one group, the subject, keeps the pair — Für die Reise reicht das Geld nicht)
+          if (accusativeObjectByTwoGroups(clause.sentence, tokens, v, 'out')) return null;
           // (acceptance step (1к): a werden passive — or a sein state of a verb with haben — has the accusative object as
           // its subject: war mit 500 PS angegeben, wurde das Gesetz über … beschlossen — no pair of a verb without an accusative object)
           const participleV = /^\p{Ll}/u.test(tokens[v][0]) && (verbAnalyses.get(norm(tokens[v][0])) || []).some(a => a.kind === 'participle');
@@ -21244,7 +21251,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // Felsen; not darüber hinaus, not the verb's own particle; bis zu is «до» — bis zu den frühen Jahren)
         const before = p > 0 ? norm(tokens[p-1][0]) : '';
         if (DIRECTION_BEFORE_PREPOSITION.test(before) && !(p > 1 && /^dar/u.test(norm(tokens[p-2][0]))) && !verbBase.startsWith(before)) return null;
-        if (before === 'bis' && prepositionAt(p) === 'zu') return null;
+        // (bis hin zu as bis zu — von Handylogos … bis hin zu TV-Spots; von X zu X — von Dorf zu Dorf, von Haus zu Haus: a turn, no pair on
+        // von and on zu)
+        if (prepositionAt(p) === 'zu' && (before === 'bis' || before === 'hin' && p > 1 && norm(tokens[p-2][0]) === 'bis')) return null;
+        const fromTo = (a, b) => norm(tokens[a]?.[0] ?? '') === 'von' && norm(tokens[b]?.[0] ?? '') === 'zu' && norm(tokens[a+1]?.[0] ?? '') === norm(tokens[b+1]?.[0] ?? '');
+        if (norm(tokens[p][0]) === 'zu' && fromTo(p-2, p) || norm(tokens[p][0]) === 'von' && fromTo(p, p+2)) return null;
         // (a place name with am / im — the name's own am / im, no pair: placeNameAt; beteiligte sich in Berlin am Projekt, zur Teilnahme
         // am Bauernkrieg, im Alter von 19 Jahren zum Kapitän ernannt keep it)
         if (placeNameAt.has(p)) return null;
