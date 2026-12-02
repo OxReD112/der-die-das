@@ -56133,10 +56133,10 @@
     "example_ru": "Ох, было на волоске!",
     "example_en": "Oh man, that was close!",
     "notes_ru": [
-      "Разг., восклицание удивления, досады или восхищения. Также Mensch!: Mensch, ist das schön! Одно Mann, в начале фразы часто обращение («муж», «приятель»): Mann, steh auf!."
+      "Разг., восклицание удивления, досады или восхищения. Также Mensch!: Mensch, ist das schön! Одно Mann, в начале фразы часто обращение («муж», «приятель»): Mann, steh auf!"
     ],
     "notes_en": [
-      "Colloquial, an exclamation of surprise, annoyance or admiration. Also Mensch!: Mensch, ist das schön! A bare Mann, at the start is often an address (“husband”, “mate”): Mann, steh auf!."
+      "Colloquial, an exclamation of surprise, annoyance or admiration. Also Mensch!: Mensch, ist das schön! A bare Mann, at the start is often an address (“husband”, “mate”): Mann, steh auf!"
     ],
     "related_ids": [],
     "source_url": "https://www.duden.de/rechtschreibung/Mann",
@@ -74203,12 +74203,18 @@
         "IM ANSCHLUSS AN DIE SITZUNG GINGEN WIR ESSEN.",
         "Im Anschluss daran gingen wir essen.",
         "Im Anschluss an diese Razzia wurden drei Männer verhaftet.",
-        "Er dachte im Anschluss an die Sitzung an sie."
+        "Er dachte im Anschluss an die Sitzung an sie.",
+        "Im direkten Anschluss an das Spiel gab es Ärger.",
+        "Im unmittelbaren Anschluss an die Sitzung gingen wir essen.",
+        "Unmittelbar im Anschluss an die Sitzung gingen wir essen."
       ],
       "negative": [
         "Der Anschluss an das Netz kostet Geld.",
         "Er sucht Anschluss an die Gruppe.",
-        "Im Anschluss gingen wir essen."
+        "Im Anschluss gingen wir essen.",
+        "Der direkte Anschluss an das Netz kostet Geld.",
+        "Im direkten Anschluss gingen wir essen.",
+        "Im direkte Anschluss an das Spiel gab es Ärger."
       ]
     },
     "match": [
@@ -74221,7 +74227,8 @@
             ]
           },
           {
-            "form": "Anschluss"
+            "form": "Anschluss",
+            "adjectives_before": true
           },
           {
             "form": [
@@ -74267,11 +74274,16 @@
         "Im Gegensatz dazu bleibt sie ruhig.",
         "Das steht in Gegensatz zu allem.",
         "Er sprach sich im Gegensatz zu ihr dafür aus.",
-        "Im Gegensatz zum Vorjahr gratulierte er ihr zum Geburtstag."
+        "Im Gegensatz zum Vorjahr gratulierte er ihr zum Geburtstag.",
+        "Im krassen Gegensatz zu ihm blieb sie ruhig.",
+        "In krassem Gegensatz zu ihm blieb sie ruhig.",
+        "Im völlig krassen Gegensatz zu ihm blieb sie ruhig.",
+        "Im krassen Gegensatz dazu blieb sie ruhig."
       ],
       "negative": [
         "Das ist ein Gegensatz zu früher.",
-        "Der Gegensatz zwischen Arm und Reich wächst."
+        "Der Gegensatz zwischen Arm und Reich wächst.",
+        "Der krasse Gegensatz zu ihm fiel auf."
       ]
     },
     "match": [
@@ -74286,7 +74298,8 @@
             ]
           },
           {
-            "form": "Gegensatz"
+            "form": "Gegensatz",
+            "adjectives_before": true
           },
           {
             "form": [
@@ -74329,12 +74342,16 @@
       "positive": [
         "Dieses Medikament darf man nicht in Verbindung mit Alkohol einnehmen.",
         "In Verbindung mit dem Kurs gibt es ein Buch.",
-        "In Verbindung damit gibt es ein Buch."
+        "In Verbindung damit gibt es ein Buch.",
+        "Sie arbeiten in enger Verbindung mit der Polizei.",
+        "Er stand in ständiger Verbindung mit ihm."
       ],
       "negative": [
         "Die Verbindung mit Berlin ist gut.",
         "Er steht mit ihr in Verbindung.",
-        "In der Verbindung mit Berlin gibt es Probleme."
+        "In der Verbindung mit Berlin gibt es Probleme.",
+        "Die enge Verbindung mit Berlin ist gut.",
+        "In engen Verbindung mit der Polizei arbeiten sie."
       ]
     },
     "match": [
@@ -74347,7 +74364,8 @@
             ]
           },
           {
-            "form": "Verbindung"
+            "form": "Verbindung",
+            "adjectives_before": true
           },
           {
             "form": [
@@ -74449,7 +74467,9 @@
         "Wie ist dein Name?",
         "Er nennt ihn beim Namen.",
         "Er sprach in seinem Namen.",
-        "In seinem Namen steckt ein Fehler."
+        "In seinem Namen steckt ein Fehler.",
+        "Im eigenen Namen spreche ich.",
+        "Er sprach im eigenen Namen der Firma."
       ]
     },
     "match": [
@@ -74508,7 +74528,11 @@
         "Er ist gut in Form.",
         "Sie bringt den Teig in Form.",
         "Die Form des Tisches gefällt mir.",
-        "In der Form von Gutscheinen kam nichts."
+        "In der Form von Gutscheinen kam nichts.",
+        "Bitte reichen Sie den Antrag in schriftlicher Form ein.",
+        "Das zeigt sich in mathematischer Form.",
+        "Er ist in guter Form.",
+        "Das Mittel gibt es in fester Form kleiner Kugeln."
       ]
     },
     "match": [
@@ -74568,7 +74592,8 @@
         "Der Zug kam spät.",
         "Wir saßen im Zuge nach Berlin.",
         "Im Zuge saß ein alter Mann.",
-        "Im Zug der Reform saß ein Mann."
+        "Im Zug der Reform saß ein Mann.",
+        "Im weiteren Zuge der Reform wurden Stellen gestrichen."
       ]
     },
     "match": [
@@ -74590,5 +74615,370 @@
         "anchor": 1
       }
     ]
+  },
+  {
+    "id": "expression-479",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "Gott sei Dank!",
+    "translation_ru": "(разг.) слава богу! (возглас облегчения); к счастью",
+    "translation_en": "(colloquial) thank God!, thank goodness!; luckily, fortunately",
+    "example_de": "Gott sei Dank! Der Zug hat doch noch gewartet.",
+    "example_ru": "Слава богу! Поезд всё-таки подождал.",
+    "example_en": "Thank goodness! The train waited after all.",
+    "notes_ru": [
+      "Внутри предложения — «к счастью»: Die Prüfung war, Gott sei Dank, leichter als gedacht. — Экзамен, к счастью, оказался легче, чем думали. Близко zum Glück, glücklicherweise."
+    ],
+    "notes_en": [
+      "Inside a sentence — «luckily»: Die Prüfung war, Gott sei Dank, leichter als gedacht. — Luckily, the exam was easier than expected. Close to zum Glück, glücklicherweise."
+    ],
+    "related_ids": [
+      "noun-1134",
+      "expression-470",
+      "adverb-259"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Gott",
+    "source": "Duden, Gott 1, Wendungen: «Gott sei Dank! (umgangssprachlich: Ausruf der Erleichterung)»; Duden, Gott sei Dank (своя статья, без пометы): «glücklicher-, dankenswerterweise»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": "Gott"
+          },
+          {
+            "form": "sei"
+          },
+          {
+            "form": "Dank"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 2
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Gottseidank",
+              "gottseidank"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Gott sei Dank! Der Zug hat doch noch gewartet.",
+        "Er ist, Gott sei Dank, wieder gesund.",
+        "Gott sei Dank hat es niemand gemerkt.",
+        "Gottseidank kam er rechtzeitig."
+      ],
+      "negative": [
+        "Gott sei mit dir.",
+        "Dank sei Gott.",
+        "Er sagte Gott Dank."
+      ]
+    }
+  },
+  {
+    "id": "expression-480",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "jemanden im Regen (stehen) lassen / in den Regen stellen",
+    "translation_ru": "(разг.) бросить (кого-либо) в беде, оставить (кого-либо) одного с его проблемами",
+    "translation_en": "(colloquial) to leave someone in the lurch, to leave someone out in the cold",
+    "example_de": "Als das Projekt scheiterte, ließ uns der Chef im Regen stehen.",
+    "example_ru": "Когда проект провалился, начальник бросил нас в беде.",
+    "example_en": "When the project failed, the boss left us in the lurch.",
+    "notes_ru": [
+      "Близко jemanden im Stich lassen. Не путать с буквальным: Die Kinder spielten im Regen. — Дети играли под дождём."
+    ],
+    "notes_en": [
+      "Close to jemanden im Stich lassen. Not to be confused with the literal: Die Kinder spielten im Regen. — The children played in the rain."
+    ],
+    "related_ids": [
+      "noun-213",
+      "expression-131"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Regen_Niederschlag",
+    "source": "Duden, Regen (Niederschlag) 1, Wendungen: «jemanden im Regen [stehen] lassen/in den Regen stellen (umgangssprachlich: jemanden im Stich, mit seinen Problemen alleinlassen, ihm in einer Notlage nicht helfen)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "lasse",
+              "lässt",
+              "läßt",
+              "lassen",
+              "lasst",
+              "laßt",
+              "ließ",
+              "ließest",
+              "ließt",
+              "ließen",
+              "ließe",
+              "lass",
+              "laß"
+            ]
+          },
+          {
+            "form": [
+              "im Regen stehen",
+              "im Regen"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "clause_rest": [],
+        "literal_window": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "im Regen stehen",
+              "im Regen"
+            ]
+          },
+          {
+            "form": [
+              "lasse",
+              "lässt",
+              "läßt",
+              "lassen",
+              "lasst",
+              "laßt",
+              "ließ",
+              "ließest",
+              "ließt",
+              "ließen",
+              "ließe",
+              "lass",
+              "laß",
+              "gelassen",
+              "zu lassen",
+              "stehenlassen",
+              "stehengelassen",
+              "stehenzulassen"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "clause_rest": [
+          "bin",
+          "bist",
+          "ist",
+          "sind",
+          "seid",
+          "war",
+          "warst",
+          "waren",
+          "wart",
+          "wäre",
+          "wären",
+          "sei",
+          "habe",
+          "hast",
+          "hat",
+          "haben",
+          "habt",
+          "hatte",
+          "hattest",
+          "hatten",
+          "hattet",
+          "hätte",
+          "hätten",
+          "kann",
+          "kannst",
+          "können",
+          "könnt",
+          "konnte",
+          "konnten",
+          "könnte",
+          "könnten",
+          "muss",
+          "musst",
+          "müssen",
+          "musste",
+          "mussten",
+          "müsste",
+          "soll",
+          "sollst",
+          "sollen",
+          "sollte",
+          "sollten",
+          "will",
+          "willst",
+          "wollen",
+          "wollte",
+          "wollten",
+          "darf",
+          "durfte",
+          "dürfte",
+          "mag",
+          "möchte",
+          "wird",
+          "wirst",
+          "werden",
+          "werdet",
+          "würde",
+          "würden",
+          "werde",
+          "wurde",
+          "wurden",
+          "haben",
+          "sein",
+          "werden",
+          "lassen"
+        ],
+        "literal_window": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "stelle",
+              "stellst",
+              "stellt",
+              "stellen",
+              "stellte",
+              "stelltest",
+              "stellten",
+              "stelltet",
+              "stell"
+            ]
+          },
+          {
+            "form": "in den Regen"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "clause_rest": [],
+        "literal_window": true
+      },
+      {
+        "parts": [
+          {
+            "form": "in den Regen"
+          },
+          {
+            "form": [
+              "stelle",
+              "stellst",
+              "stellt",
+              "stellen",
+              "stellte",
+              "stelltest",
+              "stellten",
+              "stelltet",
+              "stell",
+              "gestellt",
+              "zu stellen"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "clause_rest": [
+          "bin",
+          "bist",
+          "ist",
+          "sind",
+          "seid",
+          "war",
+          "warst",
+          "waren",
+          "wart",
+          "wäre",
+          "wären",
+          "sei",
+          "habe",
+          "hast",
+          "hat",
+          "haben",
+          "habt",
+          "hatte",
+          "hattest",
+          "hatten",
+          "hattet",
+          "hätte",
+          "hätten",
+          "kann",
+          "kannst",
+          "können",
+          "könnt",
+          "konnte",
+          "konnten",
+          "könnte",
+          "könnten",
+          "muss",
+          "musst",
+          "müssen",
+          "musste",
+          "mussten",
+          "müsste",
+          "soll",
+          "sollst",
+          "sollen",
+          "sollte",
+          "sollten",
+          "will",
+          "willst",
+          "wollen",
+          "wollte",
+          "wollten",
+          "darf",
+          "durfte",
+          "dürfte",
+          "mag",
+          "möchte",
+          "wird",
+          "wirst",
+          "werden",
+          "werdet",
+          "würde",
+          "würden",
+          "werde",
+          "wurde",
+          "wurden",
+          "haben",
+          "sein",
+          "werden",
+          "lassen"
+        ],
+        "literal_window": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Als das Projekt scheiterte, ließ uns der Chef im Regen stehen.",
+        "Sie hat ihn im Regen gelassen.",
+        "Er hat uns im Regen stehen lassen.",
+        "Ich weiß, dass er uns im Regen stehen ließ.",
+        "Lass mich nicht im Regen stehen!",
+        "Die Regierung stellt die Bauern in den Regen."
+      ],
+      "negative": [
+        "Lass ihn im Regen nicht allein laufen.",
+        "Er ließ uns im Regen warten.",
+        "Im Regen ließ er den Hund laufen.",
+        "Er stand im Regen.",
+        "Die Kinder spielten im Regen."
+      ]
+    }
   }
 ]

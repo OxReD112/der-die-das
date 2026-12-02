@@ -157,7 +157,7 @@
     "translation_en": "nervous; excited",
     "example_de": "Die Kinder sind wegen des Ausflugs aufgeregt.",
     "example_ru": "Дети взволнованы из-за поездки.",
-    "example_en": "The children are excited about the trip.",
+    "example_en": "The children are nervous about the trip.",
     "example_cloze": "Die Kinder sind wegen des Ausflugs {{c1::aufgeregt}}."
   },
   {
@@ -1431,7 +1431,7 @@
     "usage_note_ru": "Только перед существительным: ein besonderer Tag. Наречие besonders.",
     "usage_note_en": "Only before a noun: ein besonderer Tag. The adverb besonders.",
     "example_de": "Heute ist ein besonderer Tag.",
-    "example_ru": "Сегодня особенный день.",
+    "example_ru": "Сегодня особый день.",
     "example_en": "Today is a special day.",
     "example_cloze": "Heute ist ein {{c1::besonderer}} Tag.",
     "search_forms": [
@@ -3491,8 +3491,8 @@
     "translation_ru": "лишний; ненужный",
     "translation_en": "superfluous; unnecessary",
     "example_de": "Diese Diskussion ist überflüssig.",
-    "example_ru": "Эта дискуссия излишня.",
-    "example_en": "This discussion is unnecessary.",
+    "example_ru": "Эта дискуссия лишняя.",
+    "example_en": "This discussion is superfluous.",
     "example_cloze": "Diese Diskussion ist {{c1::überflüssig}}.",
     "reading_policy": "single"
   },
@@ -5744,8 +5744,8 @@
     "example_ru": "У входа в банк стояли два вооружённых охранника.",
     "example_en": "Two armed security guards stood at the entrance to the bank.",
     "example_cloze": "Vor dem Eingang der Bank standen zwei {{c1::bewaffnete}} Wachleute.",
-    "usage_note_ru": "В значении «снабжённый (чем-либо)» — шутливое: mit einer Kamera bewaffnet — вооружённый фотоаппаратом.",
-    "usage_note_en": "In the meaning 'equipped (with something)' — humorous: mit einer Kamera bewaffnet — armed with a camera."
+    "usage_note_ru": "Шутливо — о вещах в руках: mit einer Kamera bewaffnet — вооружённый фотоаппаратом.",
+    "usage_note_en": "Humorous about things in one's hands: mit einer Kamera bewaffnet — armed with a camera."
   },
   {
     "id": "adjective-569",

@@ -18847,8 +18847,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     function windowByForm(word, context, result) {
       const list = result?.candidates || [];
       if (!result || result.status !== 'ambiguous' || list.length < 2 || !Number.isInteger(context?.tokenOffset)) return result;
-      // the window of an expression and the word's own reading by its pair / form stays a window (auf Deutsch)
-      if (['expression-or-verb-pair','expression-or-verb'].includes(result.evidence)) return result;
+      // the window of an expression and the word's own reading by its pair / form / literal twin stays a window (auf Deutsch, im Regen)
+      if (['expression-or-verb-pair','expression-or-verb','expression-or-literal'].includes(result.evidence)) return result;
       const sentence = String(context.sentence || ''), tokens = sharedTokens(sentence,'windowByForm');
       const i = clickedTokenIndex(tokens,context.tokenOffset,word);
       if (i < 0) return result;
@@ -23768,6 +23768,28 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               if (!reflexiveAgreesWithSubject(shared.facts,shared.subjectFacts,i)) continue;
             }
             out.push(words.map((_,k) => i+k));
+            // `adjectives_before: true` (advisor 2.12; im krassen Gegensatz zu, im direkten Anschluss an, in enger Verbindung mit): a
+            // declined adjective — an uninflected adverb or adjective before it too (im völlig krassen Gegensatz) — between the previous part and this one; its
+            // ending the dative singular of the noun's gender by the shared table: weak after im, strong after a bare in
+            // (expectedEnding). The occurrence then starts with the adjectives, so the parts stay adjacent.
+            const before = m?.parts?.[m.parts.indexOf(part) - 1];
+            if (part.adjectives_before && before) {
+              const span = [];
+              let k = i - 1;
+              while (k >= 0 && clause[k] === clause[i] && span.length < 3 && /^\p{Ll}/u.test(tokens[k][0]) && !partList(before,"form").map(norm).includes(keys[k])) { span.unshift(k); k--; }
+              const gender = ARTICLE_GENDER[(forms.get(keys[i]) || []).find(e => e.type === "Nomen" && e.article)?.article];
+              if (span.length && k >= 0 && clause[k] === clause[i] && partList(before,"form").map(norm).includes(keys[k]) && gender) {
+                const ending = expectedEnding(keys[k] === "im" ? "weak" : "strong", {case:"dative", gender, number:"singular"});
+                let adjectives = 0, fits = true;
+                for (const at of span) {
+                  const own = await modifierEndings(tokens[at], 'constructionAt');
+                  if (own?.endings?.has(ending)) adjectives++;
+                  else if (!adjectives && own?.invariant && own.base) continue;
+                  else { fits = false; break; }
+                }
+                if (fits && adjectives) out.push([...span, ...words.map((_,n) => i+n)]);
+              }
+            }
           }
         }
         // (of the part's alternatives found at one place the longest is the part — als ob, not als
@@ -24813,6 +24835,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         delete candidate.expressionExtraSpans;
       }
       const rest = (resolution.candidates || []).filter(c => c.dictionaryId !== found.entry.id);
+      // `literal_window` of the expression's match (advisor 2.12, 283): the literal twin has the same form and only the sense tells them
+      // apart (Er ließ uns im Regen stehen / Er ließ das Fahrrad im Regen stehen) — every occurrence is the window of the word's own
+      // reading and the expression
+      if (found.entry.type === "Ausdruck" && rest.length && [].concat(found.entry.match || []).some(v => v?.literal_window))
+        return {...resolution, preferred:rest[0], selected:null, status:"ambiguous", evidence:"expression-or-literal", candidates:[rest[0], candidate]};
       // an expression whose preposition a verb of the part claims as its pair — Er freut sich auf Englisch —: the window
       // of the word's own reading and the expression, the word's reading first (as split_choice); Er schreibt auf Englisch — no such pair,
       // the expression

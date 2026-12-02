@@ -2422,8 +2422,8 @@
     "translation_ru": "никакой; ни один",
     "translation_en": "no; none; not any",
     "example_de": "Hast du einen Stift? – Nein, ich habe keinen.",
-    "example_ru": "У тебя есть ручка? — Нет, у меня нет.",
-    "example_en": "Do you have a pen? – No, I don't have one.",
+    "example_ru": "У тебя есть ручка? — Нет, у меня ни одной нет.",
+    "example_en": "Do you have a pen? – No, I have none.",
     "forms": [
       {
         "label": "Vor einem Nomen",

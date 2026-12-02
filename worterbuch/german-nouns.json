@@ -3038,7 +3038,7 @@
     "translation_en": "pupil; student",
     "example_de": "In der Klasse sind 25 Schüler.",
     "example_cloze": "In der Klasse sind 25 {{c1::Schüler}}.",
-    "example_ru": "В классе 25 учеников.",
+    "example_ru": "В классе 25 школьников.",
     "example_en": "There are 25 pupils in the class."
   },
   {
@@ -4422,8 +4422,8 @@
     "translation_en": "trip; outing",
     "example_de": "Am Sonntag machen wir einen Ausflug an den See.",
     "example_cloze": "Am Sonntag machen wir einen {{c1::Ausflug}} an den See.",
-    "example_ru": "В воскресенье мы едем на прогулку к озеру.",
-    "example_en": "On Sunday we are going on an outing to the lake."
+    "example_ru": "В воскресенье у нас поездка на озеро.",
+    "example_en": "On Sunday we are going on a trip to the lake."
   },
   {
     "id": "noun-328",
@@ -10668,7 +10668,7 @@
     "example_cloze": "Welche {{c1::Art}} von Musik hörst du gern?",
     "example_ru": "Какую музыку ты любишь слушать?",
     "example_en": "What kind of music do you like?",
-    "plural_note_ru": "В значении «манера (поведения)» (Das ist nicht seine Art) употребляется без множественного числа.",
+    "plural_note_ru": "Когда речь о манере поведения (Das ist nicht seine Art), слово употребляется без множественного числа.",
     "plural_note_en": "In the sense of manner, way of behaving (Das ist nicht seine Art), it is used without a plural."
   },
   {
@@ -11272,8 +11272,8 @@
     "example_cloze": "Lesen ist meine liebste {{c1::Beschäftigung}} am Wochenende.",
     "example_ru": "Чтение — моё любимое занятие по выходным.",
     "example_en": "Reading is my favourite activity at the weekend.",
-    "plural_note_ru": "В значении «занятость (работников)» употребляется без множественного числа.",
-    "plural_note_en": "In the sense of employment (of workers), it is used without a plural.",
+    "plural_note_ru": "В значении «занятость» употребляется без множественного числа.",
+    "plural_note_en": "In the sense of employment, it is used without a plural.",
     "complements": [
       {
         "pattern": "mit + Dativ",
@@ -11281,7 +11281,7 @@
         "source_kind": "duden",
         "meaning_ru": "изучение, рассмотрение (чего-либо)",
         "meaning_en": "engagement (with something)",
-        "note_ru": "занятие чем-либо: die Beschäftigung mit Kunst",
+        "note_ru": "изучение чего-либо, занятие чем-либо (наукой, искусством): die Beschäftigung mit Kunst",
         "note_en": "engagement with something: die Beschäftigung mit Kunst"
       }
     ]
@@ -13032,7 +13032,7 @@
     "example_cloze": "Vor der Prüfung steht sie unter großem {{c1::Druck}}.",
     "example_ru": "Перед экзаменом она находится под сильным давлением.",
     "example_en": "She is under a lot of pressure before the exam.",
-    "plural_note_ru": "В значениях «нажатие» и «давление (на кого-либо)» — без множественного числа; Drücke (реже Drucke) — в физике. Der Druck «печать» — другое слово (Plural Drucke).",
+    "plural_note_ru": "В значениях «нажатие» и «давление» (на кого-либо) — без множественного числа; Drücke (реже Drucke) — в физике. Der Druck «печать» — другое слово (Plural Drucke).",
     "plural_note_en": "In the senses press and pressure (on someone), it has no plural; Drücke (less often Drucke) is used in physics. Der Druck ‘print’ is a different word (plural Drucke).",
     "complements": [
       {
@@ -22901,7 +22901,7 @@
     "example_cloze": "Das {{c1::Verhältnis}} von Wasser zu Reis beträgt zwei zu eins.",
     "example_ru": "Соотношение воды и риса составляет два к одному.",
     "example_en": "The ratio of water to rice is two to one.",
-    "plural_note_ru": "В значении «условия, обстоятельства» употребляется только во множественном числе: Verhältnisse.",
+    "plural_note_ru": "В значении «условия» употребляется только во множественном числе: Verhältnisse.",
     "plural_note_en": "In the sense of conditions or circumstances, only the plural Verhältnisse is used.",
     "complements": [
       {
@@ -51697,8 +51697,6 @@
     "example_cloze": "Das {{c1::Nachlassen}} der Nachfrage trifft vor allem kleine Betriebe.",
     "example_ru": "Спад спроса бьёт прежде всего по небольшим предприятиям.",
     "example_en": "The slowdown in demand hits small businesses above all.",
-    "usage_note_ru": "Экономика.",
-    "usage_note_en": "Economics.",
     "derived_from": {
       "type": "Verb",
       "word": "nachlassen"
@@ -59031,7 +59029,7 @@
     "example_cloze": "Im Märchen lebt im dunklen Wald eine seltsame {{c1::Kreatur}} mit drei Augen.",
     "example_ru": "В сказке в тёмном лесу живёт странное существо с тремя глазами.",
     "example_en": "In the fairy tale a strange creature with three eyes lives in the dark forest.",
-    "usage_note_ru": "В значении «существо, создание» — книжное; в значении «ставленник» — неодобрительное.",
+    "usage_note_ru": "В значении «существо, создание, тварь» — книжное; в значении «ставленник, (безвольное) орудие (кого-л.)» — неодобрительное.",
     "usage_note_en": "Formal in the sense 'creature'; derogatory in the sense 'puppet'."
   },
   {
@@ -63367,8 +63365,8 @@
     "example_cloze": "Das grüne Fell dient dem Faultier als {{c1::Tarnung}} im Regenwald.",
     "example_ru": "Зелёный мех служит ленивцу маскировкой в тропическом лесу.",
     "example_en": "The green fur serves the sloth as camouflage in the rainforest.",
-    "plural_note_ru": "В значении «маскировка» (как действие) без мн. ч.",
-    "plural_note_en": "No plural in the sense 'camouflage' (as an action)."
+    "plural_note_ru": "О действии — без множественного числа.",
+    "plural_note_en": "No plural when it means the action."
   },
   {
     "id": "noun-4697",
