@@ -7404,7 +7404,7 @@ function apostropheText(text) {
     function attributiveParticipleReading(tokens, between) {
       if (between.some(i => PARTICIPLE_DEGREE.has(wordAt(tokens,i)))) return "adjective";
       // An adjective: an own adjective card, or an unknown word with an adjective suffix (humanistisch, vielseitig, sprachlich).
-      const adjectiveForm = x => ADJECTIVE_ENDINGS_WITH_BARE.some(e => x.endsWith(e) && (forms.get(x.slice(0,x.length-e.length)) || []).some(r => r.type === "Adjektiv" && norm(r.word) === x.slice(0,x.length-e.length))) ||
+      const adjectiveForm = x => ownAdjectiveStemForm(x) ||
         !(forms.get(x) || []).length && /(?:isch|ig|lich|bar|sam|los|haft|voll|reich)$/u.test(x);
       // Is the word at i a dependent of the participle (a preposition, von, damit / dadurch, neu / frisch, a non-adjective adverb)?
       const dependent = i => prepositions.has(wordAt(tokens,i)) || basePreposition(wordAt(tokens,i)) === "von" || ["damit","dadurch"].includes(wordAt(tokens,i)) || ["neu","frisch"].includes(wordAt(tokens,i)) ||
@@ -7637,6 +7637,9 @@ function apostropheText(text) {
           let p = -1; for (let i = h; i <= a; i++) if (REFLEXIVE_WORDS.has(norm(tokens[i][0]))) p = i;
           if (p < 0) return false;
           const verbBefore = tokens.slice(h,p).some((t,n) => { const rows = rowsOf(h+n);
+            // (a conjunction of the shared table opening the part is no verb — weil, also the imperative of weilen; während, also währen:
+            // Weil er sich bei dem Chef, …, bedankt hatte)
+            if (n === 0 && subordinatorKind(norm(t[0])) !== null) return false;
             return rows.some(r => ["finite","imperative"].includes(r.kind)) && !rows.some(r => r.kind === "finite" && AUXILIARY.has(norm(r.base || ""))) ||
               rows.some(r => ["participle","infinitive"].includes(r.kind)) && /^\p{Ll}/u.test(t[0]); });
           return !verbBefore && !tokens.slice(p+1,a+1).some((t,n) => lowFinite(p+1+n) || chainVerb(p+1+n));
@@ -10848,7 +10851,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // with sowohl before it — sowohl … als auch; else they are adverbs: Abends hing der Vater noch / auch die Taschen über die Schulter)
     const JOIN_NEEDS_BEFORE = new Map([["noch", /^(?:weder|nicht|nie|kein|keine|keinen|keinem|keiner|keines)$/u], ["auch", /^sowohl$/u]]);
     // Is x a form of an adjective of our cards — its bare form or the bare form with an ending (voll, voller, reife)?
-    const ownAdjectiveForm = x => ADJECTIVE_ENDINGS_WITH_BARE.some(e => x.endsWith(e) && (forms.get(x.slice(0, x.length-e.length)) || []).some(r => r.type === "Adjektiv" && norm(r.word) === x.slice(0, x.length-e.length)));
+    const ownAdjectiveStemForm = x => ADJECTIVE_ENDINGS_WITH_BARE.some(e => x.endsWith(e) && (forms.get(x.slice(0, x.length-e.length)) || []).some(r => r.type === "Adjektiv" && norm(r.word) === x.slice(0, x.length-e.length)));
+    // … or a declined form of its comparative (the card's comparative field: bessere, höhere; advisor 2.12)?
+    const ownAdjectiveForm = x => ownAdjectiveStemForm(x) || (modifiers.get(x) || []).some(r => r.kind === "comparative");
     const PLURAL_NOM_ACC = [{case:"nominative",number:"plural"},{case:"accusative",number:"plural"}];
     // The group at token i of the part (to its last token `end`): {last, cases} — the cases its form allows (a determiner agreeing
     // with the noun's gender and number; a quantity word or no determiner: Nom / Akk plural), `uncounted` for a group of time, measure
@@ -10870,7 +10875,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (!features?.length) return null;
       // (the adjectives before the noun; paar after a determiner as one: die paar Taschen)
       let k = i + (einPaar ? 2 : bare ? 0 : 1), measure = false;
-      while (k <= end && /^\p{Ll}/u.test(tokens[k][0]) && !finiteVerbToken(tokens[k]) && (tokens[k][0] === "paar" || /(?:e|en|er|es|em)$/u.test(norm(tokens[k][0])))) { if (/^(?:ganz|halb)/u.test(norm(tokens[k][0]))) measure = true; k++; }
+      // (a form that is also a finite verb is an adjective here when it is one of our adjectives before a bare plural: bessere Bilder)
+      while (k <= end && /^\p{Ll}/u.test(tokens[k][0]) && (!finiteVerbToken(tokens[k]) || bare && ownAdjectiveForm(norm(tokens[k][0]))) && (tokens[k][0] === "paar" || /(?:e|en|er|es|em)$/u.test(norm(tokens[k][0])))) { if (/^(?:ganz|halb)/u.test(norm(tokens[k][0]))) measure = true; k++; }
       if (k > end || !/^\p{Lu}/u.test(tokens[k][0])) return null;
       // (advisor 2.12) Without a determiner the adjectives decline strong — in a Nom / Akk plural with the ending of the shared table
       // (strongEndings: reife Früchte; not reifer / voller Früchte, a Genitiv); and no group starts right after a form of an adjective of our
@@ -10892,7 +10898,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     const externalNounReadings = new Map();
     function nounNumberGender(n) {
       const ours = (forms.get(n) || []).filter(e => e.type === "Nomen").map(e => ({word:e.word, article:e.article, plural:[e.plural]}));
-      return (ours.length ? ours : externalNounReadings.get(n) || []).map(e => (e.plural || []).some(x => norm(String(x || "")) === n) && norm(String(e.word || "")) !== n
+      // (advisor 2.12: the Dativ plural — the plural with -n when it ends in neither -n nor -s: den Leuten, den Kindern; not Frauen, Autos —
+      // is a plural too)
+      const pluralForms = x => { const p = norm(String(x || "")); return /[ns]$/u.test(p) ? [p] : [p, p + "n"]; };
+      return (ours.length ? ours : externalNounReadings.get(n) || []).map(e => (e.plural || []).some(x => pluralForms(x).includes(n)) && norm(String(e.word || "")) !== n
         ? {number:"plural"} : {number:"singular", gender:ARTICLE_GENDER[norm(String(e.article || "")).split(/\s/u)[0]] || null});
     }
     // The external records of the capitalised words of tokens[start..end] that our cards do not know, once per word.
@@ -10913,8 +10922,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (norm(tokens[start][0]) === "es" && start < end && verbRowsAt(tokens,start+1).some(r => r.kind === "finite")) return false;
       // (another finite verb of the part — not a modal or an auxiliary of the tapped verb — opens a clause of its own: Diese Rinder
       // nehmen es … Wo Waschbären jagen)
-      // (a word opening a group — a quantity word or a determiner with its noun — is none: einige Taschen, not einigen)
-      const opensGroup = j => (QUANTITY_DETERMINER.test(norm(tokens[j][0])) || DETERMINER_WORD.test(norm(tokens[j][0]))) && (nominativeAccusativeGroupAt(tokens, j, end)?.last ?? j) > j;
+      // (a word opening a group — a quantity word, a determiner or an adjective with its noun — is none: einige Taschen, not einigen;
+      // bessere Bilder, not bessern)
+      const opensGroup = j => (nominativeAccusativeGroupAt(tokens, j, end)?.last ?? j) > j;
       const ownFinite = j => j !== at && finiteVerbToken(tokens[j]) && !opensGroup(j) && !verbRowsAt(tokens,j).some(r => r.kind === "finite" && [...MODAL_VERBS,"haben","sein","werden"].includes(norm(r.base || "")));
       for (let j = start; j <= end; j++) if (ownFinite(j)) return false;
       const counted = countedGroups(sentence, tokens, start, end, at, oblique);
@@ -13796,7 +13806,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           const verbs=[...extended,...(rank.candidates||[])].filter(c=>canonicalPos(c.pos)==='Verb'&&norm(c.lemma).replace(/^sich\s+/u,'')===lemma);
           // Is the lowercase word at i a form of an own adjective (with or without an ending)?
           const plainAdjective=i=>{if(i<0||!/^\p{Ll}/u.test(tokens[i]?.[0]??''))return false;const x=wordAt(tokens,i);
-            return ADJECTIVE_ENDINGS_WITH_BARE.some(e=>x.endsWith(e)&&(forms.get(x.slice(0,x.length-e.length))||[]).some(r=>r.type==='Adjektiv'&&norm(r.word)===x.slice(0,x.length-e.length)));};
+            return ownAdjectiveStemForm(x);};
           const DEGREE=ATTRIBUTE_DEGREE_WORDS;
           const joined=index>1&&wordAt(tokens,(index-1))==='und'&&plainAdjective(index-2)||index>0&&/^\s*,\s*$/u.test(tokenGap(sentence,tokens,index-1,index))&&plainAdjective(index-1);
           const DET=DETERMINER_WORD;
@@ -17432,8 +17442,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const DEGREE = ATTRIBUTE_DEGREE_WORDS;
         if (DEGREE.has(wordAt(tokens,(index-1))) || form === base && adjectiveSign(sentence,tokens,index,f.start,f.end)) return adjective();
         // Is the lowercase word at i a form of an own adjective?
-        const adjectiveAt = i => i >= 0 && /^\p{Ll}/u.test(tokens[i]?.[0] ?? "") && ADJECTIVE_ENDINGS_WITH_BARE.some(e => wordAt(tokens,i).endsWith(e) &&
-          (forms.get(wordAt(tokens,i).slice(0,wordAt(tokens,i).length-e.length)) || []).some(r => r.type === "Adjektiv" && norm(r.word) === wordAt(tokens,i).slice(0,wordAt(tokens,i).length-e.length)));
+        const adjectiveAt = i => i >= 0 && /^\p{Ll}/u.test(tokens[i]?.[0] ?? "") && ownAdjectiveStemForm(wordAt(tokens,i));
         if (index > 1 && wordAt(tokens,(index-1)) === "und" && adjectiveAt(index-2) || index > 0 && /^\s*,\s*$/u.test(tokenGap(sentence,tokens,index-1,index)) && adjectiveAt(index-1) ||
             index+2 < tokens.length && wordAt(tokens,(index+1)) === "und" && adjectiveAt(index+2)) return adjective();
         if (beforeNoun) {
