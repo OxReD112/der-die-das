@@ -3734,12 +3734,18 @@ function apostropheText(text) {
       // a finished subordinate clause between two commas does not cut the reflexive pronoun from its verb — the same insertedClauseSpans as the
       // chains (die sich, wenn man an einem ruhigen Sonntag nachdenkt, in der Erinnerung ungeordnet aufhäufen). The inserted clause stays a
       // clause of its own, listed before the joined part, which skips it as an insertion
-      for(const [a,b] of insertedClauseSpans(sentence,tokens,'reflexive',analyses)){
+      const pauses=[];
+      for(const [a,b] of insertedClauseSpans(sentence,tokens,'reflexive',analyses,pauses)){
         const pi=clauses.findIndex(c=>c.end===a),ai=clauses.findIndex(c=>c.start===a+1&&c.end===b),ni=clauses.findIndex(c=>c.start===b+1);
         if(pi<0||ai!==pi+1||ni!==pi+2)continue;
         const prior=clauses[pi],aside=clauses[ai],next=clauses[ni];
         const joined={start:prior.start,end:next.end,relation:prior.relation,insertions:[...(prior.insertions||[]),{start:aside.start,end:aside.end},...(next.insertions||[])]};
         clauses.splice(pi,3,aside,joined);
+      }
+      // (a pause — an ellipsis before a lowercase word where sich waits for its verb: the two parts join with no insertion between)
+      for(const a of pauses){
+        const pi=clauses.findIndex(c=>c.end===a),ni=clauses.findIndex(c=>c.start===a+1);
+        if(pi>=0&&ni===pi+1)clauses.splice(pi,2,{start:clauses[pi].start,end:clauses[ni].end,relation:clauses[pi].relation,insertions:[...(clauses[pi].insertions||[]),...(clauses[ni].insertions||[])]});
       }
       // a noun enumeration before the particle does not cut the part either — setzen sich aus einem Männchen, mehreren Weibchen sowie den
       // Jungtieren zusammen: the same spans as separableScope (nounEnumerationSpans)
@@ -7540,6 +7546,20 @@ function apostropheText(text) {
     // parenthesisSpans: a bracket opening after token a and closing after token b, at most 12 tokens, no other bracket inside (commas,
     // colons, points and quotes inside belong to it — Architekten KMSP (Kaplan, Matzke, Schöler + Partner)). Gives a → b. One detector for
     // the chains and the reflexive search.
+    // The short insertions between two dashes (– —) of the sentence: [[a, b]] — a dash right after token a and right after token b, at most
+    // 10 words between and no other mark of `stop` there (hat – wie immer – gelogen). One reading for the chains and the reflexive search.
+    function dashPairs(sentence, tokens, stop) {
+      const out = [], pureDash = a => /^\s*[–—]\s*$/u.test(clauseGapAfter(sentence,tokens,a));
+      for (let a = 0; a+2 < tokens.length; a++) {
+        if (!pureDash(a)) continue;
+        for (let b = a+1; b+1 < tokens.length && b-a <= 10; b++) {
+          const g = clauseGapAfter(sentence,tokens,b);
+          if (/[–—]/u.test(g)) { if (pureDash(b)) out.push([a,b]); break; }
+          if (stop.test(g)) break;
+        }
+      }
+      return out;
+    }
     function parenthesisSpans(sentence, tokens) {
       const out = new Map();
       // The part-closing text after token a (numbers blanked).
@@ -7575,7 +7595,8 @@ function apostropheText(text) {
     }
     // The finished subordinate clauses between two commas that a chain (head "chain") or the reflexive search (head "reflexive") skips (see
     // above): [[a, b]].
-    function insertedClauseSpans(sentence, tokens, head = "chain", analyses = null) {
+    // (pauses: for the reflexive search, an array that receives the tokens after which an ellipsis is a pause of the part)
+    function insertedClauseSpans(sentence, tokens, head = "chain", analyses = null, pauses = null) {
       const out = [], REFLEXIVE_WORDS = new Set(ACCUSATIVE_REFLEXIVE_PRONOUNS);
         const AUXILIARY = new Set(AUXILIARY_AND_MODAL_VERBS);
         // (the reflexive search passes the sentence's own analyses — external verbs too: aufhäufen)
@@ -7605,6 +7626,50 @@ function apostropheText(text) {
           if (v < 0 || zuInfinitiveAt(v,b)) return false;
           return !tokens.slice(v+1,e+1).some(t => !/^(?:werden|sein|haben|worden|gewesen|geworden|gehabt|können|müssen|dürfen|sollen|wollen|mögen|lassen)$/u.test(norm(t[0])));
         };
+        // (2) of the reflexive search: a reflexive pronoun in the part up to token a waits for its verb — no verb after it up to a, and no verb
+        // of its own before it in the part but a finite auxiliary / modal: Er hat sich, als er kam, gesetzt; not Es trug sich zu, daß …; die
+        // freute sich, als …; Mach dich auf, bevor …; setzten sich – Hagrid … – und — the verb is already there
+        const reflexiveWaitsAt = a => {
+          let h = a; while (h > 0 && !partStopsAfter(sentence,tokens,h-1)) h--;
+          let p = -1; for (let i = h; i <= a; i++) if (REFLEXIVE_WORDS.has(norm(tokens[i][0]))) p = i;
+          if (p < 0) return false;
+          const verbBefore = tokens.slice(h,p).some((t,n) => { const rows = rowsOf(h+n);
+            return rows.some(r => ["finite","imperative"].includes(r.kind)) && !rows.some(r => r.kind === "finite" && AUXILIARY.has(norm(r.base || ""))) ||
+              rows.some(r => ["participle","infinitive"].includes(r.kind)) && /^\p{Ll}/u.test(t[0]); });
+          return !verbBefore && !tokens.slice(p+1,a+1).some((t,n) => lowFinite(p+1+n) || chainVerb(p+1+n));
+        };
+        // (3) of the reflexive search: the last word of the part after the comma behind token b is its verb, finite too — a subordinate
+        // clause, verb last: die sich, wenn man … nachdenkt, in der Erinnerung ungeordnet aufhäufen; no finite form before it on the way (a
+        // participle used as an adjective is no verb of a clause), no zu-infinitive, no clause of its own opening there
+        const reflexiveClosesAfter = b => {
+          const e = partEndAfter(b);
+          if (insertedClauseOpenerAt(sentence,tokens,b+1)) return false;
+          const v = lowFinite(e) || chainVerb(e) ? e : -1;
+          return v >= 0 && !tokens.slice(b+1,v).some((t,n) => lowFinite(b+1+n) && !chainVerb(b+1+n)) && !zuInfinitiveAt(v,b);
+        };
+        // (advisor 1.12) an apposition between two commas — «, a noun group (and a prepositional group after it),» with no verb, in the case of
+        // the noun group right before the first comma (seinen Freund, den Arzt,; bei ihrem Chef, einem netten Mann,), or after a name without
+        // a determiner when its own case is seen (Mr Filch, der Hausmeister,): the second comma's token, or -1. Not a list (Anna, Maria und
+        // Paul; Bücher, Hefte, Stifte: no determiner), not a group with a case of its own (das Haus, des Vaters Stolz,)
+        // (an apposition has at most APPOSITION_WORDS words; the group before it starts at most GROUP_BEFORE_WORDS words before the comma)
+        const APPOSITION_WORDS = 8, GROUP_BEFORE_WORDS = 6;
+        const appositionAfter = a => {
+          if (!commaOnlyAfter(sentence,tokens,a) || !DETERMINER_WORD.test(norm(tokens[a+1][0]))) return -1;
+          const group = nominativeAccusativeGroupAt(tokens, a+1, Math.min(tokens.length-1, a+APPOSITION_WORDS));
+          if (!group?.cases.size) return -1;
+          let b = group.last; while (b+1 < tokens.length && b-a <= APPOSITION_WORDS && !commaOnlyAfter(sentence,tokens,b) && !partStopsAfter(sentence,tokens,b)) b++;
+          if (!commaOnlyAfter(sentence,tokens,b) || b+1 >= tokens.length || indexRange(a+1, b).some(i => lowFinite(i) || chainVerb(i))) return -1;
+          if (b > group.last && !prepositions.has(norm(tokens[group.last+1][0]))) return -1;
+          // (one noun group: it ends in a noun right before the second comma — not the start of a relative clause, eine Fläche, die Menschen mit
+          // einer …, locker aufgeschichteten Steinmauer umgeben haben; advisor 2.12)
+          if (!/^\p{Lu}/u.test(tokens[b][0])) return -1;
+          const before = indexRange(Math.max(0, a-GROUP_BEFORE_WORDS), a).map(j => DETERMINER_WORD.test(norm(tokens[j][0])) ? nominativeAccusativeGroupAt(tokens, j, a) : null).find(g => g?.last === a);
+          if (before) return [...group.cases].some(c => before.cases.has(c)) ? b : -1;
+          // (a name: capital words without a determiner right before the comma, not after a preposition — in Russland, die Weißgardisten: in
+          // takes Dativ and Akkusativ, the apposition's case decides nothing; advisor 2.12)
+          let n = a; while (n > 0 && /^\p{Lu}/u.test(tokens[n-1][0]) && !commaOnlyAfter(sentence,tokens,n-1)) n--;
+          return /^\p{Lu}/u.test(tokens[a][0]) && !(n > 0 && (DETERMINER_WORD.test(norm(tokens[n-1][0])) || prepositions.has(norm(tokens[n-1][0])))) ? b : -1;
+        };
         // «, wie (bereits …) participle,» inside a part: an insertion for the chains and the reflexive search alike — not after so / ebenso /
         // genauso of the same part (the comparison so … wie)
         for (let a = 0; a+2 < tokens.length; a++) {
@@ -7622,33 +7687,20 @@ function apostropheText(text) {
             a+2 < tokens.length && subordinatorKind(norm(tokens[a+2][0])) !== null;
           // (a d- / welch- word before a capital noun is an article — ihre Aufgabe, die Zerstörung … zu überwachen, abgeschlossen)
           const article = /^(?:der|die|das|dem|den|welcher|welche|welches|welchem|welchen)$/u.test(norm(tokens[a+1][0])) && /^\s+$/u.test(clauseGapAfter(sentence,tokens,a+1)) && /^\p{Lu}/u.test(tokens[a+2]?.[0] ?? "");
-          if (!commaOnlyAfter(sentence,tokens,a) || !opener || article) continue;
-          const b = finishedClauseAfter(sentence,tokens,a,rowsOf);
+          if (!commaOnlyAfter(sentence,tokens,a)) continue;
+          // (a d-word opens a relative clause or an apposition: dem netten Mann — the apposition when no clause is finished there)
+          let b = opener && !article ? finishedClauseAfter(sentence,tokens,a,rowsOf) : -1;
+          if (b < 0) b = appositionAfter(a);
           if (b < 0) continue;
           // (2) a finite auxiliary / modal before the first comma in the same part, with no participle / infinitive after it yet
           let h = a; while (h > 0 && !partStopsAfter(sentence,tokens,h-1)) h--;
           let aux = -1;
-          if (head === "reflexive") { for (let i = h; i <= a; i++) if (REFLEXIVE_WORDS.has(norm(tokens[i][0]))) aux = i;
-            // (the reflexive search: the pronoun waits for its verb — no verb after it before the first comma, and no verb of its own before it in
-            // the part but a finite auxiliary / modal: Er hat sich, als er kam, gesetzt; not Es trug sich zu, daß …; die freute sich, als …; Mach
-            // dich auf, bevor … — the verb is already there)
-            const verbBefore = tokens.slice(h,aux).some((t,n) => { const rows = rowsOf(h+n);
-              return rows.some(r => ["finite","imperative"].includes(r.kind)) && !rows.some(r => r.kind === "finite" && AUXILIARY.has(norm(r.base || ""))) ||
-                rows.some(r => ["participle","infinitive"].includes(r.kind)) && /^\p{Ll}/u.test(t[0]); });
-            if (aux < 0 || verbBefore || tokens.slice(aux+1,a+1).some((t,n) => lowFinite(aux+1+n) || chainVerb(aux+1+n))) continue; }
+          if (head === "reflexive") { if (!reflexiveWaitsAt(a)) continue; }
           else { for (let i = h; i <= a; i++) if (rowsOf(i).some(r => r.kind === "finite" && AUXILIARY.has(norm(r.base || ""))) && /^\p{Ll}/u.test(tokens[i][0]) || i === h && rowsOf(i).some(r => r.kind === "finite" && AUXILIARY.has(norm(r.base || "")))) aux = i;
             // (no verb of the chain after it yet, an auxiliary infinitive included — Musst also ganz schön bescheuert sein, wenn …)
             if (aux < 0 || tokens.slice(aux+1,a+1).some((t,n) => chainVerb(aux+1+n))) continue; }
-          // (3) after the second comma: the part closes in its verb (chainClosesAfter; the reflexive search below)
-          if (head === "reflexive") {
-            const e = partEndAfter(b);
-            if (insertedClauseOpenerAt(sentence,tokens,b+1)) continue;
-            // (the last word of the part is its verb, finite too — a subordinate clause, verb last: die sich, wenn man … nachdenkt, in der
-            // Erinnerung ungeordnet aufhäufen; no finite form before it on the way: a participle used as an adjective is no verb of a clause)
-            const v = lowFinite(e) || chainVerb(e) ? e : -1;
-            if (v < 0 || tokens.slice(b+1,v).some((t,n) => lowFinite(b+1+n) && !chainVerb(b+1+n))) continue;
-            if (zuInfinitiveAt(v,b)) continue;
-          } else if (!chainClosesAfter(b)) continue;
+          // (3) after the second comma: the part closes in its verb (chainClosesAfter; reflexiveClosesAfter)
+          if (!(head === "reflexive" ? reflexiveClosesAfter(b) : chainClosesAfter(b))) continue;
           out.push([a,b]);
         }
       // (advisor 30.11) a short insertion between two commas right after the finite auxiliary / modal, or after it and its subject pronoun
@@ -7657,27 +7709,42 @@ function apostropheText(text) {
       // main clause, at most 5 words, one finite verb not last and no participle / infinitive — so scheint es, glaube ich, sag mir. Only
       // there: a comma after anything else may be a list or an apposition (Sie war jung, schön, verwöhnt; Er hat Bücher, Hefte, Stifte
       // gekauft). Quotation marks may stand at the commas („Ich habe“, sagte er, „geschlafen.“). After the second comma as above (3).
-      if (head === "chain") {
+      // (advisor 1.12) Also right after the auxiliary and sich (and the subject pronoun between): Er hat sich, wie immer, verspätet. For the
+      // chains and the reflexive search alike — the reflexive search only after sich.
+      if (head === "chain" || head === "reflexive") {
         // (a comma, a quotation mark beside it too, after token i)
         const commaAt = i => i+1 < tokens.length && COMMA_WITH_QUOTES_GAP.test(clauseGapAfter(sentence,tokens,i));
         // (a finite auxiliary / modal at token i — lowercase, or opening the sentence when its subject pronoun follows: Hast du, …; a capital
         // word right before the comma may be another word — Wart, the imperative of warten, not ihr wart)
         const auxAt = (i, capital) => i >= 0 && (/^\p{Ll}/u.test(tokens[i][0]) || capital && i === 0) && rowsOf(i).some(r => r.kind === "finite" && AUXILIARY.has(norm(r.base || "")));
+        const subjectPronoun = i => i >= 0 && /^(?:ich|du|er|sie|es|wir|ihr|man)$/u.test(norm(tokens[i][0]));
         for (let a = 0; a+2 < tokens.length; a++) {
           if (!commaAt(a) || out.some(([x]) => x === a)) continue;
-          const head = auxAt(a,false) ? a : auxAt(a-1,true) && /^(?:ich|du|er|sie|es|wir|ihr|man)$/u.test(norm(tokens[a][0])) ? a-1 : -1;
-          if (head < 0) continue;
+          // (the reflexive pronoun right before the comma, the auxiliary — and the subject pronoun — right before it)
+          const reflexive = REFLEXIVE_WORDS.has(norm(tokens[a][0])), r = reflexive ? a-1 : a;
+          const aux = auxAt(r,false) ? r : auxAt(r-1,true) && subjectPronoun(r) ? r-1 : -1;
+          if (aux < 0 || head === "reflexive" && !reflexive) continue;
           // (an auxiliary closing a verb-last part has its verb already before it — wenn sie versucht hatten, …: no chain to go on)
-          let h = head; while (h > 0 && !commaAt(h-1) && !partStopsAfter(sentence,tokens,h-1)) h--;
-          if (tokens.slice(h,head).some((t,n) => chainVerb(h+n))) continue;
+          let h = aux; while (h > 0 && !commaAt(h-1) && !partStopsAfter(sentence,tokens,h-1)) h--;
+          if (tokens.slice(h,aux).some((t,n) => chainVerb(h+n))) continue;
           let b = a+1; while (b+1 < tokens.length && b-a <= 8 && !commaAt(b) && !partStopsAfter(sentence,tokens,b)) b++;
           if (!commaAt(b) || b+1 >= tokens.length) continue;
           const inner = indexRange(a+1, b);
           // (a finite verb of the insertion: not a determiner — meine Freunde —, not the infinitive after zu)
           const finite = inner.filter(i => (lowFinite(i) || rowsOf(i).some(r => r.kind === "imperative")) && !DETERMINER_WORD.test(norm(tokens[i][0])) && norm(tokens[i-1][0]) !== "zu");
           const mainClause = inner.length <= 5 && finite.length === 1 && finite[0] !== b && !inner.some(i => i !== finite[0] && chainVerb(i));
-          if ((finite.length === 0 || mainClause) && chainClosesAfter(b,"finite")) out.push([a,b]);
+          if ((finite.length === 0 || mainClause) && (head === "reflexive" ? reflexiveClosesAfter(b) : chainClosesAfter(b,"finite"))) out.push([a,b]);
         }
+      }
+      // (advisor 1.12–2.12) The reflexive search only: where the pronoun waits for its verb (2) and the part after the insertion closes in it
+      // (3), as for the commas — a short insertion between two dashes with no finite verb in it (hat sich – trotz allem – gefreut; not – das
+      // weiß ich –; not setzten sich – Hagrid … – und aßen), and an ellipsis before a lowercase word, a pause, into `pauses` (Er hat sich …
+      // gefreut; not Er hat sich … Dann ging er; not hat sich Fluffy … geliehen … dann haben)
+      if (head === "reflexive") {
+        for (const [a,b] of dashPairs(sentence,tokens,GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL))
+          if (!indexRange(a+1, b).some(lowFinite) && reflexiveWaitsAt(a) && reflexiveClosesAfter(b)) out.push([a,b]);
+        for (let a = 0; a+1 < tokens.length; a++)
+          if (pauses && /^\s*(?:…|\.\.\.)\s*$/u.test(clauseGapAfter(sentence,tokens,a)) && /^\p{Ll}/u.test(tokens[a+1][0]) && reflexiveWaitsAt(a) && reflexiveClosesAfter(a)) pauses.push(a);
       }
       return out;
     }
@@ -7748,15 +7815,9 @@ function apostropheText(text) {
       // A dash (– —) ends the clause like a comma (gefeiert – das ist …), but a short insertion between two dashes is skipped (hat – wie immer
       // – gelogen): the clause goes on after it and the words inside never compete. Spaced hyphens ( - ) stay compound spelling (Kavallerie -
       // Attacke).
-      const insertionAfter = new Map(), insertionBefore = new Map(), pureDash = a => /^\s*[–—]\s*$/u.test(clauseGapAfter(sentence,tokens,a));
-      if (gap.test("–")) for (let a = 0; a+2 < tokens.length; a++) {
-        if (!pureDash(a)) continue;
-        for (let b = a+1; b+1 < tokens.length && b-a <= 10; b++) {
-          const g = clauseGapAfter(sentence,tokens,b);
-          if (/[–—]/u.test(g)) { if (pureDash(b) && (selected <= a || selected > b)) { insertionAfter.set(a,b+1); insertionBefore.set(b+1,a); } break; }
-          if (gap.test(g)) break;
-        }
-      }
+      const insertionAfter = new Map(), insertionBefore = new Map();
+      if (gap.test("–")) for (const [a,b] of dashPairs(sentence,tokens,gap))
+        if (selected <= a || selected > b) { insertionAfter.set(a,b+1); insertionBefore.set(b+1,a); }
       // A short insertion in brackets or quotes inside the clause (wird die Einheit CI5 (Criminal Intelligence 5) gegründet; der Spielfilm
       // "Soldatensender Calais" … produziert) is skipped like the one between dashes: the clause goes on after it and the words inside never
       // compete.
@@ -10783,8 +10844,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // (noch joins two groups only after weder or a negation before it in the part — weder … noch, kein Brot noch Wasser; auch only
     // with sowohl before it — sowohl … als auch; else they are adverbs: Abends hing der Vater noch / auch die Taschen über die Schulter)
     const JOIN_NEEDS_BEFORE = new Map([["noch", /^(?:weder|nicht|nie|kein|keine|keinen|keinem|keiner|keines)$/u], ["auch", /^sowohl$/u]]);
+    // Is x a form of an adjective of our cards — its bare form or the bare form with an ending (voll, voller, reife)?
+    const ownAdjectiveForm = x => ADJECTIVE_ENDINGS_WITH_BARE.some(e => x.endsWith(e) && (forms.get(x.slice(0, x.length-e.length)) || []).some(r => r.type === "Adjektiv" && norm(r.word) === x.slice(0, x.length-e.length)));
+    const PLURAL_NOM_ACC = [{case:"nominative",number:"plural"},{case:"accusative",number:"plural"}];
     // The group at token i of the part (to its last token `end`): {last, cases} — the cases its form allows (a determiner agreeing
-    // with the noun's gender and number), `uncounted` for a group of time, measure or a path; null when no group starts there.
+    // with the noun's gender and number; a quantity word or no determiner: Nom / Akk plural), `uncounted` for a group of time, measure
+    // or a path; null when no group starts there.
     function nominativeAccusativeGroupAt(tokens, i, end) {
       const w = norm(tokens[i][0]), next = i < end ? tokens[i+1][0] : "";
       if (NOMINATIVE_PRONOUN.test(w)) return {last:i, cases:new Set(["nominative"])};
@@ -10795,16 +10860,27 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // zwei: Er hing ein paar Taschen über die Schulter; ein Paar Schuhe is the noun das Paar)
       const einPaar = w === "ein" && i < end && tokens[i+1][0] === "paar";
       const quantity = einPaar || QUANTITY_DETERMINER.test(w) && (/^[\p{Ll}\d]/u.test(tokens[i][0]) || i === 0);
-      const features = quantity ? [{case:"nominative",number:"plural"},{case:"accusative",number:"plural"}] : DETERMINER_WORD.test(w) ? determinerFeatures(w) : null;
+      // (no determiner: a plural noun, maybe after adjectives — checked at the noun below; not a capital quantity word inside the
+      // sentence: Leipzig)
+      const bare = !DETERMINER_WORD.test(w) && !quantity && !QUANTITY_DETERMINER.test(w);
+      const features = quantity || bare ? PLURAL_NOM_ACC : determinerFeatures(w);
       if (!features?.length) return null;
       // (the adjectives before the noun; paar after a determiner as one: die paar Taschen)
-      let k = i + (einPaar ? 2 : 1), measure = false;
+      let k = i + (einPaar ? 2 : bare ? 0 : 1), measure = false;
       while (k <= end && /^\p{Ll}/u.test(tokens[k][0]) && !finiteVerbToken(tokens[k]) && (tokens[k][0] === "paar" || /(?:e|en|er|es|em)$/u.test(norm(tokens[k][0])))) { if (/^(?:ganz|halb)/u.test(norm(tokens[k][0]))) measure = true; k++; }
       if (k > end || !/^\p{Lu}/u.test(tokens[k][0])) return null;
+      // (advisor 2.12) Without a determiner the adjectives decline strong — in a Nom / Akk plural with the ending of the shared table
+      // (strongEndings: reife Früchte; not reifer / voller Früchte, a Genitiv); and no group starts right after a form of an adjective of our
+      // cards — its complement (voll Früchte, voller Früchte, schwer Früchte; so also schnell Bilder, as on main)
+      if (bare && (i > 0 && ownAdjectiveForm(norm(tokens[i-1][0])) ||
+          indexRange(i, k-1).some(j => norm(tokens[j][0]).match(ADJECTIVE_ENDING_AT_END)?.[0] !== strongEndings.plural.nominative))) return null;
       const n = norm(tokens[k][0]);
+      // (a plural without a determiner is a group Nom / Akk only when its form cannot be a Dativ — the Dativ plural ends in -n, or in -s
+      // for a plural in -s: Er hing Bilder an die Wand, not Taschen / Autos — and our data know the word only as a plural, not Lehrer)
+      const readings = nounNumberGender(n);
+      if (bare && (/[ns]$/u.test(n) || !readings.length || readings.some(r => r.number !== "plural"))) return null;
       const classes = nounClassSets || EMPTY_NOUN_CLASSES;
       const uncounted = measure || classes.time.has(n) || classes.measure.has(n) || k < end && PATH_AFTER_GROUP.test(norm(tokens[k+1][0]));
-      const readings = nounNumberGender(n);
       const fits = features.filter(f => !readings.length || readings.some(r => r.number === f.number && (f.number === "plural" || !r.gender || !f.gender || r.gender === f.gender)));
       return {last:k, cases:new Set(fits.map(f => f.case)), uncounted};
     }
@@ -10834,7 +10910,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (norm(tokens[start][0]) === "es" && start < end && verbRowsAt(tokens,start+1).some(r => r.kind === "finite")) return false;
       // (another finite verb of the part — not a modal or an auxiliary of the tapped verb — opens a clause of its own: Diese Rinder
       // nehmen es … Wo Waschbären jagen)
-      const ownFinite = j => j !== at && finiteVerbToken(tokens[j]) && !verbRowsAt(tokens,j).some(r => r.kind === "finite" && [...MODAL_VERBS,"haben","sein","werden"].includes(norm(r.base || "")));
+      // (a word opening a group — a quantity word or a determiner with its noun — is none: einige Taschen, not einigen)
+      const opensGroup = j => (QUANTITY_DETERMINER.test(norm(tokens[j][0])) || DETERMINER_WORD.test(norm(tokens[j][0]))) && (nominativeAccusativeGroupAt(tokens, j, end)?.last ?? j) > j;
+      const ownFinite = j => j !== at && finiteVerbToken(tokens[j]) && !opensGroup(j) && !verbRowsAt(tokens,j).some(r => r.kind === "finite" && [...MODAL_VERBS,"haben","sein","werden"].includes(norm(r.base || "")));
       for (let j = start; j <= end; j++) if (ownFinite(j)) return false;
       const counted = countedGroups(sentence, tokens, start, end, at, oblique);
       return !!counted && counted.length === 2 && counted.some(g => g.cases.has("accusative"));
