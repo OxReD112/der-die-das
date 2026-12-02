@@ -4534,6 +4534,9 @@ function apostropheText(text) {
               const f=complementFacts(a.entry?.complements).find(f=>(f.pair?.prep===words[i]||f.infinitive&&f.first===words[i])&&!f.correlativeOnly&&!f.direction&&
                 (f.requiresAny===undefined||(need=>!!need&&words.slice(clause.start,clause.end+1).some(w=>need.has(w)))(requiredWords(f))));
               const c=f?f.element:undefined;
+              // (a group of time after the preposition is no complement — sehnte sich nach dem Ende des Krieges: timeGroupAt, one answer with the
+              // preposition; the scan goes on past it — beschäftigte sich mit 18 Jahren mit Physik)
+              if(c&&timeGroupAt(sentence,tokens,clause,i,nounClasses))continue;
               // a two-way preposition with no case shown — an Hagrid — keeps the pair, its case not written
               if(c){complement=TWO_WAY_PREPOSITION.test(words[i])&&!twoWayCaseVisible(tokens,i,clause.end)
                 ?{...c,pattern:String(c.pattern).replace(/\s*\+\s*(?:Akkusativ|Dativ|Genitiv)\b/u,'').trim()}:c;indices.push(i);break;}
@@ -20524,6 +20527,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // direction-adverb — before the preposition or closing the part; without the list — no word of the class
     const wordClass = name => ({test:w => !!wordClassSets?.get(name)?.has(norm(String(w)))});
     const DIRECTION_BEFORE_PREPOSITION = wordClass("direction-adverb");
+    // a number word (zwei … zwölf, -zehn, -zig, -hundert, -tausend) — a quantity before a unit (timeGroupAt)
+    const CARDINAL_WORD = /^(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{L}+zehn|\p{L}*zig|\p{L}*hundert|\p{L}*tausend)$/u;
     // A time sign right before a da(r)- form at k makes it the adverb of time, not the group of a pair: only darauf / danach / davor;
     // the word before it of time-before-da-form (kurz darauf; lange only after nicht — nicht lange darauf), or a time noun of
     // data/noun-classes.json whose group shows a distance — a time-distance-determiner, a number, a preposition (zwei Wochen danach,
@@ -20609,6 +20614,71 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const has = list => complementFacts(list || []).some(f => f.head === prep && !f.infinitive);
       return stems.some(st => (forms.get(st) || []).some(e => e.type === 'Nomen' && has(e.complements)) || has(lightByWordPos.get(`${st}|noun`)?.complements));
     };
+    // A group of time by the classes of data/noun-classes.json (not a list in the code) after the preposition at p — no pair of a verb: one
+    // place for the verb's pair on the preposition (verbPrepositionLink) and for a reflexive verb's own complement (analyseReflexiveSentence,
+    // the reviewer 2.12: Er sehnte sich nach dem Ende des Krieges — no pair on either side). clause: {start, end, indices?}.
+    function timeGroupAt(sentence, tokens, clause, p, nounClasses) {
+      // (vor + a unit of time without a definite, demonstrative or possessive determiner — vor Jahren, vor drei Tagen, vor einer Woche,
+      // vor langer Zeit —; any other preposition +
+      // a unit of time with no article, jede- or kein- — sich verzögern um Stunden, wusste über Jahre, für Wochen (ein freies
+      // Wochenende, jede Minute may be an object: freuen über ein freies Wochenende, sich freuen auf jede Minute) —; mit + a point of
+      // time with its genitive — mit dem Ende des Jahres, mit Beginn der Saison — or with a number — mit 18 Jahren: a time, no pair)
+      const pr = contractionPrepositionOf(norm(tokens[p][0])) || norm(tokens[p][0]), h = phraseHead(tokens, p+1), head = h > p && h <= clause.end ? norm(tokens[h][0]) : '';
+      const inPart = k => clause.indices ? clause.indices.includes(k) : k >= clause.start && k <= clause.end;
+      const between = h > p ? tokens.slice(p+1, h).map(t => norm(t[0])) : [];
+      const DEFINITE = /^(?:der|die|das|den|dem|des|dies\p{Ll}*|jen\p{Ll}*|(?:mein|dein|sein|ihr|unser|eur|euer)\p{Ll}*)$/u;
+      const INDEFINITE = /^(?:ein|eine|einen|einem|einer|eines|jed\p{Ll}*|kein\p{Ll}*)$/u;
+      // (a genitive determiner right after the head — the head's attribute: mit dem Ende des Jahres; zu der Woche der offenen Tür)
+      const GENITIVE_DETERMINER = /^(?:des|der|eines|einer|dieses|dieser|jenes|jener|(?:mein|dein|sein|ihr|unser|eur)e[sr])$/u;
+      const ES_GENITIVE = /^(?:des|eines|dieses|jenes|(?:mein|dein|sein|ihr|unser|eur)es)$/u;
+      // (only an -es genitive or voller after a unit is surely its attribute — an Momente des Glücks, auf Tage voller Sonne; der, einer,
+      // dieser … may be the next group's dative: über Jahre der Polizei berichtet; not after in — in Zeiten des Umbruchs is a time; the
+      // reviewer 2.12)
+      const next = norm(tokens[h+1]?.[0] ?? ''), attributeAfter = pr !== 'in' && inPart(h+1) && (ES_GENITIVE.test(next) || next === 'voller');
+      // (a contraction with the accusative article — aufs, ans, ins, ums, fürs, durchs — is the preposition + das: freut sich aufs
+      // Wochenende as auf das Wochenende; the dative ones — am, im, zum — as before, advisor 1.12; not with its attribute after the unit
+      // — attributeAfter)
+      if (head && !attributeAfter && nounClasses.timeUnit.has(head) && contractionCaseOf(norm(tokens[p][0])) !== 'Akkusativ' && !between.some(w => DEFINITE.test(w) || pr !== 'vor' && INDEFINITE.test(w)) &&
+        (pr !== 'vor' || norm(tokens[p][0]) === 'vor')) return true;
+      // (a number and a unit of measure — auf 16 Prozent, um drei Meter — is a quantity, no pair; mit 18 Jahren — an age)
+      { const n1 = norm(tokens[p+1]?.[0] ?? ''), n2 = norm(tokens[p+2]?.[0] ?? '');
+        // (digits are no tokens: a number in the gap right after the preposition — auf 16 Prozent)
+        const digitGap = p + 1 <= clause.end && /\d/u.test(tokenGap(sentence,tokens,p,p+1));
+        // (not money — um drei Euro bitten is the pair's object)
+        const unit = w => nounClasses.measure.has(w) && !nounClasses.money.has(w);
+        if (digitGap && unit(n1) || p + 2 <= clause.end && CARDINAL_WORD.test(n1) && unit(n2)) return true;
+        if (pr === 'mit' && (digitGap && nounClasses.timeUnit.has(n1))) return true; }
+      if (head && pr === 'mit' && (nounClasses.timePoint.has(head) && GENITIVE_DETERMINER.test(next) ||
+        nounClasses.timeUnit.has(head) && between.some(w => /^\d+$/u.test(w)))) return true;
+      // (the rule of time, advisor 2.12 — by the classes, not a list in the code; a noun's pair right before the preposition stays:
+      // Seine Angst vor dem Ende, Er hatte Angst vor dem Ende)
+      if (head && !(p > 0 && /^\p{Lu}/u.test(tokens[p-1][0]) && nounOwnPairOn(tokens[p-1][0], pr))) {
+        const form = norm(tokens[p][0]), contraction = !!contractionCaseOf(form);
+        // (а) a dative contraction (am, im, zum, zur, beim …) + a point of time — am Anfang, am Ende des Krieges, zum Schluss (not ans /
+        // aufs: an das Ende); vom only with an / her after — vom Anfang an (vom Ende des Krieges erzählen: the object)
+        if (contraction && contractionCaseOf(form) !== 'Akkusativ' && nounClasses.timePoint.has(head) && (form !== 'vom' || ['an','her'].includes(next))) return true;
+        // (б) nach / mit / vor / seit + an article + a point of time — Nach dem Ende der Ferien, Mit dem Beginn des Krieges; by the form
+        // a time or an object (Er fragte nach dem Ende des Films): no label
+        if (!contraction && ['nach','mit','vor','seit'].includes(pr) && between.some(w => DEFINITE.test(w) || INDEFINITE.test(w)) && nounClasses.timePoint.has(head)) return true;
+        // (в) über + ein / a number right before a unit of time — über ein Weilchen, über eine Stunde, über zwanzig Jahre: a span; not
+        // with a word between — sich freuen über ein freies Wochenende: the object
+        // (the unit closing the group — not before a genitive, a preposition, voller or a noun: über einen Tag im Leben eines Arztes,
+        // über eine Woche voller Arbeit — the topic)
+        const closes = !(inPart(h+1) && (DETERMINER_WORD.test(next) || PREPOSITION_TOKEN.test(next) || next === 'voller' || /^\p{Lu}/u.test(tokens[h+1][0])));
+        if (pr === 'über' && !contraction && closes && nounClasses.timeUnit.has(head) && (between.length === 1 && (/^ein(?:e|en)?$/u.test(between[0]) || CARDINAL_WORD.test(between[0])) ||
+          !between.length && /\d/u.test(tokenGap(sentence,tokens,p,p+1)))) return true;
+        // (г) zu + a feminine dative determiner + a unit of time — zu jener Zeit, zu dieser Stunde, zur Zeit (not zum Tag der offenen Tür,
+        // not before a genitive: zu der Woche der offenen Tür)
+        if (pr === 'zu' && nounClasses.timeUnit.has(head) && (form === 'zur' || between.some(w => /^(?:der|dieser|jener)$/u.test(w))) &&
+          !GENITIVE_DETERMINER.test(next)) return true;
+        // (д) vom + a word of time (not a span named by what fills it — vom Rennen bis tief in die Nacht) + bis + a word of time or a
+        // number — vom März bis November, vom Morgen bis zum Abend
+        const timeWord = k => inPart(k) && (nounClasses.time.has(norm(tokens[k][0])) && !nounClasses.period.has(norm(tokens[k][0])));
+        if (form === 'vom' && nounClasses.time.has(head) && !nounClasses.period.has(head) && next === 'bis' &&
+          (timeWord(h+2) || ['zum','zur'].includes(norm(tokens[h+2]?.[0] ?? '')) && timeWord(h+3) || /\d/u.test(tokenGap(sentence,tokens,h+1,h+2)))) return true;
+      }
+      return false;
+    }
     // The verb readings of a part for the pairs — one place for a verb's own pair (verbPrepositionLink) and for the second claimant of a
     // noun's pair (pairClaimantInPart, advisor 1.12): base — the lemma without sich; verbBasesAt — the verb bases the word at i may be in
     // its place (a particle verb only with its particle in the part: detached at the end of the part or joined in the form); detachedParticleAt
@@ -21050,6 +21120,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return objectCase[w] === 'Dativ' ? 'Dativ' : null;
       };
       const SEPARABLE_PARTICLE_WORDS = new Set(['ab','an','auf','aus','bei','ein','fest','fort','her','hin','los','mit','nach','vor','weg','zu','zurück','vorbei','heraus','herein','hinaus','hinein','weiter','zusammen','dar','um','durch','über','unter','wieder','hoch','fern','frei','kennen','statt','teil']);
+      // (a place name with am / im — nach Frankfurt am Main, in Weil am Rhein, in Freiburg im Breisgau —: right after a bare preposition
+      // a capital that is no ordinary noun (a name or a word of no card: Frankfurt, Weil), am / im, and a name of the dictionary that is
+      // no noun closing the group (Main, Rhein, Breisgau — what shows «Name»); a noun on either side, or a word after that is no name, is no
+      // place — aus Leichtsinn am Denguefieber, in Afrika am Ebolafieber, in Nepal am Berg (Berg, See are names too), Berg am Laim, Zell am
+      // See; advisor 1.12, 2.12, the reviewer)
+      const placeNameAt = new Set();
+      for (const p of indices) {
+        if (!['am','im'].includes(norm(tokens[p][0])) || p < 2 || !indices.includes(p+1) || !/^\p{Lu}/u.test(tokens[p-1][0]) || !/^\p{Lu}/u.test(tokens[p+1][0]) ||
+            !prepositions.has(norm(tokens[p-2][0])) || contractionArticle(norm(tokens[p-2][0])) || indices.includes(p+2) && /^\p{Lu}/u.test(tokens[p+2][0])) continue;
+        const groups = async w => { try { return (await fallback.lookupFacts(w)).groups || []; } catch (_) { return []; } };
+        const before = await groups(tokens[p-1][0]), after = await groups(tokens[p+1][0]);
+        const noun = (k, groups) => (forms.get(norm(tokens[k][0])) || []).some(e => e.type === 'Nomen') || groups.some(g => g.pos === 'noun');
+        if (!noun(p-1, before) && !noun(p+1, after) && after.some(g => g.pos === 'name')) placeNameAt.add(p);
+      }
       // Does the pair of the link agree with the case its group shows (one case pairs, two-way prepositions, the preposition twice)?
       const pairCase = (link) => { const {v,p,rows,verbBase} = link;
         // (the preposition twice in the part — the link goes to the one whose shown case agrees with the pair, when every other one
@@ -21152,39 +21236,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const before = p > 0 ? norm(tokens[p-1][0]) : '';
         if (DIRECTION_BEFORE_PREPOSITION.test(before) && !(p > 1 && /^dar/u.test(norm(tokens[p-2][0]))) && !verbBase.startsWith(before)) return null;
         if (before === 'bis' && prepositionAt(p) === 'zu') return null;
-        // (a place name with am / im — nach Frankfurt am Main, in Freiburg im Breisgau —: a capital right after a bare preposition (no
-        // article: a name), am / im and a capital that is no noun of ours closing the group; the name's own am / im, no pair — beteiligte
-        // sich in Berlin am Projekt, zur Teilnahme am Bauernkrieg, im Alter von 19 Jahren zum Kapitän ernannt keep it)
-        if (['am','im'].includes(norm(tokens[p][0])) && p > 1 && /^\p{Lu}/u.test(tokens[p-1][0]) && prepositions.has(norm(tokens[p-2][0])) && !contractionArticle(norm(tokens[p-2][0])) &&
-            /^\p{Lu}/u.test(object[0]) && !(forms.get(objectWord) || []).some(e => e.type === 'Nomen') &&
-            !(indices.includes(p+2) && /^\p{Lu}/u.test(tokens[p+2][0]))) return null;
+        // (a place name with am / im — the name's own am / im, no pair: placeNameAt; beteiligte sich in Berlin am Projekt, zur Teilnahme
+        // am Bauernkrieg, im Alter von 19 Jahren zum Kapitän ernannt keep it)
+        if (placeNameAt.has(p)) return null;
         // (a dash between the verb and its group, an odd number of them — wechselte -- inspiriert von … -- zum Saxophon —: the group stands
         // on the other side of the inserted words, no pair; gehört – wie sein Bruder – zum Verein keeps it; a lone hyphen is no dash — Ost -
         // Tennessee in a split text)
         if ((clause.sentence.slice(tokens[Math.min(v,p)].index, tokens[Math.max(v,p)].index).match(/[–—]|--/gu) || []).length % 2) return null;
-        // (a group of time by the classes of data/noun-classes.json, not a list in the code: vor + a unit of time without a definite,
-        // demonstrative or possessive determiner — vor Jahren, vor drei Tagen, vor einer Woche, vor langer Zeit —; any other preposition +
-        // a unit of time with no article, jede- or kein- — sich verzögern um Stunden, wusste über Jahre, für Wochen (ein freies
-        // Wochenende, jede Minute may be an object: freuen über ein freies Wochenende, sich freuen auf jede Minute) —; mit + a point of
-        // time with its genitive — mit dem Ende des Jahres, mit Beginn der Saison — or with a number — mit 18 Jahren: a time, no pair)
-        { const pr = prepositionAt(p), h = phraseHead(tokens, p+1), head = h > p && h <= clause.end ? norm(tokens[h][0]) : '';
-          const between = h > p ? tokens.slice(p+1, h).map(t => norm(t[0])) : [];
-          const DEFINITE = /^(?:der|die|das|den|dem|des|dies\p{Ll}*|jen\p{Ll}*|(?:mein|dein|sein|ihr|unser|eur|euer)\p{Ll}*)$/u;
-          const INDEFINITE = /^(?:ein|eine|einen|einem|einer|eines|jed\p{Ll}*|kein\p{Ll}*)$/u;
-          // (a contraction with the accusative article — aufs, ans, ins, ums, fürs, durchs — is the preposition + das: freut sich aufs
-          // Wochenende as auf das Wochenende; the dative ones — am, im, zum — as before, advisor 1.12)
-          if (head && nounClasses.timeUnit.has(head) && contractionCaseOf(norm(tokens[p][0])) !== 'Akkusativ' && !between.some(w => DEFINITE.test(w) || pr !== 'vor' && INDEFINITE.test(w)) &&
-            (pr !== 'vor' || norm(tokens[p][0]) === 'vor')) return null;
-          // (a number and a unit of measure — auf 16 Prozent, um drei Meter — is a quantity, no pair; mit 18 Jahren — an age)
-          { const n1 = norm(tokens[p+1]?.[0] ?? ''), n2 = norm(tokens[p+2]?.[0] ?? '');
-            // (digits are no tokens: a number in the gap right after the preposition — auf 16 Prozent)
-            const digitGap = p + 1 <= clause.end && /\d/u.test(tokenGap(clause.sentence,tokens,p,p+1));
-            // (not money — um drei Euro bitten is the pair's object)
-            const unit = w => nounClasses.measure.has(w) && !nounClasses.money.has(w);
-            if (digitGap && unit(n1) || p + 2 <= clause.end && /^(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{L}+zehn|\p{L}*zig|\p{L}*hundert|\p{L}*tausend)$/u.test(n1) && unit(n2)) return null;
-            if (pr === 'mit' && (digitGap && nounClasses.timeUnit.has(n1))) return null; }
-          if (head && pr === 'mit' && (nounClasses.timePoint.has(head) && /^(?:des|der|eines|einer|dieses|dieser|seines|seiner|ihres|ihrer|unseres|unserer)$/u.test(norm(tokens[h+1]?.[0] ?? '')) ||
-            nounClasses.timeUnit.has(head) && between.some(w => /^\d+$/u.test(w)))) return null; }
+        // (a group of time by the classes of data/noun-classes.json — timeGroupAt)
+        if (timeGroupAt(clause.sentence, tokens, clause, p, nounClasses)) return null;
         // (acceptance step (1к): a Partizip II opening its own group after a comma, right before the preposition — Seine
         // Art, gepaart mit der Kompetenz, rechtfertigt …; ein Haus, umgeben von Wald — takes the group: the participle's, not the verb's)
         if (p > 1 && p-1 !== v && p < v && /^\p{Ll}/u.test(tokens[p-1][0]) && /,\s*$/u.test(tokenGap(clause.sentence,tokens,p-2,p-1)) &&
@@ -23369,7 +23429,6 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return {clause: tokens.map((_,i) => i && partBreakBefore(sentence,tokens,i,rule) ? ++c : c),
         opening: tokens.map((_,i) => !i || GAP_SENTENCE_NO_COMMA_SEMICOLON_QUOTES_ALL.test(partGapText(sentence,tokens,i-1,i)))};
     }
-    // The expression of the tapped word: the record, its spans in the sentence and its kind; null when no expression's parts stand there.
     // A coordinating conjunction of our cards at k (und / aber / doch / oder).
     const coordinatorAt = (keys, k) => k >= 0 && (forms.get(keys[k]) || []).some(e => e.type === 'Konjunktion' && conjunctionKind(e) === 'coordinating');
     // A determiner of the noun group at k (the expressions' rule (c), advisor 1.12): any word with a table — determinerFeatures:
@@ -23414,6 +23473,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       return !subordinate && (opensAt(first) || coordinatorAt(keys, first-1) && opensAt(first-1));
     }
+    // The expression of the tapped word: the record, its spans in the sentence and its kind; null when no expression's parts stand there.
     async function constructionAt(word, context) {
       if (!Number.isInteger(context?.tokenOffset) || !constructionAnchors.size) return null;
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'constructionAt');
@@ -26354,7 +26414,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (Б5, advisor 1.12: the noun owning the pair with its group right before the finite verb, in the first place of a main clause —
       // one constituent before the verb: Die Angst davor warnte ihn, Und die Antwort darauf kam spät, Auf die Antwort darauf wartete er
       // lange — the group is the noun's, no word of the part claims it; the first place as the expressions' rule (c): mainClauseFirstPlace)
-      if (owner > 0 && k === owner + 1 && /^\p{Lu}/u.test(tokens[owner][0]) && tokens[k+1] && personalVerbForm(tokens[k+1][0])) {
+      // (the finite verb in lowercase — a capital is a noun (Die Angst davor Spinnen …) —, in capitals too: capsRunWord)
+      if (owner > 0 && k === owner + 1 && /^\p{Lu}/u.test(tokens[owner][0]) && tokens[k+1] && personalVerbForm(tokens[k+1][0]) &&
+          (/^\p{Ll}/u.test(tokens[k+1][0]) || capsRunWord(sentence, tokens, k+1))) {
         const {clause: partOf, opening} = expressionClauses(tokens, sentence, await clauseParticiples(tokens, sentence));
         const keys = tokens.map(t => norm(t[0]));
         let j = owner;
@@ -27202,7 +27264,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // the grammatical classes «time» and «measure» of nouns — data/noun-classes.json (fallback.nounClasses);
     // without the file the classes are empty
     let nounClassSets = null;
-    const EMPTY_NOUN_CLASSES = Object.freeze({time:new Set(), timeUnit:new Set(), timePoint:new Set(), measure:new Set(), money:new Set(), timeCompoundHead:new Set(), timeSpan:new Set(), extent:new Set(), count:new Set(), calendar:new Set()});
+    const EMPTY_NOUN_CLASSES = Object.freeze({time:new Set(), timeUnit:new Set(), timePoint:new Set(), measure:new Set(), money:new Set(), timeCompoundHead:new Set(), timeSpan:new Set(), extent:new Set(), count:new Set(), calendar:new Set(), period:new Set()});
     // Read data/noun-classes.json (time, measure …) once; a failed load is not kept.
     async function loadNounClasses() {
       if (nounClassSets) return nounClassSets;

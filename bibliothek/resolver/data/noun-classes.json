@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "note": "Links chat 24.11 (advisor): two grammatical classes of nouns — time and measure — complete by grammar, not by corpus. Read by the measure-after-definite-article rule and the vor/mit + time-word sign; the old MEASURE / OBJ_TIME / TIME_NOUN lists move here in a later step (expect 0 changes). Classes: time.unit — a stretch of time; time.point — a point of a stretch (Anfang, Ende …); time.part_of_day / day / month / season / holiday; measure.* — units of length, area, volume, weight, money, physical units, counts, portions, distance. forms: lowercase spellings (singular, genitive -s / -es, plural, dative plural -n).",
+ "note": "Links chat 24.11 (advisor): two grammatical classes of nouns — time and measure — complete by grammar, not by corpus. Read by the measure-after-definite-article rule and the vor/mit + time-word sign; the old MEASURE / OBJ_TIME / TIME_NOUN lists move here in a later step (expect 0 changes). Classes: time.unit — a stretch of time; time.point — a point of a stretch (Anfang, Ende …); time.era — an era named as a whole (Epoche, Ära, Saison); time.part_of_day / day / month / season / holiday; measure.* — units of length, area, volume, weight, money, physical units, counts, portions, distance. forms: lowercase spellings (singular, genitive -s / -es, plural, dative plural -n).",
  "time": {
   "unit": [
    {
@@ -220,6 +220,18 @@
     ]
    },
    {
+    "word": "Mal",
+    "forms": [
+     "mal",
+     "male",
+     "malen",
+     "males",
+     "mals"
+    ]
+   }
+  ],
+  "era": [
+   {
     "word": "Epoche",
     "forms": [
      "epoche",
@@ -232,16 +244,6 @@
      "zeitalter",
      "zeitaltern",
      "zeitalters"
-    ]
-   },
-   {
-    "word": "Mal",
-    "forms": [
-     "mal",
-     "male",
-     "malen",
-     "males",
-     "mals"
     ]
    },
    {
@@ -721,14 +723,6 @@
     ]
    },
    {
-    "word": "Ausgang",
-    "forms": [
-     "ausgang",
-     "ausganges",
-     "ausgangs"
-    ]
-   },
-   {
     "word": "Zeitpunkt",
     "forms": [
      "zeitpunkt",
@@ -736,12 +730,6 @@
      "zeitpunkten",
      "zeitpunktes",
      "zeitpunkts"
-    ]
-   },
-   {
-    "word": "Wende",
-    "forms": [
-     "wende"
     ]
    },
    {
