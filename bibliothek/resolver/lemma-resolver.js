@@ -2029,7 +2029,10 @@ function apostropheText(text) {
             cells.forEach((cell, i) => { if (!columns[i]) return;
               for (const form of String(cell ?? "").split("/").map(x => norm(x.trim())).filter(x => x && x !== "—")) {
                 const rows = caseTable.get(form) || [];
-                rows.push(Object.freeze({case:grammaticalCase, ...columns[i], family, use}));
+                // (one «Form» column of a table labelled Plural — alle, beide, viele, einige: marked pluralTable, the number stays open —
+                // einige Zeit, aller Anfang; read by the plural subject with no noun and the plural group only)
+                const pluralTable = columns[i].number === null && /\bPlural\b/u.test(String(table?.label || "")) ? {pluralTable:true} : {};
+                rows.push(Object.freeze({case:grammaticalCase, ...columns[i], ...pluralTable, family, use}));
                 caseTable.set(form, rows);
               }
             });
@@ -10551,6 +10554,23 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // preposition, or — a group with no determiner — the strong ending of its first adjective / nominalized adjective, also after
     // nichts / etwas / viel / wenig / mehr: -e / -es the accusative (an Reisende, an nichts Böses, auf frische Luft), -em the dative
     // (an nichts Bösem); -en / -er show no case; "Akkusativ" / "Dativ" / null.
+    // The ending of a number noun at token k — a number glued to -ern / -er: digits right before the letters (1950ern, 50er: the token is
+    // the ending) or a number word (Neunzigern, Zwanziger) —, or null. -ern is the dative plural (in den 1950ern); -er stands before its
+    // noun (in den 1950er Jahren).
+    function numberEndingAt(tokens, k) {
+      const w = norm(tokens[k][0]), ending = /(ern|er)$/u.exec(w)?.[1];
+      if (!ending) return null;
+      const digits = w === ending && /\d$/u.test(String(tokens[k].input ?? "").slice(0, tokens[k].index));
+      return digits || germanNumber(w.slice(0, w.length - ending.length)) !== null ? ending : null;
+    }
+    // Does the group of a preposition end at this lowercase token inside it — a finite verb with no adjective reading (In den 1950ern
+    // verfiel das Gebäude)? Degree words (in den sehr kalten Winter) and adjectives (in den reichen Ländern) do not end it; nor a
+    // determiner (an den einen Erinnerungen, all den Leuten) or a preposition (auf den folgenden nur zum Teil automatisierbaren Schritten —
+    // its own rule in phraseHead).
+    function groupEndsAtWord(token) {
+      const w = norm(token[0]);
+      return !ATTRIBUTE_DEGREE_WORDS.has(w) && finiteVerbToken(token) && !adjectiveReadingOf(w);
+    }
     function prepositionPhraseCase(tokens, i, end = tokens.length - 1) {
       const p = norm(tokens[i]?.[0] ?? "");
       if (TWO_WAY_PREPOSITION.test(contractionPrepositionOf(p) ?? "")) return contractionCaseOf(p);
@@ -10558,7 +10578,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const d = norm(tokens[i+1]?.[0] ?? "");
       if (PHRASE_DATIVE_DET.test(d)) return "Dativ";
       if (PHRASE_ACCUSATIVE_DET.test(d)) return "Akkusativ";
-      if (PHRASE_EN_DET.test(d)) { let k = i+2; while (k <= end && /^\p{Ll}/u.test(tokens[k][0])) k++; return k <= end ? enDeterminerCase(tokens[k][0]) : null; }
+      if (PHRASE_EN_DET.test(d)) {
+        let k = i+2;
+        for (; k <= end && /^\p{Ll}/u.test(tokens[k][0]) && numberEndingAt(tokens,k) !== "ern"; k++) if (groupEndsAtWord(tokens[k])) return null;
+        return k <= end ? enDeterminerCase(tokens,k) : null;
+      }
       const k = /^(?:nichts|etwas|viel|wenig|mehr)$/u.test(d) && /^\p{Ll}/u.test(tokens[i+1][0]) ? i+2 : i+1;
       const strong = k <= end ? [...new Set((modifiers.get(norm(tokens[k][0])) || []).map(r => r.ending))] : [];
       if (strong.length && strong.every(e => e === "e" || e === "es")) return "Akkusativ";
@@ -10568,11 +10592,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // den / meinen … + a noun: a noun not in -n / -s is the accusative singular with no lookup (den Sarg, auf den Leib,
     // den Tisch); one in -n / -s by the dictionaries, ours and the external one (the number is the word's, not the source's): only a
     // plural form — the dative (den Häusern, in den Autos, in den Hotels); a singular form — the accusative (den Garten, den Menschen,
-    // a weak masculine, den Bus, den Hals); a word found nowhere — no case. The external answers are read before (warmPhraseNouns).
+    // a weak masculine, den Bus, den Hals); a word found nowhere — no case; a number noun in -ern — the dative (den 1950ern, den
+    // Neunzigern: numberEndingAt). The external answers are read before (warmPhraseNouns).
     const phraseNounNumber = new Map();
-    // The case of den + noun by the noun's number (see above): "Dativ" for a plural, "Akkusativ" for a singular, null for an unknown word.
-    function enDeterminerCase(noun) {
-      const n = norm(noun);
+    // The case of den + the noun at token k by the noun's number (see above): "Dativ" for a plural, "Akkusativ" for a singular, null for
+    // an unknown word.
+    function enDeterminerCase(tokens, k) {
+      if (numberEndingAt(tokens,k) === "ern") return "Dativ";
+      const n = norm(tokens[k][0]);
       if (!/[ns]$/u.test(n)) return "Akkusativ";
       const cards = (forms.get(n) || []).filter(e => e.type === "Nomen");
       // Is the card a weak masculine noun (der, plural -n / -en)?
@@ -10678,7 +10705,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // The head noun of a group from k on: attributes skipped (a preposition among them — den folgenden nur zum Teil … — leaves the head
     // unknown), the last of consecutive capitals (den Deutschen Meisterschaften, den Game Boy Advance Spielen); -1 when none
     function phraseHead(tokens, k) {
-      while (k < tokens.length && PHRASE_ATTRIBUTE.test(tokens[k][0])) { if (ANY_PREPOSITION.test(norm(tokens[k][0])) || TWO_WAY_PREPOSITION.test(norm(tokens[k][0])) || isContraction(tokens[k][0])) return -1; k++; }
+      const first = k;
+      while (k < tokens.length && PHRASE_ATTRIBUTE.test(tokens[k][0])) {
+        if (ANY_PREPOSITION.test(norm(tokens[k][0])) || TWO_WAY_PREPOSITION.test(norm(tokens[k][0])) || isContraction(tokens[k][0])) return -1;
+        // (a number noun in -ern is the head — den 1950ern; a finite verb after the group's first word ends the group: den 1950ern
+        // verfiel das …)
+        if (numberEndingAt(tokens,k) === "ern") return k;
+        if (k > first && groupEndsAtWord(tokens[k])) return -1;
+        k++;
+      }
       if (k >= tokens.length || !/^\p{Lu}/u.test(tokens[k][0])) return -1;
       // (past a capital only when it is no noun of ours or an adjective as a name's part — den Deutschen Meisterschaften, den Game Boy
       // Advance Spielen; not past a noun — vor den Schülern, Angst vor …; auf den linken Ohr Stimmen — and not past punctuation)
@@ -10854,6 +10889,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     const ownAdjectiveStemForm = x => ADJECTIVE_ENDINGS_WITH_BARE.some(e => x.endsWith(e) && (forms.get(x.slice(0, x.length-e.length)) || []).some(r => r.type === "Adjektiv" && norm(r.word) === x.slice(0, x.length-e.length)));
     // … or a declined form of its comparative (the card's comparative field: bessere, höhere; advisor 2.12)?
     const ownAdjectiveForm = x => ownAdjectiveStemForm(x) || (modifiers.get(x) || []).some(r => r.kind === "comparative");
+    // Has the lowercase spelling x a reading of an adjective — a card of ours, a form of one, or a modifier reading (heißen, alten)?
+    const adjectiveReadingOf = x => (forms.get(x) || []).some(e => e.type === "Adjektiv") || ownAdjectiveForm(x) || (modifiers.get(x) || []).length > 0;
+    // Is a reading of the determiner table a plural one — by its column, or a «Form» column of a table labelled Plural (alle, viele)?
+    const pluralTableReading = r => r.number === "plural" || r.pluralTable === true;
     const PLURAL_NOM_ACC = [{case:"nominative",number:"plural"},{case:"accusative",number:"plural"}];
     // The group at token i of the part (to its last token `end`): {last, cases} — the cases its form allows (a determiner agreeing
     // with the noun's gender and number; a quantity word or no determiner: Nom / Akk plural), `uncounted` for a group of time, measure
@@ -15158,22 +15197,60 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // a preposition); not after zu. A part ends at a mark, a subordinator and und / oder before a clause of its own (Sie beschrieben den
     // Weg und haben gelacht). No subject — no finite verb: Wie beschrieben, …; Die Kinder, kaum erschienen, sangen.
     const FINITE_ALONE_PART = Object.freeze({marks:GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL, coordinators:"clause"});
+    // Does a plural subject with no noun stand at token k of the part [.., end] (advisor 2.12)? die + a lowercase word in -en with a
+    // reading of an adjective, a pronoun or a numeral of our cards and none of a verb (die anderen, die meisten, die beiden, die ersten —
+    // not the relative die + verb: Die Kinder, die spielten), or a word of the shared determiner table with a nominative plural reading
+    // other than the article, not after a determiner (alle, beide, manche, viele); alone — the group ends after it: the part's end, the
+    // form at, or a lowercase word with no adjective reading (not Die anderen Spieler, alle kleinen Kinder).
+    function pluralSubjectAloneAt(tokens, k, at, end) {
+      // Does the group end before token j?
+      const groupEndsAt = j => j > end || j === at || /^\p{Ll}/u.test(tokens[j][0]) && !adjectiveReadingOf(norm(tokens[j][0]));
+      const w = norm(tokens[k][0]);
+      if (w === "die") {
+        if (k+1 > end || k+1 === at || !/^\p{Ll}/u.test(tokens[k+1][0]) || !/en$/u.test(norm(tokens[k+1][0]))) return false;
+        const own = forms.get(norm(tokens[k+1][0])) || [];
+        return (own.some(e => ["Adjektiv","Pronomen","numeral"].includes(e.type)) || ownAdjectiveForm(norm(tokens[k+1][0]))) &&
+          !own.some(e => e.type === "Verb") && !finiteVerbToken(tokens[k+1]) && groupEndsAt(k+2);
+      }
+      // (not after a determiner — there it is the adjective of the group: der andere)
+      return !(k > 0 && DETERMINER_WORD.test(norm(tokens[k-1][0]))) &&
+        caseReadings(w).some(r => r.case === "nominative" && pluralTableReading(r) && r.family !== "der" && !/·Pronomen$/u.test(r.family)) && groupEndsAt(k+1);
+    }
+    // Is the group of the determiners at tokens dets and the noun at k a plural one only — the determiners' nominative readings agree with
+    // our noun card in the plural and in no singular (die Texte; die Forscher — the plural spelled as the singular: die is no masculine
+    // singular; die Leute — a plural-only card; not das Spiel, die Mannschaft)? A noun of no card of ours — no.
+    function pluralGroupOnly(tokens, dets, k) {
+      const w = norm(tokens[k][0]), cards = (forms.get(w) || []).filter(e => e.type === "Nomen");
+      const plural = cards.some(e => norm(String(e.plural || "")) === w);
+      const genders = cards.filter(e => norm(String(e.word || "")) === w && !e.plural_only).map(e => ARTICLE_GENDER[norm(String(e.article || "")).split(/\s/u)[0]] || null);
+      const readings = dets.flatMap(d => caseReadings(norm(tokens[d][0])).filter(r => r.case === "nominative"));
+      return plural && readings.some(pluralTableReading) &&
+        !readings.some(r => r.number === "singular" && genders.some(g => !g || !r.gender || g === r.gender));
+    }
     function finiteAloneInPart(sentence, tokens, at) {
       if (!tokens[at] || norm(tokens[at-1]?.[0] ?? "") === "zu") return false;
       let {start, end} = partSpanAt(sentence,tokens,at,FINITE_ALONE_PART);
       // (a series of finite forms with one subject — Wir kamen herein und verstanden sofort, Die Kinder sangen, tanzten und erschienen —:
       // right after und / oder / aber / sowie or a comma, the word before that no participle or adjective (erschöpft und zerrissen is a
       // series of those), the form shares the part before: its subject, and its finite verbs before the form do not count; advisor 29.11)
-      const joiner = at - 1 >= 0 && (/^(?:und|oder|aber|sowie)$/u.test(norm(tokens[at-1][0])) ? at - 1 : seriesGap(sentence,tokens,at-1) === "," ? at : -1);
-      const left = joiner >= 1 ? tokens[joiner-1] : null;
-      // (after a comma only another finite verb: sangen, tanzten — not Die Kinder, erschienen in großer Zahl, sangen)
-      const inSeries = !!left && !participleLikeWord(left[0]) && !(forms.get(norm(left[0])) || []).some(e => e.type === "Adjektiv") &&
-        (joiner < at || finiteVerbToken(left));
-      if (inSeries && start >= joiner - 1) start = partSpanAt(sentence,tokens,joiner-1,FINITE_ALONE_PART).start;
+      // The joining word before the member at m (und / oder / aber / sowie), m itself after a comma, or -1.
+      const joinerBefore = m => m - 1 >= 0 && (/^(?:und|oder|aber|sowie)$/u.test(norm(tokens[m-1][0])) ? m - 1 : seriesGap(sentence,tokens,m-1) === "," ? m : -1);
+      // Is the member right before the joining word j a finite form of the series (after a comma only another finite verb: sangen,
+      // tanzten — not Die Kinder, erschienen in großer Zahl, sangen)?
+      const memberBefore = j => { const left = j >= 1 ? tokens[j-1] : null;
+        return !!left && !participleLikeWord(left[0]) && !(forms.get(norm(left[0])) || []).some(e => e.type === "Adjektiv") && (j < at || finiteVerbToken(left)); };
+      const joiner = joinerBefore(at);
+      const inSeries = joiner >= 0 && memberBefore(joiner);
+      if (inSeries && start >= joiner - 1) {
+        // (back over the whole series of finite forms to its first member: sangen, tanzten und erschienen; advisor 2.12)
+        let m = joiner - 1;
+        for (let j = joinerBefore(m); j >= 1 && finiteVerbToken(tokens[m]) && finiteVerbToken(tokens[j-1]) && memberBefore(j); j = joinerBefore(m)) m = j - 1;
+        start = partSpanAt(sentence,tokens,m,FINITE_ALONE_PART).start;
+      }
       // (a part opened by und / oder / aber whose form is not right after it needs a pronoun subject: a noun there may be the object
       // of a series with the auxiliary before — »Ich habe gekegelt,« antwortete er, »und ein paar Heller verloren.«)
       const openedByCoordinator = !inSeries && /^(?:und|oder|aber|sowie)$/u.test(norm(tokens[start][0]));
-      let subject = false, pronoun = false;
+      let subject = false, pronoun = false, pluralGroup = false;
       for (let k = start; k <= end; k++) {
         if (k === at) continue;
         const w = norm(tokens[k][0]);
@@ -15184,7 +15261,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (["ich","du","er","ihr","man"].includes(w)) return false;
         // (a relative die / welche opening the part — not an article before its noun: …, der St. Agatha-Orden verliehen)
         const article = k+1 < tokens.length && /^\p{Lu}/u.test(tokens[k+1][0]);
-        if (w === "wir" || w === "sie" || k === start && k > 0 && k < at && ["die","welche"].includes(w) && !article && partOpensAt(sentence,tokens,k)) subject = pronoun = true;
+        if (w === "wir" || w === "sie" || k === start && k > 0 && k < at && ["die","welche"].includes(w) && !article && partOpensAt(sentence,tokens,k) ||
+            pluralSubjectAloneAt(tokens,k,at,end)) subject = pronoun = true;
         // (a bare noun right after als / wie is a predicate, no subject: Als Teil der Planung entstanden, …)
         else if (!openedByCoordinator && /^\p{Lu}/u.test(tokens[k][0]) && !DETERMINER_WORD.test(w) && !prepositions.has(w) && !opensSubordinatePartAt(sentence,tokens,k) &&
             !(k > 0 && /^(?:als|wie)$/u.test(norm(tokens[k-1][0])))) {
@@ -15192,7 +15270,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // noun its attribute — Teil der Planung)
           let j = k - 1; while (j >= start && j !== at && /^\p{Ll}/u.test(tokens[j][0]) && !prepositions.has(norm(tokens[j][0]))) j--;
           const inGroup = j >= start && j !== at && (prepositions.has(norm(tokens[j][0])) || /^\p{Lu}/u.test(tokens[j][0]) && !DETERMINER_WORD.test(norm(tokens[j][0])));
-          if (!inGroup) subject = true;
+          if (!inGroup) {
+            subject = true;
+            if (pluralGroupOnly(tokens, indexRange(Math.max(j, start), k - 1).filter(d => d !== at), k)) pluralGroup = true;
+          }
         }
       }
       // (a main-clause part of a noun group and the form last, no pronoun — a headline participle with the auxiliary left out: Spiel
@@ -15202,7 +15283,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         (start === 0 || start+1 < tokens.length && /^\p{Lu}/u.test(tokens[start+1][0])));
       // (last: nothing after it in the part, no number either — Die Bücher erschienen 1990 und …)
       const last = at === end && !numberRightAfter(sentence,tokens,at);
-      if (subject && !pronoun && last && !inSeries && !subordinate) return false;
+      // (a subordinate part after the comma — a subordinator or a question word: the sentence goes on with its object or adverbial
+      // clause — makes no headline of a plural group with a determiner: Die Texte beschrieben, was geschah; a bare noun or a singular
+      // group stays one: Spiel verloren, weil …; Das Spiel verloren, weil …; advisor 2.12)
+      const clauseAfter = end+1 < tokens.length && /,/u.test(tokenGap(sentence,tokens,end,end+1)) &&
+        (isQuestionWord(norm(tokens[end+1][0])) || subordinatorAt(sentence,tokens,end+1));
+      if (subject && !pronoun && last && !inSeries && !subordinate && !(clauseAfter && pluralGroup)) return false;
       if (subject && auxiliaryLeftOutAt(sentence,tokens,start,end,at)) return false;
       return subject;
     }
@@ -21115,7 +21201,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a case shown right after the preposition — an article, a pronoun, a contraction)
       // (den / meinen … + a noun by the shared prepositionPhraseCase: auf den Zug Akkusativ, in den Autos / den Hotels Dativ)
       // (an -en determiner — den, seinen, keinen … — by its noun's number, after any preposition)
-      const enNounAt = d => { const k = phraseHead(tokens,d+1); return k >= 0 ? enDeterminerCase(tokens[k][0]) : null; };
+      const enNounAt = d => { const k = phraseHead(tokens,d+1); return k >= 0 ? enDeterminerCase(tokens,k) : null; };
       // The case the group after the preposition at q shows by its form (a contraction, a determiner, the noun's number), or null.
       const shownCase = q => contractionCaseOf(norm(tokens[q][0])) || (tokens[q+1] && (PHRASE_EN_DET_ANY.test(norm(tokens[q+1][0])) ? enNounAt(q+1) :
         objectCase[norm(tokens[q+1][0])] || determinedCase[norm(tokens[q+1][0])])) || prepositionPhraseCase(tokens,q,clause.end) || null;
@@ -25863,6 +25949,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const firstMember = clauseBefore || spanStart && (at > cf ? !groupOpen : cf === ab && /\d/u.test(lead));
         let other = false; for (let k = cf; k <= ct; k++) if (otherFinite(k)) { other = true; break; }
         if (firstMember && !other) return finiteClauseTense(word, context, result);
+        // (the finite verb of its part by form — also in a series of finite forms after und / oder / aber or a comma, which the
+        // first-member check above does not see: Die Kinder sangen, tanzten und erschienen pünktlich; advisor 2.12) — not inside a group
+        // opened before it (Ein entschieden besseres Ergebnis)
+        if (!groupOpen && finiteAloneInPart(sentence, tokens, at)) return finiteClauseTense(word, context, result);
       }
       if (at + 1 <= end && !wide.some(k => HABEN_WERDEN.test(low(k))) && /^\s+$/u.test(tokenGap(sentence,tokens,at,(at + 1))) && /^\p{Ll}/u.test(tokens[at + 1][0])) {
         const next = low(at + 1), own = forms.get(next) || [];
