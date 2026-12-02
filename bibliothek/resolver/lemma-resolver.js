@@ -10929,19 +10929,33 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (bare && (/[ns]$/u.test(n) || !readings.length || readings.some(r => r.number !== "plural"))) return null;
       const classes = nounClassSets || EMPTY_NOUN_CLASSES;
       const uncounted = measure || classes.time.has(n) || classes.measure.has(n) || k < end && PATH_AFTER_GROUP.test(norm(tokens[k+1][0]));
-      const fits = features.filter(f => !readings.length || readings.some(r => r.number === f.number && (f.number === "plural" || !r.gender || !f.gender || r.gender === f.gender)));
+      const fits = features.filter(f => !readings.length || readings.some(r => r.number === f.number && (!r.cases || r.cases.includes(f.case)) &&
+        (f.number === "plural" || !r.gender || !f.gender || r.gender === f.gender)));
       return {last:k, cases:new Set(fits.map(f => f.case)), uncounted};
     }
-    // The noun's readings — {number, gender}: the plural when the form is its plural, else the singular of its gender — by our cards,
-    // or by the external dictionary for a noun only it knows (read before: warmExternalNounReadings); [] for a word found nowhere.
+    // The noun's readings — {number, gender, cases}: the plural when the form is its plural (cases — the ones it may stand in, when not
+    // all), the singular of its gender when the form is the word or another form of it; both for a plural spelled as the singular (der /
+    // die Lehrer; advisor 2.12) — by our cards, or by the external dictionary for a noun only it knows (read before:
+    // warmExternalNounReadings); [] for a word found nowhere.
     const externalNounReadings = new Map();
     function nounNumberGender(n) {
-      const ours = (forms.get(n) || []).filter(e => e.type === "Nomen").map(e => ({word:e.word, article:e.article, plural:[e.plural]}));
-      // (advisor 2.12: the Dativ plural — the plural with -n when it ends in neither -n nor -s: den Leuten, den Kindern; not Frauen, Autos —
-      // is a plural too)
-      const pluralForms = x => { const p = norm(String(x || "")); return /[ns]$/u.test(p) ? [p] : [p, p + "n"]; };
-      return (ours.length ? ours : externalNounReadings.get(n) || []).map(e => (e.plural || []).some(x => pluralForms(x).includes(n)) && norm(String(e.word || "")) !== n
-        ? {number:"plural"} : {number:"singular", gender:ARTICLE_GENDER[norm(String(e.article || "")).split(/\s/u)[0]] || null});
+      const ours = (forms.get(n) || []).filter(e => e.type === "Nomen").map(e => ({word:e.word, article:e.article, plural:[e.plural], pluralOnly:!!e.plural_only}));
+      return (ours.length ? ours : externalNounReadings.get(n) || []).flatMap(e => {
+        const out = [];
+        for (const x of e.plural || []) {
+          const p = norm(String(x || ""));
+          if (!p) continue;
+          // (the plural form itself: Nom / Akk / Gen; the Dativ too only when it ends in -n / -s — Wagen, Mädchen, Autos; Lehrer is no Dativ)
+          if (p === n) out.push(/[ns]$/u.test(p) ? {number:"plural"} : {number:"plural", cases:["nominative","accusative","genitive"]});
+          // (advisor 2.12: the Dativ plural — the plural with -n when it ends in neither -n nor -s: den Leuten, den Kindern, den Lehrern)
+          else if (!/[ns]$/u.test(p) && p + "n" === n) out.push({number:"plural"});
+        }
+        // (the singular of its gender: the word itself, or any other form of the card — a plural spelled as the singular gives both:
+        // der Lehrer, die Lehrer; a plural-only card none — die Leute)
+        if (!e.pluralOnly && (!out.length || norm(String(e.word || "")) === n))
+          out.push({number:"singular", gender:ARTICLE_GENDER[norm(String(e.article || "")).split(/\s/u)[0]] || null});
+        return out;
+      });
     }
     // The external records of the capitalised words of tokens[start..end] that our cards do not know, once per word.
     async function warmExternalNounReadings(tokens, start, end) {
@@ -15217,15 +15231,33 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         caseReadings(w).some(r => r.case === "nominative" && pluralTableReading(r) && r.family !== "der" && !/·Pronomen$/u.test(r.family)) && groupEndsAt(k+1);
     }
     // Is the group of the determiners at tokens dets and the noun at k a plural one only — the determiners' nominative readings agree with
-    // our noun card in the plural and in no singular (die Texte; die Forscher — the plural spelled as the singular: die is no masculine
-    // singular; die Leute — a plural-only card; not das Spiel, die Mannschaft)? A noun of no card of ours — no.
+    // the readings of our noun card (nounNumberGender) in the plural and in no singular (die Texte; die Forscher — the plural spelled as
+    // the singular: die is no masculine singular; die Leute — a plural-only card; not das Spiel, die Mannschaft)? A noun of no card of
+    // ours — no.
     function pluralGroupOnly(tokens, dets, k) {
-      const w = norm(tokens[k][0]), cards = (forms.get(w) || []).filter(e => e.type === "Nomen");
-      const plural = cards.some(e => norm(String(e.plural || "")) === w);
-      const genders = cards.filter(e => norm(String(e.word || "")) === w && !e.plural_only).map(e => ARTICLE_GENDER[norm(String(e.article || "")).split(/\s/u)[0]] || null);
+      const nouns = (forms.get(norm(tokens[k][0])) || []).some(e => e.type === "Nomen") ? nounNumberGender(norm(tokens[k][0])) : [];
+      const plural = nouns.some(r => r.number === "plural" && (!r.cases || r.cases.includes("nominative")));
+      const genders = nouns.filter(r => r.number === "singular").map(r => r.gender || null);
       const readings = dets.flatMap(d => caseReadings(norm(tokens[d][0])).filter(r => r.case === "nominative"));
       return plural && readings.some(pluralTableReading) &&
         !readings.some(r => r.number === "singular" && genders.some(g => !g || !r.gender || g === r.gender));
+    }
+    // Does the form at token at open a second part after und / oder / aber with its verb second (advisor 2.12)? Right after the joining
+    // word, with a group without a preposition right after it: a pronoun or a determiner of the shared table or of our cards, a noun
+    // (Das Haus ist alt und gehört mir / der Stadt; waren müde und verstanden nichts), or an adverb / adjective (erschienen pünktlich). A
+    // participle sharing the auxiliary of the part before stands last in its part, and a bare group or word is not put after it; a group
+    // with a preposition or of time / measure is (Das Haus ist alt und bewohnt von Studenten; gehört die ganze Nacht), so it is no sign.
+    function secondPartVerbAt(sentence, tokens, at) {
+      // (a word of the part before the joining word too — the tokens may be those of one part: und lief hinaus)
+      if (at < 2 || at+1 >= tokens.length || !/^(?:und|oder|aber)$/u.test(norm(tokens[at-1][0])) || !/^\s+$/u.test(tokenGap(sentence,tokens,at,at+1))) return false;
+      const next = tokens[at+1], w = norm(next[0]);
+      if (prepositions.has(w) || isContraction(next[0]) || auxiliaryAt(tokens,at+1) || participleLikeWord(next[0]) ||
+          /^(?:worden|geworden|gewesen|und|oder|aber)$/u.test(w)) return false;
+      // (a group of time or measure is put after a participle too: Es wurde gesungen und gehört die ganze Nacht — the uncounted group of
+      // nominativeAccusativeGroupAt; reviewer 2.12)
+      if (nominativeAccusativeGroupAt(tokens, at+1, partSpanAt(sentence,tokens,at,FINITE_ALONE_PART).end)?.uncounted) return false;
+      return caseReadings(w).length > 0 || /^\p{Lu}/u.test(next[0]) || !finiteVerbToken(next) &&
+        ((forms.get(w) || []).some(e => ["Pronomen","Adverb"].includes(e.type)) || adjectiveReadingOf(w));
     }
     function finiteAloneInPart(sentence, tokens, at) {
       if (!tokens[at] || norm(tokens[at-1]?.[0] ?? "") === "zu") return false;
@@ -15247,17 +15279,23 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         for (let j = joinerBefore(m); j >= 1 && finiteVerbToken(tokens[m]) && finiteVerbToken(tokens[j-1]) && memberBefore(j); j = joinerBefore(m)) m = j - 1;
         start = partSpanAt(sentence,tokens,m,FINITE_ALONE_PART).start;
       }
+      // (a second part with its verb second shares the subject of the part before; that part's auxiliary and finite verb do not count:
+      // Die Kinder sind gekommen und erschienen pünktlich; advisor 2.12)
+      const second = !inSeries && secondPartVerbAt(sentence,tokens,at);
+      if (second) start = partSpanAt(sentence,tokens,at-2,FINITE_ALONE_PART).start;
+      // Does token k stand in the part before the joining word of a second part?
+      const before = k => second && k < at - 1;
       // (a part opened by und / oder / aber whose form is not right after it needs a pronoun subject: a noun there may be the object
       // of a series with the auxiliary before — »Ich habe gekegelt,« antwortete er, »und ein paar Heller verloren.«)
-      const openedByCoordinator = !inSeries && /^(?:und|oder|aber|sowie)$/u.test(norm(tokens[start][0]));
+      const openedByCoordinator = !inSeries && !second && /^(?:und|oder|aber|sowie)$/u.test(norm(tokens[start][0]));
       let subject = false, pronoun = false, pluralGroup = false;
       for (let k = start; k <= end; k++) {
         if (k === at) continue;
         const w = norm(tokens[k][0]);
         // (an auxiliary of the part: also the Partizip II of one — erhoben worden, gewesen)
-        if (auxiliaryAt(tokens,k) || /^(?:worden|geworden|gewesen|gehabt)$/u.test(norm(tokens[k][0])) ||
-            verbRowsAt(tokens,k).some(r => MODAL_VERB_SET.has(r.base))) return false;
-        if (finiteVerbToken(tokens[k]) && !(inSeries && k < at)) return false;
+        if (!before(k) && (auxiliaryAt(tokens,k) || /^(?:worden|geworden|gewesen|gehabt)$/u.test(norm(tokens[k][0])) ||
+            verbRowsAt(tokens,k).some(r => MODAL_VERB_SET.has(r.base)))) return false;
+        if (finiteVerbToken(tokens[k]) && !(inSeries && k < at) && !before(k)) return false;
         if (["ich","du","er","ihr","man"].includes(w)) return false;
         // (a relative die / welche opening the part — not an article before its noun: …, der St. Agatha-Orden verliehen)
         const article = k+1 < tokens.length && /^\p{Lu}/u.test(tokens[k+1][0]);
@@ -18259,7 +18297,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // loben / geloben, geleitet — leiten / geleiten). With no auxiliary, modal or lassen in its part of the sentence and a
       // subject there (a pronoun, a noun or a name not inside a prepositional phrase), the word is the finite verb: only the twin
       // that has a finite form here (Das Buch gehört mir, Wem gehört das?). A participle phrase without a subject (Kaum gehört,
-      // war er weg; Oft gelobt, selten bezahlt) and any auxiliary (Er hat es gesehen und gehört) keep the choice.
+      // war er weg; Oft gelobt, selten bezahlt) and any auxiliary (Er hat es gesehen und gehört) keep the choice — but the one of the
+      // part before a second part with its verb second (secondPartVerbAt: Das Haus ist alt und gehört mir).
       'twin-finite-form'(f) {
         const {tokens,index} = f;
         const verbs = f.candidates.filter(c => canonicalPos(c.pos) === "Verb");
@@ -18279,7 +18318,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // The lower-case word at token i.
         const T = i => norm(tokens[i][0]);
         const AUX = new Set(["haben","sein","werden","lassen",...MODAL_VERB_SET]);
-        for (let i = left; i <= right; i++) if (i !== index && (verbAnalyses.get(T(i)) || []).some(a => AUX.has(norm(a.base)))) return undefined;
+        // (the auxiliary of the part before und does not take the form of a second part with its verb second: Das Haus ist alt und gehört
+        // mir; advisor 2.12)
+        const from = secondPartVerbAt(f.sentence,tokens,index) ? index - 1 : left;
+        for (let i = from; i <= right; i++) if (i !== index && (verbAnalyses.get(T(i)) || []).some(a => AUX.has(norm(a.base)))) return undefined;
         // (als / wie before a noun: a predicate or a comparison, no subject — als Wildhüter noch geduldet)
         const isPrep = w => prepositions.has(w) || /^(?:als|wie)$/u.test(w);
         // Does a preposition stand right before token i (inside the window)?
