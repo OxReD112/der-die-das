@@ -3164,7 +3164,7 @@
   "notes_tr": [
    "Konuşma dilinde; şaşkınlık, sıkıntı ya da hayranlık ünlemi. Ayrıca Mensch! ile: Mensch, ist das schön! Cümle başında tek başına Mann, sıklıkla hitaptır (“koca”, “ahbap”): Mann, steh auf!"
   ],
-  "_src": "f6a246ef",
+  "_src": "f3e73d01",
   "_src_reader": "d792fadd"
  },
  "expression-341": {
@@ -4483,5 +4483,23 @@
   ],
   "_src": "db700fc7",
   "_src_reader": "45f77e02"
+ },
+ "expression-479": {
+  "translation_tr": "(konuş.) çok şükür!, Allah'a şükür! (rahatlama ünlemi); neyse ki",
+  "example_tr": "Çok şükür! Tren yine de bekledi.",
+  "notes_tr": [
+   "Cümle içinde — “neyse ki”: Die Prüfung war, Gott sei Dank, leichter als gedacht. — Sınav, neyse ki, düşündüğümüzden kolaydı. Benzer: zum Glück, glücklicherweise."
+  ],
+  "_src": "33bad22b",
+  "_src_reader": "cb1cfc5a"
+ },
+ "expression-480": {
+  "translation_tr": "(konuş.) birini yüzüstü bırakmak, birini sorunlarıyla baş başa bırakmak",
+  "example_tr": "Proje başarısız olunca patron bizi yüzüstü bıraktı.",
+  "notes_tr": [
+   "Benzer: jemanden im Stich lassen. Karıştırılmamalı: gerçek anlamı — Die Kinder spielten im Regen. — Çocuklar yağmurda oynuyordu."
+  ],
+  "_src": "ba30b4b7",
+  "_src_reader": "604f0b87"
  }
 }

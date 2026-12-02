@@ -86,7 +86,7 @@
  "adjective-029": {
   "translation_pl": "przejęty, podekscytowany; pobudzony",
   "example_pl": "Dzieci są podekscytowane wycieczką.",
-  "_src": "c227e8da",
+  "_src": "779e7376",
   "_src_reader": "c0ec000a"
  },
  "adjective-030": {
@@ -734,7 +734,7 @@
  "adjective-185": {
   "translation_pl": "szczególny; wyjątkowy",
   "usage_note_pl": "Tylko przed rzeczownikiem: ein besonderer Tag. Przysłówek besonders.",
-  "example_pl": "Dziś jest wyjątkowy dzień.",
+  "example_pl": "Dziś jest szczególny dzień.",
   "_src": "489818e4",
   "_src_reader": "48604eba"
  },
@@ -1819,7 +1819,7 @@
  "adjective-376": {
   "translation_pl": "zbędny; niepotrzebny",
   "example_pl": "Ta dyskusja jest zbędna.",
-  "_src": "128d33e2",
+  "_src": "8181e8ff",
   "_src_reader": "463a996d"
  },
  "adjective-377": {
@@ -3055,8 +3055,8 @@
  "adjective-568": {
   "translation_pl": "uzbrojony; (przen.) uzbrojony, zaopatrzony (w coś)",
   "example_pl": "Przed wejściem do banku stało dwóch uzbrojonych ochroniarzy.",
-  "usage_note_pl": "W znaczeniu „zaopatrzony (w coś)” — żartobliwie: mit einer Kamera bewaffnet — uzbrojony w aparat fotograficzny.",
-  "_src": "f307f521",
+  "usage_note_pl": "Żartobliwie — o rzeczach w rękach: mit einer Kamera bewaffnet — uzbrojony w aparat fotograficzny.",
+  "_src": "15c1733b",
   "_src_reader": "9f80a467"
  },
  "adjective-569": {

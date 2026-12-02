@@ -85,8 +85,8 @@
  },
  "adjective-029": {
   "translation_tr": "heyecanlı; coşkulu",
-  "example_tr": "Çocuklar gezi için coşkulu.",
-  "_src": "c227e8da",
+  "example_tr": "Çocuklar gezi için heyecanlı.",
+  "_src": "779e7376",
   "_src_reader": "c0ec000a"
  },
  "adjective-030": {
@@ -732,9 +732,9 @@
   "_src_reader": "f7315d06"
  },
  "adjective-185": {
-  "translation_tr": "kendine has, kendine özgü; özel",
+  "translation_tr": "özel; kendine özgü, kendine has",
   "usage_note_tr": "Yalnızca isimden önce gelir: ein besonderer Tag. Zarf: besonders.",
-  "example_tr": "Bugün kendine özgü bir gün.",
+  "example_tr": "Bugün özel bir gün.",
   "_src": "489818e4",
   "_src_reader": "48604eba"
  },
@@ -1819,7 +1819,7 @@
  "adjective-376": {
   "translation_tr": "fazla, fazladan, yersiz; gereksiz",
   "example_tr": "Bu tartışma yersiz.",
-  "_src": "128d33e2",
+  "_src": "8181e8ff",
   "_src_reader": "463a996d"
  },
  "adjective-377": {
@@ -3055,8 +3055,8 @@
  "adjective-568": {
   "translation_tr": "silahlı; (mec.) (bir şeyle) donanmış, kuşanmış",
   "example_tr": "Bankanın girişinde iki silahlı güvenlik görevlisi duruyordu.",
-  "usage_note_tr": "“(bir şeyle) donanmış” anlamında şaka yollu: mit einer Kamera bewaffnet — fotoğraf makinesiyle silahlanmış.",
-  "_src": "f307f521",
+  "usage_note_tr": "Şaka yollu — eldeki eşyalar için: mit einer Kamera bewaffnet — fotoğraf makinesiyle silahlanmış.",
+  "_src": "15c1733b",
   "_src_reader": "9f80a467"
  },
  "adjective-569": {

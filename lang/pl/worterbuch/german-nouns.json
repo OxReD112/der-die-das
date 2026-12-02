@@ -1537,7 +1537,7 @@
   "_src_reader": "0ab1bc38"
  },
  "noun-228": {
-  "translation_pl": "uczeń",
+  "translation_pl": "uczeń (w szkole); uczeń (mistrza)",
   "example_pl": "W klasie jest 25 uczniów.",
   "_src": "4e48d968",
   "_src_reader": "2fafa01f"
@@ -2248,7 +2248,7 @@
  "noun-327": {
   "translation_pl": "wycieczka; spacer, przejażdżka; wypad za miasto",
   "example_pl": "W niedzielę jedziemy na wycieczkę nad jezioro.",
-  "_src": "7db9c466",
+  "_src": "3578720f",
   "_src_reader": "f10084ed"
  },
  "noun-328": {
@@ -5388,7 +5388,7 @@
  "noun-808": {
   "translation_pl": "rodzaj, gatunek; sposób, sposób bycia",
   "example_pl": "Jakiego rodzaju muzyki lubisz słuchać?",
-  "plural_note_pl": "W znaczeniu „sposób bycia” (Das ist nicht seine Art) występuje bez liczby mnogiej.",
+  "plural_note_pl": "Gdy chodzi o sposób bycia (Das ist nicht seine Art), słowo występuje bez liczby mnogiej.",
   "_src": "4850cd1e",
   "_src_reader": "750d79b7"
  },
@@ -5699,15 +5699,15 @@
  "noun-849": {
   "translation_pl": "zajęcie; praca; zatrudnienie; zgłębianie, rozważanie (czegoś)",
   "example_pl": "Czytanie to moje ulubione zajęcie w weekendy.",
-  "plural_note_pl": "W znaczeniu „zatrudnienie (pracowników)” występuje bez liczby mnogiej.",
+  "plural_note_pl": "W znaczeniu „zatrudnienie” występuje bez liczby mnogiej.",
   "complements": [
    {
     "meaning_pl": "zgłębianie, rozważanie (czegoś)",
-    "note_pl": "zajmowanie się czymś: die Beschäftigung mit Kunst"
+    "note_pl": "zgłębianie czegoś, zajmowanie się czymś (nauką, sztuką): die Beschäftigung mit Kunst"
    }
   ],
-  "_src": "a37003f5",
-  "_src_reader": "46da8bdb"
+  "_src": "b3433fe0",
+  "_src_reader": "4c1277fa"
  },
  "noun-850": {
   "translation_pl": "poprawa; wyzdrowienie",
@@ -6564,7 +6564,7 @@
  "noun-982": {
   "translation_pl": "ciśnienie, presja; naciśnięcie",
   "example_pl": "Przed egzaminem jest pod dużą presją.",
-  "plural_note_pl": "W znaczeniach „naciśnięcie” i „presja (na kogoś)” — bez liczby mnogiej; Drücke (rzadziej Drucke) — w fizyce. Der Druck „druk” — inne słowo (Plural Drucke).",
+  "plural_note_pl": "W znaczeniach „naciśnięcie” i „presja” (na kogoś) — bez liczby mnogiej; Drücke (rzadziej Drucke) — w fizyce. Der Druck „druk” — inne słowo (Plural Drucke).",
   "complements": [
    {
     "note_pl": "presja na kogoś, coś: Druck auf die Regierung; naciśnięcie czegoś: ein Druck auf den Knopf"
@@ -11560,7 +11560,7 @@
  "noun-1715": {
   "translation_pl": "stosunek, proporcja; stosunki; warunki",
   "example_pl": "Stosunek wody do ryżu wynosi dwa do jednego.",
-  "plural_note_pl": "W znaczeniu „warunki, okoliczności” występuje tylko w liczbie mnogiej: Verhältnisse.",
+  "plural_note_pl": "W znaczeniu „warunki” występuje tylko w liczbie mnogiej: Verhältnisse.",
   "complements": [
    {
     "note_pl": "stosunek czegoś do czegoś: das Verhältnis von Arbeit zu Freizeit",
@@ -25802,9 +25802,8 @@
  "noun-3809": {
   "translation_pl": "osłabienie, spadek (sił, gospodarki)",
   "example_pl": "Spadek popytu uderza przede wszystkim w małe firmy.",
-  "usage_note_pl": "Termin ekonomiczny.",
-  "_src": "33599c5e",
-  "_src_reader": "1494f798"
+  "_src": "d02f8c8f",
+  "_src_reader": "802ce8a1"
  },
  "noun-3810": {
   "translation_pl": "występowanie w obronie, poparcie (kogoś, czegoś); wejście (czynność), wchodzenie",
@@ -29449,7 +29448,7 @@
  "noun-4363": {
   "translation_pl": "istota, stworzenie, stwór; (żałosna, nędzna) istota, kreatura; marionetka, (bezwolne) narzędzie (w czyichś rękach)",
   "example_pl": "W baśni w ciemnym lesie żyje dziwne stworzenie z trojgiem oczu.",
-  "usage_note_pl": "W znaczeniu „istota, stworzenie” — książkowo; w znaczeniu „marionetka” — pejoratywnie.",
+  "usage_note_pl": "W znaczeniu „istota, stworzenie, stwór” — książkowo; w znaczeniu „marionetka, (bezwolne) narzędzie (w czyichś rękach)” — pejoratywnie.",
   "_src": "e0994bdd",
   "_src_reader": "7d3cd257"
  },
@@ -31611,9 +31610,9 @@
  "noun-4696": {
   "translation_pl": "maskowanie, kamuflaż",
   "example_pl": "Zielone futro służy leniwcowi za kamuflaż w lesie deszczowym.",
-  "plural_note_pl": "W znaczeniu „maskowanie” (jako czynność) — bez lm.",
-  "_src": "6386136d",
-  "_src_reader": "a055f49d"
+  "plural_note_pl": "O czynności — bez liczby mnogiej.",
+  "_src": "124099cd",
+  "_src_reader": "1bb3d45d"
  },
  "noun-4697": {
   "translation_pl": "tatuaż; tatuowanie",

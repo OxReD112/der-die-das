@@ -338,9 +338,9 @@
  },
  "pronoun-045": {
   "translation_tr": "hiçbir; hiçbiri, tek bir tane bile",
-  "example_tr": "Kalemin var mı? – Hayır, hiçbir kalemim yok.",
+  "example_tr": "Kalemin var mı? – Hayır, tek bir tane bile yok.",
   "usage_note_tr": "İsimden önce: kein Buch. İsimsiz: keiner, keine, keines/keins. Karıştırılmamalı: nicht — fiili ya da bir özelliği olumsuzlar.",
-  "_src": "d7c74a66",
+  "_src": "1bb5c5be",
   "_src_reader": "e200ccad"
  },
  "pronoun-046": {

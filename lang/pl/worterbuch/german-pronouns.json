@@ -338,9 +338,9 @@
  },
  "pronoun-045": {
   "translation_pl": "żaden; ani jeden",
-  "example_pl": "Masz długopis? — Nie, nie mam.",
+  "example_pl": "Masz długopis? — Nie, nie mam ani jednego.",
   "usage_note_pl": "Przed rzeczownikiem: kein Buch. Bez rzeczownika: keiner, keine, keines/keins. Nie mylić z nicht, które neguje czasownik lub cechę.",
-  "_src": "d7c74a66",
+  "_src": "1bb5c5be",
   "_src_reader": "e200ccad"
  },
  "pronoun-046": {

@@ -2247,8 +2247,8 @@
  },
  "noun-327": {
   "translation_tr": "yolculuk, gezi; gezinti; şehir dışı gezisi",
-  "example_tr": "Pazar günü göle gezintiye gidiyoruz.",
-  "_src": "7db9c466",
+  "example_tr": "Pazar günü göle geziye gidiyoruz.",
+  "_src": "3578720f",
   "_src_reader": "f10084ed"
  },
  "noun-328": {
@@ -5388,7 +5388,7 @@
  "noun-808": {
   "translation_tr": "tür, çeşit; yol, tarz, biçim",
   "example_tr": "Ne tür müzik dinlemeyi seversin?",
-  "plural_note_tr": "“Davranış tarzı” anlamında (Das ist nicht seine Art) çoğulu kullanılmaz.",
+  "plural_note_tr": "Davranış tarzından söz edilirken (Das ist nicht seine Art) kelimenin çoğulu kullanılmaz.",
   "_src": "4850cd1e",
   "_src_reader": "750d79b7"
  },
@@ -5699,15 +5699,15 @@
  "noun-849": {
   "translation_tr": "uğraş, meşguliyet; iş; istihdam; (bir şeyi) inceleme, (bir şey) üzerinde durma",
   "example_tr": "Kitap okumak hafta sonları en sevdiğim uğraştır.",
-  "plural_note_tr": "“İstihdam (çalışanların)” anlamında çoğulu kullanılmaz.",
+  "plural_note_tr": "“istihdam” anlamında çoğulu kullanılmaz.",
   "complements": [
    {
     "meaning_tr": "(bir şeyi) inceleme, (bir şey) üzerinde durma",
-    "note_tr": "bir şeyle uğraşma: die Beschäftigung mit Kunst"
+    "note_tr": "bir şeyi inceleme, bir şeyle uğraşma (bilimle, sanatla): die Beschäftigung mit Kunst"
    }
   ],
-  "_src": "a37003f5",
-  "_src_reader": "46da8bdb"
+  "_src": "b3433fe0",
+  "_src_reader": "4c1277fa"
  },
  "noun-850": {
   "translation_tr": "düzelme, iyileşme; şifa, sağlığına kavuşma",
@@ -6564,7 +6564,7 @@
  "noun-982": {
   "translation_tr": "baskı, basınç; basma (bir düğmeye)",
   "example_tr": "Sınavdan önce büyük bir baskı altında.",
-  "plural_note_tr": "“basma (bir düğmeye)” ve “(birine) baskı” anlamlarında çoğulu yok; Drücke (daha nadiren Drucke) — fizikte. Der Druck “matbaa baskısı” başka bir kelimedir (Plural Drucke).",
+  "plural_note_tr": "“basma (bir düğmeye)” anlamında ve birine yapılan baskı anlamında çoğulu yok; Drücke (daha nadiren Drucke) — fizikte. Der Druck “matbaa baskısı” başka bir kelimedir (Plural Drucke).",
   "complements": [
    {
     "note_tr": "birine / bir şeye baskı: Druck auf die Regierung; bir şeye basma: ein Druck auf den Knopf"
@@ -11560,7 +11560,7 @@
  "noun-1715": {
   "translation_tr": "oran, orantı; ilişki; koşullar",
   "example_tr": "Suyun pirince oranı ikiye bir.",
-  "plural_note_tr": "“Koşullar, durum” anlamında yalnızca çoğul kullanılır: Verhältnisse.",
+  "plural_note_tr": "“koşullar” anlamında yalnızca çoğul kullanılır: Verhältnisse.",
   "complements": [
    {
     "note_tr": "bir şeyin bir şeye oranı: das Verhältnis von Arbeit zu Freizeit",
@@ -25803,9 +25803,8 @@
  "noun-3809": {
   "translation_tr": "zayıflama, düşüş (gücün, ekonominin)",
   "example_tr": "Talepteki düşüş en çok küçük işletmeleri etkiliyor.",
-  "usage_note_tr": "Ekonomi terimi.",
-  "_src": "33599c5e",
-  "_src_reader": "1494f798"
+  "_src": "d02f8c8f",
+  "_src_reader": "802ce8a1"
  },
  "noun-3810": {
   "translation_tr": "savunma, destekleme (biri / bir şey için); giriş (eylem), içeri girme",
@@ -31612,9 +31611,9 @@
  "noun-4696": {
   "translation_tr": "kamuflaj, gizlenme",
   "example_tr": "Yeşil kürk, tembel hayvana yağmur ormanında kamuflaj görevi görüyor.",
-  "plural_note_tr": "“kamuflaj, gizlenme” anlamında (eylem olarak) çoğulu yok.",
-  "_src": "6386136d",
-  "_src_reader": "a055f49d"
+  "plural_note_tr": "Eylem anlamında çoğulu yok.",
+  "_src": "124099cd",
+  "_src_reader": "1bb3d45d"
  },
  "noun-4697": {
   "translation_tr": "dövme; dövme yapma",

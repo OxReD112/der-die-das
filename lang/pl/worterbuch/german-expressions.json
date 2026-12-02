@@ -3162,9 +3162,9 @@
   "translation_pl": "o rany!, a to dopiero!; o mój Boże!",
   "example_pl": "O rany, mało brakowało!",
   "notes_pl": [
-   "Pot., wykrzyknienie zdziwienia, irytacji lub zachwytu. Także Mensch!: Mensch, ist das schön! Samo Mann, na początku zdania to często zwrot do kogoś („mężu”, „stary”): Mann, steh auf!."
+   "Pot., wykrzyknienie zdziwienia, irytacji lub zachwytu. Także Mensch!: Mensch, ist das schön! Samo Mann, na początku zdania to często zwrot do kogoś („mężu”, „stary”): Mann, steh auf!"
   ],
-  "_src": "f6a246ef",
+  "_src": "f3e73d01",
   "_src_reader": "d792fadd"
  },
  "expression-341": {
@@ -4483,5 +4483,23 @@
   ],
   "_src": "db700fc7",
   "_src_reader": "45f77e02"
+ },
+ "expression-479": {
+  "translation_pl": "(pot.) dzięki Bogu! (okrzyk ulgi); na szczęście",
+  "example_pl": "Dzięki Bogu! Pociąg jednak zaczekał.",
+  "notes_pl": [
+   "Wewnątrz zdania — „na szczęście”: Die Prüfung war, Gott sei Dank, leichter als gedacht. — Egzamin okazał się, na szczęście, łatwiejszy, niż myślano. Podobnie: zum Glück, glücklicherweise."
+  ],
+  "_src": "33bad22b",
+  "_src_reader": "cb1cfc5a"
+ },
+ "expression-480": {
+  "translation_pl": "(pot.) zostawić (kogoś) na lodzie, zostawić (kogoś) samego z jego problemami",
+  "example_pl": "Kiedy projekt upadł, szef zostawił nas na lodzie.",
+  "notes_pl": [
+   "Podobnie: jemanden im Stich lassen. Nie mylić ze znaczeniem dosłownym: Die Kinder spielten im Regen. — Dzieci bawiły się w deszczu."
+  ],
+  "_src": "ba30b4b7",
+  "_src_reader": "604f0b87"
  }
 }

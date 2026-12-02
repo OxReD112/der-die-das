@@ -2212,14 +2212,14 @@
  },
  "verb-190": {
   "translation_tr": "(üniversitede) okumak; incelemek",
-  "usage_note_tr": "“(üniversitede) okumak” anlamında yalnızca yükseköğrenim için; genel olarak öğrenmek — lernen.",
+  "usage_note_tr": "studieren yalnızca üniversitede okumak için kullanılır; genel olarak öğrenmek — lernen.",
   "example_tr": "Kuzenim Leipzig'de tıp okuyor.",
   "complements": [
    {
     "note_tr": "(üniversitede) bir şey okumak, bir şeyi incelemek: Sie studiert Medizin."
    }
   ],
-  "_src": "406fe6ce",
+  "_src": "3d905f4c",
   "_src_reader": "0051e628"
  },
  "verb-191": {
@@ -3351,7 +3351,7 @@
   "example_tr": "Doktor bana üç günlük hastalık raporu verdi.",
   "complements": [
    {
-    "note_tr": "birine hastalık raporu vermek: Der Arzt hat sie für eine Woche krankgeschrieben."
+    "note_tr": "birine hastalık raporu vermek (kimi — Akkusativ'de): Der Arzt hat sie für eine Woche krankgeschrieben."
    }
   ],
   "_src": "6ac2fc4b",
@@ -5296,13 +5296,13 @@
  },
  "verb-469": {
   "translation_tr": "aceleyle gitmek; acele etmek",
-  "usage_note_tr": "“acil olmak” anlamında Perfekt haben ile: Es eilt! — Acil!",
+  "usage_note_tr": "Acil bir iş için (es eilt, die Sache eilt) — Perfekt haben ile: Es eilt! — Acil!",
   "example_tr": "Aceleyle istasyona gitti.",
   "reflexive": {
    "translation_tr": "acele etmek, çabuk olmak",
    "example_tr": "Acele et, yoksa geç kalacağız!"
   },
-  "_src": "73e085d6",
+  "_src": "cf6308e0",
   "_src_reader": "76fd7f05"
  },
  "verb-470": {
@@ -6729,14 +6729,14 @@
  },
  "verb-606": {
   "translation_tr": "yararlı olmak, yardımcı olmak",
-  "usage_note_tr": "Diğer biçimi: nutzen. “yararlı olmak” anlamında iki biçim de kullanılır: Das nützt / nutzt nichts. nützen daha çok Güney Almanya'da ve Avusturya'da kullanılır.",
+  "usage_note_tr": "Diğer biçimi: nutzen. “yararlı olmak, yardımcı olmak” anlamında iki biçim de kullanılır: Das nützt / nutzt nichts. nützen daha çok Güney Almanya'da ve Avusturya'da kullanılır.",
   "example_tr": "Bu bana maalesef hiç yardımcı olmuyor.",
   "complements": [
    {
     "note_tr": "birine yararlı olmak"
    }
   ],
-  "_src": "f3d80755",
+  "_src": "9f373601",
   "_src_reader": "d658ed48"
  },
  "verb-607": {
@@ -6946,7 +6946,7 @@
  },
  "verb-2768": {
   "translation_tr": "ok gibi gitmek, fırlamak, hızla geçmek",
-  "usage_note_tr": "Hareket anlamında Perfekt sein ile: Das Auto ist um die Ecke geschossen. Sıklıkla kam … (heraus)geschossen — fırlayıp çıktı. “Ateş etmek, (topa) vurmak” anlamında schießen, haben ile. in die Höhe schießen — hızla büyümek. Yön belirtilmeden yalnızca bitkiler için: Der Salat ist geschossen — marul çiçeğe kalktı.",
+  "usage_note_tr": "Hareket anlamında Perfekt sein ile: Das Auto ist um die Ecke geschossen. Sıklıkla kam … (heraus)geschossen — fırlayıp çıktı. Ateş etmek, topa vurmak — schießen, haben ile. in die Höhe schießen — hızla büyümek. Yön belirtilmeden yalnızca bitkiler için: Der Salat ist geschossen — marul çiçeğe kalktı.",
   "example_tr": "Kapı açılır açılmaz köpek ok gibi bahçeye fırladı.",
   "complements": [
    {
@@ -7511,7 +7511,7 @@
  "verb-668": {
   "translation_tr": "düşünüp taşınmak, düşünmek",
   "usage_note_tr": "Ayrılmayan: überlegt. Sıklıkla: sich (Dativ) etwas überlegen — bir şeyi düşünüp karar vermek: Ich überlege es mir. es sich anders überlegen — fikrini değiştirmek.",
-  "example_tr": "Önce iyice düşünmem lazım.",
+  "example_tr": "Önce bir düşünmem lazım.",
   "reflexive": {
    "translation_tr": "iyice düşünmek, karar vermek",
    "note_tr": "sich (Dativ) etwas überlegen"
@@ -8445,7 +8445,7 @@
  },
  "verb-747": {
   "translation_tr": "çekmek; sürüklemek; çekip çıkarmak; nefes çekmek (sigaradan, pipodan); demlenmek (çay, kahve için); cereyan yapmak (es zieht)",
-  "usage_note_tr": "Es zieht! — Cereyan var! “Taşınmak” anlamında ziehen, sein ile.",
+  "usage_note_tr": "Es zieht! — Cereyan var! Taşınmak — ziehen, sein ile.",
   "example_tr": "Kapıyı itmen değil, çekmen gerek.",
   "complements": [
    {
@@ -8806,7 +8806,7 @@
  },
  "verb-780": {
   "translation_tr": "(konuş.) yanmak, açılmak (ışık, ateş için); (konuş.) başlamak (gösteri, ders, gürültü için); (bir şeye karşı) mücadele etmek, (bir şeye) karşı çıkmak; kabul edilebilir olmak, katlanılabilir olmak",
-  "usage_note_tr": "Cihaz için (çalışmaya başlamak) — nötr üslupta: Der Computer geht nicht an. “başlamak” anlamında giderek eskiyen (Die Schule geht morgen wieder an). “kabul edilebilir olmak”: Das mag noch angehen. — Buna hâlâ katlanılır; das geht nicht an — bu kabul edilemez. “(birini) ilgilendirmek” — bu da angehen.",
+  "usage_note_tr": "Cihaz için (çalışmaya başlamak) — nötr üslupta: Der Computer geht nicht an. Derslerin vb. başlaması için (Die Schule geht morgen wieder an) — giderek eskiyen kullanım. “kabul edilebilir olmak, katlanılabilir olmak”: Das mag noch angehen. — Buna hâlâ katlanılır; das geht nicht an — bu kabul edilemez. (Birini) ilgilendirmek — bu da angehen.",
   "example_tr": "Akşamları sokak lambaları kendiliğinden yanıyor.",
   "complements": [
    {
@@ -11294,7 +11294,7 @@
  },
  "verb-1009": {
   "translation_tr": "(edebî) affetmek, bağışlamak; (yerleri, ödülleri) dağıtmak, vermek",
-  "usage_note_tr": "Dağıtmak, vermek: Alle Plätze im Kurs sind schon vergeben. — Kurstaki bütün yerler çoktan doldu. Konuşmada “affetmek” anlamında daha çok: verzeihen.",
+  "usage_note_tr": "Dağıtmak, vermek: Alle Plätze im Kurs sind schon vergeben. — Kurstaki bütün yerler çoktan doldu. Konuşmada vergeben yerine daha çok verzeihen denir.",
   "example_tr": "Beni bir kez daha affedebilir misin? Gerçekten çok üzgünüm.",
   "complements": [
    {
@@ -15570,9 +15570,9 @@
  },
  "verb-1441": {
   "translation_tr": "(teklifsiz) fena hâlde kirletmek; (kaba) berbat etmek, mahvetmek",
-  "usage_note_tr": "Kaba bir kelimedir, özellikle “berbat etmek, mahvetmek” anlamında. Nötr üslupta: schmutzig machen, verderben.",
+  "usage_note_tr": "Nötr üsluptaki kelimeler: schmutzig machen, verderben.",
   "example_tr": "Dikkat et, yeni gömleğini domates sosuyla batırma!",
-  "_src": "3b5e7b9a",
+  "_src": "596850c2",
   "_src_reader": "b6990eb4"
  },
  "verb-1442": {
@@ -21277,9 +21277,9 @@
  },
  "verb-1990": {
   "translation_tr": "(spor jargonu) sert oynamak; (Avusturya, başka yerlerde esk.) ağaç kesmek",
-  "usage_note_tr": "“ağaç kesmek” anlamında Avusturya'da kullanılır, diğer bölgelerde giderek eskiyen bir kullanımdır; genellikle Bäume fällen, abholzen denir. Krş. das Holz — odun, tahta.",
+  "usage_note_tr": "Ağaç kesmek için genellikle Bäume fällen, abholzen denir. Krş. das Holz — odun, tahta.",
   "example_tr": "İkinci yarıda savunma oyuncuları yalnızca sert oynadı.",
-  "_src": "ddeb2984",
+  "_src": "814eb130",
   "_src_reader": "cc8db595"
  },
  "verb-1991": {
@@ -22023,9 +22023,9 @@
  },
  "verb-2061": {
   "translation_tr": "(gizlice) gözetim altında tutmak, (birini) takip etmek",
-  "usage_note_tr": "Polis ve istihbarat servislerinin kullandığı bir kelime. die Observation — gözetim, takip. “(Bilimsel olarak) gözlemlemek” anlamında — (esk.); genellikle beobachten.",
+  "usage_note_tr": "Polis ve istihbarat servislerinin kullandığı bir kelime. die Observation — gözetim, takip. Bilimsel anlamda gözlemlemek — beobachten.",
   "example_tr": "Soruşturmacılar şüpheliyi yakalamadan önce haftalarca gözetim altında tutmuştu.",
-  "_src": "3649619e",
+  "_src": "91517baa",
   "_src_reader": "6584a025"
  },
  "verb-2062": {
@@ -23625,7 +23625,7 @@
  },
  "verb-2215": {
   "translation_tr": "(metni) yeniden yazmak, baştan yazmak; (malı, hesabı) birinin üzerine geçirmek",
-  "usage_note_tr": "Ayrılabilen: schrieb um, hat umgeschrieben. Ayrıca başka birinin adına geçirmek: das Auto auf die Tochter umschreiben lassen. (Başka bir alfabeye) aktarmak. Krş. ayrılmayan umschreiben (hat umschrieben) — başka kelimelerle anlatmak.",
+  "usage_note_tr": "Ayrılabilen: schrieb um, hat umgeschrieben. (Başka bir alfabeye) aktarmak. Krş. ayrılmayan umschreiben (hat umschrieben) — başka kelimelerle anlatmak.",
   "example_tr": "Yayınevinin eleştirisinden sonra yazar son bölümü baştan sona yeniden yazmak zorunda kaldı.",
   "complements": [
    {
@@ -23633,16 +23633,12 @@
     "meaning_tr": "(metni) yeniden yazmak, baştan yazmak"
    },
    {
-    "note_tr": "birinin üzerine geçirmek",
-    "meaning_tr": "(malı, hesabı) birinin üzerine geçirmek"
-   },
-   {
     "note_tr": "bir şeyi (malı, hesabı) birinin üzerine geçirmek: das Haus auf die Kinder umschreiben",
     "meaning_tr": "(malı, hesabı) birinin üzerine geçirmek"
    }
   ],
-  "_src": "85284dc2",
-  "_src_reader": "bc259175"
+  "_src": "d4e13bb0",
+  "_src_reader": "b55b08ae"
  },
  "verb-2216": {
   "translation_tr": "(başka kelimelerle) anlatmak, yeniden ifade etmek; (görevleri, çerçeveyi) belirlemek, tanımlamak",
@@ -23749,14 +23745,14 @@
  },
  "verb-2224": {
   "translation_tr": "(birine) yenilmek, kaybetmek",
-  "usage_note_tr": "Kime — Dativ'de. Ayrılmayan: unterlag, ist unterlegen. “tabi olmak, maruz kalmak” anlamında Perfekt hat ile. unterlegen (sıf.) — geride kalan, daha zayıf.",
+  "usage_note_tr": "Kime — Dativ'de. Ayrılmayan: unterlag, ist unterlegen. (Bir şeye) tabi olmak, maruz kalmak — Perfekt hat ile. unterlegen (sıf.) — geride kalan, daha zayıf.",
   "example_tr": "Finalde favori oyuncu sürpriz bir şekilde Kanadalı genç bir oyuncuya yenildi.",
   "complements": [
    {
     "note_tr": "birine yenilmek"
    }
   ],
-  "_src": "a4fb13b0",
+  "_src": "78e09050",
   "_src_reader": "6c49feca"
  },
  "verb-2225": {
@@ -24363,7 +24359,7 @@
  },
  "verb-2283": {
   "translation_tr": "(edebî) evlenmek, izdivaç etmek",
-  "usage_note_tr": "Yazı dilinde kullanılır, genellikle görkemli düğünler için; günlük dilde — heiraten. sich mit jemandem vermählen. (esk.) (birini) evlendirmek. Karıştırılmamalı: vermahlen — öğütmek.",
+  "usage_note_tr": "Edebî dilde kullanılır, genellikle görkemli düğünler için; günlük dilde — heiraten. sich mit jemandem vermählen. (esk.) (birini) evlendirmek. Karıştırılmamalı: vermahlen — öğütmek.",
   "example_tr": "Veliaht prens mayısta Kopenhaglı bir doktorla evlendi.",
   "complements": [
    {
@@ -28413,9 +28409,9 @@
  },
  "verb-2703": {
   "translation_tr": "oturduğu yerde kalmak; (okul) sınıfta kalmak",
-  "usage_note_tr": "Ayrılabilen: bleibt sitzen, blieb sitzen, ist sitzengeblieben (gerçek anlamda ayrı yazılır: sitzen bleiben, “sınıfta kalmak” anlamında bitişik ya da ayrı yazılır). (konuş.) auf etwas (Dativ) sitzen bleiben — bir şeyi satamamak, elinde kalmak: auf seiner Ware sitzen bleiben.",
+  "usage_note_tr": "Ayrılabilen: bleibt sitzen, blieb sitzen, ist sitzengeblieben (gerçek anlamda ayrı yazılır: sitzen bleiben, okul anlamında bitişik ya da ayrı yazılır). (konuş.) auf etwas (Dativ) sitzen bleiben — bir şeyi satamamak, elinde kalmak: auf seiner Ware sitzen bleiben.",
   "example_tr": "Lütfen uçak tamamen durana kadar yerlerinizden kalkmayın.",
-  "_src": "56310be8",
+  "_src": "e427b096",
   "_src_reader": "7327680b"
  },
  "verb-2704": {
@@ -28497,14 +28493,14 @@
  },
  "verb-2712": {
   "translation_tr": "artakalmak, (birinin) elinde kalmak; (für jemanden / etwas etwas, viel, nichts übrighaben) (birine / bir şeye) sempati duymak, (biriyle / bir şeyle) ilgilenmek (ya da hiç ilgilenmemek)",
-  "usage_note_tr": "Ayrılabilen: hat übrig, hatte übrig. Gerçek anlamda ayrı yazılır: Geld übrig haben, hat übrig gehabt; “sempati duymak” anlamında bitişik: für jemanden etwas übrighaben, hat übriggehabt. Für Musik hat sie viel übrig. — Müziği çok sever. Für ihn hatte sie nichts übrig. — Ona karşı hiçbir şey hissetmiyordu.",
+  "usage_note_tr": "Ayrılabilen: hat übrig, hatte übrig. Gerçek anlamda ayrı yazılır: Geld übrig haben, hat übrig gehabt; ikinci anlamda bitişik: für jemanden etwas übrighaben, hat übriggehabt. Für Musik hat sie viel übrig. — Müziği çok sever. Für ihn hatte sie nichts übrig. — Ona karşı hiçbir şey hissetmiyordu.",
   "example_tr": "Hâlâ biraz ekmeğin kaldı mı?",
   "complements": [
    {
     "note_tr": "bir şey (elinde kalmış olmak)"
    }
   ],
-  "_src": "de1fc5bc",
+  "_src": "6fa4019b",
   "_src_reader": "abec2e92"
  },
  "verb-2713": {

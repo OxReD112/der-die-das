@@ -2212,14 +2212,14 @@
  },
  "verb-190": {
   "translation_pl": "studiować (na uczelni); studiować, badać",
-  "usage_note_pl": "W znaczeniu „uczyć się” — tylko o uczelni; uczyć się w ogóle — lernen.",
+  "usage_note_pl": "Uczyć się w sensie studieren można tylko na uczelni; uczyć się w ogóle — lernen.",
   "example_pl": "Moja kuzynka studiuje medycynę w Lipsku.",
   "complements": [
    {
     "note_pl": "studiować coś: Sie studiert Medizin."
    }
   ],
-  "_src": "406fe6ce",
+  "_src": "3d905f4c",
   "_src_reader": "0051e628"
  },
  "verb-191": {
@@ -3351,7 +3351,7 @@
   "example_pl": "Lekarka wystawiła mi zwolnienie na trzy dni.",
   "complements": [
    {
-    "note_pl": "wystawiać komuś zwolnienie lekarskie: Der Arzt hat sie für eine Woche krankgeschrieben."
+    "note_pl": "wystawiać komuś zwolnienie lekarskie (osoba — w Akkusativie): Der Arzt hat sie für eine Woche krankgeschrieben."
    }
   ],
   "_src": "6ac2fc4b",
@@ -5296,13 +5296,13 @@
  },
  "verb-469": {
   "translation_pl": "spieszyć (dokądś); spieszyć się",
-  "usage_note_pl": "W znaczeniu „być pilnym” Perfekt z haben: Es eilt! — To pilne!",
+  "usage_note_pl": "O pilnej sprawie (es eilt, die Sache eilt) — Perfekt z haben: Es eilt! — To pilne!",
   "example_pl": "Pospieszyła na dworzec.",
   "reflexive": {
    "translation_pl": "spieszyć się",
    "example_pl": "Pospiesz się, bo się spóźnimy!"
   },
-  "_src": "73e085d6",
+  "_src": "cf6308e0",
   "_src_reader": "76fd7f05"
  },
  "verb-470": {
@@ -6729,14 +6729,14 @@
  },
  "verb-606": {
   "translation_pl": "być przydatnym, pomagać",
-  "usage_note_pl": "Wariant: nutzen. W znaczeniu „być przydatnym” używa się obu form: Das nützt / nutzt nichts. nützen częściej na południu Niemiec i w Austrii.",
+  "usage_note_pl": "Wariant: nutzen. W znaczeniu „być przydatnym, pomagać” używa się obu form: Das nützt / nutzt nichts. nützen częściej na południu Niemiec i w Austrii.",
   "example_pl": "Niestety nic mi to nie pomaga.",
   "complements": [
    {
     "note_pl": "być przydatnym komuś"
    }
   ],
-  "_src": "f3d80755",
+  "_src": "9f373601",
   "_src_reader": "d658ed48"
  },
  "verb-607": {
@@ -6946,7 +6946,7 @@
  },
  "verb-2768": {
   "translation_pl": "pędzić, wylatywać, przemykać",
-  "usage_note_pl": "O ruchu Perfekt z sein: Das Auto ist um die Ecke geschossen. Często kam … (heraus)geschossen — wyleciał. „Strzelać, kopać (piłkę)” — schießen z haben. in die Höhe schießen — szybko wyrosnąć. Bez kierunku — tylko o roślinach: Der Salat ist geschossen — sałata wybiła w pędy.",
+  "usage_note_pl": "O ruchu Perfekt z sein: Das Auto ist um die Ecke geschossen. Często kam … (heraus)geschossen — wyleciał. Strzelać, kopać piłkę — schießen z haben. in die Höhe schießen — szybko wyrosnąć. Bez kierunku — tylko o roślinach: Der Salat ist geschossen — sałata wybiła w pędy.",
   "example_pl": "Ledwie otworzyły się drzwi, pies jak strzała wyleciał do ogrodu.",
   "complements": [
    {
@@ -8445,7 +8445,7 @@
  },
  "verb-747": {
   "translation_pl": "ciągnąć; wlec; wyciągać; zaciągać się (papierosem, fajką); naciągać, parzyć się (o herbacie, kawie); wiać, ciągnąć (es zieht)",
-  "usage_note_pl": "Es zieht! — Jest przeciąg! „Przeprowadzać się” — ziehen z sein.",
+  "usage_note_pl": "Es zieht! — Jest przeciąg! Przeprowadzać się — ziehen z sein.",
   "example_pl": "Drzwi musisz ciągnąć, a nie pchać.",
   "complements": [
    {
@@ -8806,7 +8806,7 @@
  },
  "verb-780": {
   "translation_pl": "(pot.) włączać się, zapalać się (o świetle, ogniu); (pot.) zaczynać się (o przedstawieniu, zajęciach, hałasie); walczyć (z czymś), występować (przeciw czemuś); być dopuszczalnym, uchodzić",
-  "usage_note_pl": "O urządzeniu (zaczynać działać) — neutralnie: Der Computer geht nicht an. „Zaczynać się” — znaczenie wychodzące z użycia (Die Schule geht morgen wieder an). „Być dopuszczalnym”: Das mag noch angehen. — To jeszcze ujdzie; das geht nicht an — to niedopuszczalne. „Dotyczyć (kogoś)” — również angehen.",
+  "usage_note_pl": "O urządzeniu (zaczynać działać) — neutralnie: Der Computer geht nicht an. O początku zajęć itp. (Die Schule geht morgen wieder an) — wychodzi z użycia. „Być dopuszczalnym, uchodzić”: Das mag noch angehen. — To jeszcze ujdzie; das geht nicht an — to niedopuszczalne. Dotyczyć (kogoś) — również angehen.",
   "example_pl": "Wieczorem oświetlenie uliczne włącza się automatycznie.",
   "complements": [
    {
@@ -11300,7 +11300,7 @@
  },
  "verb-1009": {
   "translation_pl": "(podn.) przebaczać; rozdzielać, przyznawać (miejsca, nagrody)",
-  "usage_note_pl": "Rozdzielać, przyznawać: Alle Plätze im Kurs sind schon vergeben. — Wszystkie miejsca na kursie są już zajęte. W rozmowie „przebaczać” częściej: verzeihen.",
+  "usage_note_pl": "Rozdzielać, przyznawać: Alle Plätze im Kurs sind schon vergeben. — Wszystkie miejsca na kursie są już zajęte. W rozmowie zamiast vergeben częściej mówi się verzeihen.",
   "example_pl": "Możesz mi jeszcze raz przebaczyć? Naprawdę mi przykro.",
   "complements": [
    {
@@ -13620,7 +13620,7 @@
  "verb-1234": {
   "translation_pl": "nadawać przez radio; iskrzyć",
   "usage_note_pl": "(pot.) es hat (zwischen ihnen / bei den beiden) gefunkt — zaiskrzyło między nimi; bei ihm hat es endlich gefunkt — w końcu do niego dotarło.",
-  "example_pl": "Ze schroniska górskiego można się łączyć tylko przez radio, sieci komórkowej tam nie ma.",
+  "example_pl": "Ze schroniska górskiego wiadomości można nadawać tylko przez radio, sieci komórkowej tam nie ma.",
   "complements": [
    {
     "meaning_pl": "nadawać przez radio",
@@ -15576,9 +15576,9 @@
  },
  "verb-1441": {
   "translation_pl": "(pot.) mocno brudzić; (posp.) zepsuć, zmarnować",
-  "usage_note_pl": "Wyraz grubiański, zwłaszcza w znaczeniu „zepsuć”. Neutralnie — schmutzig machen, verderben.",
+  "usage_note_pl": "Neutralne słowa — schmutzig machen, verderben.",
   "example_pl": "Uważaj, żeby nie upaćkać sobie nowej koszuli sosem pomidorowym!",
-  "_src": "3b5e7b9a",
+  "_src": "596850c2",
   "_src_reader": "b6990eb4"
  },
  "verb-1442": {
@@ -21283,9 +21283,9 @@
  },
  "verb-1990": {
   "translation_pl": "(sport., środ.) grać brutalnie; (austr., poza tym przestarz.) wyrąbywać las",
-  "usage_note_pl": "W znaczeniu „wyrąbywać las” — wyraz austriacki, w pozostałych regionach wychodzi z użycia; zwykle mówi się Bäume fällen, abholzen. Por. das Holz — drewno.",
+  "usage_note_pl": "O wyrębie lasu zwykle mówi się Bäume fällen, abholzen. Por. das Holz — drewno.",
   "example_pl": "W drugiej połowie obrońcy grali już tylko brutalnie.",
-  "_src": "ddeb2984",
+  "_src": "814eb130",
   "_src_reader": "cc8db595"
  },
  "verb-1991": {
@@ -22029,9 +22029,9 @@
  },
  "verb-2061": {
   "translation_pl": "prowadzić (tajną) obserwację, śledzić (kogoś)",
-  "usage_note_pl": "Słowo z języka policji i służb specjalnych. die Observation — obserwacja, inwigilacja. W znaczeniu „obserwować (naukowo)” — (przestarz.); zwykle beobachten.",
+  "usage_note_pl": "Słowo z języka policji i służb specjalnych. die Observation — obserwacja, inwigilacja. Obserwować w sensie naukowym — beobachten.",
   "example_pl": "Śledczy już od kilku tygodni obserwowali podejrzanego, zanim go zatrzymali.",
-  "_src": "3649619e",
+  "_src": "91517baa",
   "_src_reader": "6584a025"
  },
  "verb-2062": {
@@ -23631,7 +23631,7 @@
  },
  "verb-2215": {
   "translation_pl": "przepisywać, przerabiać (tekst); przepisywać (majątek, konto na kogoś)",
-  "usage_note_pl": "Rozdzielny: schrieb um, hat umgeschrieben. Także przepisywać na inne nazwisko: das Auto auf die Tochter umschreiben lassen. Transkrybować (na inny alfabet). Por. nierozdzielne umschreiben (hat umschrieben) — opisywać innymi słowami.",
+  "usage_note_pl": "Rozdzielny: schrieb um, hat umgeschrieben. Transkrybować (na inny alfabet). Por. nierozdzielne umschreiben (hat umschrieben) — opisywać innymi słowami.",
   "example_pl": "Po krytyce wydawnictwa autorka musiała całkowicie przepisać ostatni rozdział.",
   "complements": [
    {
@@ -23639,16 +23639,12 @@
     "meaning_pl": "przepisywać, przerabiać (tekst)"
    },
    {
-    "note_pl": "przepisać na kogoś",
-    "meaning_pl": "przepisywać (majątek, konto na kogoś)"
-   },
-   {
-    "note_pl": "przepisywać coś (majątek, konto): das Haus auf die Kinder umschreiben",
+    "note_pl": "przepisywać coś (majątek, konto) na kogoś: das Haus auf die Kinder umschreiben",
     "meaning_pl": "przepisywać (majątek, konto na kogoś)"
    }
   ],
-  "_src": "85284dc2",
-  "_src_reader": "bc259175"
+  "_src": "d4e13bb0",
+  "_src_reader": "b55b08ae"
  },
  "verb-2216": {
   "translation_pl": "opisywać (innymi słowami), parafrazować; zarysowywać, określać (zadania, ramy)",
@@ -23755,14 +23751,14 @@
  },
  "verb-2224": {
   "translation_pl": "ponieść porażkę, przegrać (z kimś)",
-  "usage_note_pl": "Komu — w Dativie. Nierozdzielny: unterlag, ist unterlegen. W znaczeniu „podlegać, być poddawanym” Perfekt z hat. unterlegen (przym.) — ustępujący, słabszy.",
+  "usage_note_pl": "Komu — w Dativie. Nierozdzielny: unterlag, ist unterlegen. Podlegać, być poddawanym (czemuś) — Perfekt z hat. unterlegen (przym.) — ustępujący, słabszy.",
   "example_pl": "W finale faworytka niespodziewanie przegrała z młodą zawodniczką z Kanady.",
   "complements": [
    {
     "note_pl": "przegrać z kimś"
    }
   ],
-  "_src": "a4fb13b0",
+  "_src": "78e09050",
   "_src_reader": "6c49feca"
  },
  "verb-2225": {
@@ -24369,7 +24365,7 @@
  },
  "verb-2283": {
   "translation_pl": "(podn.) wstąpić w związek małżeński, połączyć się węzłem małżeńskim",
-  "usage_note_pl": "Wyraz książkowy, zwykle o uroczystych ślubach; w codziennej mowie — heiraten. sich mit jemandem vermählen. (przestarz.) wydawać za mąż, żenić (kogoś). Nie mylić z vermahlen — mielić.",
+  "usage_note_pl": "Wyraz podniosły, zwykle o uroczystych ślubach; w codziennej mowie — heiraten. sich mit jemandem vermählen. (przestarz.) wydawać za mąż, żenić (kogoś). Nie mylić z vermahlen — mielić.",
   "example_pl": "W maju następca tronu wstąpił w związek małżeński z lekarką z Kopenhagi.",
   "complements": [
    {
@@ -28419,9 +28415,9 @@
  },
  "verb-2703": {
   "translation_pl": "pozostać na miejscu (nie wstawać); (szk.) zostać na drugi rok",
-  "usage_note_pl": "Rozdzielny: bleibt sitzen, blieb sitzen, ist sitzengeblieben (w znaczeniu dosłownym pisze się rozdzielnie: sitzen bleiben, w znaczeniu „zostać na drugi rok” — łącznie lub rozdzielnie). (pot.) auf etwas (Dativ) sitzen bleiben — nie zdołać sprzedać: auf seiner Ware sitzen bleiben.",
+  "usage_note_pl": "Rozdzielny: bleibt sitzen, blieb sitzen, ist sitzengeblieben (w znaczeniu dosłownym pisze się rozdzielnie: sitzen bleiben, w znaczeniu szkolnym — łącznie lub rozdzielnie). (pot.) auf etwas (Dativ) sitzen bleiben — nie zdołać sprzedać: auf seiner Ware sitzen bleiben.",
   "example_pl": "Proszę pozostać na miejscach, dopóki samolot się nie zatrzyma.",
-  "_src": "56310be8",
+  "_src": "e427b096",
   "_src_reader": "7327680b"
  },
  "verb-2704": {
@@ -28503,14 +28499,14 @@
  },
  "verb-2712": {
   "translation_pl": "mieć w zapasie, zostawać (komuś); (für jemanden / etwas etwas, viel, nichts übrighaben) darzyć sympatią (kogoś, coś), (nie) interesować się (kimś, czymś)",
-  "usage_note_pl": "Rozdzielny: hat übrig, hatte übrig. W znaczeniu dosłownym pisze się rozdzielnie: Geld übrig haben, hat übrig gehabt; w znaczeniu „darzyć sympatią” — łącznie: für jemanden etwas übrighaben, hat übriggehabt. Für Musik hat sie viel übrig. — Bardzo lubi muzykę. Für ihn hatte sie nichts übrig. — Był jej obojętny.",
+  "usage_note_pl": "Rozdzielny: hat übrig, hatte übrig. W znaczeniu dosłownym pisze się rozdzielnie: Geld übrig haben, hat übrig gehabt; w drugim znaczeniu — łącznie: für jemanden etwas übrighaben, hat übriggehabt. Für Musik hat sie viel übrig. — Bardzo lubi muzykę. Für ihn hatte sie nichts übrig. — Był jej obojętny.",
   "example_pl": "Zostało ci jeszcze trochę chleba?",
   "complements": [
    {
     "note_pl": "coś"
    }
   ],
-  "_src": "de1fc5bc",
+  "_src": "6fa4019b",
   "_src_reader": "abec2e92"
  },
  "verb-2713": {
