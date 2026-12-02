@@ -73866,5 +73866,729 @@
         "not_separable": true
       }
     ]
+  },
+  {
+    "id": "expression-468",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "zum einen … zum anderen",
+    "translation_ru": "во-первых … во-вторых, с одной стороны … с другой стороны",
+    "translation_en": "for one thing … for another, on the one hand … on the other",
+    "example_de": "Zum einen fehlt uns das Geld, zum anderen haben wir keine Zeit.",
+    "example_ru": "Во-первых, у нас нет денег, во-вторых, нет времени.",
+    "example_en": "For one thing we don't have the money, for another we have no time.",
+    "notes_ru": [
+      "Также zum einen … zum andern."
+    ],
+    "notes_en": [
+      "Also zum einen … zum andern."
+    ],
+    "related_ids": [
+      "pronoun-026"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/zum_einen___zum_anderen",
+    "source": "Duden, zum einen … zum anderen, zum einen … zum andern (своя статья): «nennt zwei zu ein und derselben Sache o. Ä. gehörende Gesichtspunkte, Gegensätzlichkeiten»",
+    "wortschatz_excluded": true,
+    "tests": {
+      "positive": [
+        "Zum einen fehlt uns das Geld, zum anderen haben wir keine Zeit.",
+        "Zum einen ist es teuer, zum anderen zu weit.",
+        "Das liegt zum einen am Wetter, zum anderen am Geld.",
+        "Zum anderen sprach er von einem Problem.",
+        "Zum andern hat er von einer Reise erzählt.",
+        "Das liegt zum einen am Wetter, zum anderen an einem Fehler.",
+        "Zum einen war er von einer Reise müde und zum andern hatte er Hunger.",
+        "Er kam zum einen von einem Treffen und zum anderen war er müde.",
+        "Zum einen ging es von einem Tag zum andern.",
+        "Das Material besteht zum einen aus Holz.",
+        "Zum einen fehlt das Geld.",
+        "Er lief erst zum einen, dann zum anderen.",
+        "Er wandte sich zum anderen.",
+        "Er ging zum einen Ort und dann zum anderen.",
+        "Das liegt zum einen an Neuseeland, zum anderen an Australien."
+      ],
+      "negative": [
+        "Er ging zum einen Haus.",
+        "Er schwamm zum anderen Ufer.",
+        "Das passiert zum einen oder anderen Mal.",
+        "Es wurde von einem Tag zum andern schlimmer.",
+        "Er ging von einem Ort zum anderen.",
+        "Er sah vom einen zum anderen.",
+        "Er lief von einer Ecke zum anderen.",
+        "Das ging von einem Tag zum andern.",
+        "Er ging zum einen Haus und dann zum anderen Haus."
+      ]
+    },
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "zum",
+              "Zum"
+            ]
+          },
+          {
+            "form": "einen",
+            "not_next_capital": true,
+            "not_next": [
+              "oder",
+              "und"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1,
+        "pair_window": true,
+        "choice_before_mark": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "zum",
+              "Zum"
+            ]
+          },
+          {
+            "form": [
+              "anderen",
+              "andern"
+            ],
+            "not_next_capital": true,
+            "not_after_in_clause": [
+              "von einem",
+              "von einer",
+              "von einen",
+              "vom einen",
+              "von dem einen",
+              "von der einen"
+            ],
+            "not_after_in_clause_unless": [
+              "zum einen"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1,
+        "pair_window": true,
+        "choice_unless_opening_or_after": [
+          "zum einen"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "expression-469",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "zur Not",
+    "translation_ru": "на худой конец, в крайнем случае",
+    "translation_en": "if need be, if all else fails",
+    "example_de": "Zur Not können wir auch bei meinen Eltern übernachten.",
+    "example_ru": "На худой конец мы можем переночевать и у моих родителей.",
+    "example_en": "If need be, we can also stay the night at my parents'.",
+    "notes_ru": [
+      "Близко по смыслу: notfalls."
+    ],
+    "notes_en": [
+      "Similar to notfalls."
+    ],
+    "related_ids": [],
+    "source_url": "https://www.duden.de/rechtschreibung/Not",
+    "source": "Duden, Not 5 («äußerer Zwang, Notwendigkeit», помета veraltend — у значения, не у оборота), Wendungen: «zur Not (wenn es nicht anders geht)», у оборота пометы нет; в «Rechtschreibung»: «ohne Not; zur Not; mit Müh und Not»",
+    "wortschatz_excluded": true,
+    "tests": {
+      "positive": [
+        "Zur Not können wir auch bei meinen Eltern übernachten.",
+        "Zur Not schlafen wir im Auto.",
+        "Das geht zur Not auch so.",
+        "Die Hilfe zur Not kam spät.",
+        "Es kam zur Not."
+      ],
+      "negative": [
+        "Er kam zur Not der Leute."
+      ]
+    },
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "zur",
+              "Zur"
+            ]
+          },
+          {
+            "form": "Not",
+            "not_next": [
+              "von",
+              "vom"
+            ],
+            "not_next_genitive": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1,
+        "pair_window": true,
+        "noun_before_window": true,
+        "end_window": true
+      }
+    ]
+  },
+  {
+    "id": "expression-470",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "zum Glück",
+    "translation_ru": "к счастью",
+    "translation_en": "luckily, fortunately",
+    "example_de": "Zum Glück hat es am Wochenende nicht geregnet.",
+    "example_ru": "К счастью, на выходных не было дождя.",
+    "example_en": "Luckily it didn't rain at the weekend.",
+    "notes_ru": [
+      "То же, что glücklicherweise. Также zu meinem Glück — к моему счастью."
+    ],
+    "notes_en": [
+      "Same as glücklicherweise. Also zu meinem Glück — luckily for me."
+    ],
+    "related_ids": [
+      "adverb-259",
+      "noun-269"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Glueck",
+    "source": "Duden, Glück, Wendungen: «zum Glück; zu jemandes Glück (zu jemandes Vorteil, glücklicherweise …)»; Duden, glücklicherweise: «zum Glück, erfreulicherweise»",
+    "wortschatz_excluded": true,
+    "tests": {
+      "positive": [
+        "Zum Glück hat es am Wochenende nicht geregnet.",
+        "Zum Glück kam er.",
+        "Er war zum Glück zu Hause.",
+        "Das ist zum Glück vorbei.",
+        "Er war zum Glück bereit.",
+        "Er trug zum Glück bei.",
+        "Der Weg zum Glück ist lang.",
+        "Er hat die Prüfung zum Glück bestanden.",
+        "Das führt nicht zum Glück.",
+        "Der Weg führt zum Glück.",
+        "Er kam zum Glück rechtzeitig.",
+        "Das führt zum Glück nicht weiter."
+      ],
+      "negative": [
+        "Er trug zum Glück der Familie bei.",
+        "Das führte zum Glück seiner Kinder.",
+        "Er war zum Glück der Erste.",
+        "Er war zum Glück ihrer Meinung.",
+        "Zum Glück seines Vaters kam er zurück."
+      ]
+    },
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "zum",
+              "Zum"
+            ]
+          },
+          {
+            "form": "Glück",
+            "not_next": [
+              "von",
+              "vom"
+            ],
+            "not_next_genitive": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1,
+        "pair_window": true,
+        "noun_before_window": true,
+        "end_window": true
+      }
+    ]
+  },
+  {
+    "id": "expression-471",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "zum Teil",
+    "translation_ru": "частично, отчасти",
+    "translation_en": "partly, in part",
+    "example_de": "Die Antworten waren nur zum Teil richtig.",
+    "example_ru": "Ответы были правильными лишь отчасти.",
+    "example_en": "The answers were only partly right.",
+    "notes_ru": [
+      "Сокращение z. T. При повторе: zum Teil … zum Teil — частью …, частью …"
+    ],
+    "notes_en": [
+      "Abbreviation z. T. When repeated: zum Teil … zum Teil — partly …, partly …"
+    ],
+    "related_ids": [
+      "noun-486",
+      "adverb-048"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/zum_Teil",
+    "source": "Duden, zum Teil (своя статья): «Abkürzung: z. T.»; синонимы «partiell, teilweise»; Duden, teilweise: «zum Teil»; Duden, Teil, «Rechtschreibung»: «zum Teil (Abkürzung z. T.)»; Teil 1.2: «zum Teil (teils) …, zum Teil (teils) …»",
+    "wortschatz_excluded": true,
+    "tests": {
+      "positive": [
+        "Die Antworten waren nur zum Teil richtig.",
+        "Das stimmt zum Teil.",
+        "Zum Teil hat er recht.",
+        "Die Straßen sind zum Teil gesperrt.",
+        "Das gehört zum Teil."
+      ],
+      "negative": [
+        "Das gehört zum Teil des Plans.",
+        "Er wurde zum Teil der Familie."
+      ]
+    },
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "zum",
+              "Zum"
+            ]
+          },
+          {
+            "form": "Teil",
+            "not_next": [
+              "von",
+              "vom"
+            ],
+            "not_next_genitive": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1,
+        "pair_window": true
+      }
+    ]
+  },
+  {
+    "id": "expression-472",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "im Anschluss an",
+    "translation_ru": "сразу после (чего-либо); по образцу (кого-, чего-либо), вслед за (кем-, чем-либо)",
+    "translation_en": "immediately after, following; modelled on, in the tradition of",
+    "example_de": "Im Anschluss an das Konzert gab es einen kleinen Empfang.",
+    "example_ru": "Сразу после концерта был небольшой приём.",
+    "example_en": "Immediately after the concert there was a small reception.",
+    "notes_ru": [
+      "an + Akkusativ. Не путать: der Anschluss an das Netz — подключение к сети (существительное)."
+    ],
+    "notes_en": [
+      "an + Akkusativ. Not to be confused with der Anschluss an das Netz — connection to the network (the noun)."
+    ],
+    "related_ids": [
+      "noun-704"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Anschluss",
+    "source": "Duden, Anschluss 3b, Wendungen: «im Anschluss an (1. unmittelbar nach … 2. nach dem Vorbild von, in Anlehnung an …)»",
+    "wortschatz_excluded": true,
+    "tests": {
+      "positive": [
+        "Im Anschluss an die Sitzung gingen wir essen.",
+        "Wir gehen im Anschluss an den Film essen.",
+        "Im Anschluss ans Konzert gab es einen Empfang.",
+        "IM ANSCHLUSS AN DIE SITZUNG GINGEN WIR ESSEN.",
+        "Im Anschluss daran gingen wir essen.",
+        "Im Anschluss an diese Razzia wurden drei Männer verhaftet.",
+        "Er dachte im Anschluss an die Sitzung an sie."
+      ],
+      "negative": [
+        "Der Anschluss an das Netz kostet Geld.",
+        "Er sucht Anschluss an die Gruppe.",
+        "Im Anschluss gingen wir essen."
+      ]
+    },
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "im",
+              "Im"
+            ]
+          },
+          {
+            "form": "Anschluss"
+          },
+          {
+            "form": [
+              "an",
+              "ans",
+              "daran"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ]
+  },
+  {
+    "id": "expression-473",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "im Gegensatz zu",
+    "translation_ru": "в отличие от, в противоположность (кому-, чему-либо)",
+    "translation_en": "in contrast to, unlike",
+    "example_de": "Im Gegensatz zu seinem Bruder spielt er gern Fußball.",
+    "example_ru": "В отличие от брата он любит играть в футбол.",
+    "example_en": "Unlike his brother, he likes playing football.",
+    "notes_ru": [
+      "zu + Dativ. Со stehen: im / in Gegensatz zu etwas stehen — противоречить (чему-либо), расходиться (с чем-либо)."
+    ],
+    "notes_en": [
+      "zu + Dativ. With stehen: im / in Gegensatz zu etwas stehen — to contradict, to be at odds (with something)."
+    ],
+    "related_ids": [
+      "noun-1108"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Gegensatz",
+    "source": "Duden, Gegensatz 1, Wendungen: «im Gegensatz zu (im Unterschied zu …)»",
+    "wortschatz_excluded": true,
+    "tests": {
+      "positive": [
+        "Im Gegensatz zu seinem Bruder spielt er gern Fußball.",
+        "Sie steht im Gegensatz zu ihm.",
+        "Im Gegensatz zum Vorjahr regnet es viel.",
+        "Im Gegensatz dazu bleibt sie ruhig.",
+        "Das steht in Gegensatz zu allem.",
+        "Er sprach sich im Gegensatz zu ihr dafür aus.",
+        "Im Gegensatz zum Vorjahr gratulierte er ihr zum Geburtstag."
+      ],
+      "negative": [
+        "Das ist ein Gegensatz zu früher.",
+        "Der Gegensatz zwischen Arm und Reich wächst."
+      ]
+    },
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "im",
+              "Im",
+              "in",
+              "In"
+            ]
+          },
+          {
+            "form": "Gegensatz"
+          },
+          {
+            "form": [
+              "zu",
+              "zum",
+              "zur",
+              "dazu"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ]
+  },
+  {
+    "id": "expression-474",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "in Verbindung mit",
+    "translation_ru": "вместе с, в сочетании с (чем-либо); совместно с (кем-либо)",
+    "translation_en": "together with, in combination with; in cooperation with",
+    "example_de": "Dieses Medikament darf man nicht in Verbindung mit Alkohol einnehmen.",
+    "example_ru": "Это лекарство нельзя принимать вместе с алкоголем.",
+    "example_en": "This medicine must not be taken in combination with alcohol.",
+    "notes_ru": [
+      "mit + Dativ. Не путать: mit jemandem in Verbindung stehen, treten — поддерживать связь, связаться (с кем-либо)."
+    ],
+    "notes_en": [
+      "mit + Dativ. Not to be confused with mit jemandem in Verbindung stehen, treten — to be, to get in touch (with someone)."
+    ],
+    "related_ids": [
+      "noun-1706"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Verbindung",
+    "source": "Duden, Verbindung 5, Wendungen: «in Verbindung [mit] (1. zusammen, kombiniert [mit] … 2. in Zusammenarbeit, gemeinsam [mit] …)»",
+    "wortschatz_excluded": true,
+    "tests": {
+      "positive": [
+        "Dieses Medikament darf man nicht in Verbindung mit Alkohol einnehmen.",
+        "In Verbindung mit dem Kurs gibt es ein Buch.",
+        "In Verbindung damit gibt es ein Buch."
+      ],
+      "negative": [
+        "Die Verbindung mit Berlin ist gut.",
+        "Er steht mit ihr in Verbindung.",
+        "In der Verbindung mit Berlin gibt es Probleme."
+      ]
+    },
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "in",
+              "In"
+            ]
+          },
+          {
+            "form": "Verbindung"
+          },
+          {
+            "form": [
+              "mit",
+              "damit"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ]
+  },
+  {
+    "id": "expression-475",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "in Anbetracht (+ Genitiv)",
+    "translation_ru": "ввиду, учитывая, принимая во внимание (что-либо)",
+    "translation_en": "in view of, considering",
+    "example_de": "In Anbetracht des schlechten Wetters wurde das Fest verschoben.",
+    "example_ru": "Ввиду плохой погоды праздник перенесли.",
+    "example_en": "In view of the bad weather, the party was postponed.",
+    "notes_ru": [
+      "in Anbetracht dessen, dass … — учитывая, что …"
+    ],
+    "notes_en": [
+      "in Anbetracht dessen, dass … — considering that …"
+    ],
+    "related_ids": [
+      "expression-004",
+      "preposition-039"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Anbetracht",
+    "source": "Duden, Anbetracht (статья только с этим оборотом), Wendungen: «in Anbetracht (im Hinblick auf, angesichts …)»",
+    "wortschatz_excluded": true,
+    "tests": {
+      "positive": [
+        "In Anbetracht des schlechten Wetters wurde das Fest verschoben.",
+        "In Anbetracht der Lage bleiben wir zu Hause.",
+        "In Anbetracht dessen, dass es regnet, bleiben wir.",
+        "In Anbetracht hoher Kosten verzichten wir.",
+        "Wir bleiben in Anbetracht dessen zu Hause."
+      ],
+      "negative": []
+    },
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "in",
+              "In"
+            ]
+          },
+          {
+            "form": "Anbetracht"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ]
+  },
+  {
+    "id": "expression-476",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "im Namen (+ Genitiv / von + Dativ)",
+    "translation_ru": "от имени (кого-, чего-либо)",
+    "translation_en": "on behalf of, in the name of",
+    "example_de": "Ich gratuliere Ihnen im Namen der ganzen Abteilung.",
+    "example_ru": "Поздравляю вас от имени всего отдела.",
+    "example_en": "I congratulate you on behalf of the whole department.",
+    "notes_ru": [
+      "Также in jemandes Namen: in meinem Namen — от моего имени."
+    ],
+    "notes_en": [
+      "Also in jemandes Namen: in meinem Namen — on my behalf."
+    ],
+    "related_ids": [
+      "noun-094"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Name_Ruf_Benennung_Bezeichnung",
+    "source": "Duden, Name 2a, Wendungen: «in jemandes, einer Sache Namen, im Namen [von] (im Auftrag, stellvertretend für …)»",
+    "wortschatz_excluded": true,
+    "tests": {
+      "positive": [
+        "Ich gratuliere Ihnen im Namen der ganzen Abteilung.",
+        "Im Namen der Rose",
+        "Im Namen von Herrn Müller danke ich Ihnen.",
+        "Im Namen aller Kollegen danke ich Ihnen.",
+        "Ich danke Ihnen im Namen aller."
+      ],
+      "negative": [
+        "Im Namen steckt ein Fehler.",
+        "Wie ist dein Name?",
+        "Er nennt ihn beim Namen.",
+        "Er sprach in seinem Namen.",
+        "In seinem Namen steckt ein Fehler."
+      ]
+    },
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "im",
+              "Im"
+            ]
+          },
+          {
+            "form": "Namen",
+            "next_genitive": true,
+            "next_genitive_or": [
+              "von",
+              "vom"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ]
+  },
+  {
+    "id": "expression-477",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "in Form (+ Genitiv / von + Dativ)",
+    "translation_ru": "в виде, в форме (чего-либо)",
+    "translation_en": "in the form of",
+    "example_de": "Die Firma zahlt den Bonus in Form von Gutscheinen.",
+    "example_ru": "Фирма выплачивает премию в виде подарочных сертификатов.",
+    "example_en": "The company pays the bonus in the form of vouchers.",
+    "notes_ru": [
+      "Чаще in Form von; с Genitiv: in Form eines Briefes — в виде письма. Не путать: gut in Form sein — быть в хорошей форме."
+    ],
+    "notes_en": [
+      "More often in Form von; with Genitiv: in Form eines Briefes — in the form of a letter. Not to be confused with gut in Form sein — to be in good shape."
+    ],
+    "related_ids": [
+      "noun-1068"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Form",
+    "source": "Duden, Form 1, Wendungen: «in Form von etwas/(auch:) in Form einer Sache (in Gestalt von; als …)»",
+    "wortschatz_excluded": true,
+    "tests": {
+      "positive": [
+        "Die Firma zahlt den Bonus in Form von Gutscheinen.",
+        "Er bekam die Hilfe in Form einer Zahlung.",
+        "Das Mittel gibt es in Form kleiner Kugeln."
+      ],
+      "negative": [
+        "Er ist gut in Form.",
+        "Sie bringt den Teig in Form.",
+        "Die Form des Tisches gefällt mir.",
+        "In der Form von Gutscheinen kam nichts."
+      ]
+    },
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "in",
+              "In"
+            ]
+          },
+          {
+            "form": "Form",
+            "next_genitive": true,
+            "next_genitive_or": [
+              "von",
+              "vom"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ]
+  },
+  {
+    "id": "expression-478",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "im Zuge (+ Genitiv)",
+    "translation_ru": "(канц.) в ходе, в рамках, в связи с (чем-либо)",
+    "translation_en": "(bureaucratic) in the course of, as part of",
+    "example_de": "Im Zuge der Umbauarbeiten wurde auch das Dach erneuert.",
+    "example_ru": "В ходе перестройки заменили и крышу.",
+    "example_en": "In the course of the renovation the roof was renewed as well.",
+    "notes_ru": [
+      "С Genitiv. Не путать с im Zug — в поезде."
+    ],
+    "notes_en": [
+      "With Genitiv. Not to be confused with im Zug — on the train."
+    ],
+    "related_ids": [
+      "noun-216"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Zug_Kolonne",
+    "source": "Duden, Zug («das Ziehen, Sichfortbewegen [in einer Gruppe]»), <in übertragener Bedeutung>: «im Zuge (Papierdeutsch; im Zusammenhang mit) der neuen Entwicklung»; «Rechtschreibung»: «im Zuge (in Verbindung mit) dieser Entwicklung»",
+    "wortschatz_excluded": true,
+    "tests": {
+      "positive": [
+        "Im Zuge der Reform wurden Stellen gestrichen.",
+        "Im Zuge dieser Entwicklung stiegen die Preise.",
+        "Im Zuge weiterer Reformen wurden Stellen gestrichen.",
+        "IM ZUGE DER REFORM WURDEN STELLEN GESTRICHEN."
+      ],
+      "negative": [
+        "Der Zug kam spät.",
+        "Wir saßen im Zuge nach Berlin.",
+        "Im Zuge saß ein alter Mann.",
+        "Im Zug der Reform saß ein Mann."
+      ]
+    },
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "im",
+              "Im"
+            ]
+          },
+          {
+            "form": "Zuge",
+            "next_genitive": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ]
   }
 ]
