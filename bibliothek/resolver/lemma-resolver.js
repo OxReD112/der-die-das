@@ -23323,6 +23323,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       return map;
     })();
+    // A verb slot in a part's form: {lassen} — any form of the verb, {*} — of any verb of ours (constructionAt, verbFormOf).
+    const VERB_SLOT = /^\{(\p{L}+|\*)\}$/u;
+    // The records with an `ordinal` part (see occurrences).
+    const ordinalRecords = entries.flatMap(entry => [].concat(entry.match || []).filter(m => m?.order === "fixed" && m.parts?.some(p => p.ordinal)).map(m => ({entry, m})));
     const irregularComparatives = new Set(["mehr","weniger","minder","eher","lieber","besser","höher","näher"]);
     // An undeclined comparative (kleiner, teurer, größer, mehr): own adjective cards give the form (field
     // comparative, otherwise positive + er; teuer → teurer, dunkel → dunkler); a capitalised word right after it
@@ -23611,6 +23615,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const keyIs = (k, w) => keys[k] === w || w === "es" && asEs.has(k);
       // Is the key at k one of the words (es also for its contraction)?
       const keyIn = (k, list) => list.includes(keys[k]) || asEs.has(k) && list.includes("es");
+      // `{lemma}` in a part's form (advisor 2.12, EXPRESSIONS_TODO п. 5) — any form of that verb of ours by the resolver's own verb
+      // analyses, no list of forms: finite (Präsens, Präteritum, Konjunktiv), imperative, infinitive (also zu + infinitive written as one
+      // word), participle II — `verb_kinds` of the part narrows it (["finite","imperative"]: the verb first, its participle at the end has its
+      // own record). Only the verb itself (base = lemma): a separable or prefixed verb of the same root is another verb (verließ, ließ … zurück
+      // — zurücklassen by the record's own conditions). (a capital word is the verb only opening its part — the shared check below)
+      const verbFormOf = (k, lemma, kinds) => [...verbRowsAt(tokens, k), ...(imperativeAnalyses.get(keys[k]) || [])].some(r =>
+        (r.base === lemma || lemma === "*") && !r.detached && !(r.compound || []).length && (!kinds || [].concat(kinds).includes(r.kind))) ||
+        // ({*} after zu: zu + a lower-case word is the zu-infinitive by the shared zuInfinitiveTokenAt — a verb only another dictionary
+        // knows (zu schmelzen) — unless the word has an own card of another kind: zu müde)
+        lemma === "*" && (!kinds || [].concat(kinds).includes("infinitive")) && zuInfinitiveTokenAt(tokens, k) &&
+          !(forms.get(keys[k]) || []).some(e => e.type && e.type !== "Verb");
       // Are tokens a and b in the same part?
       const same = (a,b) => clause[a] === clause[b];
       // Has the word a capital first letter?
@@ -23635,9 +23650,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           }
           return out;
         }
+        // `ordinal: true` (advisor 2.12; 388 zum dreiundzwanzigsten Mal) — besides its forms, the part is any ordinal written as one word in
+        // the dative / plural -en by the shared numeralGrammar (no list of numerals); words that are no numerals (letzten, x-ten) stay forms
+        if (part.ordinal) for (let i = 0; i < tokens.length; i++)
+          if (/^\p{Ll}+en$/u.test(tokens[i][0]) && numeralGrammar(tokens[i][0])?.kind === "ordinal" && !partList(part,"form").includes(keys[i])) out.push([i]);
         for (const {raw, words} of partList(part,"alternatives")) {
           for (let i = 0; i + words.length <= tokens.length; i++) {
-            if (!words.every((w,k) => keyIs(i+k, w) && clause[i+k] === clause[i] &&
+            if (!words.every((w,k) => (VERB_SLOT.test(w) ? verbFormOf(i+k, VERB_SLOT.exec(w)[1], part.verb_kinds) : keyIs(i+k, w)) && clause[i+k] === clause[i] &&
               (upper(raw[k]) === upper(tokens[i+k][0]) || !upper(raw[k]) && (opening[i+k] || verseAsIf(i+k))))) continue;
             const last = i + words.length - 1;
             // (`clause_start_after`: one of these words may open the clause before the part — Und was hat er für ein Auto?, Mit was für Leuten)
@@ -23679,6 +23698,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
                   // (a verb-final part keeps the conjunction: Warte, bis dahin alles fertig ist)
                   !partEndsWithFiniteVerb(sentence, tokens, i, {alone:true}))) continue;
             if (part.not_after && i > 0 && keyIn(i-1, partList(part,"not_after"))) continue;
+            // `subordinate: true` — the part stands in a subordinate part of the sentence (its first word opens one by the shared
+            // opensSubordinatePartAt: dass sie dabei ist, …), not in a main clause (Eine Idee dabei ist, … — dabei is the noun's)
+            if (part.subordinate && !opensSubordinatePartAt(sentence, tokens, tokens.findIndex((t,k) => clause[k] === clause[i]))) continue;
             // `after` — the reverse of not_after: the word right before the part,
             // in the same clause, is one of these, and it is no part of the expression (…, aber Mann! — Mann! is the expression, aber
             // stays the conjunction «но»)
@@ -23947,7 +23969,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
       }
       let best = null, personalAt = new Map(), personalNeed = new Set();
-      for (const {entry, m} of constructionAnchors.get(keys[index]) || []) {
+      // (a tapped ordinal without a form of its own finds the records with an `ordinal` part — zum dreiundzwanzigsten Mal)
+      const anchored = [...new Set([...(constructionAnchors.get(keys[index]) || []), ...(numeralGrammar(keys[index])?.kind === "ordinal" ? ordinalRecords : []),
+        // (a tapped verb form finds the records with its verb as `{lemma}`)
+        ...[...new Set([...verbRowsAt(tokens, index), ...(imperativeAnalyses.get(keys[index]) || [])].map(r => r.base))].flatMap(base => constructionAnchors.get(`{${base}}`) || [])])];
+      for (const {entry, m} of anchored) {
         const occ = [];
         // (only in expression records: so … dass, damit-pairs of conjunction records keep their conjunction parts)
         for (const part of m.parts) occ.push(await occurrences(part, entry.type === "Ausdruck", m));
@@ -23968,6 +23994,42 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // these separable verbs (stellte es vor sich hin — hinstellen, not the expression): the nearest finite / imperative verb
             // before the pattern in its clause, with the last part as particle, is in the list.
             if (m.not_separable_verb && separableTwin(m, flat)) return;
+            // `subject_choice: true` (advisor 2.12; 101 (gerade) dabei sein, etwas zu tun) — the subject in the part of the first part decides:
+            // a personal pronoun (SUBJECT_PRONOUNS but es) or a name (a capital word without an own card of a noun / adjective / adverb, no
+            // determiner before it) — the expression (Ich bin dabei, …; Ist Peter dabei, …?); a noun group, es or das — the window «the word /
+            // the expression» (Der Plan ist dabei, die Kosten zu senken — «план в том, чтобы…», the same form as Die Regierung ist dabei, …);
+            // no subject at all — not the expression (Wichtig ist dabei, … zu …).
+            let subjectWindow = false;
+            if (m.subject_choice) {
+              const own = k => (forms.get(keys[k]) || []).map(e => e.type);
+              let kind = "none";
+              for (let k = 0; k < tokens.length; k++) {
+                if (clause[k] !== clause[flat[0]] || flat.includes(k)) continue;
+                const w = tokens[k][0], key = keys[k];
+                if (SUBJECT_PRONOUNS.has(key) && key !== "es" && (/^\p{Ll}/u.test(w) || opening[k] || key === "sie")) { kind = "person"; break; }
+                if (key === "es" || key === "das" || DETERMINER_WORD.test(key) && !SUBJECT_PRONOUNS.has(key)) { kind = "group"; continue; }
+                if (/^\p{Lu}/u.test(w)) {
+                  const types = own(k);
+                  if (types.includes("Nomen")) { kind = "group"; continue; }
+                  const before = k > 0 && clause[k-1] === clause[k] && DETERMINER_WORD.test(keys[k-1]);
+                  if (!before && !types.some(t => ["Adjektiv","Adverb","Partikel","Konjunktion","Präposition","Pronomen","Verb"].includes(t))) { kind = "person"; break; }
+                }
+              }
+              // (no subject by form — the expression, as before (the reviewer 2.12): the pattern's verb is a zu-infinitive
+              // (zuInfinitiveTokenAt: Damit fertig zu werden ist schwer), or the pattern opens its part with a word that has no own card of
+              // another kind than a verb — a verb first with no subject in its part is the imperative (Werd damit fertig!, Werde endlich
+              // damit fertig!; not Damit wird fertig — damit has its cards)
+              const opensWithVerb = (flat[0] === 0 || clause[flat[0]-1] !== clause[flat[0]] || opening[flat[0]]) &&
+                !(forms.get(keys[flat[0]]) || []).some(e => e.type && e.type !== "Verb");
+              if (kind === "none" && (opensWithVerb || flat.some(k => zuInfinitiveTokenAt(tokens, k) && verbRowsAt(tokens, k).some(r => r.kind === "infinitive")))) kind = "person";
+              if (kind === "none") return;
+              subjectWindow = kind === "group";
+            }
+            // `noun_before_choice: true` on a part (the reviewer 2.12; 481 zu verstehen geben) — a capital word right before the part inside
+            // the sentence (not opening it) may take the part itself (Er gab sich Mühe / Zeit / Gelegenheit zu verstehen) and the expression has
+            // its object there too (Er gab ihr seinen Unmut zu verstehen): the window «the word / the expression»
+            if (m.parts.some((part,p) => part.noun_before_choice && chosen[p] && (k => k >= 0 && clause[k] === clause[chosen[p][0]] && !opening[k] &&
+                /^\p{Lu}/u.test(tokens[k][0]))(chosen[p][0] - 1))) subjectWindow = true;
             // `not_separable: true` — not the expression when the code of separable verbs makes a separable verb of its verb in this
             // part (its particle at the end: Er gibt Bescheid weiter — weitergeben; advisor 1.12), no list of particles of its own
             if (m.not_separable && flat.some(k => /^\p{Ll}/u.test(tokens[k][0]) &&
@@ -24136,7 +24198,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             const lastTok = tokens[flat.at(-1)], after = sentence.slice(lastTok.index + lastTok[0].length);
             const positionChoice = m.choice_unless_opening_or_after && !opensPart(flat[0]) && !pieceEarlier(m.choice_unless_opening_or_after) ||
               m.choice_before_mark && /^\s*[,;:.!?–—]/u.test(after);
-            const choice = !!(m.choice_particle_at_end && particleAtEnd(m.choice_particle_at_end)) || (positionChoice ? "own-or-expression" : false);
+            const choice = !!(m.choice_particle_at_end && particleAtEnd(m.choice_particle_at_end)) || (positionChoice || subjectWindow ? "own-or-expression" : false);
             const width = flat.at(-1) - flat[0], parts = chosen.filter(Boolean).length;
             // More recognised parts first (je … desto over a lone je + comparative), then — (dabei sein
             // «присутствовать» vs «(gerade) dabei sein, etwas zu tun») — between two expressions more recognised
@@ -24155,6 +24217,21 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             if (first && !inScope(first[0], o[0])) continue;
             if (m.separated && prev && clause[prev.at(-1)] === clause[o[0]]) continue;
             if (m.adjacent_clauses && prev && clause[o[0]] !== clause[prev.at(-1)] + 1) continue;
+            // `part_clauses` — the part of the sentence of each part, counted from the first part's (0 the same, 1 the next: 101 — sein,
+            // dabei in one part, the zu-infinitive in the next); `right_after_previous` on a part — it starts right after the previous part
+            // (Das Eis ist dabei zu schmelzen)
+            if (m.part_clauses && first && clause[o[0]] !== clause[first[0]] + m.part_clauses[p]) continue;
+            if (part.right_after_previous && !(prev && o[0] === prev.at(-1) + 1)) continue;
+            // `first_verb: true` (advisor 2.12; 101 dabei sein, … zu) — the part is the first verb of its part of the sentence: a main clause
+            // after the subordinate one opens with its finite verb or imperative (Wenn du schon dabei bist, mach bitte das Fenster zu; Wo wir
+            // dabei sind, gibt es noch etwas zu sagen) — not the part. Only the word opening the part counts: lower-case, a finite / imperative
+            // reading, no own card of another kind than a verb or a noun (lange — an adverb), and not followed by zu or by another verb of the
+            // chain — then it is the zu group's own (schwimmen zu lernen, entlassen zu werden, Deutsch sprechen zu lernen; the reviewer 2.12)
+            if (part.first_verb && (k => k < o[0] && /^\p{Ll}/u.test(tokens[k][0]) &&
+                verbRowsAt(tokens, k).some(r => r.kind === "finite" || r.kind === "imperative") &&
+                !(forms.get(keys[k]) || []).some(e => e.type && !["Verb","Nomen"].includes(e.type)) &&
+                keys[k+1] !== "zu" && !verbRowsAt(tokens, k+1).some(r => ["infinitive","participle"].includes(r.kind)))
+                (tokens.findIndex((t,j) => clause[j] === clause[o[0]]))) continue;
             search(p+1, o, [...chosen, o]);
             // A part after the first takes only its nearest occurrence (zwar … aver doch … doch: the second doch
             // is a particle, not the partner).
@@ -24736,9 +24813,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // (by the search's own parsing of forms — partList(part, "alternatives"), compared with the
     // token keys as keyIs does) can this pattern match in a sentence with these words at all: every part with a form (not optional)
     // has an alternative whose words all stand among the sentence's keys ('s counts as es, as asEs). Reflexive and zu-infinitive
-    // parts count as present. Only a pre-check: when no pattern of an expression passes it, the full search cannot find it either.
+    // parts count as present, and so does a verb slot {lemma}. Only a pre-check: when no pattern of an expression passes it, the full search cannot find it either.
     const patternWordsPresent = (m, present) => Array.isArray(m?.parts) && m.parts.every(part => part.optional || part.reflexive || part.zu_infinitive ||
-      !part.form || partList(part,"alternatives").some(({words}) => words.every(w => present.has(w))));
+      !part.form || partList(part,"alternatives").some(({words}) => words.every(w => present.has(w) || VERB_SLOT.test(w))));
     // (a verb's pair and an expression claim the same preposition — Er freut sich auf Englisch: sich freuen auf + Akk /
     // the expression «auf Englisch» — a window, not either for sure) Does a verb of the part around the token at `at` have a pair on
     // its preposition: a row of the list of pairs — the pairs verbPrepositionLink lights, from the same facts (no correlative_only /
