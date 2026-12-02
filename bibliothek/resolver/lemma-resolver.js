@@ -24728,6 +24728,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // the window stays, as for the end of the part)
         const contraction = !!contractionPrepositionOf(tokens[prepAt]?.[0] || "");
         const genitiveNext = restOfPart.length > 0 && (determinerFeatures(tokens[restOfPart[0]][0]) || []).some(f => f.case === "genitive");
+        // (end_window anywhere in the part: a verb of the part with its pair on zu as the pair is shown — no correlative_only, so Er kam zum
+        // Glück rechtzeitig keeps the expression — Er verhalf ihr zum Glück in der Liebe;
+        // not when the expression opens the part — Zum Glück fehlt nichts (advisor 2.12, 282))
+        if (prepAt !== undefined && !ownVerb && group && contraction && flagOf("end_window") && !startsPart &&
+            await verbPairOnPreposition(sentence, prepAt, new Set(spanAt), shown))
+          return {...resolution, preferred:rest[0], selected:null, status:"ambiguous", evidence:"expression-or-verb-pair", candidates:[rest[0], candidate]};
         if (prepAt !== undefined && !ownVerb && group && (flagOf("noun_before_window") && nounBefore ||
             pairWindow === true && (contraction && flagOf("end_window") ? atPartEndOrDaForm : atPartEnd && await verbPairOnPreposition(sentence, prepAt, new Set(spanAt), shown, {cards:true}))))
           return {...resolution, preferred:rest[0], selected:null, status:"ambiguous", evidence:"expression-or-verb-pair", candidates:[rest[0], candidate]};

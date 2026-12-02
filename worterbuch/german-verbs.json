@@ -3624,6 +3624,13 @@
         "pattern": "Dativ",
         "note_ru": "не хватать кому-либо; быть у кого-либо в недостатке",
         "note_en": "to be missing or lacking for someone"
+      },
+      {
+        "pattern": "zu + Dativ",
+        "meaning_ru": "не хватать",
+        "meaning_en": "to be missing",
+        "note_ru": "не хватать для чего-либо: Zum Kuchen fehlen uns noch zwei Eier. — Для пирога нам не хватает ещё двух яиц. Также с für: Für ein neues Fahrrad fehlen mir noch fünfzig Euro. — На новый велосипед мне не хватает ещё пятидесяти евро.",
+        "note_en": "to be missing for something: Zum Kuchen fehlen uns noch zwei Eier. — We're still two eggs short for the cake. Also with für: Für ein neues Fahrrad fehlen mir noch fünfzig Euro. — I am still fifty euros short of a new bike."
       }
     ],
     "lookup_forms": {
@@ -42779,9 +42786,11 @@
         "note_en": "to train someone; to develop something"
       },
       {
-        "pattern": "Akkusativ + zu + Dativ",
-        "note_ru": "готовить кого-либо на кого-либо: jemanden zum Koch ausbilden",
-        "note_en": "to train someone as something: jemanden zum Koch ausbilden"
+        "pattern": "zu + Dativ",
+        "meaning_ru": "обучать, готовить (специалистов)",
+        "meaning_en": "to train (specialists)",
+        "note_ru": "готовить, обучать кого-либо на кого-либо: Die Firma bildet ihn zum Elektriker aus. — Фирма обучает его на электрика. Также als: als Elektriker ausbilden",
+        "note_en": "to train someone as something: Die Firma bildet ihn zum Elektriker aus. — The company is training him as an electrician. Also als: als Elektriker ausbilden"
       }
     ],
     "separable_prefix": "aus",
@@ -45552,9 +45561,16 @@
     "forms": null,
     "complements": [
       {
-        "pattern": "Akkusativ + an + Dativ",
-        "note_ru": "мешать кому-либо делать что-либо (jemanden am Arbeiten hindern; по-русски — кому?)",
-        "note_en": "to prevent someone from doing something"
+        "pattern": "Akkusativ",
+        "note_ru": "кого-либо (по-русски — кому?)",
+        "note_en": "someone"
+      },
+      {
+        "pattern": "an + Dativ",
+        "meaning_ru": "мешать (кому-либо что-либо делать), препятствовать",
+        "meaning_en": "to prevent, to stop (someone from doing something)",
+        "note_ru": "мешать кому-либо делать что-либо: Der Lärm hinderte ihn am Einschlafen. — Шум мешал ему уснуть.",
+        "note_en": "to prevent someone from something: Der Lärm hinderte ihn am Einschlafen. — The noise kept him from falling asleep."
       }
     ],
     "lookup_forms": {
@@ -63157,9 +63173,9 @@
     "forms": null,
     "complements": [
       {
-        "pattern": "Dativ + in + Akkusativ",
-        "note_ru": "шепнуть кому-либо (на ухо)",
-        "note_en": "to whisper to someone (into their ear)"
+        "pattern": "Dativ",
+        "note_ru": "шепнуть кому-либо (на ухо): jemandem etwas ins Ohr hauchen",
+        "note_en": "to whisper to someone (into their ear): jemandem etwas ins Ohr hauchen"
       }
     ],
     "lookup_forms": {
@@ -70652,9 +70668,21 @@
     "forms": null,
     "complements": [
       {
-        "pattern": "Akkusativ + zu + Infinitiv / zu + Dativ",
-        "note_ru": "побуждать кого-либо (сделать) что-либо, к чему-либо",
+        "pattern": "Akkusativ + zu + Infinitiv",
+        "note_ru": "побуждать кого-либо сделать что-либо",
         "note_en": "to prompt someone to do something"
+      },
+      {
+        "pattern": "Akkusativ",
+        "note_ru": "кого-либо; что-либо (распорядиться о чём-либо): eine Reparatur veranlassen",
+        "note_en": "someone; something (to order something): eine Reparatur veranlassen"
+      },
+      {
+        "pattern": "zu + Dativ",
+        "meaning_ru": "побуждать (к чему-либо)",
+        "meaning_en": "to prompt, to cause",
+        "note_ru": "побуждать кого-либо к чему-либо: Der Streit veranlasste ihn zur Kündigung. — Ссора побудила его уволиться.",
+        "note_en": "to prompt someone to something: Der Streit veranlasste ihn zur Kündigung. — The quarrel prompted him to resign."
       }
     ],
     "lookup_forms": {
@@ -75227,9 +75255,16 @@
     },
     "complements": [
       {
-        "pattern": "Dativ + von + Dativ",
-        "note_ru": "отсоветовать кому-либо что-либо",
-        "note_en": "to advise someone against something"
+        "pattern": "Dativ",
+        "note_ru": "кому-либо",
+        "note_en": "someone"
+      },
+      {
+        "pattern": "von + Dativ",
+        "meaning_ru": "отсоветовать, не советовать",
+        "meaning_en": "to advise against",
+        "note_ru": "отсоветовать что-либо: Der Arzt riet mir vom Joggen bei Hitze ab. — Врач отсоветовал мне бегать в жару.",
+        "note_en": "to advise against something: Der Arzt riet mir vom Joggen bei Hitze ab. — The doctor advised me against jogging in the heat."
       }
     ],
     "separable_prefix": "ab",
@@ -83425,9 +83460,16 @@
     "forms": null,
     "complements": [
       {
-        "pattern": "Akkusativ + zu + Dativ",
-        "note_ru": "поздравлять кого-либо с чем-либо",
-        "note_en": "to congratulate someone on something"
+        "pattern": "Akkusativ",
+        "note_ru": "кого-либо",
+        "note_en": "someone"
+      },
+      {
+        "pattern": "zu + Dativ",
+        "meaning_ru": "поздравлять",
+        "meaning_en": "to congratulate",
+        "note_ru": "поздравлять с чем-либо: Wir beglückwünschen dich zur bestandenen Prüfung. — Поздравляем тебя со сданным экзаменом.",
+        "note_en": "to congratulate on something: Wir beglückwünschen dich zur bestandenen Prüfung. — Congratulations on passing the exam."
       }
     ],
     "lookup_forms": {
@@ -111393,9 +111435,17 @@
     },
     "complements": [
       {
-        "pattern": "Dativ + zu + Dativ",
-        "note_ru": "помочь кому-либо получить что-либо",
-        "note_en": "to help someone to something"
+        "pattern": "Dativ",
+        "note_ru": "кому-либо",
+        "note_en": "someone"
+      },
+      {
+        "pattern": "zu + Dativ",
+        "meaning_ru": "помочь (кому-либо добиться, получить что-либо)",
+        "meaning_en": "to help (someone) to get / achieve (something)",
+        "prep_required": true,
+        "note_ru": "помочь кому-либо получить что-либо, добиться чего-либо: Sein Fleiß verhalf ihm zu einer guten Note. — Усердие помогло ему получить хорошую оценку.",
+        "note_en": "to help someone to something: Sein Fleiß verhalf ihm zu einer guten Note. — His diligence helped him get a good grade."
       }
     ],
     "lookup_forms": {
@@ -120741,9 +120791,16 @@
         "note_en": "to force someone to do something"
       },
       {
-        "pattern": "Akkusativ + zu + Dativ",
-        "note_ru": "вынуждать кого-либо к чему-либо (zum Rücktritt)",
-        "note_en": "to force someone into something (zum Rücktritt)"
+        "pattern": "Akkusativ",
+        "note_ru": "кого-либо",
+        "note_en": "someone"
+      },
+      {
+        "pattern": "zu + Dativ",
+        "meaning_ru": "вынуждать",
+        "meaning_en": "to compel, to oblige",
+        "note_ru": "вынуждать кого-либо к чему-либо: Die Krankheit zwang sie zu einer langen Pause. — Болезнь вынудила её сделать долгий перерыв.",
+        "note_en": "to force someone into something: Die Krankheit zwang sie zu einer langen Pause. — The illness forced her to take a long break."
       }
     ],
     "example_cloze": "Meine Eltern haben mich nie {{c1::gezwungen}}, Klavier zu spielen.",
@@ -120774,13 +120831,8 @@
     "complements": [
       {
         "pattern": "Akkusativ",
-        "note_ru": "наскучить кому-либо",
-        "note_en": "to bore someone"
-      },
-      {
-        "pattern": "Akkusativ + mit + Dativ",
-        "note_ru": "наводить на кого-либо скуку чем-либо (mit Einzelheiten)",
-        "note_en": "to bore someone with something (mit Einzelheiten)"
+        "note_ru": "наскучить кому-либо; чем-либо — mit: Er langweilte uns mit seinen Urlaubsfotos. — Он нагонял на нас скуку своими фотографиями из отпуска.",
+        "note_en": "to bore someone; with something — mit: Er langweilte uns mit seinen Urlaubsfotos. — He bored us with his holiday photos."
       }
     ],
     "example_cloze": "Der lange Vortrag hat die meisten Studenten ziemlich {{c1::gelangweilt}}.",
