@@ -10955,11 +10955,30 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         (f.number === "plural" || !r.gender || !f.gender || r.gender === f.gender)));
       return {last:k, cases:new Set(fits.map(f => f.case)), uncounted};
     }
+    // A name without an article at token i (advisor 3.12, п. 0): capital words in a row — one of them a word our cards do not know
+    // at all and the external dictionary knows as a noun or a name only (Peter, Gunn, Müller, Katherine; Frau Müller, Jeannine Gunn;
+    // not Gestern, Hierzulande — adverbs; read before: warmExternalNounReadings), joined by und / oder to the next such row (Peter und Maria)
+    // — one group, by its form Nom / Akk / Dat: {last, cases, name, uncounted}; null else. Not a group: a row of words with cards only
+    // (Anfang Mai — as on main), a name right after a capital word (der Lehrer Peter — inside that group); a name after a preposition,
+    // als or wie belongs to its group (countedGroups). Only the count of «out» reads it — the count that takes a pair off.
+    function nameGroupAt(tokens, i, end) {
+      const capital = j => j <= end && /^\p{Lu}/u.test(tokens[j][0]) && !PERSONAL_PRONOUN_WORD.test(norm(tokens[j][0])) && !DETERMINER_WORD.test(norm(tokens[j][0])) && !finiteVerbToken(tokens[j]);
+      if (!capital(i) || i > 0 && /^\p{Lu}/u.test(tokens[i-1][0])) return null;
+      let k = i, name = false;
+      for (;;) {
+        for (; capital(k); k++) if (!(forms.get(norm(tokens[k][0])) || []).length && !externalNotNoun.has(norm(tokens[k][0]))) name = true;
+        if (k < end && /^(?:und|oder)$/u.test(norm(tokens[k][0])) && capital(k+1)) { k++; continue; }
+        break;
+      }
+      if (!name) return null;
+      const classes = nounClassSets || EMPTY_NOUN_CLASSES;
+      return {last:k-1, cases:new Set(["nominative","accusative","dative"]), name:true, uncounted:indexRange(i, k-1).some(j => classes.time.has(norm(tokens[j][0])))};
+    }
     // The noun's readings — {number, gender, cases}: the plural when the form is its plural (cases — the ones it may stand in, when not
     // all), the singular of its gender when the form is the word or another form of it; both for a plural spelled as the singular (der /
     // die Lehrer; advisor 2.12) — by our cards, or by the external dictionary for a noun only it knows (read before:
     // warmExternalNounReadings); [] for a word found nowhere.
-    const externalNounReadings = new Map();
+    const externalNounReadings = new Map(), externalNotNoun = new Set();
     function nounNumberGender(n) {
       const ours = (forms.get(n) || []).filter(e => e.type === "Nomen").map(e => ({word:e.word, article:e.article, plural:[e.plural], pluralOnly:!!e.plural_only}));
       return (ours.length ? ours : externalNounReadings.get(n) || []).flatMap(e => {
@@ -10986,8 +11005,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (!/^\p{Lu}/u.test(tokens[j][0]) || externalNounReadings.has(n) || (forms.get(n) || []).some(e => e.type === "Nomen")) continue;
         let facts = null;
         try { facts = await lexicalLookup(tokens[j][0],'warmExternalNounReadings'); } catch (_) { continue; }
-        if (externalNounReadings.size >= 2048) externalNounReadings.delete(externalNounReadings.keys().next().value);
+        if (externalNounReadings.size >= 2048) { const old = externalNounReadings.keys().next().value; externalNounReadings.delete(old); externalNotNoun.delete(old); }
         externalNounReadings.set(n, (facts || []).filter(g => !g.kind && g.pos === "noun" && g.noun).map(g => ({word:g.word, article:g.noun.article, plural:g.noun.plural || []})));
+        // (a word the external dictionary knows as another part of speech too — Hierzulande, Neuerdings: an adverb — is no name: nameGroupAt)
+        if ((facts || []).some(g => !g.kind && g.pos && g.pos !== "noun" && g.pos !== "name")) externalNotNoun.add(n);
       }
     }
     // Is one group of the part of the token at `at` the object in the Akkusativ by the count above? true / false. (oblique "out": a
@@ -11039,7 +11060,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (k <= end && finiteVerbToken(tokens[k])) k--;
           groups.push({first:j, last:k, cases:new Set(), out:true}); j = k; continue;
         }
-        const g = nominativeAccusativeGroupAt(tokens, j, end);
+        const g = nominativeAccusativeGroupAt(tokens, j, end) || (oblique === "out" ? nameGroupAt(tokens, j, end) : null);
         if (!g) continue;
         if (oblique === "out" && !g.cases.has("nominative") && !g.cases.has("accusative")) { groups.push({...g, first:j, out:true}); j = g.last; continue; }
         const attribute = j > start && /^\p{Lu}/u.test(tokens[j-1][0]) && groups.some(x => x.last === j-1) && g.cases.has("genitive");
@@ -11058,7 +11079,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const counted = groups.filter(g => !g.out);
       // (a group that may be a Dativ or a Genitiv too is no such group: der Leiter — also die Leiter, Dativ: Das Embargo unterlief der
       // Leiter der Behörde may be the sein card's «jemandem unterläuft etwas»)
-      const nominativeAccusative = g => g.cases.has("nominative") && [...g.cases].every(c => c === "nominative" || c === "accusative");
+      // (a name — Nom / Akk / Dat by its form — counts: the count of «out» only takes a pair off)
+      const nominativeAccusative = g => g.name || g.cases.has("nominative") && [...g.cases].every(c => c === "nominative" || c === "accusative");
       return counted.every(nominativeAccusative) ? counted : null;
     }
     // (the last step) the object of two groups drops the cards marked «no_accusative: true» (this meaning has neither an object nor a
