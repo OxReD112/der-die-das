@@ -8284,7 +8284,7 @@ function apostropheText(text) {
         // (an expression of ours that takes the zu-infinitive itself — its heading says so: im Begriff sein (etwas zu tun), in der Lage sein
         // (zu) — with its words in the part: the infinitive is the expression's, no sein / haben + zu group)
         const partWords = new Set(indices.map(i => norm(tokens[i][0])));
-        if (other.some(i => (constructionAnchors.get(norm(tokens[i][0])) || []).some(({entry, m}) => /\([^)]*\bzu\b[^)]*\)/u.test(String(entry.word || "")) &&
+        if (other.some(i => anchorsAt(tokens, i).some(({entry, m}) => /\([^)]*\bzu\b[^)]*\)/u.test(String(entry.word || "")) &&
           patternWordsPresent(m, partWords)))) continue;
         // (with sein only a noun between sein and the infinitive — Er ist im Begriff zu gehen, Es ist Zeit zu gehen; not the subject before it —
         // Das Problem ist zu lösen)
@@ -21249,7 +21249,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (prepositionSide) {
         const seenExpression = new Set();
         for (const i of indices) {
-          if (i === selected || !(constructionAnchors.get(norm(tokens[i][0])) || []).some(a => Array.isArray(a.entry.complements) && a.entry.complements.length)) continue;
+          if (i === selected || !anchorsAt(tokens, i).some(a => Array.isArray(a.entry.complements) && a.entry.complements.length)) continue;
           let found = null;
           try { found = await constructionAt(tokens[i][0], {...context, tokenOffset:tokens[i].index}); } catch (_) { found = null; }
           const entry = found?.entry;
@@ -23417,6 +23417,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       return map;
     })();
+    // The records anchored at token i: by its word, and by its verb (a record with a verb slot {lemma} — п. 7) — any form of the verb
+    // finds them (gekommen → {kommen}).
+    const anchorsAt = (tokens, i) => [...new Set([...(constructionAnchors.get(norm(tokens[i][0])) || []),
+      ...[...new Set([...verbRowsAt(tokens, i), ...(imperativeAnalyses.get(norm(tokens[i][0])) || [])].map(r => r.base))]
+        .flatMap(base => constructionAnchors.get(`{${base}}`) || [])])];
     // A verb slot in a part's form: {lassen} — any form of the verb, {*} — of any verb of ours (constructionAt, verbFormOf).
     const VERB_SLOT = /^\{(\p{L}+|\*)\}$/u;
     // The records with an `ordinal` part (see occurrences).
@@ -24042,7 +24047,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // right before it (Gewusst hat er es nie recht — the Perfekt group does not link a fronted participle). The participle must
       // lie outside the pattern (checked in search). Only removes a match. Map: auxiliary index → participle index.
       const auxiliaryOfOther = new Map();
-      if ((constructionAnchors.get(keys[index]) || []).some(({entry}) => entry.type === "Ausdruck")) {
+      if (anchorsAt(tokens, index).some(({entry}) => entry.type === "Ausdruck")) {
         const at = new Map(tokens.map((t,k) => [t.index,k]));
         for (let k = 0; k < tokens.length; k++) {
           const own = new Set((verbAnalyses.get(keys[k]) || []).filter(a => a.kind === "finite" && PERFECT_AUXILIARIES.includes(a.base)).map(a => a.base));
@@ -24845,7 +24850,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       for (const span of k.spans) {
         if (span.start === context.tokenOffset || !(verbAnalyses.get(norm(span.text)) || []).some(a => a.base === main)) continue;
         // (cheap first: the main verb's word is a word of some expression at all)
-        if (!(constructionAnchors.get(norm(span.text)) || []).some(({entry}) => entry.type === "Ausdruck")) continue;
+        // (or a record with the verb slot of the main verb — {kommen}, п. 7)
+        if (![...(constructionAnchors.get(norm(span.text)) || []), ...(constructionAnchors.get(`{${main}}`) || [])].some(({entry}) => entry.type === "Ausdruck")) continue;
         let found = null;
         try { found = await constructionAt(span.text, {...context, tokenOffset:span.start}); } catch (_) { found = null; }
         if (!found || found.entry.type !== "Ausdruck" || found.spans.some(x => x.start === context.tokenOffset)) continue;
@@ -25086,7 +25092,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           for (let i = from; i <= to && !found; i++) {
             if (i === at) continue;
             // (and only when such an expression can match at all — its parts' words stand in the sentence)
-            if (!(constructionAnchors.get(norm(tokens[i][0])) || []).some(({entry, m}) => takers.has(entry) && patternWordsPresent(m, present))) continue;
+            if (!anchorsAt(tokens, i).some(({entry, m}) => takers.has(entry) && patternWordsPresent(m, present))) continue;
             let other = null;
             try { other = await constructionAt(tokens[i][0], {...context, tokenOffset:tokens[i].index, outsideProbe:true}); } catch (_) { other = null; }
             if (other?.entry?.type !== "Ausdruck") continue;

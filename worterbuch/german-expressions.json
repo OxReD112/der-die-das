@@ -898,22 +898,13 @@
         "parts": [
           {
             "form": [
-              "ziehen",
+              "{ziehen}",
               "ziehe",
               "ziehst",
               "zieht",
-              "zog",
-              "zogst",
-              "zogen",
-              "zogt",
-              "zöge",
-              "zögest",
-              "zögen",
-              "zöget",
               "zögst",
               "zögt",
-              "zieh",
-              "gezogen"
+              "zieh"
             ]
           },
           {
@@ -1045,22 +1036,13 @@
           },
           {
             "form": [
-              "ziehen",
+              "{ziehen}",
               "ziehe",
               "ziehst",
               "zieht",
-              "zog",
-              "zogst",
-              "zogen",
-              "zogt",
-              "zöge",
-              "zögest",
-              "zögen",
-              "zöget",
               "zögst",
               "zögt",
-              "zieh",
-              "gezogen"
+              "zieh"
             ]
           }
         ],
@@ -1072,22 +1054,13 @@
         "parts": [
           {
             "form": [
-              "ziehen",
+              "{ziehen}",
               "ziehe",
               "ziehst",
               "zieht",
-              "zog",
-              "zogst",
-              "zogen",
-              "zogt",
-              "zöge",
-              "zögest",
-              "zögen",
-              "zöget",
               "zögst",
               "zögt",
-              "zieh",
-              "gezogen"
+              "zieh"
             ]
           },
           {
@@ -1199,22 +1172,13 @@
           },
           {
             "form": [
-              "ziehen",
+              "{ziehen}",
               "ziehe",
               "ziehst",
               "zieht",
-              "zog",
-              "zogst",
-              "zogen",
-              "zogt",
-              "zöge",
-              "zögest",
-              "zögen",
-              "zöget",
               "zögst",
               "zögt",
-              "zieh",
-              "gezogen"
+              "zieh"
             ]
           }
         ],
@@ -1503,20 +1467,11 @@
         "parts": [
           {
             "form": [
-              "ziehen",
+              "{ziehen}",
               "ziehe",
               "ziehst",
               "zieht",
-              "zog",
-              "zogst",
-              "zogen",
-              "zogt",
-              "zöge",
-              "zögest",
-              "zögen",
-              "zöget",
               "zieh",
-              "gezogen",
               "ziehet",
               "ziehest"
             ]
@@ -1542,20 +1497,11 @@
           },
           {
             "form": [
-              "ziehen",
+              "{ziehen}",
               "ziehe",
               "ziehst",
               "zieht",
-              "zog",
-              "zogst",
-              "zogen",
-              "zogt",
-              "zöge",
-              "zögest",
-              "zögen",
-              "zöget",
               "zieh",
-              "gezogen",
               "ziehet",
               "ziehest"
             ]
@@ -3974,17 +3920,7 @@
           },
           {
             "form": [
-              "halten",
-              "halte",
-              "hältst",
-              "hält",
-              "haltet",
-              "hielt",
-              "hieltest",
-              "hielten",
-              "hieltet",
-              "hielte",
-              "gehalten",
+              "{halten}",
               "halt",
               "haben",
               "habe",
@@ -4013,17 +3949,7 @@
         "parts": [
           {
             "form": [
-              "halten",
-              "halte",
-              "hältst",
-              "hält",
-              "haltet",
-              "hielt",
-              "hieltest",
-              "hielten",
-              "hieltet",
-              "hielte",
-              "gehalten",
+              "{halten}",
               "halt",
               "haben",
               "habe",
@@ -6721,20 +6647,11 @@
         "parts": [
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "nähmet",
-              "nimm"
+              "{nehmen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -6844,21 +6761,7 @@
           },
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "nähmet",
-              "nimm",
-              "genommen"
+              "{nehmen}"
             ]
           }
         ],
@@ -6917,26 +6820,11 @@
         "parts": [
           {
             "form": [
-              "weiß",
-              "weißt",
-              "wissen",
-              "wisst",
-              "wusste",
-              "wußte",
-              "wusstest",
-              "wußtest",
-              "wussten",
-              "wußten",
-              "wusstet",
-              "wußtet",
-              "wüsste",
-              "wüßte",
-              "wüsstest",
-              "wüßtest",
-              "wüssten",
-              "wüßten",
-              "wüsstet",
-              "wüßtet"
+              "{wissen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -6960,28 +6848,7 @@
           },
           {
             "form": [
-              "weiß",
-              "weißt",
-              "wissen",
-              "wisst",
-              "wusste",
-              "wußte",
-              "wusstest",
-              "wußtest",
-              "wussten",
-              "wußten",
-              "wusstet",
-              "wußtet",
-              "wüsste",
-              "wüßte",
-              "wüsstest",
-              "wüßtest",
-              "wüssten",
-              "wüßten",
-              "wüsstet",
-              "wüßtet",
-              "gewusst",
-              "gewußt"
+              "{wissen}"
             ]
           }
         ],
@@ -7134,20 +7001,11 @@
         "parts": [
           {
             "form": [
-              "gebe",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gäbe",
-              "gäbest",
-              "gäben",
-              "gäbet",
-              "gib"
+              "{geben}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -7217,21 +7075,7 @@
           },
           {
             "form": [
-              "gebe",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gäbe",
-              "gäbest",
-              "gäben",
-              "gäbet",
-              "gib",
-              "gegeben"
+              "{geben}"
             ]
           }
         ],
@@ -7292,13 +7136,7 @@
               "vertreibe",
               "vertreibst",
               "vertreibt",
-              "vertreiben",
-              "vertrieb",
-              "vertriebst",
-              "vertrieben",
-              "vertriebt",
-              "vertriebe",
-              "vertriebest",
+              "{vertreiben}",
               "vertreib"
             ]
           },
@@ -7340,13 +7178,7 @@
               "vertreibe",
               "vertreibst",
               "vertreibt",
-              "vertreiben",
-              "vertrieb",
-              "vertriebst",
-              "vertrieben",
-              "vertriebt",
-              "vertriebe",
-              "vertriebest",
+              "{vertreiben}",
               "vertreib"
             ]
           }
@@ -7399,20 +7231,8 @@
         "parts": [
           {
             "form": [
-              "vertrete",
-              "vertrittst",
-              "vertritt",
-              "vertreten",
-              "vertretet",
-              "vertrat",
-              "vertratest",
-              "vertratst",
-              "vertraten",
-              "vertratet",
-              "verträte",
-              "verträtest",
-              "verträten",
-              "verträtet"
+              "{vertreten}",
+              "vertratst"
             ]
           },
           {
@@ -7458,20 +7278,8 @@
           },
           {
             "form": [
-              "vertrete",
-              "vertrittst",
-              "vertritt",
-              "vertreten",
-              "vertretet",
-              "vertrat",
-              "vertratest",
-              "vertratst",
-              "vertraten",
-              "vertratet",
-              "verträte",
-              "verträtest",
-              "verträten",
-              "verträtet"
+              "{vertreten}",
+              "vertratst"
             ]
           }
         ],
@@ -7527,31 +7335,14 @@
         "parts": [
           {
             "form": [
-              "esse",
-              "isst",
-              "ißt",
-              "essen",
-              "esst",
-              "eßt",
-              "aß",
-              "aßest",
-              "aßen",
-              "aßt",
-              "äße",
-              "äßest",
-              "äßen",
-              "iss",
-              "iß",
-              "fresse",
-              "frisst",
-              "frißt",
-              "fressen",
-              "fresst",
-              "freßt",
-              "fraß",
-              "fraßen",
+              "{essen}",
+              "{fressen}",
               "friss",
               "friß"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -7589,33 +7380,10 @@
           },
           {
             "form": [
-              "esse",
-              "isst",
-              "ißt",
-              "essen",
-              "esst",
-              "eßt",
-              "aß",
-              "aßest",
-              "aßen",
-              "aßt",
-              "äße",
-              "äßest",
-              "äßen",
-              "iss",
-              "iß",
-              "fresse",
-              "frisst",
-              "frißt",
-              "fressen",
-              "fresst",
-              "freßt",
-              "fraß",
-              "fraßen",
+              "{essen}",
+              "{fressen}",
               "friss",
-              "friß",
-              "gegessen",
-              "gefressen"
+              "friß"
             ]
           }
         ],
@@ -7704,14 +7472,7 @@
           },
           {
             "form": [
-              "versieht",
-              "versah",
-              "versahen",
-              "versehe",
-              "versiehst",
-              "versahst",
-              "versehen",
-              "verseht",
+              "{versehen}",
               "verseh"
             ]
           }
@@ -7734,17 +7495,11 @@
           },
           {
             "form": [
-              "sich versieht",
-              "sich versah",
-              "sich versahen",
-              "mich versah",
-              "dich versiehst",
-              "dich versahst",
-              "uns versahen",
-              "euch verseht",
-              "mich versehe",
-              "uns versehen",
-              "sich versehen"
+              "sich {versehen}",
+              "mich {versehen}",
+              "dich {versehen}",
+              "uns {versehen}",
+              "euch {versehen}"
             ]
           }
         ],
@@ -8054,20 +7809,11 @@
         "parts": [
           {
             "form": [
-              "gebe",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gäbe",
-              "gäbest",
-              "gäben",
-              "gäbet",
-              "gib"
+              "{geben}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -8117,21 +7863,7 @@
           },
           {
             "form": [
-              "gebe",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gäbe",
-              "gäbest",
-              "gäben",
-              "gäbet",
-              "gib",
-              "gegeben"
+              "{geben}"
             ]
           }
         ],
@@ -8184,19 +7916,11 @@
         "parts": [
           {
             "form": [
-              "schlage",
-              "schlägst",
-              "schlägt",
-              "schlagen",
-              "schlagt",
-              "schlug",
-              "schlugst",
-              "schlugen",
-              "schlugt",
-              "schlüge",
-              "schlügest",
-              "schlügen",
-              "schlag"
+              "{schlagen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -8230,20 +7954,7 @@
           },
           {
             "form": [
-              "schlage",
-              "schlägst",
-              "schlägt",
-              "schlagen",
-              "schlagt",
-              "schlug",
-              "schlugst",
-              "schlugen",
-              "schlugt",
-              "schlüge",
-              "schlügest",
-              "schlügen",
-              "schlag",
-              "geschlagen"
+              "{schlagen}"
             ]
           }
         ],
@@ -10523,30 +10234,14 @@
         "parts": [
           {
             "form": [
-              "weiß",
-              "weißt",
-              "wissen",
-              "wisst",
-              "wusste",
-              "wußte",
-              "wusstest",
-              "wußtest",
-              "wussten",
-              "wußten",
-              "wusstet",
-              "wußtet",
-              "wüsste",
-              "wüßte",
-              "wüsstest",
-              "wüßtest",
-              "wüssten",
-              "wüßten",
-              "wüsstet",
-              "wüßtet",
+              "{wissen}",
               "wisse",
               "wissest",
-              "wisset",
-              "weiss"
+              "wisset"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -10632,32 +10327,10 @@
           },
           {
             "form": [
-              "weiß",
-              "weißt",
-              "wissen",
-              "wisst",
-              "wusste",
-              "wußte",
-              "wusstest",
-              "wußtest",
-              "wussten",
-              "wußten",
-              "wusstet",
-              "wußtet",
-              "wüsste",
-              "wüßte",
-              "wüsstest",
-              "wüßtest",
-              "wüssten",
-              "wüßten",
-              "wüsstet",
-              "wüßtet",
+              "{wissen}",
               "wisse",
               "wissest",
-              "wisset",
-              "weiss",
-              "gewusst",
-              "gewußt"
+              "wisset"
             ],
             "not_after": [
               "und",
@@ -12260,17 +11933,12 @@
         "parts": [
           {
             "form": [
-              "trete",
-              "trittst",
-              "tritt",
-              "treten",
-              "tretet",
-              "trat",
-              "tratst",
-              "traten",
-              "tratet",
-              "träte",
-              "träten"
+              "{treten}",
+              "tratst"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -12324,18 +11992,8 @@
           },
           {
             "form": [
-              "trete",
-              "trittst",
-              "tritt",
-              "treten",
-              "tretet",
-              "trat",
-              "tratst",
-              "traten",
-              "tratet",
-              "träte",
-              "träten",
-              "getreten"
+              "{treten}",
+              "tratst"
             ],
             "not_after": [
               "und",
@@ -14243,20 +13901,7 @@
         "parts": [
           {
             "form": [
-              "treffe",
-              "triffst",
-              "trifft",
-              "treffen",
-              "trefft",
-              "traf",
-              "trafst",
-              "trafen",
-              "traft",
-              "träfe",
-              "träfest",
-              "träfen",
-              "träfet",
-              "triff"
+              "{treffen}"
             ],
             "not_next": [
               "sich",
@@ -14286,6 +13931,10 @@
               "stärksten",
               "stärker",
               "empfindlich"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -14435,17 +14084,8 @@
           },
           {
             "form": [
-              "treffen",
-              "getroffen",
-              "zu treffen",
-              "trifft",
-              "treffe",
-              "triffst",
-              "trefft",
-              "traf",
-              "trafen",
-              "träfe",
-              "träfen"
+              "{treffen}",
+              "zu {treffen}"
             ]
           }
         ],
@@ -15508,20 +15148,7 @@
         "parts": [
           {
             "form": [
-              "treffe",
-              "triffst",
-              "trifft",
-              "treffen",
-              "trefft",
-              "traf",
-              "trafst",
-              "trafen",
-              "traft",
-              "träfe",
-              "träfest",
-              "träfen",
-              "träfet",
-              "triff"
+              "{treffen}"
             ],
             "not_next": [
               "sich",
@@ -15551,6 +15178,10 @@
               "stärksten",
               "stärker",
               "empfindlich"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -15698,17 +15329,8 @@
           },
           {
             "form": [
-              "treffen",
-              "getroffen",
-              "zu treffen",
-              "trifft",
-              "treffe",
-              "triffst",
-              "trefft",
-              "traf",
-              "trafen",
-              "träfe",
-              "träfen"
+              "{treffen}",
+              "zu {treffen}"
             ]
           }
         ],
@@ -16761,20 +16383,7 @@
         "parts": [
           {
             "form": [
-              "treffe",
-              "triffst",
-              "trifft",
-              "treffen",
-              "trefft",
-              "traf",
-              "trafst",
-              "trafen",
-              "traft",
-              "träfe",
-              "träfest",
-              "träfen",
-              "träfet",
-              "triff"
+              "{treffen}"
             ],
             "not_next": [
               "sich",
@@ -16804,6 +16413,10 @@
               "stärksten",
               "stärker",
               "empfindlich"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -16957,17 +16570,8 @@
           },
           {
             "form": [
-              "treffen",
-              "getroffen",
-              "zu treffen",
-              "trifft",
-              "treffe",
-              "triffst",
-              "trefft",
-              "traf",
-              "trafen",
-              "träfe",
-              "träfen"
+              "{treffen}",
+              "zu {treffen}"
             ]
           }
         ],
@@ -18538,19 +18142,8 @@
         "parts": [
           {
             "form": [
-              "tue",
-              "tu",
-              "tust",
-              "tut",
-              "tun",
-              "tat",
-              "tatst",
-              "taten",
-              "tatet",
-              "täte",
-              "täten",
-              "tätest",
-              "getan"
+              "{tun}",
+              "tatst"
             ],
             "not_after": [
               "mehr",
@@ -19247,15 +18840,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "brächten",
-              "gebracht",
-              "zu bringen"
+              "{bringen}",
+              "zu {bringen}"
             ]
           },
           {
@@ -19290,15 +18876,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "brächten",
-              "gebracht",
-              "zu bringen"
+              "{bringen}",
+              "zu {bringen}"
             ],
             "not_after": [
               "und",
@@ -19358,18 +18937,8 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämen",
-              "gekommen",
-              "zu kommen"
+              "{kommen}",
+              "zu {kommen}"
             ]
           },
           {
@@ -19401,18 +18970,8 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämen",
-              "gekommen",
-              "zu kommen"
+              "{kommen}",
+              "zu {kommen}"
             ],
             "not_after": [
               "und",
@@ -20144,21 +19703,8 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
-              "kämen",
-              "kämet",
-              "kommen",
-              "gekommen",
-              "zu kommen"
+              "{kommen}",
+              "zu {kommen}"
             ]
           },
           {
@@ -20238,21 +19784,8 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
-              "kämen",
-              "kämet",
-              "kommen",
-              "gekommen",
-              "zu kommen"
+              "{kommen}",
+              "zu {kommen}"
             ]
           }
         ],
@@ -20306,18 +19839,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "brächtest",
-              "brächten",
-              "brächtet",
-              "bringen",
-              "gebracht",
-              "zu bringen"
+              "{bringen}",
+              "zu {bringen}"
             ]
           },
           {
@@ -20400,18 +19923,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "brächtest",
-              "brächten",
-              "brächtet",
-              "bringen",
-              "gebracht",
-              "zu bringen"
+              "{bringen}",
+              "zu {bringen}"
             ]
           }
         ],
@@ -23625,18 +23138,12 @@
         "parts": [
           {
             "form": [
-              "spreche",
-              "sprichst",
-              "spricht",
-              "sprechen",
-              "sprecht",
-              "sprach",
-              "sprachst",
-              "sprachen",
-              "spracht",
-              "spräche",
-              "sprächen",
+              "{sprechen}",
               "sprich"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -23736,19 +23243,8 @@
           },
           {
             "form": [
-              "spreche",
-              "sprichst",
-              "spricht",
-              "sprechen",
-              "sprecht",
-              "sprach",
-              "sprachst",
-              "sprachen",
-              "spracht",
-              "spräche",
-              "sprächen",
-              "sprich",
-              "gesprochen"
+              "{sprechen}",
+              "sprich"
             ]
           }
         ],
@@ -24178,18 +23674,12 @@
         "parts": [
           {
             "form": [
-              "spreche",
-              "sprichst",
-              "spricht",
-              "sprechen",
-              "sprecht",
-              "sprach",
-              "sprachst",
-              "sprachen",
-              "spracht",
-              "spräche",
-              "sprächen",
+              "{sprechen}",
               "sprich"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -24253,19 +23743,8 @@
           },
           {
             "form": [
-              "spreche",
-              "sprichst",
-              "spricht",
-              "sprechen",
-              "sprecht",
-              "sprach",
-              "sprachst",
-              "sprachen",
-              "spracht",
-              "spräche",
-              "sprächen",
-              "sprich",
-              "gesprochen"
+              "{sprechen}",
+              "sprich"
             ]
           }
         ],
@@ -24705,16 +24184,11 @@
         "parts": [
           {
             "form": [
-              "fahre",
-              "fährst",
-              "fährt",
-              "fahren",
-              "fahrt",
-              "fuhr",
-              "fuhrst",
-              "fuhren",
-              "fuhrt",
-              "fahr"
+              "{fahren}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -24760,17 +24234,7 @@
           },
           {
             "form": [
-              "fahre",
-              "fährst",
-              "fährt",
-              "fahren",
-              "fahrt",
-              "fuhr",
-              "fuhrst",
-              "fuhren",
-              "fuhrt",
-              "fahr",
-              "gefahren"
+              "{fahren}"
             ]
           }
         ],
@@ -24919,16 +24383,11 @@
         "parts": [
           {
             "form": [
-              "fahre",
-              "fährst",
-              "fährt",
-              "fahren",
-              "fahrt",
-              "fuhr",
-              "fuhrst",
-              "fuhren",
-              "fuhrt",
-              "fahr"
+              "{fahren}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -24951,17 +24410,7 @@
           },
           {
             "form": [
-              "fahre",
-              "fährst",
-              "fährt",
-              "fahren",
-              "fahrt",
-              "fuhr",
-              "fuhrst",
-              "fuhren",
-              "fuhrt",
-              "fahr",
-              "gefahren"
+              "{fahren}"
             ]
           }
         ],
@@ -25934,25 +25383,15 @@
         "parts": [
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "nähmet",
-              "nimm",
+              "{nehmen}",
               "nimm's",
               "nimm’s",
               "nimmt's",
-              "nimmt’s",
-              "nehmt"
+              "nimmt’s"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -26022,25 +25461,15 @@
           },
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "nähmet",
-              "nimm",
+              "{nehmen}",
               "nimm's",
               "nimm’s",
               "nimmt's",
-              "nimmt’s",
-              "nehmt"
+              "nimmt’s"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           }
         ],
@@ -26100,25 +25529,15 @@
         "parts": [
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "nähmet",
-              "nimm",
+              "{nehmen}",
               "nimm's",
               "nimm’s",
               "nimmt's",
-              "nimmt’s",
-              "nehmt"
+              "nimmt’s"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -26262,25 +25681,15 @@
           },
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "nähmet",
-              "nimm",
+              "{nehmen}",
               "nimm's",
               "nimm’s",
               "nimmt's",
-              "nimmt’s",
-              "nehmt"
+              "nimmt’s"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           }
         ],
@@ -26868,25 +26277,17 @@
               "seiest",
               "seien",
               "seiet",
-              "gerate",
-              "gerätst",
-              "gerät",
-              "geraten",
-              "geratet",
-              "geriet",
+              "{geraten}",
               "gerietst",
-              "gerieten",
               "geriett",
-              "geriete",
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte"
+              "{bringen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -27008,28 +26409,15 @@
               "seiest",
               "seien",
               "seiet",
-              "gerate",
-              "gerätst",
-              "gerät",
-              "geraten",
-              "geratet",
-              "geriet",
+              "{geraten}",
               "gerietst",
-              "gerieten",
               "geriett",
-              "geriete",
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
+              "{bringen}",
               "sein",
-              "gewesen",
-              "gebracht"
+              "gewesen"
             ]
           }
         ],
@@ -27168,16 +26556,11 @@
         "parts": [
           {
             "form": [
-              "laufe",
-              "läufst",
-              "läuft",
-              "laufen",
-              "lauft",
-              "lief",
-              "liefst",
-              "liefen",
-              "lieft",
-              "liefe"
+              "{laufen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -27214,17 +26597,7 @@
           },
           {
             "form": [
-              "laufe",
-              "läufst",
-              "läuft",
-              "laufen",
-              "lauft",
-              "lief",
-              "liefst",
-              "liefen",
-              "lieft",
-              "liefe",
-              "gelaufen"
+              "{laufen}"
             ]
           }
         ],
@@ -27555,16 +26928,11 @@
         "parts": [
           {
             "form": [
-              "wachse",
-              "wächst",
-              "wachsen",
-              "wachst",
-              "wuchs",
-              "wuchsest",
-              "wuchsen",
-              "wuchst",
-              "wüchse",
-              "wüchsen"
+              "{wachsen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -27589,17 +26957,7 @@
           },
           {
             "form": [
-              "wachse",
-              "wächst",
-              "wachsen",
-              "wachst",
-              "wuchs",
-              "wuchsest",
-              "wuchsen",
-              "wuchst",
-              "wüchse",
-              "wüchsen",
-              "gewachsen"
+              "{wachsen}"
             ]
           }
         ],
@@ -27730,16 +27088,11 @@
         "parts": [
           {
             "form": [
-              "wachse",
-              "wächst",
-              "wachsen",
-              "wachst",
-              "wuchs",
-              "wuchsest",
-              "wuchsen",
-              "wuchst",
-              "wüchse",
-              "wüchsen"
+              "{wachsen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -27758,17 +27111,7 @@
           },
           {
             "form": [
-              "wachse",
-              "wächst",
-              "wachsen",
-              "wachst",
-              "wuchs",
-              "wuchsest",
-              "wuchsen",
-              "wuchst",
-              "wüchse",
-              "wüchsen",
-              "gewachsen"
+              "{wachsen}"
             ]
           }
         ],
@@ -32783,13 +32126,11 @@
               "binde",
               "bindest",
               "bindet",
-              "binden",
-              "band",
-              "bandest",
-              "banden",
-              "bandet",
-              "bände",
-              "bänden"
+              "{binden}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -34013,16 +33354,11 @@
         "parts": [
           {
             "form": [
-              "weiß",
-              "weißt",
-              "wissen",
-              "wisst",
-              "wusste",
-              "wusstest",
-              "wussten",
-              "wusstet",
-              "wüsste",
-              "wüssten"
+              "{wissen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -34066,17 +33402,7 @@
           },
           {
             "form": [
-              "weiß",
-              "weißt",
-              "wissen",
-              "wisst",
-              "wusste",
-              "wusstest",
-              "wussten",
-              "wusstet",
-              "wüsste",
-              "wüssten",
-              "gewusst"
+              "{wissen}"
             ]
           }
         ],
@@ -34731,21 +34057,14 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -34769,22 +34088,10 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
-              "kommet",
-              "gekommen"
+              "kommet"
             ]
           }
         ],
@@ -34834,17 +34141,7 @@
         "parts": [
           {
             "form": [
-              "behalte",
-              "behältst",
-              "behält",
-              "behalten",
-              "behaltet",
-              "behielt",
-              "behieltest",
-              "behielten",
-              "behieltet",
-              "behielte",
-              "behalt"
+              "{behalten}"
             ]
           },
           {
@@ -34862,17 +34159,7 @@
           },
           {
             "form": [
-              "behalte",
-              "behältst",
-              "behält",
-              "behalten",
-              "behaltet",
-              "behielt",
-              "behieltest",
-              "behielten",
-              "behieltet",
-              "behielte",
-              "behalt"
+              "{behalten}"
             ]
           }
         ],
@@ -34919,18 +34206,8 @@
         "parts": [
           {
             "form": [
-              "tue",
-              "tu",
-              "tust",
-              "tut",
-              "tun",
-              "tat",
-              "tatest",
+              "{tun}",
               "tatst",
-              "taten",
-              "tatet",
-              "täte",
-              "täten",
               "mache",
               "mach",
               "machst",
@@ -34940,6 +34217,10 @@
               "machtest",
               "machten",
               "machtet"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -35017,21 +34298,14 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -35049,22 +34323,10 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
-              "kommet",
-              "gekommen"
+              "kommet"
             ]
           }
         ],
@@ -35258,17 +34520,12 @@
         "parts": [
           {
             "form": [
-              "halte",
-              "hältst",
-              "hält",
-              "halten",
-              "haltet",
-              "hielt",
-              "hieltest",
-              "hielten",
-              "hieltet",
-              "hielte",
+              "{halten}",
               "halt"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -35340,18 +34597,8 @@
           },
           {
             "form": [
-              "halte",
-              "hältst",
-              "hält",
-              "halten",
-              "haltet",
-              "hielt",
-              "hieltest",
-              "hielten",
-              "hieltet",
-              "hielte",
-              "halt",
-              "gehalten"
+              "{halten}",
+              "halt"
             ]
           }
         ],
@@ -35434,16 +34681,7 @@
         "parts": [
           {
             "form": [
-              "gehe",
-              "gehst",
-              "geht",
-              "gehen",
-              "ging",
-              "gingst",
-              "gingen",
-              "gingt",
-              "ginge",
-              "gingen",
+              "{gehen}",
               "geh",
               "richte",
               "richtest",
@@ -35454,6 +34692,10 @@
               "richteten",
               "richtetet",
               "richt"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -35477,18 +34719,8 @@
           },
           {
             "form": [
-              "gehe",
-              "gehst",
-              "geht",
-              "gehen",
-              "ging",
-              "gingst",
-              "gingen",
-              "gingt",
-              "ginge",
-              "gingen",
+              "{gehen}",
               "geh",
-              "gegangen",
               "richte",
               "richtest",
               "richtet",
@@ -35546,13 +34778,11 @@
               "liege",
               "liegst",
               "liegt",
-              "liegen",
-              "lag",
-              "lagst",
-              "lagen",
-              "lagt",
-              "läge",
-              "lägen"
+              "{liegen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -35579,14 +34809,7 @@
               "liege",
               "liegst",
               "liegt",
-              "liegen",
-              "lag",
-              "lagst",
-              "lagen",
-              "lagt",
-              "läge",
-              "lägen",
-              "gelegen",
+              "{liegen}",
               "liegende",
               "liegenden",
               "liegender",
@@ -35642,18 +34865,16 @@
               "steh",
               "stehst",
               "steht",
-              "stehen",
-              "stand",
+              "{stehen}",
               "standst",
-              "standest",
-              "standen",
-              "standet",
               "stünde",
-              "stände",
               "stünden",
-              "ständen",
               "stehest",
               "stehet"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -35698,19 +34919,12 @@
               "steh",
               "stehst",
               "steht",
-              "stehen",
-              "stand",
+              "{stehen}",
               "standst",
-              "standest",
-              "standen",
-              "standet",
               "stünde",
-              "stände",
               "stünden",
-              "ständen",
               "stehest",
-              "stehet",
-              "gestanden"
+              "stehet"
             ]
           }
         ],
@@ -35871,18 +35085,16 @@
               "steh",
               "stehst",
               "steht",
-              "stehen",
-              "stand",
+              "{stehen}",
               "standst",
-              "standest",
-              "standen",
-              "standet",
               "stünde",
-              "stände",
               "stünden",
-              "ständen",
               "stehest",
               "stehet"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -35944,19 +35156,12 @@
               "steh",
               "stehst",
               "steht",
-              "stehen",
-              "stand",
+              "{stehen}",
               "standst",
-              "standest",
-              "standen",
-              "standet",
               "stünde",
-              "stände",
               "stünden",
-              "ständen",
               "stehest",
-              "stehet",
-              "gestanden"
+              "stehet"
             ]
           }
         ],
@@ -36075,21 +35280,14 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -36107,22 +35305,10 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
-              "kommet",
-              "gekommen"
+              "kommet"
             ]
           }
         ],
@@ -36840,18 +36026,11 @@
         "parts": [
           {
             "form": [
-              "fange",
-              "fängst",
-              "fängt",
-              "fangen",
-              "fangt",
-              "fing",
-              "fingst",
-              "fingen",
-              "fingt",
-              "finge",
-              "fingen",
-              "fang"
+              "{fangen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -36911,19 +36090,7 @@
           },
           {
             "form": [
-              "fange",
-              "fängst",
-              "fängt",
-              "fangen",
-              "fangt",
-              "fing",
-              "fingst",
-              "fingen",
-              "fingt",
-              "finge",
-              "fingen",
-              "fang",
-              "gefangen"
+              "{fangen}"
             ]
           }
         ],
@@ -37054,21 +36221,12 @@
         "parts": [
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "nähmet",
-              "nimm",
+              "{nehmen}",
               "nehmet"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -37086,22 +36244,8 @@
           },
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "nähmet",
-              "nimm",
-              "nehmet",
-              "genommen"
+              "{nehmen}",
+              "nehmet"
             ]
           }
         ],
@@ -37146,18 +36290,11 @@
         "parts": [
           {
             "form": [
-              "trage",
-              "trägst",
-              "trägt",
-              "tragen",
-              "tragt",
-              "trug",
-              "trugst",
-              "trugen",
-              "trugt",
-              "trüge",
-              "trügen",
-              "trag"
+              "{tragen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -37175,19 +36312,7 @@
           },
           {
             "form": [
-              "trage",
-              "trägst",
-              "trägt",
-              "tragen",
-              "tragt",
-              "trug",
-              "trugst",
-              "trugen",
-              "trugt",
-              "trüge",
-              "trügen",
-              "trag",
-              "getragen"
+              "{tragen}"
             ]
           }
         ],
@@ -37390,18 +36515,7 @@
         "parts": [
           {
             "form": [
-              "sehe",
-              "siehst",
-              "sieht",
-              "sehen",
-              "seht",
-              "sah",
-              "sahst",
-              "sahen",
-              "saht",
-              "sähe",
-              "sähen",
-              "sieh",
+              "{sehen}",
               "schaue",
               "schaust",
               "schaut",
@@ -37409,6 +36523,10 @@
               "schaute",
               "schauten",
               "schau"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -37426,18 +36544,7 @@
           },
           {
             "form": [
-              "sehe",
-              "siehst",
-              "sieht",
-              "sehen",
-              "seht",
-              "sah",
-              "sahst",
-              "sahen",
-              "saht",
-              "sähe",
-              "sähen",
-              "sieh",
+              "{sehen}",
               "schaue",
               "schaust",
               "schaut",
@@ -37445,7 +36552,6 @@
               "schaute",
               "schauten",
               "schau",
-              "gesehen",
               "geschaut"
             ]
           }
@@ -37493,13 +36599,7 @@
               "liege",
               "liegst",
               "liegt",
-              "liegen",
-              "lag",
-              "lagst",
-              "lagen",
-              "lagt",
-              "läge",
-              "lägen",
+              "{liegen}",
               "bin",
               "bist",
               "ist",
@@ -37516,6 +36616,10 @@
               "sei",
               "seist",
               "seien"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -37536,14 +36640,7 @@
               "liege",
               "liegst",
               "liegt",
-              "liegen",
-              "lag",
-              "lagst",
-              "lagen",
-              "lagt",
-              "läge",
-              "lägen",
-              "gelegen",
+              "{liegen}",
               "bin",
               "bist",
               "ist",
@@ -37620,27 +36717,17 @@
               "sei",
               "seist",
               "seien",
-              "halte",
-              "hältst",
-              "hält",
-              "halten",
-              "haltet",
-              "hielt",
-              "hieltest",
-              "hielten",
-              "hieltet",
-              "hielte",
+              "{halten}",
               "halt",
               "bleibe",
               "bleibst",
               "bleibt",
-              "bleiben",
-              "blieb",
-              "bliebst",
-              "blieben",
-              "bliebt",
-              "bliebe",
+              "{bleiben}",
               "bleib"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -37676,29 +36763,13 @@
               "seien",
               "sein",
               "gewesen",
-              "halte",
-              "hältst",
-              "hält",
-              "halten",
-              "haltet",
-              "hielt",
-              "hieltest",
-              "hielten",
-              "hieltet",
-              "hielte",
+              "{halten}",
               "halt",
-              "gehalten",
               "bleibe",
               "bleibst",
               "bleibt",
-              "bleiben",
-              "blieb",
-              "bliebst",
-              "blieben",
-              "bliebt",
-              "bliebe",
-              "bleib",
-              "geblieben"
+              "{bleiben}",
+              "bleib"
             ]
           }
         ],
@@ -37823,14 +36894,12 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "brächten",
+              "{bringen}",
               "bring"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -37851,15 +36920,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "brächten",
-              "bring",
-              "gebracht"
+              "{bringen}",
+              "bring"
             ]
           }
         ],
@@ -38115,13 +37177,7 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "brächten",
+              "{bringen}",
               "bring",
               "rede",
               "redest",
@@ -38132,6 +37188,10 @@
               "redeten",
               "redetet",
               "red"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -38152,15 +37212,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "brächten",
+              "{bringen}",
               "bring",
-              "gebracht",
               "rede",
               "redest",
               "redet",
@@ -38332,18 +37385,11 @@
         "parts": [
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmen",
-              "nimm"
+              "{nehmen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -38361,19 +37407,7 @@
           },
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmen",
-              "nimm",
-              "genommen"
+              "{nehmen}"
             ]
           }
         ],
@@ -38486,18 +37520,11 @@
         "parts": [
           {
             "form": [
-              "schlage",
-              "schlägst",
-              "schlägt",
-              "schlagen",
-              "schlagt",
-              "schlug",
-              "schlugst",
-              "schlugen",
-              "schlugt",
-              "schlüge",
-              "schlügen",
-              "schlag"
+              "{schlagen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -38515,19 +37542,7 @@
           },
           {
             "form": [
-              "schlage",
-              "schlägst",
-              "schlägt",
-              "schlagen",
-              "schlagt",
-              "schlug",
-              "schlugst",
-              "schlugen",
-              "schlugt",
-              "schlüge",
-              "schlügen",
-              "schlag",
-              "geschlagen"
+              "{schlagen}"
             ]
           }
         ],
@@ -38741,13 +37756,12 @@
               "schiebe",
               "schiebst",
               "schiebt",
-              "schieben",
-              "schob",
-              "schobst",
-              "schoben",
-              "schobt",
-              "schöbe",
+              "{schieben}",
               "schieb"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -38819,12 +37833,7 @@
               "ergreife",
               "ergreifst",
               "ergreift",
-              "ergreifen",
-              "ergriff",
-              "ergriffst",
-              "ergriffen",
-              "ergrifft",
-              "ergriffe",
+              "{ergreifen}",
               "ergreif"
             ]
           },
@@ -38864,15 +37873,9 @@
               "ergreife",
               "ergreifst",
               "ergreift",
-              "ergreifen",
-              "ergriff",
-              "ergriffst",
-              "ergriffen",
-              "ergrifft",
-              "ergriffe",
+              "{ergreifen}",
               "ergreif",
-              "ergriffen",
-              "zu ergreifen"
+              "zu {ergreifen}"
             ]
           }
         ],
@@ -38915,25 +37918,13 @@
         "parts": [
           {
             "form": [
-              "gehe",
-              "gehst",
-              "geht",
-              "gehen",
-              "ging",
-              "gingst",
-              "gingen",
-              "gingt",
-              "ginge",
+              "{gehen}",
               "geh",
-              "falle",
-              "fällst",
-              "fällt",
-              "fallen",
-              "fiel",
-              "fielst",
-              "fielen",
-              "fielt",
-              "fiele"
+              "{fallen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -38951,27 +37942,9 @@
           },
           {
             "form": [
-              "gehe",
-              "gehst",
-              "geht",
-              "gehen",
-              "ging",
-              "gingst",
-              "gingen",
-              "gingt",
-              "ginge",
+              "{gehen}",
               "geh",
-              "falle",
-              "fällst",
-              "fällt",
-              "fallen",
-              "fiel",
-              "fielst",
-              "fielen",
-              "fielt",
-              "fiele",
-              "gegangen",
-              "gefallen"
+              "{fallen}"
             ]
           }
         ],
@@ -39152,18 +38125,12 @@
         "parts": [
           {
             "form": [
-              "zerbreche",
-              "zerbrichst",
-              "zerbricht",
-              "zerbrechen",
-              "zerbrecht",
-              "zerbrach",
-              "zerbrachst",
-              "zerbrachen",
-              "zerbracht",
-              "zerbräche",
-              "zerbrächen",
+              "{zerbrechen}",
               "zerbrich"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -39207,19 +38174,8 @@
           },
           {
             "form": [
-              "zerbreche",
-              "zerbrichst",
-              "zerbricht",
-              "zerbrechen",
-              "zerbrecht",
-              "zerbrach",
-              "zerbrachst",
-              "zerbrachen",
-              "zerbracht",
-              "zerbräche",
-              "zerbrächen",
-              "zerbrich",
-              "zerbrochen"
+              "{zerbrechen}",
+              "zerbrich"
             ]
           }
         ],
@@ -40195,15 +39151,8 @@
               "bleibe",
               "bleibst",
               "bleibt",
-              "bleiben",
-              "bleibet",
-              "blieb",
-              "bliebst",
-              "blieben",
-              "bliebt",
-              "bliebe",
-              "bliebest",
-              "geblieben"
+              "{bleiben}",
+              "bleibet"
             ]
           }
         ],
@@ -40219,13 +39168,11 @@
               "bleibst",
               "bleibt",
               "bleibet",
-              "blieb",
-              "bliebst",
-              "blieben",
-              "bliebt",
-              "bliebe",
-              "bliebest",
-              "bleiben"
+              "{bleiben}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -41306,18 +40253,11 @@
         "parts": [
           {
             "form": [
-              "gebe",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gäbe",
-              "gäben",
-              "gib"
+              "{geben}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -41396,19 +40336,7 @@
           },
           {
             "form": [
-              "gebe",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gäbe",
-              "gäben",
-              "gib",
-              "gegeben"
+              "{geben}"
             ]
           }
         ],
@@ -41473,17 +40401,7 @@
         "parts": [
           {
             "form": [
-              "gehe",
-              "gehst",
-              "geht",
-              "gehen",
-              "ging",
-              "gingst",
-              "gingen",
-              "gingt",
-              "ginge",
-              "gingen",
-              "gegangen"
+              "{gehen}"
             ]
           },
           {
@@ -41501,17 +40419,7 @@
           },
           {
             "form": [
-              "gehe",
-              "gehst",
-              "geht",
-              "gehen",
-              "ging",
-              "gingst",
-              "gingen",
-              "gingt",
-              "ginge",
-              "gingen",
-              "gegangen"
+              "{gehen}"
             ]
           }
         ],
@@ -41556,19 +40464,7 @@
         "parts": [
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmen",
-              "nimm",
-              "genommen"
+              "{nehmen}"
             ]
           },
           {
@@ -41586,19 +40482,7 @@
           },
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmen",
-              "nimm",
-              "genommen"
+              "{nehmen}"
             ]
           }
         ],
@@ -41646,16 +40530,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "brächtest",
-              "brächten",
-              "bring",
-              "gebracht"
+              "{bringen}",
+              "bring"
             ]
           },
           {
@@ -41682,16 +40558,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "brächtest",
-              "brächten",
-              "bring",
-              "gebracht"
+              "{bringen}",
+              "bring"
             ]
           }
         ],
@@ -42221,16 +41089,7 @@
         "parts": [
           {
             "form": [
-              "gehe",
-              "gehst",
-              "geht",
-              "gehen",
-              "ging",
-              "gingst",
-              "gingen",
-              "gingt",
-              "ginge",
-              "gegangen",
+              "{gehen}",
               "geh"
             ]
           },
@@ -42249,16 +41108,7 @@
           },
           {
             "form": [
-              "gehe",
-              "gehst",
-              "geht",
-              "gehen",
-              "ging",
-              "gingst",
-              "gingen",
-              "gingt",
-              "ginge",
-              "gegangen",
+              "{gehen}",
               "geh"
             ]
           }
@@ -42636,23 +41486,11 @@
             "form": [
               "schieße",
               "schießt",
-              "schießen",
+              "{schießen}",
               "schießest",
               "schieß",
-              "schoss",
-              "schoß",
-              "schossest",
-              "schosst",
-              "schossen",
-              "schösse",
-              "schössest",
-              "schössen",
-              "schösset",
               "schösst",
               "schießet",
-              "schoßt",
-              "schoßest",
-              "geschossen",
               "schießend"
             ]
           },
@@ -42707,23 +41545,11 @@
             "form": [
               "schieße",
               "schießt",
-              "schießen",
+              "{schießen}",
               "schießest",
               "schieß",
-              "schoss",
-              "schoß",
-              "schossest",
-              "schosst",
-              "schossen",
-              "schösse",
-              "schössest",
-              "schössen",
-              "schösset",
               "schösst",
               "schießet",
-              "schoßt",
-              "schoßest",
-              "geschossen",
               "schießend"
             ]
           }
@@ -43580,19 +42406,9 @@
         "parts": [
           {
             "form": [
-              "halte",
-              "hältst",
-              "hält",
-              "halten",
-              "haltet",
+              "{halten}",
               "halt",
-              "hielt",
-              "hieltest",
-              "hielten",
-              "hieltet",
-              "hielte",
               "hieltst",
-              "gehalten",
               "haltest"
             ]
           },
@@ -43685,19 +42501,9 @@
           },
           {
             "form": [
-              "halte",
-              "hältst",
-              "hält",
-              "halten",
-              "haltet",
+              "{halten}",
               "halt",
-              "hielt",
-              "hieltest",
-              "hielten",
-              "hieltet",
-              "hielte",
               "hieltst",
-              "gehalten",
               "haltest"
             ]
           }
@@ -44328,25 +43134,7 @@
           },
           {
             "form": [
-              "weiß",
-              "weißt",
-              "wissen",
-              "wisst",
-              "wißt",
-              "wusste",
-              "wußte",
-              "wusstest",
-              "wußtest",
-              "wussten",
-              "wußten",
-              "wusstet",
-              "wußtet",
-              "wüsste",
-              "wüßte",
-              "wüssten",
-              "wüßten",
-              "gewusst",
-              "gewußt",
+              "{wissen}",
               "wisse",
               "wisset"
             ]
@@ -44360,25 +43148,7 @@
         "parts": [
           {
             "form": [
-              "weiß",
-              "weißt",
-              "wissen",
-              "wisst",
-              "wißt",
-              "wusste",
-              "wußte",
-              "wusstest",
-              "wußtest",
-              "wussten",
-              "wußten",
-              "wusstet",
-              "wußtet",
-              "wüsste",
-              "wüßte",
-              "wüssten",
-              "wüßten",
-              "gewusst",
-              "gewußt",
+              "{wissen}",
               "wisse",
               "wisset"
             ]
@@ -44437,17 +43207,7 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämen",
-              "gekommen",
+              "{kommen}",
               "komm"
             ]
           },
@@ -44490,17 +43250,7 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämen",
-              "gekommen",
+              "{kommen}",
               "komm"
             ]
           }
@@ -45936,23 +44686,9 @@
         "parts": [
           {
             "form": [
-              "gebe",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gib",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gäbe",
-              "gäbest",
-              "gäben",
-              "gäbet",
+              "{geben}",
               "gebest",
-              "gebet",
-              "gegeben"
+              "gebet"
             ]
           },
           {
@@ -45990,24 +44726,10 @@
           },
           {
             "form": [
-              "gebe",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gib",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gäbe",
-              "gäbest",
-              "gäben",
-              "gäbet",
+              "{geben}",
               "gebest",
               "gebet",
-              "gegeben",
-              "zu geben"
+              "zu {geben}"
             ]
           }
         ],
@@ -46501,15 +45223,7 @@
               "bekomme",
               "bekommst",
               "bekommt",
-              "bekommen",
-              "bekam",
-              "bekamst",
-              "bekamen",
-              "bekamt",
-              "bekäme",
-              "bekämest",
-              "bekämen",
-              "bekämet",
+              "{bekommen}",
               "kriege",
               "krieg",
               "kriegst",
@@ -46534,15 +45248,7 @@
               "bekomme",
               "bekommst",
               "bekommt",
-              "bekommen",
-              "bekam",
-              "bekamst",
-              "bekamen",
-              "bekamt",
-              "bekäme",
-              "bekämest",
-              "bekämen",
-              "bekämet",
+              "{bekommen}",
               "kriege",
               "krieg",
               "kriegst",
@@ -46949,20 +45655,7 @@
           },
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "genommen",
-              "nimm",
+              "{nehmen}",
               "nehmest",
               "nehmet"
             ]
@@ -46976,20 +45669,7 @@
         "parts": [
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "genommen",
-              "nimm",
+              "{nehmen}",
               "nehmest",
               "nehmet"
             ]
@@ -47067,20 +45747,7 @@
           },
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "genommen",
-              "nimm",
+              "{nehmen}",
               "nehmest",
               "nehmet"
             ]
@@ -47094,20 +45761,7 @@
         "parts": [
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "genommen",
-              "nimm",
+              "{nehmen}",
               "nehmest",
               "nehmet"
             ]
@@ -47751,15 +46405,8 @@
               "schreib",
               "schreibst",
               "schreibt",
-              "schreiben",
-              "schrieb",
-              "schriebst",
-              "schrieben",
-              "schriebt",
-              "schriebe",
-              "schriebest",
-              "geschrieben",
-              "zu schreiben"
+              "{schreiben}",
+              "zu {schreiben}"
             ]
           },
           {
@@ -47787,15 +46434,8 @@
               "schreib",
               "schreibst",
               "schreibt",
-              "schreiben",
-              "schrieb",
-              "schriebst",
-              "schrieben",
-              "schriebt",
-              "schriebe",
-              "schriebest",
-              "geschrieben",
-              "zu schreiben"
+              "{schreiben}",
+              "zu {schreiben}"
             ]
           }
         ],
@@ -48493,16 +47133,10 @@
               "stehe",
               "stehst",
               "steht",
-              "stehen",
-              "stand",
-              "standest",
-              "standen",
-              "standet",
+              "{stehen}",
               "stünde",
-              "stände",
               "stünden",
-              "gestanden",
-              "zu stehen"
+              "zu {stehen}"
             ],
             "not_after": [
               "es",
@@ -48539,16 +47173,10 @@
               "stehe",
               "stehst",
               "steht",
-              "stehen",
-              "stand",
-              "standest",
-              "standen",
-              "standet",
+              "{stehen}",
               "stünde",
-              "stände",
               "stünden",
-              "gestanden",
-              "zu stehen"
+              "zu {stehen}"
             ]
           }
         ],
@@ -48563,16 +47191,10 @@
               "stehe",
               "stehst",
               "steht",
-              "stehen",
-              "stand",
-              "standest",
-              "standen",
-              "standet",
+              "{stehen}",
               "stünde",
-              "stände",
               "stünden",
-              "gestanden",
-              "zu stehen"
+              "zu {stehen}"
             ],
             "not_after": [
               "es",
@@ -48688,14 +47310,8 @@
               "denk",
               "denkst",
               "denkt",
-              "denken",
-              "dachte",
-              "dachtest",
-              "dachten",
-              "dachtet",
-              "dächte",
-              "gedacht",
-              "zu denken",
+              "{denken}",
+              "zu {denken}",
               "sage",
               "sag",
               "sagst",
@@ -48746,14 +47362,8 @@
               "denk",
               "denkst",
               "denkt",
-              "denken",
-              "dachte",
-              "dachtest",
-              "dachten",
-              "dachtet",
-              "dächte",
-              "gedacht",
-              "zu denken",
+              "{denken}",
+              "zu {denken}",
               "sage",
               "sag",
               "sagst",
@@ -48827,14 +47437,8 @@
               "denk",
               "denkst",
               "denkt",
-              "denken",
-              "dachte",
-              "dachtest",
-              "dachten",
-              "dachtet",
-              "dächte",
-              "gedacht",
-              "zu denken",
+              "{denken}",
+              "zu {denken}",
               "sprechend",
               "murmelte",
               "murmelten",
@@ -48892,14 +47496,8 @@
               "denk",
               "denkst",
               "denkt",
-              "denken",
-              "dachte",
-              "dachtest",
-              "dachten",
-              "dachtet",
-              "dächte",
-              "gedacht",
-              "zu denken",
+              "{denken}",
+              "zu {denken}",
               "sprechend",
               "murmelte",
               "murmelten",
@@ -49007,12 +47605,7 @@
               "sein",
               "gewesen",
               "zu sein",
-              "gerate",
-              "gerätst",
-              "gerät",
-              "geraten",
-              "geriet",
-              "gerieten"
+              "{geraten}"
             ]
           },
           {
@@ -49056,12 +47649,7 @@
               "sein",
               "gewesen",
               "zu sein",
-              "gerate",
-              "gerätst",
-              "gerät",
-              "geraten",
-              "geriet",
-              "gerieten"
+              "{geraten}"
             ]
           }
         ],
@@ -49655,20 +48243,8 @@
         "parts": [
           {
             "form": [
-              "nehme",
-              "nimm",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmen",
-              "genommen",
-              "zu nehmen"
+              "{nehmen}",
+              "zu {nehmen}"
             ]
           },
           {
@@ -49692,20 +48268,8 @@
           },
           {
             "form": [
-              "nehme",
-              "nimm",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmen",
-              "genommen",
-              "zu nehmen"
+              "{nehmen}",
+              "zu {nehmen}"
             ]
           }
         ],
@@ -49862,20 +48426,8 @@
         "parts": [
           {
             "form": [
-              "gebe",
-              "gib",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gäbe",
-              "gäben",
-              "gegeben",
-              "zu geben"
+              "{geben}",
+              "zu {geben}"
             ]
           },
           {
@@ -49893,20 +48445,8 @@
           },
           {
             "form": [
-              "gebe",
-              "gib",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gäbe",
-              "gäben",
-              "gegeben",
-              "zu geben"
+              "{geben}",
+              "zu {geben}"
             ]
           }
         ],
@@ -49954,14 +48494,8 @@
               "bring",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "gebracht",
-              "zu bringen"
+              "{bringen}",
+              "zu {bringen}"
             ]
           },
           {
@@ -49989,14 +48523,8 @@
               "bring",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "gebracht",
-              "zu bringen"
+              "{bringen}",
+              "zu {bringen}"
             ]
           }
         ],
@@ -50039,19 +48567,8 @@
         "parts": [
           {
             "form": [
-              "tue",
-              "tu",
-              "tust",
-              "tut",
-              "tun",
-              "tat",
-              "tatest",
-              "taten",
-              "tatet",
-              "täte",
-              "täten",
-              "getan",
-              "zu tun"
+              "{tun}",
+              "zu {tun}"
             ]
           },
           {
@@ -50069,19 +48586,8 @@
           },
           {
             "form": [
-              "tue",
-              "tu",
-              "tust",
-              "tut",
-              "tun",
-              "tat",
-              "tatest",
-              "taten",
-              "tatet",
-              "täte",
-              "täten",
-              "getan",
-              "zu tun"
+              "{tun}",
+              "zu {tun}"
             ]
           }
         ],
@@ -50125,13 +48631,8 @@
               "schieb",
               "schiebst",
               "schiebt",
-              "schieben",
-              "schob",
-              "schobst",
-              "schoben",
-              "schobt",
-              "geschoben",
-              "zu schieben",
+              "{schieben}",
+              "zu {schieben}",
               "zuschieben",
               "zuzuschieben",
               "zugeschoben",
@@ -50162,13 +48663,8 @@
               "schieb",
               "schiebst",
               "schiebt",
-              "schieben",
-              "schob",
-              "schobst",
-              "schoben",
-              "schobt",
-              "geschoben",
-              "zu schieben",
+              "{schieben}",
+              "zu {schieben}",
               "zuschieben",
               "zuzuschieben",
               "zugeschoben",
@@ -50548,34 +49044,10 @@
         "parts": [
           {
             "form": [
-              "nehme",
-              "nimm",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmen",
-              "genommen",
-              "zu nehmen",
-              "gebe",
-              "gib",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gäbe",
-              "gäben",
-              "gegeben",
-              "zu geben"
+              "{nehmen}",
+              "zu {nehmen}",
+              "{geben}",
+              "zu {geben}"
             ]
           },
           {
@@ -50593,34 +49065,10 @@
           },
           {
             "form": [
-              "nehme",
-              "nimm",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmen",
-              "genommen",
-              "zu nehmen",
-              "gebe",
-              "gib",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gäbe",
-              "gäben",
-              "gegeben",
-              "zu geben"
+              "{nehmen}",
+              "zu {nehmen}",
+              "{geben}",
+              "zu {geben}"
             ]
           }
         ],
@@ -52217,20 +50665,8 @@
         "parts": [
           {
             "form": [
-              "nehme",
-              "nimm",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmen",
-              "genommen",
-              "zu nehmen"
+              "{nehmen}",
+              "zu {nehmen}"
             ]
           },
           {
@@ -52284,20 +50720,8 @@
           },
           {
             "form": [
-              "nehme",
-              "nimm",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmen",
-              "genommen",
-              "zu nehmen"
+              "{nehmen}",
+              "zu {nehmen}"
             ]
           }
         ],
@@ -52344,17 +50768,12 @@
         "parts": [
           {
             "form": [
-              "gehe",
-              "geh",
-              "gehst",
-              "geht",
-              "gehen",
-              "ging",
-              "gingst",
-              "gingen",
-              "gingt",
-              "ginge",
-              "gingen"
+              "{gehen}",
+              "geh"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -52413,17 +50832,8 @@
           },
           {
             "form": [
-              "gehe",
-              "geh",
-              "gehst",
-              "geht",
-              "gehen",
-              "ging",
-              "gingst",
-              "gingen",
-              "gingt",
-              "ginge",
-              "gingen"
+              "{gehen}",
+              "geh"
             ],
             "not_next": [
               "ein",
@@ -52438,6 +50848,10 @@
               "etwas",
               "nichts",
               "Gefahr"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -53120,19 +51534,9 @@
         "parts": [
           {
             "form": [
-              "komme",
+              "{kommen}",
               "komm",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämen",
-              "gekommen",
-              "zu kommen"
+              "zu {kommen}"
             ]
           },
           {
@@ -53186,19 +51590,9 @@
           },
           {
             "form": [
-              "komme",
+              "{kommen}",
               "komm",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämen",
-              "gekommen",
-              "zu kommen"
+              "zu {kommen}"
             ]
           }
         ],
@@ -54987,13 +53381,8 @@
               "reiße",
               "reiß",
               "reißt",
-              "reißen",
-              "riss",
-              "riß",
-              "rissen",
-              "rissest",
-              "gerissen",
-              "zu reißen"
+              "{reißen}",
+              "zu {reißen}"
             ]
           },
           {
@@ -55022,13 +53411,8 @@
               "reiße",
               "reiß",
               "reißt",
-              "reißen",
-              "riss",
-              "riß",
-              "rissen",
-              "rissest",
-              "gerissen",
-              "zu reißen"
+              "{reißen}",
+              "zu {reißen}"
             ]
           }
         ],
@@ -55204,14 +53588,8 @@
               "bring",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "gebracht",
-              "zu bringen"
+              "{bringen}",
+              "zu {bringen}"
             ]
           },
           {
@@ -55266,14 +53644,8 @@
               "bring",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "gebracht",
-              "zu bringen"
+              "{bringen}",
+              "zu {bringen}"
             ]
           }
         ],
@@ -55461,17 +53833,8 @@
         "parts": [
           {
             "form": [
-              "helfe",
-              "hilf",
-              "hilfst",
-              "hilft",
-              "helfen",
-              "helft",
-              "half",
-              "halfen",
-              "hülfe",
-              "geholfen",
-              "zu helfen"
+              "{helfen}",
+              "zu {helfen}"
             ]
           },
           {
@@ -55501,17 +53864,8 @@
           },
           {
             "form": [
-              "helfe",
-              "hilf",
-              "hilfst",
-              "hilft",
-              "helfen",
-              "helft",
-              "half",
-              "halfen",
-              "hülfe",
-              "geholfen",
-              "zu helfen"
+              "{helfen}",
+              "zu {helfen}"
             ]
           }
         ],
@@ -55558,13 +53912,8 @@
               "zieh",
               "ziehst",
               "zieht",
-              "ziehen",
-              "zog",
-              "zogst",
-              "zogen",
-              "zöge",
-              "gezogen",
-              "zu ziehen"
+              "{ziehen}",
+              "zu {ziehen}"
             ]
           },
           {
@@ -55626,13 +53975,8 @@
               "zieh",
               "ziehst",
               "zieht",
-              "ziehen",
-              "zog",
-              "zogst",
-              "zogen",
-              "zöge",
-              "gezogen",
-              "zu ziehen"
+              "{ziehen}",
+              "zu {ziehen}"
             ]
           }
         ],
@@ -57824,17 +56168,11 @@
           },
           {
             "form": [
-              "ziehen",
+              "{ziehen}",
               "zieht",
               "ziehst",
               "ziehe",
-              "zog",
-              "zogen",
-              "zogst",
-              "zöge",
-              "zögen",
-              "gezogen",
-              "zu ziehen",
+              "zu {ziehen}",
               "gezogene",
               "gezogenen",
               "gezogener",
@@ -57851,17 +56189,11 @@
         "parts": [
           {
             "form": [
-              "ziehen",
+              "{ziehen}",
               "zieht",
               "ziehst",
               "ziehe",
-              "zog",
-              "zogen",
-              "zogst",
-              "zöge",
-              "zögen",
-              "gezogen",
-              "zu ziehen"
+              "zu {ziehen}"
             ]
           },
           {
@@ -58880,15 +57212,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           },
@@ -59010,15 +57335,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           }
@@ -59064,15 +57382,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           },
@@ -59153,15 +57464,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           },
@@ -59294,15 +57598,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           }
@@ -59348,15 +57645,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           },
@@ -59437,15 +57727,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           },
@@ -59578,15 +57861,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           }
@@ -59632,15 +57908,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           },
@@ -59721,15 +57990,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           },
@@ -59862,15 +58124,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           }
@@ -59916,15 +58171,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           },
@@ -60005,15 +58253,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           },
@@ -60146,15 +58387,8 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachten",
-              "brachtest",
-              "gebracht",
-              "zu bringen",
-              "brächte",
-              "brächten",
-              "brächtest",
+              "{bringen}",
+              "zu {bringen}",
               "bring"
             ]
           }
@@ -61210,15 +59444,10 @@
               "stehe",
               "stehst",
               "steht",
-              "stehen",
-              "stand",
-              "standen",
-              "standest",
+              "{stehen}",
               "stündest",
               "stünde",
-              "stände",
-              "gestanden",
-              "zu stehen",
+              "zu {stehen}",
               "stehn",
               "stehend",
               "stehende",
@@ -61252,15 +59481,10 @@
               "stehe",
               "stehst",
               "steht",
-              "stehen",
-              "stand",
-              "standen",
-              "standest",
+              "{stehen}",
               "stündest",
               "stünde",
-              "stände",
-              "gestanden",
-              "zu stehen",
+              "zu {stehen}",
               "stehn",
               "stehend",
               "stehende",
@@ -61555,20 +59779,8 @@
         "parts": [
           {
             "form": [
-              "werfen",
-              "wirft",
-              "wirfst",
-              "werfe",
-              "werft",
-              "warf",
-              "warfen",
-              "warfst",
-              "geworfen",
-              "zu werfen",
-              "würfe",
-              "wirf",
-              "Wirf",
-              "Werft",
+              "{werfen}",
+              "zu {werfen}",
               "werf"
             ],
             "not_clause_has": [
@@ -61618,20 +59830,8 @@
           },
           {
             "form": [
-              "werfen",
-              "wirft",
-              "wirfst",
-              "werfe",
-              "werft",
-              "warf",
-              "warfen",
-              "warfst",
-              "geworfen",
-              "zu werfen",
-              "würfe",
-              "wirf",
-              "Wirf",
-              "Werft",
+              "{werfen}",
+              "zu {werfen}",
               "werf"
             ]
           }
@@ -62478,23 +60678,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -62517,23 +60705,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -62584,18 +60760,9 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "brächtest",
-              "brächten",
-              "brächtet",
+              "{bringen}",
               "bring",
-              "gebracht",
-              "zu bringen"
+              "zu {bringen}"
             ]
           },
           {
@@ -62620,18 +60787,9 @@
               "bringe",
               "bringst",
               "bringt",
-              "bringen",
-              "brachte",
-              "brachtest",
-              "brachten",
-              "brachtet",
-              "brächte",
-              "brächtest",
-              "brächten",
-              "brächtet",
+              "{bringen}",
               "bring",
-              "gebracht",
-              "zu bringen"
+              "zu {bringen}"
             ]
           }
         ],
@@ -63453,23 +61611,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -63488,23 +61634,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -63559,23 +61693,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -63600,23 +61722,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -63670,23 +61780,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -63705,23 +61803,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -63775,23 +61861,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -63810,23 +61884,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -63880,23 +61942,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -63915,23 +61965,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -63950,23 +61988,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -63987,23 +62013,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -64071,23 +62085,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -64112,23 +62114,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -64182,23 +62172,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -64217,23 +62195,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -64287,23 +62253,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -64322,23 +62276,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -64392,23 +62334,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -64427,23 +62357,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -64497,23 +62415,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -64532,23 +62438,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -64602,23 +62496,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -64637,23 +62519,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -64707,23 +62577,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -64742,23 +62600,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -64812,23 +62658,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -64847,23 +62681,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -64917,23 +62739,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -64958,23 +62768,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -65029,23 +62827,11 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           },
@@ -65074,23 +62860,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
+              "{kommen}",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
               "kommet",
-              "gekommen",
-              "zu kommen",
+              "zu {kommen}",
               "kommend"
             ]
           }
@@ -65449,22 +63223,10 @@
         "parts": [
           {
             "form": [
-              "trete",
+              "{treten}",
               "tret",
-              "trittst",
-              "tritt",
-              "treten",
-              "tretet",
-              "trat",
               "tratst",
-              "traten",
-              "tratet",
-              "träte",
-              "trätest",
-              "träten",
-              "trätet",
-              "getreten",
-              "zu treten",
+              "zu {treten}",
               "tretend"
             ]
           },
@@ -65551,22 +63313,10 @@
           },
           {
             "form": [
-              "trete",
+              "{treten}",
               "tret",
-              "trittst",
-              "tritt",
-              "treten",
-              "tretet",
-              "trat",
               "tratst",
-              "traten",
-              "tratet",
-              "träte",
-              "trätest",
-              "träten",
-              "trätet",
-              "getreten",
-              "zu treten",
+              "zu {treten}",
               "tretend"
             ]
           }
@@ -67063,21 +64813,14 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
+              "{kommen}",
               "kommet",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
               "kämst",
-              "kämen",
-              "kämet",
               "komm"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -67146,23 +64889,11 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
+              "{kommen}",
               "kommet",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
               "kämst",
-              "kämen",
-              "kämet",
               "komm",
-              "gekommen",
-              "zu kommen"
+              "zu {kommen}"
             ]
           }
         ],
@@ -67216,20 +64947,11 @@
         "parts": [
           {
             "form": [
-              "nehme",
-              "nimmst",
-              "nimmt",
-              "nehmen",
-              "nehmt",
-              "nahm",
-              "nahmst",
-              "nahmen",
-              "nahmt",
-              "nähme",
-              "nähmest",
-              "nähmen",
-              "nähmet",
-              "nimm"
+              "{nehmen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -67514,13 +65236,11 @@
               "versinke",
               "versinkst",
               "versinkt",
-              "versinken",
-              "versank",
-              "versankst",
-              "versanken",
-              "versankt",
-              "versänke",
-              "versänken"
+              "{versinken}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -67542,13 +65262,11 @@
               "versinke",
               "versinkst",
               "versinkt",
-              "versinken",
-              "versank",
-              "versankst",
-              "versanken",
-              "versankt",
-              "versänke",
-              "versänken"
+              "{versinken}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           }
         ],
@@ -67661,27 +65379,14 @@
         "parts": [
           {
             "form": [
-              "weiß",
-              "weißt",
-              "wisst",
-              "wissen",
-              "wusste",
-              "wusstest",
-              "wussten",
-              "wusstet",
-              "wüsste",
-              "wüsstest",
-              "wüssten",
-              "wüsstet",
+              "{wissen}",
               "wisse",
               "wissest",
-              "wisset",
-              "weiss",
-              "weisst",
-              "wußte",
-              "wußten",
-              "wüßte",
-              "wüßten"
+              "wisset"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -67700,30 +65405,11 @@
           },
           {
             "form": [
-              "weiß",
-              "weißt",
-              "wisst",
-              "wissen",
-              "wusste",
-              "wusstest",
-              "wussten",
-              "wusstet",
-              "wüsste",
-              "wüsstest",
-              "wüssten",
-              "wüsstet",
+              "{wissen}",
               "wisse",
               "wissest",
               "wisset",
-              "weiss",
-              "weisst",
-              "wußte",
-              "wußten",
-              "wüßte",
-              "wüßten",
-              "gewusst",
-              "gewußt",
-              "zu wissen"
+              "zu {wissen}"
             ]
           }
         ],
@@ -67832,19 +65518,12 @@
         "parts": [
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
-              "kämen",
-              "kämet",
+              "{kommen}",
               "komm"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -67867,19 +65546,12 @@
           },
           {
             "form": [
-              "komme",
-              "kommst",
-              "kommt",
-              "kommen",
-              "kam",
-              "kamst",
-              "kamen",
-              "kamt",
-              "käme",
-              "kämest",
-              "kämen",
-              "kämet",
+              "{kommen}",
               "komm"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -67960,18 +65632,13 @@
         "parts": [
           {
             "form": [
-              "halte",
-              "hältst",
-              "hält",
-              "halten",
-              "haltet",
+              "{halten}",
               "halt",
-              "haltens",
-              "hielt",
-              "hieltest",
-              "hielten",
-              "hieltet",
-              "hielte"
+              "haltens"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -68144,14 +65811,7 @@
               "bitte",
               "bittest",
               "bittet",
-              "bitten",
-              "bat",
-              "batest",
-              "baten",
-              "batet",
-              "bäte",
-              "bäten",
-              "gebeten"
+              "{bitten}"
             ]
           },
           {
@@ -68173,15 +65833,8 @@
               "bitte",
               "bittest",
               "bittet",
-              "bitten",
-              "bat",
-              "batest",
-              "baten",
-              "batet",
-              "bäte",
-              "bäten",
-              "gebeten",
-              "zu bitten"
+              "{bitten}",
+              "zu {bitten}"
             ]
           }
         ],
@@ -68796,22 +66449,13 @@
           },
           {
             "form": [
-              "ziehen",
+              "{ziehen}",
               "ziehe",
               "ziehst",
               "zieht",
-              "zog",
-              "zogst",
-              "zogen",
-              "zogt",
-              "zöge",
-              "zögest",
-              "zögen",
-              "zöget",
               "zieh",
               "ziehet",
-              "ziehest",
-              "gezogen"
+              "ziehest"
             ]
           }
         ],
@@ -68868,17 +66512,13 @@
               "ziehe",
               "ziehst",
               "zieht",
-              "ziehen",
-              "zog",
-              "zogst",
-              "zogen",
-              "zogt",
-              "zöge",
-              "zögest",
-              "zögen",
-              "zöget",
+              "{ziehen}",
               "ziehet",
               "ziehest"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
             ]
           },
           {
@@ -68899,18 +66539,9 @@
               "ziehe",
               "ziehst",
               "zieht",
-              "ziehen",
-              "zog",
-              "zogst",
-              "zogen",
-              "zogt",
-              "zöge",
-              "zögest",
-              "zögen",
-              "zöget",
+              "{ziehen}",
               "ziehet",
-              "ziehest",
-              "gezogen"
+              "ziehest"
             ]
           }
         ],
@@ -70343,20 +67974,8 @@
         "parts": [
           {
             "form": [
-              "gebe",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gib",
-              "gegeben",
-              "zu geben",
-              "gäbe",
-              "gäben"
+              "{geben}",
+              "zu {geben}"
             ]
           },
           {
@@ -70387,20 +68006,8 @@
           },
           {
             "form": [
-              "gebe",
-              "gibst",
-              "gibt",
-              "geben",
-              "gebt",
-              "gab",
-              "gabst",
-              "gaben",
-              "gabt",
-              "gib",
-              "gegeben",
-              "zu geben",
-              "gäbe",
-              "gäben"
+              "{geben}",
+              "zu {geben}"
             ]
           }
         ],
