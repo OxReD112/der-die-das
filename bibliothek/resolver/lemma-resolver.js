@@ -24267,18 +24267,28 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // `part_clauses` — the part of the sentence of each part, counted from the first part's (0 the same, 1 the next: 101 — sein,
             // dabei in one part, the zu-infinitive in the next); `right_after_previous` on a part — it starts right after the previous part
             // (Das Eis ist dabei zu schmelzen)
-            if (m.part_clauses && first && clause[o[0]] !== clause[first[0]] + m.part_clauses[p]) continue;
+            // (a relative clause inside the group of the part — comma, a relative word of the shared RELATIVE_WORDS (der / die / das …,
+            // deren, dessen, welch-), … comma — is skipped: the part's group starts before it: Er ist dabei, Briefe, die er bekam, zu lesen /
+            // den Leuten, welche kamen, zu helfen; advisor 2.12, п. 5а / 5в)
+            const startOf = c => tokens.findIndex((t,j) => clause[j] === c);
+            const groupClause = c => { while (c >= 2 && RELATIVE_WORDS.has(keys[startOf(c-1)]) && /^\p{Ll}/u.test(tokens[startOf(c-1)][0])) c -= 2; return c; };
+            if (m.part_clauses && first && clause[o[0]] !== clause[first[0]] + m.part_clauses[p] &&
+                groupClause(clause[o[0]]) !== clause[first[0]] + m.part_clauses[p]) continue;
             if (part.right_after_previous && !(prev && o[0] === prev.at(-1) + 1)) continue;
             // `first_verb: true` (advisor 2.12; 101 dabei sein, … zu) — the part is the first verb of its part of the sentence: a main clause
             // after the subordinate one opens with its finite verb or imperative (Wenn du schon dabei bist, mach bitte das Fenster zu; Wo wir
             // dabei sind, gibt es noch etwas zu sagen) — not the part. Only the word opening the part counts: lower-case, a finite / imperative
-            // reading, no own card of another kind than a verb or a noun (lange — an adverb), and not followed by zu or by another verb of the
-            // chain — then it is the zu group's own (schwimmen zu lernen, entlassen zu werden, Deutsch sprechen zu lernen; the reviewer 2.12)
+            // reading, no own card of another kind than a verb or a noun (lange — an adverb), and not a word with an infinitive / participle
+            // reading followed by zu or by another verb of the chain — then it is the zu group's own (schwimmen zu lernen, entlassen zu werden;
+            // the reviewer 2.12); an imperative before zu is the part's finite verb (versuch zu schlafen, beginn zu kochen; advisor 2.12, п. 5а)
             if (part.first_verb && (k => k < o[0] && /^\p{Ll}/u.test(tokens[k][0]) &&
                 verbRowsAt(tokens, k).some(r => r.kind === "finite" || r.kind === "imperative") &&
                 !(forms.get(keys[k]) || []).some(e => e.type && !["Verb","Nomen"].includes(e.type)) &&
-                keys[k+1] !== "zu" && !verbRowsAt(tokens, k+1).some(r => ["infinitive","participle"].includes(r.kind)))
-                (tokens.findIndex((t,j) => clause[j] === clause[o[0]]))) continue;
+                !((keys[k+1] === "zu" || verbRowsAt(tokens, k+1).some(r => ["infinitive","participle"].includes(r.kind))) &&
+                  verbRowsAt(tokens, k).some(r => ["infinitive","participle"].includes(r.kind))) &&
+                // (nor the first part of a verb written apart before zu + its infinitive: kehrt zu machen — kehrtmachen is a verb of ours)
+                !(keys[k+1] === "zu" && keys[k+2] && verbRowsOf(keys[k] + keys[k+2]).some(r => r.kind === "infinitive")))
+                (startOf(groupClause(clause[o[0]])))) continue;
             search(p+1, o, [...chosen, o]);
             // A part after the first takes only its nearest occurrence (zwar … aver doch … doch: the second doch
             // is a particle, not the partner).
