@@ -348,7 +348,7 @@
   const MEASURE = /^(?:weg|schritt|stück|weile|mal|moment|augenblick|sekunde|minute|stunde|tag|woche|monat|jahr|meter|kilometer|zoll|fuß|abend|morgen|nachmittag|sommer|winter)$/u;
   const OBJ_TIME = /^(?:nacht|nächte|zeit|zeiten|woche|wochen|jahr|jahre|stunde|stunden|minuten|sekunden|tage|monate|zeitlang|ferien|hälfte|saison|ewigkeit|jahrzehnt|jahrzehnte|jahrhundert|jahrhunderte|leben|weilchen|viertelstunde|wochenende|halbjahr|umweg|runde|rennen|frühling|herbst|abende)$/u;
   // nouns of a period: am / im / zum / vom + a word of this list is a time adverbial
-  const PERIOD_NOUN = /^(?:nacht|zeit|tag|woche|monat|jahr|weile|stunde|minute|sekunde|moment|augenblick|abend|morgen|mittag|nachmittag|vormittag|sommer|winter|frühling|herbst|mal|zeitlang|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|ostern|weihnachten|pfingsten|silvester|neujahr|frühjahr|wochenende|ferien|feierabend|dämmerung|zuhause|hälfte|strecke|meile|zeitspanne|nächte|tage|jahre|wochen|monate|stunden|saison|ewigkeit|jahrzehnt|jahrhundert|leben)$/u;
+  const PERIOD_NOUN = /^(?:nacht|zeit|tag|woche|monat|jahr|weile|stunde|minute|sekunde|moment|augenblick|abend|morgen|mittag|nachmittag|vormittag|sommer|winter|frühling|herbst|mal|zeitlang|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag|ostern|weihnachten|pfingsten|silvester|neujahr|frühjahr|wochenende|ferien|feierabend|dämmerung|zuhause|hälfte|strecke|meile|zeitspanne|nächte|tage|jahre|wochen|monate|stunden|saison|ewigkeit|jahrzehnt|jahrhundert)$/u;
   // Words of the reflexive reading.
   // a pronoun that can be the direct object beside a dative sich (Er hat es sich gekauft, Er kann sich das vorstellen)
   const PRONOUN_OBJECTS = ["es","das","nichts","alles"];
@@ -20424,6 +20424,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         } }
       // (a tap on the detached particle reads the pair at its verb — the same grammar line and lit words as the tap on the verb:
       // Er dachte über das Problem nach, Sie zeichneten sich durch Mut aus)
+      await loadSeparableParticles();
       const verbSpan = detachedParticleVerbSpan(resolution.selected, context);
       await verbPrepositionLink(verbSpan ? verbSpan.text : word, verbSpan ? {...context, tokenOffset:verbSpan.start} : context, resolution);
       // Noun-phrase facts feed one agreement row. Attaching them to the cards is
@@ -20740,7 +20741,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (the tapped word is the particle of the card's verb — vorbei of vorbeikommen —, not a non-finite form of the verb at the end:
       // verneigt, zehren, getrachtet)
       const base = norm(String(card.lemma || "")).replace(/^sich\s+/u, ""), t = norm(String(tapped?.text || ""));
-      if (!tapped || tapped === spans[0] || (verbAnalyses.get(t) || []).length || !(base.length > t.length && base.startsWith(t))) return null;
+      // (a particle of the separable index is the particle also where it is a verb form too — teil, the imperative of teilen: nahm … teil)
+      if (!tapped || tapped === spans[0] || (verbAnalyses.get(t) || []).length && !separableParticleSet?.has(t) || !(base.length > t.length && base.startsWith(t))) return null;
       return spans.find(s => s !== tapped && (verbAnalyses.get(norm(s.text)) || []).length) || null;
     }
     // a noun of our data — its card or its light record — with its own pair «prep + Kasus» (complements); the
@@ -20857,9 +20859,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // (a form only the particle verb has — wies … hin, lud … ein: its own detached reading)
           ...verbRowsAt(tokens,i).filter(a => a.kind === 'finite' && a.detached && detachedParticleAt(i) && base(a.base).startsWith(detachedParticleAt(i)) &&
             vpRows(list, base(a.base)).length > 0).map(a => base(a.base))] : [];
-      // The detached particle that closes the part after i (a separable particle at the end), or null.
+      // The detached particle that closes the part after i (a particle of the separable index at the end — teil, davon, klar …), or null;
+      // a particle that is also a free word gives a pair only where its particle verb's pair stands in the part (advisor 2.12, queue 17);
+      // the callers load the table first — loadSeparableParticles.
       function detachedParticleAt(i) { const w = norm(tokens[clause.end][0]);
-        return clause.end > i && /^\p{Ll}/u.test(tokens[clause.end][0]) && ['ab','an','auf','aus','bei','ein','fest','fort','her','hin','los','mit','nach','vor','weg','zu','zurück','vorbei','heraus','herein','hinaus','hinein','weiter','zusammen','dar','um','durch','über','unter','wieder'].includes(w) ? w : null; }
+        return clause.end > i && /^\p{Ll}/u.test(tokens[clause.end][0]) && separableParticleSet?.has(w) ? w : null; }
       // (a pair of the list with «requires_any» holds only with one of its words in the part — viel / nichts /
       // was … von jmdm. halten «думать о»; den Strafstoß von Sánchez halten — no pair)
       // (a word of the frame right before a noun is that noun's attribute, not the frame — Er hielt viel Abstand von
@@ -20889,6 +20893,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return {base, verbBasesAt, detachedParticleAt, requiresMet, prepositionOf, reflexiveInClause};
     }
     async function verbPrepositionLink(word, context, resolution) {
+      await loadSeparableParticles();
       // (the pair of a verb also on its participle used as an adjective and on its state — sein + Partizip II:
       // waren an der Studie beteiligt (sich beteiligen an), war an Spinnen gewöhnt (sich gewöhnen an); a window between the verb's state
       // and the participle's adjective takes the adjective when the pair's preposition stands in the part)
@@ -26685,6 +26690,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (j > 0 && partOf[j-1] === partOf[owner] && prepositions.has(keys[j-1]) && !opensSubordinatePartAt(sentence, tokens, j-1)) j--;
         if (partOf[k+1] === partOf[owner] && partOf[k] === partOf[owner] && mainClauseFirstPlace(sentence, tokens, keys, partOf, opening, owner, j)) return false;
       }
+      await loadSeparableParticles();
       const {verbBasesAt, detachedParticleAt, requiresMet, reflexiveInClause} = pairPartReading(clause, list, sentence, await lightPairVerbForms(sentence, clause.tokens, clause.indices));
       const fits = (p, c) => p === prep && (!kase || c === kase);
       const esInPart = clause.indices.some(i => norm(clause.tokens[i][0]) === 'es');
@@ -27532,6 +27538,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (Р5: a failed load is not kept — the next tap asks again, as the list of pairs and its classes do)
       try { nounClassSets = fallback.nounClasses ? await fallback.nounClasses() : EMPTY_NOUN_CLASSES; } catch (_) { return EMPTY_NOUN_CLASSES; }
       return nounClassSets;
+    }
+    // The separable particles of data/separable-index.json (the particle of each particle verb): the one table of the detached particle
+    // closing a part (detachedParticleAt); a failed or missing load is not kept — the next tap asks again.
+    let separableParticleSet = null;
+    async function loadSeparableParticles() {
+      if (separableParticleSet) return separableParticleSet;
+      if (!fallback.separableEntries) return new Set();
+      try { separableParticleSet = new Set((await fallback.separableEntries()).map(row => norm(row[1]))); } catch (_) { return new Set(); }
+      return separableParticleSet;
     }
     // Read the impersonal pairs (es + verb + preposition) once.
     async function loadImpersonalPairs() {
