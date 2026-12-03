@@ -11011,6 +11011,21 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if ((facts || []).some(g => !g.kind && g.pos && g.pos !== "noun" && g.pos !== "name")) externalNotNoun.add(n);
       }
     }
+    // (advisor 3.12) The zu-infinitive after token k in its part, not the tapped one at `at`, with no um / ohne / statt / anstatt between —
+    // zu + an infinitive, or a joined one (anzubieten) —, or -1. The words before it may be its own — its object, its preposition group:
+    // Es besteht keine Möglichkeit den Dienst auf Linux zu nutzen (the comma before a zu-infinitive is often left out), not the finite
+    // verb's; zu before a noun or an adjective (zu Tal, zu früh) makes none, and the zu-infinitive of an opener (ohne zu lernen) opens its
+    // own group. A modal or haben / sein / werden / lassen with zu right after the tapped verb closes the tapped verb's own group (bestehen
+    // zu können, bestanden zu haben): no other zu-infinitive.
+    function zuInfinitiveAfter(tokens, k, end, at) {
+      const closesTapped = (j, rows) => j === at + 2 && rows.some(r => MODAL_VERBS.includes(norm(r.base || "")) || GROUP_HELPER_VERBS.includes(norm(r.base || "")));
+      for (let j = k + 1; j <= end; j++) {
+        if (ZU_INFINITIVE_OPENERS.includes(norm(tokens[j][0]))) return -1;
+        const rows = verbRowsAt(tokens,j).filter(r => r.kind === "infinitive" && (r.zu || norm(tokens[j-1][0]) === "zu"));
+        if (j !== at && /^\p{Ll}/u.test(tokens[j][0]) && rows.length && !closesTapped(j, rows)) return j;
+      }
+      return -1;
+    }
     // Is one group of the part of the token at `at` the object in the Akkusativ by the count above? true / false. (oblique "out": a
     // group only Dativ / Genitiv by its form is out of the count — countedGroups)
     function accusativeObjectByTwoGroups(sentence, tokens, at, oblique = "silent") {
@@ -11077,6 +11092,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (the tapped word inside a group is no verb of the part: Das Treiben der Hirten …)
       if (groups.some(g => g.first <= at && at <= g.last)) return null;
       const counted = groups.filter(g => !g.out);
+      // (a counted group with a zu-infinitive after it may be that infinitive's object: silent)
+      if (counted.some(g => zuInfinitiveAfter(tokens, g.last, end, at) >= 0)) return null;
       // (a group that may be a Dativ or a Genitiv too is no such group: der Leiter — also die Leiter, Dativ: Das Embargo unterlief der
       // Leiter der Behörde may be the sein card's «jemandem unterläuft etwas»)
       // (a name — Nom / Akk / Dat by its form — counts: the count of «out» only takes a pair off)
@@ -11190,6 +11207,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       let particleIndex = -1;
       if (particle) for (let i = end; i > index; i--) if (norm(tokens[i][0]) === particle) { particleIndex = i; break; }
       const words = []; for (let i = start; i <= end; i++) if (i !== index && i !== particleIndex) words.push({i,w:norm(tokens[i][0]),t:tokens[i][0]});
+      // (advisor 3.12) the words between the tapped verb and a zu-infinitive after it (zuInfinitiveAfter) may be that infinitive's — its
+      // object, its preposition group: Es besteht keine Möglichkeit den Dienst auf Linux zu nutzen —, so neither they nor their absence
+      // decide the card: no frame (a window when nothing else decides). A pronominal adverb there is the verb's correlate, and the frame
+      // reads the part as before (bestand darauf die Prüfung zu wiederholen).
+      const zuAfter = zuInfinitiveAfter(tokens, index, end, index);
+      if (zuAfter >= 0 && !words.some(x => x.i > index && x.i < zuAfter && PRONOMINAL_ADVERB.test(x.w)) &&
+        words.some(x => x.i > index && x.i < zuAfter && x.w !== "zu")) return null;
       // (zu before an infinitive is no preposition for the cards' «zu + case» — zu halten, Schritt zu
       // halten, die Tür zu halten: the cards' prepositions are read from prepWords (the zu-clause signs keep words)
       const zuBeforeInfinitive = i => norm(tokens[i]?.[0] ?? "") === "zu" && (i + 1 === index || /^\p{Ll}/u.test(tokens[i+1]?.[0] ?? "") &&
