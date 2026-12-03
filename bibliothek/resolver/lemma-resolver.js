@@ -10571,6 +10571,27 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const w = norm(token[0]);
       return !ATTRIBUTE_DEGREE_WORDS.has(w) && finiteVerbToken(token) && !adjectiveReadingOf(w);
     }
+    // Is den at token d a pronoun — demonstrative or relative, always the masculine singular Akkusativ (the pronoun's dative plural is
+    // denen; advisor 2.12)? The next word cannot go on with a group: the end or a comma before a relative pronoun, a personal pronoun
+    // (über den sie …), a new article (den der Lehrer lobte) or a finite verb with no adjective reading (Den kenne ich). A preposition or
+    // an adverb after den is no sign — an extended attribute (den in Berlin lebenden Kindern, den gestern gekauften Wagen).
+    function pronounDenAt(tokens, d) {
+      if (norm(tokens[d]?.[0] ?? "") !== "den") return false;
+      const next = tokens[d+1];
+      if (!next) return true;
+      const input = String(tokens[d].input ?? ""), gap = input.slice(tokens[d].index + tokens[d][0].length, next.index);
+      // (a number between — in den 1950er Jahren: the er of 1950er is no pronoun)
+      if (/\d/u.test(gap)) return false;
+      // (the end, or a comma before a relative pronoun — an den, den er liebte; auf den, der nicht kam; a comma before an inserted part may
+      // stand between the article and its noun: auf den, wie sie es nennen, Rückfall)
+      if (/[;:.!?]/u.test(gap)) return true;
+      if (/,/u.test(gap)) return RELATIVE_WORDS.has(norm(next[0]));
+      const w = norm(next[0]);
+      // (a new article — der, die, das, dem, des; not einen, which may be the group's adjective: an den einen Erinnerungen)
+      // (a personal pronoun — every reading of it one with no noun: sie, er; not einen, also an article)
+      const rows = caseReadings(w);
+      return rows.length > 0 && rows.every(r => r.use === "person") || /^(?:der|die|das|dem|des)$/u.test(w) || groupEndsAtWord(next);
+    }
     function prepositionPhraseCase(tokens, i, end = tokens.length - 1) {
       const p = norm(tokens[i]?.[0] ?? "");
       if (TWO_WAY_PREPOSITION.test(contractionPrepositionOf(p) ?? "")) return contractionCaseOf(p);
@@ -10578,6 +10599,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const d = norm(tokens[i+1]?.[0] ?? "");
       if (PHRASE_DATIVE_DET.test(d)) return "Dativ";
       if (PHRASE_ACCUSATIVE_DET.test(d)) return "Akkusativ";
+      if (pronounDenAt(tokens, i+1)) return "Akkusativ";
       if (PHRASE_EN_DET.test(d)) {
         let k = i+2;
         for (; k <= end && /^\p{Ll}/u.test(tokens[k][0]) && numberEndingAt(tokens,k) !== "ern"; k++) if (groupEndsAtWord(tokens[k])) return null;
@@ -14357,7 +14379,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const nextNumeral = index + 1 < tokens.length && /^\s*$/u.test(tokenGap(sentence,tokens,index,index+1)) &&
         (forms.get(norm(tokens[index+1][0])) || []).some(e => e.type === "numeral") &&
         !(index + 2 < tokens.length && /^\p{Lu}/u.test(tokens[index+2][0]) && /^\s*$/u.test(tokenGap(sentence,tokens,index+1,index+2)));
-      if (nextNumeral) return {candidate:articles[0],evidence:"article-before-numeral"};
+      // (so does a number in digits glued to its -er / -ern ending: in den 1950er Jahren, in den 1950ern — the token is the ending itself;
+      // the word er apart is a pronoun: den er sah; advisor 3.12)
+      const nextNumberEnding = index + 1 < tokens.length && /^(?:er|ern)$/u.test(norm(tokens[index+1][0])) && numberEndingAt(tokens,index+1) !== null;
+      if (nextNumeral || nextNumberEnding) return {candidate:articles[0],evidence:"article-before-numeral"};
       let group = await nounGroupAfter(sentence,tokens,index,{determiner:false,consumer:'articleInNounGroup'});
       if (!group.readings && FRAME_REASONS.has(group.reason)) group = await framedNounGroup(sentence,tokens,index,'articleInNounGroup') || group;
       // a preposition read as a modifier of the group (der aus anderen Orten herbeigeeilten Truppe → head Orten): the frame
@@ -21249,7 +21274,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a case shown right after the preposition — an article, a pronoun, a contraction)
       // (den / meinen … + a noun by the shared prepositionPhraseCase: auf den Zug Akkusativ, in den Autos / den Hotels Dativ)
       // (an -en determiner — den, seinen, keinen … — by its noun's number, after any preposition)
-      const enNounAt = d => { const k = phraseHead(tokens,d+1); return k >= 0 ? enDeterminerCase(tokens,k) : null; };
+      const enNounAt = d => { if (pronounDenAt(tokens,d)) return "Akkusativ"; const k = phraseHead(tokens,d+1); return k >= 0 ? enDeterminerCase(tokens,k) : null; };
       // The case the group after the preposition at q shows by its form (a contraction, a determiner, the noun's number), or null.
       const shownCase = q => contractionCaseOf(norm(tokens[q][0])) || (tokens[q+1] && (PHRASE_EN_DET_ANY.test(norm(tokens[q+1][0])) ? enNounAt(q+1) :
         objectCase[norm(tokens[q+1][0])] || determinedCase[norm(tokens[q+1][0])])) || prepositionPhraseCase(tokens,q,clause.end) || null;
