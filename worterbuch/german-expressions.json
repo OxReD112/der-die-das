@@ -34520,8 +34520,7 @@
         "parts": [
           {
             "form": [
-              "{halten}",
-              "halt"
+              "{halten}"
             ],
             "verb_kinds": [
               "finite",
@@ -34597,8 +34596,7 @@
           },
           {
             "form": [
-              "{halten}",
-              "halt"
+              "{halten}"
             ]
           }
         ],
@@ -69356,6 +69354,147 @@
       ],
       "negative": [
         "Er belehrte ihn über die Regeln."
+      ]
+    }
+  },
+  {
+    "id": "expression-484",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "etwas in Kauf nehmen",
+    "translation_ru": "мириться (с чем-либо), идти (на что-либо)",
+    "translation_en": "to accept (something), to put up with (something)",
+    "example_de": "Für die schöne Wohnung nehmen wir den langen Weg zur Arbeit in Kauf.",
+    "example_ru": "Ради красивой квартиры мы миримся с долгой дорогой на работу.",
+    "example_en": "For the sake of the nice flat we put up with the long commute.",
+    "notes_ru": [
+      "О минусах, которые принимают ради выгоды или потому, что иначе нельзя: einen Umweg in Kauf nehmen — сделать крюк (и смириться с этим). Kauf здесь не в прямом значении «покупка»."
+    ],
+    "notes_en": [
+      "About drawbacks accepted for an advantage or because there is no other way: einen Umweg in Kauf nehmen — to accept a detour. Kauf is not meant literally as a purchase here."
+    ],
+    "related_ids": [
+      "noun-1214",
+      "verb-015",
+      "verb-1979"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Kauf",
+    "source": "Duden, Kauf 1, Wendungen: «etwas in Kauf nehmen (etwas, was an sich unerwünscht ist, um bestimmter Vorteile willen oder notgedrungen dennoch hinnehmen)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
+            ]
+          },
+          {
+            "form": "in Kauf"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "clause_rest": []
+      },
+      {
+        "parts": [
+          {
+            "form": "in Kauf"
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "clause_rest": [
+          "bin",
+          "bist",
+          "ist",
+          "sind",
+          "seid",
+          "war",
+          "warst",
+          "waren",
+          "wart",
+          "wäre",
+          "wären",
+          "sei",
+          "habe",
+          "hast",
+          "hat",
+          "haben",
+          "habt",
+          "hatte",
+          "hattest",
+          "hatten",
+          "hattet",
+          "hätte",
+          "hätten",
+          "kann",
+          "kannst",
+          "können",
+          "könnt",
+          "konnte",
+          "konnten",
+          "könnte",
+          "könnten",
+          "muss",
+          "musst",
+          "müssen",
+          "musste",
+          "mussten",
+          "müsste",
+          "soll",
+          "sollst",
+          "sollen",
+          "sollte",
+          "sollten",
+          "will",
+          "willst",
+          "wollen",
+          "wollte",
+          "wollten",
+          "darf",
+          "durfte",
+          "dürfte",
+          "mag",
+          "möchte",
+          "wird",
+          "wirst",
+          "werden",
+          "werdet",
+          "würde",
+          "würden",
+          "werde",
+          "wurde",
+          "wurden",
+          "haben",
+          "sein",
+          "werden",
+          "lassen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Sie nimmt die Risiken in Kauf.",
+        "Er hat es in Kauf genommen.",
+        "Sie ist bereit, das in Kauf zu nehmen."
+      ],
+      "negative": [
+        "Beim Kauf nehmen wir uns Zeit.",
+        "Er nahm am Kauf teil."
       ]
     }
   }

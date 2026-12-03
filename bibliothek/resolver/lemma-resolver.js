@@ -23743,7 +23743,23 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // word), participle II — `verb_kinds` of the part narrows it (["finite","imperative"]: the verb first, its participle at the end has its
       // own record). Only the verb itself (base = lemma): a separable or prefixed verb of the same root is another verb (verließ, ließ … zurück
       // — zurücklassen by the record's own conditions). (a capital word is the verb only opening its part — the shared check below)
+      // (an imperative that is also a word of another kind of our cards — halt, the particle — is not the imperative after a finite verb of
+      // its part (after und / oder anew): Ich hab halt den Mund aufgemacht — the particle; Halt den Mund!, Sei still und halt den Mund,
+      // Bitte halt den Mund, Komm halt den Mund — the imperative; п. 8, advisor 3.12. A finite verb before it is a word with a finite reading
+      // and no card of another kind (not bitte, schon, mal, gleich), or the colloquial short form — hab → habe, glaub → glaube, by the same
+      // colloquialExpansions as the reader. An imperative with no card of another kind (gib, lass, nimm) is never held back, nor a form that
+      // is also another reading of the same verb: kommt, nehmt)
+      let shortFinite = null;
+      const shortFiniteAt = j => (shortFinite ??= new Set(colloquialExpansions(sentence).filter(r => r.kind === "e" && r.replacement === r.stem + "e")
+        .map(r => tokens.findIndex(t => t.index === r.start && t[0] === r.stem)).filter(x => x >= 0))).has(j);
+      const otherKindAt = j => (forms.get(keys[j]) || []).some(e => e.type && e.type !== "Verb");
+      const imperativeHere = k => { if (!otherKindAt(k)) return true;
+        for (let j = k - 1; j >= 0 && clause[j] === clause[k] && !/^(?:und|oder)$/u.test(keys[j]); j--)
+          if ((/^\p{Ll}/u.test(tokens[j][0]) || opening[j]) && (shortFiniteAt(j) || !otherKindAt(j) && verbRowsAt(tokens, j).some(r => r.kind === "finite")))
+            return false;
+        return true; };
       const verbFormOf = (k, lemma, kinds) => [...verbRowsAt(tokens, k), ...(imperativeAnalyses.get(keys[k]) || [])].some(r =>
+        (r.kind !== "imperative" || imperativeHere(k) || verbRowsAt(tokens, k).some(x => x.kind !== "imperative" && x.base === r.base)) &&
         (r.base === lemma || lemma === "*") && !r.detached && !(r.compound || []).length && (!kinds || [].concat(kinds).includes(r.kind))) ||
         // ({*} after zu: zu + a lower-case word is the zu-infinitive by the shared zuInfinitiveTokenAt — a verb only another dictionary
         // knows (zu schmelzen) — unless the word has an own card of another kind: zu müde)
