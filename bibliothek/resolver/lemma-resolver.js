@@ -3715,8 +3715,12 @@ function apostropheText(text) {
           !analyses.slice(start,i).some(rows=>rows.some(a=>a.kind==='finite'&&!modalLemmas.has(a.base)&&!TENSE_AUXILIARIES.includes(a.base)));
         const midSubordinator=subordinatorAt(i)&&midClauseDoch(sentence,tokens,i);
         const alsAttribute=alsInAttributeFrame(tokens,i);
+        // (um / ohne / statt / anstatt right before zu + an infinitive or a joined zu-infinitive opens its zu part without the comma too —
+        // zog sich um um zu gehen: sich is umziehen's, advisor 3.12, п. 20)
+        const zuOpens=ZU_INFINITIVE_OPENERS.includes(words[i])&&i>start&&(words[i+1]==='zu'&&(analyses[i+2]||[]).some(a=>a.kind==='infinitive')||
+          /^\p{Ll}/u.test(tokens[i+1]?.[0]??'')&&(analyses[i+1]||[]).some(a=>a.kind==='infinitive'&&a.zu));
         if (GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(gap) || subordinatorAt(i)&&!adverbialDamit&&!nominalJoin&&!alsAs&&!midSubordinator&&!alsAttribute || coreOpens&&!bracketJoin || CLAUSE_COORDINATOR_WORD.test(words[i])&&!nominalCoord&&!adverbialAber&&!aberBracket&&!particleDenn&&!nominalJoin&&!bracketJoin ||
-          comparisonAfterParticle(i,start)) {
+          comparisonAfterParticle(i,start) || zuOpens) {
           clauses.push({start,end:i-1,relation});
           start=i;relation=GAP_SENTENCE_NO_COMMA_ELLIPSIS.test(gap)?'root':subordinatorAt(i)?'subordinate':CLAUSE_COORDINATOR_WORD.test(words[i])?'coordinate':/^\s*,\s*$/u.test(gap)?'comma':'boundary';
         }
@@ -6351,13 +6355,19 @@ function apostropheText(text) {
       // verb whose card takes zu + Infinitiv (`joined`), not um / ohne / statt + zu-infinitive (kam, um zuzuhören) nor an adverb of the
       // part (haben … wieder herzustellen)
       const joinedZuInfinitive = k => { const t = tokens[k]?.[0]; return !!t && t === norm(t) && (verbAnalyses.get(t) || []).some(a => a.kind === "infinitive" && a.zu); };
+      // (advisor 3.12, п. 20) Does um / ohne / statt / anstatt at k open its zu group — zu + an infinitive or a joined zu-infinitive right
+      // after it (um zu gehen, um anzufangen)? It closes the part of a particle right before it (zog den Mantel an um zu gehen —
+      // anziehen); as the particle itself it is tentative (kam um zu helfen); um zu ihr, um zu Boden stay (no infinitive after zu).
+      const openerGroupAt = k => k+1 < tokens.length && ZU_INFINITIVE_OPENERS.includes(norm(tokens[k][0])) && /^\s+$/u.test(gap(k,k+1)) &&
+        (norm(tokens[k+1][0]) === "zu" && k+2 < tokens.length && /^\s+$/u.test(gap(k+1,k+2)) && zuInfinitiveWord(k+2) || joinedZuInfinitive(k+1));
       // Does a zu-infinitive (or a joined zu form) end the part after j?
       const trailingZuInfinitive = (j, joined = false) => {
         if (joined && !ZU_INFINITIVE_OPENERS.includes(norm(tokens[j][0])) && joinedZuInfinitive(j+1) && /^\s+$/u.test(gap(j,j+1)))
           return j+1===tokens.length-1 || hard(j+1,j+2) || soft(j+1,j+2);
         if (norm(tokens[j+1]?.[0]) !== 'zu' || !tokens[j+2]) return false;
         // (um / ohne / statt opening its part after a comma or a dash is the opener of its own zu group — kam, um zu helfen; drehte sich um …,
-        // um zu sehen —, not the particle of the verb before the comma; fing an zu weinen without a comma stays)
+        // um zu sehen —, not the particle of the verb before the comma; fing an zu weinen without a comma stays. Without the comma a single
+        // um before zu + infinitive is the particle or the conjunction — kehrte um zu helfen: umkehren, um um zu helfen —: tentative below)
         if (ZU_INFINITIVE_OPENERS.includes(norm(tokens[j][0])) && j > 0 && (hard(j-1,j) || soft(j-1,j))) return false;
         if (!/^\s+$/u.test(gap(j,j+1)) || !/^\s+$/u.test(gap(j+1,j+2)) || !zuInfinitiveWord(j+2)) return false;
         return j+2===tokens.length-1 || hard(j+2,j+3) || soft(j+2,j+3);
@@ -6498,7 +6508,8 @@ function apostropheText(text) {
           // vielen Tagen).
           const comparison = norm(tokens[j+1]?.[0] ?? "") === "wie" && /^\s+$/u.test(gap(j,j+1)) &&
             !WIE_QUESTION_WORD.test(norm(tokens[j+2]?.[0] ?? ""));
-          const closes = (j === tokens.length-1 || hard(j,j+1) || soft(j,j+1) || comparison) && !prepositionalObject;
+          // (an um … zu group right after the particle closes its part without the comma too — zog den Mantel an um zu gehen: openerGroupAt)
+          const closes = (j === tokens.length-1 || hard(j,j+1) || soft(j,j+1) || comparison || openerGroupAt(j+1)) && !prepositionalObject;
           const trailingOther = !closes && !prepositionalObject && possible.some(pair => pair.prefix === norm(tokens[j][0])) &&
             (trailingAdverbial(j) || trailingZuInfinitive(j, possible.some(pair => pair.prefix === norm(tokens[j][0]) && zuComplement(pair))));
           // (the extraposed zu-infinitive group only for a card with zu + Infinitiv)
@@ -6626,7 +6637,9 @@ function apostropheText(text) {
             if (selected === i || selected === j) for (const pair of pairs) {
               const spans = [i,j].map(k => ({text:tokens[k][0],start:tokens[k].index,end:tokens[k].index + tokens[k][0].length}));
               results.push({...mainCandidate(pair.entry),construction:{id:"separable-verb",spans,
-                ...(crossed || objectInside === "possible" && intransitiveSein(pair) ? {confidence:"tentative"} : {}),
+                // (a particle um right before zu + an infinitive may be the conjunction um … zu — kam um zu helfen: kommen or umkommen; a
+                // window, advisor 3.12, п. 20)
+                ...(crossed || objectInside === "possible" && intransitiveSein(pair) || openerGroupAt(j) ? {confidence:"tentative"} : {}),
                 // (the particle before a prepositional Nachfeld — by nachfeldRestFits or as a directional particle, zog sich zurück in sein Zimmer — is
                 // marked for the reflexive search, which links it like a final particle)
                 ...(nachfeldParticle || trailingOther && prepositions.has(norm(tokens[j+1]?.[0] ?? "")) ? {nachfeld:true} : {})}});
@@ -11040,6 +11053,33 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       for (let j = start; j <= end; j++) if (ownFinite(j)) return false;
       const counted = countedGroups(sentence, tokens, start, end, at, oblique);
       return !!counted && counted.length === 2 && counted.some(g => g.cases.has("accusative"));
+    }
+    // (advisor 3.12, п. 0а) Is the group of token q the subject of the finite verb at `at` by the form — the part's only group Nom / Akk
+    // (names too), standing after the finite verb in the second place (Gestern traf Peter auf …, Dann gab Maria mit …, In Berlin gibt
+    // Peter mit …: the first place an adverbial — no group Nom / Akk —, so the one group after the verb is its subject, no object)? Silent
+    // where the verb opens the part (an imperative or a question: Gib die Zahl mit sechs an), the count is silent or finds a second group
+    // (Er gab Maria mit …, Den Ball traf Peter mit …), the part has a finite verb of its own (see above).
+    function subjectAfterFiniteVerb(sentence, tokens, at, q) {
+      const {start, end} = partSpanAt(sentence,tokens,at,FINITE_ALONE_PART);
+      if (at <= start || q <= at || !verbRowsAt(tokens,at).some(r => r.kind === "finite")) return false;
+      // (the first place visibly no group Nom / Akk: a prepositional group — In Berlin, Zum ersten Mal; not before a number —, or words with adverb cards
+      // only or nouns of time — Gestern, Dann, Anfang Mai; after und / aber …. A pronoun the count does not see — Wer, Jeder, Niemand,
+      // Alle, Dieser — may be the subject, and the group after the verb the object: silent, reviewer 3.12)
+      let first = start;
+      while (first < at && CLAUSE_COORDINATOR_WORD.test(norm(tokens[first][0]))) first++;
+      const classes = nounClassSets || EMPTY_NOUN_CLASSES, w0 = norm(tokens[first][0]);
+      // (a preposition before a number is no sure adverbial — Über hundert Gäste, Bis zu zehn Kinder: «more than», the subject; silent)
+      // (digits are no tokens: a number in the gap after the word — Über 100 Gäste —, or a number word after it — Über hundert Gäste)
+      const numberAfter = k => k+1 < at && (/\d/u.test(tokenGap(sentence,tokens,k,k+1)) || CARDINAL_WORD.test(norm(tokens[k+1][0])));
+      const adverbial = (prepositions.has(w0) || !!contractionCaseOf(w0)) && !numberAfter(first) && !(norm(tokens[first+1]?.[0] ?? "") === "zu" && numberAfter(first+1)) ||
+        !prepositions.has(w0) && indexRange(first, at-1).every(j => {
+        const w = norm(tokens[j][0]), cards = forms.get(w) || [];
+        return cards.length > 0 && (cards.every(e => e.type === "Adverb") || classes.time.has(w) && cards.every(e => e.type === "Nomen")); });
+      if (first >= at || !adverbial) return false;
+      const opensGroup = j => (nominativeAccusativeGroupAt(tokens, j, end)?.last ?? j) > j;
+      for (let j = start; j <= end; j++) if (j !== at && finiteVerbToken(tokens[j]) && !opensGroup(j) && !verbRowsAt(tokens,j).some(r => r.kind === "finite" && [...MODAL_VERBS,"haben","sein","werden"].includes(norm(r.base || "")))) return false;
+      const counted = countedGroups(sentence, tokens, start, end, at, "out");
+      return !!counted && counted.length === 1 && counted[0].first > at && counted[0].first <= q && q <= counted[0].last;
     }
     // (advisor 30.11) zu + infinitive with one group Nom / Akk: a part opened by a comma or by statt / anstatt / um / ohne, the tapped
     // infinitive with zu right before it (zu bestehen) or after it (bestehen zu können, bestanden zu haben), no finite verb of its own
@@ -21448,7 +21488,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (p > 0 && p-1 !== v && indices.includes(p-1) && /^\p{Lu}/u.test(tokens[p-1][0]) && !/^(?:Sie|Ihnen|Ihr|Ich)$/u.test(tokens[p-1][0]) &&
               // (not the entry's own noun — Lust haben auf: Hast du Lust auf Schach)
               !rows.some(r => norm(r[0]).split(/\s+/u).includes(norm(tokens[p-1][0]))) &&
-              !clauseInitial(clause.sentence, tokens[p-1].index) && !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(tokenGap(clause.sentence,tokens,p-1,p))) {
+              !clauseInitial(clause.sentence, tokens[p-1].index) && !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(tokenGap(clause.sentence,tokens,p-1,p)) &&
+              // (not the subject after the finite verb in the second place — Gestern traf Peter auf einen Bekannten: subjectAfterFiniteVerb)
+              !subjectAfterFiniteVerb(clause.sentence, tokens, v, p-1)) {
             let k = p - 2; while (k >= 0 && indices.includes(k) && /^\p{Ll}+(?:e|en|er|es|em)$/u.test(tokens[k][0]) && !DETERMINER_WORD.test(norm(tokens[k][0])) && !PREPOSITION_TOKEN.test(norm(tokens[k][0]))) k--;
             const d = k >= 0 && indices.includes(k) ? norm(tokens[k][0]) : '';
             const inGroup = d && (PREPOSITION_TOKEN.test(d) || !!contractionCaseOf(d)) || DETERMINER_WORD.test(d) && k > 0 && PREPOSITION_TOKEN.test(norm(tokens[k-1][0]));
