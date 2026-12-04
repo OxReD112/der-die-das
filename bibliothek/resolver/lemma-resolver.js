@@ -23866,6 +23866,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const finiteHere = i => /^\p{Ll}/u.test(tokens[i][0]) && verbRowsAt(tokens,i).some(a => a.kind === "finite");
       const {clause, opening} = expressionClauses(tokens, sentence, await clauseParticiples(tokens, sentence));
       const keys = tokens.map(t => norm(t[0]));
+      // (п. 9: the particle verbs the reader itself reads here — for each lower-case / opening finite verb, the token of the detached
+      // particle its own separable search takes (scanSeparableCandidates, as on a tap of the verb: Er zog die Bilanz heran — heranziehen;
+      // es gibt keinen Weg zurück, es gibt nichts weiter — none), with its source: our dictionary or the outer one. Only where some part
+      // ends in a particle of the separable index.)
+      await loadSeparableParticles();
+      const readerParticle = new Map();
+      if (tokens.some(t => /^\p{Ll}/u.test(t[0]) && separableParticleSet?.has(norm(t[0]))))
+        for (let k = 0; k < tokens.length; k++) {
+          if (!(/^\p{Ll}/u.test(tokens[k][0]) || k === 0) || !verbRowsAt(tokens, k).some(r => ["finite","imperative"].includes(r.kind) && !r.detached)) continue;
+          const ends = new Map(scanSeparableCandidates(tokens[k][0], await separableScope({sentence, tokenOffset: tokens[k].index}))
+            .filter(c => !c.construction.confidence && c.construction.spans[0].start === tokens[k].index)
+            .map(c => [tokens.findIndex(t => t.index === c.construction.spans.at(-1).start), c.source === "main" ? "main" : "outer"]));
+          if (ends.size) readerParticle.set(k, ends);
+        }
       // in the search of expressions the s of a lone 's / ’s and of a contraction geht's /
       // gibt's / wie's / mir's is es — by the same function as the colloquial expansions (colloquialExpansions); not where they do not read es
       // ('s Haus — the dialect article before a capital noun). 's kommt ja nicht drauf an → 210 es kommt auf etw. an. Added to the
@@ -24210,6 +24224,42 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // and then ob outside: Tu so, als ob du … → tun so als ob)
         return out.filter(o => !out.some(p => p.length > o.length && p[0] === o[0])).sort((a,b) => a[0]-b[0]);
       };
+      // (п. 9) Does a detached particle close the part of a verb of the pattern and make with it a particle verb of the separable
+      // index (Er zog die Bilanz heran — heranziehen, … heran und lachte)? The verb: a word of the pattern with a finite / imperative
+      // reading, lower-case or opening its part (Dauer is no dauern), and no own card of another kind but a noun (not auf, in; kommen —
+      // das Kommen is no other word in lower case). The particle: the last word of the part (before und / oder), lower-case,
+      // not a word of the pattern nor a form of the record (wir sehen uns … wieder — 017 lists wieder).
+      // Only a record whose verb is a slot ({kommen}, {ziehen}, {*}) — the verb of an open pattern; a record that lists its verb's forms
+      // (es gibt, wir sehen uns) is a closed phrase, its forms are its decision (advisor 4.12 regressions: Gibt es eine Apotheke nicht weit
+      // weg? — es gibt). The particle verb is the one the reader's own separable search takes (readerParticle above).
+      // A record that decides its particles itself — a separable particle in a part's not_clause_has, or its own not_separable_verb — keeps
+      // its decision, the general check is not for it (advisor 4.12, variant (в): 393 einen Blick hinein / zurück werfen — the direction
+      // is the place of the expression; its list holds zu, hin, her, hinüber, herüber).
+      const ownParticles = m => !!m.not_separable_verb || m.parts.some(part => part.not_clause_has &&
+        partList(part,"not_clause_has").some(entry => separableParticleSet?.has(norm(entry))));
+      const slotLemmas = m => new Set(m.parts.flatMap(part => [].concat(part.form || []).map(f => String(f).replace(/^zu\s+/u, "").match(VERB_SLOT)?.[1])
+        .filter(Boolean)));
+      // The answer: "drop" — a particle verb of our dictionary (no expression); "window" — only one of the outer dictionary, which by form
+      // is not told from a modal particle at the end (Nimm es doch nicht so ernst mal — malnehmen; Er trifft eine Entscheidung an —
+      // antreffen): the window «the word / the expression» (a wrong card is the worst; reviewer 4.12); false — the expression.
+      const particleVerbAt = (m, flat) => { const slots = slotLemmas(m); if (!slots.size || ownParticles(m)) return false;
+        let answer = false;
+        for (const k of flat) {
+        if (!/^\p{Ll}/u.test(tokens[k][0]) && !opening[k] || (forms.get(keys[k]) || []).some(e => e.type && !["Verb","Nomen"].includes(e.type))) continue;
+        if (!verbRowsAt(tokens, k).some(r => ["finite","imperative"].includes(r.kind) && (slots.has("*") || slots.has(norm(r.base || ""))))) continue;
+        let end = k; while (end + 1 < tokens.length && clause[end+1] === clause[k] && !/^(?:und|oder)$/u.test(keys[end+1])) end++;
+        // (the end of a circumposition with a preposition before it in the part is no particle — über alle Prozesse hinweg, um das
+        // Haus herum, von Anfang an: the shared CIRCUMPOSITION_ENDS and the word class circumposition-particle)
+        const frameEnd = tokens.slice(k+1, end).some(t => { const p = basePreposition(t[0]);
+          return prepositions.has(p) && (wordClass("circumposition-particle").test(keys[end]) ||
+            (CIRCUMPOSITION_ENDS[p] || []).includes(keys[end]) && !(p === "zu" && !isContraction(t[0]))); });
+        // (a degree word right before it makes an adverb group — Er kam zur Ruhe weit weg, ganz weg: the shared ATTRIBUTE_DEGREE_WORD)
+        const degreeGroup = end > 0 && ATTRIBUTE_DEGREE_WORD.test(keys[end-1]);
+        if (end > k && !frameEnd && !degreeGroup && !flat.includes(end) && /^\p{Ll}/u.test(tokens[end][0]) && readerParticle.get(k)?.has(end) &&
+          !m.parts.some(part => partList(part,"alternatives").some(({words}) => words.includes(keys[end]))))
+          { if (readerParticle.get(k).get(end) === "main") return "drop"; answer = "window"; }
+        }
+        return answer; };
       // Does the clause make a separable verb of the expression's verb (its particle at the end, not listed in not_separable_verb)?
       const separableTwin = (m, flat) => {
         const particle = keys[flat.at(-1)], listed = new Set([].concat(m.not_separable_verb).map(norm));
@@ -24275,12 +24325,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // these separable verbs (stellte es vor sich hin — hinstellen, not the expression): the nearest finite / imperative verb
             // before the pattern in its clause, with the last part as particle, is in the list.
             if (m.not_separable_verb && separableTwin(m, flat)) return;
+            // (п. 9, advisor 3.12: a detached particle closing the part of a verb of the pattern — lower-case, not the pattern's own, a
+            // particle of the separable index that makes with the verb a particle verb of that index — the verb is the particle verb, not
+            // the expression's: Er zog die Bilanz heran (heranziehen), Sie kamen zur Ruhe zurück (zurückkommen))
+            const particleVerb = particleVerbAt(m, flat);
+            if (particleVerb === "drop") return;
             // `subject_choice: true` (advisor 2.12; 101 (gerade) dabei sein, etwas zu tun) — the subject in the part of the first part decides:
             // a personal pronoun (SUBJECT_PRONOUNS but es) or a name (a capital word without an own card of a noun / adjective / adverb, no
             // determiner before it) — the expression (Ich bin dabei, …; Ist Peter dabei, …?); a noun group, es or das — the window «the word /
             // the expression» (Der Plan ist dabei, die Kosten zu senken — «план в том, чтобы…», the same form as Die Regierung ist dabei, …);
             // no subject at all — not the expression (Wichtig ist dabei, … zu …).
-            let subjectWindow = false;
+            let subjectWindow = particleVerb === "window";
             if (m.subject_choice) {
               const own = k => (forms.get(keys[k]) || []).map(e => e.type);
               let kind = "none";
@@ -24304,7 +24359,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
                 !(forms.get(keys[flat[0]]) || []).some(e => e.type && e.type !== "Verb");
               if (kind === "none" && (opensWithVerb || flat.some(k => zuInfinitiveTokenAt(tokens, k) && verbRowsAt(tokens, k).some(r => r.kind === "infinitive")))) kind = "person";
               if (kind === "none") return;
-              subjectWindow = kind === "group";
+              subjectWindow = subjectWindow || kind === "group";
             }
             // `noun_before_choice: true` on a part (the reviewer 2.12; 481 zu verstehen geben) — a capital word right before the part inside
             // the sentence (not opening it) may take the part itself (Er gab sich Mühe / Zeit / Gelegenheit zu verstehen) and the expression has
