@@ -199,6 +199,8 @@
   const POLITE_ADDRESS_WORD = /^(?:Sie|Ihnen|Ihr)$/u;
   // The personal pronouns, nominative to dative, with man and sich.
   const PERSONAL_PRONOUN_WORD = /^(?:ich|du|er|sie|es|wir|ihr|man|mich|dich|ihn|uns|euch|mir|dir|ihm|ihnen|sich)$/u;
+  // The personal pronouns that are only a Dativ by their form.
+  const DATIVE_ONLY_PRONOUN_WORD = /^(?:mir|dir|ihm|ihnen)$/u;
   // The prepositions of two cases (place: dative, direction: accusative).
   const TWO_WAY_PREPOSITION = /^(?:in|an|auf|über|unter|vor|hinter|neben|zwischen)$/u;
   // The punctuation that ends a part of the sentence: every set of marks the rules test between two words, one constant per set. The
@@ -10380,11 +10382,48 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       };
       // (4c) another copula but werden (werden + zu is «become»: zu Stein) — bleiben, scheinen, wirken — with no group between it and zu: Er
       // schien zu verlegen; Er schien den / seinen Termin zu verlegen, Er schien ihn zu verlegen — a group (a determiner, a personal pronoun):
-      // the infinitive's object
-      const copulaBefore = i => verbRowsAt(tokens,i).some(r => COPULAS.includes(norm(r.base || "")) && norm(r.base || "") !== "sein" && norm(r.base || "") !== "werden") &&
-        tokens.slice(i+1, z).every(t => /^\p{Ll}/u.test(t[0]) && !DETERMINER_WORD.test(norm(t[0])) && !PERSONAL_PRONOUN_WORD.test(norm(t[0])));
+      // the infinitive's object. (4e) A pronoun that is only a subject (NOMINATIVE_PRONOUN: ich, du, er, wir, man) is no such group — Schien
+      // er zu verlegen? —; ihr, sie, es may be a dative / an accusative (Er schien ihr zu verlegen) and stay a group.
+      const copulaAt = i => verbRowsAt(tokens,i).some(r => COPULAS.includes(norm(r.base || "")) && norm(r.base || "") !== "sein" && norm(r.base || "") !== "werden");
+      const groupWord = t => DETERMINER_WORD.test(norm(t[0])) || PERSONAL_PRONOUN_WORD.test(norm(t[0])) && !NOMINATIVE_PRONOUN.test(norm(t[0]));
+      let partStart = z, partEnd = z + 1;
+      while (partStart > 0 && !breakAfter(partStart-1)) partStart--;
+      while (partEnd + 1 < tokens.length && !breakAfter(partEnd)) partEnd++;
+      // (4e) the copula after zu + the word, at the end of a subordinate clause — weil er zu verlegen schien —, with no group in the part before
+      // zu (weil er den Termin zu verlegen schien — the infinitive's object; a capital word after the part's first one is a noun of a group)
+      const noGroupBefore = () => tokens.slice(partStart, z).every((t,k) => !groupWord(t) && (k === 0 || /^\p{Ll}/u.test(t[0])));
+      // (4e, one group) the finite copula has a subject in its part: when the part has one group that may be a Nominativ (countedGroups on
+      // the words before zu and after the word — zu + the word are no group; a Dativ / Genitiv one — ihm, der Frau — is out), that group is
+      // the subject and the word after zu has no object — the window (dass sie zu verlegen wirkte, weil der Mann zu verlegen schien). Two
+      // groups (Er schien den Termin zu verlegen, dass sie es zu verlegen schien), a group that is only an Akkusativ, none, or a silent
+      // count — no window by this. Outside the counted group, one more group is a personal pronoun that is not only a Dativ (ihn, mich, uns,
+      // sie, es, ihr alone; not ihm, mir) — Er schien ihn / ihr zu verlegen — and a capital word but the part's first one (a bare noun the
+      // count does not see: Der Verlag schien Zeitungen zu verlegen / bescheiden; a noun after a preposition too — then as before).
+      const otherGroup = g => indexRange(partStart, partEnd).some(k => (k < g.first || k > g.last) && k !== z && k !== z+1 &&
+        (PERSONAL_PRONOUN_WORD.test(norm(tokens[k][0])) && !DATIVE_ONLY_PRONOUN_WORD.test(norm(tokens[k][0])) && !/^\p{Lu}/u.test(tokens[k+1]?.[0] ?? "") ||
+         k !== partStart && /^\p{Lu}/u.test(tokens[k][0])));
+      const subjectOnly = () => {
+        const before = countedGroups(sentence, tokens, partStart, z-1, z+1, "out"), after = countedGroups(sentence, tokens, z+2, partEnd, z+1, "out");
+        if (!before || !after) return false;
+        const g = [...before, ...after];
+        return g.length === 1 && g[0].cases.has("nominative") && !otherGroup(g[0]);
+      };
+      // (the conditions of 4c and 4e only add the window: «or», never «and»)
+      // (main's condition with a subject pronoun between the copula and zu — Den Antrag schien er zu verlegen: before the copula in the part a
+      // group that may be an Akkusativ — a determiner, a personal pronoun not only a Dativ, a noun or a name by the dictionaries (nounNumberGender,
+      // nameGroupAt), not after a preposition (Im Büro schien er …) — is the infinitive's object, as on main; an adverb — Gestern schien er … — none)
+      const accusativeBefore = i => indexRange(partStart, i-1).some(k => {
+        const w = norm(tokens[k][0]);
+        if (indexRange(partStart, k).some(j => prepositions.has(norm(tokens[j][0])))) return false;
+        return DETERMINER_WORD.test(w) || PERSONAL_PRONOUN_WORD.test(w) && !DATIVE_ONLY_PRONOUN_WORD.test(w) && !NOMINATIVE_PRONOUN.test(w) ||
+          /^\p{Lu}/u.test(tokens[k][0]) && (nounNumberGender(w).length > 0 || !!nameGroupAt(tokens, k, i-1));
+      });
+      const noGroupBetween = i => tokens.slice(i+1, z).every(t => /^\p{Ll}/u.test(t[0]) && !groupWord(t)) &&
+        !(tokens.slice(i+1, z).some(t => NOMINATIVE_PRONOUN.test(norm(t[0]))) && accusativeBefore(i));
+      const copulaBefore = i => copulaAt(i) && (noGroupBetween(i) || subjectOnly());
+      const copulaAfter = i => copulaAt(i) && (noGroupBefore() || subjectOnly());
       for (let i = z-1; i >= 0 && !breakAfter(i); i--) { if (seinVerbAt(i) || copulaBefore(i)) return true; if (finiteVerbToken(tokens[i])) break; }
-      for (let i = z+2; i < tokens.length && !breakAfter(i-1); i++) { if (seinVerbAt(i)) return true; if (finiteVerbToken(tokens[i])) break; }
+      for (let i = z+2; i < tokens.length && !breakAfter(i-1); i++) { if (seinVerbAt(i) || copulaAfter(i)) return true; if (finiteVerbToken(tokens[i])) break; }
       return false;
     }
     // Is the lower-case word at i an adjective in its own, undeclined form (zu müde, not zu großen Teilen) by our dictionary or the external one
@@ -27734,7 +27773,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const pronoun = c.construction.pronoun, p = tokens.findIndex(t => t.index === pronoun?.start);
       if (p < 0) return result;
       let end = p + 1; while (end < tokens.length && !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(tokenGap(sentence,tokens,end-1,end)) && !CLAUSE_COORDINATOR_WORD.test(norm(tokens[end][0]))) end++;
-      const DAT_PRONOUN = /^(?:mir|dir|ihm|ihnen)$/u;
+      const DAT_PRONOUN = DATIVE_ONLY_PRONOUN_WORD;
       // Does a preposition (or a contraction) stand up to three words before token k?
       const afterPreposition = k => tokens.slice(Math.max(p + 1, k - 3), k).some(t => prepositions.has(norm(t[0])));
       let sure = false;
