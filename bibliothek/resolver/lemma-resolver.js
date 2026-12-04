@@ -6633,6 +6633,35 @@ function apostropheText(text) {
             // exclamation mark, a comma or a closing quote follows: Spiel mit!, Pass auf, Junge., »Pass auf«, sagte er)
             !(pair.imperative && j === i+1 && /^\p{Lu}/u.test(tokens[i][0]) && (forms.get(norm(tokens[i][0])) || []).some(e => e.type === "Nomen") &&
               !/^\s*[!,»«"“”„']/u.test(sentence.slice(tokens[j].index + tokens[j][0].length)))) : [];
+          // (advisor 4.12, п. 18) A last particle that closes a double preposition — in … hinein, aus … hinaus, nach … hin — and another
+          // particle of the verb earlier in the part that opens no group of its own (lief davon in den Wald hinein: davonlaufen or
+          // hineinlaufen; lief weg aus der Stadt hinaus): both are possible by the form — a window of both. The earlier one stands right before
+          // a preposition: not before its own article, pronoun or noun (mit dem Hund … hinein, auf sie zu), not an adjective modifying the group
+          // (rund um das Haus herum).
+          // (the same particle twice — kam her von der Seite her — is one verb: no window)
+          const closesDouble = (k, m) => {
+            const d = /^(?:hin|her)(.*)$/u.exec(norm(tokens[m][0])); if (!d || !/^\p{Ll}/u.test(tokens[m][0]) || norm(tokens[k][0]) === norm(tokens[m][0])) return false;
+            const own = d[1] === "ein" ? "in" : d[1];
+            return tokens.slice(k+1,m).some(t => own ? basePreposition(t[0]) === own : prepositions.has(basePreposition(t[0])));
+          };
+          const opensNoGroup = k => /^\p{Ll}/u.test(tokens[k][0]) && possible.some(pair => pair.prefix === norm(tokens[k][0])) &&
+            k+1 < tokens.length && !(forms.get(norm(tokens[k][0])) || []).some(e => e.type === "Adjektiv") && /^\s+$/u.test(gap(k,k+1)) && prepositions.has(basePreposition(tokens[k+1][0]));
+          const endsPart = m => m === tokens.length-1 || hard(m,m+1) || soft(m,m+1);
+          let doubleWindow = null;
+          if (pairs.length && !crossed) {
+            const k = closesDouble(i, j) ? indexRange(i+1, j-1).find(k => opensNoGroup(k) && closesDouble(k, j)) : undefined;
+            if (k !== undefined) doubleWindow = [k, j];
+            else if (opensNoGroup(j)) {
+              let m = j+1; while (m < tokens.length-1 && !stops(m,m+1) && !hard(m,m+1) && !soft(m,m+1)) m++;
+              if (m > j+1 && endsPart(m) && possible.some(pair => pair.prefix === norm(tokens[m][0])) && closesDouble(j, m)) doubleWindow = [j, m];
+            }
+          }
+          if (doubleWindow && [i, ...doubleWindow].includes(selected)) {
+            for (const k of doubleWindow) for (const pair of possible.filter(pair => pair.prefix === norm(tokens[k][0])))
+              results.push({...mainCandidate(pair.entry),construction:{id:"separable-verb",confidence:"tentative",
+                spans:[i,k].map(x => ({text:tokens[x][0],start:tokens[x].index,end:tokens[x].index + tokens[x][0].length}))}});
+            break;
+          }
           if (pairs.length) {
             if (selected === i || selected === j) for (const pair of pairs) {
               const spans = [i,j].map(k => ({text:tokens[k][0],start:tokens[k].index,end:tokens[k].index + tokens[k][0].length}));
