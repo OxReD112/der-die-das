@@ -19701,7 +19701,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (i < 0 || word.length > 1 && word === word.toUpperCase()) return result;
       // Is there only white space before token k?
       const plain = k => tokens[k] && /^\s+$/u.test(tokenGap(sentence,tokens,k-1,k));
-      if (tokens[i+1] && /^\s+\d/u.test(sentence.slice(tokens[i].index+tokens[i][0].length))) return keepDecision(result,{...result,candidates:[prep[0],...list.filter(x => x !== prep[0])],selected:prep[0],preferred:prep[0],status:'resolved',evidence:'mit-before-noun-group'},{outcome:'selected',rule:'mit-before-noun-group',reason:'mit-before-noun-group'});
+      // (digits are no tokens: a number after mit is its group also at the end of the sentence — Er kam mit 20.)
+      if (/^\s+\d/u.test(sentence.slice(tokens[i].index+tokens[i][0].length))) return keepDecision(result,{...result,candidates:[prep[0],...list.filter(x => x !== prep[0])],selected:prep[0],preferred:prep[0],status:'resolved',evidence:'mit-before-noun-group'},{outcome:'selected',rule:'mit-before-noun-group',reason:'mit-before-noun-group'});
       if (!plain(i+1)) return result;
       const next = tokens[i+1][0], n = norm(next);
       // Does the group close after token k (no next word, a sign, und / oder)?
@@ -19711,6 +19712,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (kept as a window)
       if (/^(?:einer|eines)$/u.test(n) || n === 'sein' && closes(i+1)) return result;
       if (/^\d/u.test(next) || /^\p{Lu}/u.test(next) && next !== next.toUpperCase()) return choose(prep[0],'mit-before-noun-group');
+      // a number word is a group of mit (mit sechs, mit zehn oder elf Monaten — advisor 4.12, п. 19); a number + der / des / von is
+      // «в числе» (Er war mit zwei der besten Spieler, mit zwei von ihnen): the window stays
+      if (CARDINAL_WORD.test(n) && !(plain(i+2) && /^(?:der|des|von)$/u.test(norm(tokens[i+2][0])))) return choose(prep[0],'mit-before-number');
       // der + a superlative in -ste (wird mit der höchste Punkt erreicht — «один из») is a nominative: the window stays
       if (n === 'der' && plain(i+2) && /^\p{Ll}+ste$/u.test(tokens[i+2][0])) return result;
       // mit governs the dative: a determiner in another case (mit ein Grund, mit die Ursache — «тоже») is no noun group of mit
@@ -19718,6 +19722,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // stays); an unknown noun after it stays a window too (mit dem Unbekanntwort), unless it is an adjective with an ending
       // (mit der Linken — a nominalized adjective).
       if (FORM_DETERMINERS.test(n) || n === 'der') {
+        // (a determiner in -em is dative only — the case of mit, never the nominative of the adverb «в числе» (mit der Beste): + a
+        // capital word it is the preposition, the word known or not — mit dem Schlimmsten, mit einem Yamaha-Motor; advisor 4.12)
+        if (/em$/u.test(n) && plain(i+2) && /^\p{Lu}/u.test(tokens[i+2][0])) return choose(prep[0],'mit-before-dative-group');
         const group = await nounGroupAfter(sentence,tokens,i,{determiner:true,consumer:'mitByNextWord'});
         if (group.readings && group.det !== null) {
           const card = prepositionCardsByForm.get('mit');
