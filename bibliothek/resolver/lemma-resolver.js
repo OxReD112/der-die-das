@@ -171,8 +171,9 @@
   const GROUP_HELPER_VERBS = ['haben','sein','werden','lassen'];
   // sein / werden with a predicate (… überfordert zu sein, nichts bekannt war / wurde).
   const PREDICATIVE_SEIN_WERDEN = ["sein","werden"];
-  // The copulas: sein, werden, bleiben + a predicate (adjective or noun).
-  const COPULAS = ["sein","werden","bleiben"];
+  // The copulas: sein, werden, bleiben, scheinen, wirken + a predicate (adjective or noun; scheinen / wirken — an adjective: Er scheint /
+  // wirkt müde).
+  const COPULAS = ["sein","werden","bleiben","scheinen","wirken"];
   const COPULA_SET = new Set(COPULAS);
   // Modal verbs and degree words.
   // The modal verbs, with möchten.
@@ -10337,7 +10338,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (facts.some(g => !g.kind && !g.unresolved && canonicalPos(g.pos) === "Adjektiv" && norm(g.word) === norm(t))) found.add(norm(t));
       }
     }
-    // (advisor 3.12, 4a) The words right after zu, in a sentence with a finite sein, that are an infinitive and an adjective — by our dictionary
+    // (advisor 3.12, 4a) The words right after zu, in a sentence with sein or another copula (4c), that are an infinitive and an adjective — by our dictionary
     // or the external one —, per sentence: Er war zu verlegen, zu betreten, viel zu bescheiden.
     const zuAdjectiveInfinitives = new Map();
     // Look up, once per sentence, the words after zu that are an infinitive and an adjective.
@@ -10346,7 +10347,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const tokens = sharedTokens(sentence,'zuAdjectiveInfinitives'), found = new Set();
       zuAdjectiveInfinitives.set(sentence,found);
       if (zuAdjectiveInfinitives.size > 200) zuAdjectiveInfinitives.delete(zuAdjectiveInfinitives.keys().next().value);
-      if (!tokens.some(t => SEIN_FINITE_WORD.test(norm(t[0])))) return;
+      if (!tokens.some((t,i) => /^(?:sein|gewesen)$/u.test(norm(t[0])) || verbRowsAt(tokens,i).some(r => COPULAS.includes(norm(r.base || ""))))) return;
       for (let i = 1; i < tokens.length; i++) {
         const t = tokens[i][0], w = norm(t);
         if (norm(tokens[i-1][0]) !== 'zu' || !/^\p{Ll}/u.test(t)) continue;
@@ -10361,15 +10362,29 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (infinitive && adjective) found.add(w);
       }
     }
-    // (advisor 3.12, 4a) Is zu at z followed by a word that is an infinitive and an adjective (warmZuAdjectiveInfinitives), with a finite sein
+    // (advisor 3.12, 4a) Is zu at z followed by a word that is an infinitive and an adjective (warmZuAdjectiveInfinitives), with the verb sein
     // in its part (before it, or at the end of a subordinate clause)? Such a word after sein + zu is neither by its form — Er war zu verlegen
     // «too embarrassed» = Der Termin war zu verlegen «could be moved» —: no sein + zu group, no zu-infinitive group, no participle rule; a
-    // window on the word. (allzu is one word: allzu bescheiden — an adjective, no zu; zu erschöpft — no infinitive.)
+    // window on the word. (allzu is one word: allzu bescheiden — an adjective, no zu; zu erschöpft — no infinitive.) (advisor 4.12, 4c) the
+    // verb sein in any form — Er wird zu verlegen sein, Er ist zu verlegen gewesen; the possessive sein before its group (sein Haus, sein
+    // altes Buch) is none. (4d) The search stops at another finite verb: the zu-infinitive is that verb's — Das Auto ist sehr speziell und
+    // erlaubt der Besatzung das Fahrzeug zu verlassen; und / oder alone does not stop it (Der Termin ist wichtig und nicht zu verlegen).
     function zuAdjectiveAfterSein(sentence, tokens, z) {
       if (norm(tokens[z]?.[0] ?? "") !== "zu" || !zuAdjectiveInfinitives.get(sentence)?.has(norm(tokens[z+1]?.[0] ?? ""))) return false;
       const breakAfter = i => /[,.;:!?()\[\]–—"“”„«»]/u.test(tokenGap(sentence,tokens,i,i+1));
-      for (let i = z-1; i >= 0 && !breakAfter(i); i--) if (SEIN_FINITE_WORD.test(norm(tokens[i][0]))) return true;
-      for (let i = z+1; i < tokens.length && !breakAfter(i-1); i++) if (SEIN_FINITE_WORD.test(norm(tokens[i][0]))) return true;
+      // the verb sein at i: a finite form, gewesen, or sein with no word of its group after it (the end of the part, a verb: sein können)
+      const seinVerbAt = i => {
+        const w = norm(tokens[i][0]);
+        if (SEIN_FINITE_WORD.test(w) || w === "gewesen") return true;
+        return w === "sein" && (i+1 >= tokens.length || breakAfter(i) || finiteVerbToken(tokens[i+1]) || verbRowsAt(tokens,i+1).some(r => r.kind === "infinitive"));
+      };
+      // (4c) another copula but werden (werden + zu is «become»: zu Stein) — bleiben, scheinen, wirken — with no group between it and zu: Er
+      // schien zu verlegen; Er schien den / seinen Termin zu verlegen, Er schien ihn zu verlegen — a group (a determiner, a personal pronoun):
+      // the infinitive's object
+      const copulaBefore = i => verbRowsAt(tokens,i).some(r => COPULAS.includes(norm(r.base || "")) && norm(r.base || "") !== "sein" && norm(r.base || "") !== "werden") &&
+        tokens.slice(i+1, z).every(t => /^\p{Ll}/u.test(t[0]) && !DETERMINER_WORD.test(norm(t[0])) && !PERSONAL_PRONOUN_WORD.test(norm(t[0])));
+      for (let i = z-1; i >= 0 && !breakAfter(i); i--) { if (seinVerbAt(i) || copulaBefore(i)) return true; if (finiteVerbToken(tokens[i])) break; }
+      for (let i = z+2; i < tokens.length && !breakAfter(i-1); i++) { if (seinVerbAt(i)) return true; if (finiteVerbToken(tokens[i])) break; }
       return false;
     }
     // Is the lower-case word at i an adjective in its own, undeclined form (zu müde, not zu großen Teilen) by our dictionary or the external one
@@ -12118,7 +12133,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // is the adjective only with an explicit sign — a degree word before it (ganz, total, ein wenig), an adjective
     // next to it through a comma or «und», or a dative in the clause for a card marked «+ Dativ» (ihm unterlegen,
     // den Besetzern gewachsen). Otherwise the verb group stays (the learner sees one verb card).
-    const adjectiveDegreeWords = new Set(["ganz","total","völlig","sehr","ziemlich","äußerst","extrem","gänzlich","vollkommen","vollständig","recht","furchtbar","schrecklich","etwas"]);
+    const adjectiveDegreeWords = new Set(["ganz","total","völlig","sehr","so","allzu","ziemlich","äußerst","extrem","gänzlich","vollkommen","vollständig","recht","furchtbar","schrecklich","etwas"]);
     const dativeWords = new Set(["dem","einem","ihm","ihnen","mir","dir","uns","euch","diesem","jenem","keinem","meinem","deinem","seinem","ihrem","unserem","eurem"]);
     // Does the clause show the own adjective card of the participle at p (a degree word, an adjective joined through a comma or «und», a
     // dative for a card marked «+ Dativ»)? Then the adjective card is chosen instead of the verb group. true / false.
@@ -18075,6 +18090,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const modal = f.clauseIndices.some(i => i < f.index && f.matches(i).some(e => e.type === "Verb" &&
           ["können","müssen","dürfen","sollen","wollen","mögen","möchten","werden","lassen"].includes(e.word) && f.finite(e,i) && !pastWerden(e,i)));
         if (!modal || !/^[a-zäöü]/u.test(f.word)) return undefined;
+        // (advisor 4.12, 4c: zu + a word that is an infinitive and an adjective before sein — wird zu verlegen sein — is no infinitive of the group)
+        if (zuAdjectiveAfterSein(f.sentence, f.tokens, f.index-1)) return undefined;
         // right after a preposition and right before a capital word the form is an attribute of that noun
         // (wird von dichten Dornhecken zurückgehalten), never the infinitive of the group.
         const k = f.index;

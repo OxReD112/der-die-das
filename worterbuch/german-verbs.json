@@ -3702,8 +3702,8 @@
   {
     "id": "verb-073",
     "infinitive": "gehören",
-    "translation_ru": "принадлежать",
-    "translation_en": "to belong",
+    "translation_ru": "принадлежать; требоваться (для чего-либо), быть нужным",
+    "translation_en": "to belong; to be needed (for something), to take (something)",
     "auxiliary": "haben",
     "example_de": "Wem gehört diese Tasche?",
     "example_cloze": "Wem {{c1::gehört}} diese Tasche?",
@@ -3719,8 +3719,8 @@
       },
       {
         "pattern": "zu + Dativ",
-        "note_ru": "относиться к чему-либо, быть частью чего-либо",
-        "note_en": "to belong to or be part of something"
+        "note_ru": "относиться к чему-либо, быть частью чего-либо: Er gehört zu unserer Familie. — Он член нашей семьи. Требоваться для чего-либо: Zu diesem Beruf gehört viel Geduld. — Для этой профессии нужно много терпения.",
+        "note_en": "to belong to or be part of something: Er gehört zu unserer Familie. — He is part of our family. To be needed for something: Zu diesem Beruf gehört viel Geduld. — This job takes a lot of patience."
       }
     ],
     "lookup_forms": {
