@@ -8266,6 +8266,12 @@ function apostropheText(text) {
         // (sein + zu sein is no sein + zu group — du bist nicht mehr würdig im Himmel zu sein: the adjective governs zu sein; haben + zu sein
         // stays — Du hast still zu sein)
         if (lexical.word === "sein" && norm(main[0].word) === "sein") continue;
+        // (advisor 3.12, 4a: zuAdjectiveAfterSein — Er war zu verlegen: no sein + zu group, a window on the word, sein without «sein + zu»)
+        if (lexical.word === "sein" && marker !== null && zuAdjectiveAfterSein(clause.sentence, tokens, marker)) continue;
+        // (advisor 3.12, 4b) zu + an adjective with another group after it before the zu-infinitive is «too … to»: Er war zu müde etwas zu sagen —
+        // the zu-infinitive is the adjective's, no sein + zu group; zu + an adjective right before it stays (Das ist zu schwer zu verstehen)
+        const infinitiveStart = marker !== null ? marker : tail;
+        if (lexical.word === "sein" && indices.some(i => i > head.i && i + 2 < infinitiveStart && norm(tokens[i][0]) === "zu" && adjectiveFormAt(clause.sentence, tokens, i+1))) continue;
         const linked = [head.i,tail,...(marker !== null ? [marker] : []),...(participleIndex !== null ? [participleIndex] : [])];
         if (!linked.includes(selected)) continue;
         const other = indices.filter(i=>!linked.includes(i));
@@ -8498,6 +8504,8 @@ function apostropheText(text) {
       const core = async z => {
         const v = z+1;
         if (z < 0 || !tokens[v] || !/^[Zz]u$/u.test(tokens[z][0]) || !joinedTokens(sentence,tokens,z,v) || !/^[a-zäöüß]/u.test(tokens[v][0])) return null;
+        // (advisor 3.12, 4a: zu + an adjective after sein — Er war zu verlegen — is no zu-infinitive by its form)
+        if (zuAdjectiveAfterSein(sentence, tokens, z)) return null;
         const rows = (await tokenAnalyses(tokens[v][0],undefined,'zuInfinitiveGroup'))
           .filter(a => a.kind === 'infinitive' && !a.zu && !a.detached && a.entry);
         let entries = [...new Map(rows.map(a => [a.entry.id ?? a.entry.word,a.entry])).values()];
@@ -10300,6 +10308,47 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (facts.some(g => !g.kind && !g.unresolved && canonicalPos(g.pos) === "Adjektiv" && norm(g.word) === norm(t))) found.add(norm(t));
       }
     }
+    // (advisor 3.12, 4a) The words right after zu, in a sentence with a finite sein, that are an infinitive and an adjective — by our dictionary
+    // or the external one —, per sentence: Er war zu verlegen, zu betreten, viel zu bescheiden.
+    const zuAdjectiveInfinitives = new Map();
+    // Look up, once per sentence, the words after zu that are an infinitive and an adjective.
+    async function warmZuAdjectiveInfinitives(sentence) {
+      if (!sentence || zuAdjectiveInfinitives.has(sentence)) return;
+      const tokens = sharedTokens(sentence,'zuAdjectiveInfinitives'), found = new Set();
+      zuAdjectiveInfinitives.set(sentence,found);
+      if (zuAdjectiveInfinitives.size > 200) zuAdjectiveInfinitives.delete(zuAdjectiveInfinitives.keys().next().value);
+      if (!tokens.some(t => SEIN_FINITE_WORD.test(norm(t[0])))) return;
+      for (let i = 1; i < tokens.length; i++) {
+        const t = tokens[i][0], w = norm(t);
+        if (norm(tokens[i-1][0]) !== 'zu' || !/^\p{Ll}/u.test(t)) continue;
+        // (the adjective in its own, undeclined form only — würdigen of würdig is no predicative adjective: sind zu würdigen)
+        let infinitive = (verbAnalyses.get(w) || []).some(a => a.kind === 'infinitive'), adjective = (forms.get(w) || []).some(e => e.type === 'Adjektiv' && norm(e.word) === w);
+        if (!infinitive || !adjective) {
+          let facts = [];
+          try { facts = await lexicalLookup(t,'zuAdjectiveInfinitives'); } catch (_) { continue; }
+          const lemma = pos => facts.some(g => !g.kind && !g.unresolved && canonicalPos(g.pos) === pos && norm(String(g.word || '')).replace(/^sich\s+/u,'') === w);
+          infinitive = infinitive || lemma('Verb'); adjective = adjective || lemma('Adjektiv');
+        }
+        if (infinitive && adjective) found.add(w);
+      }
+    }
+    // (advisor 3.12, 4a) Is zu at z followed by a word that is an infinitive and an adjective (warmZuAdjectiveInfinitives), with a finite sein
+    // in its part (before it, or at the end of a subordinate clause)? Such a word after sein + zu is neither by its form — Er war zu verlegen
+    // «too embarrassed» = Der Termin war zu verlegen «could be moved» —: no sein + zu group, no zu-infinitive group, no participle rule; a
+    // window on the word. (allzu is one word: allzu bescheiden — an adjective, no zu; zu erschöpft — no infinitive.)
+    function zuAdjectiveAfterSein(sentence, tokens, z) {
+      if (norm(tokens[z]?.[0] ?? "") !== "zu" || !zuAdjectiveInfinitives.get(sentence)?.has(norm(tokens[z+1]?.[0] ?? ""))) return false;
+      const breakAfter = i => /[,.;:!?()\[\]–—"“”„«»]/u.test(tokenGap(sentence,tokens,i,i+1));
+      for (let i = z-1; i >= 0 && !breakAfter(i); i--) if (SEIN_FINITE_WORD.test(norm(tokens[i][0]))) return true;
+      for (let i = z+1; i < tokens.length && !breakAfter(i-1); i++) if (SEIN_FINITE_WORD.test(norm(tokens[i][0]))) return true;
+      return false;
+    }
+    // Is the lower-case word at i an adjective in its own, undeclined form (zu müde, not zu großen Teilen) by our dictionary or the external one
+    // (looked up before sein: warmStateAdjectives)?
+    function adjectiveFormAt(sentence, tokens, i) {
+      const w = norm(tokens[i]?.[0] ?? "");
+      return /^\p{Ll}/u.test(tokens[i]?.[0] ?? "") && ((forms.get(w) || []).some(e => e.type === "Adjektiv" && norm(e.word) === w) || !!externalAdjectiveForms.get(sentence)?.has(w));
+    }
     // the participle of a haben-only verb before sein — own card (no adjective card of the form, own or external) or external verb with haben
     // only: the state passive
     function stateParticipleRows(sentence, rows, form) {
@@ -10315,6 +10364,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     async function runConstructionProducers(word, context, candidates, producers) {
       await warmExternalPerfects(String(context?.sentence || ''));
       await warmStateAdjectives(String(context?.sentence || ''));
+      await warmZuAdjectiveInfinitives(String(context?.sentence || ''));
       await warmExternalParticiples(String(context?.sentence || ''));
       await warmExternalInfinitives(String(context?.sentence || ''));
       for (const producer of producers) {
@@ -17709,6 +17759,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const degree = norm(tokens[index-1][0]);
         // zu before a number is the preposition (ist zu 100 % gegeben); the tokens carry no digits
         if (degree === "etwas" || degree === "zu" && /^\s*\d/u.test(sentence.slice(tokens[index-1].index + tokens[index-1][0].length))) return undefined;
+        // (advisor 3.12, 4a: zu + a word that is an infinitive and an adjective after sein — ist viel zu erfahren — decides nothing: a window)
+        if (degree === "zu" && zuAdjectiveAfterSein(sentence, tokens, index-1)) return undefined;
         const adjectives = f.adjectives.filter(c => norm(c.lemma) === norm(word));
         if (!adjectives.length || !participleOwnVerb(word,f.verbs).length) return undefined;
         const part = participlePart(f);
@@ -18186,6 +18238,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // or a possible finite reading in a clause without another finite verb.
       'participle-adjective'(f) {
         const {tokens,index,word} = f;
+        // (advisor 3.12, 4a: zu + a word that is an infinitive and an adjective after sein — ist viel zu erfahren — decides nothing: a window)
+        if (zuAdjectiveAfterSein(f.sentence, tokens, index-1)) return undefined;
         // every verb reading needs a known participle and a known auxiliary, from any source: our card —
         // perfect_form and auxiliary; an external verb — the facts of the async stage (externalParticipleLemmas, perfectAuxiliaries).
         // An external verb whose dictionary gives no auxiliary or both (haben and sein) is not decided here: the reading stays open.
