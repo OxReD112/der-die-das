@@ -1001,6 +1001,1506 @@
    "word": "drauf",
    "pos": "adv",
    "text": "(pot.) na to, na tym (gut drauf sein = być w dobrym humorze)"
+  },
+  {
+   "word": "käs",
+   "pos": "noun",
+   "skip": "диалектная/разговорная усечённая форма Käse (Käs), не самостоятельная словарная единица — обрабатывать как Käse"
+  },
+  {
+   "word": "zusammendrücken",
+   "pos": "verb",
+   "text": "ściskać, ścisnąć, zgniatać"
+  },
+  {
+   "word": "spießen",
+   "pos": "verb",
+   "text": "nadziewać, nabijać (na coś ostrego), przebijać; wbijać (coś ostrym końcem); (austr.) zacinać się, utykać"
+  },
+  {
+   "word": "herzenslust",
+   "pos": "noun",
+   "text": "(nach Herzenslust) do woli, ile dusza zapragnie"
+  },
+  {
+   "word": "wohlwollen",
+   "pos": "verb",
+   "skip": "в примере — глагол wollen + частица wohl («Was willst du wohl?»), а не wohlwollen; неверное слияние"
+  },
+  {
+   "word": "achthaben",
+   "pos": "verb",
+   "text": "(książk.) uważać, zważać (na coś), mieć się na baczności"
+  },
+  {
+   "word": "klipp",
+   "pos": "adj",
+   "skip": "в примере — звукоподражание (klipp, klapp), а не прилагательное; klipp существует только в обороте klipp und klar"
+  },
+  {
+   "word": "herzeigen",
+   "pos": "verb",
+   "text": "(pot.) pokazywać, pokazać"
+  },
+  {
+   "word": "festschrauben",
+   "pos": "verb",
+   "text": "przykręcać, przykręcić"
+  },
+  {
+   "word": "ha",
+   "pos": "intj",
+   "text": "ha! (okrzyk radosnego zaskoczenia); ha! (okrzyk triumfu)"
+  },
+  {
+   "word": "unhold",
+   "pos": "noun",
+   "text": "potwór, poczwara (w baśniach); (pejor.) zbrodniarz, potwór (o człowieku)"
+  },
+  {
+   "word": "herumtappen",
+   "pos": "verb",
+   "text": "(pot.) chodzić po omacku, błądzić po ciemku"
+  },
+  {
+   "word": "fortnehmen",
+   "pos": "verb",
+   "text": "zabierać, zabrać, odbierać (komuś)"
+  },
+  {
+   "word": "fensterhaken",
+   "pos": "noun",
+   "text": "haczyk okienny, zaczep okienny"
+  },
+  {
+   "word": "dukat",
+   "pos": "noun",
+   "text": "dukat"
+  },
+  {
+   "word": "kunstreich",
+   "pos": "adj",
+   "text": "kunsztowny, misterny; zręczny, biegły"
+  },
+  {
+   "word": "vorderer",
+   "pos": "adj",
+   "text": "przedni (der vorderste = pierwszy, na samym przodzie)"
+  },
+  {
+   "word": "pferdefuß",
+   "pos": "noun",
+   "text": "(przen.) haczyk, ukryta wada; kopyto (diabła); końska noga"
+  },
+  {
+   "word": "bärenhaut",
+   "pos": "noun",
+   "text": "skóra niedźwiedzia (auf der Bärenhaut liegen = (pot., pejor.) leniuchować)"
+  },
+  {
+   "word": "leidlich",
+   "pos": "adv",
+   "text": "znośnie, jako tako, nie najgorzej"
+  },
+  {
+   "word": "entzweibrechen",
+   "pos": "verb",
+   "text": "łamać na pół, przełamać; pękać na dwoje, przełamać się"
+  },
+  {
+   "word": "kinderstube",
+   "pos": "noun",
+   "text": "wychowanie (wyniesione z domu), dobre maniery (keine Kinderstube haben = nie mieć ogłady); (przestarz., reg.) pokój dziecinny"
+  },
+  {
+   "word": "verbeißen",
+   "pos": "verb",
+   "text": "powstrzymywać, tłumić (ból, śmiech); (sich verbeißen) wgryzać się, wczepić się zębami; (przen.) zawziąć się (na coś)"
+  },
+  {
+   "word": "niederblicken",
+   "pos": "verb",
+   "text": "(książk.) spoglądać w dół, patrzeć w dół; (książk.) patrzeć z góry (na kogoś)"
+  },
+  {
+   "word": "hindurchgehen",
+   "pos": "verb",
+   "skip": "в примере — «die ganze Nacht hindurch» (hindurch при существительном) + gehen, а не глагол hindurchgehen; неверное слияние"
+  },
+  {
+   "word": "hinauskönnen",
+   "pos": "verb",
+   "text": "(pot.) móc wyjść (na zewnątrz)"
+  },
+  {
+   "word": "weiteressen",
+   "pos": "verb",
+   "text": "jeść dalej"
+  },
+  {
+   "word": "herbeilocken",
+   "pos": "verb",
+   "text": "zwabiać, zwabić, przywabiać"
+  },
+  {
+   "word": "totmachen",
+   "pos": "verb",
+   "text": "(pot.) zabijać, zabić; (pot., sich totmachen) zamęczać się (dla kogoś, czegoś)"
+  },
+  {
+   "word": "einheizen",
+   "pos": "verb",
+   "text": "palić w piecu, napalić, ogrzewać; (pot.) dawać komuś popalić, natrzeć komuś uszu"
+  },
+  {
+   "word": "hineinkönnen",
+   "pos": "verb",
+   "text": "móc wejść (do środka)"
+  },
+  {
+   "word": "vollfüllen",
+   "pos": "verb",
+   "text": "napełniać, napełnić (całkowicie)"
+  },
+  {
+   "word": "ausschütteln",
+   "pos": "verb",
+   "text": "wytrzepywać, wytrzepać, otrzepywać"
+  },
+  {
+   "word": "dahinter",
+   "pos": "adv",
+   "text": "za tym, z tyłu (za czymś); (przen.) za tym (kryje się, stoi)"
+  },
+  {
+   "word": "denn",
+   "pos": "adv",
+   "skip": "нижненемецкий текст; denn здесь — часть диалектной фразы (Wenn he denn uut de School köhm)"
+  },
+  {
+   "word": "bratschen",
+   "pos": "verb",
+   "skip": "нижненемецкий текст, звукоподражание (bratsch!), а не глагол"
+  },
+  {
+   "word": "tran",
+   "pos": "noun",
+   "skip": "нижненемецкий текст: Tranen = Tränen (слёзы), а не Tran (тран)"
+  },
+  {
+   "word": "bischen",
+   "pos": "verb",
+   "skip": "швейцарский/алеманнский диалект: bisch = bist; не слово «bischen»"
+  },
+  {
+   "word": "vierfüßig",
+   "pos": "adj",
+   "text": "czworonożny"
+  },
+  {
+   "word": "arg",
+   "pos": "noun",
+   "text": "(książk., przestarz.) zło, fałsz, podstęp (kein Arg haben = nie podejrzewać niczego złego)"
+  },
+  {
+   "word": "herausschauen",
+   "pos": "verb",
+   "text": "(reg.) wyglądać (np. przez okno), wyzierać; (reg.) wystawać (spod czegoś); (reg.) przynosić (zysk), wychodzić (z czegoś)"
+  },
+  {
+   "word": "dabeibleiben",
+   "pos": "verb",
+   "text": "zostawać przy tym, zostać (przy kimś, przy czymś); trwać przy czymś (przy zdaniu, zajęciu)"
+  },
+  {
+   "word": "haupthaar",
+   "pos": "noun",
+   "text": "(książk.) włosy (na głowie), czupryna"
+  },
+  {
+   "word": "weiterreisen",
+   "pos": "verb",
+   "text": "jechać dalej, kontynuować podróż"
+  },
+  {
+   "word": "aufschauen",
+   "pos": "verb",
+   "text": "(reg.) podnosić wzrok, spojrzeć w górę; (książk.) patrzeć z podziwem (na kogoś)"
+  },
+  {
+   "word": "gemächlichkeit",
+   "pos": "noun",
+   "text": "niespieszność, powolność; spokój, wygoda"
+  },
+  {
+   "word": "kommissbrot",
+   "pos": "noun",
+   "text": "chleb żołnierski, komiśniak"
+  },
+  {
+   "word": "fortmüssen",
+   "pos": "verb",
+   "text": "(pot.) musieć odejść, musieć wyjść; (pot.) musieć zostać usuniętym (o rzeczy)"
+  },
+  {
+   "word": "irden",
+   "pos": "adj",
+   "text": "(przestarz.) gliniany, z wypalanej gliny"
+  },
+  {
+   "word": "einhandeln",
+   "pos": "verb",
+   "text": "wymieniać, nabywać (w drodze handlu, wymiany); (pot.) ściągać na siebie (kłopoty), złapać (chorobę)"
+  },
+  {
+   "word": "ausrupfen",
+   "pos": "verb",
+   "text": "wyrywać, wyrwać, wyskubywać (trawę, pióra)"
+  },
+  {
+   "word": "herabsteigen",
+   "pos": "verb",
+   "text": "schodzić, zejść, zstępować"
+  },
+  {
+   "word": "darinnen",
+   "pos": "adv",
+   "text": "(książk., przestarz.) w środku, wewnątrz, w tym"
+  },
+  {
+   "word": "festfrieren",
+   "pos": "verb",
+   "text": "przymarzać, przymarznąć; zamarzać (utrwalając kształt)"
+  },
+  {
+   "word": "menschenfleisch",
+   "pos": "noun",
+   "text": "ludzkie mięso, ludzkie ciało"
+  },
+  {
+   "word": "einschlummern",
+   "pos": "verb",
+   "text": "(książk.) zasypiać, zdrzemnąć się; (eufem.) zasnąć na zawsze, umrzeć; (pot.) zamierać, wygasać (o kontaktach)"
+  },
+  {
+   "word": "dummbart",
+   "pos": "noun",
+   "text": "(pot.) głupek, dureń"
+  },
+  {
+   "word": "beladen",
+   "pos": "adj",
+   "text": "obładowany, załadowany; (przen.) obarczony, przytłoczony (troskami)"
+  },
+  {
+   "word": "nachteule",
+   "pos": "noun",
+   "text": "(pot., żart.) nocny marek; sowa (nocny ptak)"
+  },
+  {
+   "word": "zusehends",
+   "pos": "adv",
+   "text": "w oczach, wyraźnie (szybko), z dnia na dzień"
+  },
+  {
+   "word": "Reiche",
+   "pos": "noun",
+   "text": "bogacz, bogaty człowiek"
+  },
+  {
+   "word": "hinauskommen",
+   "pos": "verb",
+   "text": "wychodzić, wyjść (na zewnątrz); (über etwas hinauskommen) wychodzić poza coś, przekraczać coś"
+  },
+  {
+   "word": "brautschau",
+   "pos": "noun",
+   "text": "(pot., żart.) szukanie żony, rozglądanie się za narzeczoną (auf Brautschau gehen)"
+  },
+  {
+   "word": "leibhaftig",
+   "pos": "adj",
+   "text": "we własnej osobie, wcielony, cielesny; (pot.) prawdziwy, istny"
+  },
+  {
+   "word": "hineinblicken",
+   "pos": "verb",
+   "text": "zaglądać, zajrzeć (do środka)"
+  },
+  {
+   "word": "fußschemel",
+   "pos": "noun",
+   "text": "podnóżek, stołeczek pod nogi"
+  },
+  {
+   "word": "bauerntochter",
+   "pos": "noun",
+   "text": "córka chłopa, córka rolnika"
+  },
+  {
+   "word": "stößer",
+   "pos": "noun",
+   "text": "tłuczek (do moździerza); krogulec; (austr.) kapelusz fiakra"
+  },
+  {
+   "word": "anbefehlen",
+   "pos": "verb",
+   "text": "(książk.) nakazywać, usilnie zalecać; (książk.) powierzać (czyjejś opiece)"
+  },
+  {
+   "word": "heimfahren",
+   "pos": "verb",
+   "text": "jechać do domu, wracać do domu; odwozić do domu"
+  },
+  {
+   "word": "armmachen",
+   "pos": "verb",
+   "skip": "в примере — свободное сочетание arm machen («ich mache dich arm»), отдельного глагола armmachen нет"
+  },
+  {
+   "word": "anglotzen",
+   "pos": "verb",
+   "text": "(pot.) gapić się na kogoś, wytrzeszczać oczy (na kogoś)"
+  },
+  {
+   "word": "herausheben",
+   "pos": "verb",
+   "text": "wyjmować, wyciągać (podnosząc); (przen.) wyróżniać, podkreślać"
+  },
+  {
+   "word": "feilhaben",
+   "pos": "verb",
+   "text": "(przestarz.) mieć na sprzedaż (Maulaffen feilhaben = (pot., pejor.) gapić się bezczynnie)"
+  },
+  {
+   "word": "zusammensuchen",
+   "pos": "verb",
+   "text": "zbierać, wyszukiwać (po kolei, z różnych miejsc)"
+  },
+  {
+   "word": "aufhelfen",
+   "pos": "verb",
+   "text": "pomagać wstać, pomóc wstać; poprawiać, podratować (coś)"
+  },
+  {
+   "word": "aufbehalten",
+   "pos": "verb",
+   "text": "(pot.) nie zdejmować (kapelusza, czapki); (pot.) mieć otwarte, nie zamykać (oczu, sklepu); (przestarz.) przechowywać"
+  },
+  {
+   "word": "leut",
+   "pos": "noun",
+   "skip": "разговорно-диалектная форма Leute (Leut), не отдельное слово — обрабатывать как Leute"
+  },
+  {
+   "word": "spinnerin",
+   "pos": "noun",
+   "text": "prządka; (pot., pejor.) dziwaczka"
+  },
+  {
+   "word": "beistellen",
+   "pos": "verb",
+   "text": "(reg.) dostawiać, postawić obok, postawić (na ogniu); (austr.) zapewniać, udostępniać"
+  },
+  {
+   "word": "werg",
+   "pos": "noun",
+   "text": "pakuły"
+  },
+  {
+   "word": "mitessen",
+   "pos": "verb",
+   "text": "jeść razem (z kimś), zjeść wspólnie; zjadać (coś) razem z czymś (np. skórkę)"
+  },
+  {
+   "word": "seinesgleichen",
+   "pos": "pron",
+   "text": "ktoś równy jemu, ktoś taki jak on, sobie podobni (wie seinesgleichen = jak równego sobie)"
+  },
+  {
+   "word": "herbeieilen",
+   "pos": "verb",
+   "text": "nadbiegać, przybiegać (pospiesznie), spieszyć (na miejsce)"
+  },
+  {
+   "word": "stillsitzen",
+   "pos": "verb",
+   "text": "siedzieć spokojnie, siedzieć bez ruchu"
+  },
+  {
+   "word": "spielerisch",
+   "pos": "adj",
+   "text": "zabawowy, swobodny, lekki (jakby od niechcenia); niepoważny, żartobliwy; (sport.) techniczny (dotyczący gry)"
+  },
+  {
+   "word": "wegfegen",
+   "pos": "verb",
+   "text": "(reg.) zmiatać, zmieść; zmiatać, porywać (o wichurze); (przen.) zmieść (reżim, przeciwnika)"
+  },
+  {
+   "word": "gmbh",
+   "pos": "noun",
+   "text": "spółka z ograniczoną odpowiedzialnością, sp. z o.o."
+  },
+  {
+   "word": "abschiedskuss",
+   "pos": "noun",
+   "text": "pocałunek na pożegnanie"
+  },
+  {
+   "word": "straßenkarte",
+   "pos": "noun",
+   "text": "mapa drogowa, mapa samochodowa"
+  },
+  {
+   "word": "zurückwenden",
+   "pos": "verb",
+   "text": "odwracać, odwrócić (do tyłu), obracać (głowę) do tyłu; (sich zurückwenden) odwracać się, obejrzeć się"
+  },
+  {
+   "word": "festsitzen",
+   "pos": "verb",
+   "text": "utknąć, tkwić (w korku, na mieliźnie, w pracy); (rzad.) siedzieć długo, nie odchodzić"
+  },
+  {
+   "word": "umhinkönnen",
+   "pos": "verb",
+   "text": "(nicht umhinkönnen) nie móc się powstrzymać (od czegoś), musieć (coś zrobić)"
+  },
+  {
+   "word": "helllicht",
+   "pos": "adj",
+   "text": "(am helllichten Tag) w biały dzień; (rzad.) jasny, widny"
+  },
+  {
+   "word": "donut",
+   "pos": "noun",
+   "text": "pączek amerykański, donut"
+  },
+  {
+   "word": "verzeihung",
+   "pos": "intj",
+   "text": "przepraszam!, przepraszam bardzo (prośba o wybaczenie); przebaczenie, wybaczenie"
+  },
+  {
+   "word": "tuscheln",
+   "pos": "noun",
+   "text": "szeptanie, szepty, szeptanina"
+  },
+  {
+   "word": "vorgarten",
+   "pos": "noun",
+   "text": "ogródek przed domem"
+  },
+  {
+   "word": "verengen",
+   "pos": "verb",
+   "text": "zwężać się, zwęzić się"
+  },
+  {
+   "word": "gedankenverloren",
+   "pos": "adj",
+   "text": "zamyślony, zatopiony w myślach"
+  },
+  {
+   "word": "innentasche",
+   "pos": "noun",
+   "text": "kieszeń wewnętrzna"
+  },
+  {
+   "word": "tigerkatze",
+   "pos": "noun",
+   "text": "kot pręgowany (domowy); (zool.) onceła"
+  },
+  {
+   "word": "zurückzucken",
+   "pos": "verb",
+   "text": "cofać się gwałtownie, wzdrygać się, odskoczyć"
+  },
+  {
+   "word": "rund",
+   "pos": "noun",
+   "text": "(książk.) okrągłość, okrągły kształt; (książk.) krąg, okrąg (np. areny, widowni)"
+  },
+  {
+   "word": "zurückstecken",
+   "pos": "verb",
+   "text": "wkładać z powrotem, chować z powrotem; (przen.) obniżać wymagania, ustępować"
+  },
+  {
+   "word": "lesebrille",
+   "pos": "noun",
+   "text": "okulary do czytania"
+  },
+  {
+   "word": "hinunterschauen",
+   "pos": "verb",
+   "text": "(reg.) spoglądać w dół, patrzeć w dół"
+  },
+  {
+   "word": "klebeband",
+   "pos": "noun",
+   "text": "taśma klejąca"
+  },
+  {
+   "word": "leichtfallen",
+   "pos": "verb",
+   "text": "przychodzić (komuś) łatwo"
+  },
+  {
+   "word": "hellauf",
+   "pos": "adv",
+   "text": "bardzo, ogromnie, wielce (hellauf begeistert = zachwycony)"
+  },
+  {
+   "word": "orangerot",
+   "pos": "adj",
+   "text": "pomarańczowoczerwony, czerwonopomarańczowy"
+  },
+  {
+   "word": "schulleiterin",
+   "pos": "noun",
+   "text": "dyrektorka szkoły"
+  },
+  {
+   "word": "küchentür",
+   "pos": "noun",
+   "text": "drzwi kuchenne, drzwi do kuchni"
+  },
+  {
+   "word": "schoko",
+   "pos": "noun",
+   "text": "(pot.) czekolada"
+  },
+  {
+   "word": "schuluniform",
+   "pos": "noun",
+   "text": "mundurek szkolny"
+  },
+  {
+   "word": "loslachen",
+   "pos": "verb",
+   "text": "wybuchać śmiechem, parsknąć śmiechem"
+  },
+  {
+   "word": "schultag",
+   "pos": "noun",
+   "text": "dzień szkolny, dzień nauki (w szkole)"
+  },
+  {
+   "word": "wellhornschnecke",
+   "pos": "noun",
+   "text": "trąbik (ślimak morski)"
+  },
+  {
+   "word": "entwinden",
+   "pos": "verb",
+   "text": "(książk.) wyrywać, wydzierać (z rąk); (książk., sich entwinden) wyswobadzać się, wyrywać się (z uścisku)"
+  },
+  {
+   "word": "japsen",
+   "pos": "verb",
+   "text": "(pot.) łapać powietrze, dyszeć, sapać; (pot.) wysapać (słowa)"
+  },
+  {
+   "word": "verdutzt",
+   "pos": "adj",
+   "text": "zdziwiony, zaskoczony, zbity z tropu"
+  },
+  {
+   "word": "Gleiche",
+   "pos": "noun",
+   "text": "to samo, ta sama rzecz (das Gleiche); ten sam, taki sam (der/die Gleiche)"
+  },
+  {
+   "word": "verlorengehen",
+   "pos": "verb",
+   "text": "gubić się, zgubić się, ginąć; przepadać, zanikać (o umiejętności, czasie)"
+  },
+  {
+   "word": "dalassen",
+   "pos": "verb",
+   "text": "(pot.) zostawiać, zostawić (na miejscu)"
+  },
+  {
+   "word": "aschfahl",
+   "pos": "adj",
+   "text": "popielaty, blady jak popiół, ziemisty (o twarzy)"
+  },
+  {
+   "word": "entgegenhalten",
+   "pos": "verb",
+   "text": "wyciągać (coś) w stronę kogoś, podawać; przeciwstawiać, wysuwać (jako kontrargument)"
+  },
+  {
+   "word": "tschuldigung",
+   "pos": "intj",
+   "text": "(pot.) przepraszam"
+  },
+  {
+   "word": "zaubertrick",
+   "pos": "noun",
+   "text": "sztuczka magiczna, sztuczka iluzjonisty"
+  },
+  {
+   "word": "aufrappeln",
+   "pos": "verb",
+   "text": "(pot.) zbierać się, pozbierać się (z ziemi); (pot.) dochodzić do siebie (po chorobie)"
+  },
+  {
+   "word": "steintreppe",
+   "pos": "noun",
+   "text": "kamienne schody"
+  },
+  {
+   "word": "zauberbuch",
+   "pos": "noun",
+   "text": "księga czarów, księga magiczna"
+  },
+  {
+   "word": "mucksmäuschenstill",
+   "pos": "adj",
+   "text": "(pot., ekspr.) cichutki, cichy jak mysz (es war mucksmäuschenstill = było cicho jak makiem zasiał)"
+  },
+  {
+   "word": "unterrichtsstoff",
+   "pos": "noun",
+   "text": "materiał nauczania, materiał lekcyjny"
+  },
+  {
+   "word": "torbogen",
+   "pos": "noun",
+   "text": "łuk bramy, sklepiona brama"
+  },
+  {
+   "word": "einbläuen",
+   "pos": "verb",
+   "text": "(pot.) wbijać do głowy, wpajać (komuś coś)"
+  },
+  {
+   "word": "herausdringen",
+   "pos": "verb",
+   "text": "wydobywać się, przedostawać się (na zewnątrz)"
+  },
+  {
+   "word": "stapelweise",
+   "pos": "adv",
+   "text": "stosami, całymi stosami"
+  },
+  {
+   "word": "lieber",
+   "pos": "noun",
+   "text": "(mein Lieber) mój drogi, mój kochany"
+  },
+  {
+   "word": "herrje",
+   "pos": "intj",
+   "text": "(przestarz., żart.) o rety!, ojej!"
+  },
+  {
+   "word": "reißzahn",
+   "pos": "noun",
+   "text": "łamacz (ząb drapieżnika)"
+  },
+  {
+   "word": "abblätternd",
+   "pos": "adj",
+   "text": "łuszczący się, odpryskujący, odpadający płatami"
+  },
+  {
+   "word": "wegreißen",
+   "pos": "verb",
+   "text": "wyrywać, wyrwać (z rąk), zrywać; porywać, porwać (o wodzie, wichurze)"
+  },
+  {
+   "word": "geschnatter",
+   "pos": "noun",
+   "text": "(pot.) gęganie, kwakanie; (pot., pejor.) paplanina, trajkotanie"
+  },
+  {
+   "word": "wogend",
+   "pos": "adj",
+   "text": "(książk.) falujący, kołyszący się"
+  },
+  {
+   "word": "tschau",
+   "pos": "intj",
+   "text": "(pot.) cześć! (na pożegnanie lub powitanie)"
+  },
+  {
+   "word": "gebieterisch",
+   "pos": "adj",
+   "text": "(książk.) rozkazujący, władczy, apodyktyczny"
+  },
+  {
+   "word": "kichern",
+   "pos": "noun",
+   "text": "chichot, chichotanie"
+  },
+  {
+   "word": "abendluft",
+   "pos": "noun",
+   "text": "wieczorne powietrze"
+  },
+  {
+   "word": "parkinson",
+   "pos": "noun",
+   "skip": "в примере — фамилия ученицы (Parkinson), имя собственное"
+  },
+  {
+   "word": "wichtigtuerisch",
+   "pos": "adj",
+   "text": "(pot., pejor.) ważniacki, pozerski, nadęty"
+  },
+  {
+   "word": "bratkartoffeln",
+   "pos": "noun",
+   "text": "smażone ziemniaki, ziemniaki z patelni"
+  },
+  {
+   "word": "stirnrunzeln",
+   "pos": "noun",
+   "text": "marszczenie czoła, zmarszczenie brwi"
+  },
+  {
+   "word": "Schöne",
+   "pos": "noun",
+   "text": "piękno, coś pięknego; piękność (o kobiecie)"
+  },
+  {
+   "word": "anschleichen",
+   "pos": "verb",
+   "text": "skradać się, podkradać się (do kogoś)"
+  },
+  {
+   "word": "herumfuchteln",
+   "pos": "verb",
+   "text": "(pot.) wymachiwać (czymś), machać na wszystkie strony"
+  },
+  {
+   "word": "wegwischen",
+   "pos": "verb",
+   "text": "ścierać, zetrzeć, wycierać"
+  },
+  {
+   "word": "herunterrutschen",
+   "pos": "verb",
+   "text": "zsuwać się, zsunąć się, ześlizgiwać się"
+  },
+  {
+   "word": "zurückfahren",
+   "pos": "verb",
+   "text": "jechać z powrotem, wracać; odwozić (z powrotem); cofać się gwałtownie, wzdrygnąć się (ze strachu)"
+  },
+  {
+   "word": "himmelwärts",
+   "pos": "adv",
+   "text": "(książk.) ku niebu, w niebo"
+  },
+  {
+   "word": "todesgefahr",
+   "pos": "noun",
+   "text": "śmiertelne niebezpieczeństwo"
+  },
+  {
+   "word": "klumpig",
+   "pos": "adj",
+   "text": "grudkowaty, zbrylony, w grudkach"
+  },
+  {
+   "word": "toilettensitz",
+   "pos": "noun",
+   "text": "deska sedesowa, deska klozetowa"
+  },
+  {
+   "word": "heilfroh",
+   "pos": "adj",
+   "text": "(pot.) bardzo rad, szczęśliwy (że coś się udało, że czegoś uniknął)"
+  },
+  {
+   "word": "schuldbewusst",
+   "pos": "adj",
+   "text": "poczuwający się do winy, skruszony"
+  },
+  {
+   "word": "davonmachen",
+   "pos": "verb",
+   "text": "(pot.) ulatniać się, zmywać się, wymykać się; (pot., eufem.) umrzeć"
+  },
+  {
+   "word": "hüpfer",
+   "pos": "noun",
+   "text": "podskok, skok; konik polny"
+  },
+  {
+   "word": "blocken",
+   "pos": "verb",
+   "text": "(sport.) blokować (rywala, cios, piłkę); blokować, wstrzymywać; (pot.) rezerwować (termin, pokój)"
+  },
+  {
+   "word": "freiwurf",
+   "pos": "noun",
+   "text": "(sport.) rzut wolny"
+  },
+  {
+   "word": "reinmachen",
+   "pos": "verb",
+   "text": "sprzątać; (pot.) wkładać, wrzucać (do środka); (sport., środ.) strzelać (gola)"
+  },
+  {
+   "word": "kopfüber",
+   "pos": "adv",
+   "text": "głową naprzód, głową w dół; (przen.) bez namysłu, na łeb na szyję"
+  },
+  {
+   "word": "wegstecken",
+   "pos": "verb",
+   "text": "(pot.) chować, schować; (pot.) przełknąć, znieść (porażkę, cios)"
+  },
+  {
+   "word": "schlafengehen",
+   "pos": "noun",
+   "text": "pójście spać (vor dem Schlafengehen = przed snem)"
+  },
+  {
+   "word": "nachhängen",
+   "pos": "verb",
+   "text": "oddawać się (myślom, wspomnieniom), rozpamiętywać; ciągnąć się (za kimś) (o opinii, złej sławie)"
+  },
+  {
+   "word": "herumdrehen",
+   "pos": "verb",
+   "text": "obracać się, odwracać się, przewracać się (na drugi bok)"
+  },
+  {
+   "word": "aufheulen",
+   "pos": "verb",
+   "text": "zawyć, ryknąć (o człowieku, syrenie, silniku)"
+  },
+  {
+   "word": "holztür",
+   "pos": "noun",
+   "text": "drewniane drzwi"
+  },
+  {
+   "word": "herumquasseln",
+   "pos": "verb",
+   "text": "(pot.) paplać, gadać (bez sensu)"
+  },
+  {
+   "word": "knochig",
+   "pos": "adj",
+   "text": "kościsty"
+  },
+  {
+   "word": "näherrücken",
+   "pos": "verb",
+   "text": "zbliżać się, przybliżać się (o terminie); przysuwać się bliżej"
+  },
+  {
+   "word": "hinterbein",
+   "pos": "noun",
+   "text": "tylna noga, tylna łapa"
+  },
+  {
+   "word": "wachhalten",
+   "pos": "verb",
+   "text": "podtrzymywać, utrzymywać żywym (pamięć, zainteresowanie); nie dawać (komuś) zasnąć"
+  },
+  {
+   "word": "sonnendurchflutet",
+   "pos": "adj",
+   "text": "(książk.) skąpany w słońcu, zalany słońcem"
+  },
+  {
+   "word": "erschaudern",
+   "pos": "verb",
+   "text": "(książk.) zadrżeć, wzdrygnąć się (z przerażenia, z grozy)"
+  },
+  {
+   "word": "vorspringen",
+   "pos": "verb",
+   "text": "skakać do przodu, wyskoczyć (naprzód); wystawać, sterczeć (o skale, nosie)"
+  },
+  {
+   "word": "aufschießen",
+   "pos": "verb",
+   "text": "wystrzeliwać w górę, buchać (o płomieniach, wodzie); szybko rosnąć, wyrastać; (książk.) rodzić się nagle (o uczuciu)"
+  },
+  {
+   "word": "drittens",
+   "pos": "adv",
+   "text": "po trzecie"
+  },
+  {
+   "word": "zusammenreimen",
+   "pos": "verb",
+   "text": "(pot.) domyślać się, wykombinować sobie, poskładać sobie (w całość); (pot.) zgadzać się, trzymać się kupy (wie reimt sich das zusammen? = jak to pogodzić?)"
+  },
+  {
+   "word": "losschießen",
+   "pos": "verb",
+   "text": "(pot.) zaczynać strzelać; (pot.) rzucić się, ruszyć pędem (na kogoś); (pot.) zaczynać mówić (schieß los! = mów!, wal!)"
+  },
+  {
+   "word": "einkriegen",
+   "pos": "verb",
+   "text": "(pot.) uspokajać się, opanować się (krieg dich ein! = uspokój się!)"
+  },
+  {
+   "word": "happy",
+   "pos": "adj",
+   "skip": "в примере — английская строка песни (Happy Birthday), не немецкое слово"
+  },
+  {
+   "word": "zuckerbrot",
+   "pos": "noun",
+   "text": "(przestarz.) słodkie ciastko; (pot.) kromka chleba z masłem i cukrem (mit Zuckerbrot und Peitsche = metodą kija i marchewki)"
+  },
+  {
+   "word": "dreieinigkeit",
+   "pos": "noun",
+   "text": "Trójca Święta, trójjedyność (Boga)"
+  },
+  {
+   "word": "holdselig",
+   "pos": "adj",
+   "text": "(książk., przestarz.) uroczy, pełen wdzięku, anielsko piękny"
+  },
+  {
+   "word": "weltkugel",
+   "pos": "noun",
+   "text": "kula ziemska; globus"
+  },
+  {
+   "word": "ruchbar",
+   "pos": "adj",
+   "text": "(książk.) (ruchbar werden) wyjść na jaw, rozejść się (o wiadomości)"
+  },
+  {
+   "word": "fingerlein",
+   "pos": "noun",
+   "text": "paluszek"
+  },
+  {
+   "word": "bezeigen",
+   "pos": "verb",
+   "text": "(książk., przestarz.) okazywać, wyrażać (radość, wdzięczność); oddawać (cześć)"
+  },
+  {
+   "word": "fußspitze",
+   "pos": "noun",
+   "text": "czubek stopy, palce u nóg (auf den Fußspitzen = na palcach)"
+  },
+  {
+   "word": "niederschießen",
+   "pos": "verb",
+   "text": "zastrzelić, powalić strzałem; spadać, zlatywać gwałtownie (w dół)"
+  },
+  {
+   "word": "mitleiden",
+   "pos": "verb",
+   "skip": "в примере — существительное Mitleiden («fühlte der König Mitleiden»), а не глагол mitleiden"
+  },
+  {
+   "word": "kindelein",
+   "pos": "noun",
+   "text": "(przestarz.) dzieciątko, dziecinka"
+  },
+  {
+   "word": "bißlein",
+   "pos": "noun",
+   "text": "kąsek, kęsek"
+  },
+  {
+   "word": "getrauen",
+   "pos": "verb",
+   "text": "(sich getrauen) odważyć się, ośmielić się"
+  },
+  {
+   "word": "bitterböse",
+   "pos": "adj",
+   "text": "(ekspr.) wściekły, rozzłoszczony; (ekspr.) bardzo zły, niegodziwy"
+  },
+  {
+   "word": "betrüben",
+   "pos": "verb",
+   "text": "(książk., przestarz.) smucić się, martwić się"
+  },
+  {
+   "word": "federlesen",
+   "pos": "noun",
+   "text": "(nicht viel Federlesen(s) machen) nie robić ceregieli, nie certolić się (ohne langes Federlesen = bez ceregieli)"
+  },
+  {
+   "word": "herzen",
+   "pos": "verb",
+   "text": "(książk.) tulić, przytulać, pieścić"
+  },
+  {
+   "word": "hineinbringen",
+   "pos": "verb",
+   "text": "wnosić, wnieść (do środka); (pot.) zmieścić, wepchnąć (do środka); wprowadzać (porządek, ład)"
+  },
+  {
+   "word": "ausgeschlafen",
+   "pos": "verb",
+   "text": "wysypiać się, wyspać się"
+  },
+  {
+   "word": "rappeln",
+   "pos": "verb",
+   "text": "(pot.) grzechotać, stukać, klekotać; (pot.) potrząsać, szarpać (czymś)"
+  },
+  {
+   "word": "disse",
+   "pos": "noun",
+   "skip": "нижненемецкий: disse = diese"
+  },
+  {
+   "word": "hellig",
+   "pos": "adj",
+   "skip": "нижненемецкий текст (hellig upgaen), не стандартное слово"
+  },
+  {
+   "word": "lucht",
+   "pos": "noun",
+   "skip": "нижненемецкий: Lucht = Luft"
+  },
+  {
+   "word": "sumsen",
+   "pos": "verb",
+   "skip": "нижненемецкий: sumsen = summen"
+  },
+  {
+   "word": "stund",
+   "pos": "verb",
+   "skip": "архаичная/нижненемецкая форма прошедшего времени stehen (stund = stand), не самостоятельное слово"
+  },
+  {
+   "word": "ansichtig",
+   "pos": "adj",
+   "text": "(książk.) (jemandes/einer Sache ansichtig werden) ujrzeć kogoś, zobaczyć coś"
+  },
+  {
+   "word": "treck",
+   "pos": "noun",
+   "skip": "нижненемецкий: treck di an = zieh dich an (глагол), а не существительное Treck"
+  },
+  {
+   "word": "koppe",
+   "pos": "noun",
+   "skip": "нижненемецкий: Koppe = Kopf"
+  },
+  {
+   "word": "höhlen",
+   "pos": "verb",
+   "skip": "нижненемецкий: höhl = hielt, не глагол höhlen"
+  },
+  {
+   "word": "fretten",
+   "pos": "verb",
+   "skip": "нижненемецкий: frett = freit (свататься), не стандартное fretten"
+  },
+  {
+   "word": "rotkopf",
+   "pos": "noun",
+   "text": "(pot.) rudzielec; ruda głowa"
+  },
+  {
+   "word": "schwefelhölzchen",
+   "pos": "noun",
+   "text": "(przestarz.) zapałka"
+  },
+  {
+   "word": "bremer",
+   "pos": "noun",
+   "skip": "в примере — несклоняемое прилагательное (Bremer Musikanten), а не существительное der Bremer"
+  },
+  {
+   "word": "unbarmherzig",
+   "pos": "adv",
+   "text": "bezlitośnie, okrutnie, bez litości"
+  },
+  {
+   "word": "oberhand",
+   "pos": "noun",
+   "text": "przewaga (die Oberhand gewinnen = wziąć górę, zdobyć przewagę)"
+  },
+  {
+   "word": "kriegsdienst",
+   "pos": "noun",
+   "text": "służba wojenna, służba w wojsku podczas wojny; służba wojskowa (zasadnicza)"
+  },
+  {
+   "word": "anerbieten",
+   "pos": "noun",
+   "text": "(książk.) propozycja, oferta"
+  },
+  {
+   "word": "nahen",
+   "pos": "verb",
+   "text": "(książk., przestarz.) zbliżać się, podchodzić (do kogoś)"
+  },
+  {
+   "word": "ehesteuer",
+   "pos": "noun",
+   "text": "(przestarz.) posag, wiano"
+  },
+  {
+   "word": "beimessen",
+   "pos": "verb",
+   "text": "przypisywać, przywiązywać (znaczenie, wagę) (Glauben beimessen = dawać wiarę)"
+  },
+  {
+   "word": "verheißen",
+   "pos": "adj",
+   "text": "(książk.) obiecany, przyrzeczony (das verheißene Land = ziemia obiecana)"
+  },
+  {
+   "word": "behend",
+   "pos": "adj",
+   "text": "zręczny, zwinny; szybki, żwawy"
+  },
+  {
+   "word": "niederstürzen",
+   "pos": "verb",
+   "text": "(książk.) runąć, upaść (na ziemię); (książk.) spadać (z góry)"
+  },
+  {
+   "word": "herauswerfen",
+   "pos": "verb",
+   "text": "wyrzucać, wyrzucić (na zewnątrz); (pot.) wyrzucać (kogoś z pracy, z domu)"
+  },
+  {
+   "word": "schildwache",
+   "pos": "noun",
+   "text": "(przestarz.) wartownik, warta"
+  },
+  {
+   "word": "schnallen",
+   "pos": "verb",
+   "text": "zapinać, przypinać (na sprzączkę), zaciągać (pasek); (pot.) kapować, załapać"
+  },
+  {
+   "word": "hausknecht",
+   "pos": "noun",
+   "text": "(przestarz.) parobek, posługacz (w gospodzie, hotelu)"
+  },
+  {
+   "word": "vorstrecken",
+   "pos": "verb",
+   "text": "wysuwać, wyciągać (do przodu); pożyczać, wykładać (pieniądze)"
+  },
+  {
+   "word": "wegdrängen",
+   "pos": "verb",
+   "text": "odpychać, odsuwać (kogoś z miejsca); wyrywać się, chcieć odejść"
+  },
+  {
+   "word": "schüppel",
+   "pos": "noun",
+   "skip": "диалектное слово (schüppeln = кегли/толкать), к тому же в примере глагол, а не существительное Schüppel"
+  },
+  {
+   "word": "totenlade",
+   "pos": "noun",
+   "text": "(przestarz., reg.) trumna; (med.) trumienka (kostna)"
+  },
+  {
+   "word": "kammermädchen",
+   "pos": "noun",
+   "text": "(przestarz.) pokojówka (u wysoko urodzonej damy)"
+  },
+  {
+   "word": "hinterhaus",
+   "pos": "noun",
+   "text": "oficyna (tylna), tylny budynek"
+  },
+  {
+   "word": "kümmerlich",
+   "pos": "adj",
+   "text": "cherlawy, wątły, mizerny; nędzny, ubogi, lichy; (pejor.) żałosny, marny"
+  },
+  {
+   "word": "buschwerk",
+   "pos": "noun",
+   "text": "zarośla, krzaki, krzewy"
+  },
+  {
+   "word": "laube",
+   "pos": "noun",
+   "skip": "в примере — Dativ от das Laub (mit dem schönsten Laube), а не die Laube (altana)"
+  },
+  {
+   "word": "pflichtvergessen",
+   "pos": "adj",
+   "text": "(pejor.) zaniedbujący obowiązki, niesumienny"
+  },
+  {
+   "word": "schwerlich",
+   "pos": "adv",
+   "text": "raczej nie, chyba nie, trudno (żeby)"
+  },
+  {
+   "word": "rumpelkammer",
+   "pos": "noun",
+   "text": "(pot.) rupieciarnia, graciarnia"
+  },
+  {
+   "word": "ungegessen",
+   "pos": "adj",
+   "text": "niezjedzony; (pot., żart.) nic nie zjadłszy, o pustym żołądku"
+  },
+  {
+   "word": "astloch",
+   "pos": "noun",
+   "text": "dziura po sęku"
+  },
+  {
+   "word": "münzmeister",
+   "pos": "noun",
+   "text": "mincerz, zarządca mennicy"
+  },
+  {
+   "word": "zusammenschlagen",
+   "pos": "verb",
+   "text": "(pot.) pobić, zbić; uderzać o siebie, stukać (obcasami) (die Hände über dem Kopf zusammenschlagen = załamywać ręce); (pot.) rozbić, zdemolować"
+  },
+  {
+   "word": "kriegsmann",
+   "pos": "noun",
+   "text": "(przestarz.) wojownik, żołnierz"
+  },
+  {
+   "word": "höllenfeuer",
+   "pos": "noun",
+   "text": "ogień piekielny"
+  },
+  {
+   "word": "herabblicken",
+   "pos": "verb",
+   "text": "(książk.) spoglądać w dół; (książk.) patrzeć z góry (na kogoś)"
+  },
+  {
+   "word": "heraufschicken",
+   "pos": "verb",
+   "text": "przysyłać na górę, wysyłać w górę"
+  },
+  {
+   "word": "herabfliegen",
+   "pos": "verb",
+   "text": "zlatywać, sfruwać (w dół)"
+  },
+  {
+   "word": "bübchen",
+   "pos": "noun",
+   "text": "chłopczyk, chłopaczek"
+  },
+  {
+   "word": "auflesen",
+   "pos": "verb",
+   "text": "zbierać, podnosić (z ziemi); (pot.) przygarniać, zabierać (kogoś z ulicy); (pot.) złapać (chorobę, pchły)"
+  },
+  {
+   "word": "ade",
+   "pos": "noun",
+   "text": "(przestarz., reg.) pożegnanie (Ade sagen = pożegnać się)"
+  },
+  {
+   "word": "morgensonne",
+   "pos": "noun",
+   "text": "poranne słońce"
+  },
+  {
+   "word": "geplärre",
+   "pos": "noun",
+   "text": "(pot., pejor.) beczenie, wrzask, wycie"
+  },
+  {
+   "word": "elendiglich",
+   "pos": "adj",
+   "text": "(książk.) nędzny, żałosny (elendiglich zugrunde gehen = marnie zginąć)"
+  },
+  {
+   "word": "pelzkappe",
+   "pos": "noun",
+   "text": "czapka futrzana"
+  },
+  {
+   "word": "deep",
+   "pos": "adj",
+   "skip": "нижненемецкий: deep = tief"
+  },
+  {
+   "word": "mischen",
+   "pos": "noun",
+   "skip": "нижненемецкий: Mischen = Messing, не субстантивированный глагол mischen"
+  },
+  {
+   "word": "allerbest",
+   "pos": "adj",
+   "text": "najlepszy ze wszystkich"
+  },
+  {
+   "word": "stracks",
+   "pos": "adv",
+   "text": "prosto, wprost (najkrótszą drogą); natychmiast, od razu"
+  },
+  {
+   "word": "elen",
+   "pos": "noun",
+   "skip": "нижненемецкий: Elen = Ellen (локти, мера длины)"
+  },
+  {
+   "word": "minen",
+   "pos": "verb",
+   "skip": "нижненемецкий: min = mein"
+  },
+  {
+   "word": "buten",
+   "pos": "noun",
+   "skip": "нижненемецкий: buten = draußen (наречие)"
+  },
+  {
+   "word": "sitt",
+   "pos": "adj",
+   "skip": "нижненемецкий: sitt = sitzt"
+  },
+  {
+   "word": "verrostet",
+   "pos": "adj",
+   "text": "zardzewiały"
+  },
+  {
+   "word": "scheckig",
+   "pos": "adj",
+   "text": "łaciaty, srokaty, pstrokaty"
+  },
+  {
+   "word": "framen",
+   "pos": "verb",
+   "skip": "нижненемецкий: frame = fromme"
+  },
+  {
+   "word": "gif",
+   "pos": "noun",
+   "skip": "нижненемецкий: gif = gib"
+  },
+  {
+   "word": "haarklein",
+   "pos": "adj",
+   "text": "ze wszystkimi szczegółami, drobiazgowo"
+  },
+  {
+   "word": "ausdenken",
+   "pos": "verb",
+   "text": "wymyślać, wymyślić; wyobrażać sobie (nicht auszudenken = nie do pomyślenia)"
+  },
+  {
+   "word": "riegeln",
+   "pos": "verb",
+   "skip": "в примере — aufriegeln («riegelte die Türe auf» = отпер засов), а riegeln значит обратное (запирать)"
+  },
+  {
+   "word": "aussinnen",
+   "pos": "verb",
+   "text": "(książk.) wymyślać, obmyślać, wykoncypować"
+  },
+  {
+   "word": "hexenkunst",
+   "pos": "noun",
+   "text": "czary, sztuka czarnoksięska, czarodziejstwo"
+  },
+  {
+   "word": "freudigkeit",
+   "pos": "noun",
+   "text": "(rzad.) radość, radosność, pogoda ducha"
+  },
+  {
+   "word": "buntfarbig",
+   "pos": "adj",
+   "text": "kolorowy, wielobarwny, różnobarwny"
+  },
+  {
+   "word": "vorgefühl",
+   "pos": "noun",
+   "text": "przeczucie"
+  },
+  {
+   "word": "paarmal",
+   "pos": "adv",
+   "text": "parę razy, kilka razy (ein paarmal)"
+  },
+  {
+   "word": "unsrige",
+   "pos": "pron",
+   "text": "(książk., przestarz.) nasz (das Unsrige = to, co nasze, nasza własność, die Unsrigen = nasi bliscy)"
+  },
+  {
+   "word": "als",
+   "pos": "noun",
+   "skip": "в примере — союз als в начале предложения, а не существительное"
+  },
+  {
+   "word": "schwachköpfig",
+   "pos": "adj",
+   "text": "(pejor.) głupi, przygłupi, ograniczony"
+  },
+  {
+   "word": "röten",
+   "pos": "verb",
+   "text": "czerwienić się, zaczerwienić się, rumienić się"
+  },
+  {
+   "word": "unübersehbar",
+   "pos": "adj",
+   "text": "nie do przeoczenia, oczywisty, rzucający się w oczy; ogromny, niezmierzony, niezliczony"
+  },
+  {
+   "word": "laibchen",
+   "pos": "noun",
+   "text": "bochenek (mały); (austr.) okrągła bułka"
+  },
+  {
+   "word": "kocherei",
+   "pos": "noun",
+   "text": "(pot., pejor.) gotowanie, pichcenie (ciągłe)"
+  },
+  {
+   "word": "todkrank",
+   "pos": "adj",
+   "text": "śmiertelnie chory, nieuleczalnie chory"
+  },
+  {
+   "word": "reihen",
+   "pos": "verb",
+   "text": "(książk.) nawlekać (perły), układać w szereg, szeregować; fastrygować"
+  },
+  {
+   "word": "listigkeit",
+   "pos": "noun",
+   "text": "chytrość, przebiegłość, podstęp"
+  },
+  {
+   "word": "halbe",
+   "pos": "noun",
+   "text": "(pot., reg.) pół litra (piwa, wina), półlitrowy kufel"
+  },
+  {
+   "word": "stuhlbein",
+   "pos": "noun",
+   "text": "noga krzesła"
+  },
+  {
+   "word": "koog",
+   "pos": "noun",
+   "skip": "нижненемецкий: Köge = Kühe (коровы), не der Koog (польдер)"
+  },
+  {
+   "word": "manierlich",
+   "pos": "adj",
+   "text": "(przestarz.) grzeczny, dobrze wychowany, przyzwoity; (pot.) całkiem niezły, znośny"
   }
  ]
 }
