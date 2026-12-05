@@ -102,6 +102,10 @@
     if (!valid(code)) return null;
     const word = String(lemma || "").normalize("NFC").trim(), pos = posOf(partOfSpeech);
     if (!word || !pos) return null;
+    // (05.12.2026, Alena) our own word comes first: it fills a word the dictionary does not know and replaces a dictionary text
+    // the language chat found wrong (umherstreifen «hop oturup kalkmak»)
+    const own = await ownWord(word, pos, code);
+    if (own) return own;
     // As the Russian dictionary: only nouns may use an initial capital alias; the part of speech must match.
     const spellings = [...new Set(pos === "noun" ? [word.charAt(0).toUpperCase() + word.slice(1), word] : [word, word.toLowerCase()])];
     for (const spelling of spellings) {
@@ -164,11 +168,11 @@
           ...(labelled ? {labels, shown:[...new Set(shown)]} : {})};
       }
     }
-    return ownWord(word, pos, code);
+    return null;
   }
   // Our own words of the pack (05.12.2026, Alena: our own file next to the external dictionary, not a change of it): lang/<code>/own-words/
   // words.json {format_version: 1, words: [{word, pos, text} | {word, pos, skip}]} — our translations of words the pack's dictionary
-  // does not know, asked only when it has no record of the word. Display only, as the dictionary: the card is the English one's
+  // does not know or translates wrongly; asked before the dictionary (lookup). Display only, as the dictionary: the card is the English one's
   // (the resolver never reads this file). No source link (not a dictionary article). Read once per pack version; a file that
   // is missing or broken — no own words (English with the mark, as before), asked again a minute later.
   const ownWordFiles = new Map(), ownWordFailedAt = new Map();
