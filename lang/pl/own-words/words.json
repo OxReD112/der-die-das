@@ -2501,6 +2501,311 @@
    "word": "manierlich",
    "pos": "adj",
    "text": "(przestarz.) grzeczny, dobrze wychowany, przyzwoity; (pot.) całkiem niezły, znośny"
+  },
+  {
+   "word": "se",
+   "pos": "pron",
+   "text": "(reg.) ona, oni, one, ją, ich, je"
+  },
+  {
+   "word": "schneider",
+   "pos": "noun",
+   "text": "krawiec"
+  },
+  {
+   "word": "do",
+   "pos": "noun",
+   "text": "(muz.) do (sylaba solmizacji, dźwięk c); (reg.) wtedy, wówczas (= da)"
+  },
+  {
+   "word": "hinausgehen",
+   "pos": "verb",
+   "text": "wychodzić, wyjść (na zewnątrz); wychodzić (na coś — o oknie, pokoju); wykraczać (poza coś)"
+  },
+  {
+   "word": "aufspringen",
+   "pos": "verb",
+   "text": "zrywać się, zerwać się (z miejsca), podskakiwać; wskakiwać, wskoczyć (do pojazdu); otwierać się gwałtownie, pękać (o drzwiach, wargach)"
+  },
+  {
+   "word": "fuchs",
+   "pos": "noun",
+   "text": "lis; futro z lisa, lisy; (pot.) spryciarz, cwaniak"
+  },
+  {
+   "word": "em",
+   "pos": "pron",
+   "text": "(reg.) jemu, mu; jego, go"
+  },
+  {
+   "word": "wiederkommen",
+   "pos": "verb",
+   "text": "wracać, wrócić; przychodzić, przyjść ponownie; powtarzać się, powrócić"
+  },
+  {
+   "word": "kessel",
+   "pos": "noun",
+   "text": "kocioł, kociołek; czajnik; kotlina"
+  },
+  {
+   "word": "brunnen",
+   "pos": "noun",
+   "text": "studnia; fontanna; źródło (wody leczniczej)"
+  },
+  {
+   "word": "butt",
+   "pos": "noun",
+   "text": "flądra, płastuga (ryba płaska)"
+  },
+  {
+   "word": "hingehen",
+   "pos": "verb",
+   "text": "iść, pójść (tam, do kogoś); mijać, upływać (o czasie); (książk.) umrzeć, odejść"
+  },
+  {
+   "word": "einhorn",
+   "pos": "noun",
+   "text": "jednorożec"
+  },
+  {
+   "word": "frosch",
+   "pos": "noun",
+   "text": "żaba; skacząca petarda; (muz.) żabka (smyczka)"
+  },
+  {
+   "word": "umdrehen",
+   "pos": "verb",
+   "text": "obracać, obrócić, odwracać, odwrócić; odwracać się, odwrócić się (sich umdrehen); zawracać, zawrócić"
+  },
+  {
+   "word": "aufgehen",
+   "pos": "verb",
+   "text": "wschodzić, wzejść (o słońcu); otwierać się, otworzyć się, rozpinać się; rosnąć (o cieście), kiełkować"
+  },
+  {
+   "word": "braut",
+   "pos": "noun",
+   "text": "panna młoda; narzeczona; (środ.) dziewczyna, laska"
+  },
+  {
+   "word": "klatschen",
+   "pos": "verb",
+   "text": "klaskać, klasnąć; plaskać, chlapać (o uderzeniu, falach); (pot., pejor.) plotkować"
+  },
+  {
+   "word": "not",
+   "pos": "noun",
+   "text": "bieda, nędza; trudne położenie, potrzeba; kłopot, troska"
+  },
+  {
+   "word": "korb",
+   "pos": "noun",
+   "text": "kosz, koszyk; (sport.) kosz; odmowa (einen Korb geben = dać kosza)"
+  },
+  {
+   "word": "herausnehmen",
+   "pos": "verb",
+   "text": "wyjmować, wyjąć; usuwać, usunąć (narząd); (pot.) pozwalać sobie (sich etwas herausnehmen)"
+  },
+  {
+   "word": "nimbus",
+   "pos": "noun",
+   "text": "(książk.) prestiż, sława, nimb; aureola"
+  },
+  {
+   "word": "magd",
+   "pos": "noun",
+   "text": "służąca, dziewka (w gospodarstwie); (przestarz.) dziewczyna, dziewica"
+  },
+  {
+   "word": "kraut",
+   "pos": "noun",
+   "text": "zioło, ziele; nać, liście (roślin uprawnych); (reg.) kapusta"
+  },
+  {
+   "word": "as",
+   "pos": "noun",
+   "text": "(muz.) as (dźwięk); (reg.) jak; gdy, kiedy (= als)"
+  },
+  {
+   "word": "vorgehen",
+   "pos": "verb",
+   "text": "postępować, działać; dziać się, zachodzić; iść naprzód, (pot.) iść przodem"
+  },
+  {
+   "word": "rübe",
+   "pos": "noun",
+   "text": "rzepa, burak; (pot.) łeb, głowa"
+  },
+  {
+   "word": "losgehen",
+   "pos": "verb",
+   "text": "wyruszać, ruszyć (w drogę); (pot.) zaczynać się, zacząć się; rzucać się (na kogoś), wystrzelić (o broni)"
+  },
+  {
+   "word": "krätze",
+   "pos": "noun",
+   "text": "świerzb; (reg.) kosz (noszony na plecach)"
+  },
+  {
+   "word": "läufer",
+   "pos": "noun",
+   "text": "biegacz; chodnik (dywanik); goniec (w szachach)"
+  },
+  {
+   "word": "abschütteln",
+   "pos": "verb",
+   "text": "strząsać, strząsnąć, otrząsać; pozbywać się, uwolnić się (od zmęczenia, troski, kogoś); zgubić (pościg)"
+  },
+  {
+   "word": "falltür",
+   "pos": "noun",
+   "text": "klapa (w podłodze), zapadnia"
+  },
+  {
+   "word": "bedecken",
+   "pos": "verb",
+   "text": "zakrywać, zakryć, przykrywać; pokrywać, pokryć"
+  },
+  {
+   "word": "glied",
+   "pos": "noun",
+   "text": "kończyna; ogniwo, człon; szereg (w szyku)"
+  },
+  {
+   "word": "spitze",
+   "pos": "noun",
+   "text": "czubek, koniec, szczyt; czoło, czołówka, prowadzenie; koronka"
+  },
+  {
+   "word": "lee",
+   "pos": "noun",
+   "text": "strona zawietrzna, zawietrzna"
+  },
+  {
+   "word": "höhle",
+   "pos": "noun",
+   "text": "jaskinia, grota, pieczara; jama, nora; (pejor.) nora (o mieszkaniu)"
+  },
+  {
+   "word": "zufallen",
+   "pos": "verb",
+   "text": "zamykać się, zatrzaskiwać się (o drzwiach, oczach); przypadać, przypaść (komuś w udziale)"
+  },
+  {
+   "word": "beste",
+   "pos": "noun",
+   "text": "najlepsze (das Beste); najlepszy, najlepsza (der, die Beste)"
+  },
+  {
+   "word": "rang",
+   "pos": "noun",
+   "text": "ranga, stopień; pozycja, miejsce (w klasyfikacji); balkon (w teatrze)"
+  },
+  {
+   "word": "schoß",
+   "pos": "noun",
+   "text": "kolana (siedzieć na kolanach); (książk.) łono"
+  },
+  {
+   "word": "schnurren",
+   "pos": "verb",
+   "text": "mruczeć (o kocie); furkotać, warczeć (o kołowrotku, silniku)"
+  },
+  {
+   "word": "ton",
+   "pos": "noun",
+   "text": "dźwięk; ton (muzyczny, wypowiedzi, koloru); glina"
+  },
+  {
+   "word": "verwundern",
+   "pos": "verb",
+   "text": "dziwić, zdziwić, zdumiewać (kogoś); dziwić się, zdziwić się (sich verwundern)"
+  },
+  {
+   "word": "hinwerfen",
+   "pos": "verb",
+   "text": "rzucać, rzucić (gdzieś, komuś); (pot.) rzucać, rzucić (pracę itp.); szkicować, naszkicować (naprędce)"
+  },
+  {
+   "word": "goldschmied",
+   "pos": "noun",
+   "text": "złotnik; biegacz złocisty (chrząszcz)"
+  },
+  {
+   "word": "schlüpfen",
+   "pos": "verb",
+   "text": "wślizgiwać się, wśliznąć się, przemykać, przemknąć; wkładać, włożyć (szybko ubranie); wykluwać się, wykluć się"
+  },
+  {
+   "word": "Erste",
+   "pos": "noun",
+   "text": "pierwszy, pierwsza, pierwsze; najpierw, na początek (als Erstes)"
+  },
+  {
+   "word": "becher",
+   "pos": "noun",
+   "text": "kubek; puchar, kielich"
+  },
+  {
+   "word": "anpacken",
+   "pos": "verb",
+   "text": "chwytać, chwycić; zabierać się, zabrać się (do czegoś); (pot.) traktować, potraktować"
+  },
+  {
+   "word": "bestreichen",
+   "pos": "verb",
+   "text": "smarować, posmarować; pokrywać, pokryć (farbą, lakierem)"
+  },
+  {
+   "word": "böse",
+   "pos": "noun",
+   "text": "zło (das Böse); (książk.) diabeł, Zły (der Böse)"
+  },
+  {
+   "word": "nachsetzen",
+   "pos": "verb",
+   "text": "gonić, ścigać (kogoś), rzucać się, rzucić się w pogoń"
+  },
+  {
+   "word": "korn",
+   "pos": "noun",
+   "text": "ziarno, ziarnko; zboże; wódka zbożowa (der Korn)"
+  },
+  {
+   "word": "hacke",
+   "pos": "noun",
+   "text": "motyka; (reg.) pięta, obcas"
+  },
+  {
+   "word": "wurzel",
+   "pos": "noun",
+   "text": "korzeń; źródło, przyczyna; pierwiastek (w matematyce)"
+  },
+  {
+   "word": "eiche",
+   "pos": "noun",
+   "text": "dąb"
+  },
+  {
+   "word": "lauf",
+   "pos": "noun",
+   "text": "bieg; przebieg, tok (wydarzeń); lufa"
+  },
+  {
+   "word": "glucksen",
+   "pos": "verb",
+   "text": "bulgotać, chlupotać; chichotać, zachichotać (stłumionym śmiechem)"
+  },
+  {
+   "word": "anschwellen",
+   "pos": "verb",
+   "text": "puchnąć, spuchnąć, nabrzmiewać, nabrzmieć; narastać, wzmagać się (o dźwięku); wzbierać, przybierać (o wodzie)"
+  },
+  {
+   "word": "pastete",
+   "pos": "noun",
+   "text": "pasztecik (z ciasta francuskiego, z nadzieniem); pasztet"
   }
  ]
 }
