@@ -2,7 +2,7 @@
  "lang": "pl",
  "name": "Polski",
  "format_version": 1,
- "version": "434f67fe4619",
+ "version": "7d4544402065",
  "source_commit": "cb3b6449b2b1c4ba35cd3c7f4e438d956b21943e",
  "exercise_files": {
   "partikeln__sentences": {
@@ -161,7 +161,7 @@
    "source": "deutsch-home/wortschatz/example-senses.json",
    "key": "id",
    "items": 5433,
-   "done": 5432
+   "done": 5433
   }
  },
  "files": {
@@ -235,7 +235,7 @@
   },
   "wortschatz/example-senses.json": {
    "items": 5433,
-   "done": 5432
+   "done": 5433
   },
   "worterbuch/german-adjective-adverbs.json": {
    "items": 603,
@@ -265,7 +265,7 @@
   "worterbuch/german-expressions.json": {
    "items": 484,
    "texts": 1613,
-   "done": 480
+   "done": 484
   },
   "worterbuch/german-function-words.json": {
    "items": 50,

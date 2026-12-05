@@ -2099,14 +2099,14 @@
   "_src_reader": "4552b41c"
  },
  "expression-218": {
-  "translation_pl": "poradzić sobie (z kimś / czymś); skończyć (coś)",
+  "translation_pl": "(pot.) poradzić sobie (z kimś / czymś); skończyć (coś)",
   "example_pl": "Najpierw musi sobie poradzić z tym rozczarowaniem.",
   "notes_pl": [
    "Bez mit — fertig werden „skończyć”: Ich werde bald fertig.",
    "Także z damit (bezpośrednio przed fertig): Er wird damit fertig — „poradzi sobie z tym / skończy to”."
   ],
-  "_src": "a7bc69a5",
-  "_src_reader": "8ac2ab2b"
+  "_src": "b9c93f47",
+  "_src_reader": "ec3bf13d"
  },
  "expression-219": {
   "translation_pl": "być uważnym, uważać (na), wystrzegać się",
@@ -4501,5 +4501,41 @@
   ],
   "_src": "ba30b4b7",
   "_src_reader": "604f0b87"
+ },
+ "expression-481": {
+  "translation_pl": "dać do zrozumienia (komuś coś), zasugerować (komuś coś)",
+  "example_pl": "Dała mu do zrozumienia, że chce pobyć sama.",
+  "notes_pl": [
+   "Powiedzieć nie wprost, lecz aluzją lub gestem. Często ze zdaniem podrzędnym z dass: Er gab uns zu verstehen, dass wir gehen sollten. — Dał nam do zrozumienia, że czas już iść."
+  ],
+  "_src": "78f579a6",
+  "_src_reader": "81fd58c0"
+ },
+ "expression-482": {
+  "translation_pl": "rozmyślić się, opamiętać się (zmienić swoją decyzję)",
+  "example_pl": "Najpierw chciał wszystko rzucić, ale potem się rozmyślił.",
+  "notes_pl": [
+   "Z Genitivem: eines Besseren. Perfekt — hat sich … besonnen. Podobnie: sich anders entscheiden."
+  ],
+  "_src": "ecb9cd41",
+  "_src_reader": "94b59bc3"
+ },
+ "expression-483": {
+  "translation_pl": "wyprowadzić (kogoś) z błędu, pokazać (komuś), że się myli",
+  "example_pl": "Uważałem egzamin za łatwy, ale już pierwsze zadanie pokazało mi, że się myliłem.",
+  "notes_pl": [
+   "Z Genitivem: eines Besseren. Podmiotem często nie jest człowiek, lecz zdarzenie lub fakt: Die Ergebnisse belehrten ihn eines Besseren. — Wyniki pokazały mu, że się mylił."
+  ],
+  "_src": "987fd617",
+  "_src_reader": "a329cf22"
+ },
+ "expression-484": {
+  "translation_pl": "godzić się (z czymś), akceptować (coś)",
+  "example_pl": "Dla ładnego mieszkania godzimy się z długimi dojazdami do pracy.",
+  "notes_pl": [
+   "O minusach, które się akceptuje dla korzyści albo dlatego, że inaczej się nie da: einen Umweg in Kauf nehmen — nadłożyć drogi (i pogodzić się z tym). Kauf nie występuje tu w dosłownym znaczeniu „zakup”."
+  ],
+  "_src": "f9f7e798",
+  "_src_reader": "030f5fd3"
  }
 }

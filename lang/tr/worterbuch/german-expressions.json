@@ -2099,14 +2099,14 @@
   "_src_reader": "4552b41c"
  },
  "expression-218": {
-  "translation_tr": "biriyle / bir şeyle başa çıkmak; bir şeyi bitirmek",
+  "translation_tr": "(konuş.) biriyle / bir şeyle başa çıkmak; bir şeyi bitirmek",
   "example_tr": "Önce bu hayal kırıklığıyla başa çıkması gerekiyor.",
   "notes_tr": [
    "mit olmadan — fertig werden “bitirmek”: Ich werde bald fertig.",
    "Ayrıca damit ile (fertig kelimesinin hemen önünde): Er wird damit fertig — “bununla başa çıkacak / bunu bitirecek”."
   ],
-  "_src": "a7bc69a5",
-  "_src_reader": "8ac2ab2b"
+  "_src": "b9c93f47",
+  "_src_reader": "ec3bf13d"
  },
  "expression-219": {
   "translation_tr": "dikkat etmek, birine / bir şeye göz kulak olmak, sakınmak",
@@ -4501,5 +4501,41 @@
   ],
   "_src": "ba30b4b7",
   "_src_reader": "604f0b87"
+ },
+ "expression-481": {
+  "translation_tr": "(birine bir şeyi) belli etmek, sezdirmek, ima etmek",
+  "example_tr": "Ona yalnız kalmak istediğini belli etti.",
+  "notes_tr": [
+   "Doğrudan söylemeden, imayla ya da bir jestle anlatmak. Çoğu zaman dass yan cümlesiyle: Er gab uns zu verstehen, dass wir gehen sollten. — Bize gitmemiz gerektiğini belli etti."
+  ],
+  "_src": "78f579a6",
+  "_src_reader": "81fd58c0"
+ },
+ "expression-482": {
+  "translation_tr": "fikrini değiştirmek, vazgeçmek (kararından dönmek)",
+  "example_tr": "Önce her şeyi bırakmak istedi, ama sonra fikrini değiştirdi.",
+  "notes_tr": [
+   "Genitiv'le: eines Besseren. Perfekt: hat sich … besonnen. Benzer: sich anders entscheiden."
+  ],
+  "_src": "ecb9cd41",
+  "_src_reader": "94b59bc3"
+ },
+ "expression-483": {
+  "translation_tr": "(birini) fikrinden döndürmek, (birine) yanıldığını göstermek",
+  "example_tr": "Sınavı kolay sanıyordum, ama daha ilk soru bana yanıldığımı gösterdi.",
+  "notes_tr": [
+   "Genitiv'le: eines Besseren. Özne çoğu zaman bir insan değil, bir olay ya da olgudur: Die Ergebnisse belehrten ihn eines Besseren. — Sonuçlar ona yanıldığını gösterdi."
+  ],
+  "_src": "987fd617",
+  "_src_reader": "a329cf22"
+ },
+ "expression-484": {
+  "translation_tr": "(bir şeye) katlanmak, (bir şeyi) göze almak",
+  "example_tr": "Güzel bir daire için işe giden uzun yola katlanıyoruz.",
+  "notes_tr": [
+   "Bir yarar uğruna ya da başka çare olmadığı için kabul edilen olumsuzluklar hakkında: einen Umweg in Kauf nehmen — yolu uzatmayı göze almak (ve buna katlanmak). Kauf burada gerçek anlamıyla “satın alma” değildir."
+  ],
+  "_src": "f9f7e798",
+  "_src_reader": "030f5fd3"
  }
 }

@@ -802,18 +802,18 @@
   "_src_reader": "f2bb8da1"
  },
  "verb-073": {
-  "translation_tr": "ait olmak",
+  "translation_tr": "ait olmak; (bir şey için) gerekmek, gerekli olmak",
   "example_tr": "Bu çanta kime ait?",
   "complements": [
    {
     "note_tr": "birine ait olmak"
    },
    {
-    "note_tr": "bir şeye ait olmak, bir şeyin parçası olmak"
+    "note_tr": "bir şeye ait olmak, bir şeyin parçası olmak: Er gehört zu unserer Familie. — O bizim ailemizden. Bir şey için gerekmek: Zu diesem Beruf gehört viel Geduld. — Bu meslek çok sabır gerektirir."
    }
   ],
-  "_src": "2512e4c3",
-  "_src_reader": "7585d3fa"
+  "_src": "95379104",
+  "_src_reader": "80c50fff"
  },
  "verb-074": {
   "translation_tr": "kazanmak; yenmek",
@@ -3133,14 +3133,9 @@
     }
    ]
   },
-  "complements": [
-   {
-    "meaning_tr": "geliştirmek, ilerletmek",
-    "note_tr": "bir şeyi bir şey hâline getirmek, bir şeye dönüştürmek: Sie entwickelte die kleine Werkstatt zu einer Fabrik."
-   }
-  ],
-  "_src": "60fbda96",
-  "_src_reader": "8f81a466"
+  "usage_note_tr": "sich olmadan, zu ile — bir şeyi bir şeye kadar geliştirmek, bir şeye dönüştürmek: Sie entwickelte die kleine Werkstatt zu einer Fabrik. İsimden sonraki zu (amaç) ile karıştırılmamalı: ein Verfahren zur Behandlung entwickeln — bir tedavi yöntemi geliştirmek.",
+  "_src": "c76b0720",
+  "_src_reader": "c0be3883"
  },
  "verb-261": {
   "translation_tr": "ulaşmak, erişmek; (telefonla) ulaşmak; (trene) yetişmek",
@@ -6805,12 +6800,20 @@
   "example_tr": "Para ay sonuna kadar yetmez.",
   "complements": [
    {
+    "meaning_tr": "yetmek",
+    "note_tr": "bir şeye, bir şey için yetmek: Die Zeit reicht nicht zum Mittagessen. — Öğle yemeğine vakit yetmiyor."
+   },
+   {
+    "meaning_tr": "yetmek",
+    "note_tr": "birine, bir şeye yetmek: Die Suppe reicht für vier Personen. — Çorba dört kişiye yeter."
+   },
+   {
     "meaning_tr": "uzatmak (vermek)",
     "note_tr": "birine bir şeyi"
    }
   ],
-  "_src": "acd70b61",
-  "_src_reader": "8de3c300"
+  "_src": "90648e02",
+  "_src_reader": "ba0a9ac3"
  },
  "verb-616": {
   "translation_tr": "koşmak; hızla gitmek",
