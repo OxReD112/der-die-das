@@ -202,7 +202,7 @@
  {
   "en": "I can see you from the window.",
   "ru": "Я вижу вас из окна.",
-  "tr": "Sizi pencereden görüyorum.",
+  "tr": "Sizi (çoğul) pencereden görüyorum.",
   "at": [
    "7c243977"
   ]
@@ -210,7 +210,7 @@
  {
   "en": "I'm expecting you at eight.",
   "ru": "Я жду вас в восемь.",
-  "tr": "Sizi saat sekizde bekliyorum.",
+  "tr": "Sizi (çoğul) saat sekizde bekliyorum.",
   "at": [
    "6d062df4"
   ]
@@ -218,7 +218,7 @@
  {
   "en": "I'll show you the city.",
   "ru": "Я покажу вам город.",
-  "tr": "Size şehri göstereceğim.",
+  "tr": "Size (çoğul) şehri göstereceğim.",
   "at": [
    "2db3729a"
   ]
@@ -226,7 +226,7 @@
  {
   "en": "I'll explain everything to you later.",
   "ru": "Я объясню вам всё позже.",
-  "tr": "Size her şeyi sonra açıklayacağım.",
+  "tr": "Size (çoğul) her şeyi sonra açıklayacağım.",
   "at": [
    "bbea900a"
   ]
@@ -274,7 +274,7 @@
  {
   "en": "Then I'll visit you at ten.",
   "ru": "Тогда я зайду к Вам в десять.",
-  "tr": "O zaman saat onda Sizi ziyaret edeceğim.",
+  "tr": "O zaman saat onda sizi (resmî) ziyaret edeceğim.",
   "at": [
    "407bf899"
   ]
@@ -282,7 +282,7 @@
  {
   "en": "Nice to see you again.",
   "ru": "Рада снова Вас видеть.",
-  "tr": "Sizi yeniden görmek güzel.",
+  "tr": "Sizi (resmî) yeniden görmek güzel.",
   "at": [
    "8a746fbc"
   ]
@@ -290,7 +290,7 @@
  {
   "en": "I'll answer you in a moment.",
   "ru": "Я сейчас Вам отвечу.",
-  "tr": "Size hemen cevap vereceğim.",
+  "tr": "Size (resmî) hemen cevap vereceğim.",
   "at": [
    "2c33d727"
   ]
@@ -298,7 +298,7 @@
  {
   "en": "I'll send you the file.",
   "ru": "Я отправлю Вам файл.",
-  "tr": "Size dosyayı göndereceğim.",
+  "tr": "Size (resmî) dosyayı göndereceğim.",
   "at": [
    "bfb281b8"
   ]
@@ -306,7 +306,7 @@
  {
   "en": "I wish you all the best!",
   "ru": "Желаю Вам всего наилучшего!",
-  "tr": "Size her şeyin en iyisini dilerim!",
+  "tr": "Size (resmî) her şeyin en iyisini dilerim!",
   "at": [
    "75b8992e"
   ]

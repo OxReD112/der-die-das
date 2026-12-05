@@ -42,7 +42,7 @@
  {
   "en": "'Ich habe einfach angerufen' = 'I just went ahead and called' — adverbial, not a tone particle.",
   "ru": "«Ich habe einfach angerufen» = «я просто взял и позвонил (не спрашивая)» — наречие, не частица тона.",
-  "tr": "“Ich habe einfach angerufen” = “tuttum aradım (sormadan)” — burada zarf, ton parçacığı değil.",
+  "tr": "“Ich habe einfach angerufen” = “tuttum aradım (sormadan)” — burada zarf, vurgu sözcüğü değil.",
   "at": [
    "57fedb1d"
   ]
@@ -58,7 +58,7 @@
  {
   "en": "bloß here means 'merely': 'the train is merely punctual'. The particle is for wishes and warnings: Sag bloß nichts!",
   "ru": "bloß здесь = «всего лишь»: «поезд всего лишь пунктуален». Частица bloß — в пожеланиях и предостережениях: Sag bloß nichts!",
-  "tr": "bloß burada “yalnızca” anlamında: “tren yalnızca dakik”. Parçacık olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
+  "tr": "bloß burada “yalnızca” anlamında: “tren yalnızca dakik”. Vurgu sözcüğü olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
   "at": [
    "6f9df143"
   ]
@@ -453,7 +453,7 @@
  {
   "en": "Particle denn occurs only in questions; the conjunction denn ('because') opens a clause.",
   "ru": "Частица denn бывает только в вопросах, а союз denn («потому что») открывает фразу.",
-  "tr": "denn parçacığı yalnızca sorularda olur; bağlaç olan denn (“çünkü”) ise cümle başlatır.",
+  "tr": "denn vurgu sözcüğü yalnızca sorularda olur; bağlaç olan denn (“çünkü”) ise cümle başlatır.",
   "at": [
    "04d2018f",
    "074f6b4b",
@@ -675,7 +675,7 @@
  {
   "en": "Particle vielleicht belongs in request-questions (Kannst du vielleicht…?); in a command it reads as 'maybe'.",
   "ru": "Частица vielleicht — в вопросах-просьбах (Kannst du vielleicht…?); в побуждении она прочитается как «может быть».",
-  "tr": "vielleicht parçacığı rica sorularında olur (Kannst du vielleicht…?); emirde “belki” diye anlaşılır.",
+  "tr": "vielleicht vurgu sözcüğü rica sorularında olur (Kannst du vielleicht…?); emirde “belki” diye anlaşılır.",
   "at": [
    "1c6f20e0",
    "1f56ae17",
@@ -739,7 +739,7 @@
  {
   "en": "Particle etwa ('don't tell me…') only occurs in yes/no questions (Bist du etwa krank?). Elsewhere etwa = 'about, approximately'. It's impossible in a command.",
   "ru": "Частица etwa («неужели?») — только в вопросах да/нет (Bist du etwa krank?); иначе etwa = «примерно».",
-  "tr": "etwa parçacığı (“yoksa…?”) yalnızca evet/hayır sorularında olur (Bist du etwa krank?); başka yerde etwa “aşağı yukarı” demektir.",
+  "tr": "etwa vurgu sözcüğü (“yoksa…?”) yalnızca evet/hayır sorularında olur (Bist du etwa krank?); başka yerde etwa “aşağı yukarı” demektir.",
   "at": [
    "0fdde3d2",
    "5844a531",
@@ -1579,7 +1579,7 @@
  {
   "en": "Just don't worry.",
   "ru": "Просто не волнуйся.",
-  "tr": "Merak etme, boş ver.",
+  "tr": "Merak etme, o kadar.",
   "at": [
    "ce17b81a"
   ]
@@ -2337,7 +2337,7 @@
  {
   "en": "Here ruhig reads as the adjective 'quiet/calm': Sei ruhig! = 'Be quiet!'. The permission particle is impossible.",
   "ru": "Здесь ruhig читается как прилагательное «спокойный, тихий»: Sei ruhig! = «Тихо!». Частица-разрешение невозможна.",
-  "tr": "Burada ruhig “sakin, sessiz” sıfatı diye anlaşılır: Sei ruhig! = “Sessiz ol!”. İzin bildiren parçacık olamaz.",
+  "tr": "Burada ruhig “sakin, sessiz” sıfatı diye anlaşılır: Sei ruhig! = “Sessiz ol!”. İzin bildiren vurgu sözcüğü olamaz.",
   "at": [
    "cc36a57d"
   ]
@@ -4199,7 +4199,7 @@
  {
   "en": "Particle aber belongs in exclamations (Das ist aber teuer!); in a question it reads as the conjunction 'but'.",
   "ru": "Частица aber бывает в восклицаниях (Das ist aber teuer!); в вопросе она прочитается как союз «но».",
-  "tr": "aber parçacığı ünlemlerde olur (Das ist aber teuer!); soruda “ama” bağlacı diye anlaşılır.",
+  "tr": "aber vurgu sözcüğü ünlemlerde olur (Das ist aber teuer!); soruda “ama” bağlacı diye anlaşılır.",
   "at": [
    "034ecbb7",
    "0da9885d",
@@ -4273,7 +4273,7 @@
  {
   "en": "Particle vielleicht belongs in request-questions (Kannst du vielleicht…?); in a W-question it would mean 'maybe', which makes no sense.",
   "ru": "Частица vielleicht — в вопросах-просьбах (Kannst du vielleicht…?); в W-вопросе она значила бы «может быть», что бессмысленно.",
-  "tr": "vielleicht parçacığı rica sorularında olur (Kannst du vielleicht…?); W-sorusunda “belki” anlamına gelirdi, bu da anlamsız.",
+  "tr": "vielleicht vurgu sözcüğü rica sorularında olur (Kannst du vielleicht…?); W-sorusunda “belki” anlamına gelirdi, bu da anlamsız.",
   "at": [
    "30944add",
    "3615aef9",
@@ -4338,7 +4338,7 @@
  {
   "en": "Particle einfach is for advice (Mach es einfach! / Warum nicht einfach…?); in this question it reads as 'simply, easily'.",
   "ru": "Частица einfach — в советах (Mach es einfach! / Warum nicht einfach…?); в этом вопросе она прочитается как «просто, легко».",
-  "tr": "einfach parçacığı tavsiyelerde olur (Mach es einfach! / Warum nicht einfach…?); bu soruda “basitçe, kolayca” diye anlaşılır.",
+  "tr": "einfach vurgu sözcüğü tavsiyelerde olur (Mach es einfach! / Warum nicht einfach…?); bu soruda “basitçe, kolayca” diye anlaşılır.",
   "at": [
    "0175f73f",
    "0acbaf4c",
@@ -4371,7 +4371,7 @@
  {
   "en": "Particle etwa ('don't tell me…') occurs only in yes/no questions (Bist du etwa krank?); in a W-question it means 'approximately'.",
   "ru": "Частица etwa («неужели?») бывает только в вопросах да/нет (Bist du etwa krank?); в W-вопросе это «примерно».",
-  "tr": "etwa parçacığı (“yoksa…?”) yalnızca evet/hayır sorularında olur (Bist du etwa krank?); W-sorusunda “aşağı yukarı” demektir.",
+  "tr": "etwa vurgu sözcüğü (“yoksa…?”) yalnızca evet/hayır sorularında olur (Bist du etwa krank?); W-sorusunda “aşağı yukarı” demektir.",
   "at": [
    "202c1ffa",
    "25017689",
@@ -4477,7 +4477,7 @@
  {
   "en": "schon fits neither as a particle nor as 'already'; rhetorical schon is for questions like 'Wer hat schon Zeit?'",
   "ru": "schon здесь не подходит ни как частица, ни как «уже» (риторическое schon — «Wer hat schon Zeit?»).",
-  "tr": "schon burada ne parçacık olarak ne de “şimdiden” anlamında uyar; retorik schon “Wer hat schon Zeit?” gibi sorular içindir.",
+  "tr": "schon burada ne vurgu sözcüğü olarak ne de “şimdiden” anlamında uyar; retorik schon “Wer hat schon Zeit?” gibi sorular içindir.",
   "at": [
    "0b7f1e43"
   ]
@@ -4645,7 +4645,7 @@
  {
   "en": "'Wie spät ist es etwa?' is fine, but etwa means 'approximately' ('roughly what time is it?') — not the particle.",
   "ru": "«Wie spät ist es etwa?» — нормальная фраза, но etwa значит «примерно» («сколько примерно времени?»), это не частица.",
-  "tr": "“Wie spät ist es etwa?” düzgün bir cümle, ama etwa burada “aşağı yukarı” demektir (“saat aşağı yukarı kaç?”) — parçacık değil.",
+  "tr": "“Wie spät ist es etwa?” düzgün bir cümle, ama etwa burada “aşağı yukarı” demektir (“saat aşağı yukarı kaç?”) — vurgu sözcüğü değil.",
   "at": [
    "13d7e7d4"
   ]
@@ -4773,7 +4773,7 @@
  {
   "en": "'Wer hat das mal gesagt?' = 'who once said that?' (about a quote) — mal means 'once', not the particle.",
   "ru": "«Wer hat das mal gesagt?» = «кто это когда-то сказал?» (о цитате) — mal значит «однажды», не частица.",
-  "tr": "“Wer hat das mal gesagt?” = “bunu bir zamanlar kim söylemişti?” (bir alıntı hakkında) — mal “bir zamanlar” demektir, parçacık değil.",
+  "tr": "“Wer hat das mal gesagt?” = “bunu bir zamanlar kim söylemişti?” (bir alıntı hakkında) — mal “bir zamanlar” demektir, vurgu sözcüğü değil.",
   "at": [
    "d217afeb"
   ]
@@ -4805,7 +4805,7 @@
  {
   "en": "'Wer hat das eben gesagt?' = 'who just said that?' — eben is the adverb 'just now', not the particle.",
   "ru": "«Wer hat das eben gesagt?» = «кто это сейчас сказал?» — eben здесь наречие «только что», не частица.",
-  "tr": "“Wer hat das eben gesagt?” = “bunu az önce kim söyledi?” — eben burada “az önce” zarfıdır, parçacık değil.",
+  "tr": "“Wer hat das eben gesagt?” = “bunu az önce kim söyledi?” — eben burada “az önce” zarfıdır, vurgu sözcüğü değil.",
   "at": [
    "59392cd9"
   ]
@@ -4949,7 +4949,7 @@
  {
   "en": "'Warum rufst du sie doch nicht an?' = 'why aren't you calling her after all?' (though you promised) — that's 'after all', not the particle.",
   "ru": "«Warum rufst du sie doch nicht an?» = «почему ты всё-таки не звонишь?» (раз обещал) — это наречие «всё-таки», не частица.",
-  "tr": "“Warum rufst du sie doch nicht an?” = “neden onu yine de aramıyorsun?” (söz verdiğin hâlde) — bu “yine de” zarfıdır, parçacık değil.",
+  "tr": "“Warum rufst du sie doch nicht an?” = “neden onu yine de aramıyorsun?” (söz verdiğin hâlde) — bu “yine de” zarfıdır, vurgu sözcüğü değil.",
   "at": [
    "749e492a"
   ]
@@ -4981,7 +4981,7 @@
  {
   "en": "schon doesn't fit here, neither as a particle nor as 'already'.",
   "ru": "schon тут не встаёт ни как частица, ни как «уже».",
-  "tr": "schon burada ne parçacık olarak ne de “şimdiden” anlamında uyar.",
+  "tr": "schon burada ne vurgu sözcüğü olarak ne de “şimdiden” anlamında uyar.",
   "at": [
    "f8e89577"
   ]
@@ -5297,7 +5297,7 @@
  {
   "en": "schon here = 'already': 'can you help me yet?' (are you free now?) — not the particle.",
   "ru": "schon здесь = «уже»: «ты уже можешь помочь?» (ты освободился?) — это не частица.",
-  "tr": "schon burada “şimdiden” demektir: “şimdiden yardım edebilir misin?” (müsait misin?) — parçacık değil.",
+  "tr": "schon burada “şimdiden” demektir: “şimdiden yardım edebilir misin?” (müsait misin?) — vurgu sözcüğü değil.",
   "at": [
    "56365df2"
   ]
@@ -5417,7 +5417,7 @@
  {
   "en": "schon = 'already': 'do you have time yet?' (are you free now?) — not the particle.",
   "ru": "schon = «уже»: «у тебя уже есть время?» (ты освободилась?) — не частица.",
-  "tr": "schon = “şimdiden”: “şimdiden vaktin var mı?” (müsait oldun mu?) — parçacık değil.",
+  "tr": "schon = “şimdiden”: “şimdiden vaktin var mı?” (müsait oldun mu?) — vurgu sözcüğü değil.",
   "at": [
    "6973e53a"
   ]
@@ -5539,7 +5539,7 @@
  {
   "en": "schon = 'already': 'do you have a pen already?' — not the particle.",
   "ru": "schon = «уже»: «у вас уже есть ручка?» — не частица.",
-  "tr": "schon = “şimdiden”: “şimdiden kaleminiz var mı?” — parçacık değil.",
+  "tr": "schon = “şimdiden”: “şimdiden kaleminiz var mı?” — vurgu sözcüğü değil.",
   "at": [
    "12dee9e9"
   ]
@@ -5723,7 +5723,7 @@
  {
   "en": "'Hast du doch…?' = 'so you're not hungry after all?'. Particle doch needs statement order: 'Du hast doch keinen Hunger?'",
   "ru": "Hast du doch…? = «так ты всё-таки не голоден?». Частице doch нужен порядок утверждения: Du hast doch keinen Hunger?",
-  "tr": "“Hast du doch…?” = “demek yine de aç değilsin?”. doch parçacığı için ifade sırası gerekir: “Du hast doch keinen Hunger?”",
+  "tr": "“Hast du doch…?” = “demek yine de aç değilsin?”. doch vurgu sözcüğü için ifade sırası gerekir: “Du hast doch keinen Hunger?”",
   "at": [
    "9d864e73"
   ]
@@ -5817,7 +5817,7 @@
  {
   "en": "vielleicht = 'maybe': 'maybe you're just not hungry?' — a guessing adverb, not the particle.",
   "ru": "vielleicht = «может быть»: «может, ты просто не голоден?» — наречие-догадка, не частица.",
-  "tr": "vielleicht = “belki”: “belki de aç değilsindir?” — tahmin bildiren zarf, parçacık değil.",
+  "tr": "vielleicht = “belki”: “belki de aç değilsindir?” — tahmin bildiren zarf, vurgu sözcüğü değil.",
   "at": [
    "103c1086"
   ]
@@ -5889,7 +5889,7 @@
  {
   "en": "schon = 'already'; usually 'Bist du schon wieder krank?' = 'ill again?' — not the particle.",
   "ru": "schon = «уже»; обычно «Bist du schon wieder krank?» = «опять болеешь?» — не частица.",
-  "tr": "schon = “şimdiden”; genellikle “Bist du schon wieder krank?” = “yine mi hastasın?” — parçacık değil.",
+  "tr": "schon = “şimdiden”; genellikle “Bist du schon wieder krank?” = “yine mi hastasın?” — vurgu sözcüğü değil.",
   "at": [
    "d5a25ac8"
   ]
@@ -5913,7 +5913,7 @@
  {
   "en": "'Bist du vielleicht krank?' is a perfectly normal, tentative question, but vielleicht here means 'maybe' (a guess), not the request-softening particle.",
   "ru": "«Bist du vielleicht krank?» — совершенно нормальный осторожный вопрос, но vielleicht здесь «может быть» (догадка), а не частица-смягчитель просьбы.",
-  "tr": "“Bist du vielleicht krank?” tamamen normal, temkinli bir sorudur, ama vielleicht burada “belki” (tahmin) demektir, ricayı yumuşatan parçacık değil.",
+  "tr": "“Bist du vielleicht krank?” tamamen normal, temkinli bir sorudur, ama vielleicht burada “belki” (tahmin) demektir, ricayı yumuşatan vurgu sözcüğü değil.",
   "at": [
    "11ca8d2c"
   ]
@@ -6009,7 +6009,7 @@
  {
   "en": "'Kommst du einfach mit?' = 'will you simply come along?' — adverb; particle einfach belongs in 'Komm einfach mit!'",
   "ru": "«Kommst du einfach mit?» = «просто пойдёшь с нами?» — наречие; частица einfach — в повелительном «Komm einfach mit!»",
-  "tr": "“Kommst du einfach mit?” = “sadece bizimle mi geleceksin?” — zarf; einfach parçacığı emirde olur: “Komm einfach mit!”",
+  "tr": "“Kommst du einfach mit?” = “sadece bizimle mi geleceksin?” — zarf; einfach vurgu sözcüğü emirde olur: “Komm einfach mit!”",
   "at": [
    "a73a785b"
   ]
@@ -6081,7 +6081,7 @@
  {
   "en": "schon doesn't work here, neither as a particle nor as 'already'.",
   "ru": "schon здесь не работает ни как частица, ни как «уже».",
-  "tr": "schon burada ne parçacık olarak ne de “şimdiden” anlamında işe yarar.",
+  "tr": "schon burada ne vurgu sözcüğü olarak ne de “şimdiden” anlamında işe yarar.",
   "at": [
    "4e706f96"
   ]
@@ -6089,7 +6089,7 @@
  {
   "en": "Are you actually serious?",
   "ru": "Ты это вообще серьёзно?",
-  "tr": "Sahiden ciddi misin?",
+  "tr": "Gerçekten ciddi misin?",
   "at": [
    "82f8d2f0"
   ]
@@ -6145,7 +6145,7 @@
  {
   "en": "'Hast du doch mein Fahrrad genommen?' = 'so you did take it after all?' (after denying) — 'after all', not the particle.",
   "ru": "«Hast du doch mein Fahrrad genommen?» = «так ты всё-таки взял?» (после отрицания) — это «всё-таки», не частица.",
-  "tr": "“Hast du doch mein Fahrrad genommen?” = “demek yine de aldın?” (inkâr ettikten sonra) — bu “yine de” zarfıdır, parçacık değil.",
+  "tr": "“Hast du doch mein Fahrrad genommen?” = “demek yine de aldın?” (inkâr ettikten sonra) — bu “yine de” zarfıdır, vurgu sözcüğü değil.",
   "at": [
    "8350fdd3"
   ]
@@ -6177,7 +6177,7 @@
  {
   "en": "schon = 'already': 'have you taken the bike already?'; schon mal = 'ever' — not the particle.",
   "ru": "schon = «уже»: «ты уже взял велосипед?»; schon mal = «когда-нибудь» — не частица.",
-  "tr": "schon = “şimdiden”: “bisikleti şimdiden aldın mı?”; schon mal = “hiç” — parçacık değil.",
+  "tr": "schon = “şimdiden”: “bisikleti şimdiden aldın mı?”; schon mal = “hiç” — vurgu sözcüğü değil.",
   "at": [
    "0c3cec3e"
   ]
@@ -6185,7 +6185,7 @@
  {
   "en": "eben = 'just now': 'did you just take my bike?' — an adverb, not the particle.",
   "ru": "eben = «только что»: «ты только что взял мой велосипед?» — наречие, не частица.",
-  "tr": "eben = “az önce”: “bisikletimi az önce sen mi aldın?” — zarf, parçacık değil.",
+  "tr": "eben = “az önce”: “bisikletimi az önce sen mi aldın?” — zarf, vurgu sözcüğü değil.",
   "at": [
    "e70ff2a1"
   ]
@@ -6217,7 +6217,7 @@
  {
   "en": "'Hast du vielleicht mein Fahrrad genommen?' is a fine tentative question, but vielleicht = 'maybe', an adverb, not the particle.",
   "ru": "«Hast du vielleicht mein Fahrrad genommen?» — нормальный осторожный вопрос, но vielleicht = «может быть», наречие, не частица.",
-  "tr": "“Hast du vielleicht mein Fahrrad genommen?” düzgün, temkinli bir soru, ama vielleicht = “belki”, zarf, parçacık değil.",
+  "tr": "“Hast du vielleicht mein Fahrrad genommen?” düzgün, temkinli bir soru, ama vielleicht = “belki”, zarf, vurgu sözcüğü değil.",
   "at": [
    "adf5fa36"
   ]
@@ -6298,7 +6298,7 @@
  {
   "en": "Particle eben (Das ist eben so) is for 'that's how it is' statements; it doesn't go into a question, and the adverb eben = 'just now'.",
   "ru": "Частица eben («Das ist eben so») — для утверждений «так и есть»; в вопросе она не встаёт, а наречие eben = «только что».",
-  "tr": "eben parçacığı (“Das ist eben so”) “durum böyle” ifadeleri içindir; soruya girmez, zarf olan eben ise “az önce” demektir.",
+  "tr": "eben vurgu sözcüğü (“Das ist eben so”) “durum böyle” ifadeleri içindir; soruya girmez, zarf olan eben ise “az önce” demektir.",
   "at": [
    "03e32333",
    "f04abbaf"
@@ -6339,7 +6339,7 @@
  {
   "en": "vielleicht = 'maybe': 'you might come along?' — a guessing adverb, not the particle.",
   "ru": "vielleicht = «может быть»: «ты, может, пойдёшь?» — наречие-догадка, не частица.",
-  "tr": "vielleicht = “belki”: “belki gelirsin?” — tahmin bildiren zarf, parçacık değil.",
+  "tr": "vielleicht = “belki”: “belki gelirsin?” — tahmin bildiren zarf, vurgu sözcüğü değil.",
   "at": [
    "735d58c8"
   ]
@@ -6347,7 +6347,7 @@
  {
   "en": "'Du kommst einfach mit?' = 'you're just tagging along?' — adverb, not the particle; the particle is in 'Komm einfach mit!'",
   "ru": "«Du kommst einfach mit?» = «ты просто так увязался с нами?» — наречие, не частица; частица — «Komm einfach mit!»",
-  "tr": "“Du kommst einfach mit?” = “öylece bize mi takılıyorsun?” — zarf, parçacık değil; parçacık “Komm einfach mit!” içindedir.",
+  "tr": "“Du kommst einfach mit?” = “öylece bize mi takılıyorsun?” — zarf, vurgu sözcüğü değil; vurgu sözcüğü “Komm einfach mit!” içindedir.",
   "at": [
    "f43fc5df"
   ]
@@ -6459,7 +6459,7 @@
  {
   "en": "vielleicht = 'maybe': 'you might manage alone?' — a guessing adverb, not the particle.",
   "ru": "vielleicht = «может быть»: «ты, может, справишься одна?» — наречие-догадка, не частица.",
-  "tr": "vielleicht = “belki”: “belki tek başına halledersin?” — tahmin bildiren zarf, parçacık değil.",
+  "tr": "vielleicht = “belki”: “belki tek başına halledersin?” — tahmin bildiren zarf, vurgu sözcüğü değil.",
   "at": [
    "81117b4a"
   ]
@@ -6467,7 +6467,7 @@
  {
   "en": "einfach = 'easily': 'you'll easily manage?' — adverb, not the particle.",
   "ru": "einfach = «легко, просто»: «ты легко справишься?» — наречие, не частица.",
-  "tr": "einfach = “kolayca”: “kolayca halleder misin?” — zarf, parçacık değil.",
+  "tr": "einfach = “kolayca”: “kolayca halleder misin?” — zarf, vurgu sözcüğü değil.",
   "at": [
    "8a2ab3a3"
   ]
@@ -7147,7 +7147,7 @@
  {
   "en": "'Hast du schon wieder geraucht?' is very common, but schon wieder = 'yet again' — an adverb, not the particle.",
   "ru": "«Hast du schon wieder geraucht?» — очень частая фраза, но schon wieder = «опять» (наречие), а не частица.",
-  "tr": "“Hast du schon wieder geraucht?” çok sık kullanılır, ama schon wieder = “yine mi” (zarf), parçacık değil.",
+  "tr": "“Hast du schon wieder geraucht?” çok sık kullanılır, ama schon wieder = “yine mi” (zarf), vurgu sözcüğü değil.",
   "at": [
    "0e310296"
   ]
@@ -7171,7 +7171,7 @@
  {
   "en": "'Hast du vielleicht wieder geraucht?' uses the adverb 'maybe': a timid guess, not the particle.",
   "ru": "«Hast du vielleicht wieder geraucht?» — наречие «может быть»: робкая догадка, без частицы.",
-  "tr": "“Hast du vielleicht wieder geraucht?” “belki” zarfını kullanır: çekingen bir tahmin, parçacık değil.",
+  "tr": "“Hast du vielleicht wieder geraucht?” “belki” zarfını kullanır: çekingen bir tahmin, vurgu sözcüğü değil.",
   "at": [
    "e119753e"
   ]
@@ -7251,7 +7251,7 @@
  {
   "en": "'Kannst du vielleicht nicht schwimmen?' uses the adverb: 'maybe you can't swim?' — a cautious guess, not the particle.",
   "ru": "«Kannst du vielleicht nicht schwimmen?» — наречие: «может, ты не умеешь плавать?» — осторожная догадка, не частица.",
-  "tr": "“Kannst du vielleicht nicht schwimmen?” zarfı kullanır: “belki yüzme bilmiyorsundur?” — temkinli bir tahmin, parçacık değil.",
+  "tr": "“Kannst du vielleicht nicht schwimmen?” zarfı kullanır: “belki yüzme bilmiyorsundur?” — temkinli bir tahmin, vurgu sözcüğü değil.",
   "at": [
    "55334bdb"
   ]
@@ -7307,7 +7307,7 @@
  {
   "en": "schon = 'already': 'Hast du schon Angst?' = 'scared already?' — not the particle.",
   "ru": "schon = «уже»: «Hast du schon Angst?» = «тебе уже страшно?» — не частица.",
-  "tr": "schon = “şimdiden”: “Hast du schon Angst?” = “şimdiden mi korktun?” — parçacık değil.",
+  "tr": "schon = “şimdiden”: “Hast du schon Angst?” = “şimdiden mi korktun?” — vurgu sözcüğü değil.",
   "at": [
    "e082d5ee"
   ]
@@ -7315,7 +7315,7 @@
  {
   "en": "'Hast du vielleicht Angst?' uses the adverb: 'maybe you're scared?' — a cautious guess, not the particle.",
   "ru": "«Hast du vielleicht Angst?» — наречие: «может, ты боишься?» — осторожная догадка, не частица.",
-  "tr": "“Hast du vielleicht Angst?” zarfı kullanır: “belki korkuyorsundur?” — temkinli bir tahmin, parçacık değil.",
+  "tr": "“Hast du vielleicht Angst?” zarfı kullanır: “belki korkuyorsundur?” — temkinli bir tahmin, vurgu sözcüğü değil.",
   "at": [
    "7f6ff186"
   ]
@@ -7571,7 +7571,7 @@
  {
   "en": "'Ist das vielleicht alles?' is the adverb 'maybe' or irony; there's no softening particle here.",
   "ru": "«Ist das vielleicht alles?» — наречие «может быть» или ирония; смягчающей частицы тут нет.",
-  "tr": "“Ist das vielleicht alles?” “belki” zarfı ya da ironidir; burada yumuşatan parçacık yok.",
+  "tr": "“Ist das vielleicht alles?” “belki” zarfı ya da ironidir; burada yumuşatan vurgu sözcüğü yok.",
   "at": [
    "e9c345d7"
   ]
@@ -7627,7 +7627,7 @@
  {
   "en": "schon = 'already': 'Bist du schon sauer?' = 'angry already?' — not the particle.",
   "ru": "schon = «уже»: «Bist du schon sauer?» = «ты уже злишься?» — не частица.",
-  "tr": "schon = “şimdiden”: “Bist du schon sauer?” = “şimdiden kızdın mı?” — parçacık değil.",
+  "tr": "schon = “şimdiden”: “Bist du schon sauer?” = “şimdiden kızdın mı?” — vurgu sözcüğü değil.",
   "at": [
    "961921f4"
   ]
@@ -7651,7 +7651,7 @@
  {
   "en": "'Bist du vielleicht sauer auf mich?' uses the adverb 'maybe': a timid guess, not the particle.",
   "ru": "«Bist du vielleicht sauer auf mich?» — наречие «может быть»: робкая догадка, не частица.",
-  "tr": "“Bist du vielleicht sauer auf mich?” “belki” zarfını kullanır: çekingen bir tahmin, parçacık değil.",
+  "tr": "“Bist du vielleicht sauer auf mich?” “belki” zarfını kullanır: çekingen bir tahmin, vurgu sözcüğü değil.",
   "at": [
    "4f8a8dd0"
   ]
@@ -7803,7 +7803,7 @@
  {
   "en": "schon = 'already'; 'Warum weinst du schon wieder?' = 'crying again?' — an adverb, not the particle.",
   "ru": "schon = «уже»; «Warum weinst du schon wieder?» = «опять плачешь?» — наречие, не частица.",
-  "tr": "schon = “şimdiden”; “Warum weinst du schon wieder?” = “yine mi ağlıyorsun?” — zarf, parçacık değil.",
+  "tr": "schon = “şimdiden”; “Warum weinst du schon wieder?” = “yine mi ağlıyorsun?” — zarf, vurgu sözcüğü değil.",
   "at": [
    "6390a2e5"
   ]
@@ -7955,7 +7955,7 @@
  {
   "en": "That's just the way it is.",
   "ru": "Так уж заведено.",
-  "tr": "Öyle, o kadar.",
+  "tr": "Öyle, durum bu.",
   "at": [
    "51348855"
   ]
@@ -8003,7 +8003,7 @@
  {
   "en": "That's simply how it is.",
   "ru": "Просто так оно есть, и всё.",
-  "tr": "Öyle, hepsi bu.",
+  "tr": "Öyle, o kadar.",
   "at": [
    "7341b2d5"
   ]
@@ -8072,7 +8072,7 @@
  {
   "en": "Here bloß would read as 'only, merely'. The particle is for worried questions (Wo ist bloß…?) and warnings (Mach bloß keinen Fehler!).",
   "ru": "Здесь bloß прочитается как «только, лишь». Частица bloß — в тревожных вопросах (Wo ist bloß…?) и предостережениях.",
-  "tr": "Burada bloß “yalnızca” diye anlaşılır. Parçacık olarak bloß endişeli sorularda (Wo ist bloß…?) ve uyarılarda olur.",
+  "tr": "Burada bloß “yalnızca” diye anlaşılır. Vurgu sözcüğü olarak bloß endişeli sorularda (Wo ist bloß…?) ve uyarılarda olur.",
   "at": [
    "06bb914c",
    "146e53d1",
@@ -8101,7 +8101,7 @@
  {
   "en": "In a statement nur means 'only'. The particle is for reassuring commands (Komm nur rein!) and worried questions (Was soll ich nur tun?).",
   "ru": "В утверждении nur значит «только, лишь». Частица nur — в побуждениях (Komm nur rein!) и тревожных вопросах (Was soll ich nur tun?).",
-  "tr": "İfade cümlesinde nur “yalnızca” demektir. Parçacık olarak nur teşviklerde (Komm nur rein!) ve endişeli sorularda (Was soll ich nur tun?) olur.",
+  "tr": "İfade cümlesinde nur “yalnızca” demektir. Vurgu sözcüğü olarak nur teşviklerde (Komm nur rein!) ve endişeli sorularda (Was soll ich nur tun?) olur.",
   "at": [
    "112983a2",
    "160d2044",
@@ -8127,7 +8127,7 @@
  {
   "en": "In a plain statement vielleicht is the adverb 'maybe', not a particle. 'Das ist vielleicht so' = 'maybe it's like that'.",
   "ru": "В обычном утверждении vielleicht — это наречие «может быть», а не частица. «Das ist vielleicht so» = «может быть, так и есть».",
-  "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Das ist vielleicht so” = “belki de böyledir”.",
+  "tr": "Sıradan bir ifade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. “Das ist vielleicht so” = “belki de böyledir”.",
   "at": [
    "5b56e937"
   ]
@@ -8158,7 +8158,7 @@
  {
   "en": "Particle etwa ('don't tell me…') only works in yes/no questions: 'Bist du etwa krank?'. In a statement etwa means 'approximately', which doesn't fit here.",
   "ru": "etwa-частица (подозрение «неужели?») бывает только в вопросах да/нет: «Bist du etwa krank?». В утверждении etwa значит «примерно» и здесь не подходит.",
-  "tr": "Parçacık olarak etwa (“yoksa?” kuşkusu) yalnızca evet/hayır sorularında olur: “Bist du etwa krank?”. İfade cümlesinde etwa “yaklaşık” demektir ve burada uymaz.",
+  "tr": "Vurgu sözcüğü olarak etwa (“yoksa?” kuşkusu) yalnızca evet/hayır sorularında olur: “Bist du etwa krank?”. İfade cümlesinde etwa “yaklaşık” demektir ve burada uymaz.",
   "at": [
    "14b2c1ea",
    "219931ae",
@@ -8242,7 +8242,7 @@
  {
   "en": "I just don't have time.",
   "ru": "Нет у меня времени, так уж вышло.",
-  "tr": "Vaktim yok, o kadar.",
+  "tr": "Vaktim yok, durum bu.",
   "at": [
    "c0de6d4d"
   ]
@@ -8274,7 +8274,7 @@
  {
   "en": "I simply don't have time.",
   "ru": "У меня просто нет времени.",
-  "tr": "Vaktim yok, hepsi bu.",
+  "tr": "Vaktim yok, o kadar.",
   "at": [
    "369cbd35"
   ]
@@ -8338,7 +8338,7 @@
  {
   "en": "'Ich habe nur keine Zeit' = 'it's only that I have no time' — restrictive 'only', not a tone particle.",
   "ru": "«Ich habe nur keine Zeit» = «просто у меня нет времени (в остальном я за)» — это nur «только», ограничение, а не частица тона.",
-  "tr": "“Ich habe nur keine Zeit” = “yalnızca vaktim yok (onun dışında varım)” — bu, sınırlama bildiren “yalnızca” anlamındaki nur kelimesidir, ton parçacığı değil.",
+  "tr": "“Ich habe nur keine Zeit” = “yalnızca vaktim yok (onun dışında varım)” — bu, sınırlama bildiren “yalnızca” anlamındaki nur kelimesidir, vurgu sözcüğü değil.",
   "at": [
    "4e4b63cf"
   ]
@@ -8346,7 +8346,7 @@
  {
   "en": "The adverb 'maybe I have no time' is odd about yourself. As a particle it only works as an exclamation: 'Ich hab vielleicht keine Zeit!'",
   "ru": "Наречие «может, у меня нет времени» — странно о себе. Частица — только в восклицании: Ich hab vielleicht keine Zeit!",
-  "tr": "“Belki vaktim yok” zarfı insanın kendisi için tuhaftır. Parçacık yalnızca ünlemde olur: Ich hab vielleicht keine Zeit!",
+  "tr": "“Belki vaktim yok” zarfı insanın kendisi için tuhaftır. Vurgu sözcüğü yalnızca ünlemde olur: Ich hab vielleicht keine Zeit!",
   "at": [
    "adff60f3"
   ]
@@ -8474,7 +8474,7 @@
  {
   "en": "'Das weißt du einfach' = 'you just know it (intuitively)' — adverbial, not a tone particle.",
   "ru": "«Das weißt du einfach» = «ты просто это знаешь (чувствуешь)» — наречие «просто, интуитивно», а не частица тона.",
-  "tr": "“Das weißt du einfach” = “bunu öylece biliyorsun (hissediyorsun)” — ton parçacığı değil, “düpedüz, sezgiyle” anlamında zarf.",
+  "tr": "“Das weißt du einfach” = “bunu öylece biliyorsun (hissediyorsun)” — vurgu sözcüğü değil, “düpedüz, sezgiyle” anlamında zarf.",
   "at": [
    "2049dbff"
   ]
@@ -8490,7 +8490,7 @@
  {
   "en": "In a statement vielleicht is the adverb 'maybe', not a particle. The particle is for request-questions (Kannst du vielleicht…?) and exclamations.",
   "ru": "В утверждении vielleicht — наречие «может быть», а не частица. Частица — в просьбах (Kannst du vielleicht…?) и восклицаниях.",
-  "tr": "İfade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. Parçacık olarak ricalarda (Kannst du vielleicht…?) ve ünlemlerde olur.",
+  "tr": "İfade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. Vurgu sözcüğü olarak ricalarda (Kannst du vielleicht…?) ve ünlemlerde olur.",
   "at": [
    "aeee8ebe"
   ]
@@ -8642,7 +8642,7 @@
  {
   "en": "aber reads as 'but' here: a rebuttal right after a complaint. Exclamatory aber needs an evaluation: 'Der Bus ist aber voll!'",
   "ru": "aber здесь = «но»: возражение сразу после жалобы. Восклицательной частице aber нужна оценка: Der Bus ist aber voll!",
-  "tr": "aber burada “ama” demektir: yakınmanın hemen ardından itiraz. Ünlem parçacığı aber bir değerlendirme ister: Der Bus ist aber voll!",
+  "tr": "aber burada “ama” demektir: yakınmanın hemen ardından itiraz. Ünlemdeki vurgu sözcüğü aber bir değerlendirme ister: Der Bus ist aber voll!",
   "at": [
    "9b559b7b"
   ]
@@ -8650,7 +8650,7 @@
  {
   "en": "In a plain statement vielleicht is the adverb 'maybe', not a particle. 'Der Bus kommt vielleicht gleich' = 'maybe the bus is coming soon'.",
   "ru": "В обычном утверждении vielleicht — это наречие «может быть», а не частица. «Der Bus kommt vielleicht gleich» = «может, автобус сейчас придёт».",
-  "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Der Bus kommt vielleicht gleich” = “belki otobüs birazdan gelir”.",
+  "tr": "Sıradan bir ifade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. “Der Bus kommt vielleicht gleich” = “belki otobüs birazdan gelir”.",
   "at": [
    "e443fd72"
   ]
@@ -8794,7 +8794,7 @@
  {
   "en": "It simply doesn't matter.",
   "ru": "Это просто неважно, и всё.",
-  "tr": "Fark etmez, hepsi bu, düşünecek bir şey yok.",
+  "tr": "Fark etmez, o kadar, düşünecek bir şey yok.",
   "at": [
    "ad1df328"
   ]
@@ -8818,7 +8818,7 @@
  {
   "en": "In a plain statement vielleicht is the adverb 'maybe', not a particle. 'Das ist vielleicht egal' = 'maybe it doesn't matter'.",
   "ru": "В обычном утверждении vielleicht — это наречие «может быть», а не частица. «Das ist vielleicht egal» = «может, это неважно».",
-  "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Das ist vielleicht egal” = “belki fark etmez”.",
+  "tr": "Sıradan bir ifade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. “Das ist vielleicht egal” = “belki fark etmez”.",
   "at": [
    "047fd190"
   ]
@@ -8898,7 +8898,7 @@
  {
   "en": "You're tired, that's what it is.",
   "ru": "Ты устал, вот в чём дело.",
-  "tr": "Yorgunsun, o kadar.",
+  "tr": "Yorgunsun, durum bu.",
   "at": [
    "1f9d5b6c"
   ]
@@ -8994,7 +8994,7 @@
  {
   "en": "As the adverb 'maybe you're tired' it's possible, but not a particle. Particle vielleicht only in the exclamation 'Du bist vielleicht müde!' ('Boy, are you tired!').",
   "ru": "Как наречие «может, ты устал» — возможно, но это не частица. Частица vielleicht — только в восклицании: «Du bist vielleicht müde!» («Ну ты и устал!»).",
-  "tr": "Zarf olarak “belki yorgunsun” mümkündür, ama bu parçacık değil. Parçacık olarak vielleicht yalnızca ünlemde olur: “Du bist vielleicht müde!” (“Amma da yorgunsun!”).",
+  "tr": "Zarf olarak “belki yorgunsun” mümkündür, ama bu vurgu sözcüğü değil. Vurgu sözcüğü olarak vielleicht yalnızca ünlemde olur: “Du bist vielleicht müde!” (“Amma da yorgunsun!”).",
   "at": [
    "be805c74"
   ]
@@ -9194,7 +9194,7 @@
  {
   "en": "In a plain statement vielleicht is the adverb 'maybe', not a particle. 'Du kannst vielleicht hierbleiben' = 'maybe you can stay here'.",
   "ru": "В обычном утверждении vielleicht — это наречие «может быть», а не частица. «Du kannst vielleicht hierbleiben» = «может, тебе можно остаться».",
-  "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Du kannst vielleicht hierbleiben” = “belki burada kalabilirsin”.",
+  "tr": "Sıradan bir ifade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. “Du kannst vielleicht hierbleiben” = “belki burada kalabilirsin”.",
   "at": [
    "5db8954a"
   ]
@@ -9274,7 +9274,7 @@
  {
   "en": "He's ill, that's why.",
   "ru": "Болеет он, вот и всё.",
-  "tr": "Hasta, o kadar.",
+  "tr": "Hasta, durum bu.",
   "at": [
    "9599177d"
   ]
@@ -9370,7 +9370,7 @@
  {
   "en": "In a plain statement vielleicht is the adverb 'maybe', not a particle. 'Er ist vielleicht krank' = 'maybe he's ill'.",
   "ru": "В обычном утверждении vielleicht — это наречие «может быть», а не частица. «Er ist vielleicht krank» = «может, он болен».",
-  "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Er ist vielleicht krank” = “belki hastadır”.",
+  "tr": "Sıradan bir ifade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. “Er ist vielleicht krank” = “belki hastadır”.",
   "at": [
    "397269d1"
   ]
@@ -9466,7 +9466,7 @@
  {
   "en": "I simply didn't mean it that way.",
   "ru": "Я просто не это имел в виду.",
-  "tr": "Öyle demek istemedim, hepsi bu.",
+  "tr": "Öyle demek istemedim, o kadar.",
   "at": [
    "a09177dc"
   ]
@@ -9522,7 +9522,7 @@
  {
   "en": "In a statement vielleicht is the adverb: 'maybe it wasn't meant like that' — not the particle.",
   "ru": "В утверждении vielleicht — наречие: «может быть, это было сказано не так», а не частица.",
-  "tr": "İfade cümlesinde vielleicht parçacık değil, zarftır: “belki öyle söylenmemişti”.",
+  "tr": "İfade cümlesinde vielleicht vurgu sözcüğü değil, zarftır: “belki öyle söylenmemişti”.",
   "at": [
    "1893c928"
   ]
@@ -9722,7 +9722,7 @@
  {
   "en": "In a plain statement vielleicht is the adverb 'maybe', not a particle. 'Wir können vielleicht morgen gehen' = 'maybe we can go tomorrow'.",
   "ru": "В обычном утверждении vielleicht — это наречие «может быть», а не частица. «Wir können vielleicht morgen gehen» = «может, пойдём завтра».",
-  "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Wir können vielleicht morgen gehen” = “belki yarın gideriz”.",
+  "tr": "Sıradan bir ifade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. “Wir können vielleicht morgen gehen” = “belki yarın gideriz”.",
   "at": [
    "14f629c4"
   ]
@@ -9802,7 +9802,7 @@
  {
   "en": "That just happens.",
   "ru": "Ну бывает, что уж тут.",
-  "tr": "Olur, o kadar.",
+  "tr": "Olur, durum bu.",
   "at": [
    "adf25227"
   ]
@@ -9818,7 +9818,7 @@
  {
   "en": "That just happens sometimes.",
   "ru": "Такое просто бывает.",
-  "tr": "Böyle şeyler olur, kimsenin suçu yok, hepsi bu.",
+  "tr": "Böyle şeyler olur, kimsenin suçu yok, o kadar.",
   "at": [
    "2cb4d737"
   ]
@@ -9850,7 +9850,7 @@
  {
   "en": "Possible, but mal here is einmal ('now and then'), not the particle. Typical: 'Das kann schon mal passieren'.",
   "ru": "Возможно, но mal здесь = einmal («иногда, разок»), а не частица. Типично: Das kann schon mal passieren.",
-  "tr": "Mümkündür, ama mal burada parçacık değil, einmal (“arada bir, bir kere”) anlamındadır. Tipik olarak: Das kann schon mal passieren.",
+  "tr": "Mümkündür, ama mal burada vurgu sözcüğü değil, einmal (“arada bir, bir kere”) anlamındadır. Tipik olarak: Das kann schon mal passieren.",
   "at": [
    "b92c25d4"
   ]
@@ -9890,7 +9890,7 @@
  {
   "en": "In a plain statement vielleicht is the adverb 'maybe', not a particle. 'Das kann vielleicht passieren' = 'that might happen'.",
   "ru": "В обычном утверждении vielleicht — это наречие «может быть», а не частица. «Das kann vielleicht passieren» = «может, такое и случится».",
-  "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Das kann vielleicht passieren” = “belki böyle bir şey olur”.",
+  "tr": "Sıradan bir ifade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. “Das kann vielleicht passieren” = “belki böyle bir şey olur”.",
   "at": [
    "d7146aeb"
   ]
@@ -10010,7 +10010,7 @@
  {
   "en": "You're simply right.",
   "ru": "Ты просто прав, и всё.",
-  "tr": "Haklısın, hepsi bu, tartışacak bir şey yok.",
+  "tr": "Haklısın, o kadar, tartışacak bir şey yok.",
   "at": [
    "86aa4b40"
   ]
@@ -10074,7 +10074,7 @@
  {
   "en": "In a plain statement vielleicht is the adverb 'maybe', not a particle. 'Du hast vielleicht recht' = 'maybe you're right'.",
   "ru": "В обычном утверждении vielleicht — это наречие «может быть», а не частица. «Du hast vielleicht recht» = «может, ты и прав».",
-  "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Du hast vielleicht recht” = “belki haklısın”.",
+  "tr": "Sıradan bir ifade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. “Du hast vielleicht recht” = “belki haklısın”.",
   "at": [
    "cf7382ac"
   ]
@@ -10226,7 +10226,7 @@
  {
   "en": "In a plain statement vielleicht is the adverb 'maybe', not a particle. 'Ich habe vielleicht angerufen' = 'maybe I did call'.",
   "ru": "В обычном утверждении vielleicht — это наречие «может быть», а не частица. «Ich habe vielleicht angerufen» = «может, я и звонил».",
-  "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Ich habe vielleicht angerufen” = “belki aramışımdır”.",
+  "tr": "Sıradan bir ifade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. “Ich habe vielleicht angerufen” = “belki aramışımdır”.",
   "at": [
    "fea0027e"
   ]
@@ -10362,7 +10362,7 @@
  {
   "en": "In a plain statement vielleicht is the adverb 'maybe', not a particle. 'Das wird vielleicht klappen' = 'maybe it'll work'.",
   "ru": "В обычном утверждении vielleicht — это наречие «может быть», а не частица. «Das wird vielleicht klappen» = «может, получится».",
-  "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Das wird vielleicht klappen” = “belki olur”.",
+  "tr": "Sıradan bir ifade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. “Das wird vielleicht klappen” = “belki olur”.",
   "at": [
    "e48ea254"
   ]
@@ -10442,7 +10442,7 @@
  {
   "en": "I have to work, that's just how it is.",
   "ru": "Мне, увы, надо работать.",
-  "tr": "Çalışmam lazım, o kadar.",
+  "tr": "Çalışmam lazım, durum bu.",
   "at": [
    "e886a0f9"
   ]
@@ -10514,7 +10514,7 @@
  {
   "en": "I simply have to work.",
   "ru": "Мне просто надо работать.",
-  "tr": "Çalışmam lazım, hepsi bu, kaçarı yok.",
+  "tr": "Çalışmam lazım, o kadar, kaçarı yok.",
   "at": [
    "71eb67f1"
   ]
@@ -10554,7 +10554,7 @@
  {
   "en": "In a plain statement vielleicht is the adverb 'maybe', not a particle. 'Ich muss vielleicht arbeiten' = 'I might have to work'.",
   "ru": "В обычном утверждении vielleicht — это наречие «может быть», а не частица. «Ich muss vielleicht arbeiten» = «может, мне придётся работать».",
-  "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Ich muss vielleicht arbeiten” = “belki çalışmam gerekir”.",
+  "tr": "Sıradan bir ifade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. “Ich muss vielleicht arbeiten” = “belki çalışmam gerekir”.",
   "at": [
    "08979e0f"
   ]
@@ -10690,7 +10690,7 @@
  {
   "en": "Here vielleicht is the adverb, not the particle: 'perhaps you could take a seat' — a cautious suggestion.",
   "ru": "Здесь vielleicht — наречие, а не частица: «может, вы присядете?» — осторожное предложение.",
-  "tr": "Burada vielleicht parçacık değil, zarftır: “belki oturursunuz?” — temkinli bir öneri.",
+  "tr": "Burada vielleicht vurgu sözcüğü değil, zarftır: “belki oturursunuz?” — temkinli bir öneri.",
   "at": [
    "9fd7f86a"
   ]
@@ -10842,7 +10842,7 @@
  {
   "en": "As the adverb 'maybe not bad' it's odd for something you're tasting. Particle vielleicht is exclamatory: 'Der ist vielleicht lecker!'.",
   "ru": "Как наречие: «может, неплохо» — странно о том, что пробуешь. Частица vielleicht — в восклицании: «Der ist vielleicht lecker!».",
-  "tr": "Zarf olarak: “belki fena değil” — tadına baktığın şey için tuhaf. Parçacık olarak vielleicht ünlemde olur: “Der ist vielleicht lecker!”.",
+  "tr": "Zarf olarak: “belki fena değil” — tadına baktığın şey için tuhaf. Vurgu sözcüğü olarak vielleicht ünlemde olur: “Der ist vielleicht lecker!”.",
   "at": [
    "2fdb3679"
   ]
@@ -10978,7 +10978,7 @@
  {
   "en": "In a plain statement vielleicht is the adverb 'maybe', not a particle. 'Ich bin vielleicht gleich fertig' = 'I might be done soon'.",
   "ru": "В обычном утверждении vielleicht — это наречие «может быть», а не частица. «Ich bin vielleicht gleich fertig» = «может, я скоро закончу».",
-  "tr": "Sıradan bir ifade cümlesinde vielleicht parçacık değil, “belki” zarfıdır. “Ich bin vielleicht gleich fertig” = “belki birazdan bitiririm”.",
+  "tr": "Sıradan bir ifade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır. “Ich bin vielleicht gleich fertig” = “belki birazdan bitiririm”.",
   "at": [
    "b62b4e6f"
   ]
@@ -11098,7 +11098,7 @@
  {
   "en": "In a statement vielleicht is the adverb 'maybe', not a particle: 'Sie dürfen hier vielleicht rauchen' = 'maybe you're allowed to smoke here'.",
   "ru": "В утверждении vielleicht — наречие «может быть», а не частица: «Sie dürfen hier vielleicht rauchen» = «может, здесь можно курить».",
-  "tr": "İfade cümlesinde vielleicht parçacık değil, “belki” zarfıdır: “Sie dürfen hier vielleicht rauchen” = “belki burada sigara içilebilir”.",
+  "tr": "İfade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır: “Sie dürfen hier vielleicht rauchen” = “belki burada sigara içilebilir”.",
   "at": [
    "c2149a9b"
   ]
@@ -11122,7 +11122,7 @@
  {
   "en": "einfach = 'just like that': 'you can simply smoke here' — the adverb, not the particle.",
   "ru": "einfach = «просто так»: «здесь можно просто курить» — наречие, а не частица.",
-  "tr": "einfach = “öylece”: “burada öylece sigara içebilirsiniz” — parçacık değil, zarf.",
+  "tr": "einfach = “öylece”: “burada öylece sigara içebilirsiniz” — vurgu sözcüğü değil, zarf.",
   "at": [
    "92a5f9ac"
   ]
@@ -11186,7 +11186,7 @@
  {
   "en": "schon here = 'already': 'he's already forgotten' — not the particle.",
   "ru": "schon здесь = «уже»: «он уже забыл» — не частица.",
-  "tr": "schon burada “çoktan” demektir: “çoktan unuttu” — parçacık değil.",
+  "tr": "schon burada “çoktan” demektir: “çoktan unuttu” — vurgu sözcüğü değil.",
   "at": [
    "97fc9df5"
   ]
@@ -11210,7 +11210,7 @@
  {
   "en": "He just forgot, that's how it is.",
   "ru": "Ну, забыл он, бывает.",
-  "tr": "Unuttu, o kadar.",
+  "tr": "Unuttu, durum bu.",
   "at": [
    "907959eb"
   ]
@@ -11258,7 +11258,7 @@
  {
   "en": "In a statement vielleicht is the adverb 'maybe', not a particle: 'Das hat er vielleicht vergessen' = 'maybe he forgot'.",
   "ru": "В утверждении vielleicht — наречие «может быть», а не частица: «Das hat er vielleicht vergessen» = «может, он забыл».",
-  "tr": "İfade cümlesinde vielleicht parçacık değil, “belki” zarfıdır: “Das hat er vielleicht vergessen” = “belki unutmuştur”.",
+  "tr": "İfade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır: “Das hat er vielleicht vergessen” = “belki unutmuştur”.",
   "at": [
    "da0a3eab"
   ]
@@ -11426,7 +11426,7 @@
  {
   "en": "In a statement vielleicht is the adverb 'maybe', not a particle: 'Ich komme vielleicht morgen vorbei' = 'maybe I'll drop by tomorrow'.",
   "ru": "В утверждении vielleicht — наречие «может быть», а не частица: «Ich komme vielleicht morgen vorbei» = «может, завтра зайду».",
-  "tr": "İfade cümlesinde vielleicht parçacık değil, “belki” zarfıdır: “Ich komme vielleicht morgen vorbei” = “belki yarın uğrarım”.",
+  "tr": "İfade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır: “Ich komme vielleicht morgen vorbei” = “belki yarın uğrarım”.",
   "at": [
    "8ebf55f9"
   ]
@@ -11570,7 +11570,7 @@
  {
   "en": "In a statement vielleicht is the adverb 'maybe', not a particle: 'Sie können vielleicht du sagen' = 'maybe you can use du'.",
   "ru": "В утверждении vielleicht — наречие «может быть», а не частица: «Sie können vielleicht du sagen» = «может, вам можно на ты».",
-  "tr": "İfade cümlesinde vielleicht parçacık değil, “belki” zarfıdır: “Sie können vielleicht du sagen” = “belki bana ‘sen’ diyebilirsiniz”.",
+  "tr": "İfade cümlesinde vielleicht vurgu sözcüğü değil, “belki” zarfıdır: “Sie können vielleicht du sagen” = “belki bana ‘sen’ diyebilirsiniz”.",
   "at": [
    "673f8c3c"
   ]
@@ -11682,7 +11682,7 @@
  {
   "en": "Particle denn occurs only in questions, and an exclamation is a statement.",
   "ru": "Частица denn бывает только в вопросах, а восклицание — это утверждение.",
-  "tr": "denn parçacığı yalnızca sorularda olur; ünlem ise bir ifadedir.",
+  "tr": "denn vurgu sözcüğü yalnızca sorularda olur; ünlem ise bir ifadedir.",
   "at": [
    "19916ac5",
    "23f019d3",
@@ -11735,7 +11735,7 @@
  {
   "en": "It's just expensive, period.",
   "ru": "Дорого — вот и всё.",
-  "tr": "Pahalı, o kadar.",
+  "tr": "Pahalı, durum bu.",
   "at": [
    "75b63f4b"
   ]
@@ -11791,7 +11791,7 @@
  {
   "en": "bloß here means 'merely': 'it's merely expensive' makes little sense. The particle is for wishes and warnings: Sag bloß nichts!",
   "ru": "bloß здесь = «всего лишь»: «это всего лишь дорого» — смысл непонятен. Частица bloß — в пожеланиях и предостережениях: Sag bloß nichts!",
-  "tr": "bloß burada “yalnızca” anlamında: “bu yalnızca pahalı” — anlamı belirsiz. Parçacık olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
+  "tr": "bloß burada “yalnızca” anlamında: “bu yalnızca pahalı” — anlamı belirsiz. Vurgu sözcüğü olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
   "at": [
    "4edc0960"
   ]
@@ -11799,7 +11799,7 @@
  {
   "en": "Here nur can only mean 'only': 'it's only expensive' (but otherwise fine?). As a particle nur works in wishes (\"Wäre er nur hier!\").",
   "ru": "Здесь nur читается только как «только»: «это только дорого» (а в остальном?). Как частица nur бывает, например, в пожеланиях («Wäre er nur hier!»).",
-  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “bu yalnızca pahalı” (ya geri kalanı?). Parçacık olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
+  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “bu yalnızca pahalı” (ya geri kalanı?). Vurgu sözcüğü olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
   "at": [
    "a98f135f"
   ]
@@ -11848,7 +11848,7 @@
  {
   "en": "It's just plain expensive!",
   "ru": "Это просто дорого!",
-  "tr": "Pahalı, hepsi bu!",
+  "tr": "Pahalı, o kadar!",
   "at": [
    "ee73facb"
   ]
@@ -11856,7 +11856,7 @@
  {
   "en": "einfach heightens the verdict: 'it's just plain expensive, full stop'. Used when someone pushes you to buy.",
   "ru": "einfach подчёркивает оценку: «это просто дорого, и точка». Когда тебя уговаривают купить.",
-  "tr": "einfach değerlendirmeyi kesinleştirir: “pahalı, hepsi bu”. Seni almaya ikna etmeye çalıştıklarında.",
+  "tr": "einfach değerlendirmeyi kesinleştirir: “pahalı, o kadar”. Seni almaya ikna etmeye çalıştıklarında.",
   "at": [
    "a0cbc3b4"
   ]
@@ -11976,7 +11976,7 @@
  {
   "en": "eben turns the exclamation into a curt 'you've grown, that's all' — an explanation or a retort, not surprise on seeing her.",
   "ru": "eben превращает восклицание в сухое «выросла — и всё»: это объяснение или реплика в споре, а не удивление при встрече.",
-  "tr": "eben ünlemi kuru bir “büyüdün, o kadar” sözüne çevirir: bu bir açıklama ya da tartışmada bir söz, karşılaşınca şaşkınlık değil.",
+  "tr": "eben ünlemi kuru bir “büyüdün, durum bu” sözüne çevirir: bu bir açıklama ya da tartışmada bir söz, karşılaşınca şaşkınlık değil.",
   "at": [
    "e0d31eee"
   ]
@@ -12016,7 +12016,7 @@
  {
   "en": "bloß here means 'merely': 'you've merely grown'. The particle is for wishes and warnings: Sag bloß nichts!",
   "ru": "bloß здесь = «всего лишь»: «ты всего лишь выросла». Частица bloß — в пожеланиях и предостережениях: Sag bloß nichts!",
-  "tr": "bloß burada “yalnızca” anlamında: “yalnızca büyüdün”. Parçacık olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
+  "tr": "bloß burada “yalnızca” anlamında: “yalnızca büyüdün”. Vurgu sözcüğü olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
   "at": [
    "b958a662"
   ]
@@ -12024,7 +12024,7 @@
  {
   "en": "Here nur can only mean 'only': 'you've only grown (nothing else)'. As a particle nur works in wishes (\"Wäre er nur hier!\").",
   "ru": "Здесь nur читается только как «только»: «ты только выросла (и больше ничего)». Как частица nur бывает, например, в пожеланиях («Wäre er nur hier!»).",
-  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “yalnızca büyüdün (başka bir şey değil)”. Parçacık olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
+  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “yalnızca büyüdün (başka bir şey değil)”. Vurgu sözcüğü olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
   "at": [
    "21e97a2f"
   ]
@@ -12152,7 +12152,7 @@
  {
   "en": "eben with praise gives a curt 'it tastes good, that's all there is to it' — a retort in an argument, not a compliment to Grandma.",
   "ru": "eben с похвалой даёт сухое «вкусно — и всё тут»: так отрезают в споре, а не хвалят бабушку.",
-  "tr": "eben övgüyle birlikte kuru bir “lezzetli, o kadar” verir: tartışmayı böyle keserler, büyükanneyi böyle övmezler.",
+  "tr": "eben övgüyle birlikte kuru bir “lezzetli, durum bu” verir: tartışmayı böyle keserler, büyükanneyi böyle övmezler.",
   "at": [
    "16c5916d"
   ]
@@ -12200,7 +12200,7 @@
  {
   "en": "bloß here means 'merely': 'it merely tastes good'. The particle is for wishes and warnings: Sag bloß nichts!",
   "ru": "bloß здесь = «всего лишь»: «это всего лишь вкусно». Частица bloß — в пожеланиях и предостережениях: Sag bloß nichts!",
-  "tr": "bloß burada “yalnızca” anlamında: “bu yalnızca lezzetli”. Parçacık olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
+  "tr": "bloß burada “yalnızca” anlamında: “bu yalnızca lezzetli”. Vurgu sözcüğü olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
   "at": [
    "f8593171"
   ]
@@ -12208,7 +12208,7 @@
  {
   "en": "Here nur can only mean 'only': 'it only tastes good (but isn't healthy)'. As a particle nur works in wishes (\"Wäre er nur hier!\").",
   "ru": "Здесь nur читается только как «только»: «это только вкусно (но не полезно)». Как частица nur бывает, например, в пожеланиях («Wäre er nur hier!»).",
-  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “bu yalnızca lezzetli (ama sağlıklı değil)”. Parçacık olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
+  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “bu yalnızca lezzetli (ama sağlıklı değil)”. Vurgu sözcüğü olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
   "at": [
    "67f0de36"
   ]
@@ -12392,7 +12392,7 @@
  {
   "en": "bloß here means 'merely': 'it was merely a day' (nothing more). The particle is for wishes and warnings: Sag bloß nichts!",
   "ru": "bloß здесь = «всего лишь»: «это был всего лишь день» (не больше). Частица bloß — в пожеланиях и предостережениях: Sag bloß nichts!",
-  "tr": "bloß burada “yalnızca” anlamında: “bu yalnızca bir gündü” (fazlası değil). Parçacık olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
+  "tr": "bloß burada “yalnızca” anlamında: “bu yalnızca bir gündü” (fazlası değil). Vurgu sözcüğü olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
   "at": [
    "3ce99aa3"
   ]
@@ -12432,7 +12432,7 @@
  {
   "en": "Here etwa = 'about': 'about a day' (duration). As a particle etwa only works in questions: \"War das etwa schon alles?\".",
   "ru": "Здесь etwa = «примерно»: «примерно день» (по длительности). Частицей etwa бывает только в вопросах: «War das etwa schon alles?».",
-  "tr": "Burada etwa = “yaklaşık”: “yaklaşık bir gün” (süre olarak). etwa parçacık olarak yalnızca sorularda olur: “War das etwa schon alles?”.",
+  "tr": "Burada etwa = “yaklaşık”: “yaklaşık bir gün” (süre olarak). etwa vurgu sözcüğü olarak yalnızca sorularda olur: “War das etwa schon alles?”.",
   "at": [
    "e2891c5e"
   ]
@@ -12504,7 +12504,7 @@
  {
   "en": "Like halt, eben belongs in statements (\"Es ist eben Winter\"); here it would read as 'just now'.",
   "ru": "Как и halt, eben — частица утверждений («Es ist eben Winter»). Здесь прочиталось бы как «только что».",
-  "tr": "halt gibi eben de ifade cümlelerinin parçacığıdır (“Es ist eben Winter”). Burada “az önce” diye okunurdu.",
+  "tr": "halt gibi eben de ifade cümlelerinin vurgu sözcüğüdür (“Es ist eben Winter”). Burada “az önce” diye okunurdu.",
   "at": [
    "aae9605e"
   ]
@@ -12592,7 +12592,7 @@
  {
   "en": "eh ('anyway') belongs in statements; \"Es ist eh kalt\" is fine, but not this exclamation.",
   "ru": "eh («всё равно») — частица утверждений; «Es ist eh kalt» возможно, но не в этом восклицании.",
-  "tr": "eh (“nasılsa”) ifade cümlelerinin parçacığıdır; “Es ist eh kalt” mümkün, ama bu ünlemde değil.",
+  "tr": "eh (“nasılsa”) ifade cümlelerinin vurgu sözcüğüdür; “Es ist eh kalt” mümkün, ama bu ünlemde değil.",
   "at": [
    "a6a88e71"
   ]
@@ -12672,7 +12672,7 @@
  {
   "en": "eben with praise gives a curt 'it's nice here, period' — a retort in an argument, not admiration of the view.",
   "ru": "eben с похвалой даёт сухое «здесь красиво — и всё тут»: реплика в споре, а не восхищение видом.",
-  "tr": "eben övgüyle birlikte kuru bir “burası güzel, o kadar” verir: tartışmada bir söz, manzaraya hayranlık değil.",
+  "tr": "eben övgüyle birlikte kuru bir “burası güzel, durum bu” verir: tartışmada bir söz, manzaraya hayranlık değil.",
   "at": [
    "c6340b9f"
   ]
@@ -12720,7 +12720,7 @@
  {
   "en": "bloß here means 'merely': 'it's merely nice here'. The particle is for wishes and warnings: Sag bloß nichts!",
   "ru": "bloß здесь = «всего лишь»: «здесь всего лишь красиво». Частица bloß — в пожеланиях и предостережениях: Sag bloß nichts!",
-  "tr": "bloß burada “yalnızca” anlamında: “burası yalnızca güzel”. Parçacık olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
+  "tr": "bloß burada “yalnızca” anlamında: “burası yalnızca güzel”. Vurgu sözcüğü olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
   "at": [
    "5eaede4b"
   ]
@@ -12728,7 +12728,7 @@
  {
   "en": "Here nur can only mean 'only': 'it's only nice here (nothing else)'. As a particle nur works in wishes (\"Wäre er nur hier!\").",
   "ru": "Здесь nur читается только как «только»: «здесь только красиво (больше ничего)». Как частица nur бывает, например, в пожеланиях («Wäre er nur hier!»).",
-  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “burası yalnızca güzel (başka bir şey yok)”. Parçacık olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
+  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “burası yalnızca güzel (başka bir şey yok)”. Vurgu sözcüğü olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
   "at": [
    "2212b028"
   ]
@@ -12872,7 +12872,7 @@
  {
   "en": "eben with praise gives a curt 'it's great, period' — a retort in an argument, not a compliment.",
   "ru": "eben с похвалой даёт сухое «здорово — и всё тут»: реплика в споре, а не комплимент.",
-  "tr": "eben övgüyle birlikte kuru bir “harika, o kadar” verir: tartışmada bir söz, iltifat değil.",
+  "tr": "eben övgüyle birlikte kuru bir “harika, durum bu” verir: tartışmada bir söz, iltifat değil.",
   "at": [
    "096662ba"
   ]
@@ -12920,7 +12920,7 @@
  {
   "en": "bloß here means 'merely': 'it's merely great'. The particle is for wishes and warnings: Sag bloß nichts!",
   "ru": "bloß здесь = «всего лишь»: «это всего лишь здорово». Частица bloß — в пожеланиях и предостережениях: Sag bloß nichts!",
-  "tr": "bloß burada “yalnızca” anlamında: “bu yalnızca harika”. Parçacık olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
+  "tr": "bloß burada “yalnızca” anlamında: “bu yalnızca harika”. Vurgu sözcüğü olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
   "at": [
    "4a457f2e"
   ]
@@ -12928,7 +12928,7 @@
  {
   "en": "Here nur can only mean 'only': 'it's only great'. As a particle nur works in wishes (\"Wäre er nur hier!\").",
   "ru": "Здесь nur читается только как «только»: «это только здорово». Как частица nur бывает, например, в пожеланиях («Wäre er nur hier!»).",
-  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “bu yalnızca harika”. Parçacık olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
+  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “bu yalnızca harika”. Vurgu sözcüğü olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
   "at": [
    "261268cf"
   ]
@@ -13072,7 +13072,7 @@
  {
   "en": "eben gives a curt matter-of-fact explanation ('lots of books, that's why'); as an exclamation on seeing the shelves it's odd.",
   "ru": "eben даёт сухое объяснение («книг много — вот и всё»); как восклицание при виде полок звучит странно.",
-  "tr": "eben kuru bir açıklama verir (“kitap çok, o kadar”); rafları görünce ünlem olarak kulağa tuhaf gelir.",
+  "tr": "eben kuru bir açıklama verir (“kitap çok, durum bu”); rafları görünce ünlem olarak kulağa tuhaf gelir.",
   "at": [
    "cb60eb81"
   ]
@@ -13112,7 +13112,7 @@
  {
   "en": "bloß here means 'merely': 'you merely have a lot of books'. The particle is for wishes and warnings: Sag bloß nichts!",
   "ru": "bloß здесь = «всего лишь»: «у тебя всего лишь много книг». Частица bloß — в пожеланиях и предостережениях: Sag bloß nichts!",
-  "tr": "bloß burada “yalnızca” anlamında: “yalnızca çok kitabın var”. Parçacık olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
+  "tr": "bloß burada “yalnızca” anlamında: “yalnızca çok kitabın var”. Vurgu sözcüğü olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
   "at": [
    "d35066a1"
   ]
@@ -13120,7 +13120,7 @@
  {
   "en": "Here nur can only mean 'only': 'you only have lots of books (nothing else)'. Particle nur is for wishes: 'Wäre er nur hier!'",
   "ru": "Здесь nur = «только»: «у тебя только много книг (и всё)». Частица nur — в пожеланиях: Wäre er nur hier!",
-  "tr": "Burada nur = “yalnızca”: “yalnızca çok kitabın var (başka bir şey değil)”. Parçacık olarak nur dileklerde olur: Wäre er nur hier!",
+  "tr": "Burada nur = “yalnızca”: “yalnızca çok kitabın var (başka bir şey değil)”. Vurgu sözcüğü olarak nur dileklerde olur: Wäre er nur hier!",
   "at": [
    "d052c012"
   ]
@@ -13152,7 +13152,7 @@
  {
   "en": "Here etwa = 'about': 'about many books' is nonsense. Particle etwa is for questions: \"Hast du etwa alle gelesen?\".",
   "ru": "Здесь etwa = «примерно»: «примерно много книг» — бессмыслица. Частица etwa — в вопросах: «Hast du etwa alle gelesen?».",
-  "tr": "Burada etwa = “yaklaşık”: “yaklaşık çok kitap” — anlamsız. Parçacık olarak etwa sorularda olur: “Hast du etwa alle gelesen?”.",
+  "tr": "Burada etwa = “yaklaşık”: “yaklaşık çok kitap” — anlamsız. Vurgu sözcüğü olarak etwa sorularda olur: “Hast du etwa alle gelesen?”.",
   "at": [
    "92fa8016"
   ]
@@ -13224,7 +13224,7 @@
  {
   "en": "Here mal is einmal, 'for once': 'you got lucky for once!' — natural, but the adverb, not the particle.",
   "ru": "Здесь mal = einmal «хоть раз»: «тебе хоть раз повезло!» — живо, но это наречие, а не частица.",
-  "tr": "Burada mal = einmal, “bir kere olsun”: “bir kere olsun şansın yaver gitti!” — canlı, ama bu bir zarf, parçacık değil.",
+  "tr": "Burada mal = einmal, “bir kere olsun”: “bir kere olsun şansın yaver gitti!” — canlı, ama bu bir zarf, vurgu sözcüğü değil.",
   "at": [
    "f6f30cbc"
   ]
@@ -13264,7 +13264,7 @@
  {
   "en": "You were lucky, period.",
   "ru": "Повезло — и всё тут.",
-  "tr": "Şanslıydın, o kadar.",
+  "tr": "Şanslıydın, durum bu.",
   "at": [
    "ff16bf71"
   ]
@@ -13328,7 +13328,7 @@
  {
   "en": "bloß here = 'merely': 'you were merely lucky' — no longer an exclamation. Particle bloß is for wishes: 'Hätte ich bloß…!'",
   "ru": "bloß здесь = «всего лишь»: «тебе всего лишь повезло» — уже не восклицание. Частица bloß — в пожеланиях: Hätte ich bloß…!",
-  "tr": "bloß burada “yalnızca” anlamında: “yalnızca şanslıydın” — bu bir ünlem değil. Parçacık olarak bloß dileklerde olur: Hätte ich bloß…!",
+  "tr": "bloß burada “yalnızca” anlamında: “yalnızca şanslıydın” — bu bir ünlem değil. Vurgu sözcüğü olarak bloß dileklerde olur: Hätte ich bloß…!",
   "at": [
    "12069b0a"
   ]
@@ -13336,7 +13336,7 @@
  {
   "en": "nur here = 'only': 'it was only luck, no merit' — a useful phrase, but not the particle.",
   "ru": "nur здесь = «только»: «тебе просто повезло, заслуги нет» — полезная фраза, но не частица.",
-  "tr": "nur burada “yalnızca” demektir: “yalnızca şanslıydın, senin bir başarın yok” — işe yarar bir cümle, ama parçacık değil.",
+  "tr": "nur burada “yalnızca” demektir: “yalnızca şanslıydın, senin bir başarın yok” — işe yarar bir cümle, ama vurgu sözcüğü değil.",
   "at": [
    "1efc7e09"
   ]
@@ -13360,7 +13360,7 @@
  {
   "en": "You just plain got lucky!",
   "ru": "Тебе просто-напросто повезло!",
-  "tr": "Sadece şanslıydın, hepsi bu!",
+  "tr": "Sadece şanslıydın, o kadar!",
   "at": [
    "1b8c2adb"
   ]
@@ -13368,7 +13368,7 @@
  {
   "en": "einfach makes the verdict categorical: 'it was pure luck' — gently deflating someone who's proud of himself.",
   "ru": "einfach делает оценку категоричной: «это чистое везение» — слегка остужает того, кто гордится собой.",
-  "tr": "einfach değerlendirmeyi kesinleştirir: “sadece şanstı, hepsi bu” — kendiyle gururlanan birini biraz soğutur.",
+  "tr": "einfach değerlendirmeyi kesinleştirir: “sadece şanstı, o kadar” — kendiyle gururlanan birini biraz soğutur.",
   "at": [
    "e79abd04"
   ]
@@ -13376,7 +13376,7 @@
  {
   "en": "etwa as a particle only appears in suspicious questions: \"Hast du etwa Glück gehabt?\" — 'don't tell me you got lucky?'. Here it could only mean 'approximately'.",
   "ru": "etwa-частица бывает только в вопросах с подозрением: «Hast du etwa Glück gehabt?» — «неужели повезло?». Здесь осталось бы лишь «примерно».",
-  "tr": "etwa parçacığı yalnızca kuşku bildiren sorularda olur: “Hast du etwa Glück gehabt?” — “yoksa şansın mı yaver gitti?”. Burada yalnızca “yaklaşık” kalırdı.",
+  "tr": "etwa vurgu sözcüğü yalnızca kuşku bildiren sorularda olur: “Hast du etwa Glück gehabt?” — “yoksa şansın mı yaver gitti?”. Burada yalnızca “yaklaşık” kalırdı.",
   "at": [
    "4dc3a40d"
   ]
@@ -13512,7 +13512,7 @@
  {
   "en": "bloß here means 'merely': 'you merely have nerves'. The particle is for wishes and warnings: Sag bloß nichts!",
   "ru": "bloß здесь = «всего лишь»: «у тебя всего лишь нервы». Частица bloß — в пожеланиях и предостережениях: Sag bloß nichts!",
-  "tr": "bloß burada “yalnızca” anlamında: “yalnızca cesaretin var”. Parçacık olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
+  "tr": "bloß burada “yalnızca” anlamında: “yalnızca cesaretin var”. Vurgu sözcüğü olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
   "at": [
    "19a1731c"
   ]
@@ -13520,7 +13520,7 @@
  {
   "en": "Here nur can only mean 'only': 'you only have nerves'. As a particle nur works in wishes (\"Wäre er nur hier!\").",
   "ru": "Здесь nur читается только как «только»: «у тебя только нервы». Как частица nur бывает, например, в пожеланиях («Wäre er nur hier!»).",
-  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “yalnızca cesaretin var”. Parçacık olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
+  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “yalnızca cesaretin var”. Vurgu sözcüğü olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
   "at": [
    "274ab4db"
   ]
@@ -13552,7 +13552,7 @@
  {
   "en": "etwa = 'approximately' is meaningless here; particle etwa is for questions: \"Hast du etwa Angst?\".",
   "ru": "etwa = «примерно» здесь бессмысленно; частица etwa — в вопросах: «Hast du etwa Angst?».",
-  "tr": "etwa = “yaklaşık” burada anlamsızdır; etwa parçacığı sorularda olur: “Hast du etwa Angst?”.",
+  "tr": "etwa = “yaklaşık” burada anlamsızdır; etwa vurgu sözcüğü sorularda olur: “Hast du etwa Angst?”.",
   "at": [
    "9b9987c7"
   ]
@@ -13584,7 +13584,7 @@
  {
   "en": "doch is the softest of the three: a quiet, wistful longing, 'I wish he were here'. Without a particle this wish sounds incomplete.",
   "ru": "doch — самое мягкое из трёх: тихая мечтательная тоска. Без частицы пожелание звучит неполно.",
-  "tr": "doch üçünün en yumuşağıdır: sessiz, hayalci bir özlem. Parçacık olmadan dilek kulağa eksik gelir.",
+  "tr": "doch üçünün en yumuşağıdır: sessiz, hayalci bir özlem. Vurgu sözcüğü olmadan dilek kulağa eksik gelir.",
   "at": [
    "af514e98"
   ]
@@ -13610,7 +13610,7 @@
  {
   "en": "Particle denn occurs only in questions (Was ist denn los?), and a wish isn't a question.",
   "ru": "Частица denn бывает только в вопросах (Was ist denn los?), а пожелание — не вопрос.",
-  "tr": "denn parçacığı yalnızca sorularda olur (Was ist denn los?), dilek ise soru değildir.",
+  "tr": "denn vurgu sözcüğü yalnızca sorularda olur (Was ist denn los?), dilek ise soru değildir.",
   "at": [
    "5955e3f9",
    "7e5b1a97",
@@ -13651,7 +13651,7 @@
  {
   "en": "Particle aber marks exclamations (Das ist aber teuer!); in a wish it reads as 'but': 'but if…'.",
   "ru": "Частица aber бывает в восклицаниях (Das ist aber teuer!); в пожелании она прочитается как «но»: «но если бы…».",
-  "tr": "aber parçacığı ünlemlerde olur (Das ist aber teuer!); dilekte “ama” diye okunur: “ama burada olsaydı…”.",
+  "tr": "aber vurgu sözcüğü ünlemlerde olur (Das ist aber teuer!); dilekte “ama” diye okunur: “ama burada olsaydı…”.",
   "at": [
    "59f1c63c",
    "5f480482",
@@ -13693,7 +13693,7 @@
  {
   "en": "In a wish vielleicht means 'maybe' and turns it into a hedged condition. The particle goes in exclamations: Das war vielleicht ein Tag!",
   "ru": "В пожелании vielleicht значит «может быть» и делает его осторожным условием. Частица — в восклицаниях: Das war vielleicht ein Tag!",
-  "tr": "Dilekte vielleicht “belki” demektir ve dileği temkinli bir koşula çevirir. Parçacık olarak ünlemlerde olur: Das war vielleicht ein Tag!",
+  "tr": "Dilekte vielleicht “belki” demektir ve dileği temkinli bir koşula çevirir. Vurgu sözcüğü olarak ünlemlerde olur: Das war vielleicht ein Tag!",
   "at": [
    "1b1f1a49",
    "41b79e17",
@@ -13712,7 +13712,7 @@
  {
   "en": "Particle etwa ('don't tell me…') occurs only in yes/no questions (Bist du etwa krank?); here it would just mean 'approximately'.",
   "ru": "Частица etwa («неужели?») бывает только в вопросах да/нет (Bist du etwa krank?); здесь это просто «примерно».",
-  "tr": "etwa parçacığı (“yoksa?”) yalnızca evet/hayır sorularında olur (Bist du etwa krank?); burada yalnızca “yaklaşık” demektir.",
+  "tr": "etwa vurgu sözcüğü (“yoksa?”) yalnızca evet/hayır sorularında olur (Bist du etwa krank?); burada yalnızca “yaklaşık” demektir.",
   "at": [
    "7afae673",
    "beb69ce5",
@@ -13972,7 +13972,7 @@
  {
   "en": "\"Das ist eben eine gute Idee\" — a dry 'that's that', out of place in an exclamation; eben can also mean 'just now'.",
   "ru": "«Das ist eben eine gute Idee» — сухое «вот и всё», в восклицании неуместно. eben также может значить «только что».",
-  "tr": "“Das ist eben eine gute Idee” — kuru bir “o kadar”, ünlemde yersiz. eben “az önce” de demek olabilir.",
+  "tr": "“Das ist eben eine gute Idee” — kuru bir “durum bu”, ünlemde yersiz. eben “az önce” de demek olabilir.",
   "at": [
    "c06fc4ee"
   ]
@@ -14020,7 +14020,7 @@
  {
   "en": "bloß here means 'merely': 'it's merely a good idea (not a plan)'. The particle is for wishes and warnings: Sag bloß nichts!",
   "ru": "bloß здесь = «всего лишь»: «это всего лишь хорошая идея (а не план)». Частица bloß — в пожеланиях и предостережениях: Sag bloß nichts!",
-  "tr": "bloß burada “yalnızca” anlamında: “bu yalnızca iyi bir fikir (plan değil)”. Parçacık olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
+  "tr": "bloß burada “yalnızca” anlamında: “bu yalnızca iyi bir fikir (plan değil)”. Vurgu sözcüğü olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
   "at": [
    "85e72082"
   ]
@@ -14028,7 +14028,7 @@
  {
   "en": "Here nur can only mean 'only': 'it's only a good idea (not yet a plan)'. As a particle nur works in wishes (\"Wäre er nur hier!\").",
   "ru": "Здесь nur читается только как «только»: «это только хорошая идея (пока не план)». Как частица nur бывает, например, в пожеланиях («Wäre er nur hier!»).",
-  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “bu yalnızca iyi bir fikir (henüz plan değil)”. Parçacık olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
+  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “bu yalnızca iyi bir fikir (henüz plan değil)”. Vurgu sözcüğü olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
   "at": [
    "25d2edf7"
   ]
@@ -14156,7 +14156,7 @@
  {
   "en": "eben gives a curt 'it's on time, period' — the opposite of surprise; odd as a reaction to the always-late train being on time.",
   "ru": "eben даёт сухое «поезд вовремя — и всё», противоположность удивлению; как реакция на вечно опаздывающий поезд звучит странно.",
-  "tr": "eben kuru bir “tren zamanında, o kadar” verir, şaşkınlığın tersi; hep geciken trene tepki olarak kulağa tuhaf gelir.",
+  "tr": "eben kuru bir “tren zamanında, durum bu” verir, şaşkınlığın tersi; hep geciken trene tepki olarak kulağa tuhaf gelir.",
   "at": [
    "b34389a3"
   ]
@@ -14196,7 +14196,7 @@
  {
   "en": "Here nur can only mean 'only': 'the train is only punctual'. Particle nur is for wishes: 'Wäre er nur hier!'",
   "ru": "Здесь nur = «только»: «поезд только пунктуален (и всё)». Частица nur — в пожеланиях: Wäre er nur hier!",
-  "tr": "Burada nur = “yalnızca”: “tren yalnızca dakik (başka bir şey değil)”. Parçacık olarak nur dileklerde olur: Wäre er nur hier!",
+  "tr": "Burada nur = “yalnızca”: “tren yalnızca dakik (başka bir şey değil)”. Vurgu sözcüğü olarak nur dileklerde olur: Wäre er nur hier!",
   "at": [
    "929c79c6"
   ]
@@ -14300,7 +14300,7 @@
  {
   "en": "Here schon reads as 'already': 'that's already too much' — natural, but temporal, not the particle. Concession would be \"Das ist schon viel\" (without 'zu').",
   "ru": "Здесь schon читается как «уже»: «это уже слишком» — естественно, но это временное schon, не частица. Уступку дало бы «Das ist schon viel» (без «zu»).",
-  "tr": "Burada schon “artık” diye okunur: “bu artık fazla” — doğal, ama bu zaman bildiren schon, parçacık değil. Kabulü “Das ist schon viel” (“zu” olmadan) verirdi.",
+  "tr": "Burada schon “artık” diye okunur: “bu artık fazla” — doğal, ama bu zaman bildiren schon, vurgu sözcüğü değil. Kabulü “Das ist schon viel” (“zu” olmadan) verirdi.",
   "at": [
    "711e19e3"
   ]
@@ -14316,7 +14316,7 @@
  {
   "en": "It's too much, that's all.",
   "ru": "Слишком много — и всё тут.",
-  "tr": "Çok fazla, o kadar.",
+  "tr": "Çok fazla, durum bu.",
   "at": [
    "f986a87d"
   ]
@@ -14324,7 +14324,7 @@
  {
   "en": "eben — a firm 'that's how it is', sharper than halt.",
   "ru": "eben — твёрдое «так и есть», резче, чем halt.",
-  "tr": "eben kesin bir “öyle, o kadar” demektir; halt kelimesinden sert.",
+  "tr": "eben kesin bir “öyle, durum bu” demektir; halt kelimesinden sert.",
   "at": [
    "983cbd5e"
   ]
@@ -14372,7 +14372,7 @@
  {
   "en": "bloß here means 'merely': 'it's merely too much'. The particle is for wishes and warnings: Sag bloß nichts!",
   "ru": "bloß здесь = «всего лишь»: «это всего лишь слишком много». Частица bloß — в пожеланиях и предостережениях: Sag bloß nichts!",
-  "tr": "bloß burada “yalnızca” anlamında: “bu yalnızca fazla”. Parçacık olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
+  "tr": "bloß burada “yalnızca” anlamında: “bu yalnızca fazla”. Vurgu sözcüğü olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
   "at": [
    "df9b00ca"
   ]
@@ -14380,7 +14380,7 @@
  {
   "en": "Here nur can only mean 'only': 'it's only too much'. As a particle nur works in wishes (\"Wäre er nur hier!\").",
   "ru": "Здесь nur читается только как «только»: «это только слишком много». Как частица nur бывает, например, в пожеланиях («Wäre er nur hier!»).",
-  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “bu yalnızca fazla”. Parçacık olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
+  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “bu yalnızca fazla”. Vurgu sözcüğü olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
   "at": [
    "61323765"
   ]
@@ -14396,7 +14396,7 @@
  {
   "en": "It's simply too much!",
   "ru": "Это просто слишком много!",
-  "tr": "Bu çok fazla, hepsi bu!",
+  "tr": "Bu çok fazla, o kadar!",
   "at": [
    "c6c2c7fd"
   ]
@@ -14404,7 +14404,7 @@
  {
   "en": "einfach stresses there's no arguing: 'it's simply too much'.",
   "ru": "einfach подчёркивает, что спорить нечего: «просто много — и всё».",
-  "tr": "einfach tartışacak bir şey olmadığını vurgular: “çok fazla, hepsi bu”.",
+  "tr": "einfach tartışacak bir şey olmadığını vurgular: “çok fazla, o kadar”.",
   "at": [
    "9dd003de"
   ]
@@ -14516,7 +14516,7 @@
  {
   "en": "It's loud here, period.",
   "ru": "Тут шумно — и всё тут.",
-  "tr": "Burası gürültülü, o kadar.",
+  "tr": "Burası gürültülü, durum bu.",
   "at": [
    "515f34b4"
   ]
@@ -14564,7 +14564,7 @@
  {
   "en": "bloß here means 'merely': 'it's merely loud here'. The particle is for wishes and warnings: Sag bloß nichts!",
   "ru": "bloß здесь = «всего лишь»: «здесь всего лишь шумно». Частица bloß — в пожеланиях и предостережениях: Sag bloß nichts!",
-  "tr": "bloß burada “yalnızca” anlamında: “burası yalnızca gürültülü”. Parçacık olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
+  "tr": "bloß burada “yalnızca” anlamında: “burası yalnızca gürültülü”. Vurgu sözcüğü olarak bloß dileklerde ve uyarılarda kullanılır: Sag bloß nichts!",
   "at": [
    "daae6391"
   ]
@@ -14572,7 +14572,7 @@
  {
   "en": "Here nur can only mean 'only': 'it's only loud here (otherwise fine)'. As a particle nur works in wishes (\"Wäre er nur hier!\").",
   "ru": "Здесь nur читается только как «только»: «здесь только шумно (в остальном хорошо)». Как частица nur бывает, например, в пожеланиях («Wäre er nur hier!»).",
-  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “burası yalnızca gürültülü (gerisi iyi)”. Parçacık olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
+  "tr": "Burada nur ancak “yalnızca” diye anlaşılır: “burası yalnızca gürültülü (gerisi iyi)”. Vurgu sözcüğü olarak nur örneğin dileklerde olur (“Wäre er nur hier!”).",
   "at": [
    "59a98b6c"
   ]
@@ -14596,7 +14596,7 @@
  {
   "en": "It's just so loud in here!",
   "ru": "Тут шумно — просто невозможно!",
-  "tr": "Burası çok gürültülü, hepsi bu!",
+  "tr": "Burası çok gürültülü, o kadar!",
   "at": [
    "18815cec"
   ]
@@ -14604,7 +14604,7 @@
  {
   "en": "einfach emphasises: 'it's just loud — impossible to talk'.",
   "ru": "einfach подчёркивает: «тут просто шумно — разговаривать невозможно».",
-  "tr": "einfach vurgular: “burası gürültülü, hepsi bu — konuşmak imkânsız”.",
+  "tr": "einfach vurgular: “burası gürültülü, o kadar — konuşmak imkânsız”.",
   "at": [
    "9e6a53fd"
   ]
@@ -14724,7 +14724,7 @@
  {
   "en": "eben = 'precisely': 'you're a treasure, period' — a retort in an argument, not thanks.",
   "ru": "eben = «вот именно»: «ты сокровище — и всё тут» — реплика в споре, а не благодарность.",
-  "tr": "eben = “aynen”: “sen bir tanesin, o kadar” — tartışmada bir söz, teşekkür değil.",
+  "tr": "eben = “aynen”: “sen bir tanesin, durum bu” — tartışmada bir söz, teşekkür değil.",
   "at": [
    "1e271d1b"
   ]
@@ -14772,7 +14772,7 @@
  {
   "en": "nur here = 'only': 'you're only a treasure' — nonsense. Particle nur goes in wishes (Wäre er nur hier!).",
   "ru": "nur здесь = «только»: «ты только сокровище» — бессмыслица. Частица nur — в пожеланиях (Wäre er nur hier!).",
-  "tr": "nur burada “yalnızca” demektir: “sen yalnızca bir tanesin” — anlamsız. Parçacık olarak nur dileklerde olur (Wäre er nur hier!).",
+  "tr": "nur burada “yalnızca” demektir: “sen yalnızca bir tanesin” — anlamsız. Vurgu sözcüğü olarak nur dileklerde olur (Wäre er nur hier!).",
   "at": [
    "e3f7f694"
   ]
@@ -14812,7 +14812,7 @@
  {
   "en": "Particle etwa ('don't tell me…') only occurs in yes/no questions; in an exclamation it's 'approximately' — nonsense.",
   "ru": "Частица etwa («неужели?») бывает только в вопросах да/нет; в восклицании это «примерно» — бессмыслица.",
-  "tr": "etwa parçacığı (“yoksa?”) yalnızca evet/hayır sorularında olur; ünlemde “yaklaşık” demektir — anlamsız.",
+  "tr": "etwa vurgu sözcüğü (“yoksa?”) yalnızca evet/hayır sorularında olur; ünlemde “yaklaşık” demektir — anlamsız.",
   "at": [
    "0e1e5278"
   ]

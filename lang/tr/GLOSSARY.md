@@ -11,15 +11,17 @@
 
 | что | правило | примеры |
 |---|---|---|
-| место `{0}`, `{1}` в шаблонах (читалка, интерфейс) | **аффикс к `{0}` не приставляем никогда.** `{0}` стоит отдельно: перед турецким «словом-обёрткой» с аффиксом, перед послелогом, после двоеточия, в скобках | `{0} kelimesinin küçültmesi`, `{0} ile ilgili`, `eski yazım: {0} = {1}`, `“{0}” harfi` |
+| место `{0}`, `{1}` в шаблонах (читалка, интерфейс) | **аффикс к `{0}` не приставляем никогда.** `{0}` стоит отдельно: перед турецким «словом-обёрткой» с аффиксом, перед послелогом, после двоеточия, в скобках | `{0} kelimesinin küçültme biçimi`, `{0} ile ilgili`, `eski yazım: {0} = {1}`, `“{0}” harfi` |
 | немецкие слова и примеры в заметках (любые, их тысячи) | так же: без аффикса, через слово-обёртку | *Haus kelimesi*, *laufen fiilinden*, *Kısaltma, açılımı: X* |
-| **закрытый список немецких названий** — падежи, времена, разделы приложения | можно апостроф + аффикс, **только формами из таблицы §0а** (не подбирать заново) | *Dativ'de, Akkusativ'i, Perfekt'te, Wortschatz'a ekle* |
+| **закрытый список немецких названий** — падежи, времена, разделы приложения | можно апостроф + аффикс, **только формами из таблицы §0а** (не подбирать заново); **падежи — без апострофа, через *hâli* / *ile*** (§0б) | *Perfekt'te, Wortschatz'a ekle*; *Dativ hâlinde, Akkusativ ile* |
 | немецкие названия, где чтение неясно (с цифрой: *Partizip II, Futur I, Konjunktiv II*; из двух слов) | только через обёртку | *Partizip II biçimi*, *Konjunktiv II ile*, *Futur I zamanında* |
 | числа в `{0}` | без аффикса: порядковое — точкой, «на столько-то» — отдельным словом | `{0}.`, `{0}. kez`, `{0} dakikalık`, `{0} buçuk` |
 | турецкие слова-термины (строчные: *artikel*, *modal*) | аффикс обычный, без апострофа | *artikelsiz*, *artikelle*, *modal fiiller* |
 | имена людей и мест в переводах предложений (живой турецкий текст) | как в обычном турецком: апостроф + аффикс (решение Алёны 27.11) | *Anna'nın*, *Berlin'e*, *1 Mayıs'tan* |
 
 Было в черновике 1: падежи только через обёртку (*Dativ hâlinde*). «Турецкая Worterbuch» предлагает апостроф (*Dativ'de*): так пишут турецкие учебники немецкого, у всех четырёх падежей одна гармония (*-iv*), а в словаре таких мест сотни. **Взято предложение «Турецкой Worterbuch»**, но только для закрытого списка из §0а — тогда формы проверяются по таблице, а не на слух.
+
+**Изменено 05.12 (решение Алёны по ответу носителя, форма 30.11, вопрос 2):** для **падежей** носитель выбрал *Dativ hâlinde*, а не *Dativ'de*; в турецких материалах для изучающих немецкий название падежа пишут отдельным словом (*Dativ durumu*, *ismin -e hâli (Dativ)*). Падежи — по §0б; времена и названия разделов — по-прежнему §0а (о них носителя не спрашивали).
 
 **Решения Алёны (27.11, 17:33):**
 1. Обёртка **kelime** разрешена: *{0} kelimesinin*, *{0} kelimesinden* — аффикс на турецком слове рядом, на `{0}` — нет. Где можно — двоеточие или скобки.
@@ -31,7 +33,7 @@
 
 | название | -e (куда) | -de (где) | -den (откуда) | -i (кого/что) | -in (чей) | ile |
 |---|---|---|---|---|---|---|
-| Dativ, Akkusativ, Genitiv, Nominativ, Infinitiv, Passiv | Dativ'e | Dativ'de | Dativ'den | Dativ'i | Dativ'in | Dativ'le |
+| Infinitiv, Passiv | Infinitiv'e | Infinitiv'de | Infinitiv'den | Infinitiv'i | Infinitiv'in | Infinitiv'le |
 | Perfekt | Perfekt'e | Perfekt'te | Perfekt'ten | Perfekt'i | Perfekt'in | Perfekt'le |
 | Präsens | Präsens'e | Präsens'te | Präsens'ten | Präsens'i | Präsens'in | Präsens'le |
 | Präteritum | Präteritum'a | Präteritum'da | Präteritum'dan | Präteritum'u | Präteritum'un | Präteritum'la |
@@ -41,13 +43,29 @@
 | Bibliothek | Bibliothek'e | Bibliothek'te | Bibliothek'ten | Bibliothek'i | Bibliothek'in | Bibliothek'le |
 | Meine Wörter, Partikeln, Artikel, Pronomen, Modalverben, Präpositionen, Verbformen | 'e | 'de | 'den | 'i | 'in | 'le |
 
+### 0б. Падежи — без апострофа (05.12)
+
+*Dativ, Akkusativ, Genitiv, Nominativ* — аффикс на слове *hâl*, к названию падежа аффикс не приставляем.
+
+| было | стало |
+|---|---|
+| Dativ'e | Dativ hâline |
+| Dativ'de | Dativ hâlinde |
+| Dativ'deki | Dativ hâlindeki |
+| Dativ'den | Dativ hâlinden |
+| Dativ'i | Dativ hâlini |
+| Dativ'in | Dativ hâlinin |
+| Dativ'le | Dativ ile |
+
+Так же для *Akkusativ, Genitiv, Nominativ*. Без падежного смысла — просто название: *Dativ ister*, *(Dativ)*, *sich (Dativ)*.
+
 Немецкие кнопки (*Backup erstellen, Richtig, Nicht ganz…*) — через обёртку: *Backup erstellen düğmesine dokun*. Новое название в список — только правкой этой таблицы.
 
 ## 1. Что не переводится
 
 - Немецкие слова и примеры (в `<i>…</i>` и без), пробелы `{{c1::…}}`, теги, места подстановки, «→», «/», «·».
 - Немецкие грамматические термины, которые RU оставляет по-немецки: *Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I / II, Partizip I / II, Konjunktiv I / II, Imperativ, Infinitiv, Plural, Singular, Passiv, Zustandspassiv, Wechselpräposition, sich, trennbar / untrennbar* — с заглавной; аффикс — только по §0а.
-- **Немецкие падежи — всегда по-немецки**, даже если RU пишет «дательный» (184), «винительный» (29), «родительный» (19): *Dativ, Akkusativ, Genitiv, Nominativ* (*Dativ'de, Akkusativ'i*). Турецкие названия падежей — только о турецком падеже (§6).
+- **Немецкие падежи — всегда по-немецки**, даже если RU пишет «дательный» (184), «винительный» (29), «родительный» (19): *Dativ, Akkusativ, Genitiv, Nominativ* (*Dativ hâlinde, Akkusativ hâlini* — §0б). Турецкие названия падежей — только о турецком падеже (§6).
 - **Всегда полным словом** — *Dativ, Akkusativ, Genitiv, Nominativ*: и «дат. п. / вин. п. / род. п.», и «Dat. / Akk.», и «(D) / (A)» в управлении (*sich (D)* → *sich (Dativ)*). Сокращений *Dat., Akk., Gen., Nom.* и *(D), (A)* в пакете нет. Решение Алёны 28.11.
 - Названия разделов: *Wortschatz, Wörterbuch, Bibliothek, Notizbuch, Partikeln, Artikel, Verbformen, Modalverben, Pronomen, Präpositionen, Meine Wörter, Einstellungen…* (немецкие надписи не переводятся ни на какой язык).
 
@@ -64,10 +82,10 @@
 | Sie как тема заметки | *Sie*, *nezaket biçimi* | |
 | man | безлично: страдательная форма (*denir, yapılır*), *insan* | |
 | «…» (кавычки) | **“…”**, внутри **‘…’** | немецкие „…“ в немецких примерах не трогаем |
-| апостроф (*Dativ'de, Berlin'de*) | **прямой `'`** во всём пакете | |
+| апостроф (*Perfekt'te, Berlin'de*) | **прямой `'`** во всём пакете | |
 
 - **Н1.** Интерфейс на «sen»: в турецких приложениях чаще «siz». Задание требует «sen», как RU «ты»; спросить, не звучит ли «sen» в кнопках и сообщениях фамильярно.
-- **Pronomen** (там ответ зависит от местоимения): турецкое *o* = er / sie / es, *siz* = ihr / Sie. Где немецкий контекст задания (строка над пропуском) уже показывает, о ком речь, — ничего не добавляем. Где не показывает — короткая пометка в скобках после местоимения: *(erkek)*, *(kadın)*, *(şey)*; для Sie — *Siz* с заглавной, как RU «Вы» (18 мест), для ihr — *siz* строчными **(Н7)**. Заглавная — только где местоимение в турецкой фразе есть само (*Size dosyayı göndereceğim*); *Sizin* ради заглавной не вставляем — звучит как «именно Ваш» (*Randevunuz saat onda*, *Lütfen kimliğinizi gösterin*). Притяжательное 3-го лица, совпадающее на письме со 2-м (*kardeşinin, anahtarını*), — с *onun / onların*, если подлежащее фразы не снимает двусмысленность.
+- **Pronomen** (там ответ зависит от местоимения): турецкое *o* = er / sie / es, *siz* = ihr / Sie. Где немецкий контекст задания (строка над пропуском) уже показывает, о ком речь, — ничего не добавляем. Где не показывает — короткая пометка в скобках после местоимения: *(erkek)*, *(kadın)*, *(şey)*; для Sie — *(resmî)*, для ihr — *(çoğul)* после местоимения: *Size (resmî) dosyayı göndereceğim*, *Sizi (çoğul) pencereden görüyorum* (ответ носителя 05.12: *Siz* с заглавной посреди фразы против правил письма). Пометка — только где местоимение в турецкой фразе есть само; *Sizin* ради пометки не вставляем — звучит как «именно Ваш» (*Randevunuz saat onda*, *Lütfen kimliğinizi gösterin*). Притяжательное 3-го лица, совпадающее на письме со 2-м (*kardeşinin, anahtarını*), — с *onun / onların*, если подлежащее фразы не снимает двусмысленность.
 - **Рода в турецком нет.** RU «пришла / пришёл», «мог(ла)» → одна турецкая форма. Где род несёт смысл (кто говорит, к кому), передаём словом: *kadın / erkek*, имя. *Freundin* → *arkadaş* (не *kız arkadaş* — это «девушка, любимая»), если по немецкому контексту не «девушка».
 - **Вид глагола** не передаётся: пара RU «начинать / начать» → одно турецкое слово, без « / ».
 
@@ -80,8 +98,8 @@
 | разг. | 644 (в начале заметки «Разг.» — 86) | **konuş.**; в начале заметки — *Konuşma dilinde:* | **Н2** (вариант *gündelik dil*) |
 | книжн. | 396 | **yaz.** (yazı dili); в связном тексте — *yazı dilinde* | **Н2** |
 | перен. | 209 | **mec.** | TDK |
-| устар. | 125 | **esk.** | TDK |
-| устарев. | 74 | **esk.**; в связном тексте — *giderek eskiyen* | |
+| устар. | 125 | **esk.**; в пояснениях и полной форме — *artık kullanılmıyor* | TDK; расшифровка — ответ носителя 05.12 |
+| устарев. | 74 | **esk.**; в пояснениях — *artık pek kullanılmıyor*; в связном тексте — *giderek eskiyen* | расшифровка — 05.12 |
 | (редко) | 14 | **nadiren** | как во внешнем словаре |
 | неодобр. | 162 | **olumsuz** | **Н2**; было *kötüleme* |
 | пренебр. | 21 | **küçümseme** | |
@@ -189,7 +207,7 @@
 | Сильный / слабый / смешанный глагол | 186 | Güçlü / Zayıf / Karma fiil **(Н5)** |
 | Perfekt с sein / haben | 60 / 29 | Perfekt sein ile / haben ile |
 | Без артикля / С артиклем / Без sich | 109 / … | Artikelsiz / Artikelle / sich olmadan |
-| Кому — в дательном падеже | 52 | Kime — Dativ'de |
+| Кому — в дательном падеже | 52 | Kime — Dativ hâlinde |
 | Употребляется в 3-м лице | 53 | Yalnızca 3. kişide kullanılır |
 | Синоним / Противоположность — | 91 / 57 | **Eş anlamlısı: / Karşıt anlamlısı:** (так в словаре: 42 / 35 мест; *Karşıtı* не используем, 27.11) |
 | Сокращение от X / Сокращение: | 62 | Kısaltma, açılımı: X / Kısaltma: |
@@ -209,7 +227,7 @@
 |---|---|
 | существительное / прилагательное / наречие / местоимение | isim / sıfat / zarf / zamir |
 | глагол / предлог / союз / междометие | fiil / edat / bağlaç / ünlem |
-| частица | **parçacık** (*edat* уже занято предлогом) **(Н4)** |
+| частица | **vurgu sözcüğü** (ответ носителя 05.12; было *parçacık*); *mastar parçacığı* (частица zu) — не меняется |
 | артикль; определённый / неопределённый | artikel; belirli / belirsiz artikel |
 | притяжательный артикль / местоимение | iyelik zamiri |
 | отделяемая / неотделяемая приставка | ayrılabilen / ayrılmayan ön ek |
@@ -312,9 +330,10 @@ RU «(женщина)» — 147, EN «(female)» — ≈ 500; решаем **п�
 - Порядковое цифрой — **точка**: *5.* (не *5'inci*); «в 5-й раз» → *5. kez*; «17 часов» → *17.00*.
 - Дробная часть — запятая (*1,5*), тысячи — точка (*10.000*) — в наших текстах; числа в немецких примерах и в `{0}` не трогаем.
 - Процент — **знак впереди**: *%50* (если появится в тексте).
-- Правописание — по словарю TDK, со знаком долготы, где TDK его пишет: *hâl, hâli, kâğıt, resmî, edebî, zekâ*.
+- Правописание — по словарю TDK, со знаком долготы, где TDK его пишет: *hâl, hâli, kâğıt, resmî, edebî, zekâ*. **Прилагательные на -î (nisbet) — знак долготы во всех** (*ahlakî, mecazî, cezaî*, как *resmî, askerî*): ответ носителя 05.12.
+- Наречие из прилагательного — **-cA** (*hızlıca, sessizce*), не *X bir şekilde* (ответ носителя 05.12); *bir şekilde* — только где формы на -cA нет.
 - Глагол в переводе слова — словарная форма на *-mak / -mek*; существительное — в именительном.
-- **Аффикс без слова** (в подписях и фразах читалки: «-ig: …-lI») — одной записью для всех вариантов гармонии, заглавными: **A** = a / e, **I** = ı / i / u / ü, **D** = d / t, **(y)** — после гласной: *-lI, -sIz, -DAn, -(y)A, -(y)AlIm, -(y)Abilir, -mAsI, -DIğI*. Так уже записаны метки частиц (*-sAnA, -ArdI*). Где в тексте упражнения стоят оба варианта словами (*-elim / -alım, -ardı / -erdi*) — не трогаем. **(Н14)**
+- **Аффикс без слова** (в подписях и фразах читалки) — **всеми вариантами через « / »** (ответ носителя 05.12, вопрос 5): *-ig: …-lı / -li / -lu / -lü*, *-sız / -siz / -suz / -süz*, *-dan / -den / -tan / -ten*, *-(y)a / -(y)e*, *-sana / -sene*. Где вариантов восемь (*-dığı*) — пример словами (*“geldiği zaman”, “gittiğinde”*). В подсказках Partikeln (≤ 40 знаков) — без пробелов вокруг «/», если иначе не помещается. Заглавная запись (*-lI, -sIz*) больше не используется. Во внутренних документах (файл меток) — по-прежнему для краткости.
 - Буквы **İ / ı**: пишем как есть (*İngilizce, İpucu, ılık*), следить в начале значений и примеров. Если на странице заглавные выходят без точки (*I* вместо *İ*) — **не обходить переводом**, сообщить главному чату языков (см. журнал: уже найдено).
 
 ## 12. Шаблоны `{0}` читалки — как будет выглядеть (черновик к Т1)
@@ -326,7 +345,7 @@ RU «(женщина)» — 147, EN «(female)» — ≈ 500; решаем **п�
 | {0} and a half / one and a half | {0} с половиной / полтора | {0} buçuk / bir buçuk |
 | {0}-minute / -hour / -day / -week / -month | {0}-минутный … | {0} dakikalık / saatlik / günlük / haftalık / aylık |
 | {0}-year-old | {0}-летний | {0} yaşında; {0} yıllık |
-| diminutive of {0} | уменьш. от {0} | {0} kelimesinin küçültmesi |
+| diminutive of {0} | уменьш. от {0} | {0} kelimesinin küçültme biçimi |
 | feminine of {0} | жен. к {0} | {0} kelimesinin dişil biçimi |
 | obsolete / colloquial / short form of {0} | устар. / разг. / краткая форма от {0} | {0} kelimesinin eskimiş / konuşma dilindeki / kısa biçimi |
 | form of {0} | форма от {0} | {0} kelimesinin bir biçimi |
@@ -367,6 +386,6 @@ RU «(женщина)» — 147, EN «(female)» — ≈ 500; решаем **п�
 | Н13 | Modalverben: пояснение «mochte — нравилось раньше; mag — нравится сейчас» → *mochte — eskiden hoşlanmak; mag — şimdi hoşlanmak* (было *geçmişteki zevk*, читалось как «удовольствие в прошлом»). Естественно ли с инфинитивом, или лучше *eskiden hoşlanırdı / şimdi hoşlanıyor*? | eskiden / şimdi hoşlanmak |
 | Н14 ★ | **Первая очередь (форма 28.11).** Аффикс без слова (§11). Показать носителю рядом: **«-ig: …-lI»** и **«-ig: …-lı / -li / -lu / -lü»**; так же *-sIz* / *-sız / -siz / -suz / -süz*. Какой вариант понятнее обычному читателю? | заглавными (-lI) |
 | Н15 | Читалка: «в {0} раз» → *{0} kat* (*3 kat*). Не читается ли как «3 этажа»? Вариант — *{0} misli*. | {0} kat |
-| Н16 ★ | Partikeln, утверждения: halt *… işte* (*Öyle işte. Vaktim yok işte.*) против eben *…, o kadar* (*Öyle, o kadar. Vaktim yok, o kadar.*) — различимы и естественны? В решениях: halt *… bari* (*Burada kal bari*), eben *O zaman …*. | işte / o kadar |
-| Н17 ★ | Partikeln: einfach в утверждениях *…, hepsi bu* (*Vaktim yok, hepsi bu*), в решениях *…, olur biter* (*Yarın gideriz, olur biter*), в просьбах *… gitsin* (*Kal gitsin burada*, *Bitir gitsin*) — естественно для «просто, и всё»? | hepsi bu / olur biter / gitsin |
+| Н16 ★ (ответ 05.12: eben → *…, durum bu*) | Partikeln, утверждения: halt *… işte* (*Öyle işte. Vaktim yok işte.*) против eben *…, o kadar* (*Öyle, o kadar. Vaktim yok, o kadar.*) — различимы и естественны? В решениях: halt *… bari* (*Burada kal bari*), eben *O zaman …*. | işte / o kadar |
+| Н17 ★ (ответ 05.12: einfach → *…, o kadar*) | Partikeln: einfach в утверждениях *…, hepsi bu* (*Vaktim yok, hepsi bu*), в решениях *…, olur biter* (*Yarın gideriz, olur biter*), в просьбах *… gitsin* (*Kal gitsin burada*, *Bitir gitsin*) — естественно для «просто, и всё»? | hepsi bu / olur biter / gitsin |
 | Н18 | Partikeln: ударное DOCH к Sie — *Olur mu öyle şey, “sen” diyebilirsiniz!* (к «ты» — *Yok canım, …!*) — естественно и вежливо? | Olur mu öyle şey |
