@@ -13064,18 +13064,18 @@
  },
  "verb-1178": {
   "translation_tr": "(suyu, küveti) doldurmak; içeri almak; (bir şeyin içine) gömmek, yerleştirmek",
-  "usage_note_tr": "İçeri almak: Ab 19 Uhr werden die Gäste eingelassen. Gömmek: In den Boden waren Gleise eingelassen. — Zemine raylar gömülmüştü; in die Wand eingelassene Lampen — duvara gömülü lambalar. Bir işe bulaşmak — sich einlassen.",
+  "usage_note_tr": "İçeri almak: Ab 19 Uhr werden die Gäste eingelassen. Gömmek: In den Boden waren Gleise eingelassen. — Zemine raylar gömülmüştü; in die Wand eingelassene Lampen — duvara gömülü lambalar. Bir şeye razı olmak, kendini vermek — sich einlassen.",
   "example_tr": "Antrenmandan sonra küveti sıcak suyla dolduruyorum.",
   "_src": "b313d5e7",
   "_src_reader": "a2e75a84"
  },
  "verb-1179": {
-  "translation_tr": "(bir şeye) razı olmak, (bir şeye) bulaşmak; (olumsuz) (biriyle) düşüp kalkmak",
-  "example_tr": "Böyle riskli bir işe asla bulaşmazdım.",
+  "translation_tr": "(bir şeye) razı olmak, (bir şeye) kendini vermek, (biriyle) gönülden ilgilenmek; (olumsuz) (biriyle) düşüp kalkmak",
+  "example_tr": "Böyle riskli bir işe asla razı olmazdım.",
   "complements": [
    {
-    "note_tr": "bir şeye razı olmak, bir şeye bulaşmak",
-    "meaning_tr": "(bir şeye) razı olmak, (bir şeye) bulaşmak"
+    "note_tr": "bir şeye razı olmak, kendini vermek; biriyle gönülden ilgilenmek",
+    "meaning_tr": "(bir şeye) razı olmak, (bir şeye) kendini vermek, (biriyle) gönülden ilgilenmek"
    },
    {
     "note_tr": "biriyle düşüp kalkmak",

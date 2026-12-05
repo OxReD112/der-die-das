@@ -5006,6 +5006,96 @@
    "word": "halsband",
    "pos": "noun",
    "text": "tasma; kolye, gerdanlık"
+  },
+  {
+   "word": "elterlich",
+   "pos": "adj",
+   "text": "anne babaya ait, anne babanın; anne babadan gelen (elterliche Sorge: velayet)"
+  },
+  {
+   "word": "sprössling",
+   "pos": "noun",
+   "text": "(konuş., şaka yollu) çocuk, evlat, oğul; (esk.) (bitki) filiz"
+  },
+  {
+   "word": "quengeln",
+   "pos": "verb",
+   "text": "(konuş.) (çocuk) ağlayıp tutturmak, mızıldanmak; (konuş.) söylenmek, dırdır etmek"
+  },
+  {
+   "word": "unverhältnismäßig",
+   "pos": "adj",
+   "text": "orantısız, aşırı; orantısız biçimde, aşırı derecede"
+  },
+  {
+   "word": "wutausbruch",
+   "pos": "noun",
+   "text": "öfke patlaması, öfke nöbeti"
+  },
+  {
+   "word": "teufelskreis",
+   "pos": "noun",
+   "text": "kısır döngü"
+  },
+  {
+   "word": "ausarten",
+   "pos": "verb",
+   "text": "(kötü bir şeye) dönüşmek, çığırından çıkmak; (kişi) ölçüyü kaçırmak, taşkınlık yapmak; (canlılar) yozlaşmak"
+  },
+  {
+   "word": "schlussfolgern",
+   "pos": "verb",
+   "text": "sonuç çıkarmak"
+  },
+  {
+   "word": "abhilfe",
+   "pos": "noun",
+   "text": "çare, çözüm (Abhilfe schaffen: çare bulmak)"
+  },
+  {
+   "word": "ausklinken",
+   "pos": "verb",
+   "text": "(bağlantısından) çözmek, ayırmak; (konuş.) (sich ausklinken) (bir işten) çekilmek; (konuş.) kendini kaybetmek, çileden çıkmak"
+  },
+  {
+   "word": "zerstreuung",
+   "pos": "noun",
+   "text": "eğlence, oyalanma; dağıtma, dağılma (kalabalık, şüphe); dalgınlık"
+  },
+  {
+   "word": "freundeskreis",
+   "pos": "noun",
+   "text": "arkadaş çevresi"
+  },
+  {
+   "word": "gemüsebeet",
+   "pos": "noun",
+   "text": "sebze tarhı"
+  },
+  {
+   "word": "anlegen",
+   "pos": "noun",
+   "text": "(bahçe, liste, dosya) oluşturma, kurma; (para) yatırma; (gemi) yanaşma"
+  },
+  {
+   "word": "frust",
+   "pos": "noun",
+   "text": "(konuş.) hayal kırıklığı, hüsran, moral bozukluğu"
+  },
+  {
+   "word": "unternehmung",
+   "pos": "noun",
+   "text": "girişim, teşebbüs; etkinlik, gezi; şirket, işletme"
+  },
+  {
+   "word": "familienkreis",
+   "pos": "noun",
+   "text": "aile çevresi"
+  },
+  {
+   "word": "bekanntenkreis",
+   "pos": "noun",
+   "text": "tanıdık çevresi"
   }
  ]
 }
