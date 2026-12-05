@@ -2,7 +2,7 @@
  "lang": "tr",
  "name": "Türkçe",
  "format_version": 1,
- "version": "5eb0fe182b9d",
+ "version": "333da6ee0622",
  "source_commit": "dc73eb0623e4b3efa638752fb2ec583a55f492a2",
  "exercise_files": {
   "partikeln__sentences": {
@@ -308,7 +308,7 @@
   },
   "reader.json": {
    "items": 306,
-   "done": 314
+   "done": 315
   }
  },
  "dictionary": {
