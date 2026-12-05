@@ -21033,6 +21033,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     const DIRECTION_BEFORE_PREPOSITION = wordClass("direction-adverb");
     // a compound «infinitive + lassen» that is by the form also lassen + the infinitive (hängenlassen — lassenCompoundWindow)
     const LASSEN_COMPOUND_WINDOW = wordClass("lassen-compound-window");
+    // a word before als that makes it no «в качестве»: so / ebenso … als, anders als, nichts / niemand / kein … als
+    // (constructionAt — the comparison and the role of als)
+    const ALS_CORRELATE = wordClass("als-correlate");
+    // niemand / kein + a comparative + als «никто / ничто, кроме» — no comparison (Niemand mehr als er; not nichts: Nichts einfacher als das)
+    const ALS_EXCEPT = wordClass("als-except");
+
     // a number word (zwei … zwölf, -zehn, the tens — zwanzig … neunzig, not einzig / witzig —, -hundert, -tausend): a quantity before a
     // unit (timeGroupAt), the start of a group after a preposition (pairCase)
     const CARDINAL_WORD = /^(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{L}+zehn|\p{L}*(?:(?:zwan|vier|fünf|sech|sieb|acht|neun)zig|dreißig)|\p{L}*hundert|\p{L}*tausend)$/u;
@@ -23761,6 +23767,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       return set;
     })();
+    // The comparative of an adverb card (field comparative: oft → öfter): before als both a comparison and a role — öfter krank als sein
+    // Bruder / öfter als Gast — so no hint either way (constructionAt, the role of als).
+    const adverbComparatives = new Set(entries.filter(e => e.type === "Adverb" && e.comparative).map(e => norm(e.comparative)));
     // Expressions. constructionAt finds, for the tapped word, an expression of our records whose parts stand in the sentence (occurrences
     // of each part in the clause, the conditions of the record — not_next_*, clause_rest, no_finite_between, reflexive and zu-infinitive
     // parts …, and the parts of the sentence by expressionClauses / coordinatorOpensClause); expressionGrammar reads the tense line of the
@@ -23768,6 +23777,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // (its card, the window «expression / pair», the senses of the pair).
     //
     // Is the token at i a comparative (an irregular one, a comparative form of an adjective card, a regular -er form) in the same clause?
+    // Is w a declined comparative — the comparative + an adjective ending (größeres, besserer, höherem; not a positive whose strong ending
+    // looks like a comparative: lieber Vater, abstrakter Malerei, gleicher Stelle — lieb / abstrakt / gleich + -er)?
+    // (the stems of a declined adjective form: -es / -en / -em / -er and -e off, and the -e form itself — weiteres → weiter, weitere)
+    const declinedStems = w => [w.replace(/(?:es|en|em|er)$/u, ""), w.replace(/[snmr]$/u, ""), w.replace(/e$/u, "")].filter(x => x !== w && x.length > 3);
+    const declinedComparative = w => /(?:e|es|en|em|er)$/u.test(w) && declinedStems(w).some(x => /er$/u.test(x) && comparativeForms.has(x));
     async function comparativeToken(tokens, i, sameClause) {
       const token = tokens[i];
       if (!token || /^[A-ZÄÖÜ]/u.test(token[0]) && i > 0) return false;
@@ -25135,14 +25149,112 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (record && graded && !own.some(e => ["Pronomen","article","Konjunktion"].includes(e.type)))
           return {entry:record, id:"so-als", spans:[span(index-2), span(index-1), span(index)], translation:{ru:"здесь: как", en:"here: as"}};
       }
+      // The part als opens: up to the next sign in its clause; its verb — a finite form, also one joined with its particle at the end of a
+      // subordinate part (anfing, aufging, hereinbrach), or a verb only the external dictionary knows closing it (graute, zersprang)
+      // (the comparison across a comma and the role of als below)
+      let alsEnd = index + 1;
+      while (alsEnd + 1 < tokens.length && clause[alsEnd+1] === clause[index] && !/[,;:.!?–—()]/u.test(gap(alsEnd+1))) alsEnd++;
+      const joinedFinite = k => /^\p{Ll}/u.test(tokens[k]?.[0] ?? "") && [...(separableParticleSet || [])].some(p => keys[k].length > p.length + 2 &&
+        keys[k].startsWith(p) && (verbAnalyses.get(keys[k].slice(p.length)) || []).some(a => a.kind === "finite"));
+      const verbAt = k => finiteHere(k) || joinedFinite(k);
+      // (not an infinitive after zu — mehr, als nur Geld zu verdienen: a group with no finite verb)
+      const alsPartVerb = async () => { for (let k = index + 1; k <= alsEnd && k < tokens.length; k++) if (verbAt(k) && keys[k-1] !== "zu") return true;
+        return alsEnd > index + 1 && alsEnd < tokens.length && /^\p{Ll}/u.test(tokens[alsEnd][0]) && keys[alsEnd-1] !== "zu" &&
+          await personalVerbFormExternal(tokens[alsEnd][0], tokens, alsEnd); };
       if ((keys[index] === "als" || keys[index] === "denn" && thanDenn()) && index > 0) {
         const record = (lemmas.get(keys[index]) || []).find(e => e.type === "Konjunktion");
+        // (a comparative right before a noun of its own group — ein größeres Haus als ihr, ein besserer Lehrer als Arzt: comparativeToken
+        // takes no comparative before a capital, the noun right before als lets it here; advisor 5.12, п. 2)
+        // (not a comparative that is an adjective of its own — ein weiteres Haus als Unterkunft: weiter «другой, дополнительный»; by the form
+        // both, the card stays as on main)
+        const ownAdjective = w => declinedStems(w).some(x => (lemmas.get(x) || []).some(e => e.type === "Adjektiv"));
+        const beforeNoun = j => j === index - 2 && /^\p{Lu}/u.test(tokens[index-1][0]) && declinedComparative(keys[j]) && !ownAdjective(keys[j]);
+        const thanAt = j => ({entry:record, id:keys[index] === "denn" ? "comparative-denn" : "comparative-als", spans:[span(j), span(index)], translation:{ru:"здесь: чем", en:"here: than"}});
         for (let j = index - 1; record && j >= 0 && j >= index - 4 && clause[j] === clause[index]; j--) {
-          if (["so","genauso","ebenso","sowohl","anders","nichts","niemand","kein","keine"].includes(keys[j])) break;
-          // niemand mehr … als «никто, кроме» is not a comparison.
-          if (await comparativeToken(tokens,j,same) && !(j > 0 && ["niemand","keiner","kein","keine","keinen","keinem"].includes(keys[j-1])))
-            return {entry:record, id:keys[index] === "denn" ? "comparative-denn" : "comparative-als", spans:[span(j), span(index)], translation:{ru:"здесь: чем", en:"here: than"}};
+          if (ALS_CORRELATE.test(keys[j])) break;
+          // niemand mehr … als «никто, кроме» is not a comparison (the class als-except).
+          if ((await comparativeToken(tokens,j,same) || beforeNoun(j)) && !(j > 0 && ALS_EXCEPT.test(keys[j-1])))
+            return thanAt(j);
         }
+        // (a comparative at the end of the part before the comma with a group and no verb after als — Er war kleiner, als der Vorgänger; Ihm
+        // wird sein Kind lieber sein, als die Hühner. A part with its own verb after als is by the form «чем» and «когда» alike — Es war
+        // später, als wir dachten / Er kam näher, als ein Geräusch ihn innehalten ließ: no hint; advisor 5.12)
+        // (not when the part before the comma holds a word of the classes als-correlate / als-except anywhere — nichts mehr übrig blieb, als …)
+        const correlatedBefore = index > 0 && keys.some((w, j) => j < index && clause[j] === clause[index-1] && (ALS_CORRELATE.test(w) || ALS_EXCEPT.test(w)));
+        if (record && keys[index] === "als" && /,/u.test(gap(index)) && !correlatedBefore && !await alsPartVerb())
+          for (let j = index - 1; j >= 0 && j >= index - 3 && clause[j] === clause[index-1]; j--) {
+            if (ALS_CORRELATE.test(keys[j])) break;
+            // (the comparative is the predicate — no noun after it before the comma: lieber Vater, als … is an address)
+            if (tokens.slice(j+1, index).some(t => /^\p{Lu}/u.test(t[0]))) break;
+            if (await comparativeToken(tokens,j,same) || declinedComparative(keys[j])) return thanAt(j);
+          }
+      }
+      // als + a noun group with no verb of its own — «здесь: в качестве» (advisor 4.12 / 5.12, п. 2; the card's own meaning «в качестве»):
+      // Er arbeitet als Lehrer, Er musste schon als Kind arbeiten. At the start of its part (the sentence start, a sign, und / aber / denn /
+      // doch / oder, one adverb) only with the direct sign of a fronted group — the finite verb right after the group and more words after
+      // it: Als Kind war ich oft krank; otherwise no hint, as on main (Als Peter kam, …; Als Lehrer und Vater weiß er das; Als die Kinder,
+      // die …, kamen — advisor 5.12). Inside a part with no comma before it not when a past verb ends the part and no subordinate part opened
+      // before als — Er war froh als der Brief kam (not … den ich als Kind kannte). Not after a word of the class als-correlate (so …
+      // als, anders als, nichts als — data/verb-prepositions.json), not with a comparative or an indefinite quantity (mehr, viel …) before
+      // als in the part or in the part before a comma, not where a verb of the part claims
+      // als by its pair with the accusative (bezeichnen + als + Akkusativ — the object's role, the pair's label stays; pairClaimantInPart).
+      // A complement «als + Nominativ» of the card (arbeiten, gelten) is the subject's role — «в качестве» stays.
+      if (keys[index] === "als" && alsNounPhraseStart(tokens, index) && !["ob","wenn","dass","daß","auch"].includes(keys[index+1] ?? "") &&
+          !SUBJECT_PRONOUNS.has(keys[index+1] ?? "")) {
+        const record = (lemmas.get("als") || []).find(e => e.type === "Konjunktion");
+        const end = alsEnd;
+        // (the part's start: the sentence start, a sign, und / aber / denn / doch / oder, or one adverb opening the part — gerade als, erst
+        // als, endlich als: a word with an adverb card)
+        const opens = k => k === 0 || /[,;:–—(]/u.test(gap(k)) || /^(?:und|aber|denn|doch|oder)$/u.test(keys[k-1]);
+        const adverbCard = k => [...(forms.get(keys[k]) || []), ...(lemmas.get(keys[k]) || [])].some(x => x.type === "Adverb");
+        const start = opens(index) || index > 0 && opens(index-1) && adverbCard(index-1);
+        // (at the start of a part: a finite verb right after the group — no participle reading, not joined with its particle — with more
+        // words after it is the fronted group of a main clause: Als Kind musste ich viel arbeiten, Als Pragmatiker tat er …)
+        let groupEnd = index + 1;
+        while (groupEnd < end && (DETERMINER_WORD.test(keys[groupEnd]) || LOWERCASE_DECLINED_WORD.test(tokens[groupEnd][0]) || /^\p{Lu}/u.test(tokens[groupEnd+1][0]) && /^\p{Lu}/u.test(tokens[groupEnd][0]))) groupEnd++;
+        // (the fronted group's verb is followed by its subject or more of the main clause, not by und / oder + another verb of a subordinate
+        // part — als der Königssohn kam und rief —, nor by a second finite verb, the main clause's after a missing comma — Als die Rechnung
+        // kam stand dort …)
+        const fronted = groupEnd + 1 < end && finiteHere(groupEnd + 1) && !(verbAnalyses.get(keys[groupEnd + 1]) || []).some(a => a.kind === "participle") &&
+          !/^(?:und|oder|aber|sowie)$/u.test(keys[groupEnd + 2] ?? "") && !joinedFinite(groupEnd + 1) && !finiteHere(groupEnd + 2);
+        // (als inside a part with no comma before it: a verb ends the part, a past form that is only finite — Er war froh als der Brief
+        // (endlich, aus Berlin) kam, als der Zug abgefahren war, In dem Moment als Peter kam; not a second main verb after und / oder / aber
+        // — Er trat als Kandidat an und verlor; not an infinitive of the main clause: Er musste schon als Kind arbeiten; not a present form:
+        // der Cowley als Chef vorsteht —; the main clause's finite verb stands before als in the part or right after the comma closing it —
+        // not the subject's group: Die Karriere als Maler scheiterte; and no subordinate word opened the part before als, whose verb it
+        // would be: a word with a subordinating card (bevor, weil), a question word (wo), a relative word after a comma (or after a comma
+        // and a preposition) followed by no capital word — den ich als Kind kannte, mit dem …)
+        // (a form joined with its particle is read by its verb too — weiterbetrieben: betrieben is also a participle)
+        const readings = k => [keys[k], ...[...(separableParticleSet || [])].filter(p => keys[k].startsWith(p)).map(p => keys[k].slice(p.length))]
+          .flatMap(w => verbAnalyses.get(w) || []);
+        const pastOnlyFinite = k => verbAt(k) && readings(k).some(a => a.kind === "finite" && a.tense === "Präteritum") &&
+          !readings(k).some(a => a.kind === "infinitive" || a.kind === "participle");
+        const mainVerb = () => { for (let j = index - 1; j >= 0 && clause[j] === clause[index]; j--) if (finiteHere(j)) return true;
+          return end + 1 < tokens.length && /,/u.test(gap(end+1)) && finiteHere(end + 1); };
+        const relativeAt = j => RELATIVE_WORDS.has(keys[j]) && !/^\p{Lu}/u.test(tokens[j+1]?.[0] ?? "") && (/,/u.test(gap(j)) || j > 0 && /,/u.test(gap(j-1)));
+        const opener = () => { for (let j = index - 1; j >= 0 && clause[j] === clause[index]; j--) if (relativeAt(j) || subordinatorKind(keys[j]) || isQuestionWord(keys[j])) return true; return false; };
+        // (und / oder / aber with a finite verb right after it is a second predicate — an und verlor; with a noun group after it, the
+        // subject goes on: als Peter und Maria kamen; nor the verb of a part opened after the group — als Mannequin bevor sie … begann)
+        const coordinated = () => { for (let k = index + 1; k < end; k++)
+          if (/^(?:und|oder|aber|sowie)$/u.test(keys[k]) && verbAt(k + 1) || subordinatorKind(keys[k])) return true; return false; };
+        const midTemporal = !start && pastOnlyFinite(end) && !coordinated() && mainVerb() && !opener();
+        const noHint = start && !fronted || midTemporal;
+        // (a lower-case word in -er right before als is read as a comparative, as alsNounPhrase does — die eine kläglicher als die andere)
+        const w1 = keys[index-1] ?? "";
+        let correlate = index > 0 && /^\p{Ll}/u.test(tokens[index-1][0]) && /er$/u.test(w1) && w1.length >= 5 && !NOT_COMPARATIVE_ER.test(w1) &&
+          !COMPARATIVE_LOOKALIKE.test(w1) && !DETERMINER_WORD.test(w1) && clause[index-1] === clause[index];
+        // (also in the part right before a comma — nichts mehr übrig, als Leder …; nicht anders, als …)
+        const before = /,/u.test(gap(index)) ? clause[index-1] : clause[index];
+        // (in the part before the comma a comparative right before a capital word is the noun's attribute, no comparison — Lieber Vater, als
+        // Kind …: an address; the words of the class and the quantities stay — keine andere Möglichkeit, als …)
+        for (let j = index - 1; j >= 0 && (clause[j] === clause[index] || clause[j] === before) && !correlate; j--) {
+          const attribute = clause[j] !== clause[index] && /^\p{Lu}/u.test(tokens[j+1][0]);
+          correlate = ALS_CORRELATE.test(keys[j]) || !!indefiniteQuantity?.has(keys[j]) || !attribute && (await comparativeToken(tokens,j,same) || declinedComparative(keys[j]));
+        }
+        // (an adverb's comparative right before als or in the part — öfter krank als …, öfter als Gast)
+        if (!correlate) for (let j = index - 1; j >= 0 && clause[j] === clause[index] && !correlate; j--) correlate = adverbComparatives.has(keys[j]);
+        if (record && !noHint && !correlate && !await pairClaimantInPart(context, index, "als", "Akkusativ", -1))
+          return {entry:record, id:"role-als", spans:[span(index)], translation:{ru:"здесь: в качестве", en:"here: as"}};
       }
       return null;
     }

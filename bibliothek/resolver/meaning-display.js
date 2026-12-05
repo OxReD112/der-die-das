@@ -849,6 +849,8 @@
       case 'recorded-construction': return {marks:candidate.expressionTense ? [candidate.expressionTense] : [], role:null, spans};
       // Komparativ + als — als shows «здесь: чем».
       case 'comparative-als': return {marks:['Komparativ + als'], role:null, spans};
+      // als + a noun group (als Lehrer) — als shows «здесь: в качестве».
+      case 'role-als': return {marks:['als + Nomen'], role:null, spans};
       // so + Adjektiv + als (so weiß als Schnee) — als shows «здесь: как».
       case 'so-als': return {marks:['so + Adjektiv + als'], role:null, spans};
       // Nomen + um + dasselbe Nomen (Tag um Tag) — um shows «здесь: за».

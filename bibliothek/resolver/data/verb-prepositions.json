@@ -124,6 +124,40 @@
   "lassen-compound-window": [
    "hängenlassen"
   ],
+  "als-except": [
+   "niemand",
+   "niemanden",
+   "niemandem",
+   "kein",
+   "keine",
+   "keinen",
+   "keinem",
+   "keiner"
+  ],
+  "als-correlate": [
+   "so",
+   "genauso",
+   "ebenso",
+   "sowohl",
+   "anders",
+   "andere",
+   "anderer",
+   "anderes",
+   "anderen",
+   "anderem",
+   "nichts",
+   "niemand",
+   "niemanden",
+   "niemandem",
+   "kein",
+   "keine",
+   "keinen",
+   "keinem",
+   "keiner",
+   "doppelt",
+   "halb",
+   "soviel"
+  ],
   "time-duration-determiner": [
    "ganz",
    "ganze",
