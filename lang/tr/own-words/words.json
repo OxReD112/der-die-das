@@ -1,0 +1,1506 @@
+{
+ "format_version": 1,
+ "note": "Kendi çevirilerimiz, Vikisözlük verisi değildir.",
+ "words": [
+  {
+   "word": "golden",
+   "pos": "adj",
+   "text": "altın, altından; (yaz.) altın rengi; (mec.) mutlu, parlak (dönem)"
+  },
+  {
+   "word": "aufspringen",
+   "pos": "verb",
+   "text": "fırlamak, sıçrayarak kalkmak; birden açılmak (kapı); çatlamak (dudak, deri)"
+  },
+  {
+   "word": "weitergehen",
+   "pos": "verb",
+   "text": "yürümeye devam etmek; sürmek, devam etmek"
+  },
+  {
+   "word": "königstochter",
+   "pos": "noun",
+   "text": "kral kızı, prenses"
+  },
+  {
+   "word": "hervorziehen",
+   "pos": "verb",
+   "text": "(içinden, altından) çekip çıkarmak"
+  },
+  {
+   "word": "wiederkommen",
+   "pos": "verb",
+   "text": "geri gelmek, tekrar gelmek; (olay) tekrarlanmak"
+  },
+  {
+   "word": "zurufen",
+   "pos": "verb",
+   "text": "(birine) seslenmek, bağırarak söylemek"
+  },
+  {
+   "word": "anstarren",
+   "pos": "verb",
+   "text": "(birine, bir şeye) gözünü dikip bakmak"
+  },
+  {
+   "word": "troll",
+   "pos": "noun",
+   "text": "trol"
+  },
+  {
+   "word": "königssohn",
+   "pos": "noun",
+   "text": "kral oğlu, prens"
+  },
+  {
+   "word": "stehenbleiben",
+   "pos": "verb",
+   "text": "durmak, olduğu yerde kalmak; (saat, motor) durmak; unutulup kalmak (eşya)"
+  },
+  {
+   "word": "Alte",
+   "pos": "noun",
+   "text": "yaşlı kadın, yaşlı adam; (konuş.) karı, koca; (konuş.) anne, baba"
+  },
+  {
+   "word": "hineingehen",
+   "pos": "verb",
+   "text": "içeri girmek; (içine) sığmak"
+  },
+  {
+   "word": "anblicken",
+   "pos": "verb",
+   "text": "(birine, bir şeye) bakmak"
+  },
+  {
+   "word": "erstklässler",
+   "pos": "noun",
+   "text": "birinci sınıf öğrencisi"
+  },
+  {
+   "word": "hereinkommen",
+   "pos": "verb",
+   "text": "içeri girmek, içeri gelmek; (konuş.) (para, mal) gelmek"
+  },
+  {
+   "word": "zornig",
+   "pos": "adj",
+   "text": "öfkeli, kızgın"
+  },
+  {
+   "word": "butt",
+   "pos": "noun",
+   "text": "pisi balığı, yassı balık"
+  },
+  {
+   "word": "hingehen",
+   "pos": "verb",
+   "text": "oraya gitmek; (zaman) geçmek; (yaz.) ölmek"
+  },
+  {
+   "word": "zurückgehen",
+   "pos": "verb",
+   "text": "geri gitmek, geri dönmek; azalmak, düşmek; (bir şeye) dayanmak (kökeni)"
+  },
+  {
+   "word": "hinaufsteigen",
+   "pos": "verb",
+   "text": "yukarı çıkmak, tırmanmak"
+  },
+  {
+   "word": "rapunzel",
+   "pos": "noun",
+   "text": "kuzu marulu (salata bitkisi)"
+  },
+  {
+   "word": "herausziehen",
+   "pos": "verb",
+   "text": "çekip çıkarmak; (bir yerden) taşınmak"
+  },
+  {
+   "word": "silbern",
+   "pos": "adj",
+   "text": "gümüş, gümüşten; gümüş rengi, gümüşi; (yaz.) (ses) berrak, çınlayan"
+  },
+  {
+   "word": "prinz",
+   "pos": "noun",
+   "text": "prens"
+  },
+  {
+   "word": "hochhalten",
+   "pos": "verb",
+   "text": "yukarı kaldırmak, havada tutmak; (bir değeri) korumak, önemsemek"
+  },
+  {
+   "word": "umdrehen",
+   "pos": "verb",
+   "text": "çevirmek, döndürmek, ters çevirmek; (sich umdrehen) arkasına dönüp bakmak; geri dönmek (yön)"
+  },
+  {
+   "word": "daheim",
+   "pos": "adv",
+   "text": "(yöresel) evde; memlekette"
+  },
+  {
+   "word": "klatschen",
+   "pos": "verb",
+   "text": "alkışlamak, el çırpmak; şap diye çarpmak; (konuş., olumsuz) dedikodu yapmak"
+  },
+  {
+   "word": "fortziehen",
+   "pos": "verb",
+   "text": "taşınmak, göç etmek; çekip götürmek"
+  },
+  {
+   "word": "kobold",
+   "pos": "noun",
+   "text": "ev cini, cüce cin; (mec.) yaramaz çocuk"
+  },
+  {
+   "word": "dasitzen",
+   "pos": "verb",
+   "text": "(orada) oturmak, oturup durmak"
+  },
+  {
+   "word": "schlag",
+   "pos": "noun",
+   "text": "darbe, vuruş; (kalp) atış, (saat) vuruşu; (elektrik) çarpma"
+  },
+  {
+   "word": "heimgehen",
+   "pos": "verb",
+   "text": "eve gitmek; (yaz.) göçmek, vefat etmek"
+  },
+  {
+   "word": "herausnehmen",
+   "pos": "verb",
+   "text": "(içinden) çıkarmak; (konuş.) (sich etwas herausnehmen) cüret etmek, haddini aşmak"
+  },
+  {
+   "word": "vorbeigehen",
+   "pos": "verb",
+   "text": "yanından geçmek; (konuş.) uğramak; (zaman, acı) geçmek"
+  },
+  {
+   "word": "nimbus",
+   "pos": "noun",
+   "text": "hale, ışık halesi; (mec.) ün, itibar"
+  },
+  {
+   "word": "stiefmutter",
+   "pos": "noun",
+   "text": "üvey anne"
+  },
+  {
+   "word": "hinauswerfen",
+   "pos": "verb",
+   "text": "dışarı atmak; (konuş.) kapı dışarı etmek, kovmak; (konuş.) işten atmak"
+  },
+  {
+   "word": "dreimal",
+   "pos": "adv",
+   "text": "üç kez"
+  },
+  {
+   "word": "anlangen",
+   "pos": "verb",
+   "text": "(yaz.) varmak, ulaşmak; (was … anlangt) …-e gelince; (yöresel) dokunmak, ellemek"
+  },
+  {
+   "word": "knüppel",
+   "pos": "noun",
+   "text": "sopa, cop; (uçak) kumanda kolu, (araba) vites kolu"
+  },
+  {
+   "word": "hereinlassen",
+   "pos": "verb",
+   "text": "(konuş.) içeri almak"
+  },
+  {
+   "word": "sucher",
+   "pos": "noun",
+   "text": "(fotoğraf makinesinde) vizör; arayan kimse"
+  },
+  {
+   "word": "häuschen",
+   "pos": "noun",
+   "text": "küçük ev, kulübe; (konuş.) (aus dem Häuschen sein) heyecandan kendinden geçmek; (konuş.) dışarıdaki tuvalet, hela"
+  },
+  {
+   "word": "herkommen",
+   "pos": "verb",
+   "text": "buraya gelmek; (bir yerden) gelmek, kaynaklanmak"
+  },
+  {
+   "word": "kreuzer",
+   "pos": "noun",
+   "text": "kruvazör; (tar.) kreuzer (bozuk para)"
+  },
+  {
+   "word": "wirtshaus",
+   "pos": "noun",
+   "text": "meyhane, han"
+  },
+  {
+   "word": "wegnehmen",
+   "pos": "verb",
+   "text": "kaldırmak, alıp götürmek; (birinin elinden) almak; (yer) kaplamak"
+  },
+  {
+   "word": "auftun",
+   "pos": "verb",
+   "text": "(yaz.) açmak; (sich auftun) açılmak, belirmek; (konuş.) tesadüfen bulmak, keşfetmek"
+  },
+  {
+   "word": "magd",
+   "pos": "noun",
+   "text": "(tar.) hizmetçi kadın, çiftlik hizmetçisi; (esk.) genç kız, bakire"
+  },
+  {
+   "word": "gruseln",
+   "pos": "verb",
+   "text": "(sich gruseln, es gruselt mich) ürpermek, korkmak, tüyleri diken diken olmak"
+  },
+  {
+   "word": "weiterziehen",
+   "pos": "verb",
+   "text": "yoluna devam etmek, başka yere gitmek"
+  },
+  {
+   "word": "nachsehen",
+   "pos": "verb",
+   "text": "bakmak, kontrol etmek; arkasından bakmak; (birine) göz yummak"
+  },
+  {
+   "word": "übrigbleiben",
+   "pos": "verb",
+   "text": "artmak, geriye kalmak; (es bleibt nichts übrig) başka çare kalmamak"
+  },
+  {
+   "word": "nähertreten",
+   "pos": "verb",
+   "text": "yaklaşmak, yanına gelmek; (bir plana, öneriye) ilgi göstermek, ele almak"
+  },
+  {
+   "word": "aufschreien",
+   "pos": "verb",
+   "text": "çığlık atmak"
+  },
+  {
+   "word": "zweimal",
+   "pos": "adv",
+   "text": "iki kez"
+  },
+  {
+   "word": "rübe",
+   "pos": "noun",
+   "text": "şalgam, pancar; (konuş.) kafa"
+  },
+  {
+   "word": "rosenrot",
+   "pos": "noun",
+   "skip": "имя героини сказки (Schneeweißchen und Rosenrot)"
+  },
+  {
+   "word": "schrei",
+   "pos": "noun",
+   "text": "çığlık, bağırış; (konuş.) son moda (der letzte Schrei)"
+  },
+  {
+   "word": "nachschauen",
+   "pos": "verb",
+   "text": "bakmak, kontrol etmek; (kitapta, sözlükte) bakmak; arkasından bakmak"
+  },
+  {
+   "word": "entlanggehen",
+   "pos": "verb",
+   "text": "(bir şey) boyunca yürümek"
+  },
+  {
+   "word": "niedersetzen",
+   "pos": "verb",
+   "text": "(sich niedersetzen) oturmak; (bir şeyi) yere koymak"
+  },
+  {
+   "word": "getreu",
+   "pos": "adj",
+   "text": "(yaz.) sadık, vefalı; aslına uygun, tam"
+  },
+  {
+   "word": "edelstein",
+   "pos": "noun",
+   "text": "değerli taş, mücevher taşı"
+  },
+  {
+   "word": "eisern",
+   "pos": "adj",
+   "text": "demir, demirden; sarsılmaz, çelik gibi"
+  },
+  {
+   "word": "zucken",
+   "pos": "verb",
+   "text": "irkilmek, seğirmek; (şimşek) çakmak"
+  },
+  {
+   "word": "hühnchen",
+   "pos": "noun",
+   "text": "piliç, küçük tavuk"
+  },
+  {
+   "word": "blinzeln",
+   "pos": "verb",
+   "text": "gözlerini kırpıştırmak; göz kırpmak"
+  },
+  {
+   "word": "abschütteln",
+   "pos": "verb",
+   "text": "silkelemek, silkip atmak; (birinden) kurtulmak, atlatmak"
+  },
+  {
+   "word": "falltür",
+   "pos": "noun",
+   "text": "yer kapağı, döşeme kapağı; (tuzak olarak) gizli kapak"
+  },
+  {
+   "word": "alsbald",
+   "pos": "adv",
+   "text": "(esk.) hemen, derhal; kısa süre sonra"
+  },
+  {
+   "word": "bedecken",
+   "pos": "verb",
+   "text": "örtmek, kaplamak"
+  },
+  {
+   "word": "besehen",
+   "pos": "verb",
+   "text": "dikkatle bakmak, incelemek"
+  },
+  {
+   "word": "herbeirufen",
+   "pos": "verb",
+   "text": "yanına çağırmak, çağırmak"
+  },
+  {
+   "word": "herausholen",
+   "pos": "verb",
+   "text": "(içinden) çıkarmak, kurtarmak; (konuş.) kazanç sağlamak, elde etmek"
+  },
+  {
+   "word": "glied",
+   "pos": "noun",
+   "text": "uzuv; (zincirde) halka; parça, öğe"
+  },
+  {
+   "word": "hinkommen",
+   "pos": "verb",
+   "text": "oraya varmak, gitmek; (konuş.) (bir yere) konmak, yeri olmak; (konuş.) yetmek, idare etmek"
+  },
+  {
+   "word": "mustern",
+   "pos": "verb",
+   "text": "süzmek, baştan aşağı bakmak; (askerlik için) sağlık muayenesinden geçirmek; desen vermek, desenlemek"
+  },
+  {
+   "word": "Innere",
+   "pos": "noun",
+   "text": "iç, iç kısım; iç dünya"
+  },
+  {
+   "word": "schlafsaal",
+   "pos": "noun",
+   "text": "yatakhane"
+  },
+  {
+   "word": "stillstehen",
+   "pos": "verb",
+   "text": "durmak, işlememek; (askerlikte) hazır ol vaziyetinde durmak"
+  },
+  {
+   "word": "niederfallen",
+   "pos": "verb",
+   "text": "(yaz.) yere düşmek; (birinin önünde) diz çökmek, yere kapanmak; (Avusturya) düşmek"
+  },
+  {
+   "word": "goldstück",
+   "pos": "noun",
+   "text": "(tar.) altın para, altın sikke; (mec.) altın gibi insan"
+  },
+  {
+   "word": "hastig",
+   "pos": "adj",
+   "text": "telaşlı, aceleyle yapılan; aceleyle, alelacele"
+  },
+  {
+   "word": "herabwerfen",
+   "pos": "verb",
+   "text": "(yaz.) aşağı atmak"
+  },
+  {
+   "word": "zufallen",
+   "pos": "verb",
+   "text": "(kendiliğinden) kapanmak; (birine) düşmek, kalmak"
+  },
+  {
+   "word": "auslachen",
+   "pos": "verb",
+   "text": "(birine) gülmek, (biriyle) alay etmek"
+  },
+  {
+   "word": "anblasen",
+   "pos": "verb",
+   "text": "(birine, bir şeye) üflemek; (ateşi) üfleyerek canlandırmak; (konuş.) azarlamak, fırça atmak"
+  },
+  {
+   "word": "leuchten",
+   "pos": "verb",
+   "text": "parlamak, ışık saçmak; ışık tutmak"
+  },
+  {
+   "word": "umblicken",
+   "pos": "verb",
+   "text": "(sich umblicken) etrafına bakınmak; dönüp bakmak"
+  },
+  {
+   "word": "brüderchen",
+   "pos": "noun",
+   "text": "küçük erkek kardeş, kardeşçik"
+  },
+  {
+   "word": "täubchen",
+   "pos": "noun",
+   "text": "küçük güvercin; (sevgiliye hitap) güzelim, bir tanem"
+  },
+  {
+   "word": "dornröschen",
+   "pos": "noun",
+   "skip": "имя героини сказки (Uyuyan Güzel)"
+  },
+  {
+   "word": "rang",
+   "pos": "noun",
+   "text": "rütbe; derece, sıra; (tiyatro) balkon"
+  },
+  {
+   "word": "daliegen",
+   "pos": "verb",
+   "text": "(orada) yatmak, uzanmış durmak"
+  },
+  {
+   "word": "glückskind",
+   "pos": "noun",
+   "text": "talihli, şanslı kimse"
+  },
+  {
+   "word": "auffressen",
+   "pos": "verb",
+   "text": "(hayvan) yiyip bitirmek; (konuş.) silip süpürmek; (mec.) yıpratmak, tüketmek"
+  },
+  {
+   "word": "grinsen",
+   "pos": "noun",
+   "text": "sırıtma, sırıtış"
+  },
+  {
+   "word": "emporsteigen",
+   "pos": "verb",
+   "text": "(yaz.) yukarı çıkmak, tırmanmak; yükselmek; (mec.) mevki kazanmak"
+  },
+  {
+   "word": "anlächeln",
+   "pos": "verb",
+   "text": "(birine) gülümsemek"
+  },
+  {
+   "word": "eingangshalle",
+   "pos": "noun",
+   "text": "giriş holü, lobi"
+  },
+  {
+   "word": "anreden",
+   "pos": "verb",
+   "text": "(birine) seslenmek, söz yöneltmek; (sen, siz diye) hitap etmek"
+  },
+  {
+   "word": "perle",
+   "pos": "noun",
+   "text": "inci; boncuk"
+  },
+  {
+   "word": "heranwachsen",
+   "pos": "verb",
+   "text": "büyümek, yetişmek"
+  },
+  {
+   "word": "hinaufgehen",
+   "pos": "verb",
+   "text": "yukarı çıkmak; (konuş.) (fiyat) yükselmek"
+  },
+  {
+   "word": "garstig",
+   "pos": "adj",
+   "text": "kaba, huysuz, terbiyesiz; (esk.) çirkin ve kötü, iğrenç; (hava, koku) berbat"
+  },
+  {
+   "word": "erlösen",
+   "pos": "verb",
+   "text": "kurtarmak; (din) kurtarmak, günahlardan arındırmak"
+  },
+  {
+   "word": "geiß",
+   "pos": "noun",
+   "text": "(yöresel) keçi, dişi keçi"
+  },
+  {
+   "word": "geißlein",
+   "pos": "noun",
+   "text": "oğlak, keçi yavrusu"
+  },
+  {
+   "word": "heimkommen",
+   "pos": "verb",
+   "text": "eve gelmek, eve dönmek"
+  },
+  {
+   "word": "streich",
+   "pos": "noun",
+   "text": "muziplik, oyun; (yaz.) darbe, vuruş"
+  },
+  {
+   "word": "umherziehen",
+   "pos": "verb",
+   "text": "dolaşmak, gezip durmak"
+  },
+  {
+   "word": "aufessen",
+   "pos": "verb",
+   "text": "(yemeği) bitirmek, yiyip bitirmek"
+  },
+  {
+   "word": "herunterlassen",
+   "pos": "verb",
+   "text": "aşağı indirmek, sarkıtmak"
+  },
+  {
+   "word": "drechsler",
+   "pos": "noun",
+   "text": "ağaç tornacısı"
+  },
+  {
+   "word": "rücken",
+   "pos": "verb",
+   "text": "kaydırmak, itmek; (yer açmak için) kaymak"
+  },
+  {
+   "word": "schemel",
+   "pos": "noun",
+   "text": "tabure"
+  },
+  {
+   "word": "freier",
+   "pos": "noun",
+   "text": "(esk.) talip; fahişe müşterisi"
+  },
+  {
+   "word": "hergeben",
+   "pos": "verb",
+   "text": "(bana, buraya) vermek, uzatmak; elden çıkarmak, feda etmek; (sich hergeben) (kötü bir işe) alet olmak"
+  },
+  {
+   "word": "huschen",
+   "pos": "verb",
+   "text": "sessizce ve hızla geçmek, süzülüp geçmek"
+  },
+  {
+   "word": "anschreien",
+   "pos": "verb",
+   "text": "(birine) bağırmak"
+  },
+  {
+   "word": "kehrtmachen",
+   "pos": "verb",
+   "text": "(konuş.) geri dönmek, dönüp gitmek; (askerlikte) geriye dönmek"
+  },
+  {
+   "word": "hüter",
+   "pos": "noun",
+   "text": "(yaz.) koruyucu, bekçi, muhafız; (spor) kaleci"
+  },
+  {
+   "word": "schuljahr",
+   "pos": "noun",
+   "text": "öğretim yılı; sınıf"
+  },
+  {
+   "word": "zauber",
+   "pos": "noun",
+   "text": "büyü, sihir; çekicilik, cazibe; (konuş., olumsuz) yaygara, gereksiz telaş"
+  },
+  {
+   "word": "dabeihaben",
+   "pos": "verb",
+   "text": "(konuş.) yanında bulundurmak, üstünde taşımak; (birini) aralarında istemek, katmak"
+  },
+  {
+   "word": "besenstiel",
+   "pos": "noun",
+   "text": "süpürge sapı"
+  },
+  {
+   "word": "spielfeld",
+   "pos": "noun",
+   "text": "oyun alanı, saha"
+  },
+  {
+   "word": "verwunderung",
+   "pos": "noun",
+   "text": "şaşkınlık, hayret"
+  },
+  {
+   "word": "vorig",
+   "pos": "adj",
+   "text": "önceki, geçen"
+  },
+  {
+   "word": "hinwerfen",
+   "pos": "verb",
+   "text": "atmak, yere fırlatmak; (konuş.) (her şeyi) bırakıp gitmek; (sich hinwerfen) yere atılmak"
+  },
+  {
+   "word": "verwünschen",
+   "pos": "verb",
+   "text": "lanetlemek, beddua etmek; (esk.) büyülemek, büyüyle dönüştürmek"
+  },
+  {
+   "word": "haustür",
+   "pos": "noun",
+   "text": "sokak kapısı, ev kapısı"
+  },
+  {
+   "word": "aussuchen",
+   "pos": "verb",
+   "text": "seçmek"
+  },
+  {
+   "word": "daherkommen",
+   "pos": "verb",
+   "text": "gelmek, çıkagelmek"
+  },
+  {
+   "word": "vöglein",
+   "pos": "noun",
+   "text": "(yaz.) küçük kuş, kuşçuk"
+  },
+  {
+   "word": "wanderschaft",
+   "pos": "noun",
+   "text": "gezginlik, diyar diyar dolaşma; kalfa gezisi"
+  },
+  {
+   "word": "abfallen",
+   "pos": "verb",
+   "text": "düşmek, dökülmek; azalmak, gerilemek; (inancından, partisinden) dönmek"
+  },
+  {
+   "word": "herbeischaffen",
+   "pos": "verb",
+   "text": "bulup getirmek, getirmek"
+  },
+  {
+   "word": "zeitlang",
+   "pos": "noun",
+   "text": "(eine Zeitlang) bir süre; (Bavyera, Avusturya) özlem, sıla hasreti"
+  },
+  {
+   "word": "Fremde",
+   "pos": "noun",
+   "text": "yabancı; (yaz.) (die Fremde) gurbet, yaban elleri"
+  },
+  {
+   "word": "ausschicken",
+   "pos": "verb",
+   "text": "(bir iş için) göndermek, yollamak"
+  },
+  {
+   "word": "hinwollen",
+   "pos": "verb",
+   "text": "(konuş.) (bir yere) gitmek istemek"
+  },
+  {
+   "word": "flattern",
+   "pos": "verb",
+   "text": "kanat çırparak uçmak, çırpınmak; (rüzgârda) dalgalanmak, uçuşmak; titremek"
+  },
+  {
+   "word": "näherkommen",
+   "pos": "verb",
+   "text": "yaklaşmak; (birine) yakınlaşmak, samimi olmak"
+  },
+  {
+   "word": "irgendwie",
+   "pos": "adv",
+   "text": "bir şekilde, bir yolunu bulup; bir bakıma, nedense"
+  },
+  {
+   "word": "funkeln",
+   "pos": "verb",
+   "text": "parıldamak, ışıldamak"
+  },
+  {
+   "word": "leintuch",
+   "pos": "noun",
+   "text": "(Avusturya, İsviçre, yöresel) çarşaf"
+  },
+  {
+   "word": "geschmacksrichtung",
+   "pos": "noun",
+   "text": "tat, aroma, çeşni; zevk anlayışı, beğeni tarzı"
+  },
+  {
+   "word": "aufstöhnen",
+   "pos": "verb",
+   "text": "(birden) inlemek, ah etmek"
+  },
+  {
+   "word": "schütten",
+   "pos": "verb",
+   "text": "dökmek, boşaltmak; (konuş.) sağanak yağmak"
+  },
+  {
+   "word": "heimführen",
+   "pos": "verb",
+   "text": "eve götürmek; (yaz., esk.) gelin olarak almak, evlenmek; (yaz.) eve dönmeye sevk etmek"
+  },
+  {
+   "word": "wegschieben",
+   "pos": "verb",
+   "text": "itip uzaklaştırmak, kenara itmek"
+  },
+  {
+   "word": "anpacken",
+   "pos": "verb",
+   "text": "kavramak, tutmak; (bir işe) girişmek; (yardım için) el atmak"
+  },
+  {
+   "word": "bestreichen",
+   "pos": "verb",
+   "text": "sürmek (yağ vb.), sıvamak"
+  },
+  {
+   "word": "spazierengehen",
+   "pos": "verb",
+   "text": "gezmeye çıkmak, yürüyüş yapmak"
+  },
+  {
+   "word": "nimmermehr",
+   "pos": "adv",
+   "text": "(esk.) asla, hiçbir zaman"
+  },
+  {
+   "word": "losschlagen",
+   "pos": "verb",
+   "text": "(birine) vurmaya başlamak, saldırmak; vurarak koparmak; (konuş.) ucuza elden çıkarmak"
+  },
+  {
+   "word": "rutschen",
+   "pos": "verb",
+   "text": "kaymak, kayıp düşmek; (aşağı) kaymak, sıyrılmak; (konuş.) (yer açmak için) kenara kaymak"
+  },
+  {
+   "word": "arg",
+   "pos": "adj",
+   "text": "kötü, fena; şiddetli, ağır; (yöresel) çok, pek"
+  },
+  {
+   "word": "hieb",
+   "pos": "noun",
+   "text": "darbe, vuruş; (konuş.) (Hiebe) dayak; (mec.) iğneleme, laf sokma"
+  },
+  {
+   "word": "herbeikommen",
+   "pos": "verb",
+   "text": "yaklaşmak, gelmek"
+  },
+  {
+   "word": "hineinkommen",
+   "pos": "verb",
+   "text": "içeri girmek; (bir yere, işe) girebilmek; (bir işe) alışmak, ısınmak"
+  },
+  {
+   "word": "böse",
+   "pos": "noun",
+   "text": "kötülük (das Böse); kötü adam, kötü kişi (der/die Böse); (yaz.) şeytan (der Böse)"
+  },
+  {
+   "word": "beisammen",
+   "pos": "adv",
+   "text": "bir arada, birlikte; (gut beisammen sein) sağlığı yerinde olmak"
+  },
+  {
+   "word": "gemein",
+   "pos": "adj",
+   "text": "alçak, adi, kaba; (konuş.) haksız, can sıkıcı; ortak"
+  },
+  {
+   "word": "sausen",
+   "pos": "verb",
+   "text": "uğuldamak, vınlamak; hızla geçmek, fırlamak; (konuş.) (sausen lassen) vazgeçmek, boş vermek"
+  },
+  {
+   "word": "nachsetzen",
+   "pos": "verb",
+   "text": "(birinin) peşine düşmek, kovalamak"
+  },
+  {
+   "word": "jedermann",
+   "pos": "pron",
+   "text": "herkes"
+  },
+  {
+   "word": "hinfallen",
+   "pos": "verb",
+   "text": "düşmek, yere yıkılmak"
+  },
+  {
+   "word": "flackern",
+   "pos": "verb",
+   "text": "titrek yanmak, titremek (alev, ışık)"
+  },
+  {
+   "word": "jüngling",
+   "pos": "noun",
+   "text": "(yaz.) delikanlı, genç adam; (olumsuz) toy delikanlı"
+  },
+  {
+   "word": "verstummen",
+   "pos": "verb",
+   "text": "susmak, sesi kesilmek; (ses, gürültü) kesilmek, dinmek"
+  },
+  {
+   "word": "feldscherer",
+   "pos": "noun",
+   "text": "(tar.) ordu cerrahı"
+  },
+  {
+   "word": "erwidern",
+   "pos": "verb",
+   "text": "cevap vermek; karşılık vermek"
+  },
+  {
+   "word": "gewöhnen",
+   "pos": "verb",
+   "text": "alıştırmak; (sich gewöhnen) alışmak"
+  },
+  {
+   "word": "zuhalten",
+   "pos": "verb",
+   "text": "kapalı tutmak; (eliyle) kapatmak; (auf etwas zuhalten) bir yere doğru yönelmek"
+  },
+  {
+   "word": "kläglich",
+   "pos": "adj",
+   "text": "acınacak, ağlamaklı; (olumsuz) cılız, yetersiz; rezil, berbat"
+  },
+  {
+   "word": "entkommen",
+   "pos": "verb",
+   "text": "kaçmak, kurtulmak"
+  },
+  {
+   "word": "glucksen",
+   "pos": "verb",
+   "text": "kıkırdamak; lıkırdamak (su)"
+  },
+  {
+   "word": "smaragdgrün",
+   "pos": "adj",
+   "text": "zümrüt yeşili"
+  },
+  {
+   "word": "anfauchen",
+   "pos": "verb",
+   "text": "(birine) tıslamak; (birini) terslemek"
+  },
+  {
+   "word": "stille",
+   "pos": "noun",
+   "text": "sessizlik; dinginlik, sükûnet"
+  },
+  {
+   "word": "anschwellen",
+   "pos": "verb",
+   "text": "şişmek; artmak, yükselmek (ses, su)"
+  },
+  {
+   "word": "zusammenrollen",
+   "pos": "verb",
+   "text": "rulo yapmak, sarmak; (sich zusammenrollen) kıvrılmak"
+  },
+  {
+   "word": "federkiel",
+   "pos": "noun",
+   "text": "tüy kalem; tüy sapı"
+  },
+  {
+   "word": "abwarten",
+   "pos": "verb",
+   "text": "beklemek; (geçmesini, bitmesini) beklemek"
+  },
+  {
+   "word": "abzählen",
+   "pos": "verb",
+   "text": "saymak; sayıp ayırmak; (tekerlemeyle) ebe seçmek"
+  },
+  {
+   "word": "auswendig",
+   "pos": "adv",
+   "text": "ezbere"
+  },
+  {
+   "word": "zuflüstern",
+   "pos": "verb",
+   "text": "(birine) fısıldamak"
+  },
+  {
+   "word": "pokal",
+   "pos": "noun",
+   "text": "kupa; (ayaklı) kadeh"
+  },
+  {
+   "word": "fauchen",
+   "pos": "verb",
+   "text": "tıslamak; öfkeyle söylemek"
+  },
+  {
+   "word": "keule",
+   "pos": "noun",
+   "text": "sopa, topuz; but (et)"
+  },
+  {
+   "word": "apostel",
+   "pos": "noun",
+   "text": "havari; (mec.) ateşli savunucu"
+  },
+  {
+   "word": "hineinstecken",
+   "pos": "verb",
+   "text": "içine sokmak, koymak; (konuş.) (para, emek) yatırmak"
+  },
+  {
+   "word": "gebüsch",
+   "pos": "noun",
+   "text": "çalılık"
+  },
+  {
+   "word": "stich",
+   "pos": "noun",
+   "text": "sokma, bıçak darbesi; (iğne) dikiş; sancı, batma"
+  },
+  {
+   "word": "ausbleiben",
+   "pos": "verb",
+   "text": "olmamak, gerçekleşmemek; gelmemek; (eve) dönmemek"
+  },
+  {
+   "word": "wams",
+   "pos": "noun",
+   "text": "(tar.) dar erkek ceketi, yelek; (tar.) zırh altı giysisi"
+  },
+  {
+   "word": "reinlich",
+   "pos": "adj",
+   "text": "temizliğe düşkün; temiz, derli toplu; titiz"
+  },
+  {
+   "word": "gevatter",
+   "pos": "noun",
+   "text": "(esk.) vaftiz babası; (esk.) ahbap"
+  },
+  {
+   "word": "bildnis",
+   "pos": "noun",
+   "text": "(yaz.) portre, resim"
+  },
+  {
+   "word": "ausschmücken",
+   "pos": "verb",
+   "text": "süslemek, donatmak; (hikâyeyi) süsleyip püslemek"
+  },
+  {
+   "word": "gaul",
+   "pos": "noun",
+   "text": "(olumsuz) beygir; (yöresel) at"
+  },
+  {
+   "word": "mitgeben",
+   "pos": "verb",
+   "text": "yanına vermek; (birine) eşlik etmesi için vermek; (eğitim) kazandırmak"
+  },
+  {
+   "word": "zurechtmachen",
+   "pos": "verb",
+   "text": "(konuş.) hazırlamak; (sich zurechtmachen) hazırlanmak, süslenmek"
+  },
+  {
+   "word": "hinunterschlucken",
+   "pos": "verb",
+   "text": "yutmak; (konuş.) (öfkesini, hakareti) içine atmak"
+  },
+  {
+   "word": "verdrießlich",
+   "pos": "adj",
+   "text": "huysuz, asık suratlı; (yaz.) can sıkıcı"
+  },
+  {
+   "word": "guttun",
+   "pos": "verb",
+   "text": "iyi gelmek"
+  },
+  {
+   "word": "feurig",
+   "pos": "adj",
+   "text": "ateşli, tutkulu; (baharat) acı; (yaz.) alev alev, parıl parıl"
+  },
+  {
+   "word": "aufsteigen",
+   "pos": "verb",
+   "text": "yükselmek; binmek (bisiklete, ata); terfi etmek"
+  },
+  {
+   "word": "Kleine",
+   "pos": "noun",
+   "text": "küçük, ufaklık (çocuk); (konuş.) kız"
+  },
+  {
+   "word": "herunterfallen",
+   "pos": "verb",
+   "text": "aşağı düşmek"
+  },
+  {
+   "word": "schluck",
+   "pos": "noun",
+   "text": "yudum"
+  },
+  {
+   "word": "toben",
+   "pos": "verb",
+   "text": "öfkeden köpürmek; (çocuklar) koşuşup gürültü yapmak; (fırtına) kopmak"
+  },
+  {
+   "word": "ausholen",
+   "pos": "verb",
+   "text": "(vurmak için) kolunu kaldırmak; (anlatırken) uzaktan başlamak"
+  },
+  {
+   "word": "taler",
+   "pos": "noun",
+   "text": "(tar.) taler (gümüş para)"
+  },
+  {
+   "word": "stopfen",
+   "pos": "verb",
+   "text": "tıkıştırmak, doldurmak; (delik) tıkamak, kapatmak; (çorabı) örerek yamamak"
+  },
+  {
+   "word": "fromm",
+   "pos": "adj",
+   "text": "dindar; uysal (hayvan)"
+  },
+  {
+   "word": "grimmig",
+   "pos": "adj",
+   "text": "öfkeli, hiddetli; (soğuk) şiddetli"
+  },
+  {
+   "word": "heide",
+   "pos": "noun",
+   "text": "fundalık; funda (bitki); (der Heide) putperest"
+  },
+  {
+   "word": "zukehren",
+   "pos": "verb",
+   "text": "(birine sırtını, yüzünü) dönmek"
+  },
+  {
+   "word": "einander",
+   "pos": "pron",
+   "text": "(yaz.) birbirini, birbirine"
+  },
+  {
+   "word": "licht",
+   "pos": "adj",
+   "text": "(yaz.) aydınlık; açık (renk); seyrek"
+  },
+  {
+   "word": "getier",
+   "pos": "noun",
+   "text": "hayvanlar, mahlukat; böcek, hayvancık"
+  },
+  {
+   "word": "aufblicken",
+   "pos": "verb",
+   "text": "başını kaldırıp bakmak; (birine) hayranlıkla bakmak"
+  },
+  {
+   "word": "herumwirbeln",
+   "pos": "verb",
+   "text": "fırıl fırıl dönmek; döndürmek"
+  },
+  {
+   "word": "gefallen",
+   "pos": "noun",
+   "text": "iyilik; (yaz.) hoşlanma, beğeni; (jemandem zu Gefallen) (birinin) hatırı için"
+  },
+  {
+   "word": "ausstechen",
+   "pos": "verb",
+   "text": "oymak, kesip çıkarmak; (birini) geride bırakmak"
+  },
+  {
+   "word": "winzig",
+   "pos": "adj",
+   "text": "minicik, ufacık"
+  },
+  {
+   "word": "zurückbringen",
+   "pos": "verb",
+   "text": "geri getirmek, geri götürmek"
+  },
+  {
+   "word": "brav",
+   "pos": "adj",
+   "text": "uslu; (esk.) dürüst, namuslu; sıradan, sade"
+  },
+  {
+   "word": "nasenloch",
+   "pos": "noun",
+   "text": "burun deliği"
+  },
+  {
+   "word": "herumfliegen",
+   "pos": "verb",
+   "text": "uçuşmak, oraya buraya uçmak; (bir şeyin) etrafında uçmak; (konuş.) (eşya) ortalıkta dağınık durmak"
+  },
+  {
+   "word": "zauberkunst",
+   "pos": "noun",
+   "text": "sihir sanatı, sihirbazlık; büyü gücü"
+  },
+  {
+   "word": "zuknallen",
+   "pos": "verb",
+   "text": "(konuş.) çarparak kapatmak; çarparak kapanmak"
+  },
+  {
+   "word": "stammeln",
+   "pos": "verb",
+   "text": "kekelemek, kem küm etmek"
+  },
+  {
+   "word": "rabenschwarz",
+   "pos": "adj",
+   "text": "simsiyah, kuzguni siyah"
+  },
+  {
+   "word": "aushecken",
+   "pos": "verb",
+   "text": "(konuş.) (plan, kötülük) tezgâhlamak, kurmak"
+  },
+  {
+   "word": "gehässig",
+   "pos": "adj",
+   "text": "(olumsuz) kin dolu, garezli, kötü niyetli"
+  },
+  {
+   "word": "panik",
+   "pos": "noun",
+   "text": "panik"
+  },
+  {
+   "word": "umklammern",
+   "pos": "verb",
+   "text": "sımsıkı sarılmak, sıkıca kavramak"
+  },
+  {
+   "word": "losbrechen",
+   "pos": "verb",
+   "text": "(birden) kopmak, patlamak (alkış, fırtına); koparmak"
+  },
+  {
+   "word": "zusammenstellen",
+   "pos": "verb",
+   "text": "derlemek, oluşturmak, hazırlamak (liste, program, ekip); (masa, sandalye) yan yana koymak"
+  },
+  {
+   "word": "miss",
+   "pos": "noun",
+   "text": "güzellik kraliçesi; (İngilizce hitap) Miss, Bayan"
+  },
+  {
+   "word": "rausgehen",
+   "pos": "verb",
+   "text": "(konuş.) dışarı çıkmak"
+  },
+  {
+   "word": "heraussuchen",
+   "pos": "verb",
+   "text": "arayıp bulmak, seçip çıkarmak"
+  },
+  {
+   "word": "jammer",
+   "pos": "noun",
+   "text": "keder, perişanlık; feryat, sızlanma; (konuş.) çok yazık (bir durum)"
+  },
+  {
+   "word": "wechselbalg",
+   "pos": "noun",
+   "text": "(masallarda) cinlerin değiştirdiği çocuk"
+  },
+  {
+   "word": "allerlei",
+   "pos": "adj",
+   "text": "türlü türlü, çeşit çeşit; her türlü şey"
+  },
+  {
+   "word": "forteilen",
+   "pos": "verb",
+   "text": "(yaz.) aceleyle uzaklaşmak, koşup gitmek"
+  },
+  {
+   "word": "speien",
+   "pos": "verb",
+   "text": "(yaz.) tükürmek; püskürtmek (ateş, lav, su); kusmak"
+  },
+  {
+   "word": "heil",
+   "pos": "adj",
+   "text": "sağ salim, zarar görmemiş; iyileşmiş; sağlam, kırılmamış (eşya)"
+  },
+  {
+   "word": "stieftochter",
+   "pos": "noun",
+   "text": "üvey kız"
+  },
+  {
+   "word": "schlittern",
+   "pos": "verb",
+   "text": "kaymak, kayarak gitmek; (mec.) (kötü bir duruma) sürüklenmek"
+  },
+  {
+   "word": "gosse",
+   "pos": "noun",
+   "text": "(yol kenarındaki) su oluğu; (mec., olumsuz) düşkünlük, sefalet, sokaklar"
+  },
+  {
+   "word": "zerspringen",
+   "pos": "verb",
+   "text": "tuzla buz olmak, parçalanmak; çatlamak; (yaz.) (tel) kopmak"
+  },
+  {
+   "word": "zappeln",
+   "pos": "verb",
+   "text": "çırpınmak, kıpır kıpır etmek; (konuş.) (zappeln lassen) merakta bırakmak"
+  },
+  {
+   "word": "ungetüm",
+   "pos": "noun",
+   "text": "devasa, hantal şey; canavar"
+  },
+  {
+   "word": "stadtmusikant",
+   "pos": "noun",
+   "text": "(tar.) şehir mızıkacısı"
+  },
+  {
+   "word": "herberge",
+   "pos": "noun",
+   "text": "han, konaklama yeri; gençlik yurdu; (esk.) barınak, konuk edilme"
+  },
+  {
+   "word": "daranhalten",
+   "pos": "verb",
+   "skip": "это halten + наречие daran («hielt ein Schwefelhölzchen daran»), не глагол daranhalten; в Duden daranhalten только возвратный (sich daranhalten — поторопиться)"
+  },
+  {
+   "word": "feil",
+   "pos": "adj",
+   "text": "(esk.) satılık; (yaz., olumsuz) parayla satın alınabilen (kişi)"
+  },
+  {
+   "word": "fortjagen",
+   "pos": "verb",
+   "text": "kovmak, defetmek; (işten) kovmak; dörtnala uzaklaşmak"
+  },
+  {
+   "word": "nachspringen",
+   "pos": "verb",
+   "text": "(birinin) arkasından atlamak; (birinin) peşinden koşmak"
+  },
+  {
+   "word": "zuhauen",
+   "pos": "verb",
+   "text": "(konuş.) vurmak, darbe indirmek; (kapıyı) çarpmak; (taşı) yontmak"
+  },
+  {
+   "word": "beistand",
+   "pos": "noun",
+   "text": "(yaz.) yardım, destek; (huk.) hukuki yardımcı, temsilci"
+  },
+  {
+   "word": "zulaufen",
+   "pos": "verb",
+   "text": "(birine, bir yere doğru) koşmak; (sahipsiz hayvan) birinin yanına gelip kalmak; (uç) sivrilmek, daralmak"
+  },
+  {
+   "word": "riegel",
+   "pos": "noun",
+   "text": "sürgü, mandal; (çikolata) bar"
+  },
+  {
+   "word": "gesindel",
+   "pos": "noun",
+   "text": "(olumsuz) ayaktakımı, serseri takımı"
+  },
+  {
+   "word": "vorspannen",
+   "pos": "verb",
+   "text": "(arabaya at) koşmak"
+  },
+  {
+   "word": "zusammenfahren",
+   "pos": "verb",
+   "text": "irkilmek; çarpışmak; (konuş.) (aracı) kazayla hurdaya çevirmek"
+  },
+  {
+   "word": "soviel",
+   "pos": "adv",
+   "text": "(…dığı) kadarıyla; ne kadar (…sa da); (eski yazım) o kadar (çok)"
+  },
+  {
+   "word": "streicheln",
+   "pos": "verb",
+   "text": "okşamak"
+  },
+  {
+   "word": "einseifen",
+   "pos": "verb",
+   "text": "sabunlamak; (konuş.) kandırmak"
+  },
+  {
+   "word": "einkehren",
+   "pos": "verb",
+   "text": "(bir hana, lokantaya) uğramak, mola vermek; (yaz.) (huzur, bahar) gelmek, hâkim olmak"
+  },
+  {
+   "word": "heimweg",
+   "pos": "noun",
+   "text": "eve dönüş yolu"
+  },
+  {
+   "word": "anfüllen",
+   "pos": "verb",
+   "text": "doldurmak"
+  },
+  {
+   "word": "ausspeien",
+   "pos": "verb",
+   "text": "(yaz.) tükürmek, ağzından atmak; kusmak"
+  },
+  {
+   "word": "wunderlich",
+   "pos": "adj",
+   "text": "tuhaf, garip"
+  },
+  {
+   "word": "auslernen",
+   "pos": "verb",
+   "text": "çıraklığını bitirmek"
+  },
+  {
+   "word": "zurücklaufen",
+   "pos": "verb",
+   "text": "geri koşmak, koşarak geri dönmek; geri akmak (su)"
+  },
+  {
+   "word": "kitzeln",
+   "pos": "verb",
+   "text": "gıdıklamak"
+  },
+  {
+   "word": "spott",
+   "pos": "noun",
+   "text": "alay"
+  },
+  {
+   "word": "nachjagen",
+   "pos": "verb",
+   "text": "(birinin) peşinden koşmak, kovalamak"
+  },
+  {
+   "word": "hinken",
+   "pos": "verb",
+   "text": "topallamak; (karşılaştırma) yerinde olmamak"
+  },
+  {
+   "word": "haube",
+   "pos": "noun",
+   "text": "başlık, bone; (motor) kaput; (kuşta) tepelik"
+  },
+  {
+   "word": "kinderfrau",
+   "pos": "noun",
+   "text": "dadı"
+  },
+  {
+   "word": "köpfchen",
+   "pos": "noun",
+   "text": "küçük baş; (konuş.) akıl, kafa"
+  },
+  {
+   "word": "dabeistehen",
+   "pos": "verb",
+   "text": "yanında durup seyretmek, seyirci kalmak"
+  },
+  {
+   "word": "aufzehren",
+   "pos": "verb",
+   "text": "(yaz.) tüketmek, bitirmek; (sich aufzehren) kendini tüketmek, yıpranmak"
+  },
+  {
+   "word": "umgucken",
+   "pos": "verb",
+   "text": "(konuş.) (sich umgucken) etrafına bakınmak; arkasına bakmak; (iş, ev) aramak"
+  },
+  {
+   "word": "vorschieben",
+   "pos": "verb",
+   "text": "(sürgüyü) sürmek, öne itmek; bahane etmek; (birini) paravan olarak öne sürmek"
+  },
+  {
+   "word": "entchen",
+   "pos": "noun",
+   "text": "küçük ördek, ördek yavrusu"
+  },
+  {
+   "word": "blank",
+   "pos": "adj",
+   "text": "parlak; çıplak; (konuş.) meteliksiz"
+  },
+  {
+   "word": "bang",
+   "pos": "adj",
+   "text": "korkmuş, endişeli"
+  },
+  {
+   "word": "spindel",
+   "pos": "noun",
+   "text": "iğ; mil"
+  },
+  {
+   "word": "buschig",
+   "pos": "adj",
+   "text": "gür, kabarık (kuyruk, kaş); çalılıklı (arazi)"
+  }
+ ]
+}

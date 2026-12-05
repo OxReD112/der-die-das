@@ -54,6 +54,8 @@
     /^lang\/[a-z]{2,3}\/(?:exercises|wortschatz)\/[\w-]+\.json$/,
     /^lang\/[a-z]{2,3}\/worterbuch\/german-[\w-]+\.json$/,
     /^lang\/[a-z]{2,3}\/dictionary\/(?:parts\/\d{4}|manifest)\.json$/,
+    // (05.12.2026) our own words of the pack (lang/<code>/own-words/words.json, pack-translations.js ownWord) — a pack file as the others
+    /^lang\/[a-z]{2,3}\/own-words\/words\.json$/,
     // (18.11.2026, Ч6б) the pack texts of the dictionary reference: its index and parts (dev/lang/pack-reader-parts.cjs) — a pack
     // file as the others: one copy per address, the version just asked for
     /^lang\/[a-z]{2,3}\/worterbuch\/reader\/(?:index|german-[\w-]+-details\/\d{2})\.json$/,

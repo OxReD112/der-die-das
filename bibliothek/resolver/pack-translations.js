@@ -164,7 +164,35 @@
           ...(labelled ? {labels, shown:[...new Set(shown)]} : {})};
       }
     }
-    return null;
+    return ownWord(word, pos, code);
+  }
+  // Our own words of the pack (05.12.2026, Alena: our own file next to the external dictionary, not a change of it): lang/<code>/own-words/
+  // words.json {format_version: 1, words: [{word, pos, text} | {word, pos, skip}]} — our translations of words the pack's dictionary
+  // does not know, asked only when it has no record of the word. Display only, as the dictionary: the card is the English one's
+  // (the resolver never reads this file). No source link (not a dictionary article). Read once per pack version; a file that
+  // is missing or broken — no own words (English with the mark, as before), asked again a minute later.
+  const ownWordFiles = new Map(), ownWordFailedAt = new Map();
+  function ownWords(code) {
+    const v = packVersion(code), at = `${code}\u0000${v}`;
+    if (!ownWordFiles.has(at) && Date.now() - (ownWordFailedAt.get(at) || -Infinity) < RETRY_MS) return Promise.resolve(new Map());
+    if (!ownWordFiles.has(at)) {
+      const request = dataFetch(new URL(`../../lang/${code}/own-words/words.json${v ? `?v=${encodeURIComponent(v)}` : ""}`, script))
+        .then(r => { if (!r.ok) throw new Error("Own words unavailable"); return r.json(); })
+        .then(data => {
+          if (data?.format_version !== 1 || !Array.isArray(data.words)) throw new Error("Invalid own words");
+          const map = new Map();
+          for (const row of data.words) if (row && typeof row.word === "string" && typeof row.pos === "string" && typeof row.text === "string" && row.text.trim())
+            map.set(`${row.word.normalize("NFC").toLowerCase()}\u0000${posOf(row.pos)}`, {word:row.word, text:row.text.trim()});
+          return map;
+        })
+        .catch(() => { if (ownWordFiles.get(at) === request) { ownWordFiles.delete(at); ownWordFailedAt.set(at, Date.now()); } return new Map(); });
+      ownWordFiles.set(at, request);
+    }
+    return ownWordFiles.get(at);
+  }
+  async function ownWord(word, pos, code) {
+    const row = (await ownWords(code)).get(`${word.toLowerCase()}\u0000${pos}`);
+    return row ? {language:code, source:"", own:true, entries:[{word:row.word, pos, senses:[{glosses:[row.text]}]}], meanings:[row.text]} : null;
   }
   // Our own cards in a pack language (Ч2б, 17.11.2026): lang/<code>/worterbuch/german-*.json — {id: {translation_<code>, example_<code>,
   // extra_meanings: [{<code>, …}], reflexive: {translation_<code>, note_<code>, …}, form_translations: [{<code>}], collective: {<code>}, …}}
