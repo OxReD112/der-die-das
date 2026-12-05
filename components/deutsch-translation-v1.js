@@ -134,8 +134,10 @@
   var BUILTIN = ["en", "ru"];
   /* Pack languages: code → name and pack version (the version goes into every pack address as ?v=). */
   var PACKS = {
-    pl: { name: "Polski", version: "0", size: "4 MB", published: false },
-    tr: { name: "Türkçe", version: "0", size: "1 MB", published: false }   // 27.11.2026: in work, preview only
+    /* (05.12.2026, Alena: both languages open to everyone) version = the pack's manifest.json «version» — set at every
+       port of the pack to the site (dev/lang/pack-version.cjs --check), so a device asks for the new files, not its cached copy */
+    pl: { name: "Polski", version: "76f4fe5518ba", size: "5 MB", published: true },
+    tr: { name: "Türkçe", version: "28496e70215a", size: "5 MB", published: true }
   };
   /* Test packs (17.11.2026, for checks only: "a new language needs no code"): a test registers a pack language
      without touching PACKS — localStorage "deutschLangTestPacksV1" = {"zz": {"name": "Testsprache", "version": "1"}}
