@@ -1079,6 +1079,11 @@
     // a whole Russian record of the word (Fechtmeister «тренер по фехтованию», not «фехтовать · мастер»):
     // its meanings instead of the parts, in the Russian interface; the heading and the grammar stay those of the split
     if (language === 'ru' && candidate.wholeRu?.meanings?.length) { const m = fit(candidate.wholeRu.meanings.join('; ')); lines = [{text:m.text, more:m.rest, helpEntry:null}]; }
+    // (05.12.2026, Alena) a pack's own word for the whole (lang/<code>/own-words: Familienkreis «aile çevresi») — instead of its parts, as the
+    // whole Russian record; the heading and the grammar stay those of the split
+    if (isPack(language) && candidate.packTranslation?.own && String(candidate.translation?.[language] || '').trim()) {
+      const m = fit(candidate.translation[language]); lines = [{text:m.text, more:m.rest, helpEntry:null, language}];
+    }
     // a split with a place-name / surname head and no sign before it: «Name / Nomen · Kompositum» — both readings shown
     const grammar = (f.maybeName ? 'Name / ' : '') + [f.pos, ...marks].join(' · ');
     // (a pack language: the card's language is the pack's when a line has the pack's text, else English; each line keeps its own —

@@ -514,6 +514,14 @@
         const result = await pending.get(key);
         if (!result) return;
         if (result.reflexive) candidate.reflexiveMarks = {...(candidate.reflexiveMarks || {}), [code]:result.reflexive};
+        // (05.12.2026) an own word of a verb the English dictionary marks reflexive (ich klinke mich aus): our text has no marks — its
+        // meanings naming «sich» are the «sich X» ones (none — all of it), with the English marks' kind, so the popup shows our text
+        else if (result.own && candidate.reflexiveMarks?.en && typeof candidate.reflexiveMarks.en === "object") {
+          const kinds = new Set(Object.values(candidate.reflexiveMarks.en)), kind = kinds.has("dat") && !kinds.has("acc") && !kinds.has("opt") ? "dat" : "opt";
+          const meanings = result.meanings.join("; ").split(/;\s*/u).map(m => m.trim()).filter(Boolean);
+          const named = meanings.filter(m => /(^|[\s(])sich\s/u.test(m));
+          candidate.reflexiveMarks = {...candidate.reflexiveMarks, [code]:Object.fromEntries((named.length ? named : meanings).map(m => [m, kind]))};
+        }
         if (lightText) return;
         candidate.translation = {...candidate.translation, [code]:result.meanings.join("; ")};
         candidate.packTranslation = result;
