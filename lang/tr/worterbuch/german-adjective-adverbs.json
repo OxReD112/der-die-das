@@ -178,7 +178,7 @@
   "_src_reader": "fa80b2b6"
  },
  "adjective-064": {
-  "translation_tr": "hızlı; hızlı bir şekilde",
+  "translation_tr": "hızlı; hızlıca",
   "example_tr": "Araba hızlı gidiyor.",
   "additional_examples": [
    {
@@ -534,7 +534,7 @@
   "_src_reader": "9447a15d"
  },
  "adjective-058": {
-  "translation_tr": "açık; samimi, içten; açıkça; samimi bir şekilde, içtenlikle",
+  "translation_tr": "açık; samimi, içten; açıkça; samimice, içtenlikle",
   "example_tr": "Sorunları hakkında açıkça konuşuyor.",
   "additional_examples": [
    {
@@ -589,7 +589,7 @@
   "_src_reader": "82b2245d"
  },
  "adjective-009": {
-  "translation_tr": "güzel; harika, çok güzel; güzel bir şekilde",
+  "translation_tr": "güzel; harika, çok güzel; güzelce",
   "example_tr": "Bu güzel bir bahçe.",
   "additional_examples": [
    {
@@ -600,18 +600,18 @@
   "_src_reader": "98845f19"
  },
  "adjective-adverb-055": {
-  "translation_tr": "merkezi; merkezde",
+  "translation_tr": "merkezî; merkezde",
   "example_tr": "Otel merkezde.",
   "additional_examples": [
    {
-    "example_tr": "Merkezi bir yerde buluşuyoruz."
+    "example_tr": "Merkezî bir yerde buluşuyoruz."
    }
   ],
   "_src": "f1202e8a",
   "_src_reader": "1aa9b2ad"
  },
  "adjective-adverb-056": {
-  "translation_tr": "tasarruflu, ekonomik; iktisadi, ekonomiyle ilgili; tasarruflu bir şekilde",
+  "translation_tr": "tasarruflu, ekonomik; iktisadî, ekonomiyle ilgili; tasarruflu bir şekilde",
   "example_tr": "Bu ekonomik bir araba.",
   "additional_examples": [
    {
@@ -655,7 +655,7 @@
   "_src_reader": "74341ec3"
  },
  "adjective-adverb-060": {
-  "translation_tr": "sıkı, yakın; yakından, sıkı bir şekilde; dar",
+  "translation_tr": "sıkı, yakın; yakından, sıkıca; dar",
   "example_tr": "Yakından iş birliği yapıyoruz.",
   "additional_examples": [
    {
@@ -842,7 +842,7 @@
   "_src_reader": "f1bc9d8f"
  },
  "adverb-181": {
-  "translation_tr": "göreli, nispi; nispeten",
+  "translation_tr": "göreli, nispî; nispeten",
   "example_tr": "Daire nispeten ucuz.",
   "additional_examples": [
    {
@@ -953,7 +953,7 @@
   "_src_reader": "1d926fc5"
  },
  "adjective-065": {
-  "translation_tr": "yavaş; yavaş bir şekilde",
+  "translation_tr": "yavaş; yavaşça",
   "example_tr": "Lütfen yavaş sür.",
   "additional_examples": [
    {
@@ -1129,8 +1129,8 @@
   "_src_reader": "9544dc26"
  },
  "adjective-adverb-103": {
-  "translation_tr": "insani, insana özgü; insancıl; insanca",
-  "example_tr": "Bu insani bir tepkiydi.",
+  "translation_tr": "insanî, insana özgü; insancıl; insanca",
+  "example_tr": "Bu insanî bir tepkiydi.",
   "additional_examples": [
    {
     "example_tr": "Çok insanca davrandı."
@@ -1341,11 +1341,11 @@
   "_src_reader": "c4982455"
  },
  "adjective-adverb-122": {
-  "translation_tr": "keskin; acı (tat için); sert bir şekilde",
+  "translation_tr": "keskin; acı (tat için); sertçe",
   "example_tr": "Bu keskin bir bıçak.",
   "additional_examples": [
    {
-    "example_tr": "Onu sert bir şekilde eleştirdi."
+    "example_tr": "Onu sertçe eleştirdi."
    }
   ],
   "_src": "99dc8aba",
@@ -1419,7 +1419,7 @@
   "_src_reader": "8dcc7d52"
  },
  "adjective-adverb-129": {
-  "translation_tr": "şiddetli, güçlü; hararetli, fırtınalı; hararetle; sert bir şekilde",
+  "translation_tr": "şiddetli, güçlü; hararetli, fırtınalı; hararetle; sertçe",
   "example_tr": "Bugün şiddetli bir fırtına var.",
   "additional_examples": [
    {
@@ -1629,7 +1629,7 @@
   "_src_reader": "c38b1d81"
  },
  "adjective-adverb-148": {
-  "translation_tr": "yapay, suni; yapay olarak",
+  "translation_tr": "yapay, sunî; yapay olarak",
   "example_tr": "Vazoda yapay çiçekler var.",
   "additional_examples": [
    {
@@ -1685,11 +1685,11 @@
   "_src_reader": "af2ea8b6"
  },
  "adjective-adverb-153": {
-  "translation_tr": "sert, katı, sıkı; sıkı bir şekilde",
+  "translation_tr": "sert, katı, sıkı; sıkıca",
   "example_tr": "O sert bir öğretmen.",
   "additional_examples": [
    {
-    "example_tr": "Kurala uyulup uyulmadığı sıkı bir şekilde denetleniyor."
+    "example_tr": "Kurala uyulup uyulmadığı sıkıca denetleniyor."
    }
   ],
   "_src": "9b3c1290",
@@ -1928,11 +1928,11 @@
   "_src_reader": "cf1670bd"
  },
  "adjective-adverb-175": {
-  "translation_tr": "maddi; maddi olarak",
-  "example_tr": "Bu maddi bir kayıptı.",
+  "translation_tr": "maddî; maddî olarak",
+  "example_tr": "Bu maddî bir kayıptı.",
   "additional_examples": [
    {
-    "example_tr": "Aile maddi olarak destekleniyor."
+    "example_tr": "Aile maddî olarak destekleniyor."
    }
   ],
   "_src": "eb2a842d",
@@ -2005,7 +2005,7 @@
   "_src_reader": "3b722a43"
  },
  "adjective-adverb-182": {
-  "translation_tr": "çok uzun süre, bir ömür; sonsuz, ebedi; sonsuza dek",
+  "translation_tr": "çok uzun süre, bir ömür; sonsuz, ebedî; sonsuza dek",
   "example_tr": "Bir ömür bekledik.",
   "additional_examples": [
    {
@@ -2562,11 +2562,11 @@
   "_src_reader": "52a6d8a3"
  },
  "adjective-adverb-232": {
-  "translation_tr": "mimari; mimari açıdan",
-  "example_tr": "Bu mimari bir ayrıntı.",
+  "translation_tr": "mimarî; mimarî açıdan",
+  "example_tr": "Bu mimarî bir ayrıntı.",
   "additional_examples": [
    {
-    "example_tr": "Bina mimari açıdan ilginç."
+    "example_tr": "Bina mimarî açıdan ilginç."
    }
   ],
   "_src": "20f2ba79",
@@ -2661,7 +2661,7 @@
   "_src_reader": "b4e19d0f"
  },
  "adjective-adverb-241": {
-  "translation_tr": "adli, yargısal; mahkeme yoluyla",
+  "translation_tr": "adlî, yargısal; mahkeme yoluyla",
   "example_tr": "Anlaşmazlığı mahkeme yoluyla çözüyor.",
   "additional_examples": [
    {
@@ -2727,7 +2727,7 @@
   "_src_reader": "696f9fed"
  },
  "adjective-adverb-247": {
-  "translation_tr": "bol, gevşek; rahat, teklifsiz; gevşek bir şekilde; rahat bir şekilde",
+  "translation_tr": "bol, gevşek; rahat, teklifsiz; gevşek bir şekilde; rahatça",
   "example_tr": "Bol bir kazak giyiyor.",
   "additional_examples": [
    {
@@ -2749,11 +2749,11 @@
   "_src_reader": "86e421c1"
  },
  "adjective-adverb-249": {
-  "translation_tr": "ılıman, yumuşak; hoşgörülü, müsamahakâr; acı olmayan (yemek için); yumuşak bir şekilde; hoşgörüyle",
+  "translation_tr": "ılıman, yumuşak; hoşgörülü, müsamahakâr; acı olmayan (yemek için); yumuşakça; hoşgörüyle",
   "example_tr": "Bu yıl kış ılıman.",
   "additional_examples": [
    {
-    "example_tr": "Hâkim yumuşak bir şekilde hüküm veriyor."
+    "example_tr": "Hâkim yumuşakça hüküm veriyor."
    }
   ],
   "_src": "7416cacd",
@@ -3047,7 +3047,7 @@
   "_src_reader": "54f16777"
  },
  "adjective-adverb-276": {
-  "translation_tr": "etik, ahlaki; etik açıdan",
+  "translation_tr": "etik, ahlakî; etik açıdan",
   "example_tr": "Bu etik bir soru.",
   "additional_examples": [
    {
@@ -4347,7 +4347,7 @@
   "_src_reader": "1589988d"
  },
  "adjective-adverb-393": {
-  "translation_tr": "gerçek, hakiki; gerçekten",
+  "translation_tr": "gerçek, hakikî; gerçekten",
   "example_tr": "Bu gerçek bir pırlanta.",
   "additional_examples": [
    {
@@ -4633,7 +4633,7 @@
   "_src_reader": "83b5590e"
  },
  "adjective-049": {
-  "translation_tr": "derli toplu; düzenli, özenli; özenle, düzgün bir şekilde; adamakıllı, doğru dürüst",
+  "translation_tr": "derli toplu; düzenli, özenli; özenle, düzgünce; adamakıllı, doğru dürüst",
   "example_tr": "Düzgün yazıyor.",
   "additional_examples": [
    {
@@ -4822,11 +4822,11 @@
   "_src_reader": "5fb86397"
  },
  "adjective-adverb-435": {
-  "translation_tr": "rahat, gevşemiş; rahat bir şekilde; sakin sakin",
+  "translation_tr": "rahat, gevşemiş; rahatça; sakin sakin",
   "example_tr": "Rahat bir akşamdı.",
   "additional_examples": [
    {
-    "example_tr": "Koltukta rahat bir şekilde oturuyor."
+    "example_tr": "Koltukta rahatça oturuyor."
    }
   ],
   "_src": "c0eece2b",
@@ -4945,11 +4945,11 @@
   "_src_reader": "7bf024c6"
  },
  "adjective-018": {
-  "translation_tr": "sessiz; sakin; sessiz bir şekilde; sakin bir şekilde",
+  "translation_tr": "sessiz; sakin; sessizce; sakince",
   "example_tr": "Akşamları burası çok sessiz.",
   "additional_examples": [
    {
-    "example_tr": "Gayet sakin bir şekilde cevap verdi."
+    "example_tr": "Gayet sakince cevap verdi."
    }
   ],
   "usage_note_tr": "Parçacık olarak — “çekinmeden, rahatça (yapabilirsin)”: Du kannst ruhig fragen. — Çekinmeden sorabilirsin.",
@@ -5110,7 +5110,7 @@
   "_src_reader": "28bd467e"
  },
  "adjective-167": {
-  "translation_tr": "dikkatli bir şekilde; dikkatli, tedbirli",
+  "translation_tr": "dikkatlice; dikkatli, tedbirli",
   "example_tr": "Lütfen dikkatli sür, yol kaygan.",
   "additional_examples": [
    {
@@ -5155,7 +5155,7 @@
   "_src_reader": "30ae4c78"
  },
  "adjective-220": {
-  "translation_tr": "iyice, dikkatli bir şekilde; esaslı, titiz",
+  "translation_tr": "iyice, dikkatlice; esaslı, titiz",
   "example_tr": "İmzalamadan önce lütfen sözleşmeyi iyice oku.",
   "additional_examples": [
    {
@@ -5245,7 +5245,7 @@
   "_src_reader": "a7c0ff7a"
  },
  "adjective-269": {
-  "translation_tr": "sessiz; sakin; hareketsiz, durgun; sessiz bir şekilde",
+  "translation_tr": "sessiz; sakin; hareketsiz, durgun; sessizce",
   "example_tr": "Ormanda her yer sessizdi.",
   "additional_examples": [
    {
@@ -5346,8 +5346,8 @@
   "_src_reader": "1fe5e7d3"
  },
  "adjective-307": {
-  "translation_tr": "dış, harici; dışsal, görünüşteki; görünüşte, dıştan",
-  "example_tr": "Merhem yalnızca harici kullanım içindir.",
+  "translation_tr": "dış, haricî; dışsal, görünüşteki; görünüşte, dıştan",
+  "example_tr": "Merhem yalnızca haricî kullanım içindir.",
   "additional_examples": [
    {
     "example_tr": "Görünüşte gayet sakin."
@@ -5401,8 +5401,8 @@
   "_src_reader": "307baf80"
  },
  "adjective-369": {
-  "translation_tr": "ahlaki; ahlaklı, erdemli; ahlaki açıdan, ahlaken",
-  "example_tr": "Bu ahlaki bir mesele.",
+  "translation_tr": "ahlakî; ahlaklı, erdemli; ahlakî açıdan, ahlaken",
+  "example_tr": "Bu ahlakî bir mesele.",
   "additional_examples": [
    {
     "example_tr": "Bu ahlaken doğru değil."
@@ -5636,7 +5636,7 @@
     "example_tr": "Yaşı sorulunca hemen ters tepki veriyor."
    }
   ],
-  "usage_note_tr": "allergisch gegen etwas sein — bir şeye alerjisi olmak; mecazi olarak — bir şeye tahammül edememek.",
+  "usage_note_tr": "allergisch gegen etwas sein — bir şeye alerjisi olmak; mecazî olarak — bir şeye tahammül edememek.",
   "_src": "69bbcf86",
   "_src_reader": "50003d26"
  },
@@ -5699,11 +5699,11 @@
   "_src_reader": "fd8ed709"
  },
  "adjective-adverb-452": {
-  "translation_tr": "çaresiz, aciz; çaresiz bir şekilde; beceriksiz, sakar; beceriksiz bir şekilde",
+  "translation_tr": "çaresiz, aciz; çaresizce; beceriksiz, sakar; beceriksiz bir şekilde",
   "example_tr": "Gözlüğüm olmadan tamamen çaresizim.",
   "additional_examples": [
    {
-    "example_tr": "Kimse İngilizce konuşmadığı için çaresiz bir şekilde etrafına bakındı."
+    "example_tr": "Kimse İngilizce konuşmadığı için çaresizce etrafına bakındı."
    }
   ],
   "_src": "180aba04",
@@ -6045,7 +6045,7 @@
   "_src_reader": "89d189bc"
  },
  "adjective-adverb-482": {
-  "translation_tr": "simgesel, mecazi; simgesel olarak, mecazen",
+  "translation_tr": "simgesel, mecazî; simgesel olarak, mecazen",
   "example_tr": "Sahnedeki boş sandalye, bugün aramızda olmayan herkesi simgesel olarak temsil ediyor.",
   "additional_examples": [
    {
@@ -6091,7 +6091,7 @@
   "_src_reader": "b2c9320c"
  },
  "adjective-adverb-486": {
-  "translation_tr": "sabırsız; sabırsız bir şekilde, sabırsızlıkla",
+  "translation_tr": "sabırsız; sabırsızca, sabırsızlıkla",
   "example_tr": "Sabırsızlıkla saatine baktı ama otobüs hâlâ gelmiyordu.",
   "additional_examples": [
    {
@@ -6283,14 +6283,14 @@
   "_src_reader": "ac4942f2"
  },
  "adjective-adverb-503": {
-  "translation_tr": "mecazen, mecazi anlamda; mecazi, imgeli; görsel olarak, resimle; görsel, resimli",
-  "example_tr": "Bu cümle düz anlamıyla alınmamalı, mecazi anlamda anlaşılmalı.",
+  "translation_tr": "mecazen, mecazî anlamda; mecazî, imgeli; görsel olarak, resimle; görsel, resimli",
+  "example_tr": "Bu cümle düz anlamıyla alınmamalı, mecazî anlamda anlaşılmalı.",
   "additional_examples": [
    {
     "example_tr": "Yazar imgeli diliyle tanınıyor."
    }
   ],
-  "usage_note_tr": "bildlich gesprochen — mecazi anlamda söylersek.",
+  "usage_note_tr": "bildlich gesprochen — mecazî anlamda söylersek.",
   "_src": "c1bbfe34",
   "_src_reader": "6fad2860"
  },
@@ -6539,11 +6539,11 @@
   "_src_reader": "69331068"
  },
  "adjective-adverb-525": {
-  "translation_tr": "anlamsız, saçma; anlamsız bir şekilde, saçma bir şekilde; aşırı, deli gibi",
+  "translation_tr": "anlamsız, saçma; anlamsızca, saçma bir şekilde; aşırı, deli gibi",
   "example_tr": "Bence ofisteki bu yeni çöp ayrıştırma kuralı tamamen anlamsız.",
   "additional_examples": [
    {
-    "example_tr": "Bütün birikimini tamamen anlamsız bir şekilde harcadı."
+    "example_tr": "Bütün birikimini tamamen anlamsızca harcadı."
    }
   ],
   "usage_note_tr": "“aşırı, deli gibi” anlamında (unsinnig teuer) konuşma dilinde.",
@@ -6562,7 +6562,7 @@
   "_src_reader": "5d71399d"
  },
  "adjective-adverb-527": {
-  "translation_tr": "sorumsuz; sorumsuz bir şekilde, sorumsuzca",
+  "translation_tr": "sorumsuz; sorumsuzca",
   "example_tr": "Böyle buzlu havada yaz lastiğiyle araba kullanmak sorumsuz bir davranış.",
   "additional_examples": [
    {
@@ -6674,11 +6674,11 @@
   "_src_reader": "23af40a4"
  },
  "adjective-adverb-537": {
-  "translation_tr": "harfi, lafzi; kelimesi kelimesine, harfiyen",
+  "translation_tr": "harfî, lafzî; kelimesi kelimesine, harfiyen",
   "example_tr": "Cümleyi kitaptan kelimesi kelimesine kopyaladım.",
   "additional_examples": [
    {
-    "example_tr": "Atasözünün harfi anlamı mecazi anlamından bambaşka."
+    "example_tr": "Atasözünün harfî anlamı mecazî anlamından bambaşka."
    }
   ],
   "_src": "928b7844",
@@ -6740,7 +6740,7 @@
   "_src_reader": "b5e1be72"
  },
  "adjective-adverb-543": {
-  "translation_tr": "gergin (durum, maddi durum, sinirler, kaslar için); dikkat kesilerek, pür dikkat",
+  "translation_tr": "gergin (durum, maddî durum, sinirler, kaslar için); dikkat kesilerek, pür dikkat",
   "example_tr": "Kavgadan sonra ofisteki hava çok gergindi.",
   "additional_examples": [
    {

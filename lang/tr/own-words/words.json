@@ -205,7 +205,7 @@
   {
    "word": "anlangen",
    "pos": "verb",
-   "text": "(yaz.) varmak, ulaşmak; (was … anlangt) …-e gelince; (yöresel) dokunmak, ellemek"
+   "text": "(yaz.) varmak, ulaşmak; (was … anlangt) …-e / -a gelince; (yöresel) dokunmak, ellemek"
   },
   {
    "word": "knüppel",
@@ -1345,7 +1345,7 @@
   {
    "word": "beistand",
    "pos": "noun",
-   "text": "(yaz.) yardım, destek; (huk.) hukuki yardımcı, temsilci"
+   "text": "(yaz.) yardım, destek; (huk.) hukukî yardımcı, temsilci"
   },
   {
    "word": "zulaufen",
@@ -2345,7 +2345,7 @@
   {
    "word": "unterhalb",
    "pos": "prep",
-   "text": "altında, aşağısında (Genitiv'le ya da von ile)"
+   "text": "altında, aşağısında (Genitiv ile ya da von ile)"
   },
   {
    "word": "pub",

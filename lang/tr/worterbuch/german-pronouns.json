@@ -146,14 +146,14 @@
  "pronoun-021": {
   "translation_tr": "biri, birisi; kimse, herhangi biri",
   "example_tr": "Evde kimse var mı?",
-  "forms_note_tr": "Akkusativ ve Dativ'de ekli ve eksiz biçimler olabilir.",
+  "forms_note_tr": "Akkusativ ve Dativ hâlinde ekli ve eksiz biçimler olabilir.",
   "_src": "6c78faba",
   "_src_reader": "b0aaf8a2"
  },
  "pronoun-022": {
   "translation_tr": "hiç kimse",
   "example_tr": "Burada kimseyi tanımıyorum.",
-  "forms_note_tr": "Akkusativ ve Dativ'de ekli ve eksiz biçimler olabilir.",
+  "forms_note_tr": "Akkusativ ve Dativ hâlinde ekli ve eksiz biçimler olabilir.",
   "_src": "de42d71f",
   "_src_reader": "1eeaa9fc"
  },
@@ -193,7 +193,7 @@
  "pronoun-027": {
   "translation_tr": "her ikisi; ikisi de",
   "example_tr": "İkisini de alıyoruz.",
-  "usage_note_tr": "Genellikle çoğul: beide Kinder, die beiden Kinder. die kelimesinden sonra sıfat ekleri gelir: die beiden, der beiden, den beiden. Beides (“her ikisi de, hem biri hem öteki”) tekildir: Nominativ / Akkusativ'de beides, Dativ'de beidem; Genitiv yok.",
+  "usage_note_tr": "Genellikle çoğul: beide Kinder, die beiden Kinder. die kelimesinden sonra sıfat ekleri gelir: die beiden, der beiden, den beiden. Beides (“her ikisi de, hem biri hem öteki”) tekildir: Nominativ / Akkusativ hâlinde beides, Dativ hâlinde beidem; Genitiv yok.",
   "_src": "636bf08f",
   "_src_reader": "6fee247c"
  },
@@ -201,7 +201,7 @@
   "translation_tr": "her, her biri, herkes; herhangi bir",
   "example_tr": "Herkes bir parça pasta alacak.",
   "usage_note_tr": "Tekil kullanılır: jeder Tag, jede Woche, jedes Kind. Çoğulda “hepsi” için genellikle alle kullanılır.",
-  "forms_note_tr": "Eril ya da nötr ismin önünde Genitiv'de jeden de olur: jedes/jeden Jahres.",
+  "forms_note_tr": "Eril ya da nötr ismin önünde Genitiv hâlinde jeden de olur: jedes/jeden Jahres.",
   "_src": "60d0b721",
   "_src_reader": "4c54bfaf"
  },
@@ -296,7 +296,7 @@
  "pronoun-039": {
   "translation_tr": "hangi; hangisi (birkaç tanesinden)",
   "example_tr": "Hangisini almak istiyorsun?",
-  "usage_note_tr": "Seçimle ilgili soru: Welcher Zug? Welches von diesen Büchern? Eril ya da nötr ismin önünde Genitiv'de welchen de olur: welchen Tages.",
+  "usage_note_tr": "Seçimle ilgili soru: Welcher Zug? Welches von diesen Büchern? Eril ya da nötr ismin önünde Genitiv hâlinde welchen de olur: welchen Tages.",
   "_src": "a213a939",
   "_src_reader": "f2e1e10d"
  },
@@ -433,7 +433,7 @@
  "pronoun-057": {
   "translation_tr": "her türlü, herhangi bir (istisnasız)",
   "example_tr": "Kavgadan sonra şenliğe gitmeye hiç hevesi kalmamıştı.",
-  "forms_note_tr": "dieser gibi çekilir; eril ve nötr Genitiv'de genellikle jeglichen (jeglichen Geschlechts), daha seyrek jegliches. Çoğul daha seyrek görülür: jegliche Ansprüche.",
+  "forms_note_tr": "dieser gibi çekilir; eril ve nötr Genitiv hâlinde genellikle jeglichen (jeglichen Geschlechts), daha seyrek jegliches. Çoğul daha seyrek görülür: jegliche Ansprüche.",
   "usage_note_tr": "jeder kelimesinin pekiştirilmiş biçimi, daha çok soyut isimlerle: jegliche Hilfe — her türlü yardım, ohne jeglichen Zweifel — hiç şüphesiz. İsimsiz kullanımı (ein jeglicher — herkes) yazı diline özgü, eskimekte olan bir kullanımdır.",
   "_src": "43417d92",
   "_src_reader": "91a79592"

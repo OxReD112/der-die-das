@@ -40,7 +40,7 @@
   "translation_tr": "bir şeyi göz önünde bulundurarak, bir şeyi dikkate alarak; bir şeye gelince, bir şey açısından",
   "example_tr": "Yüksek masrafları göz önünde bulundurarak trenle gitmeye karar verdik.",
   "notes_tr": [
-   "auf + Akkusativ'le kullanılır: im Hinblick auf die Prüfung.",
+   "auf + Akkusativ ile kullanılır: im Hinblick auf die Prüfung.",
    "Daha nadiren: in Hinblick auf. Yan cümleyle: im Hinblick darauf, dass … — … olduğunu göz önünde bulundurarak.",
    "Yazı dilinde kullanılır; konuşma dilinde daha çok wegen, was … angeht."
   ],
@@ -98,7 +98,7 @@
   "translation_tr": "var, mevcut; olacak, çıkacak (bir olay için)",
   "example_tr": "Sokağımızda küçük bir fırın var.",
   "notes_tr": [
-   "Akkusativ'le kullanılır; fiil her zaman tekil: Es gibt einen Park. Es gibt viele Bücher. Gibt es noch Kaffee?",
+   "Akkusativ ile kullanılır; fiil her zaman tekil: Es gibt einen Park. Es gibt viele Bücher. Gibt es noch Kaffee?",
    "Bir olay için: Gleich gibt's Ärger! — Birazdan olay çıkacak!",
    "es ist / sind ile farkı: es gibt — bir şey genel olarak var, mevcut; es ist / sind — bir şey bir yerde bulunuyor (Es sind drei Kinder im Garten).",
    "Was gibt's? — Ne oldu? Ne var? Was gibt es heute zum Essen? — Bugün yemekte ne var?",
@@ -343,7 +343,7 @@
   "translation_tr": "acele etmemek, kendine zaman tanımak",
   "example_tr": "Hiç acele etme, vaktimiz bol.",
   "notes_tr": [
-   "Dönüşlü zamir Dativ'de: Ich lasse mir Zeit. Lassen Sie sich Zeit!",
+   "Dönüşlü zamir Dativ hâlinde: Ich lasse mir Zeit. Lassen Sie sich Zeit!",
    "Karıştırılmamalı: jemandem Zeit lassen — birine zaman tanımak: Lass mir ein wenig mehr Zeit."
   ],
   "_src": "f385dd73",
@@ -398,7 +398,7 @@
   "translation_tr": "bir çaresini bulmak, paniğe kapılmamak; (nicht ile) ne yapacağını bilememek",
   "example_tr": "O her zaman bir çaresini bulur.",
   "notes_tr": [
-   "Zamir Dativ'de: Ich weiß mir zu helfen. Du weißt dir zu helfen.",
+   "Zamir Dativ hâlinde: Ich weiß mir zu helfen. Du weißt dir zu helfen.",
    "nicht ile: Er wusste sich in seiner Not nicht zu helfen. — Başı dertteyken ne yapacağını bilemedi.",
    "Karıştırılmamalı: jemandem nicht zu helfen wissen — birine nasıl yardım edeceğini bilmemek."
   ],
@@ -409,7 +409,7 @@
   "translation_tr": "çaba göstermek, gayret etmek",
   "example_tr": "Ev ödevlerini yaparken çok çaba gösteriyor.",
   "notes_tr": [
-   "Zamir Dativ'de: Ich gebe mir Mühe. Gib dir mehr Mühe! — Biraz daha gayret et!",
+   "Zamir Dativ hâlinde: Ich gebe mir Mühe. Gib dir mehr Mühe! — Biraz daha gayret et!",
    "Geben Sie sich keine Mühe! — Zahmet etmeyin!",
    "Krş.: sich (Dativ) die Mühe machen, etwas zu tun — bir şeyi yapma zahmetine girmek."
   ],
@@ -420,7 +420,7 @@
   "translation_tr": "vakit geçirmek, zaman öldürmek",
   "example_tr": "Trende kart oynayarak vakit geçirdik.",
   "notes_tr": [
-   "Zamir Dativ'de: Ich vertreibe mir die Zeit mit Lesen. — Kitap okuyarak vakit geçiriyorum.",
+   "Zamir Dativ hâlinde: Ich vertreibe mir die Zeit mit Lesen. — Kitap okuyarak vakit geçiriyorum.",
    "Bir şeyle — mit + Dativ.",
    "jemandem die Zeit vertreiben — birini eğlendirmek, birinin vakit geçirmesine yardım etmek."
   ],
@@ -431,7 +431,7 @@
   "translation_tr": "bacaklarını esnetmek, biraz yürüyüp açılmak",
   "example_tr": "Uzun yolculuktan sonra biraz yürüyüp açılmak istedik.",
   "notes_tr": [
-   "Zamir Dativ'de: Ich muss mir mal die Beine vertreten.",
+   "Zamir Dativ hâlinde: Ich muss mir mal die Beine vertreten.",
    "Ayrıca: sich (Dativ) die Füße vertreten."
   ],
   "_src": "4dacf3e6",
@@ -462,7 +462,7 @@
   "translation_tr": "kendine yol açmak, yarıp geçmek",
   "example_tr": "Kalabalığın içinden kendine yol açtı.",
   "notes_tr": [
-   "Zamir Dativ'de. Ayrıca: sich den Weg bahnen. Bir şeyin içinden — durch + Akkusativ: sich einen Weg durch das Gestrüpp bahnen.",
+   "Zamir Dativ hâlinde. Ayrıca: sich den Weg bahnen. Bir şeyin içinden — durch + Akkusativ: sich einen Weg durch das Gestrüpp bahnen.",
    "Karıştırılmamalı: jemandem den Weg bahnen — birine yol açmak."
   ],
   "_src": "7058c4aa",
@@ -472,7 +472,7 @@
   "translation_tr": "cesaretini toplamak, göze almak",
   "example_tr": "Sonunda cesaretini toplayıp onunla konuştu.",
   "notes_tr": [
-   "Zamir Dativ'de: Ich fasste mir ein Herz.",
+   "Zamir Dativ hâlinde: Ich fasste mir ein Herz.",
    "Krş.: sich fassen — kendini toplamak."
   ],
   "_src": "e25a2a8b",
@@ -482,7 +482,7 @@
   "translation_tr": "kendini zorlamak, cesaretini toplamak",
   "example_tr": "Sonunda kendimi zorlayıp onu aradım.",
   "notes_tr": [
-   "Zamir Dativ'de: Gib dir einen Ruck! — Kendini topla!",
+   "Zamir Dativ hâlinde: Gib dir einen Ruck! — Kendini topla!",
    "einen ile Ruck arasında sıfat olabilir: sich einen kleinen Ruck geben."
   ],
   "_src": "f12cc77c",
@@ -492,7 +492,7 @@
   "translation_tr": "(eliyle) alnına vurmak",
   "example_tr": "Birden alnına vurdu: anahtarı unutmuştu.",
   "notes_tr": [
-   "Zamir Dativ'de: Ich schlug mir an die Stirn. Ayrıca gegen / vor die Stirn; sich mit der Hand an die Stirn schlagen.",
+   "Zamir Dativ hâlinde: Ich schlug mir an die Stirn. Ayrıca gegen / vor die Stirn; sich mit der Hand an die Stirn schlagen.",
    "Ani bir fark ediş ya da hayıflanma hareketi (“ah, tabii ya!”, “nasıl unuttum!”). Karıştırılmamalı: sich (Dativ) an die Stirn tippen — parmağıyla alnına dokunmak (“sen kafayı mı yedin”)."
   ],
   "_src": "6791f57d",
@@ -523,7 +523,7 @@
   "translation_tr": "düşünmek, kafa yormak; (biri / bir şey için) endişelenmek",
   "example_tr": "Gelecek hakkında kafa yoruyorum.",
   "notes_tr": [
-   "Zamir Dativ'de. Bir şey hakkında — über + Akkusativ: Sie macht sich Gedanken über die Zukunft. — Geleceğe kafa yoruyor. Mach dir keine Gedanken! — Merak etme! Kafana takma!",
+   "Zamir Dativ hâlinde. Bir şey hakkında — über + Akkusativ: Sie macht sich Gedanken über die Zukunft. — Geleceğe kafa yoruyor. Mach dir keine Gedanken! — Merak etme! Kafana takma!",
    "sich (Dativ) Sorgen machen — endişelenmek (ayrı bir ifade)."
   ],
   "_src": "60235952",
@@ -549,7 +549,7 @@
   "translation_tr": "(bir şey için) umutlanmak, umut beslemek",
   "example_tr": "Boş umutlara kapılma!",
   "notes_tr": [
-   "Zamir Dativ'de. Bir şey için — auf + Akkusativ: Sie macht sich Hoffnungen auf die Stelle.",
+   "Zamir Dativ hâlinde. Bir şey için — auf + Akkusativ: Sie macht sich Hoffnungen auf die Stelle.",
    "Karıştırılmamalı: jemandem Hoffnungen machen — birini umutlandırmak: Er hat mir Hoffnungen gemacht."
   ],
   "_src": "9734eee9",
@@ -559,7 +559,7 @@
   "translation_tr": "(duygularını) dışa vurmak, içini boşaltmak; kurtulmak, serbest kalmak (fiziksel olarak)",
   "example_tr": "Sonunda içini boşalttı ve ona ne düşündüğünü açıkça söyledi.",
   "notes_tr": [
-   "Zamir Dativ'de. sich olmadan: seinem Ärger / seiner Wut Luft machen — öfkesini dışa vurmak.",
+   "Zamir Dativ hâlinde. sich olmadan: seinem Ärger / seiner Wut Luft machen — öfkesini dışa vurmak.",
    "Kurtulmak: Endlich machte er sich Luft und sprang heraus. — Sonunda kurtuldu ve dışarı fırladı."
   ],
   "_src": "bf98aea2",
@@ -596,7 +596,7 @@
   "translation_tr": "zahmet etmek, (bir şeyi yapma) zahmetine girmek",
   "example_tr": "Kimse kullanım kılavuzunu okuma zahmetine girmedi.",
   "notes_tr": [
-   "Zamir Dativ'de. Mach dir keine Mühe! — Zahmet etme! sich viel Mühe machen — çok uğraşmak.",
+   "Zamir Dativ hâlinde. Mach dir keine Mühe! — Zahmet etme! sich viel Mühe machen — çok uğraşmak.",
    "Krş.: sich (Dativ) Mühe geben — çaba göstermek (ayrı bir ifade)."
   ],
   "_src": "3f7b682d",
@@ -615,7 +615,7 @@
   "translation_tr": "(biri / bir şey için) endişelenmek, kaygılanmak",
   "example_tr": "Kardeşim için endişeleniyorum.",
   "notes_tr": [
-   "Zamir Dativ'de. Biri / bir şey için — um + Akkusativ: Ich mache mir Sorgen um dich. — Senin için endişeleniyorum. Mach dir keine Sorgen! — Merak etme!",
+   "Zamir Dativ hâlinde. Biri / bir şey için — um + Akkusativ: Ich mache mir Sorgen um dich. — Senin için endişeleniyorum. Mach dir keine Sorgen! — Merak etme!",
    "Karıştırılmamalı: jemandem Sorgen machen — birini endişelendirmek, kaygılandırmak: Das macht mir Sorgen. — Bu beni endişelendiriyor."
   ],
   "complements": [
@@ -647,7 +647,7 @@
   "example_tr": "Washington'da söz konusu olan iktidardır.",
   "notes_tr": [
    "Worum geht es? — Konu ne? Darum geht es nicht. — Mesele bu değil.",
-   "Kime — Dativ'de: Es geht ihm nur ums Geld. — Onun tek derdi para.",
+   "Kime — Dativ hâlinde: Es geht ihm nur ums Geld. — Onun tek derdi para.",
    "Karıştırılmamalı: Es geht um acht los. — Saat sekizde başlıyor; Wie geht es dir? — Nasılsın?"
   ],
   "_src": "07d347bb",
@@ -885,7 +885,7 @@
   "translation_tr": "(bana) bir bu eksikti",
   "example_tr": "Şimdi bir de yağmur yağıyor, bir bu eksikti!",
   "notes_tr": [
-   "Alay yollu, yeni bir aksilik için. Kime — Dativ'de: Das hat ihm gerade noch gefehlt. Karıştırılmamalı: Das fehlte noch! — Daha neler!"
+   "Alay yollu, yeni bir aksilik için. Kime — Dativ hâlinde: Das hat ihm gerade noch gefehlt. Karıştırılmamalı: Das fehlte noch! — Daha neler!"
   ],
   "_src": "a941ae5f",
   "_src_reader": "634e55b6"
@@ -1029,7 +1029,7 @@
   "translation_tr": "birini öldürmek, birinin canını almak",
   "example_tr": "Zehir az kalsın onun canını alacaktı.",
   "notes_tr": [
-   "Kimi — Akkusativ'de: jemanden ums Leben bringen. Edilgen çatı: ums Leben gebracht werden. sich ums Leben bringen — canına kıymak."
+   "Kimi — Akkusativ hâlinde: jemanden ums Leben bringen. Edilgen çatı: ums Leben gebracht werden. sich ums Leben bringen — canına kıymak."
   ],
   "_src": "ea5c7afd",
   "_src_reader": "f989258b"
@@ -1065,7 +1065,7 @@
   "translation_tr": "birinin işini bitirmek, birini mahvetmek; bir şeye son vermek",
   "example_tr": "Ayaz güllerin işini bitirdi.",
   "notes_tr": [
-   "Konuş., şaka yollu; kime — Dativ'de: jemandem den Garaus machen."
+   "Konuş., şaka yollu; kime — Dativ hâlinde: jemandem den Garaus machen."
   ],
   "_src": "9cd67faf",
   "_src_reader": "b28fa553"
@@ -1112,7 +1112,7 @@
   "translation_tr": "birinin / bir şeyin peşinde olmak, birinin peşine düşmek; bir şeyi elde etmeye çalışmak",
   "example_tr": "Polis uzun zamandır bu hırsızın peşinde.",
   "notes_tr": [
-   "Konuş.; kimin, neyin peşinde — Dativ'de: hinter jemandem her sein. Karıştırılmamalı: hinter jemandem herlaufen — birinin arkasından koşmak (gerçek anlamda); es ist lange her — bu çok uzun zaman önceydi."
+   "Konuş.; kimin, neyin peşinde — Dativ hâlinde: hinter jemandem her sein. Karıştırılmamalı: hinter jemandem herlaufen — birinin arkasından koşmak (gerçek anlamda); es ist lange her — bu çok uzun zaman önceydi."
   ],
   "_src": "86ed5fa5",
   "_src_reader": "0c83611c"
@@ -1121,7 +1121,7 @@
   "translation_tr": "birinin içi … olmak, kendini … hissetmek; (nach etwas) birinin canı bir şey istemek, bir şeyi yapacak havada olmak",
   "example_tr": "Sınavdan önce içim bir tuhaftı.",
   "notes_tr": [
-   "Kime — Dativ'de: mir ist …, ihm war … Canının ne istediği — nach + Dativ: Mir ist nicht nach Feiern zumute. Şöyle de yazılır: zu Mute. zumuten fiili (“birinden fazlasını beklemek”) başka bir kelimedir."
+   "Kime — Dativ hâlinde: mir ist …, ihm war … Canının ne istediği — nach + Dativ: Mir ist nicht nach Feiern zumute. Şöyle de yazılır: zu Mute. zumuten fiili (“birinden fazlasını beklemek”) başka bir kelimedir."
   ],
   "_src": "16d733bf",
   "_src_reader": "7f930dc1"
@@ -1139,7 +1139,7 @@
   "translation_tr": "nasılsın?, ne var ne yok?; kendini nasıl hissediyorsun?",
   "example_tr": "Merhaba Anna, nasılsın?",
   "notes_tr": [
-   "Kime — Dativ'de: Wie geht es Ihnen? Wie geht es deinem Bruder? Konuşma dilinde: Wie geht’s? Cevap: Danke, gut. / Es geht. — Şöyle böyle. Wie geht es weiter? — sonra ne olacak? (sağlık için değil). “İyiyim / kötüyüm” cevabı — es geht jemandem gut / schlecht."
+   "Kime — Dativ hâlinde: Wie geht es Ihnen? Wie geht es deinem Bruder? Konuşma dilinde: Wie geht’s? Cevap: Danke, gut. / Es geht. — Şöyle böyle. Wie geht es weiter? — sonra ne olacak? (sağlık için değil). “İyiyim / kötüyüm” cevabı — es geht jemandem gut / schlecht."
   ],
   "_src": "e037b98d",
   "_src_reader": "09f7ced4"
@@ -1148,7 +1148,7 @@
   "translation_tr": "birinin hâli iyi / kötü olmak; kendini iyi / kötü hissetmek; birinin işleri iyi / kötü gitmek",
   "example_tr": "Ameliyattan sonra kendini yine iyi hissediyor.",
   "notes_tr": [
-   "Kime — Dativ'de: Mir geht es gut. Ihm geht’s besser. Eski kullanım: es ging ihm wohl — hâli vakti yerindeydi. Soru — wie geht es (dir)? Karıştırılmamalı: Es geht gut aus — iyi biter (ausgehen); Es geht um … — söz konusu olan …"
+   "Kime — Dativ hâlinde: Mir geht es gut. Ihm geht’s besser. Eski kullanım: es ging ihm wohl — hâli vakti yerindeydi. Soru — wie geht es (dir)? Karıştırılmamalı: Es geht gut aus — iyi biter (ausgehen); Es geht um … — söz konusu olan …"
   ],
   "_src": "38686cde",
   "_src_reader": "ce396dc9"
@@ -1184,7 +1184,7 @@
   "translation_tr": "birini umutlandırmak, birine umut aşılamak",
   "example_tr": "Doktor onu çabucak iyileşeceği konusunda umutlandırdı.",
   "notes_tr": [
-   "Kime — Dativ'de; ne konusunda — auf + Akkusativ jemandem falsche Hoffnungen machen — birini boş yere umutlandırmak. Karıştırılmamalı: sich (Dativ) Hoffnungen machen — umut etmek."
+   "Kime — Dativ hâlinde; ne konusunda — auf + Akkusativ jemandem falsche Hoffnungen machen — birini boş yere umutlandırmak. Karıştırılmamalı: sich (Dativ) Hoffnungen machen — umut etmek."
   ],
   "_src": "f246cafe",
   "_src_reader": "9de78d13"
@@ -1220,7 +1220,7 @@
   "translation_tr": "birine / bir şeye gücenmek, bir şeyi birine kusur saymak",
   "example_tr": "Lütfen bana gücenme!",
   "notes_tr": [
-   "Kime — Dativ'de: jemandem etwas übel nehmen. Bitişik de yazılır: übelnehmen, übelgenommen.",
+   "Kime — Dativ hâlinde: jemandem etwas übel nehmen. Bitişik de yazılır: übelnehmen, übelgenommen.",
    "Karıştırılmamalı: mir ist übel — midem bulanıyor."
   ],
   "_src": "67cafe0a",
@@ -1301,7 +1301,7 @@
   "translation_tr": "birinin kalbinde yer etmek, biri için değerli olmak",
   "example_tr": "Küçük köpek hepimizin kalbinde yer etti.",
   "notes_tr": [
-   "Kime — Dativ'de. Perfekt sein ile: ist mir ans Herz gewachsen. Ayrıca: an das Herz.",
+   "Kime — Dativ hâlinde. Perfekt sein ile: ist mir ans Herz gewachsen. Ayrıca: an das Herz.",
    "Karıştırılmamalı: jemandem etwas ans Herz legen — birine bir şeyi önemle tavsiye etmek."
   ],
   "_src": "621db17a",
@@ -1311,7 +1311,7 @@
   "translation_tr": "birinin başından aşmak, birinin gücünü aşmak, kontrolden çıkmak (işler, sorunlar için), söz dinlememeye başlamak (çocuklar için); (gerçek anlamda) boyca birini geçmek",
   "example_tr": "Bu kadar iş yavaş yavaş başımdan aşıyor.",
   "notes_tr": [
-   "Kime — Dativ'de. Perfekt sein ile: Die Probleme sind ihr über den Kopf gewachsen.",
+   "Kime — Dativ hâlinde. Perfekt sein ile: Die Probleme sind ihr über den Kopf gewachsen.",
    "Gerçek anlamda: Der Sohn ist dem Vater über den Kopf gewachsen — oğul boyca babasını geçti."
   ],
   "_src": "82aecb15",
@@ -1321,7 +1321,7 @@
   "translation_tr": "birini darda bırakmak, birini yüzüstü bırakmak; (hafıza, makine için) birini yarı yolda bırakmak, çalışmamak",
   "example_tr": "En iyi arkadaşıma güvenebilirim, beni asla yüzüstü bırakmaz.",
   "notes_tr": [
-   "Kimi — Akkusativ'de. Perfekt: hat … im Stich gelassen.",
+   "Kimi — Akkusativ hâlinde. Perfekt: hat … im Stich gelassen.",
    "Hafıza, makine için: Mein Gedächtnis ließ mich im Stich. — Hafızam beni yarı yolda bıraktı."
   ],
   "_src": "ccd347b8",
@@ -1340,7 +1340,7 @@
   "translation_tr": "belli etmemek, hiçbir şey sezdirmemek",
   "example_tr": "Çok gergindi ama belli etmedi.",
   "notes_tr": [
-   "Zamir Dativ'de: ich lasse mir nichts anmerken. Neyin belli edilmediği — Akkusativ'de: Er ließ sich seine Angst nicht anmerken. ohne sich etwas anmerken zu lassen — belli etmeden. Olumsuzluk olmadan: sich etwas anmerken lassen — kendini ele vermek (kalıp ifade değil)."
+   "Zamir Dativ hâlinde: ich lasse mir nichts anmerken. Neyin belli edilmediği — Akkusativ hâlinde: Er ließ sich seine Angst nicht anmerken. ohne sich etwas anmerken zu lassen — belli etmeden. Olumsuzluk olmadan: sich etwas anmerken lassen — kendini ele vermek (kalıp ifade değil)."
   ],
   "_src": "8610f52f",
   "_src_reader": "282f92ba"
@@ -1349,7 +1349,7 @@
   "translation_tr": "bir şeyi sezdirmek, bir şeyi ima etmek",
   "example_tr": "Patron yakında değişiklikler olacağını sezdirdi.",
   "notes_tr": [
-   "Ne — Akkusativ'de ya da dass …: Er ließ seine Unzufriedenheit durchblicken. Karıştırılmamalı: durchblicken (konuş.) — anlamak, kavramak: Ich blicke da nicht durch."
+   "Ne — Akkusativ hâlinde ya da dass …: Er ließ seine Unzufriedenheit durchblicken. Karıştırılmamalı: durchblicken (konuş.) — anlamak, kavramak: Ich blicke da nicht durch."
   ],
   "_src": "a7415f60",
   "_src_reader": "8ca6846b"
@@ -1368,7 +1368,7 @@
   "translation_tr": "(bir fırsatı) kaçırmamak",
   "example_tr": "Girişi ücretsiz bir konseri asla kaçırmam!",
   "notes_tr": [
-   "Zamir Dativ'de: ich lasse mir … nicht entgehen. Ne — Akkusativ'de: Sie ließ sich die Gelegenheit nicht entgehen. Olumsuzluk olmadan — kaçırmak: Da hast du dir etwas entgehen lassen! — Çok şey kaçırdın!"
+   "Zamir Dativ hâlinde: ich lasse mir … nicht entgehen. Ne — Akkusativ hâlinde: Sie ließ sich die Gelegenheit nicht entgehen. Olumsuzluk olmadan — kaçırmak: Da hast du dir etwas entgehen lassen! — Çok şey kaçırdın!"
   ],
   "_src": "350938b7",
   "_src_reader": "b588c351"
@@ -1377,7 +1377,7 @@
   "translation_tr": "bir şeyi enine boyuna düşünmek, bir şey üzerinde kafa yormak",
   "example_tr": "Teklifimi yarına kadar rahatça enine boyuna düşün.",
   "notes_tr": [
-   "Zamir Dativ'de: ich lasse mir das durch den Kopf gehen. lassen olmadan: etwas geht jemandem durch den Kopf — (bir düşünce) birinin aklından geçmek, aklından çıkmamak (başka bir ifade)."
+   "Zamir Dativ hâlinde: ich lasse mir das durch den Kopf gehen. lassen olmadan: etwas geht jemandem durch den Kopf — (bir düşünce) birinin aklından geçmek, aklından çıkmamak (başka bir ifade)."
   ],
   "_src": "a7aaa2bd",
   "_src_reader": "a39fa8b0"
@@ -1395,7 +1395,7 @@
   "translation_tr": "bir şey düşünüp bulmak",
   "example_tr": "Doğum günü partisi için özel bir şey düşünüp bulmalıyız.",
   "notes_tr": [
-   "Zamir Dativ'de: ich lasse mir etwas einfallen. Lass dir was einfallen! — Bir şeyler bul! lassen olmadan: etwas fällt jemandem ein — bir şey birinin aklına gelmek."
+   "Zamir Dativ hâlinde: ich lasse mir etwas einfallen. Lass dir was einfallen! — Bir şeyler bul! lassen olmadan: etwas fällt jemandem ein — bir şey birinin aklına gelmek."
   ],
   "_src": "389affeb",
   "_src_reader": "92c4c257"
@@ -1404,7 +1404,7 @@
   "translation_tr": "sözü ikiletmemek, kendini naza çekmemek",
   "example_tr": "Öğretmen dersi erken bitirince öğrenciler sözü ikiletmedi.",
   "notes_tr": [
-   "Zamir Dativ'de: ich lasse mir das nicht zweimal sagen. Aynı şekilde: sich nicht zweimal bitten lassen — naz yapmamak (zamir Akkusativ'de: ich lasse mich nicht zweimal bitten)."
+   "Zamir Dativ hâlinde: ich lasse mir das nicht zweimal sagen. Aynı şekilde: sich nicht zweimal bitten lassen — naz yapmamak (zamir Akkusativ hâlinde: ich lasse mich nicht zweimal bitten)."
   ],
   "_src": "111d5409",
   "_src_reader": "6de2b466"
@@ -1413,7 +1413,7 @@
   "translation_tr": "afiyetle yemek (içmek); Lass es dir schmecken! — Afiyet olsun!",
   "example_tr": "Uzun yürüyüşten sonra bezelye çorbasını afiyetle yedik.",
   "notes_tr": [
-   "Zamir Dativ'de: ich lasse mir den Kuchen schmecken. Dilek olarak: Lass es dir schmecken! / Lasst es euch schmecken! / Lassen Sie es sich schmecken! — Afiyet olsun!",
+   "Zamir Dativ hâlinde: ich lasse mir den Kuchen schmecken. Dilek olarak: Lass es dir schmecken! / Lasst es euch schmecken! / Lassen Sie es sich schmecken! — Afiyet olsun!",
    "Sıklıkla gut ile: Lass es dir gut schmecken! Eski bitişik yazım — gutschmecken, wohlschmecken (Grimm)."
   ],
   "_src": "90748130",
@@ -1423,7 +1423,7 @@
   "translation_tr": "birine palavra atmak, birini işletmek",
   "example_tr": "Ona tek kelime inanma, seni işletmeye çalışıyor sadece.",
   "notes_tr": [
-   "Kime — Dativ'de: Er hat mir einen Bären aufgebunden. Ayrıca: sich keinen Bären aufbinden lassen — kanmamak, kendini kandırtmamak: Ich lasse mir doch keinen Bären aufbinden!"
+   "Kime — Dativ hâlinde: Er hat mir einen Bären aufgebunden. Ayrıca: sich keinen Bären aufbinden lassen — kanmamak, kendini kandırtmamak: Ich lasse mir doch keinen Bären aufbinden!"
   ],
   "_src": "0cf905ff",
   "_src_reader": "a25ad8cd"
@@ -1640,7 +1640,7 @@
   "translation_tr": "bir şeyin temelinde yatmak",
   "example_tr": "Filmin temelinde gerçek bir olay yatıyor.",
   "notes_tr": [
-   "Neyin temelinde — Dativ'de: Dem Plan liegt eine Idee zugrunde. Ayrıca: die zugrunde liegenden Daten — temel veriler. Karıştırılmamalı: zugrunde gehen / richten — yok olmak / mahvetmek."
+   "Neyin temelinde — Dativ hâlinde: Dem Plan liegt eine Idee zugrunde. Ayrıca: die zugrunde liegenden Daten — temel veriler. Karıştırılmamalı: zugrunde gehen / richten — yok olmak / mahvetmek."
   ],
   "_src": "5d788cc4",
   "_src_reader": "7875aa36"
@@ -1667,7 +1667,7 @@
   "translation_tr": "birine engel olmak, birinin yoluna çıkmak",
   "example_tr": "Sakın yoluma çıkma!",
   "notes_tr": [
-   "Kime — Dativ'de: Er ist mir in die Quere gekommen."
+   "Kime — Dativ hâlinde: Er ist mir in die Quere gekommen."
   ],
   "_src": "82fd117a",
   "_src_reader": "d1defb87"
@@ -1988,7 +1988,7 @@
   "example_tr": "Uzun bir tartışmanın ardından herkes kutlamanın ertelenmesinde hemfikirdi.",
   "notes_tr": [
    "Wir sind uns einig. — Aynı fikirdeyiz. Die Experten sind sich nicht einig, ob … — Uzmanlar, … konusunda farklı düşünüyor.",
-   "Ne konusunda — über + Akkusativ ya da darin: Wir sind uns über den Preis einig. Dönüşlü zamir Dativ'de (uns, euch, sich), genellikle birkaç kişi için. Anlaşmak — sich einig werden."
+   "Ne konusunda — über + Akkusativ ya da darin: Wir sind uns über den Preis einig. Dönüşlü zamir Dativ hâlinde (uns, euch, sich), genellikle birkaç kişi için. Anlaşmak — sich einig werden."
   ],
   "_src": "0dc87a4d",
   "_src_reader": "16a60c6d"
@@ -1998,16 +1998,16 @@
   "example_tr": "İki saatlik pazarlığın ardından alıcı ile satıcı nihayet anlaştı.",
   "notes_tr": [
    "Die Parteien wurden sich schnell einig. — Taraflar çabucak anlaştı. Ne konusunda — über + Akkusativ: Wir sind uns über den Preis einig geworden.",
-   "Dönüşlü zamir Dativ'de (uns, euch, sich). Aynı fikirde olmak — sich einig sein."
+   "Dönüşlü zamir Dativ hâlinde (uns, euch, sich). Aynı fikirde olmak — sich einig sein."
   ],
   "_src": "deab6f7d",
   "_src_reader": "50072bc6"
  },
  "expression-208": {
-  "translation_tr": "-e dayanarak, -in yüzünden, -in nedeniyle",
+  "translation_tr": "bir şeye dayanarak, bir şey yüzünden, bir şey nedeniyle",
   "example_tr": "Yoğun kar yağışı nedeniyle uçuşlar durduruldu.",
   "notes_tr": [
-   "aufgrund edatının ayrı yazılışı (ikisi de doğru). Genitiv'le (auf Grund der Lage) ya da von + Dativ'le (auf Grund von Fehlern).",
+   "aufgrund edatının ayrı yazılışı (ikisi de doğru). Genitiv ile (auf Grund der Lage) ya da von + Dativ ile (auf Grund von Fehlern).",
    "Karıştırılmamalı: auf Grund laufen — karaya oturmak; einer Sache auf den Grund gehen — bir şeyin özüne inmek."
   ],
   "_src": "f0083fcc",
@@ -2073,7 +2073,7 @@
   "translation_tr": "birinden / bir şeyden kurtulmak, birini başından savmak",
   "example_tr": "Bir bahaneyle o sırnaşık pazarlamacıyı başından savdı.",
   "notes_tr": [
-   "Dönüşlü zamir Dativ'de, kimi / neyi — Akkusativ. Benzer: jdn. / etw. los sein, loswerden."
+   "Dönüşlü zamir Dativ hâlinde, kimi / neyi — Akkusativ. Benzer: jdn. / etw. los sein, loswerden."
   ],
   "_src": "96496e2c",
   "_src_reader": "a3630501"
@@ -2121,7 +2121,7 @@
   "translation_tr": "birinin yüreğine dokunmak, birini duygulandırmak; birini üzmek",
   "example_tr": "Küçük köpeğin hikâyesi herkesin yüreğine dokundu.",
   "notes_tr": [
-   "Kime — Dativ'de. Benzer: sich (Dativ) etw. zu Herzen nehmen — bir şeyi kafasına takmak."
+   "Kime — Dativ hâlinde. Benzer: sich (Dativ) etw. zu Herzen nehmen — bir şeyi kafasına takmak."
   ],
   "_src": "67d9684d",
   "_src_reader": "c36a84e8"
@@ -2130,7 +2130,7 @@
   "translation_tr": "bir şeyi kafasına takmak, bir şeyi dert edinmek",
   "example_tr": "Eleştiriyi bu kadar kafana takma!",
   "notes_tr": [
-   "Dönüşlü zamir Dativ'de: Ich nehme es mir zu Herzen. Benzer: jdm. zu Herzen gehen — birinin yüreğine dokunmak."
+   "Dönüşlü zamir Dativ hâlinde: Ich nehme es mir zu Herzen. Benzer: jdm. zu Herzen gehen — birinin yüreğine dokunmak."
   ],
   "_src": "82f55acc",
   "_src_reader": "43f4e65a"
@@ -2175,7 +2175,7 @@
   "translation_tr": "birinin keyfi kaçık olmak, yatağın ters tarafından kalkmış olmak (bir şeye bozulmuş)",
   "example_tr": "Neyin var, yatağın ters tarafından mı kalktın?",
   "notes_tr": [
-   "Kime — Dativ'de."
+   "Kime — Dativ hâlinde."
   ],
   "_src": "9533992c",
   "_src_reader": "67cad528"
@@ -2220,7 +2220,7 @@
   "translation_tr": "birinin hâli duman olmak, birinin başı belaya girmek",
   "example_tr": "Şef bunu öğrenirse hâlin duman olur.",
   "notes_tr": [
-   "Kime — Dativ'de; sıklıkla es → 's: geht dir's an den Kragen."
+   "Kime — Dativ hâlinde; sıklıkla es → 's: geht dir's an den Kragen."
   ],
   "_src": "17c67b9a",
   "_src_reader": "c1c41ba7"
@@ -2238,7 +2238,7 @@
   "translation_tr": "bir şeyi önemsememek; bir şeyden pek hoşlanmamak",
   "example_tr": "Tatlıdan pek hoşlanmam.",
   "notes_tr": [
-   "Mach dir nichts draus! — Kafana takma! Dönüşlü zamir Dativ'de."
+   "Mach dir nichts draus! — Kafana takma! Dönüşlü zamir Dativ hâlinde."
   ],
   "_src": "f17e3185",
   "_src_reader": "307d59da"
@@ -2370,7 +2370,7 @@
   "translation_tr": "kendinden geçmek (sevinçten vb.)",
   "example_tr": "Oğlu eve dönünce anne sevinçten kendinden geçti.",
   "notes_tr": [
-   "Genellikle vor + Dativ'le: vor Freude, vor Angst, vor Zorn. Bugün: außer sich sein (vor Freude). Grimm Kardeşler'in masallarında geçer."
+   "Genellikle vor + Dativ ile: vor Freude, vor Angst, vor Zorn. Bugün: außer sich sein (vor Freude). Grimm Kardeşler'in masallarında geçer."
   ],
   "_src": "fe763695",
   "_src_reader": "d1dc1a86"
@@ -2686,7 +2686,7 @@
   "translation_tr": "içini dökmek, rahatlamak",
   "example_tr": "Kavgadan sonra içini tamamen dökmesi gerekiyordu.",
   "notes_tr": [
-   "Dönüşlü zamir Dativ'de: ich rede mir, du redest dir … etwas von der Seele. etwas yerine alles, das, seinen Kummer ya da bir yan cümle (was …) gelebilir. Krş. sich etwas von der Seele schreiben — yazarak içini dökmek."
+   "Dönüşlü zamir Dativ hâlinde: ich rede mir, du redest dir … etwas von der Seele. etwas yerine alles, das, seinen Kummer ya da bir yan cümle (was …) gelebilir. Krş. sich etwas von der Seele schreiben — yazarak içini dökmek."
   ],
   "_src": "aab6329c",
   "_src_reader": "9138f360"
@@ -2695,7 +2695,7 @@
   "translation_tr": "içini dökmek (mektupla, kâğıda)",
   "example_tr": "Günlüğüne bütün öfkesini yazarak içini döktü.",
   "notes_tr": [
-   "Dönüşlü zamir Dativ'de. Krş. sich etwas von der Seele reden — konuşarak içini dökmek."
+   "Dönüşlü zamir Dativ hâlinde. Krş. sich etwas von der Seele reden — konuşarak içini dökmek."
   ],
   "_src": "7c425b2c",
   "_src_reader": "6c4c7c51"
@@ -2794,7 +2794,7 @@
   "translation_tr": "kendinde olmamak, kendinden geçmiş olmak",
   "example_tr": "Haberi duyunca sevinçten kendinden geçti.",
   "notes_tr": [
-   "Ayrıca außer sich geraten — çileden çıkmak. Dönüşlü zamir Dativ'de: Ich war außer mir."
+   "Ayrıca außer sich geraten — çileden çıkmak. Dönüşlü zamir Dativ hâlinde: Ich war außer mir."
   ],
   "_src": "6dc45911",
   "_src_reader": "63d050d7"
@@ -3079,7 +3079,7 @@
   "translation_tr": "bir şeyden bıkmak, bir şeyden gına gelmek",
   "example_tr": "Sürekli seni beklemekten bıktım.",
   "notes_tr": [
-   "Ne — Akkusativ'de: Ich habe die ewigen Ausreden satt. sein ile — genellikle es ile: Ich bin es satt. Nesnesiz — satt sein “tok olmak”: Ich bin satt (bu, o ifade değil).",
+   "Ne — Akkusativ hâlinde: Ich habe die ewigen Ausreden satt. sein ile — genellikle es ile: Ich bin es satt. Nesnesiz — satt sein “tok olmak”: Ich bin satt (bu, o ifade değil).",
    "Şöyle de yazılır: satthaben. Krş. sich satt essen — doyasıya yemek; etw. satt bekommen / kriegen — bir şeyden usanmak. Konuşma dilinde: Sonne / Geld satt — bol bol, bolca (bu, o ifade değil)."
   ],
   "_src": "6f5df82b",
@@ -3348,7 +3348,7 @@
   "_src_reader": "63bdc33c"
  },
  "expression-361": {
-  "translation_tr": "bir şeye gücü yetmek (maddi olarak)",
+  "translation_tr": "bir şeye gücü yetmek (maddî olarak)",
   "example_tr": "Böyle pahalı bir arabaya gücüm yetmez.",
   "notes_tr": [
    "Ayrıca: sich einen Fehler leisten — bir hata yapma lüksüne sahip olmak. Karıştırılmamalı: Hilfe leisten — yardımda bulunmak."
@@ -3504,7 +3504,7 @@
   "translation_tr": "(düşünce için) birinin aklına gelmek, birinin aklından geçmek",
   "example_tr": "Birden aklına bir düşünce geldi.",
   "notes_tr": [
-   "Özne düşünce, fikir, sorudur; kime — Dativ'de (olmayabilir). Perfekt sein ile: Mir ist ein Gedanke durch den Kopf geschossen. Benzer: jdm. fällt etw. ein. Karıştırılmamalı: jdm. durch den Kopf schießen — birini başından vurmak."
+   "Özne düşünce, fikir, sorudur; kime — Dativ hâlinde (olmayabilir). Perfekt sein ile: Mir ist ein Gedanke durch den Kopf geschossen. Benzer: jdm. fällt etw. ein. Karıştırılmamalı: jdm. durch den Kopf schießen — birini başından vurmak."
   ],
   "_src": "14d8ec3a",
   "_src_reader": "5a57a47b"
@@ -3513,7 +3513,7 @@
   "translation_tr": "birini birinin üzerine salmak, birini birinin peşine takmak",
   "example_tr": "Polisi onların peşine taktı.",
   "notes_tr": [
-   "Konuşma dilinde kullanılır. Kime — Dativ'de, kimi — Akkusativ'de: jdm. die Polizei / das Finanzamt / die Hunde auf den Hals hetzen."
+   "Konuşma dilinde kullanılır. Kime — Dativ hâlinde, kimi — Akkusativ hâlinde: jdm. die Polizei / das Finanzamt / die Hunde auf den Hals hetzen."
   ],
   "_src": "f2734d56",
   "_src_reader": "dfddb423"
@@ -3549,7 +3549,7 @@
   "translation_tr": "en önemli şey, işin özü, temel",
   "example_tr": "Pratik yapmak işin özü.",
   "notes_tr": [
-   "Yunan alfabesinin ilk ve son harfinden gelir (alfa ve omega). Sıklıkla Genitiv'le: das A und O jeder Beziehung."
+   "Yunan alfabesinin ilk ve son harfinden gelir (alfa ve omega). Sıklıkla Genitiv ile: das A und O jeder Beziehung."
   ],
   "_src": "bd91cd41",
   "_src_reader": "3d6989b1"
@@ -3585,7 +3585,7 @@
   "translation_tr": "birinin ödü kopmak",
   "example_tr": "Öğretmeni görünce ödü koptu.",
   "notes_tr": [
-   "Konuşma dilinde kullanılır. Kime — Dativ'de (ihm, mir …). Fiil: rutschen, fallen; daha nadiren sinken. Ayrıca: sein / ihr Herz."
+   "Konuşma dilinde kullanılır. Kime — Dativ hâlinde (ihm, mir …). Fiil: rutschen, fallen; daha nadiren sinken. Ayrıca: sein / ihr Herz."
   ],
   "_src": "c685f9b7",
   "_src_reader": "43ebd5be"
@@ -3801,7 +3801,7 @@
   "translation_tr": "birinin kulağına gelmek",
   "example_tr": "Taşınmak istediğin kulağıma geldi.",
   "notes_tr": [
-   "Genellikle tatsız ya da duyulmaması gereken bir şey için. Kime — Dativ'de: mir, ihm, dem Chef."
+   "Genellikle tatsız ya da duyulmaması gereken bir şey için. Kime — Dativ hâlinde: mir, ihm, dem Chef."
   ],
   "_src": "08e359af",
   "_src_reader": "fda6d51a"
@@ -3810,7 +3810,7 @@
   "translation_tr": "birinin yardımına yetişmek",
   "example_tr": "Komşular hemen yardımımıza yetişti.",
   "notes_tr": [
-   "Kime — Dativ'de: dem Verletzten zu Hilfe kommen. Aynı şekilde zu Hilfe eilen — yardıma koşmak."
+   "Kime — Dativ hâlinde: dem Verletzten zu Hilfe kommen. Aynı şekilde zu Hilfe eilen — yardıma koşmak."
   ],
   "_src": "5c8bcb47",
   "_src_reader": "b159a8d5"
@@ -3949,7 +3949,7 @@
   "example_tr": "İstifasından sonra yerine yardımcısı geçti.",
   "notes_tr": [
    "Aynı şekilde an die Stelle von etwas / einer Sache treten: An die Stelle des alten Gesetzes trat ein neues.",
-   "Krş. an jemandes Stelle (Dativ'de) — birinin yerinde: An deiner Stelle würde ich warten.",
+   "Krş. an jemandes Stelle (Dativ hâlinde) — birinin yerinde: An deiner Stelle würde ich warten.",
    "Karıştırılmamalı: auf der Stelle treten (konuş.) — yerinde saymak."
   ],
   "_src": "b6e07e07",
@@ -4041,7 +4041,7 @@
   "translation_tr": "(konuş.) (birini / bir şeyi) örnek almak",
   "example_tr": "Bunu kendine örnek almalısın.",
   "notes_tr": [
-   "Zamir Dativ'de (sich, dir, mir …). Karıştırılmamalı: sich eine Scheibe Brot abschneiden — kendine bir dilim ekmek kesmek."
+   "Zamir Dativ hâlinde (sich, dir, mir …). Karıştırılmamalı: sich eine Scheibe Brot abschneiden — kendine bir dilim ekmek kesmek."
   ],
   "complements": [
    {
@@ -4143,17 +4143,17 @@
   "translation_tr": "birinin lehine, birinin yararına; (birinin) hakkını teslim ederek, (birinin) hakkını yemeden",
   "example_tr": "Hakem bizim lehimize karar verdi.",
   "notes_tr": [
-   "İyelik zamiriyle ya da Genitiv'le: zu seinen Gunsten, zu seines Freundes Gunsten. Das muss zu ihren Gunsten gesagt werden. — Onun hakkını teslim etmek için bunu söylemek gerek.",
+   "İyelik zamiriyle ya da Genitiv ile: zu seinen Gunsten, zu seines Freundes Gunsten. Das muss zu ihren Gunsten gesagt werden. — Onun hakkını teslim etmek için bunu söylemek gerek.",
    "Karıştırılmamalı: zugunsten (zu Gunsten) edatı + Genitiv — birinin / bir şeyin lehine: zugunsten der Kinder."
   ],
   "_src": "08cf0552",
   "_src_reader": "4a5726ad"
  },
  "expression-443": {
-  "translation_tr": "ayağa kalkmak, doğrulmak; iyileşmek, sağlığına kavuşmak; belini doğrultmak (maddi olarak), toparlanmak",
+  "translation_tr": "ayağa kalkmak, doğrulmak; iyileşmek, sağlığına kavuşmak; belini doğrultmak (maddî olarak), toparlanmak",
   "example_tr": "Uzun hastalıktan sonra yavaş yavaş iyileşti.",
   "notes_tr": [
-   "Duden üç anlam verir: ayağa kalkmak, doğrulmak; iyileşmek; maddi olarak toparlanmak, ayakları üzerinde sağlam durmak.",
+   "Duden üç anlam verir: ayağa kalkmak, doğrulmak; iyileşmek; maddî olarak toparlanmak, ayakları üzerinde sağlam durmak.",
    "Krş. jdn., sich auf die Beine bringen / stellen — (birini, kendini) ayağa kaldırmak; jdm. auf die Beine helfen — (birinin) kalkmasına yardım etmek; wieder auf den Beinen sein — yeniden ayakta olmak.",
    "Karıştırılmamalı: sich auf die Beine machen — yola çıkmak; etw. auf die Beine stellen — düzenlemek, kurmak; es kommt auf die Beine an — her şey bacaklara bağlı (ankommen auf)."
   ],
@@ -4174,8 +4174,8 @@
   "translation_tr": "birinin yerinde (senin / onun yerinde olsam …); birinin yerine",
   "example_tr": "Senin yerinde olsam doktora giderdim.",
   "notes_tr": [
-   "Dativ'de: an meiner / deiner / seiner / ihrer … Stelle — genellikle Konjunktiv II ile (würde, wäre, hätte, möchte …): Ich möchte nicht an seiner Stelle sein. — Onun yerinde olmak istemezdim.",
-   "Karıştırılmamalı: an jds. Stelle treten (Akkusativ'le: an seine Stelle treten) — birinin yerini almak; anstelle / an Stelle von — -in yerine; auf der Stelle — hemen, derhâl."
+   "Dativ hâlinde: an meiner / deiner / seiner / ihrer … Stelle — genellikle Konjunktiv II ile (würde, wäre, hätte, möchte …): Ich möchte nicht an seiner Stelle sein. — Onun yerinde olmak istemezdim.",
+   "Karıştırılmamalı: an jds. Stelle treten (Akkusativ ile: an seine Stelle treten) — birinin yerini almak; anstelle / an Stelle von — -in yerine; auf der Stelle — hemen, derhâl."
   ],
   "_src": "4f67955f",
   "_src_reader": "2a903a70"
@@ -4236,7 +4236,7 @@
   "translation_tr": "(esk.) (birini bir şey için) affetmek, (birinin bir şeyini) hoş görmek; affınıza sığınarak, kusura bakmayın",
   "example_tr": "Affınıza sığınırım Majesteleri ama itiraz etmek zorundayım.",
   "notes_tr": [
-   "Eskimiş bir nezaket kalıbı (18. yüzyıl), yüksek mevkideki birine hitap ederken: Halten zu Gnaden!"
+   "Artık kullanılmayan bir nezaket kalıbı (18. yüzyıl), yüksek mevkideki birine hitap ederken: Halten zu Gnaden!"
   ],
   "_src": "caf2a50a",
   "_src_reader": "b7577745"
@@ -4245,7 +4245,7 @@
   "translation_tr": "uzlaşmaya / pazarlığa açık olmak, taviz vermeye hazır olmak",
   "example_tr": "Satıcı fiyat konusunda büyük ihtimalle pazarlığa açıktır.",
   "notes_tr": [
-   "Zamir Dativ'de, özneye göre değişir: Ich lasse mit mir reden. Lässt du mit dir reden?"
+   "Zamir Dativ hâlinde, özneye göre değişir: Ich lasse mit mir reden. Lässt du mit dir reden?"
   ],
   "_src": "c58ef3b7",
   "_src_reader": "b3f3f6da"
@@ -4254,7 +4254,7 @@
   "translation_tr": "(esk.) (birinden) vaftiz babası / annesi olmasını istemek",
   "example_tr": "Değirmenci komşusundan vaftiz babası olmasını istedi.",
   "notes_tr": [
-   "Eskimiş kullanım. Başka bir ifade: Gevatter stehen — vaftiz babası / annesi olmak."
+   "Artık kullanılmıyor. Başka bir ifade: Gevatter stehen — vaftiz babası / annesi olmak."
   ],
   "_src": "5eae85c1",
   "_src_reader": "d46c9383"
@@ -4290,7 +4290,7 @@
   "translation_tr": "(konuş.) dosdoğru, hiç sapmadan",
   "example_tr": "Pazar meydanından hep dosdoğru yürü, kiliseyi göreceksin.",
   "notes_tr": [
-   "Kelimesi kelimesine — “hep burnun ardından”. immer olmadan da kullanılır, artikel yerine iyelik zamiriyle de: seiner Nase nach. Nase burada Dativ'de, nach ondan sonra gelir (meiner Meinung nach gibi)."
+   "Kelimesi kelimesine — “hep burnun ardından”. immer olmadan da kullanılır, artikel yerine iyelik zamiriyle de: seiner Nase nach. Nase burada Dativ hâlinde, nach ondan sonra gelir (meiner Meinung nach gibi)."
   ],
   "_src": "0685f7ce",
   "_src_reader": "7bc9f9ba"
@@ -4308,7 +4308,7 @@
   "translation_tr": "bir şeyi beraberinde getirmek, bir şeye yol açmak; bir şeyi arkasından sürüklemek, peşinden çekmek",
   "example_tr": "Her gecikme yeni sorunları beraberinde getiriyor.",
   "notes_tr": [
-   "Özne — sebep, Akkusativ'deki nesne — sonuç; nach sich genellikle sonda gelir: Das wird Folgen nach sich ziehen."
+   "Özne — sebep, Akkusativ hâlindeki nesne — sonuç; nach sich genellikle sonda gelir: Das wird Folgen nach sich ziehen."
   ],
   "_src": "80fc967c",
   "_src_reader": "cfc5ac86"
@@ -4470,7 +4470,7 @@
   "translation_tr": "(bir şey) şeklinde, biçiminde",
   "example_tr": "Şirket primi hediye çeki şeklinde ödüyor.",
   "notes_tr": [
-   "Daha çok in Form von; Genitiv'le: in Form eines Briefes — mektup şeklinde. Karıştırılmamalı: gut in Form sein — formda olmak."
+   "Daha çok in Form von; Genitiv ile: in Form eines Briefes — mektup şeklinde. Karıştırılmamalı: gut in Form sein — formda olmak."
   ],
   "_src": "4e52ead0",
   "_src_reader": "79a5ea0c"
@@ -4479,7 +4479,7 @@
   "translation_tr": "(resmî) (bir şey) sırasında, kapsamında, (bir şeyle) bağlantılı olarak",
   "example_tr": "Tadilat çalışmaları sırasında çatı da yenilendi.",
   "notes_tr": [
-   "Genitiv'le. Karıştırılmamalı: im Zug — trende."
+   "Genitiv ile. Karıştırılmamalı: im Zug — trende."
   ],
   "_src": "db700fc7",
   "_src_reader": "45f77e02"
@@ -4515,7 +4515,7 @@
   "translation_tr": "fikrini değiştirmek, vazgeçmek (kararından dönmek)",
   "example_tr": "Önce her şeyi bırakmak istedi, ama sonra fikrini değiştirdi.",
   "notes_tr": [
-   "Genitiv'le: eines Besseren. Perfekt: hat sich … besonnen. Benzer: sich anders entscheiden."
+   "Genitiv ile: eines Besseren. Perfekt: hat sich … besonnen. Benzer: sich anders entscheiden."
   ],
   "_src": "ecb9cd41",
   "_src_reader": "94b59bc3"
@@ -4524,7 +4524,7 @@
   "translation_tr": "(birini) fikrinden döndürmek, (birine) yanıldığını göstermek",
   "example_tr": "Sınavı kolay sanıyordum, ama daha ilk soru bana yanıldığımı gösterdi.",
   "notes_tr": [
-   "Genitiv'le: eines Besseren. Özne çoğu zaman bir insan değil, bir olay ya da olgudur: Die Ergebnisse belehrten ihn eines Besseren. — Sonuçlar ona yanıldığını gösterdi."
+   "Genitiv ile: eines Besseren. Özne çoğu zaman bir insan değil, bir olay ya da olgudur: Die Ergebnisse belehrten ihn eines Besseren. — Sonuçlar ona yanıldığını gösterdi."
   ],
   "_src": "987fd617",
   "_src_reader": "a329cf22"

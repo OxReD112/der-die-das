@@ -4773,8 +4773,8 @@
   "_src_reader": "5be22013"
  },
  "noun-708": {
-  "translation_tr": "medeni hâl",
-  "example_tr": "Lütfen medeni hâlinizi belirtin.",
+  "translation_tr": "medenî hâl",
+  "example_tr": "Lütfen medenî hâlinizi belirtin.",
   "_src": "0caf4db6",
   "_src_reader": "8974073b"
  },
@@ -7024,7 +7024,7 @@
  },
  "noun-1051": {
   "translation_tr": "sabit disk",
-  "example_tr": "Fotoğraflar harici bir sabit diskte kayıtlı.",
+  "example_tr": "Fotoğraflar haricî bir sabit diskte kayıtlı.",
   "_src": "4658bbb4",
   "_src_reader": "4c2eb052"
  },
@@ -7486,7 +7486,7 @@
   "_src_reader": "58d60c99"
  },
  "noun-1115": {
-  "translation_tr": "belde (idari birim), belediye; kilise cemaati",
+  "translation_tr": "belde (idarî birim), belediye; kilise cemaati",
   "example_tr": "Beldemizde yalnızca 3.000 kişi yaşıyor.",
   "_src": "a0f7d91d",
   "_src_reader": "0f6bb242"
@@ -8472,7 +8472,7 @@
   "_src_reader": "5cfec325"
  },
  "noun-1260": {
-  "translation_tr": "daire, çember, halka; ilçe (idari bölge)",
+  "translation_tr": "daire, çember, halka; ilçe (idarî bölge)",
   "example_tr": "Çocuklar yerde halka hâlinde oturuyor.",
   "_src": "360a439b",
   "_src_reader": "4b556dde"
@@ -8484,8 +8484,8 @@
   "_src_reader": "28de0a4d"
  },
  "noun-1262": {
-  "translation_tr": "adli polis",
-  "example_tr": "Adli polis soygunla ilgili tanık arıyor.",
+  "translation_tr": "adlî polis",
+  "example_tr": "Adlî polis soygunla ilgili tanık arıyor.",
   "usage_note_tr": "Kısa biçimi: die Kripo.",
   "_src": "343f2f69",
   "_src_reader": "bfd44928"
@@ -8634,7 +8634,7 @@
  "noun-1285": {
   "translation_tr": "kamyon",
   "example_tr": "Büyük bir kamyon girişi kapatıyor.",
-  "usage_note_tr": "Konuşma dilinde kullanılır (= der Lastwagen, der Lkw). Das Laster başka bir kelimedir: kötü alışkanlık, ahlaki kusur.",
+  "usage_note_tr": "Konuşma dilinde kullanılır (= der Lastwagen, der Lkw). Das Laster başka bir kelimedir: kötü alışkanlık, ahlakî kusur.",
   "_src": "5286d9bf",
   "_src_reader": "a2ec951e"
  },
@@ -8659,7 +8659,7 @@
  },
  "noun-1289": {
   "translation_tr": "deri (malzeme)",
-  "example_tr": "Çanta hakiki deriden.",
+  "example_tr": "Çanta hakikî deriden.",
   "_src": "540735c9",
   "_src_reader": "dafd9534"
  },
@@ -9394,7 +9394,7 @@
  "noun-1403": {
   "translation_tr": "garson",
   "example_tr": "Garson, hesap lütfen!",
-  "usage_note_tr": "Giderek eskiyen bir kelime; bugün genellikle der Kellner denir. Hitap: Herr Ober!",
+  "usage_note_tr": "Artık pek kullanılmayan bir kelime; bugün genellikle der Kellner denir. Hitap: Herr Ober!",
   "_src": "b1ce5d9e",
   "_src_reader": "634ef292"
  },
@@ -9513,8 +9513,8 @@
   "_src_reader": "b5626cea"
  },
  "noun-1422": {
-  "translation_tr": "medeni hâl (huk.)",
-  "example_tr": "Formda ad, adres ve medeni hâl soruluyor.",
+  "translation_tr": "medenî hâl (huk.)",
+  "example_tr": "Formda ad, adres ve medenî hâl soruluyor.",
   "usage_note_tr": "Resmî dilde kullanılır; genellikle der Familienstand denir.",
   "_src": "8e1d37c8",
   "_src_reader": "0fd42b64"
@@ -9940,7 +9940,7 @@
  "noun-1485": {
   "translation_tr": "reklam",
   "example_tr": "Televizyonda çok fazla reklam var.",
-  "usage_note_tr": "Giderek eskiyen bir kelime; bugün daha çok die Werbung denir.",
+  "usage_note_tr": "Artık pek kullanılmayan bir kelime; bugün daha çok die Werbung denir.",
   "_src": "3a22bb27",
   "_src_reader": "1d5521aa"
  },
@@ -11374,7 +11374,7 @@
  "noun-1698": {
   "translation_tr": "destek; yardım; ödenek",
   "example_tr": "Başvuru sırasında bir danışma merkezinden yardım alıyorum.",
-  "plural_note_tr": "Unterstützungen tek tek maddi yardımlar, ödenekler anlamına gelebilir. Genel olarak yardım anlamında genellikle tekil kullanılır.",
+  "plural_note_tr": "Unterstützungen tek tek maddî yardımlar, ödenekler anlamına gelebilir. Genel olarak yardım anlamında genellikle tekil kullanılır.",
   "complements": [
    {
     "meaning_tr": "destek",
@@ -12109,7 +12109,7 @@
   "translation_tr": "eşya, öteberi; saçmalık",
   "example_tr": "Lütfen şu öteberiyi masadan kaldır.",
   "usage_note_tr": "“Eşya, öteberi” ve “saçmalık” anlamlarında konuşma dilinde kullanılır, sıklıkla olumsuz anlam taşır.",
-  "plural_note_tr": "“Eşya, öteberi” ve “saçmalık” anlamlarında Plural biçimi yok. Duden sözlüğünde Zeuge biçimi başka, eskimiş ya da uzmanlık anlamları için verilir, örneğin kumaşlar ya da teçhizat. Bu, “tanık” anlamındaki Zeuge kelimesinin Plural biçimi değildir.",
+  "plural_note_tr": "“Eşya, öteberi” ve “saçmalık” anlamlarında Plural biçimi yok. Duden sözlüğünde Zeuge biçimi başka, artık kullanılmayan ya da uzmanlık anlamları için verilir, örneğin kumaşlar ya da teçhizat. Bu, “tanık” anlamındaki Zeuge kelimesinin Plural biçimi değildir.",
   "_src": "efacb0b2",
   "_src_reader": "9de3baa9"
  },
@@ -13407,7 +13407,7 @@
  "noun-1980": {
   "translation_tr": "şok, ruhsal sarsıntı; tıbbî şok",
   "example_tr": "Haber bütün aile için bir şok.",
-  "plural_note_tr": "Schocke — eskimiş Plural biçimi; genellikle Schocks.",
+  "plural_note_tr": "Schocke — artık kullanılmayan Plural biçimi; genellikle Schocks.",
   "usage_note_tr": "Tıbbî şok — uzmanlık anlamı; günlük anlamı — ağır bir ruhsal sarsıntı.",
   "_src": "a5c68ca2",
   "_src_reader": "3c696a31"
@@ -13727,14 +13727,14 @@
  "noun-2028": {
   "translation_tr": "misafir işçi, yabancı işçi",
   "example_tr": "Müzede eski bir misafir işçi gelişini anlatıyor.",
-  "usage_note_tr": "Giderek eskiyen bir kelime, çoğunlukla tarihî bağlamda kullanılır. Bugün genellikle ausländischer Arbeitnehmer ya da Migrant denir.",
+  "usage_note_tr": "Artık pek kullanılmayan bir kelime, çoğunlukla tarihî bağlamda kullanılır. Bugün genellikle ausländischer Arbeitnehmer ya da Migrant denir.",
   "_src": "20c31ac2",
   "_src_reader": "7f0fccb2"
  },
  "noun-2029": {
   "translation_tr": "misafir işçi, yabancı işçi (kadın)",
   "example_tr": "Eski misafir işçi, kız torununa fabrikayı anlatıyor.",
-  "usage_note_tr": "Giderek eskiyen bir kelime, çoğunlukla tarihî bağlamda kullanılır. Bugün genellikle ausländische Arbeitnehmerin ya da Migrantin denir.",
+  "usage_note_tr": "Artık pek kullanılmayan bir kelime, çoğunlukla tarihî bağlamda kullanılır. Bugün genellikle ausländische Arbeitnehmerin ya da Migrantin denir.",
   "_src": "5516665c",
   "_src_reader": "77cc60b8"
  },
@@ -13852,7 +13852,7 @@
   "translation_tr": "kalori, besinlerin enerji değeri ya da ısı miktarı birimi",
   "example_tr": "Ambalajda ürünün kaç kalori içerdiği yazıyor.",
   "plural_note_tr": "Besinler söz konusu olduğunda genellikle Plural kullanılır: Kalorien.",
-  "usage_note_tr": "Konuşma dilinde: besinlerin enerji değeri. Fizikte ısı birimi olarak kalori eskimiş bir birimdir.",
+  "usage_note_tr": "Konuşma dilinde: besinlerin enerji değeri. Fizikte ısı birimi olarak kalori artık kullanılmayan bir birimdir.",
   "_src": "99f64f5f",
   "_src_reader": "121e1568"
  },
@@ -15420,7 +15420,7 @@
   "translation_tr": "düzenleme, kural; belirleme, saptama; kullanım amacı; yazgı, kader; özelliklerin tespiti, tanımlama; cümlede belirleyici öge, örneğin zarf tümleci; varış yeri (esk.)",
   "example_tr": "Yeni kural pazartesiden itibaren geçerli.",
   "plural_note_tr": "Saptama, kullanım amacı ve yazgı anlamlarında Plural biçimi yok. Bestimmungen — kurallar, tek tek belirlemeler ya da cümledeki belirleyici ögeler.",
-  "usage_note_tr": "Varış yeri — eskimiş anlam. Cümlede belirleyici öge — dil bilimi anlamı.",
+  "usage_note_tr": "Varış yeri — artık kullanılmayan anlam. Cümlede belirleyici öge — dil bilimi anlamı.",
   "_src": "fea25bf5",
   "_src_reader": "9d7ba50d"
  },
@@ -15487,14 +15487,14 @@
   "_src_reader": "c8ff05d9"
  },
  "noun-2290": {
-  "translation_tr": "ticarî ve idari büro işleri uzmanı",
+  "translation_tr": "ticarî ve idarî büro işleri uzmanı",
   "example_tr": "Büro elemanı siparişleri işleme koyuyor.",
   "plural_note_tr": "Daha çok Bürokaufleute kullanılır: bu biçim kadınları ve erkekleri kapsayabilir. Bürokaufmänner erkekleri belirtir.",
   "_src": "064aac0f",
   "_src_reader": "2b858d03"
  },
  "noun-2291": {
-  "translation_tr": "ticarî ve idari büro işleri uzmanı (kadın)",
+  "translation_tr": "ticarî ve idarî büro işleri uzmanı (kadın)",
   "example_tr": "Büro elemanı belgelerin dosyalanmasını düzenliyor.",
   "_src": "dfc469ad",
   "_src_reader": "b9265c95"
@@ -15574,7 +15574,7 @@
  },
  "noun-2304": {
   "translation_tr": "tahliye",
-  "example_tr": "Binanın tahliyesi sakin bir şekilde ilerliyor.",
+  "example_tr": "Binanın tahliyesi sakince ilerliyor.",
   "_src": "97862afa",
   "_src_reader": "e3223aa0"
  },
@@ -17405,7 +17405,7 @@
   "_src_reader": "5e97c9d8"
  },
  "noun-2585": {
-  "translation_tr": "semt; ilçe, idari bölge; bölge",
+  "translation_tr": "semt; ilçe, idarî bölge; bölge",
   "example_tr": "Semtimizde şu anda yeni bir okul yapılıyor.",
   "_src": "277b86ca",
   "_src_reader": "bf5c89c8"
@@ -17994,7 +17994,7 @@
  "noun-2674": {
   "translation_tr": "kâhya, başkasının evini idare eden kişi; aile reisi; tutumlu ev reisi (esk.)",
   "example_tr": "Tarihî romanda yaşlı bir tüccarın evini bir kâhya idare ediyor.",
-  "usage_note_tr": "Eskimiş kelime; ayrıca Haushalter. Günümüzde bir meslek adı değildir.",
+  "usage_note_tr": "Artık kullanılmayan kelime; ayrıca Haushalter. Günümüzde bir meslek adı değildir.",
   "_src": "590ae4a6",
   "_src_reader": "9ba5a939"
  },
@@ -18141,13 +18141,13 @@
   "_src_reader": "2ec518d9"
  },
  "noun-2697": {
-  "translation_tr": "şansölye; üniversitenin idari başkanı; diplomatik temsilcilikte idari görevli",
+  "translation_tr": "şansölye; üniversitenin idarî başkanı; diplomatik temsilcilikte idarî görevli",
   "example_tr": "Şansölye mecliste hükûmetin planlarını açıkladı.",
   "_src": "d6bd088b",
   "_src_reader": "b8cb3736"
  },
  "noun-2698": {
-  "translation_tr": "şansölye (kadın); üniversitenin idari başkanı (kadın); diplomatik temsilcilikte idari görevli (kadın)",
+  "translation_tr": "şansölye (kadın); üniversitenin idarî başkanı (kadın); diplomatik temsilcilikte idarî görevli (kadın)",
   "example_tr": "Şansölye diğer partilerin genel başkanlarıyla görüştü.",
   "_src": "163f6d67",
   "_src_reader": "a2c6cb4f"
@@ -18171,7 +18171,7 @@
   "_src_reader": "d68d4d91"
  },
  "noun-2702": {
-  "translation_tr": "kategori; sınıf; derece; felsefi kategori",
+  "translation_tr": "kategori; sınıf; derece; felsefî kategori",
   "example_tr": "Kitaplar kategorilerine göre farklı raflara yerleştirilmiş.",
   "_src": "c3e44805",
   "_src_reader": "de9a5b3c"
@@ -18254,14 +18254,14 @@
  "noun-2715": {
   "translation_tr": "savaşçı; asker (esk.)",
   "example_tr": "Hikâyedeki savaşçı tahtadan bir kalkan taşıyor.",
-  "usage_note_tr": "Asker anlamında eskimiştir; bir kabilenin savaşçısı ya da anlatıdaki savaşçı için olağan anlamını korur.",
+  "usage_note_tr": "Asker anlamında artık kullanılmıyor; bir kabilenin savaşçısı ya da anlatıdaki savaşçı için olağan anlamını korur.",
   "_src": "806c5cc8",
   "_src_reader": "e157a19a"
  },
  "noun-2716": {
   "translation_tr": "savaşçı (kadın); kadın cengâver; kadın asker (esk.)",
   "example_tr": "Romanda savaşçı, şehrin kapısını savunuyor.",
-  "usage_note_tr": "Asker anlamında eskimiştir; bir kabilenin savaşçısı ya da anlatıdaki savaşçı için olağan anlamını korur.",
+  "usage_note_tr": "Asker anlamında artık kullanılmıyor; bir kabilenin savaşçısı ya da anlatıdaki savaşçı için olağan anlamını korur.",
   "_src": "6c1ea18a",
   "_src_reader": "764becd8"
  },
@@ -18737,7 +18737,7 @@
  "noun-2787": {
   "translation_tr": "zenginlik; servet; bolluk",
   "example_tr": "Zenginliğini başarılı bir aile şirketine borçlu.",
-  "plural_note_tr": "Zenginlik ve bolluk anlamlarında Plural biçimi yok; Reichtümer maddi zenginlikleri ifade eder ve yalnızca çoğul kullanılır.",
+  "plural_note_tr": "Zenginlik ve bolluk anlamlarında Plural biçimi yok; Reichtümer maddî zenginlikleri ifade eder ve yalnızca çoğul kullanılır.",
   "_src": "a7558abf",
   "_src_reader": "6be73846"
  },
@@ -18848,7 +18848,7 @@
  "noun-2804": {
   "translation_tr": "saçmalık, anlamsızlık; eski tıp terminolojisinde zihinsel yetersizlik",
   "example_tr": "Öneriyi tamamen gerçek dışı olduğu için saçmalık olarak görüyordu.",
-  "usage_note_tr": "“Saçmalık” anlamında konuşma dilinde, olumsuz. Tıbbî anlamı eskimiştir; kişiler için kullanıldığında kelime hakaret içerir.",
+  "usage_note_tr": "“Saçmalık” anlamında konuşma dilinde, olumsuz. Tıbbî anlamı artık kullanılmıyor; kişiler için kullanıldığında kelime hakaret içerir.",
   "_src": "3517f4ee",
   "_src_reader": "1c59d7ff"
  },
@@ -18892,7 +18892,7 @@
  },
  "noun-2811": {
   "translation_tr": "ipek, iplik ya da kumaş",
-  "example_tr": "İnce iplikler hakiki ipekten yapılmış.",
+  "example_tr": "İnce iplikler hakikî ipekten yapılmış.",
   "plural_note_tr": "Seiden ayrı ipek türleri ya da ipek kumaşlar için kullanılır.",
   "_src": "b1be89f2",
   "_src_reader": "fe692363"
@@ -19112,7 +19112,7 @@
   "translation_tr": "ilişki, görüşme; birine davranma / bir şeyi kullanma; çevre koridoru, galeri; dinî tören alayı; dolaşma güzergâhı",
   "example_tr": "Komşularla düzenli görüşmesi, oraya alışmasına yardımcı oldu.",
   "plural_note_tr": "İlişki ve birine davranma / bir şeyi kullanma anlamlarında Plural biçimi yok. Umgänge — çevre koridorları, galeriler ve tören alayları.",
-  "usage_note_tr": "Çevre koridoru ya da galeri — mimari anlam; dolaşma güzergâhı — nadir.",
+  "usage_note_tr": "Çevre koridoru ya da galeri — mimarî anlam; dolaşma güzergâhı — nadir.",
   "complements": [
    {
     "note_tr": "biriyle ilişki: der Umgang mit Kollegen",
@@ -19319,7 +19319,7 @@
   "_src_reader": "f76e821f"
  },
  "noun-2874": {
-  "translation_tr": "değişim, dönüşüm; yaşam tarzı (eskimiş kullanımda)",
+  "translation_tr": "değişim, dönüşüm; yaşam tarzı (artık kullanılmayan anlam)",
   "example_tr": "Teknolojik değişim küçük zanaat işletmelerini de dönüştürüyor.",
   "plural_note_tr": "Genellikle tekil kullanılır.",
   "_src": "a87ce95f",
@@ -19696,8 +19696,8 @@
  },
  "noun-2925": {
   "translation_tr": "anarşi, kurumsal zorlamanın en aza indiği toplum; kanunsuzluk, kaos",
-  "example_tr": "Seminerde anarşinin felsefi kavramını tartıştık.",
-  "usage_note_tr": "Birinci anlam — kurumsal zorlamanın en az, kişisel sorumluluğun yüksek olduğu felsefi model; ikinci anlam — kanunsuzluk ve kaos.",
+  "example_tr": "Seminerde anarşinin felsefî kavramını tartıştık.",
+  "usage_note_tr": "Birinci anlam — kurumsal zorlamanın en az, kişisel sorumluluğun yüksek olduğu felsefî model; ikinci anlam — kanunsuzluk ve kaos.",
   "_src": "61f2471d",
   "_src_reader": "a08d1147"
  },
@@ -20103,7 +20103,7 @@
  "noun-2981": {
   "translation_tr": "özerklik, bağımsızlık; irade özgürlüğü",
   "example_tr": "Üniversite, eğitimin düzenlenmesinde özerkliğini savunuyor.",
-  "usage_note_tr": "İrade özgürlüğü — felsefi anlam.",
+  "usage_note_tr": "İrade özgürlüğü — felsefî anlam.",
   "_src": "517d1a05",
   "_src_reader": "e9cd973e"
  },
@@ -20503,7 +20503,7 @@
  "noun-3035": {
   "translation_tr": "varlıklı burjuvazi; üretim araçlarına sahip yönetici sınıf",
   "example_tr": "Roman, küçük bir ticaret kentindeki varlıklı burjuvazinin hayatını anlatıyor.",
-  "usage_note_tr": "“Varlıklı burjuvazi” anlamında yazı dilinde, eskimiş; “yönetici sınıf” — Marksist kullanım.",
+  "usage_note_tr": "“Varlıklı burjuvazi” anlamında yazı dilinde, artık kullanılmıyor; “yönetici sınıf” — Marksist kullanım.",
   "_src": "4b1b93a5",
   "_src_reader": "5b699b91"
  },
@@ -20545,14 +20545,14 @@
  "noun-3041": {
   "translation_tr": "kötü adam; küçük yaramaz",
   "example_tr": "Filmin kötü adamı dost canlısı bir görüntünün arkasına saklanıyordu.",
-  "usage_note_tr": "Giderek eskiyen kelime. Yaramaz çocuk için konuşma dilinde, şaka yollu, giderek eskiyen.",
+  "usage_note_tr": "Artık pek kullanılmayan kelime. Yaramaz çocuk için konuşma dilinde, şaka yollu, artık pek kullanılmıyor.",
   "_src": "b91c75dc",
   "_src_reader": "c4aabf30"
  },
  "noun-3042": {
   "translation_tr": "kötü karakter (kadın)",
   "example_tr": "Masaldaki kötü karakter prensesi kandırmaya çalıştı.",
-  "usage_note_tr": "Giderek eskiyen kelime.",
+  "usage_note_tr": "Artık pek kullanılmayan kelime.",
   "_src": "8c478082",
   "_src_reader": "9dfb97dc"
  },
@@ -20668,7 +20668,7 @@
  "noun-3060": {
   "translation_tr": "unutulmaz olay ya da dikkate değer şey; anılar, hatırat",
   "example_tr": "Araştırmacının ziyareti köy için unutulmaz bir olay olarak kaldı.",
-  "plural_note_tr": "“Anılar, hatırat” — eskimiş anlam, yalnızca çoğul.",
+  "plural_note_tr": "“Anılar, hatırat” — artık kullanılmayan anlam, yalnızca çoğul.",
   "_src": "46255e94",
   "_src_reader": "fc3b860b"
  },
@@ -20826,9 +20826,9 @@
   "_src_reader": "9229300f"
  },
  "noun-3084": {
-  "translation_tr": "bencillik, egoizm; kendini sevmeyi davranışın temeli sayan felsefi öğreti; bencilce davranışlar",
+  "translation_tr": "bencillik, egoizm; kendini sevmeyi davranışın temeli sayan felsefî öğreti; bencilce davranışlar",
   "example_tr": "Bencilliği, başkalarının ihtiyaçlarını görmezden gelmesinde ortaya çıkıyordu.",
-  "plural_note_tr": "Nitelik ve felsefi öğreti olarak bencillik — Plural biçimi yok; Egoismen — tek tek bencilce davranışlar, yalnızca çoğul.",
+  "plural_note_tr": "Nitelik ve felsefî öğreti olarak bencillik — Plural biçimi yok; Egoismen — tek tek bencilce davranışlar, yalnızca çoğul.",
   "_src": "7f6e3270",
   "_src_reader": "0afa7b33"
  },
@@ -21030,7 +21030,7 @@
  "noun-3110": {
   "translation_tr": "kendini beğenmişlik, kibir; fanilik, beyhudelik",
   "example_tr": "Kendini beğenmişliği yüzünden yardıma ihtiyaç duyduğunu söylemedi.",
-  "usage_note_tr": "“Kendini beğenmişlik” anlamında olumsuz; “fanilik, beyhudelik” — edebî, giderek eskiyen anlam.",
+  "usage_note_tr": "“Kendini beğenmişlik” anlamında olumsuz; “fanilik, beyhudelik” — edebî, artık pek kullanılmayan anlam.",
   "plural_note_tr": "“Fanilik, beyhudelik” anlamında Plural nadiren kullanılır.",
   "_src": "ec299bc9",
   "_src_reader": "50c827e5"
@@ -21163,7 +21163,7 @@
   "_src_reader": "7d2fa0e6"
  },
  "noun-3131": {
-  "translation_tr": "yükselti; bir rütbeye yükseltilme; manevi coşku; ayaklanma; harç ve ücretlerin tahsili; araştırma, anket",
+  "translation_tr": "yükselti; bir rütbeye yükseltilme; manevî coşku; ayaklanma; harç ve ücretlerin tahsili; araştırma, anket",
   "example_tr": "Küçük yükseltiden bütün gölü görebiliyorduk.",
   "_src": "324cb8b7",
   "_src_reader": "74aab986"
@@ -21400,7 +21400,7 @@
   "_src_reader": "defc7881"
  },
  "noun-3168": {
-  "translation_tr": "sorunun ortaya konması; bilimsel ya da felsefi sorun",
+  "translation_tr": "sorunun ortaya konması; bilimsel ya da felsefî sorun",
   "example_tr": "Sorunun net biçimde ortaya konması, araştırmayı mantıklı bir şekilde planlamaya yardımcı olur.",
   "_src": "5fc430a2",
   "_src_reader": "91a473a4"
@@ -21500,7 +21500,7 @@
  "noun-3182": {
   "translation_tr": "eş; karı koca, evli çift",
   "example_tr": "Ev sahibi kadın, konuğa eşinin de gelip gelmeyeceğini sordu.",
-  "usage_note_tr": "Başka birinin eşi için edebî, kibar bir adlandırma. Eşlerin ikisi birlikte — giderek eskiyen anlam.",
+  "usage_note_tr": "Başka birinin eşi için edebî, kibar bir adlandırma. Eşlerin ikisi birlikte — artık pek kullanılmayan anlam.",
   "plural_note_tr": "Evli çift anlamında yalnızca Plural kullanılır: Gatten.",
   "declension_note_tr": "Zayıf çekim: den Gatten · mit dem Gatten · des Gatten.",
   "_src": "7e35baa3",
@@ -21702,7 +21702,7 @@
   "_src_reader": "05fa091e"
  },
  "noun-3213": {
-  "translation_tr": "kanaatler, ahlaki ya da dünya görüşüne dayalı tutum",
+  "translation_tr": "kanaatler, ahlakî ya da dünya görüşüne dayalı tutum",
   "example_tr": "Demokratik kanaatleri eleştiriye yaklaşımında da görülüyordu.",
   "_src": "f195747c",
   "_src_reader": "fb005268"
@@ -22010,7 +22010,7 @@
  "noun-3257": {
   "translation_tr": "tarihî bir tıbbî tanı olarak histeri; sinirsel heyecan, aşırı telaş",
   "example_tr": "Tarihî ders kitabında “histeri” tıp terimi ayrıntılı olarak ele alınıyor.",
-  "usage_note_tr": "Tıbbî anlamı eskimiştir; sinirsel heyecan — olumsuz kullanım.",
+  "usage_note_tr": "Tıbbî anlamı artık kullanılmıyor; sinirsel heyecan — olumsuz kullanım.",
   "_src": "845a716f",
   "_src_reader": "a3436984"
  },
@@ -22035,7 +22035,7 @@
   "_src_reader": "8a16f0f0"
  },
  "noun-3261": {
-  "translation_tr": "idealizm, ideallere çıkarsız bağlılık; felsefi idealizm; sanatta ve bilimde ideale yönelim",
+  "translation_tr": "idealizm, ideallere çıkarsız bağlılık; felsefî idealizm; sanatta ve bilimde ideale yönelim",
   "example_tr": "Onun idealizmi olmasaydı gönüllü proje pek başlamazdı.",
   "usage_note_tr": "Ruhun ya da fikrin önceliği öğretisi — felsefe; ideale yönelim — sanat ve bilim.",
   "_src": "d63d0ad0",
@@ -22072,7 +22072,7 @@
   "_src_reader": "7fe9d15d"
  },
  "noun-3266": {
-  "translation_tr": "emir kipi; bu kipteki fiil biçimi; ahlaki zorunluluk",
+  "translation_tr": "emir kipi; bu kipteki fiil biçimi; ahlakî zorunluluk",
   "example_tr": "Çalışma kâğıdında emir kipi kısa rica ve emir cümleleriyle çalışılıyor.",
   "usage_note_tr": "Kip ve fiil biçimi — dil bilimi.",
   "_src": "70050877",
@@ -22217,7 +22217,7 @@
   "_src_reader": "ba263da2"
  },
  "noun-3288": {
-  "translation_tr": "maddi varlıklara uzun vadeli sermaye yatırımı; harcama, masraf",
+  "translation_tr": "maddî varlıklara uzun vadeli sermaye yatırımı; harcama, masraf",
   "example_tr": "Yeni bir üretim tesisine yapılan yatırımın uzun vadede kendini amorti etmesi bekleniyor.",
   "complements": [
    {
@@ -22468,7 +22468,7 @@
  "noun-3323": {
   "translation_tr": "erkek çocuk; delikanlı",
   "example_tr": "Koro, sekiz ile on dört yaş arasındaki kırk erkek çocuktan oluşuyor.",
-  "usage_note_tr": "Gündelik konuşmada — Junge; Knabe kulağa eskimiş, yazı diline özgü ya da resmî gelir (Knabenchor). Konuş., şaka yollu: alter Knabe — eski dostum.",
+  "usage_note_tr": "Gündelik konuşmada — Junge; Knabe kulağa eski moda, yazı diline özgü ya da resmî gelir (Knabenchor). Konuş., şaka yollu: alter Knabe — eski dostum.",
   "declension_note_tr": "Zayıf çekim: den Knaben · mit dem Knaben · des Knaben.",
   "_src": "83c0ec06",
   "_src_reader": "012b5590"
@@ -22636,7 +22636,7 @@
   "_src_reader": "db77ae60"
  },
  "noun-3347": {
-  "translation_tr": "ahlaki yozlaşma; rüşvetle satın alma",
+  "translation_tr": "ahlakî yozlaşma; rüşvetle satın alma",
   "example_tr": "Gazeteci, lobi parasıyla siyasetin yozlaştırılmasına karşı uyardı.",
   "_src": "edb950b3",
   "_src_reader": "9b6cb987"
@@ -22844,7 +22844,7 @@
   "translation_tr": "paçavra, pejmürde giysiler; eski bez",
   "example_tr": "Dilencinin üstünde yalnızca paçavralar vardı.",
   "plural_note_tr": "“Yıpranmış giysi” anlamında genellikle çoğul kullanılır.",
-  "usage_note_tr": "“Paçavra” anlamında giderek eskiyen, olumsuz.",
+  "usage_note_tr": "“Paçavra” anlamında artık pek kullanılmıyor, olumsuz.",
   "_src": "0e01df00",
   "_src_reader": "e8fa18ed"
  },
@@ -23072,7 +23072,7 @@
  "noun-3409": {
   "translation_tr": "anlatı, anlatım",
   "example_tr": "Romanın anlatısı üç zaman düzlemi arasında gidip geliyor.",
-  "usage_note_tr": "Duden sözlüğünde eskimiş kelime olarak geçer; edebiyat biliminde terim olarak kullanılır. Gündelik dilde — Erzählung.",
+  "usage_note_tr": "Duden sözlüğünde artık kullanılmayan kelime olarak geçer; edebiyat biliminde terim olarak kullanılır. Gündelik dilde — Erzählung.",
   "_src": "ab91b409",
   "_src_reader": "8f74d5f7"
  },
@@ -23434,7 +23434,7 @@
   "_src_reader": "9e7a2b75"
  },
  "noun-3459": {
-  "translation_tr": "il, eyalet (idari birim); taşra",
+  "translation_tr": "il, eyalet (idarî birim); taşra",
   "example_tr": "Aile, İtalya'nın kuzeyindeki küçük bir ilden geliyor.",
   "plural_note_tr": "“Taşra” (sıklıkla olumsuz) — çoğulu yok: in der Provinz leben.",
   "_src": "cc515f84",
@@ -23687,7 +23687,7 @@
  "noun-3495": {
   "translation_tr": "buluşma, randevu; yörüngede yaklaşma (uzay araçlarının)",
   "example_tr": "İlk buluşmaları için nehir kenarında bir masa ayırtmıştı.",
-  "usage_note_tr": "Giderek eskiyen kelime, bugün sıklıkla şaka yollu; daha yaygın olanı Verabredung.",
+  "usage_note_tr": "Artık pek kullanılmayan kelime, bugün sıklıkla şaka yollu; daha yaygın olanı Verabredung.",
   "_src": "cd9d9e4b",
   "_src_reader": "275e2ede"
  },
@@ -25645,7 +25645,7 @@
   "translation_tr": "kalacak yer, barınak",
   "example_tr": "Yangından sonra aile arkadaşlarının yanında kalacak bir yer aradı.",
   "plural_note_tr": "Çoğulu nadiren kullanılır.",
-  "usage_note_tr": "Giderek eskiyen anlamı: iş, mevki.",
+  "usage_note_tr": "Artık pek kullanılmayan anlamı: iş, mevki.",
   "_src": "22ad7685",
   "_src_reader": "447880e7"
  },
@@ -26379,7 +26379,7 @@
  "noun-3891": {
   "translation_tr": "ilaç, deva",
   "example_tr": "Büyükanne otlardan öksürüğe karşı acı bir ilaç hazırladı.",
-  "usage_note_tr": "Giderek eskiyen bir kelime; genellikle: Medikament, Arzneimittel.",
+  "usage_note_tr": "Artık pek kullanılmayan bir kelime; genellikle: Medikament, Arzneimittel.",
   "_src": "75229bc3",
   "_src_reader": "8921e0d7"
  },
@@ -26456,7 +26456,7 @@
   "_src_reader": "3054f110"
  },
  "noun-3903": {
-  "translation_tr": "hareket, yola çıkış, ayrılış; canlanma, uyanış (manevi)",
+  "translation_tr": "hareket, yola çıkış, ayrılış; canlanma, uyanış (manevî)",
   "example_tr": "Yola çıkmadan hemen önce pasaportunun olmadığını fark etti.",
   "plural_note_tr": "Çoğulu nadiren kullanılır.",
   "usage_note_tr": "“Uyanış, canlanma” anlamında edebî dilde kullanılır.",
@@ -26855,7 +26855,7 @@
   "_src_reader": "7ac8875b"
  },
  "noun-3964": {
-  "translation_tr": "yardım parası, (maddi) destek, sübvansiyon; suça yardım, yardakçılık",
+  "translation_tr": "yardım parası, (maddî) destek, sübvansiyon; suça yardım, yardakçılık",
   "example_tr": "Yoksul ailelerden gelen öğrenciler devlet yardımına başvurabilir.",
   "plural_note_tr": "“Suça yardım” anlamında çoğulu yok.",
   "usage_note_tr": "Huk.: Beihilfe zu einer Straftat — bir suça yardım etme.",
@@ -27232,7 +27232,7 @@
  },
  "noun-4020": {
   "translation_tr": "veri tabanı",
-  "example_tr": "Tüm müşteri verileri merkezi bir veri tabanında saklanır.",
+  "example_tr": "Tüm müşteri verileri merkezî bir veri tabanında saklanır.",
   "_src": "76ecbd99",
   "_src_reader": "b14fd386"
  },
@@ -28473,7 +28473,7 @@
  "noun-4210": {
   "translation_tr": "ağır silah, top",
   "example_tr": "Kalenin önünde hâlâ iki eski top duruyordu.",
-  "usage_note_tr": "Konuşma dilinde: schweres Geschütz auffahren — ağır topları devreye sokmak (sert bir şekilde karşı çıkmak).",
+  "usage_note_tr": "Konuşma dilinde: schweres Geschütz auffahren — ağır topları devreye sokmak (sertçe karşı çıkmak).",
   "_src": "ba6353a6",
   "_src_reader": "9d1e95ad"
  },
@@ -30119,7 +30119,7 @@
  "noun-4467": {
   "translation_tr": "hayırsız, işe yaramaz kişi",
   "example_tr": "Yaşlı çiftçi tembel yeğenine “hayırsız” dedi.",
-  "usage_note_tr": "Giderek eskiyen kelime; olumsuz, sıklıkla sövgü olarak kullanılır.",
+  "usage_note_tr": "Artık pek kullanılmayan kelime; olumsuz, sıklıkla sövgü olarak kullanılır.",
   "_src": "e2326760",
   "_src_reader": "2e1b7d1a"
  },
@@ -30222,7 +30222,7 @@
  },
  "noun-4483": {
   "translation_tr": "muhalefet (partiler, gruplar); karşı koyma, direniş",
-  "example_tr": "Muhalefet yeni bütçe planını sert bir şekilde eleştirdi.",
+  "example_tr": "Muhalefet yeni bütçe planını sertçe eleştirdi.",
   "usage_note_tr": "“Direniş” anlamında yazı dilinde.",
   "_src": "27940b4f",
   "_src_reader": "8fa22433"
@@ -30563,7 +30563,7 @@
  },
  "noun-4536": {
   "translation_tr": "ustura",
-  "example_tr": "Berber onu usturayla çok dikkatli bir şekilde tıraş etti.",
+  "example_tr": "Berber onu usturayla çok dikkatlice tıraş etti.",
   "_src": "f837073a",
   "_src_reader": "62870c5c"
  },
@@ -31394,13 +31394,13 @@
   "_src_reader": "6fc08c3e"
  },
  "noun-4664": {
-  "translation_tr": "idari işler başkanı, özel kalem müdürü; kurmay başkanı",
-  "example_tr": "Cumhurbaşkanının idari işler başkanı her sabah randevuları hazırlıyor.",
+  "translation_tr": "idarî işler başkanı, özel kalem müdürü; kurmay başkanı",
+  "example_tr": "Cumhurbaşkanının idarî işler başkanı her sabah randevuları hazırlıyor.",
   "_src": "921be984",
   "_src_reader": "3247ad11"
  },
  "noun-4665": {
-  "translation_tr": "idari işler başkanı, özel kalem müdürü (kadın); kurmay başkanı (kadın)",
+  "translation_tr": "idarî işler başkanı, özel kalem müdürü (kadın); kurmay başkanı (kadın)",
   "example_tr": "Özel kalem müdürü olarak bütün ekibin çalışmalarını koordine ediyor.",
   "_src": "b4afb757",
   "_src_reader": "2802c12d"
@@ -32877,7 +32877,7 @@
   "_src_reader": "222a9c23"
  },
  "noun-4886": {
-  "translation_tr": "ilgi, özen, sıcaklık; maddi yardım, ödenek, bağış",
+  "translation_tr": "ilgi, özen, sıcaklık; maddî yardım, ödenek, bağış",
   "example_tr": "Yaşlı köpek, yeni sahiplerinin sevgi dolu ilgisi sayesinde adeta yeniden canlandı.",
   "plural_note_tr": "“ilgi, özen” anlamında çoğulu yok.",
   "_src": "c9ca5f95",
@@ -33046,7 +33046,7 @@
   "_src_reader": "e35e2a48"
  },
  "noun-4912": {
-  "translation_tr": "delil deposu, adli emanet deposu",
+  "translation_tr": "delil deposu, adlî emanet deposu",
   "example_tr": "Tabanca yıllarca polisin delil deposunda fark edilmeden durdu.",
   "_src": "360682c4",
   "_src_reader": "f028b22d"
@@ -33262,7 +33262,7 @@
   "_src_reader": "afcdf762"
  },
  "noun-4944": {
-  "translation_tr": "maddi delil, kanıt",
+  "translation_tr": "maddî delil, kanıt",
   "example_tr": "İmzalı mektup mahkemeye en önemli delil olarak sunuldu.",
   "_src": "d2b2994c",
   "_src_reader": "9ff1d532"
@@ -33673,22 +33673,22 @@
   "_src_reader": "2d76e0e3"
  },
  "noun-5007": {
-  "translation_tr": "adli tıp, kriminalistik; suç işlemiş hastalar için psikiyatri kliniği; dijital adli bilişim",
+  "translation_tr": "adlî tıp, kriminalistik; suç işlemiş hastalar için psikiyatri kliniği; dijital adlî bilişim",
   "example_tr": "Olay yerindeki izler sayesinde kriminalistik uzmanları suçun nasıl işlendiğini yeniden kurabildi.",
-  "plural_note_tr": "“adli tıp” anlamında çoğulu yok.",
+  "plural_note_tr": "“adlî tıp” anlamında çoğulu yok.",
   "usage_note_tr": "“psikiyatri kliniği” anlamında özellikle meslek dilinde kullanılır.",
   "_src": "a3b184c6",
   "_src_reader": "02210048"
  },
  "noun-5008": {
-  "translation_tr": "adli tıp uzmanı; dijital adli bilişim uzmanı",
-  "example_tr": "Adli tıp uzmanı ölüm saatini oldukça kesin belirleyebildi.",
+  "translation_tr": "adlî tıp uzmanı; dijital adlî bilişim uzmanı",
+  "example_tr": "Adlî tıp uzmanı ölüm saatini oldukça kesin belirleyebildi.",
   "_src": "4c0f9be3",
   "_src_reader": "fe05da4e"
  },
  "noun-5009": {
-  "translation_tr": "adli tıp uzmanı (kadın); dijital adli bilişim uzmanı (kadın)",
-  "example_tr": "Adli tıp uzmanı inceleme sonuçlarını mahkemeye çok anlaşılır biçimde açıkladı.",
+  "translation_tr": "adlî tıp uzmanı (kadın); dijital adlî bilişim uzmanı (kadın)",
+  "example_tr": "Adlî tıp uzmanı inceleme sonuçlarını mahkemeye çok anlaşılır biçimde açıkladı.",
   "_src": "2cec3b51",
   "_src_reader": "f7ea797a"
  },
@@ -33714,7 +33714,7 @@
   "_src_reader": "27444fee"
  },
  "noun-5013": {
-  "translation_tr": "tesadüf, kaderin cilvesi, ilahi takdir; kelime grubu, yapı (dil bilgisinde)",
+  "translation_tr": "tesadüf, kaderin cilvesi, ilahî takdir; kelime grubu, yapı (dil bilgisinde)",
   "example_tr": "Tam da bu trende karşılaşmamız gerçekten kaderin cilvesiydi.",
   "_src": "e234e529",
   "_src_reader": "85e059e8"
@@ -33804,7 +33804,7 @@
  "noun-5027": {
   "translation_tr": "eş",
   "example_tr": "Kraliçe eşiyle birlikte sarayın balkonunda göründü.",
-  "usage_note_tr": "Edebî, giderek eskiyen; genellikle başka birinin kocası için. Nezaketle: Ihr Herr Gemahl — eşiniz.",
+  "usage_note_tr": "Edebî, artık pek kullanılmıyor; genellikle başka birinin kocası için. Nezaketle: Ihr Herr Gemahl — eşiniz.",
   "_src": "579257c1",
   "_src_reader": "22090144"
  },
@@ -33818,7 +33818,7 @@
  "noun-5029": {
   "translation_tr": "eş (kadın)",
   "example_tr": "Büyükelçi resepsiyona eşiyle birlikte geldi.",
-  "usage_note_tr": "Edebî, giderek eskiyen; genellikle başka birinin karısı için. Nezaketle: Ihre Frau Gemahlin — eşiniz.",
+  "usage_note_tr": "Edebî, artık pek kullanılmıyor; genellikle başka birinin karısı için. Nezaketle: Ihre Frau Gemahlin — eşiniz.",
   "_src": "d9507f55",
   "_src_reader": "4b814d9b"
  },
@@ -33857,8 +33857,8 @@
   "_src_reader": "f5dc63e0"
  },
  "noun-5035": {
-  "translation_tr": "adli tıp",
-  "example_tr": "Adli tıbba ilgisi televizyondaki bir polisiye diziyle başladı.",
+  "translation_tr": "adlî tıp",
+  "example_tr": "Adlî tıbba ilgisi televizyondaki bir polisiye diziyle başladı.",
   "_src": "c8eed56c",
   "_src_reader": "fc904f46"
  },
@@ -34029,7 +34029,7 @@
   "translation_tr": "iktidar, hâkimiyet, yönetim; (çoğ.) bayanlar ve baylar; efendiler, ev sahipleri (hizmetçiler için)",
   "example_tr": "Genç kralın yönetimi yalnızca birkaç yıl sürdü ama çok barışçıl geçti.",
   "plural_note_tr": "“iktidar” anlamında çoğulu yok; “bayanlar ve baylar” anlamında yalnızca çoğul kullanılır.",
-  "usage_note_tr": "“hizmetçilerin efendileri” anlamında giderek eskiyen.",
+  "usage_note_tr": "“hizmetçilerin efendileri” anlamında artık pek kullanılmıyor.",
   "_src": "bfcf4b97",
   "_src_reader": "b0ab2397"
  },
@@ -34235,7 +34235,7 @@
  "noun-5091": {
   "translation_tr": "kalibre, çap; (konuş.) çap, ayar, tür; kalibre (ölçü aleti)",
   "example_tr": "Avcı, yaban domuzu avı için daha büyük bir kalibre kullanıyor.",
-  "usage_note_tr": "“ölçü aleti” anlamında giderek eskiyen; “tür, çap” anlamında konuşma dilinde, sıklıkla olumsuz.",
+  "usage_note_tr": "“ölçü aleti” anlamında artık pek kullanılmıyor; “tür, çap” anlamında konuşma dilinde, sıklıkla olumsuz.",
   "_src": "30a62bca",
   "_src_reader": "7b328b36"
  },
@@ -34267,7 +34267,7 @@
  },
  "noun-5096": {
   "translation_tr": "zincirleme tepkime; (mec.) zincirleme reaksiyon (olaylar)",
-  "example_tr": "Nükleer reaktörde zincirleme tepkime sıkı bir şekilde kontrol edilir.",
+  "example_tr": "Nükleer reaktörde zincirleme tepkime sıkıca kontrol edilir.",
   "_src": "e0c8bcda",
   "_src_reader": "6e77d9fa"
  },
@@ -34499,7 +34499,7 @@
  "noun-5132": {
   "translation_tr": "insanlık, insancıllık; insan doğası (insan olma)",
   "example_tr": "Hemşire her hastaya büyük bir insanlıkla davrandı.",
-  "plural_note_tr": "Çoğ. (nadiren) — yalnızca “insani zaaflar” anlamında.",
+  "plural_note_tr": "Çoğ. (nadiren) — yalnızca “insanî zaaflar” anlamında.",
   "_src": "060332cc",
   "_src_reader": "bd85a5a2"
  },
@@ -34571,7 +34571,7 @@
  "noun-5143": {
   "translation_tr": "mit, söylence",
   "example_tr": "Eski mit, nehri kazdığı söylenen bir devi anlatıyor.",
-  "usage_note_tr": "Giderek eskiyen; genellikle der Mythos denir.",
+  "usage_note_tr": "Artık pek kullanılmıyor; genellikle der Mythos denir.",
   "_src": "7530198a",
   "_src_reader": "af2f1899"
  },
@@ -34716,7 +34716,7 @@
  "noun-5165": {
   "translation_tr": "gazyağı; petrol",
   "example_tr": "Dağ evinde elektrik yok, yalnızca gazyağıyla yanan eski bir lamba var.",
-  "usage_note_tr": "“petrol” anlamında giderek eskiyen bir kullanımdır.",
+  "usage_note_tr": "“petrol” anlamında artık pek kullanılmıyor.",
   "_src": "db9b5793",
   "_src_reader": "35678c4b"
  },
@@ -34751,7 +34751,7 @@
  "noun-5170": {
   "translation_tr": "şair, lirik şair",
   "example_tr": "Amcam kendini büyük bir şair sanıyor ve her doğum gününe bir şiir yazıyor.",
-  "usage_note_tr": "Yazı dilinde, giderek eskiyen bir kullanımdır; diğer durumlarda şaka yollu kullanılır.",
+  "usage_note_tr": "Yazı dilinde, artık pek kullanılmıyor; diğer durumlarda şaka yollu kullanılır.",
   "declension_note_tr": "Zayıf çekim: den Poeten · mit dem Poeten · des Poeten.",
   "_src": "7c827973",
   "_src_reader": "b260db1d"
@@ -34759,7 +34759,7 @@
  "noun-5171": {
   "translation_tr": "şair (kadın)",
   "example_tr": "Küçük şair, okul şenliğinde kendi yazdığı şiiri okudu.",
-  "usage_note_tr": "Yazı dilinde, giderek eskiyen bir kullanımdır; diğer durumlarda şaka yollu kullanılır.",
+  "usage_note_tr": "Yazı dilinde, artık pek kullanılmıyor; diğer durumlarda şaka yollu kullanılır.",
   "_src": "d0081c77",
   "_src_reader": "e18cd548"
  },
@@ -34781,7 +34781,7 @@
  "noun-5174": {
   "translation_tr": "prefe, vali (Fransa'da, İtalya'da); prefekt (Antik Roma'da); prefekt (Katolik din adamı); kıdemli öğrenci (yatılı okulda), sınıf başkanı",
   "example_tr": "Fransa'da hükûmet her departmana bir prefe atar.",
-  "usage_note_tr": "“kıdemli öğrenci” anlamında giderek eskiyen bir kullanımdır.",
+  "usage_note_tr": "“kıdemli öğrenci” anlamında artık pek kullanılmıyor.",
   "declension_note_tr": "Zayıf çekim: den Präfekten · mit dem Präfekten · des Präfekten.",
   "_src": "abbe1a9f",
   "_src_reader": "35de1b4b"
@@ -34789,7 +34789,7 @@
  "noun-5175": {
   "translation_tr": "prefe (kadın); kıdemli öğrenci (yatılı okulda, kadın)",
   "example_tr": "Yeni prefe, il merkezinde görevine başladı.",
-  "usage_note_tr": "“kıdemli öğrenci” anlamında giderek eskiyen bir kullanımdır.",
+  "usage_note_tr": "“kıdemli öğrenci” anlamında artık pek kullanılmıyor.",
   "_src": "3e727a4a",
   "_src_reader": "23b6245e"
  },
@@ -34832,7 +34832,7 @@
   "translation_tr": "içki yasağı; yasak",
   "example_tr": "ABD'deki içki yasağı döneminde alkol, bodrum barlarında gizlice satılıyordu.",
   "plural_note_tr": "“içki yasağı” anlamında çoğulu yok.",
-  "usage_note_tr": "“yasak” anlamında eskimiş bir kullanımdır.",
+  "usage_note_tr": "“yasak” anlamında artık kullanılmıyor.",
   "_src": "61cffc84",
   "_src_reader": "57a63dfd"
  },
@@ -35488,7 +35488,7 @@
  "noun-5280": {
   "translation_tr": "ahlaksızlık, sefahat",
   "example_tr": "Orta Çağ'da ahlaksızlık yüzünden insan şehirden sürülebilirdi.",
-  "usage_note_tr": "Eskimiş bir kelimedir.",
+  "usage_note_tr": "Artık kullanılmayan bir kelimedir.",
   "_src": "0f0eb0eb",
   "_src_reader": "50c19f57"
  },
@@ -35550,7 +35550,7 @@
   "_src_reader": "aec06846"
  },
  "noun-5290": {
-  "translation_tr": "miras (vasiyetle bırakılan), belirli mal bırakma; son arzu, vasiyet, manevi miras",
+  "translation_tr": "miras (vasiyetle bırakılan), belirli mal bırakma; son arzu, vasiyet, manevî miras",
   "example_tr": "Bu eski saat, dedemin bana vasiyetle bıraktığı bir miras.",
   "_src": "5dfefcc8",
   "_src_reader": "22f9ca91"
@@ -35632,7 +35632,7 @@
   "_src_reader": "3d3438a5"
  },
  "noun-5302": {
-  "translation_tr": "ilahi takdir, kader",
+  "translation_tr": "ilahî takdir, kader",
   "example_tr": "Yaşlı kadın bu talihli kurtuluşu ilahi takdirin bir işareti olarak gördü.",
   "plural_note_tr": "Genellikle tekil kullanılır.",
   "_src": "97eac17a",
@@ -35651,7 +35651,7 @@
   "_src_reader": "793c1a5d"
  },
  "noun-5305": {
-  "translation_tr": "sabıka kaydı, adli sicil",
+  "translation_tr": "sabıka kaydı, adlî sicil",
   "example_tr": "Adamın sabıka kaydında dolandırıcılıktan üç mahkûmiyet vardı.",
   "usage_note_tr": "Strafregister ile aynı anlamda.",
   "_src": "4b514c4b",

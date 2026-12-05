@@ -20,7 +20,7 @@
   "_src_reader": "12995d17"
  },
  "light-0005": {
-  "translation_tr": "-e göre, uyarınca",
+  "translation_tr": "bir şeye göre, uyarınca",
   "_src": "caef3f2a",
   "_src_reader": "caef3f2a"
  },
@@ -890,10 +890,10 @@
   "complements": [
    {
     "note_tr": "bir şeyden sorumluluk: keine Haftung für Schäden",
-    "meaning_tr": "sorumluluk, maddi sorumluluk"
+    "meaning_tr": "sorumluluk, maddî sorumluluk"
    }
   ],
-  "translation_tr": "sorumluluk, maddi sorumluluk; yapışma, tutunma",
+  "translation_tr": "sorumluluk, maddî sorumluluk; yapışma, tutunma",
   "_src": "e3e7c91c",
   "_src_reader": "e3e7c91c"
  },

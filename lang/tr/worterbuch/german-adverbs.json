@@ -517,7 +517,7 @@
  "adverb-082": {
   "translation_tr": "nereye",
   "example_tr": "Tatilde nereye gidiyorsun?",
-  "usage_note_tr": "Konuşmada genellikle ayrılır: Wo fährst du hin? wohin kelimesinden sonra edat genellikle Akkusativ'le kullanılır: in den Park.",
+  "usage_note_tr": "Konuşmada genellikle ayrılır: Wo fährst du hin? wohin kelimesinden sonra edat genellikle Akkusativ ile kullanılır: in den Park.",
   "_src": "a8caa18a",
   "_src_reader": "4853003e"
  },
@@ -1011,7 +1011,7 @@
   "_src_reader": "6a755356"
  },
  "adverb-159": {
-  "translation_tr": "her an, istenildiği zaman",
+  "translation_tr": "istediğin zaman, istenildiği zaman",
   "example_tr": "Beni istediğiniz zaman arayabilirsiniz.",
   "_src": "379434d7",
   "_src_reader": "c8ca9247"
@@ -1474,7 +1474,7 @@
  "adverb-226": {
   "translation_tr": "tabii ki; doğal olarak",
   "example_tr": "Sen de geliyor musun? – Tabii ki!",
-  "usage_note_tr": "Ayrıca “doğal, rahat bir şekilde”: Sie lacht ganz natürlich. — Çok doğal gülüyor.",
+  "usage_note_tr": "Ayrıca “doğal, rahatça”: Sie lacht ganz natürlich. — Çok doğal gülüyor.",
   "_src": "49b328b3",
   "_src_reader": "d16d50a2"
  },
@@ -2278,7 +2278,7 @@
  "adverb-339": {
   "translation_tr": "az çok, şöyle böyle",
   "example_tr": "Taşınmadan sonra daire artık az çok döşenmiş durumda.",
-  "usage_note_tr": "Eş anlamlısı: einigermaßen. “Yarı yolda” anlamı eskimiştir.",
+  "usage_note_tr": "Eş anlamlısı: einigermaßen. “Yarı yolda” anlamı artık kullanılmıyor.",
   "_src": "2460a110",
   "_src_reader": "44de861c"
  },
@@ -2650,7 +2650,7 @@
  "adverb-392": {
   "translation_tr": "akıllıca, ileriyi düşünerek",
   "example_tr": "Yaşlı değirmenci uzun yol için akıllıca yanına biraz ekmek almıştı.",
-  "usage_note_tr": "Eskimiş kullanım.",
+  "usage_note_tr": "Artık kullanılmıyor.",
   "_src": "4c7ef147",
   "_src_reader": "7fc4c2b7"
  },
@@ -2751,7 +2751,7 @@
  "adverb-407": {
   "translation_tr": "içinden, arasından geçerek; boyunca (bütün … boyunca)",
   "example_tr": "Güneş kalın bulutların arasından parlıyordu.",
-  "usage_note_tr": "Mekân anlamında — durch + Akkusativ + hindurch çerçevesinde: durch den Park hindurch — parkın (tam) içinden. Zaman için — Akkusativ'deki isimden sonra: den ganzen Tag hindurch — bütün gün, gün boyunca. Ayrıca fiil ön eki: hindurchgehen.",
+  "usage_note_tr": "Mekân anlamında — durch + Akkusativ + hindurch çerçevesinde: durch den Park hindurch — parkın (tam) içinden. Zaman için — Akkusativ hâlindeki isimden sonra: den ganzen Tag hindurch — bütün gün, gün boyunca. Ayrıca fiil ön eki: hindurchgehen.",
   "_src": "1ae5fbf6",
   "_src_reader": "a4a211b0"
  },
@@ -3094,7 +3094,7 @@
  "adverb-454": {
   "translation_tr": "karşılamaya, (birine) doğru; (bir şeye) karşıt, aykırı",
   "example_tr": "Çocuklar babalarını karşılamaya koştu.",
-  "usage_note_tr": "Kime, neye — Dativ'de, sıklıkla kelimeden sonra: dem Vater entgegen — babayı karşılamaya. Bir şeye rağmen (entgegen allen Erwartungen) — edat. Fiilin parçası: entgegenkommen, entgegennehmen.",
+  "usage_note_tr": "Kime, neye — Dativ hâlinde, sıklıkla kelimeden sonra: dem Vater entgegen — babayı karşılamaya. Bir şeye rağmen (entgegen allen Erwartungen) — edat. Fiilin parçası: entgegenkommen, entgegennehmen.",
   "_src": "fb8fc572",
   "_src_reader": "85223979"
  },
