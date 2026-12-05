@@ -7246,9 +7246,18 @@ function apostropheText(text) {
         const finite=tail&&(await tokenAnalyses(tail[0], undefined, consumer)).some(a=>a.kind==='finite');
         // (the new openers: the part goes on after the insertion with no finite verb of its own — else it is another predicate:
         // war voll Freude, als sie … erblickte, hob es auf; fingen an zu laufen, wenn es ihnen einfiel, hörten auf)
+        const after=original.slice(match.index+match[0].length), rest=after.slice(0,after.search(/[,;:.!?»«"“”()–—…]|$/u));
+        const restTokens=rangeTokens(original,match.index+match[0].length,match.index+match[0].length+rest.length,consumer);
+        // (the part does not go on after it when a relative or subordinate part of its own follows, with its own finite verb — sah zu,
+        // wie er Steine wog, die (so) groß waren (wie …): the particle zu closes its part before the first comma; advisor 4.12, п. 19б)
+        if (restTokens.length >= 2 && /^\p{Ll}/u.test(restTokens[0][0]) &&
+            (RELATIVE_WORDS.has(norm(restTokens[0][0])) || isQuestionWord(norm(restTokens[0][0])) || isPureSubordinator(norm(restTokens[0][0])))) {
+          let ownFinite=false;
+          for (const t of restTokens.slice(1)) if (/^\p{Ll}/u.test(t[0]) && !DETERMINER_WORD.test(norm(t[0])) &&
+            (await tokenAnalyses(t[0], undefined, consumer)).some(a=>a.kind==='finite')) { ownFinite=true; break; }
+          if (ownFinite) continue;
+        }
         if (!/^,\s*(?:wie|während|obwohl)\b/u.test(match[0])) {
-          const after=original.slice(match.index+match[0].length), rest=after.slice(0,after.search(/[,;:.!?»«"“”()–—…]|$/u));
-          const restTokens=rangeTokens(original,match.index+match[0].length,match.index+match[0].length+rest.length,consumer);
           if (!restTokens.length || !/^\p{Ll}/u.test(tail?.[0] ?? '')) continue;
           // (the part after it closes on a particle — not a clause of its own after the particle: wenden ein, dass …, die … hinauswiesen)
           const closing=await closes(restTokens);
@@ -14525,7 +14534,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const second = nounReadings(tokens[i+1][0],following).filter(r => !r.unknown);
         if (second.length) readings = [...readings,...second];
       }
-      return {det,head:i,modifiers:modifierRows,readings,...(frame ? {frame:true} : {})};
+      // (a head that is an adjective as a noun in -e declines as an adjective: der Beste, der Neue — a nominative masculine, not the
+      // dative feminine der Besten; advisor 4.12, п. 19г)
+      const adjectiveHead = await adjectiveNounHead(tokens,i);
+      return {det,head:i,modifiers:modifierRows,readings,...(frame ? {frame:true} : {}),...(adjectiveHead ? {adjectiveHead:true} : {})};
     }
     // Without a determiner, modifiers take strong endings; a bare group with
     // modifiers proves its possible cases from those endings and the head.
@@ -14545,7 +14557,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     function agreeingFeatures(features, group, governed) {
       return features.filter(f => (!governed?.size || governed.has(f.case)) &&
         group.readings.some(r => (r.number === null || r.number === f.number) && (f.number === "plural" || r.gender === null || r.gender === f.gender) && (!r.cases?.size || r.cases.has(f.case)) && !(r.noDative && f.number === "plural" && f.case === "dative")) &&
-        group.modifiers.every(m => m.invariant || m.endings.has(expectedEnding(f.declension,f))));
+        group.modifiers.every(m => m.invariant || m.endings.has(expectedEnding(f.declension,f))) &&
+        !(group.adjectiveHead && expectedEnding(f.declension,f) !== "e"));
     }
     // Block 7: a clicked article form in a confirmed noun group is the article
     // card. Agreement is checked against the card's own form table.
@@ -16439,6 +16452,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const combined = new Set((card.government || []).filter(g => g.status === "standard").flatMap(g => String(g.combined_with || "").split("/")).map(norm).filter(Boolean));
       const next = tokens[index+1] && !boundary.test(tokenGap(sentence,tokens,index,index+1)) ? norm(tokens[index+1][0]) : null;
       if (next && (combined.has(next) || combined.has(contractionForms[next]?.[0]))) return {...prep,evidence:'preposition-combination'};
+      // an die + a number — a figure or a number word: an the adverb «около» (an die 50 Leute, an die Tausend Zuschauer) or the
+      // preposition (Er schrieb an die 50 Teilnehmer); by the form both — nothing decides, the window (advisor 4.12, п. 19д). Not a
+      // decade (an die 1990er Jahre), not an ordinal (an die 2. Klasse); a thousands point stays a number (an die 1.000 Leute).
+      if (norm(word) === "an" && next === "die") {
+        const after = sentence.slice(tokens[index+1].index + tokens[index+1][0].length);
+        if (/^\s+\d+(?:[.,]\d+)*(?![\d\p{L}.])/u.test(after) ||
+            /^\s+\p{L}/u.test(after) && tokens[index+2] && CARDINAL_WORD.test(norm(tokens[index+2][0]))) return null;
+      }
       //  bis right between two numbers with no comma
       // before it is the preposition «до»: 1548 bis 1550, von 10 bis 18 Uhr, 3 bis 5 Prozent. The conjunction bis opens a clause, and a
       // comma always stands before it (Warte, bis 3 Leute kommen); numbers are no tokens, so the sentence text is read.
@@ -16561,9 +16582,36 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (primary or tentative) keeps the choice; a verb elsewhere in the
       // sentence that merely could take this particle does not.
       const particleRisk = separated.some(pair => pair.construction?.spans?.some(span => span.start === tokens[index].index));
+      // A lowercase article in a case of the preposition right after it, a capital word our data does not know as the head (a hyphen
+      // compound, a name with an adjective, an adjective or a verb as a noun — in der Ost-West-Straße, auf den Neuen, über das Neue,
+      // um das Dreifache): the preposition (advisor 4.12, п. 19в). Not mit (mitByNextWord: «в числе»), not a word with a conjunction
+      // card before a verb-final part (seit / bis / während), not um / ohne / statt / anstatt with a zu-infinitive in the part (um den
+      // Cargo-Kult zu studieren), not a particle of a verb of the sentence (particleRisk), not a capital article (In Den Haag).
+      // The same after a comma before a verb-final part with a known noun that does not agree: the article is a relative pronoun
+      // (die Region, in der Getreide angepflanzt wird).
+      // (an adjective as a noun in -e takes only the cases of its ending: aus der Neue — a nominative, no case of aus; a finite verb right
+      // after the head opens another part — Der Alte stieg aus der Neue stieg ein, Er hörte auf den Neuen gefiel das: aus / auf may be the
+      // particle closing its part)
+      let headEnd = index + 2;
+      while (tokens[headEnd+1] && /^[-‐‑]$/u.test(tokenGap(sentence,tokens,headEnd,headEnd+1))) headEnd++;
+      const headAdjective = await adjectiveNounHead(tokens,index+2);
+      const articleOfCase = next && /^(?:der|die|das|den|dem)$/u.test(tokens[index+1][0]) && /^\s+$/u.test(tokenGap(sentence,tokens,index,index+1)) &&
+        norm(word) !== "mit" && !conjunctions.length && !particleRisk && !(/^(?:um|ohne|statt|anstatt)$/u.test(norm(word)) && zuInPart()) &&
+        tokens[index+2] && /^\s+$/u.test(tokenGap(sentence,tokens,index+1,index+2)) && /^\p{Lu}/u.test(tokens[index+2][0]) &&
+        tokens[index+2][0] !== tokens[index+2][0].toUpperCase() &&
+        !(tokens[headEnd+1] && /^\s+$/u.test(tokenGap(sentence,tokens,headEnd,headEnd+1)) && /^\p{Ll}/u.test(tokens[headEnd+1][0]) && finiteVerbToken(tokens[headEnd+1])) &&
+        (determinerFeatures(tokens[index+1][0]) || []).some(f => governed.has(f.case) && (!headAdjective || expectedEnding(f.declension,f) === "e"));
+      if (articleOfCase && !group.readings) return {...prep,evidence:'preposition-before-unknown-head'};
+      if (articleOfCase && caseMismatch && index > 0 && /^\s*,\s*$/u.test(tokenGap(sentence,tokens,index-1,index)) &&
+          partEndsWithFiniteVerb(sentence,tokens,index)) return {...prep,evidence:'preposition-before-relative-pronoun'};
       if (group.readings && !caseMismatch && !particleRisk && (group.det !== null || !infinitiveAfter)) return {...prep,evidence:'preposition-before-noun-group'};
-      // Personal or demonstrative pronoun object: mit ihr, für mich, seit dem.
-      if (next && !caseMismatch && !infinitiveClause && !particleRisk && /^[a-zäöüß]/u.test(tokens[index+1][0]) && (forms.get(next) || []).some(e => e.type === "Pronomen") &&
+      // Personal or demonstrative pronoun object: mit ihr, für mich, seit dem. (Not mit + a pronoun + der / des — «одна из»: Das ist mit
+      // einer der Gründe — the nominative of the adverb mit «в числе» or the dative; mitByNextWord keeps the window. Only mit has that
+      // reading: von / aus / zu einer der … stay the preposition; advisor 4.12, п. 19а)
+      // (einer / eines only: mit der der Künstler …, mit denen der …, mit der des Neubaus — a relative or demonstrative pronoun — stay)
+      const mitOneOf = norm(tokens[index][0]) === "mit" && /^(?:einer|eines)$/u.test(next || "") && tokens[index+2] &&
+        !boundary.test(tokenGap(sentence,tokens,index+1,index+2)) && /^(?:der|des)$/u.test(norm(tokens[index+2][0]));
+      if (next && !caseMismatch && !infinitiveClause && !particleRisk && !mitOneOf && /^[a-zäöüß]/u.test(tokens[index+1][0]) && (forms.get(next) || []).some(e => e.type === "Pronomen") &&
           !(forms.get(next) || []).some(e => e.type === "Verb") && !(verbAnalyses.get(next) || []).length &&
           !(tokens[index+2] && !boundary.test(tokenGap(sentence,tokens,index+1,index+2)) && /^[A-ZÄÖÜ]/u.test(tokens[index+2][0])))
         return {...prep,evidence:'preposition-before-pronoun'};
@@ -17028,13 +17076,40 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (!(modifiers.get(key) || []).some(r => r.kind === 'adjective' && r.entry.type === 'Adjektiv')) return false;
       return own.every(e => { const w = norm(e.word); return !['','s','es','n','en','e','ns'].some(t => w + t === key); });
     }
+    // Is the word an adjective as a noun in -e, in any degree (Neue, Bessere, Beste, Kranke)? After der it is a nominative masculine only — the dative /
+    // genitive feminine is der Besten (advisor 4.12, п. 19г). A noun in -e (Katze, Ost-Grenze) is not: its der is the dative too. Our noun
+    // cards decide first — any card of ours that is not declined like an adjective itself (declinedAsAdjective: die Katze, die Weise
+    // «способ» beside der Weise; a card die Fremde «чужбина») makes it no adjective as a noun, whatever the external dictionary says;
+    // only without a card of ours the adjective and the external dictionary decide (adjectiveNounHead).
+    function adjectiveNounInE(word) {
+      if (!/^\p{Lu}\p{Ll}*e$/u.test(word)) return false;
+      const key = norm(word), nouns = [...(lemmas.get(key) || []), ...(forms.get(key) || [])].filter(e => e.type === 'Nomen');
+      if (nouns.length) return nouns.every(e => declinedAsAdjective(e));
+      return (modifiers.get(key) || []).some(r => r.entry.type === 'Adjektiv');
+    }
+    // Is tokens[i] an adjective as a noun in -e (adjectiveNounInE) and no noun of the external dictionary with its own article spelled so
+    // (die Spitze, die Antike, die Wüste — der Spitze is its dative)?
+    async function adjectiveNounHead(tokens, i) {
+      if (!tokens[i] || !adjectiveNounInE(tokens[i][0])) return false;
+      const n = norm(tokens[i][0]);
+      await warmExternalNounReadings(tokens,i,i);
+      return !(externalNounReadings.get(n) || []).some(e => norm(String(e.word || "")) === n && e.article);
+    }
     // The adjective stem of our noun card declined like an adjective (der Kranke → krank), or null.
     function adjectivalNounStem(entry) {
       const word = String(entry?.word || '');
       if (!/[a-zäöüß]e$/u.test(word)) return null;
+      return (lemmas.get(norm(word)) || []).some(e => e.type === 'Nomen' && declinedAsAdjective(e,{mixedOnly:true})) ? word.slice(0,-1) : null;
+    }
+    // Is this noun card itself declined like an adjective — its own forms show the adjective endings: ein + the word + r (der Kranke —
+    // ein Kranker), a plural without an article spelled as the word (die Kranke — zwei Kranke), des + the word + n (das Deutsche — des
+    // Deutschen)? Not die Weise «способ» beside der Weise (no such forms; die Katze — zwei Katzen). `mixedOnly`: the first sign alone.
+    function declinedAsAdjective(entry, {mixedOnly = false} = {}) {
+      const word = String(entry?.word || '');
+      if (!/[a-zäöüß]e$/u.test(word)) return false;
       const escaped = word.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&');
-      const mixed = new RegExp(`(?:^|·)\\s*ein\\s+${escaped}r\\s*(?:·|$)`,'u');
-      return (lemmas.get(norm(word)) || []).some(e => e.type === 'Nomen' && mixed.test(String(e.declension_forms || ''))) ? word.slice(0,-1) : null;
+      const signs = mixedOnly ? `ein\\s+${escaped}r` : `ein\\s+${escaped}r|zwei\\s+${escaped}|des\\s+${escaped}n`;
+      return new RegExp(`(?:^|·)\\s*(?:${signs})\\s*(?:·|$)`,'u').test(String(entry.declension_forms || ''));
     }
     // Reader reference 4.13: a noun declined like an adjective
     // (der/die Kranke) agrees with its determiner like an adjective would: the
@@ -19762,8 +19837,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (mit der Linken — a nominalized adjective).
       if (FORM_DETERMINERS.test(n) || n === 'der') {
         // (a determiner in -em is dative only — the case of mit, never the nominative of the adverb «в числе» (mit der Beste): + a
-        // capital word it is the preposition, the word known or not — mit dem Schlimmsten, mit einem Yamaha-Motor; advisor 4.12)
-        if (/em$/u.test(n) && plain(i+2) && /^\p{Lu}/u.test(tokens[i+2][0])) return choose(prep[0],'mit-before-dative-group');
+        // capital word it is the preposition, the word known or not — mit dem Schlimmsten, mit einem Yamaha-Motor; advisor 4.12; so
+        // is einem / keinem / jedem + der / des — «с одним из», п. 19а)
+        if (/em$/u.test(n) && plain(i+2) && (/^\p{Lu}/u.test(tokens[i+2][0]) || /^(?:der|des)$/u.test(norm(tokens[i+2][0]))))
+          return choose(prep[0],'mit-before-dative-group');
         const group = await nounGroupAfter(sentence,tokens,i,{determiner:true,consumer:'mitByNextWord'});
         if (group.readings && group.det !== null) {
           const card = prepositionCardsByForm.get('mit');
