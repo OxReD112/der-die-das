@@ -23998,6 +23998,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // es gibt keinen Weg zurück, es gibt nichts weiter — none), with its source: our dictionary or the outer one. Only where some part
       // ends in a particle of the separable index.)
       await loadSeparableParticles();
+      // (п. 9а: a word with no verb row of ours read by its parts — a separable particle and a form of our verb after it: hinein + warf,
+      // hinein + geworfen, hinein + zu + werfen; the rows of the particle verb (base particle + lemma), for freeJoined)
+      const joinedRows = new Map();
+      for (let k = 0; k < tokens.length; k++) {
+        if (!/^\p{Ll}/u.test(tokens[k][0]) || verbRowsAt(tokens, k).length) continue;
+        const rows = [...(separableParticleSet || [])].filter(p => keys[k].startsWith(p) && keys[k].length > p.length + 2).flatMap(p => {
+          const rest = keys[k].slice(p.length);
+          return [...verbRowsOf(rest).filter(r => ["finite","participle","infinitive"].includes(r.kind) && !r.detached && !r.prefix),
+            ...(rest.startsWith("zu") ? verbRowsOf(rest.slice(2)).filter(r => r.kind === "infinitive" && !r.prefix).map(r => ({...r, zu:true})) : [])]
+            .map(r => ({...r, base:p + norm(String(r.base || ""))})); });
+        if (rows.length) joinedRows.set(k, rows);
+      }
       const readerParticle = new Map();
       if (tokens.some(t => /^\p{Ll}/u.test(t[0]) && separableParticleSet?.has(norm(t[0]))))
         for (let k = 0; k < tokens.length; k++) {
@@ -24041,9 +24053,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if ((/^\p{Ll}/u.test(tokens[j][0]) || opening[j]) && (shortFiniteAt(j) || !otherKindAt(j) && verbRowsAt(tokens, j).some(r => r.kind === "finite")))
             return false;
         return true; };
-      const verbFormOf = (k, lemma, kinds) => [...verbRowsAt(tokens, k), ...(imperativeAnalyses.get(keys[k]) || [])].some(r =>
+      // (п. 9а: with the record m that decides its particles itself, also the particle verb of a particle not in its lists, written as one
+      // word — hineinwarf for {werfen} in 393; freeJoined below)
+      const verbFormOf = (k, lemma, kinds, m = null) => [...verbRowsAt(tokens, k), ...(imperativeAnalyses.get(keys[k]) || []),
+        ...(m && freeParticleRecord(m) ? joinedRows.get(k) || [] : [])].some(r =>
         (r.kind !== "imperative" || imperativeHere(k) || verbRowsAt(tokens, k).some(x => x.kind !== "imperative" && x.base === r.base)) &&
-        (r.base === lemma || lemma === "*") && !r.detached && !(r.compound || []).length && (!kinds || [].concat(kinds).includes(r.kind))) ||
+        (r.base === lemma || lemma === "*" || m && lemma !== "*" && freeParticleRecord(m) && freeJoined(m, r.base, lemma)) &&
+        !r.detached && !(r.compound || []).length && (!kinds || [].concat(kinds).includes(r.kind))) ||
         // ({*} after zu: zu + a lower-case word is the zu-infinitive by the shared zuInfinitiveTokenAt — a verb only another dictionary
         // knows (zu schmelzen) — unless the word has an own card of another kind: zu müde)
         lemma === "*" && (!kinds || [].concat(kinds).includes("infinitive")) && zuInfinitiveTokenAt(tokens, k) &&
@@ -24055,6 +24071,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Als ob / Als wenn with a capital inside the sentence opens a verse line (… so heimisch dort,
       // Als ob es Wahrheit wär'.) — the capital is no evidence there; the pair is read as at the start of the sentence.
       const verseAsIf = j => keys[j] === "als" && ["ob","wenn"].includes(keys[j+1]) && clause[j+1] === clause[j] && /^\p{Ll}/u.test(tokens[j+1]?.[0] ?? "");
+      // The cases the determiner of the noun at i shows (advisor 4.12, п. 9а): the nearest determiner before it in its part over lower-case
+      // words (einen kurzen Blick), its features (the shared determinerFeatures) that agree with our noun card of the word — its gender by
+      // the article, the singular; its plural form the plural. No determiner, or no noun card — an empty set.
+      const determinerCasesAt = i => {
+        const nouns = (forms.get(keys[i]) || []).filter(e => e.type === "Nomen");
+        const readings = [...nouns.filter(e => norm(e.word) === keys[i]).map(e => ({number:"singular", gender:ARTICLE_GENDER[e.article] || null})),
+          ...nouns.filter(e => e.plural && norm(e.plural) === keys[i]).map(() => ({number:"plural", gender:null}))];
+        for (let j = i - 1; j >= 0 && j >= i - 4 && clause[j] === clause[i]; j--) {
+          const features = determinerFeatures(tokens[j][0]);
+          if (features) return new Set(features.filter(f => readings.some(r => f.number === r.number && (r.number === "plural" || !r.gender || f.gender === r.gender)))
+            .map(f => f.case));
+          if (!/^\p{Ll}/u.test(tokens[j][0])) break;
+        }
+        return new Set(); };
       // The occurrences of one part of an expression in the sentence (its words, alternatives, reflexive / zu-infinitive / pronoun forms),
       // with the conditions above.
       const occurrences = async (part, expression = false, m = null) => {
@@ -24078,7 +24108,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (/^\p{Ll}+en$/u.test(tokens[i][0]) && numeralGrammar(tokens[i][0])?.kind === "ordinal" && !partList(part,"form").includes(keys[i])) out.push([i]);
         for (const {raw, words} of partList(part,"alternatives")) {
           for (let i = 0; i + words.length <= tokens.length; i++) {
-            if (!words.every((w,k) => (VERB_SLOT.test(w) ? verbFormOf(i+k, VERB_SLOT.exec(w)[1], part.verb_kinds) : keyIs(i+k, w)) && clause[i+k] === clause[i] &&
+            if (!words.every((w,k) => (VERB_SLOT.test(w) ? verbFormOf(i+k, VERB_SLOT.exec(w)[1], part.verb_kinds, m) : keyIs(i+k, w)) && clause[i+k] === clause[i] &&
               (upper(raw[k]) === upper(tokens[i+k][0]) || !upper(raw[k]) && (opening[i+k] || verseAsIf(i+k))))) continue;
             const last = i + words.length - 1;
             // (`clause_start_after`: one of these words may open the clause before the part — Und was hat er für ein Auto?, Mit was für Leuten)
@@ -24120,6 +24150,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
                   // (a verb-final part keeps the conjunction: Warte, bis dahin alles fertig ist)
                   !partEndsWithFiniteVerb(sentence, tokens, i, {alone:true}))) continue;
             if (part.not_after && i > 0 && keyIn(i-1, partList(part,"not_after"))) continue;
+            // `case` (advisor 4.12, п. 9а; 393 einen Blick werfen — "accusative") — the noun of the part is not in another case shown by its
+            // determiner (determinerCasesAt): Ein Blick auf die Karte wirft Licht auf das Problem, Der Blick auf die Zahlen wirft Fragen auf —
+            // the subject, not the expression; no determiner or one of several cases (Blicke, die Blicke) — as before
+            if (part.case && words.length === 1 && (() => { const cs = determinerCasesAt(i); return cs.size && !cs.has(part.case); })()) continue;
             // `subordinate: true` — the part stands in a subordinate part of the sentence (its first word opens one by the shared
             // opensSubordinatePartAt: dass sie dabei ist, …), not in a main clause (Eine Idee dabei ist, … — dabei is the noun's)
             if (part.subordinate && !opensSubordinatePartAt(sentence, tokens, tokens.findIndex((t,k) => clause[k] === clause[i]))) continue;
@@ -24314,9 +24348,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // `not_clause_has` (jdm. ist nach etw. — not with zumute, that is jdm. ist nach etw. zumute) —
             // the reverse of clause_has, none of these words in the part's clause.
             // An entry of several words is a piece of adjacent words (008 mit etwas zu tun haben: not with «Hände voll» —
-            // that is 455 alle Hände voll zu tun haben; not one word voll: der voll besetzte Zug).
+            // that is 455 alle Hände voll zu tun haben; not one word voll: der voll besetzte Zug). The words of the part itself are not
+            // counted, nor the zu of another zu-infinitive (the shared zuInfinitiveTokenAt and an infinitive after it — not zu und: Er warf Harry
+            // einen schnellen Blick zu und sah …, run r200): 393 lists the particle zu — not the zu of «zu
+            // {werfen}» (einen genauen Blick auf die Pläne zu werfen) nor of zu knacken (… zu knacken und böse Blicke zu werfen; advisor 4.12, run r199).
             if (part.not_clause_has && partList(part,"not_clause_has").some(entry => { const piece = entry.split(/\s+/u);
-              return tokens.some((t,k) => piece.every((w,n) => k+n < tokens.length && clause[k+n] === clause[i] && (n || keyIn(k,[w])) && (!n || keys[k+n] === w))); })) continue;
+              return tokens.some((t,k) => (k < i || k > last) && !(keys[k] === "zu" && zuInfinitiveTokenAt(tokens, k+1) && verbRowsAt(tokens, k+1).some(r => r.kind === "infinitive")) && piece.every((w,n) => k+n < tokens.length && clause[k+n] === clause[i] && (n || keyIn(k,[w])) && (!n || keys[k+n] === w))); })) continue;
             // (a reflexive part agrees with the subject — CONSTRUCTION_REFLEXIVE_DATIVE above)
             if (part.reflexive) {
               const shared = await sentenceSubjectFacts(sentence,'constructionAt');
@@ -24362,31 +24399,56 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // A record that decides its particles itself — a separable particle in a part's not_clause_has, or its own not_separable_verb — keeps
       // its decision, the general check is not for it (advisor 4.12, variant (в): 393 einen Blick hinein / zurück werfen — the direction
       // is the place of the expression; its list holds zu, hin, her, hinüber, herüber).
-      const ownParticles = m => !!m.not_separable_verb || m.parts.some(part => part.not_clause_has &&
+      // (the record — all its patterns: 393 lists its particles in the pattern with the verb first, its pattern with the noun first is the same
+      // record — matchEntry below)
+      const ownParticlesOf = m => !!m.not_separable_verb || m.parts.some(part => part.not_clause_has &&
         partList(part,"not_clause_has").some(entry => separableParticleSet?.has(norm(entry))));
+      const ownParticles = m => [].concat(matchEntry.get(m)?.match || m).some(ownParticlesOf);
       const slotLemmas = m => new Set(m.parts.flatMap(part => [].concat(part.form || []).map(f => String(f).replace(/^zu\s+/u, "").match(VERB_SLOT)?.[1])
         .filter(Boolean)));
       // The answer: "drop" — a particle verb of our dictionary (no expression); "window" — only one of the outer dictionary, which by form
       // is not told from a modal particle at the end (Nimm es doch nicht so ernst mal — malnehmen; Er trifft eine Entscheidung an —
       // antreffen): the window «the word / the expression» (a wrong card is the worst; reviewer 4.12); false — the expression.
-      const particleVerbAt = (m, flat) => { const slots = slotLemmas(m); if (!slots.size || ownParticles(m)) return false;
-        let answer = false;
-        for (const k of flat) {
-        if (!/^\p{Ll}/u.test(tokens[k][0]) && !opening[k] || (forms.get(keys[k]) || []).some(e => e.type && !["Verb","Nomen"].includes(e.type))) continue;
-        if (!verbRowsAt(tokens, k).some(r => ["finite","imperative"].includes(r.kind) && (slots.has("*") || slots.has(norm(r.base || ""))))) continue;
+      // The detached particle closing the part of the verb at k (the last word before und / oder), that the reader's own search joins to
+      // it, or -1. (the end of a circumposition with a preposition before it in the part is no particle — über alle Prozesse hinweg, um das
+      // Haus herum, von Anfang an: the shared CIRCUMPOSITION_ENDS and the word class circumposition-particle; nor a word after a degree word —
+      // an adverb group: Er kam zur Ruhe weit weg, ganz weg: the shared ATTRIBUTE_DEGREE_WORD)
+      const particleEndAt = (k, flat) => {
         let end = k; while (end + 1 < tokens.length && clause[end+1] === clause[k] && !/^(?:und|oder)$/u.test(keys[end+1])) end++;
-        // (the end of a circumposition with a preposition before it in the part is no particle — über alle Prozesse hinweg, um das
-        // Haus herum, von Anfang an: the shared CIRCUMPOSITION_ENDS and the word class circumposition-particle)
+        if (end <= k || flat.includes(end) || !/^\p{Ll}/u.test(tokens[end][0]) || !readerParticle.get(k)?.has(end)) return -1;
         const frameEnd = tokens.slice(k+1, end).some(t => { const p = basePreposition(t[0]);
           return prepositions.has(p) && (wordClass("circumposition-particle").test(keys[end]) ||
             (CIRCUMPOSITION_ENDS[p] || []).includes(keys[end]) && !(p === "zu" && !isContraction(t[0]))); });
-        // (a degree word right before it makes an adverb group — Er kam zur Ruhe weit weg, ganz weg: the shared ATTRIBUTE_DEGREE_WORD)
-        const degreeGroup = end > 0 && ATTRIBUTE_DEGREE_WORD.test(keys[end-1]);
-        if (end > k && !frameEnd && !degreeGroup && !flat.includes(end) && /^\p{Ll}/u.test(tokens[end][0]) && readerParticle.get(k)?.has(end) &&
-          !m.parts.some(part => partList(part,"alternatives").some(({words}) => words.includes(keys[end]))))
-          { if (readerParticle.get(k).get(end) === "main") return "drop"; answer = "window"; }
+        return frameEnd || ATTRIBUTE_DEGREE_WORD.test(keys[end-1]) ? -1 : end; };
+      // Is the word at k the verb of a slot of the record (lower-case or opening, a finite / imperative reading of a slot's lemma, no own card
+      // of another kind but a noun)?
+      const slotVerbAt = (k, slots) => (/^\p{Ll}/u.test(tokens[k][0]) || opening[k]) &&
+        !(forms.get(keys[k]) || []).some(e => e.type && !["Verb","Nomen"].includes(e.type)) &&
+        verbRowsAt(tokens, k).some(r => ["finite","imperative"].includes(r.kind) && (slots.has("*") || slots.has(norm(r.base || ""))));
+      const particleVerbAt = (m, flat) => { const slots = slotLemmas(m); if (!slots.size || ownParticles(m)) return false;
+        let answer = false;
+        for (const k of flat) {
+          if (!slotVerbAt(k, slots)) continue;
+          const end = particleEndAt(k, flat);
+          if (end < 0 || m.parts.some(part => partList(part,"alternatives").some(({words}) => words.includes(keys[end])))) continue;
+          if (readerParticle.get(k).get(end) === "main") return "drop";
+          answer = "window";
         }
         return answer; };
+      // (п. 9а, advisor 4.12) A record that decides its particles itself and has a verb slot (393 einen Blick werfen): a separable particle
+      // not in its lists (its parts' not_clause_has, the particles of its not_separable_verb) does not change the verb of the expression —
+      // the detached particle belongs to the expression (its highlight; a tap on it is the expression: Ich werfe nur kurz einen Blick hinein,
+      // Er warf einen Blick zurück) and the particle verb as one word is its verb (hineinwarf, hineingeworfen, hineinzuwerfen). Only with its
+      // noun shown as the case of its part (`case`) by the determiner (einen / den / seinen Blick — not Blicke, die Blicke): class 1, advisor 4.12.
+      const listedParticles = new Map(), matchEntry = new Map();
+      const freeParticle = (m, p) => {
+        if (!listedParticles.has(m)) listedParticles.set(m, new Set([].concat(matchEntry.get(m)?.match || m).flatMap(x => [
+          ...x.parts.flatMap(part => part.not_clause_has ? partList(part,"not_clause_has").map(norm) : []),
+          ...[].concat(x.not_separable_verb || []).flatMap(v => [...(separableParticleSet || [])].filter(q => norm(v).startsWith(q) && norm(v).length > q.length))])));
+        return !!separableParticleSet?.has(p) && !listedParticles.get(m).has(p); };
+      const freeParticleRecord = m => ownParticles(m) && slotLemmas(m).size > 0;
+      // Is the base a particle verb of a free particle and the lemma (hineinwerfen — hinein + werfen)?
+      const freeJoined = (m, base, lemma) => { const b = norm(String(base || "")); return b.length > lemma.length && b.endsWith(lemma) && freeParticle(m, b.slice(0, -lemma.length)); };
       // Does the clause make a separable verb of the expression's verb (its particle at the end, not listed in not_separable_verb)?
       const separableTwin = (m, flat) => {
         const particle = keys[flat.at(-1)], listed = new Set([].concat(m.not_separable_verb).map(norm));
@@ -24430,7 +24492,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a tapped ordinal without a form of its own finds the records with an `ordinal` part — zum dreiundzwanzigsten Mal)
       const anchored = [...new Set([...(constructionAnchors.get(keys[index]) || []), ...(numeralGrammar(keys[index])?.kind === "ordinal" ? ordinalRecords : []),
         // (a tapped verb form finds the records with its verb as `{lemma}`)
-        ...[...new Set([...verbRowsAt(tokens, index), ...(imperativeAnalyses.get(keys[index]) || [])].map(r => r.base))].flatMap(base => constructionAnchors.get(`{${base}}`) || [])])];
+        ...[...new Set([...verbRowsAt(tokens, index), ...(imperativeAnalyses.get(keys[index]) || [])].map(r => r.base))].flatMap(base => constructionAnchors.get(`{${base}}`) || []),
+        // (п. 9а: a particle verb as one word read by its parts — hineinwarf finds the records of {werfen}; a tapped detached particle that the
+        // reader joins to a verb of its part — the records of that verb: Ich werfe … einen Blick hinein)
+        ...(joinedRows.get(index) || []).flatMap(r => [...(separableParticleSet || [])].filter(p => r.base.startsWith(p) && r.base.length > p.length)
+          .flatMap(p => constructionAnchors.get(`{${r.base.slice(p.length)}}`) || [])),
+        ...tokens.flatMap((t,k) => readerParticle.get(k)?.has(index) ? [...new Set(verbRowsAt(tokens, k).map(r => r.base))].flatMap(base => constructionAnchors.get(`{${base}}`) || []) : [])])];
+      for (const {entry, m} of anchored) matchEntry.set(m, entry);
       for (const {entry, m} of anchored) {
         const occ = [];
         // (only in expression records: so … dass, damit-pairs of conjunction records keep their conjunction parts)
@@ -24441,7 +24509,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // The search of the parts of a pattern from part p on, after the previous part prev; returns the chosen occurrences.
         const search = (p, prev, chosen) => {
           if (p === m.parts.length) {
-            const flat = chosen.filter(Boolean).flat();
+            let flat = chosen.filter(Boolean).flat();
+            // (п. 9а: a record that decides its particles itself — only with its noun shown in the case of its part, the particle verb of a
+            // free particle as one word is its verb, and the free detached particle closing the part of its verb belongs to it)
+            if (freeParticleRecord(m)) {
+              const slots = slotLemmas(m), caseShown = flat.some(k => m.parts.some(part => part.case && partList(part,"alternatives")
+                .some(({words}) => words.length === 1 && keyIs(k, words[0])) && (cs => cs.size > 0 && [...cs].every(c => c === part.case))(determinerCasesAt(k))));
+              const joinedOnly = k => joinedRows.has(k) && !verbRowsAt(tokens, k).some(r => slots.has(norm(String(r.base || ""))));
+              if (flat.some(joinedOnly) && !caseShown) return;
+              if (caseShown) for (const k of flat) {
+                if (!slotVerbAt(k, slots)) continue;
+                const end = particleEndAt(k, flat);
+                if (end >= 0 && freeParticle(m, keys[end])) flat = [...flat, end].sort((a,b) => a - b);
+              }
+            }
             if (!flat.includes(index) || !chosen[m.anchor]) return;
             if (m.scope === "adjacent" && flat.some((t,k) => k && t !== flat[k-1]+1)) return;
             // another occurrence of a part between it and the next part — the nearer one is the
@@ -25716,6 +25797,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           b = k; break; } }
       const P = norm(tokens[b][0]);
       if (SPLIT_SKIP.has(P) || JOINED_ONLY_PARTICLES.has(P) || P === "daher" || P === "hierher" || !/^\p{Ll}/u.test(tokens[b][0])) return result;
+      // (an expression whose highlight holds the particle keeps it — п. 9а: Ich werfe nur kurz einen Blick hinein, 393 with hinein)
+      if (/^expression-/u.test(String(result.selected?.dictionaryId || "")) && (result.selected.construction?.spans || []).some(sp => sp.start === tokens[b].index)) return result;
       const row = particleRow(DIRECTIONAL.find(([p]) => p === P) || SPLIT_EXTRA.find(([p]) => p === P));
       if (!row || b - a < 1) return result;
       // (mit, weiter, zusammen, vorbei: only right before a punctuation mark, the end or und / oder — not mit 10:0, mit "…")

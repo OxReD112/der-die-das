@@ -7077,5 +7077,21 @@
   "translation_ru": "(мед.) черепная коробка",
   "translation_en": "(medicine) cranium, brainpan",
   "id": "light-0470"
+ },
+ {
+  "word": "einbiegen",
+  "pos": "verb",
+  "translation_ru": "сворачивать (в улицу, на дорогу); загибать, подгибать (внутрь); прогибать, сгибать (в середине)",
+  "translation_en": "to turn (into a street, onto a road); to bend (inwards), to curl in; to bend (in the middle)",
+  "auxiliary": [
+   "haben",
+   "sein"
+  ],
+  "separable_prefix": "ein",
+  "reflexive": {
+   "translation_ru": "прогибаться",
+   "translation_en": "to bend, to sag"
+  },
+  "id": "light-0471"
  }
 ]

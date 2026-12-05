@@ -234,8 +234,8 @@
   {
     "id": "verb-006",
     "infinitive": "machen",
-    "translation_ru": "делать",
-    "translation_en": "to do; to make",
+    "translation_ru": "делать; (разг.) составлять, стоить (о сумме), равняться (о результате вычисления)",
+    "translation_en": "to do; to make; (colloquial) to come to, to make (of a sum or the result of a calculation)",
     "auxiliary": "haben",
     "example_de": "Ich mache nach der Arbeit einen Spaziergang.",
     "example_cloze": "Ich {{c1::mache}} nach der Arbeit einen Spaziergang.",
@@ -9920,8 +9920,8 @@
   {
     "id": "verb-188",
     "infinitive": "stehen",
-    "translation_ru": "стоять; быть написанным",
-    "translation_en": "to stand; to be (written)",
+    "translation_ru": "стоять; быть написанным; идти, быть к лицу (кому-либо)",
+    "translation_en": "to stand; to be (written); to suit (someone), to look good (on someone)",
     "auxiliary": [
       "haben",
       "sein"

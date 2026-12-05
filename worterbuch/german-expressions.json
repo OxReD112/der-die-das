@@ -59802,7 +59802,8 @@
               "vom",
               "beim",
               "mit"
-            ]
+            ],
+            "case": "accusative"
           }
         ],
         "order": "fixed",
@@ -59824,13 +59825,21 @@
               "vom",
               "beim",
               "mit"
-            ]
+            ],
+            "case": "accusative"
           },
           {
             "form": [
               "{werfen}",
               "zu {werfen}",
               "werf"
+            ],
+            "not_clause_has": [
+              "zu",
+              "hinüber",
+              "herüber",
+              "hin",
+              "her"
             ]
           }
         ],
