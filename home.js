@@ -1968,11 +1968,11 @@ document.getElementById("backupFile")?.addEventListener("change", event => {
   }
   window.deutschRenderLangRow = renderLangRow;
   function langNote(l) {
-    const D = window.DeutschTranslation;
     if (!l.pack) return "";
     if (langBusy === l.code) return "wird geladen…";
     if (langError === l.code) return "Nicht geladen · nochmal versuchen";
-    return D.packState(l.code) === "ready" ? "Paket geladen · " + D.packSize(l.code) : D.packSize(l.code);
+    // (05.12.2026, Alena) no pack size on the site: the site reads the pack from the network; its real size is the app's
+    return "";
   }
   function drawLangChoices() {
     const D = window.DeutschTranslation;
