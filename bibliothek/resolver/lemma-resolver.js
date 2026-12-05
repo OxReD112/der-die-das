@@ -7129,7 +7129,11 @@ function apostropheText(text) {
         // only a particle that is also a word of its own (an adverb / adjective card: gleich, zurück, weiter …; nach, vor, mit)
         if (!["nach","vor","mit"].includes(particle) && !(forms.get(particle) || []).some(e => e.type === "Adverb" || e.type === "Adjektiv")) {
           requiredMeaningFirst(c, sentence, tokens); await externalTransitiveFirst(c, sentence, tokens); continue; }
-        const need = await requiredObjectCase(c);
+        // (mit closing its part — a sign or the end after it — is by the form only the particle: no group for the preposition; the object is
+        // left out — Er nimmt mit dem Auto mit, Bring mit! keep mitnehmen / mitbringen; advisor 5.12, п. 1а. nach / vor closing the part may
+        // be a postposition or nach wie vor — they stay)
+        const closesPart = j === tokens.length - 1 || /^\s*[.,;:!?»«“”"()–—…]/u.test(sentence.slice(tokens[j].index + tokens[j][0].length));
+        const need = particle === "mit" && closesPart ? null : await requiredObjectCase(c);
         if (!need) { requiredMeaningFirst(c, sentence, tokens); await externalTransitiveFirst(c, sentence, tokens); continue; }
         if (separatedObjectInPart(c, sentence, tokens, need) === false) drop.add(c); else { requiredMeaningFirst(c, sentence, tokens); await externalTransitiveFirst(c, sentence, tokens); }
       }
@@ -25828,6 +25832,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         ? (({prepositionLink, ...rest}) => rest)(c.formation.verb) : null;
       const c1 = verbPart ? {...c, formation:{...c.formation, verb:verbPart}} : c;
       const cand = {...c1, construction:{id:"directional-split", lemma:c.lemma, spans:[tokenSpan(tokens,v), tokenSpan(tokens,b)]}};
+      // (zusammen with no card of «zusammen + the verb» — the records were asked above — is by the form also the adverb «вместе / в сумме»:
+      // Wir kochen zusammen, Was macht das zusammen? — the window of the tapped word's own reading (the verb, or the adverb zusammen) and the
+      // parts; advisor 5.12, п. 1а)
+      if (P === "zusammen") {
+        // (the word's own selected card, or its candidates of a part of speech the form allows — a lowercase verb form is no noun: macht
+        // not die Macht, kochen not das Kochen; reviewer 5.12)
+        const lower = /^\p{Ll}/u.test(tokens[at][0]);
+        const own = result.selected && !result.selected.construction ? [result.selected]
+          : (result.candidates || []).filter(x => !x.construction && !(lower && canonicalPos(x.pos) === "Nomen"));
+        if (own.length) return {...result, candidates:[...own, cand], preferred:own[0], selected:null, status:"ambiguous", evidence:"directional-split-adverb-window"};
+      }
       return {...r, candidates:[cand], preferred:cand, selected:cand, status:"resolved", evidence:"directional-split"};
     }
     // an external particle verb without an English meaning (forttragen,
