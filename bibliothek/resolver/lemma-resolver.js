@@ -7115,6 +7115,32 @@ function apostropheText(text) {
       // same rule. «(кого-л.) / (что-л.)» are not read.
       if (objectThere()) c.objectInPart = true;
     }
+    // lassen … hängen with the verb in the second place (advisor 1.12, variant (б)): a compound «infinitive + lassen» of the class
+    // lassen-compound-window (data/verb-prepositions.json — hängenlassen «подвести; раскиснуть») is by the form also lassen + the
+    // infinitive «оставить висеть / велеть повесить» — the window, not the compound alone (Er ließ die Wäsche hängen, Lass mich nicht
+    // hängen!). A two-way preposition + an accusative between the verb and the infinitive — a group «куда» — makes the infinitive
+    // transitive «повесить»: no compound, also not the reflexive one (Er ließ das Bild an die Wand hängen, Das Bild lässt sich an die Wand
+    // hängen). Without such a group the reflexive compound stays (Er lässt sich hängen). reflexive: the list of the reflexive candidates.
+    async function lassenCompoundWindow(candidates, context, reflexive = false) {
+      if (!candidates?.length || !context || !Number.isInteger(context.tokenOffset)) return candidates;
+      await warmWordClasses();
+      const compound = c => LASSEN_COMPOUND_WINDOW.test(norm(String(c.lemma || "")).replace(/^sich\s+/u, ""));
+      if (!candidates.some(compound)) return candidates;
+      const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence, "lassenCompoundWindow");
+      await warmPhraseNouns(sentence);
+      const index = start => tokens.findIndex(t => t.index === start);
+      const out = [];
+      for (const c of candidates) {
+        const spans = c.construction?.spans || [];
+        if (!compound(c) || spans.length < 2) { out.push(c); continue; }
+        const [a, b] = [index(Math.min(...spans.map(x => x.start))), index(Math.max(...spans.map(x => x.start)))];
+        let direction = false;
+        for (let k = a + 1; a >= 0 && k < b; k++) if (prepositionPhraseCase(tokens, k, b - 1) === "Akkusativ") { direction = true; break; }
+        if (direction) continue;
+        out.push(reflexive || c.construction.id !== "separable-verb" ? c : {...c, construction:{...c.construction, confidence:"tentative"}});
+      }
+      return out;
+    }
     // Drop separable candidates whose required object is not in their part (Ich komme gleich — no gleichkommen).
     async function dropRequiredObjectMissing(candidates, context) {
       if (!candidates?.length || !context || !Number.isInteger(context.tokenOffset)) return candidates;
@@ -20043,12 +20069,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       let separated = [];
       try { separated = await resolveSeparableCandidates(word,context); } catch (e) { preparationError ||= e; }
       try { separated = await dropRequiredObjectMissing(separated,context); } catch (_) {}
+      try { separated = await lassenCompoundWindow(separated,context); } catch (_) {}
       try { separated = await dropParticleTakenByNearer(separated,context); } catch (_) {}
       // Independent clicked-word lookup overlaps sentence morphology; reuse
       // the same promise in both paths instead of serial network round trips.
       const directLookup=!ownOnlyVerb&&(!exact.length||context||reflexiveForms.has(norm(word)))?lexicalLookup(word,'resolve'):null;
       directLookup?.catch(()=>{});
-      const reflexive = await reflexiveCandidates(word,context);
+      let reflexive = await reflexiveCandidates(word,context);
+      try { reflexive = await lassenCompoundWindow(reflexive,context,true); } catch (_) {}
       // (a bracket of an own card of several words takes the same rule: ernst … und ruhig is no ernst nehmen)
       // (in place: the array carries flags such as shortImperativeConflict)
       for (let k = separated.length-1; k >= 0; k--) if (separated[k].item && severalWords(separated[k].item) && !phraseHere(separated[k].item)) separated.splice(k,1);
@@ -21003,6 +21031,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // direction-adverb — before the preposition or closing the part; without the list — no word of the class
     const wordClass = name => ({test:w => !!wordClassSets?.get(name)?.has(norm(String(w)))});
     const DIRECTION_BEFORE_PREPOSITION = wordClass("direction-adverb");
+    // a compound «infinitive + lassen» that is by the form also lassen + the infinitive (hängenlassen — lassenCompoundWindow)
+    const LASSEN_COMPOUND_WINDOW = wordClass("lassen-compound-window");
     // a number word (zwei … zwölf, -zehn, the tens — zwanzig … neunzig, not einzig / witzig —, -hundert, -tausend): a quantity before a
     // unit (timeGroupAt), the start of a group after a preposition (pairCase)
     const CARDINAL_WORD = /^(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{L}+zehn|\p{L}*(?:(?:zwan|vier|fünf|sech|sieb|acht|neun)zig|dreißig)|\p{L}*hundert|\p{L}*tausend)$/u;
