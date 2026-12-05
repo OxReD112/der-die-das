@@ -4501,6 +4501,511 @@
    "word": "nüster",
    "pos": "noun",
    "text": "burun deliği (at)"
+  },
+  {
+   "word": "teufel",
+   "pos": "noun",
+   "text": "şeytan, iblis"
+  },
+  {
+   "word": "hinausgehen",
+   "pos": "verb",
+   "text": "dışarı çıkmak; (über etwas) (bir şeyi) aşmak; (pencere) (bir yere) bakmak"
+  },
+  {
+   "word": "geist",
+   "pos": "noun",
+   "text": "akıl, zihin, ruh; hayalet"
+  },
+  {
+   "word": "brunnen",
+   "pos": "noun",
+   "text": "kuyu; çeşme, fıskiye; şifalı su"
+  },
+  {
+   "word": "drin",
+   "pos": "adv",
+   "text": "(konuş.) içinde, içeride"
+  },
+  {
+   "word": "kammer",
+   "pos": "noun",
+   "text": "küçük oda, oda; (meclis, ticaret) oda, kamara"
+  },
+  {
+   "word": "aufgehen",
+   "pos": "verb",
+   "text": "açılmak; (güneş, ay) doğmak; (hamur) kabarmak"
+  },
+  {
+   "word": "stall",
+   "pos": "noun",
+   "text": "ahır, ağıl, kümes"
+  },
+  {
+   "word": "herumgehen",
+   "pos": "verb",
+   "text": "dolaşmak, gezinmek; (bir şeyin) etrafında dolaşmak; (zaman) geçmek"
+  },
+  {
+   "word": "fluch",
+   "pos": "noun",
+   "text": "lanet, beddua; küfür, sövgü"
+  },
+  {
+   "word": "meter",
+   "pos": "noun",
+   "text": "metre"
+  },
+  {
+   "word": "ast",
+   "pos": "noun",
+   "text": "dal; budak"
+  },
+  {
+   "word": "vorgehen",
+   "pos": "verb",
+   "text": "olmak, meydana gelmek; davranmak, hareket etmek (gegen: -e karşı önlem almak); önden gitmek, (saat) ileri gitmek"
+  },
+  {
+   "word": "feder",
+   "pos": "noun",
+   "text": "tüy; yay (metal); (esk.) tüy kalem"
+  },
+  {
+   "word": "losgehen",
+   "pos": "verb",
+   "text": "yola çıkmak, gitmek; başlamak; (auf jemanden) (birine) saldırmak, (silah) ateş almak"
+  },
+  {
+   "word": "diener",
+   "pos": "noun",
+   "text": "uşak, hizmetkâr; (esk.) (eğilerek) selam, reverans"
+  },
+  {
+   "word": "futter",
+   "pos": "noun",
+   "text": "yem; astar"
+  },
+  {
+   "word": "läufer",
+   "pos": "noun",
+   "text": "koşucu; (satranç) fil; yolluk (halı)"
+  },
+  {
+   "word": "spitze",
+   "pos": "noun",
+   "text": "uç; tepe, zirve; dantel"
+  },
+  {
+   "word": "erinnern",
+   "pos": "verb",
+   "text": "(an etwas) hatırlatmak; (sich erinnern) hatırlamak; (an etwas) andırmak"
+  },
+  {
+   "word": "spiegelbild",
+   "pos": "noun",
+   "text": "(aynadaki, sudaki) yansıma, akis"
+  },
+  {
+   "word": "kugel",
+   "pos": "noun",
+   "text": "küre, top; mermi, gülle"
+  },
+  {
+   "word": "ausrufen",
+   "pos": "verb",
+   "text": "haykırmak, bağırmak; ilan etmek; (anonsla) çağırmak"
+  },
+  {
+   "word": "ton",
+   "pos": "noun",
+   "text": "ses, ton; kil"
+  },
+  {
+   "word": "aufstoßen",
+   "pos": "verb",
+   "text": "(kapıyı) itip açmak; geğirmek"
+  },
+  {
+   "word": "gruft",
+   "pos": "noun",
+   "text": "mezar odası, yeraltı mezarı"
+  },
+  {
+   "word": "herausgehen",
+   "pos": "verb",
+   "text": "dışarı çıkmak; (leke) çıkmak; (aus sich herausgehen) açılmak, rahatlamak"
+  },
+  {
+   "word": "verwundern",
+   "pos": "verb",
+   "text": "şaşırtmak; (sich verwundern) şaşırmak, hayret etmek"
+  },
+  {
+   "word": "steinern",
+   "pos": "adj",
+   "text": "taş, taştan; taş gibi, katı"
+  },
+  {
+   "word": "hinauswollen",
+   "pos": "verb",
+   "text": "(konuş.) dışarı çıkmak istemek; (auf etwas hinauswollen) (bir şeyi) kastetmek, (bir yere) varmak istemek"
+  },
+  {
+   "word": "spinne",
+   "pos": "noun",
+   "text": "örümcek"
+  },
+  {
+   "word": "eingeben",
+   "pos": "verb",
+   "text": "(veri) girmek, yazmak; (ilaç) vermek; (yaz.) (birine bir düşünceyi) aşılamak, telkin etmek"
+  },
+  {
+   "word": "zusprechen",
+   "pos": "verb",
+   "text": "(birine bir şeyi) vermek, hükmetmek (mahkeme); (Mut, Trost zusprechen) cesaret vermek, teselli etmek; (yemeğe) iştahla girişmek"
+  },
+  {
+   "word": "krug",
+   "pos": "noun",
+   "text": "testi, sürahi; kulplu bira bardağı"
+  },
+  {
+   "word": "schlüpfen",
+   "pos": "verb",
+   "text": "süzülmek, sıvışmak; (yumurtadan) çıkmak; (giysiyi) çabucak giymek"
+  },
+  {
+   "word": "zurückweichen",
+   "pos": "verb",
+   "text": "geri çekilmek; (vor etwas) (bir şeyden) kaçınmak"
+  },
+  {
+   "word": "bündel",
+   "pos": "noun",
+   "text": "bohça, deste, demet"
+  },
+  {
+   "word": "männlein",
+   "pos": "noun",
+   "text": "küçük adam, adamcık; (şaka yollu) erkek"
+  },
+  {
+   "word": "winkel",
+   "pos": "noun",
+   "text": "köşe; açı; gönye"
+  },
+  {
+   "word": "bach",
+   "pos": "noun",
+   "text": "dere, çay"
+  },
+  {
+   "word": "korn",
+   "pos": "noun",
+   "text": "tane, tahıl tanesi; tahıl; (konuş.) tahıl rakısı"
+  },
+  {
+   "word": "hacke",
+   "pos": "noun",
+   "text": "çapa; (yöresel) topuk"
+  },
+  {
+   "word": "wurzel",
+   "pos": "noun",
+   "text": "kök; köken"
+  },
+  {
+   "word": "gut",
+   "pos": "noun",
+   "text": "mal, mülk; çiftlik, malikâne"
+  },
+  {
+   "word": "lauf",
+   "pos": "noun",
+   "text": "koşu; akış, gidişat; namlu"
+  },
+  {
+   "word": "pastete",
+   "pos": "noun",
+   "text": "etli turta; ezme, pate"
+  },
+  {
+   "word": "zusammennehmen",
+   "pos": "verb",
+   "text": "(gücünü, cesaretini) toplamak; (sich zusammennehmen) kendini toparlamak"
+  },
+  {
+   "word": "norwegisch",
+   "pos": "adj",
+   "text": "Norveç'e ait, Norveçli; Norveççe"
+  },
+  {
+   "word": "leid",
+   "pos": "noun",
+   "text": "acı, keder, üzüntü"
+  },
+  {
+   "word": "scholle",
+   "pos": "noun",
+   "text": "kesek (toprak); buz kütlesi; pisi balığı"
+  },
+  {
+   "word": "vertauschen",
+   "pos": "verb",
+   "text": "değiştirmek, değiş tokuş etmek; (yanlışlıkla) karıştırmak"
+  },
+  {
+   "word": "zusammenfallen",
+   "pos": "verb",
+   "text": "çökmek, yıkılmak; (zamanca) çakışmak, denk gelmek"
+  },
+  {
+   "word": "zweig",
+   "pos": "noun",
+   "text": "(ince) dal; (mec.) dal, kol"
+  },
+  {
+   "word": "kamin",
+   "pos": "noun",
+   "text": "şömine; (yöresel) baca"
+  },
+  {
+   "word": "rütteln",
+   "pos": "verb",
+   "text": "sarsmak, sallamak; (an etwas) (bir şeyi) sarsmak, sorgulamak"
+  },
+  {
+   "word": "zutreten",
+   "pos": "verb",
+   "text": "(auf jemanden) (birine doğru) yürümek, yaklaşmak; tekme atmak"
+  },
+  {
+   "word": "kopflos",
+   "pos": "adj",
+   "text": "başsız; (mec.) şaşkın, panik içinde"
+  },
+  {
+   "word": "brett",
+   "pos": "noun",
+   "text": "tahta; (das schwarze Brett) ilan tahtası, pano; (oyun) tahta"
+  },
+  {
+   "word": "klammern",
+   "pos": "verb",
+   "text": "(sich an etwas klammern) sıkıca tutunmak, sarılmak; (zımbayla, mandalla) tutturmak"
+  },
+  {
+   "word": "springer",
+   "pos": "noun",
+   "text": "(satranç) at; atlayıcı (sporcu)"
+  },
+  {
+   "word": "richtigkeit",
+   "pos": "noun",
+   "text": "doğruluk; (seine Richtigkeit haben) yerinde olmak, doğru olmak"
+  },
+  {
+   "word": "hauptmann",
+   "pos": "noun",
+   "text": "yüzbaşı; (tar.) reis, elebaşı"
+  },
+  {
+   "word": "pfote",
+   "pos": "noun",
+   "text": "pati, pençe; (konuş.) el"
+  },
+  {
+   "word": "kirchhof",
+   "pos": "noun",
+   "text": "(esk.) mezarlık (kilise yanındaki), kilise avlusu"
+  },
+  {
+   "word": "nachsinnen",
+   "pos": "verb",
+   "text": "(yaz.) (über etwas) (bir şey üzerine) düşünmek, düşünüp taşınmak"
+  },
+  {
+   "word": "krone",
+   "pos": "noun",
+   "text": "taç; (ağaç) tepe; kron (diş, para)"
+  },
+  {
+   "word": "hirsch",
+   "pos": "noun",
+   "text": "geyik"
+  },
+  {
+   "word": "pate",
+   "pos": "noun",
+   "text": "vaftiz babası; (mec.) hami, babalık eden kimse"
+  },
+  {
+   "word": "picken",
+   "pos": "verb",
+   "text": "gagalamak, gagayla toplamak"
+  },
+  {
+   "word": "spieß",
+   "pos": "noun",
+   "text": "mızrak; şiş; (asker argosu) bölük başçavuşu"
+  },
+  {
+   "word": "zylinder",
+   "pos": "noun",
+   "text": "silindir; silindir şapka"
+  },
+  {
+   "word": "tinte",
+   "pos": "noun",
+   "text": "mürekkep"
+  },
+  {
+   "word": "zusammenfalten",
+   "pos": "verb",
+   "text": "katlamak"
+  },
+  {
+   "word": "pfeife",
+   "pos": "noun",
+   "text": "pipo; düdük"
+  },
+  {
+   "word": "sommersprosse",
+   "pos": "noun",
+   "text": "çil"
+  },
+  {
+   "word": "hirn",
+   "pos": "noun",
+   "text": "beyin; (konuş.) akıl, kafa"
+  },
+  {
+   "word": "nuss",
+   "pos": "noun",
+   "text": "fındık, ceviz (sert kabuklu yemiş); (konuş.) kafa"
+  },
+  {
+   "word": "rabe",
+   "pos": "noun",
+   "text": "kuzgun"
+  },
+  {
+   "word": "abscheu",
+   "pos": "noun",
+   "text": "tiksinti, iğrenme"
+  },
+  {
+   "word": "schnitt",
+   "pos": "noun",
+   "text": "kesik, kesme; kesim, biçim (giysi, saç); kurgu (film)"
+  },
+  {
+   "word": "miserabel",
+   "pos": "adj",
+   "text": "berbat, kötü; sefil; (olumsuz) alçak"
+  },
+  {
+   "word": "grauen",
+   "pos": "verb",
+   "text": "(es graut mir vor) (bir şeyden) korkmak, ödü kopmak; (yaz.) (gün) ağarmak"
+  },
+  {
+   "word": "not",
+   "pos": "noun",
+   "text": "sıkıntı, darlık; yoksulluk, yokluk; zor durum, tehlike"
+  },
+  {
+   "word": "miene",
+   "pos": "noun",
+   "text": "yüz ifadesi, surat"
+  },
+  {
+   "word": "hahn",
+   "pos": "noun",
+   "text": "horoz; musluk"
+  },
+  {
+   "word": "schnurren",
+   "pos": "verb",
+   "text": "(kedi) mırlamak; (makine) vızıldamak"
+  },
+  {
+   "word": "verhexen",
+   "pos": "verb",
+   "text": "büyülemek, (birine) büyü yapmak; (büyüyle) (bir şeye) dönüştürmek"
+  },
+  {
+   "word": "turban",
+   "pos": "noun",
+   "text": "sarık"
+  },
+  {
+   "word": "wachen",
+   "pos": "verb",
+   "text": "(yaz.) uyanık olmak, uyumamak; (hasta başında) nöbet tutmak; (über etwas) gözetmek, kollamak"
+  },
+  {
+   "word": "maul",
+   "pos": "noun",
+   "text": "(hayvan) ağız; (olumsuz) (insan) ağız, çene"
+  },
+  {
+   "word": "zuwerfen",
+   "pos": "verb",
+   "text": "(birine) atmak, fırlatmak; (kapıyı) çarparak kapatmak"
+  },
+  {
+   "word": "ferne",
+   "pos": "noun",
+   "text": "uzak yerler, uzaklar; uzaklık"
+  },
+  {
+   "word": "mühle",
+   "pos": "noun",
+   "text": "değirmen; dokuz taş (oyun)"
+  },
+  {
+   "word": "treiber",
+   "pos": "noun",
+   "text": "(hayvan) güden kimse; (avda) sürek yapan kimse; (bilişim) sürücü"
+  },
+  {
+   "word": "stamm",
+   "pos": "noun",
+   "text": "gövde; kabile, boy; soy, köken"
+  },
+  {
+   "word": "horn",
+   "pos": "noun",
+   "text": "boynuz; boru, korno (çalgı)"
+  },
+  {
+   "word": "gleichen",
+   "pos": "verb",
+   "text": "benzemek, andırmak"
+  },
+  {
+   "word": "rausfinden",
+   "pos": "verb",
+   "text": "(konuş.) öğrenmek, bulup çıkarmak; (konuş.) dışarı çıkış yolunu bulmak"
+  },
+  {
+   "word": "purpurn",
+   "pos": "adj",
+   "text": "erguvani, koyu kırmızımsı mor"
+  },
+  {
+   "word": "unbekannt",
+   "pos": "adj",
+   "text": "bilinmeyen, tanınmayan, meçhul"
+  },
+  {
+   "word": "halsband",
+   "pos": "noun",
+   "text": "tasma; kolye, gerdanlık"
   }
  ]
 }
