@@ -7093,5 +7093,17 @@
    "translation_en": "to bend, to sag"
   },
   "id": "light-0471"
+ },
+ {
+  "word": "bescheiden",
+  "pos": "verb",
+  "translation_ru": "(высок.) даровать, (быть) суждено (кому-либо); (высок.) вызывать (куда-либо); (офиц.) сообщать (кому-либо) решение (по заявлению)",
+  "translation_en": "(elevated) to grant, to be destined (for someone); (elevated) to summon (somewhere); (officialese) to notify (someone) of a decision",
+  "auxiliary": "haben",
+  "reflexive": {
+   "translation_ru": "(высок.) довольствоваться (чем-либо)",
+   "translation_en": "(elevated) to be content (with something)"
+  },
+  "id": "light-0472"
  }
 ]

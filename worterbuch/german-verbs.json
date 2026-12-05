@@ -9956,6 +9956,15 @@
         "pattern": "in / auf / an … + Dativ",
         "note_ru": "где? — место: Wechselpräposition с Dativ",
         "note_en": "where? — location: two-way preposition + Dativ"
+      },
+      {
+        "pattern": "Dativ",
+        "meaning_ru": "идти, быть к лицу (кому-либо)",
+        "meaning_en": "to suit (someone), to look good (on someone)",
+        "note_ru": "кому-либо идёт что-либо (об одежде, цвете): Der neue Mantel steht ihm sehr gut. — Новое пальто ему очень идёт.",
+        "note_en": "something suits someone (clothes, a colour): Der neue Mantel steht ihm sehr gut. — The new coat really suits him.",
+        "source": "Duden stehen 20: «(von Kleidungsstücken) zu jemandem in bestimmter Weise passen; jemanden kleiden»",
+        "source_kind": "duden"
       }
     ],
     "lookup_forms": {
@@ -120266,7 +120275,10 @@
     "infinitive": "zuschlagen",
     "translation_ru": "захлопывать (дверь, книгу); ударить, нанести удар; (разг.) не упустить случая, ухватиться",
     "translation_en": "to slam (shut); to strike, to hit out; (colloquial) to seize the opportunity, to snap up",
-    "auxiliary": "haben",
+    "auxiliary": [
+      "haben",
+      "sein"
+    ],
     "usage_note_ru": "С ist — захлопнуться (о двери). Также ударить; (разг.) налечь на еду; не упустить выгодное предложение. Отделяемый, сильный: schlägt zu, schlug zu, hat zugeschlagen. der Zuschlag — надбавка; (на аукционе) удар молотка.",
     "usage_note_en": "With ist — to slam shut (of a door). Also to strike; (colloquial) to tuck in (to food); to snap up a bargain. Separable, strong: schlägt zu, schlug zu, hat zugeschlagen. der Zuschlag — surcharge; (at an auction) knocking down.",
     "example_de": "Wütend schlug sie die Autotür zu und fuhr ohne ein Wort davon.",
@@ -128494,7 +128506,10 @@
     "infinitive": "zusammenziehen",
     "translation_ru": "стягивать, сдвигать; (с sein) съехаться, начать жить вместе; сосредоточивать (войска)",
     "translation_en": "to pull together, to draw together; (with sein) to move in together; to concentrate (troops)",
-    "auxiliary": "haben",
+    "auxiliary": [
+      "haben",
+      "sein"
+    ],
     "usage_note_ru": "Съехаться — Perfekt с sein: Wir sind letztes Jahr zusammengezogen. Сильный: zog zusammen, hat zusammengezogen.",
     "usage_note_en": "To move in together — the perfect takes sein: Wir sind letztes Jahr zusammengezogen. Strong: zog zusammen, hat zusammengezogen.",
     "example_de": "Er zog die Augenbrauen zusammen.",

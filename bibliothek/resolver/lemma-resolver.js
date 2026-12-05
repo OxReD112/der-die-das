@@ -201,6 +201,9 @@
   const PERSONAL_PRONOUN_WORD = /^(?:ich|du|er|sie|es|wir|ihr|man|mich|dich|ihn|uns|euch|mir|dir|ihm|ihnen|sich)$/u;
   // The personal pronouns that are only a Dativ by their form.
   const DATIVE_ONLY_PRONOUN_WORD = /^(?:mir|dir|ihm|ihnen)$/u;
+  // The pronouns and quantity words that stand for a group alone and are no determiner (DETERMINER_WORD has alle, jeder, keiner, einer,
+  // dieser, welcher, mancher, solcher …): Er verbrannte vieles / mehr / genug.
+  const PRONOUN_GROUP_WORD = /^(?:niemand|jemand|niemanden|jemanden|wer|wen|was|einander|derlei|dergleichen|(?:dutzend|hundert|tausend)\p{Ll}*|zuviel|soviel|wieviel|bisschen|reichlich|ausreichend|massenhaft|\p{Ll}+weise|nichts|etwas|viel|viele|vieles|wenig|wenige|weniges|weniger|mehr|genug|einige|einiges|eins|etlich\p{Ll}*|sämtlich\p{Ll}*)$/u;
   // The prepositions of two cases (place: dative, direction: accusative).
   const TWO_WAY_PREPOSITION = /^(?:in|an|auf|über|unter|vor|hinter|neben|zwischen)$/u;
   // The punctuation that ends a part of the sentence: every set of marks the rules test between two words, one constant per set. The
@@ -2211,6 +2214,11 @@ function apostropheText(text) {
     const complementFacts = list => Array.isArray(list) ? list.map(complementFact).filter(Boolean) : [];
     // the patterns of a card's own complements (the choice of a card reads the card's whole frame: bare cases, zu, several prepositions)
     const cardPatterns = c => complementFacts(c.item.complements || []).map(f => f.pattern);
+    // Does the card govern a dative — a plain «Dativ» element without meaning_ru? An element with meaning_ru marks one meaning of the card
+    // (stehen «Dativ» → «идти, быть к лицу»), not the government of the whole card: the rules choosing a card do not count it (advisor 5.12:
+    // Er hat ihr seine Liebe gestanden — gestehen, not stehen).
+    const governingDative = f => f.trimmed === "Dativ" && !String(f.element.meaning_ru || "").trim();
+    const governsDative = complements => complementFacts(complements || []).some(governingDative);
     // The prepositions a da(r)- / wo(r)- form stands for in these complements — those of every pattern («an / bei + Dativ» → an, bei;
     // «nach + Dativ / in + Akkusativ» → nach, in), not of an element marked no_da_form: a direction «куда», whose «туда» is dahin /
     // dorthin, not danach, darin (ziehen nach / in, auswandern; advisor 29.11).
@@ -7044,7 +7052,7 @@ function apostropheText(text) {
     // requiredMeaningFirst: an own card whose object is required only for some meanings (complements[].required + meaning_ru / meaning_en):
     // with the object in the part the first such meaning comes first (Er kam seiner Pflicht nicht nach — «выполнить»); without it the first
     // meaning that needs none (Samsung zieht nach — nachziehen «последовать»). Each language moves by its own marks.
-    function requiredMeaningFirst(c, sentence, tokens) {
+    function requiredMeaningFirst(c, sentence, tokens, objectInPart = null) {
       // takes: an element «+ Akk / + Dat» of the meaning (with or without required); needs: required: true. With the object in the part a
       // meaning that takes it is raised above the meanings before it that do not take it (hinreichen «протягивать», vorkommen «казаться»,
       // nachkommen «выполнить»); without it the first meaning that does not need it is raised above the meanings that need it.
@@ -7067,6 +7075,10 @@ function apostropheText(text) {
         // (the accusative is found by the same sure direct-object test as for leaving out a sein-only card — directAccusativeInPart: not der
         // (nominative), ein wenig, a number, als, the subject after the verb — lief der rosarot an, lief ein wenig rosa an; the dative keeps the
         // strict count)
+        if (objectInPart) { const present = objectInPart(need); if (present === null) return;
+          if (present === false) { const k = ru.findIndex(m => !needs(m)), m = {field:"item", rows:ofCase.filter(x => x.required === true), mode:"free"};
+            if (k > 0 && ru.slice(0, k).every(needs)) { at = k; mark = m; break; } }
+          continue; }
         const strictCount = separatedObjectInPart(c, sentence, tokens, need, true);
         const strictPresent = need === "Akkusativ" && strictCount !== null ? directAccusativeInPart(c, sentence, tokens) : strictCount;
         if (strictPresent === null) return;
@@ -10955,7 +10967,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // davon, hervor, vorbei, empor, entlang …), durch, a two-way preposition with the accusative (in die Luft, ins Zimmer, über das
     // Land), nach + a name / Hause, zu / zum / zur (not zu Fuß, zum Beispiel …), in Richtung + a noun; with `own`, the prepositions of
     // a card's own complements (um die Ecke, aus der Tür) with their case.
-    const DIRECTION_ADVERB = /^(?:heim|hinaus|hinein|heraus|herein|hinauf|herauf|hinunter|herunter|hinab|herab|fort|weg|zurück|dahin|davon|hervor|vorbei|empor|entlang|hindurch|abwärts|aufwärts|heimwärts|davon)$/u;
+    const DIRECTION_ADVERB = /^(?:heim|hinaus|hinein|heraus|herein|hinauf|herauf|hinunter|herunter|hinab|herab|fort|weg|zurück|dahin|davon|hervor|vorbei|empor|entlang|hindurch|abwärts|aufwärts|heimwärts|davon|wohin|hierhin|irgendwohin|nirgendwohin|überallhin)$/u;
     const DIRECTION_ZU_IDIOM = /^(?:fuß|fuss|beispiel|zeit|glück|teil|schluss|schluß|recht|unrecht|hilfe|anfang|ende|beginn|trotz)$/u;
     // (davon is a direction only last in its part — lief davon; first or inside it is the pronominal adverb: Davon wollen wir weg)
     function directionAdverbAt(tokens, i, from, to) {
@@ -11272,8 +11284,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // The counted groups Nom / Akk of tokens[start..end] around the tapped verb at (see above), or null when the count is silent: an
     // infinitive with lassen / sehen / hören … (the group in the Akkusativ may be its subject — Er sah das Eis brechen), sich, groups
     // joined or of two clauses, the tapped word inside a group, a group that may be a Dativ or a Genitiv too. (oblique "out": a group
-    // that is only Dativ / Genitiv by its form — dem armen Mädchen — is out of the count, as a preposition's group; "silent" — as above)
-    function countedGroups(sentence, tokens, start, end, at, oblique = "silent") {
+    // that is only Dativ / Genitiv by its form — dem armen Mädchen — is out of the count, as a preposition's group; "silent" — as above;
+    // mixedCases: a counted group that may also be a Dativ / Genitiv — der Schlüssel, also the genitive plural — is not silent)
+    function countedGroups(sentence, tokens, start, end, at, oblique = "silent", mixedCases = false) {
       for (let j = start; j <= end; j++) if (j !== at && (verbAnalyses.get(norm(tokens[j][0])) || []).some(a => INFINITIVE_SUBJECT_VERBS.has(norm(a.base || "")))) return null;
       const groups = [];
       for (let j = start; j <= end; j++) {
@@ -11310,7 +11323,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Leiter der Behörde may be the sein card's «jemandem unterläuft etwas»)
       // (a name — Nom / Akk / Dat by its form — counts: the count of «out» only takes a pair off)
       const nominativeAccusative = g => g.name || g.cases.has("nominative") && [...g.cases].every(c => c === "nominative" || c === "accusative");
-      return counted.every(nominativeAccusative) ? counted : null;
+      return mixedCases || counted.every(nominativeAccusative) ? counted : null;
     }
     // (the last step) the object of two groups drops the cards marked «no_accusative: true» (this meaning has neither an object nor a
     // path in the Akkusativ; the cards chat sets it) when a card of the same verb stays; nothing else — the choice among the others is
@@ -11911,11 +11924,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return pick(cards.filter(c => !needsAccusative(c))); };
       // (no card with a plain Dativ — the one card with «Dativ + Akkusativ» takes the dative: hätten
       // es ihm abgenommen, wollte ihm das Tier abnehmen, Darf ich Ihnen die Jacken abnehmen — abnehmen «снимать, отнимать», not «худеть»)
-      const dativeAccusativeCard = () => { if (cards.some(c => patterns(c).some(p => /^Dativ$/u.test(p.trim())))) return null;
+      const dativeAccusativeCard = () => { if (cards.some(c => governsDative(c.item.complements))) return null;
         const da = cards.filter(c => patterns(c).some(p => /^Dativ\s*\+\s*Akkusativ$/u.test(p.trim())));
         return da.length === 1 && cards.some(c => !patterns(c).some(p => /Dativ/u.test(p))) ? da[0] : null; };
       if (dative) { const c = dativeAccusativeCard(); if (c) return {candidate:c,evidence:'dative-object'}; }
-      if (dative && !accusative) { const c = pick(cards.filter(c => patterns(c).some(p => /^Dativ$/u.test(p.trim())))) || withoutNeededAccusative(); if (c) return {candidate:c,evidence:'dative-object'}; }
+      if (dative && !accusative) { const c = pick(cards.filter(c => governsDative(c.item.complements))) || withoutNeededAccusative(); if (c) return {candidate:c,evidence:'dative-object'}; }
       // (unterlaufen «вкрасться» Dativ / «обходить» Akkusativ: a dative noun phrase outside a prepositional phrase —
       // dem / einem / meinem … + noun, jedem / niemandem / jemandem, der + a feminine noun right after the finite verb — picks
       // the only card with a plain Dativ, nothing else: Bei der Übersetzung unterlief der Agentur ein Fehler, Ein Fehler kann
@@ -11948,7 +11961,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const dativeNP = unambiguous || !looseDieDas && free.some(x => x.i <= end && (DATIVE_SINGULAR_DETERMINERS.includes(x.w) && nounNext(x.i+1) && notPostposed(x.i+1) ||
           /^(?:jedem|niemandem|jemandem)$/u.test(x.w) && !postpositionAt(tokens,x.i+1,"dative") ||
           !nonFinite && x.w === "der" && x.i === index + 1 && feminineNext(x.i+1) && notPostposed(x.i+1)));
-        const c = dativeNP ? pick(cards.filter(c => patterns(c).some(p => /^Dativ$/u.test(p.trim())))) || withoutNeededAccusative() : null;
+        const c = dativeNP ? pick(cards.filter(c => governsDative(c.item.complements))) || withoutNeededAccusative() : null;
         if (c) return {candidate:c,evidence:'dative-object'};
       }
       // an object that both cards take (ausrichten: richtet ihre Werbung … auf junge Kunden aus) leaves the preposition to decide.
@@ -13265,7 +13278,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const modalInClause = clauseIndices.some(i => i !== index && matches(i).some(e => e.type === "Verb" && modalLemmas.includes(e.word) && finiteForm(e,i)));
       const dativeLemmas = ["helfen","danken","gefallen","gehören","vertrauen","antworten"];
       // Does the card take a dative (by the list or its complement)?
-      const hasDativeComplement = e => dativeLemmas.includes(e.word) || (e.complements || []).some(c => c.pattern === "Dativ");
+      const hasDativeComplement = e => dativeLemmas.includes(e.word) || governsDative(e.complements);
       const personalSubjects = new Set(["ich","du","er","sie","es","wir","ihr"]);
       // Is there a personal subject pronoun before the verb at verbIndex in the clause (not governed by a dative preposition)?
       const hasSubjectBefore = verbIndex => clauseIndices.some(i => i !== index && i < verbIndex && personalSubjects.has(norm(tokens[i][0])) && !(i > start && dativePrepositions.has(norm(tokens[i-1][0])))) ||
@@ -18318,8 +18331,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const dativeAt = f.clauseIndices.some(i => ["mir","dir","ihm","ihnen",...(ihrVerb ? [] : ["ihr"])].includes(norm(f.tokens[i][0])) &&
           !possessiveIhr(i) && !(i > f.start && prepositions.has(norm(f.tokens[i-1][0]))));
         if (PP_WORDS.some(w2 => ["mir","dir","ihm","ihr","uns","euch","ihnen"].includes(w2)) &&
-            f.verbs.some(c => (c.item?.complements || []).some(x => /^Dativ$/u.test(String(x.pattern || ""))))) {
-          const dativeCards = groupVerbs.filter(c => (c.item?.complements || []).some(x => /^Dativ$/u.test(String(x.pattern || ""))));
+            f.verbs.some(c => governsDative(c.item?.complements))) {
+          const dativeCards = groupVerbs.filter(c => governsDative(c.item?.complements));
           // a determiner + noun outside a prepositional phrase is the subject of a personal passive — the dative
           // card's passive has none (Ihm wurde gestern die Tochter getraut — not «доверять»).
           const nounSubject = f.clauseIndices.some(i => i+1 < f.index && ARTICLE_WORD.test(norm(f.tokens[i][0])) && /^\p{Lu}/u.test(f.tokens[i+1][0]) &&
@@ -18413,7 +18426,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (!f.participles.length) return undefined;
         const object = participleObject(f);
         if (object.accusative || !object.dative) return undefined;
-        const recipients = f.participles.filter(c => (c.item.complements || []).some(comp => comp.pattern === "Dativ"));
+        const recipients = f.participles.filter(c => governsDative(c.item.complements));
         return recipients.length ? f.choose(recipients,"participle-with-dative-complement") : undefined;
       },
       // An auxiliary does not settle hören vs gehören: both can use gehört.
@@ -18806,7 +18819,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return fact => {
         if (fact.gov) return false;
         const t = fact.trimmed;
-        return /\bGenitiv\b/u.test(t) && genitive || /^Dativ$/u.test(t) && dative || /\bAkkusativ\b/u.test(t) && accusative;
+        return /\bGenitiv\b/u.test(t) && genitive || governingDative(fact) && dative || /\bAkkusativ\b/u.test(t) && accusative;
       };
     }
     function participleObject(f) {
@@ -27471,7 +27484,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Release the sentence's shared context (and the partial sources when none is left).
       const release=()=>{if(--active.references===0)activeContexts.delete(sentence);if(!activeContexts.size)clearPartialSources();};
       // The pipeline of one tap: the resolution and every step after the card choice, in order (see above).
-      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>englishByParts(result));
+      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>englishByParts(result));
       // the first variant of a hyphen stub whose whole word is known; else «part of a word» for a function word, else.
       const known=r=>r&&r.status!=='unresolved'&&r.selected;
       // (E-Mail- und Telefonkontakt → E-Mail-Kontakt) a whole word with a hyphen that no dictionary lists is
@@ -28071,11 +28084,112 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return {complements:c.complements || [], reflexive:c.reflexive, translation_ru:rec?.translation_ru || c.translation?.ru || "",
         translation_en:rec?.translation_en || c.translation?.en || ""};
     }
+    // (advisor 5.12, item 2 stecken) requiredObjectSenseFirst: an own simple verb (not separated, not reflexive, not a modal — mögen has its
+    // own step) whose accusative is required only for some meanings (complements[].required + meaning_ru, requiredMeaningFirst): with no
+    // object in the part by form, the first meaning that needs none comes first — Wo steckst du?, Der Schlüssel steckt im Schloss → stecken
+    // «находиться, торчать»; Das Holz verbrennt → «сгорать». The order of the meanings only, not the card. Silent (as before) unless:
+    // - the form's object would stand in its part: a finite form, a bare infinitive or a Partizip II with haben (a modal, the future, the
+    //   perfect); not with lassen, not a zu-infinitive, not a participle with werden / sein (the object is the subject there), not an
+    //   attribute (bei lebendigem Leib verbrannten Personen);
+    // - no direction (directionSignIn: ins Schloss, hinein, wohin — the placing meaning);
+    // - no dative in the part when the card has «Dativ + Akkusativ» for the meaning that needs the object (Er zeigte ihm);
+    // - no clause, speech or a colon as the object (zeigt, dass …; Er zeigte: »Dort!«; »Hier!«, zeigte er; werd's) and no inserted clause
+    //   right after the part (the part goes on after it); speech itself is a part of its own (»Wo steckst du?«, fragte er);
+    // - the count of groups (countedGroups, a Dativ / Genitiv group out, a group that may also be a Dativ / Genitiv counted) finds one group
+    //   that may be the Nominativ; one that may be an Akkusativ too only in a place of the subject (see below);
+    // - nothing else in the part may be a group: a personal pronoun not only a Dativ, a capital word outside a preposition's group
+    //   (praktizierte er Medizin; the first word too unless the group or an adverbial stands first — Mut zeigte er), a determiner or a
+    //   pronoun alone (der den Boden streifte, eine gebrochen hatte, wer, nichts, vieles, mehr), a number alone (Er verbrannte zwei).
+    const ACTIVE_GROUP_CONSTRUCTIONS = new Set(["perfect-group","modal-group","werden-future"]);
+    async function requiredObjectSenseFirst(word, context, result) {
+      const c = result?.selected;
+      // (a separable verb too — its joined form: Er hat aufgegeben, Er kann nicht abschalten (advisor 5.12, item 2г); the separated form has
+      // the step of the separable frame — the construction is not an active group)
+      if (!c || c.source !== "main" || !c.item || canonicalPos(c.pos) !== "Verb" || Number.isInteger(c.senseFirst) || c.construction && !ACTIVE_GROUP_CONSTRUCTIONS.has(c.construction.id) || !context || !Number.isInteger(context.tokenOffset)) return result;
+      if (MODAL_VERBS.includes(norm(cardLemmaBase(c) || "")) || !(c.item.complements || []).some(x => x?.required === true && String(x.pattern || "").trim() === "Akkusativ")) return result;
+      const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'requiredObjectSenseFirst'), index = clickedTokenIndex(tokens,context.tokenOffset,word);
+      if (index < 0) return result;
+      const rows = verbRowsAt(tokens,index);
+      const {start, end} = partSpanAt(sentence,tokens,index,FINITE_ALONE_PART);
+      // (a Partizip II with a finite haben of the part — the perfect, active: Wo hast du gesteckt?; not with werden / sein)
+      const finiteOf = base => indexRange(start, end).some(i => i !== index && verbRowsAt(tokens,i).some(r => r.kind === "finite" && norm(r.base || "") === base));
+      const perfect = rows.some(r => r.kind === "participle") && finiteOf("haben") && !finiteOf("werden") && !finiteOf("sein");
+      if (!perfect && (!rows.some(r => r.kind === "finite" || r.kind === "infinitive" && !r.zu) || rows.some(r => r.kind === "participle")) || index > 0 && norm(tokens[index-1][0]) === "zu") return result;
+      if (/^\p{Lu}/u.test(tokens[index+1]?.[0] ?? "") && index > start && (DETERMINER_WORD.test(norm(tokens[index-1][0])) || prepositions.has(norm(tokens[index-1][0])) || /^\p{Ll}.*(?:e|en|em|er|es)$/u.test(tokens[index-1][0]))) return result;
+      // (speech or a colon right after the part — Er zeigte: »Dort!»; a quote mark after a part that opens with one closes that part's own
+      // speech: »Wo steckst du?«, fragte er), the verb right after speech, lower-case (speechTagAt: »Hier!«, zeigte er), es cut to 's
+      // (werd's), a clause after the verb (zeigt, dass …))
+      const partText = sentence.slice(tokens[start].index, tokens[end].index + tokens[end][0].length);
+      const after = end + 1 < tokens.length ? tokenGap(sentence,tokens,end,end+1) : sentence.slice(tokens[end].index + tokens[end][0].length);
+      const speechAfter = /:/u.test(after) || /[»«„“"‚‘›‹]/u.test(after) && !opensQuotedSpeech(sentence, tokens[start].index);
+      if (speechAfter || speechTagAt(sentence, tokens[start].index) && start > 0 || /['’]s(?![\p{L}\p{M}])/u.test(partText) ||
+        /,\s*(?:dass|daß|ob|wie|was|wer|wo|warum|weshalb|wann|wohin|woher)(?!\p{L})/u.test(sentence.slice(tokens[index].index))) return result;
+      await loadNounClasses();
+      await warmExternalNounReadings(tokens, start, end);
+      if (indexRange(start, end).some(i => verbRowsAt(tokens,i).some(r => norm(r.base || "") === "lassen"))) return result;
+      // (an inserted clause right after the part — the part goes on after it: Das Wappen zeigt in Silber auf grünem Boden, der …, ein rotes Haus)
+      if (end + 1 < tokens.length && /,/u.test(tokenGap(sentence,tokens,end,end+1)) && insertedClauseOpenerAt(sentence, tokens, end+1)) return result;
+      if (directionSignIn(tokens,start,end,{skip:new Set([index])})) return result;
+      // the words of a preposition's group: the preposition up to its first capital word or pronoun
+      const inPrep = new Set();
+      // (zu / so before a word of quantity is no preposition: Er verbrannte zu viel)
+      for (let j = start; j <= end; j++) if (prepositions.has(norm(tokens[j][0])) && !PRONOUN_GROUP_WORD.test(norm(tokens[j+1]?.[0] ?? ""))) for (let k = j; k <= end; k++) { inPrep.add(k);
+        if (k > j && (/^\p{Lu}/u.test(tokens[k][0]) || PERSONAL_PRONOUN_WORD.test(norm(tokens[k][0])))) break; }
+      let first = start; while (first < index && CLAUSE_COORDINATOR_WORD.test(norm(tokens[first][0]))) first++;
+      // (a meaning with a required Akkusativ whose card has the pattern «Dativ + Akkusativ» for it — zeigen «показывать» — keeps its object
+      // left out beside a dative in the part: Er zeigte ihm — as before; kleben has none: Die Zunge klebte ihm am Gaumen → «липнуть»)
+      const requiredMeanings = new Set((c.item.complements || []).filter(x => x?.required === true && String(x.pattern || "").trim() === "Akkusativ").map(x => String(x.meaning_ru || "").trim()));
+      const dativeAccusative = (c.item.complements || []).some(x => String(x?.pattern || "").trim() === "Dativ + Akkusativ" && (!x.meaning_ru || requiredMeanings.has(String(x.meaning_ru).trim()) || requiredMeanings.has("")));
+      const objectInPart = need => {
+        if (need !== "Akkusativ") return null;
+        if (dativeAccusative && indexRange(start, end).some(k => !inPrep.has(k) && (DATIVE_ONLY_PRONOUN_WORD.test(norm(tokens[k][0])) || DATIVE_SINGULAR_DETERMINERS.includes(norm(tokens[k][0]))))) return null;
+        const g = countedGroups(sentence, tokens, start, end, index, "out", true);
+        if (!g || g.length !== 1 || !g[0].cases.has("nominative")) return null;
+        // (a determiner inside the group is a second group the count read as one: der den Boden streifte)
+        if (indexRange(g[0].first + 1, g[0].last).some(k => DETERMINER_WORD.test(norm(tokens[k][0])))) return null;
+        // (a group that may be an Akkusativ is the subject only in a place of the subject: first, right before the finite verb — Der Brief
+        // steckt im Umschlag; right after the finite verb with an adverbial first (subjectAfterFiniteVerb) — In dem Schloß steckte ein
+        // Schlüssel; first after the opener of a verb-last part — worin Daumesdick steckte. Else the subject may stand outside the part: und
+        // ein Bein gebrochen hatte, …, aus Selbsterhaltungstrieb hohe Einsatzbereitschaft zeigten, und zeigte ihm die Narbe)
+        const finiteAt = indexRange(start, end).find(i => verbRowsAt(tokens,i).some(r => r.kind === "finite"));
+        const afterAdverbial = finiteAt !== undefined && subjectAfterFiniteVerb(sentence, tokens, finiteAt, g[0].first), subordinate = opensSubordinatePartAt(sentence, tokens, first);
+        const placed = finiteAt !== undefined && (g[0].first === first && finiteAt === g[0].last + 1 || afterAdverbial || subordinate && g[0].first === first + 1 && finiteAt === end);
+        if (g[0].cases.has("accusative") && !placed) return null;
+        // (the part's first word, capital, is no group of its own only when the counted group stands first, the first place is an adverbial
+        // or the part's opener — Heute / Wo steckt er …; else a bare noun there is the object the count does not see: Mut zeigte er, Holz
+        // verbrannte er)
+        // (an adverbial first by its form: a preposition or a word with adverb cards only — not a bare noun of time, which may be the object:
+        // Zeit verbrannte er)
+        const w0 = norm(tokens[first][0]), adverbFirst = prepositions.has(w0) || (forms.get(w0) || []).length > 0 && (forms.get(w0) || []).every(e => e.type === "Adverb");
+        const firstFree = g[0].first === first || afterAdverbial && adverbFirst || subordinate;
+        // (reviewer 5.12: a lower-case word beside the group is free only by our cards — adverb, particle or conjunction cards only, or an
+        // adjective's own base form (fest, sicher); a noun card does not count for a lower-case word (mal, weg); a da(r)- / wo(r)- form of a
+        // preposition is free (dahinter). Any other word — wen, irgendwas, dasselbe, deren, andere, an unknown one — may be the object: as
+        // on main. The part's first word too, capital or not (Wem zeigte er?). Not the verbs of the part (an imperative-only reading is no verb
+        // here: paar), the coordinators, the dative-only pronouns)
+        const freeWord = w => { const cards = (forms.get(w) || []).filter(e => e.type !== "Nomen");
+          return pronominalPreposition(w) !== null || cards.length > 0 && cards.every(e => ["Adverb","adverb","particle","Konjunktion"].includes(e.type) || e.type === "Adjektiv" && norm(e.word || "") === w); };
+        const other = indexRange(start, end).some(k => (k < g[0].first || k > g[0].last) && k !== index && !inPrep.has(k) && (() => { const w = norm(tokens[k][0]);
+          if ((/^\p{Ll}/u.test(tokens[k][0]) || k === first) && !freeWord(w) && !verbRowsAt(tokens,k).some(r => r.kind !== "imperative") && !CLAUSE_COORDINATOR_WORD.test(w) && !DATIVE_ONLY_PRONOUN_WORD.test(w)) return true;
+          return PERSONAL_PRONOUN_WORD.test(w) && !DATIVE_ONLY_PRONOUN_WORD.test(w) && !/^\p{Lu}/u.test(tokens[k+1]?.[0] ?? "") ||
+            (k !== first || !firstFree) && /^\p{Lu}/u.test(tokens[k][0]) || DETERMINER_WORD.test(w) || PRONOUN_GROUP_WORD.test(w) ||
+            CARDINAL_WORD.test(w) && !/^\p{Lu}/u.test(tokens[k+1]?.[0] ?? ""); })());
+        return other ? null : false;
+      };
+      const next = {...c};
+      requiredMeaningFirst(next, sentence, tokens, objectInPart);
+      if (!Number.isInteger(next.senseFirst)) return result;
+      return {...result, selected:{...next, senseEvidence:"no-accusative-object"}};
+    }
     // A meaning of the chosen card that takes a dative object first, when the part shows the dative (ihm, dem Vater …).
     async function dativeSenseFirst(word, context, result) {
       const c = result?.selected, item = ourPairSource(c);
       // (a light record's dative marks too)
-      if (!c || !item || canonicalPos(c.pos) !== "Verb" || Number.isInteger(c.senseFirst) || c.construction?.id !== "reflexive-verb") return result;
+      // (a simple verb without sich too — by its record, no separable_prefix (advisor 5.12: the separable verbs vorkommen, nachkommen … wait for
+      // the cards chat) — stehen «идти, быть к лицу»: Das Kleid steht dir gut —, when its part has no preposition's group, no pronominal
+      // adverb, no direction: Er stand mir im Weg, Mir steht das Wasser bis zum Hals — as before)
+      const plain = (!c?.construction || ACTIVE_GROUP_CONSTRUCTIONS.has(c.construction.id)) && !item?.separable_prefix;
+      if (!c || !item || canonicalPos(c.pos) !== "Verb" || Number.isInteger(c.senseFirst) || c.construction?.id !== "reflexive-verb" && !plain) return result;
       const marks = (item.complements || []).filter(x => x && String(x.pattern || "").trim() === "Dativ" && x.meaning_ru);
       if (!marks.length) return result;
       const ru = String(item.translation_ru || "").split(";").map(x => x.trim()).filter(Boolean);
@@ -28087,9 +28201,42 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const enMarkedEarly = markedSenses(item.translation_en, marks, "all", "en");
       if (!indices.length || indices.every((i, n) => i === n) && !(enMarkedEarly?.first > 0 || enMarkedEarly?.several)) return result;
       const sentence = String(context?.sentence || ""), tokens = sharedTokens(sentence,'dativeSenseFirst');
-      const pronoun = c.construction.pronoun, p = tokens.findIndex(t => t.index === pronoun?.start);
-      if (p < 0) return result;
-      let end = p + 1; while (end < tokens.length && !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(tokenGap(sentence,tokens,end-1,end)) && !CLAUSE_COORDINATOR_WORD.test(norm(tokens[end][0]))) end++;
+      let p, end;
+      if (c.construction?.id === "reflexive-verb") {
+        const pronoun = c.construction.pronoun; p = tokens.findIndex(t => t.index === pronoun?.start);
+        if (p < 0) return result;
+        end = p + 1; while (end < tokens.length && !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(tokenGap(sentence,tokens,end-1,end)) && !CLAUSE_COORDINATOR_WORD.test(norm(tokens[end][0]))) end++;
+      } else {
+        const index = clickedTokenIndex(tokens, context?.tokenOffset, word);
+        if (index < 0) return result;
+        const span = {...partSpanAt(sentence,tokens,index,FINITE_ALONE_PART)};
+        // (the part up to a coordinator — daß sie stehen blieben und ihm zuhörten: ihm is zuhörten's; not an infinitive with bleiben / lassen
+        // — stehen bleiben, stehen lassen)
+        for (let k = index + 1; k <= span.end; k++) if (CLAUSE_COORDINATOR_WORD.test(norm(tokens[k][0]))) { span.end = k - 1; break; }
+        for (let k = index - 1; k >= span.start; k--) if (CLAUSE_COORDINATOR_WORD.test(norm(tokens[k][0]))) { span.start = k + 1; break; }
+        if (indexRange(span.start, span.end).some(k => k !== index && verbRowsAt(tokens,k).some(r => ["bleiben","lassen"].includes(norm(r.base || ""))))) return result;
+        if (indexRange(span.start, span.end).some(k => prepositions.has(norm(tokens[k][0])) || pronominalPreposition(tokens[k][0])) ||
+          directionSignIn(tokens, span.start, span.end, {skip:new Set([index])})) return result;
+        // (a word of the part that makes a separable verb with this one in our dictionaries or the external one — frei, nah: Es steht dir
+        // frei, Der Mann steht mir nah — is that verb's particle: as before)
+        const particles = new Set((separableBases.get(norm(cardLemmaBase(c) || "")) || []).map(row => norm(row.prefix)));
+        if (indexRange(span.start, span.end).some(k => k !== index && particles.has(norm(tokens[k][0])))) return result;
+        // (a zu-infinitive or a dass / ob clause right after the part is its subject — Es steht dir frei, zu gehen: es is its correlate)
+        const rest = sentence.slice(tokens[span.end].index + tokens[span.end][0].length);
+        if (/^\s*,\s*(?:(?:\p{L}+\s+){0,4}zu\s+\p{L}|dass(?!\p{L})|daß(?!\p{L})|ob(?!\p{L}))/u.test(rest)) return result;
+        // (besides the subject and the dative no other group in the part — Er stand mir Modell, Sie stand dem Kind Pate, Er stand mir Rede und
+        // Antwort: the count of groups (countedGroups, a Dativ / Genitiv group out) at most one, and no capital word outside it and outside
+        // the dative group but the part's first — a bare noun the count does not see; Blau steht ihm, Die Jacke steht deiner Schwester gut)
+        const groups = countedGroups(sentence, tokens, span.start, span.end, index, "out", true);
+        if (!groups || groups.length > 1) return result;
+        const inDative = new Set();
+        for (let k = span.start; k <= span.end; k++) if (DATIVE_SINGULAR_DETERMINERS.includes(norm(tokens[k][0])) || FEM_DAT_DET.test(norm(tokens[k][0])))
+          for (let n = k; n <= span.end; n++) { inDative.add(n); if (n > k && /^\p{Lu}/u.test(tokens[n][0])) break; }
+        let first = span.start; while (first < index && CLAUSE_COORDINATOR_WORD.test(norm(tokens[first][0]))) first++;
+        if (indexRange(span.start, span.end).some(k => k !== first && k !== index && /^\p{Lu}/u.test(tokens[k][0]) && !inDative.has(k) &&
+          !DATIVE_ONLY_PRONOUN_WORD.test(norm(tokens[k][0])) && !groups.some(g => k >= g.first && k <= g.last))) return result;
+        p = span.start - 1; end = span.end + 1;
+      }
       const DAT_PRONOUN = DATIVE_ONLY_PRONOUN_WORD;
       // Does a preposition (or a contraction) stand up to three words before token k?
       const afterPreposition = k => tokens.slice(Math.max(p + 1, k - 3), k).some(t => prepositions.has(norm(t[0])));
@@ -28097,7 +28244,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       for (let k = p + 1; k < end && !sure; k++) {
         const t = norm(tokens[k][0]);
         if (afterPreposition(k)) continue;
-        if (DAT_PRONOUN.test(tokens[k][0])) { sure = true; break; }
+        if (DAT_PRONOUN.test(t)) { sure = true; break; }
         const genitive = k > 0 && /^\p{Lu}/u.test(tokens[k-1][0]) && k-1 !== p;
         if (genitive) continue;
         if (DATIVE_SINGULAR_DETERMINERS.includes(t) || FEM_DAT_DET.test(t)) {
