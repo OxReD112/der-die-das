@@ -40,11 +40,11 @@
   "_src_reader": "cea13078"
  },
  "verb-006": {
-  "translation_tr": "yapmak",
+  "translation_tr": "yapmak; (konuş.) tutmak, etmek (tutar için), etmek (hesap sonucu için)",
   "example_tr": "İşten sonra yürüyüş yapıyorum.",
   "usage_note_tr": "Dönüşlü kullanımlar: es sich bequem machen — rahatça yerleşmek; (konuş.) sich (Dativ) nichts aus etwas machen — bir şeye kayıtsız kalmak.",
-  "_src": "f323eea4",
-  "_src_reader": "e9f8b45b"
+  "_src": "588ec1ca",
+  "_src_reader": "3aa4c4c9"
  },
  "verb-007": {
   "translation_tr": "öğrenmek, ders çalışmak",
@@ -2158,7 +2158,7 @@
   "_src_reader": "b7adbd09"
  },
  "verb-188": {
-  "translation_tr": "durmak; yazılı olmak",
+  "translation_tr": "durmak; yazılı olmak; (birine) yakışmak, gitmek",
   "usage_note_tr": "Konjunktiv II biçimi ayrıca: stünde. Güney Almanya'da, Avusturya'da ve İsviçre'de Perfekt sein ile: ist gestanden.",
   "example_tr": "Vazo rafta duruyor.",
   "complements": [
@@ -2166,8 +2166,8 @@
     "note_tr": "nerede? — yer: Dativ'le Wechselpräposition"
    }
   ],
-  "_src": "11b67302",
-  "_src_reader": "f07e0891"
+  "_src": "780cc5b1",
+  "_src_reader": "75fdb890"
  },
  "verb-189": {
   "translation_tr": "(dik) koymak, yerleştirmek",

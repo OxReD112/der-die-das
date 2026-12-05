@@ -3749,5 +3749,13 @@
   "translation_pl": "(med.) puszka mózgowa",
   "_src": "dae535e8",
   "_src_reader": "dae535e8"
+ },
+ "light-0471": {
+  "translation_pl": "skręcać (w ulicę, w drogę); zaginać, podginać (do środka); uginać, zginać (pośrodku)",
+  "reflexive": {
+   "translation_pl": "uginać się"
+  },
+  "_src": "2b640b04",
+  "_src_reader": "2b640b04"
  }
 }

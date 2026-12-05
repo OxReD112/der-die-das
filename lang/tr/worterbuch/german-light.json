@@ -3909,5 +3909,13 @@
   "translation_tr": "(tıp) kafatası",
   "_src": "dae535e8",
   "_src_reader": "dae535e8"
+ },
+ "light-0471": {
+  "translation_tr": "(bir sokağa, yola) sapmak, dönmek; (içe doğru) bükmek, kıvırmak; (ortasından) bükmek, eğmek",
+  "reflexive": {
+   "translation_tr": "eğilmek, bel vermek"
+  },
+  "_src": "2b640b04",
+  "_src_reader": "2b640b04"
  }
 }

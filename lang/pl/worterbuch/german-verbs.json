@@ -40,11 +40,11 @@
   "_src_reader": "cea13078"
  },
  "verb-006": {
-  "translation_pl": "robić",
+  "translation_pl": "robić; (pot.) wynosić, kosztować (o sumie), równać się (o wyniku obliczenia)",
   "example_pl": "Po pracy idę na spacer.",
   "usage_note_pl": "Zwroty z sich: es sich bequem machen — usadowić się wygodnie; (pot.) sich (Dativ) nichts aus etwas machen — być obojętnym na coś.",
-  "_src": "f323eea4",
-  "_src_reader": "e9f8b45b"
+  "_src": "588ec1ca",
+  "_src_reader": "3aa4c4c9"
  },
  "verb-007": {
   "translation_pl": "uczyć się",
@@ -2158,7 +2158,7 @@
   "_src_reader": "b7adbd09"
  },
  "verb-188": {
-  "translation_pl": "stać; być napisanym",
+  "translation_pl": "stać; być napisanym; pasować, być do twarzy (komuś)",
   "usage_note_pl": "Konjunktiv II także: stünde. W południowych Niemczech, w Austrii i Szwajcarii Perfekt z sein: ist gestanden.",
   "example_pl": "Wazon stoi na półce.",
   "complements": [
@@ -2166,8 +2166,8 @@
     "note_pl": "gdzie? — miejsce: Wechselpräposition z Dativem"
    }
   ],
-  "_src": "11b67302",
-  "_src_reader": "f07e0891"
+  "_src": "780cc5b1",
+  "_src_reader": "75fdb890"
  },
  "verb-189": {
   "translation_pl": "stawiać",
