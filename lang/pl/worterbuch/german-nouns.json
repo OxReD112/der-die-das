@@ -36235,5 +36235,20 @@
   "usage_note_pl": "W zwrotach do kogoś — zarówno do mężczyzny, jak i do kobiety: Schatz, kommst du? Zdrobnienie: das Schätzchen.",
   "_src": "77b92483",
   "_src_reader": "01bdab50"
+ },
+ "noun-5388": {
+  "translation_pl": "(podn.) obczyzna, obce strony",
+  "example_pl": "Po wielu latach na obczyźnie wrócił do swojej wsi.",
+  "usage_note_pl": "Prawie zawsze z przyimkiem: in der Fremde (gdzie?), in die Fremde (dokąd?), aus der Fremde (skąd?). Nie mylić z der / die Fremde — obcy, nieznajomy (odmienia się jak przymiotnik: ein Fremder, eine Fremde).",
+  "_src": "4ecdad5a",
+  "_src_reader": "d6d22c9a"
+ },
+ "noun-5389": {
+  "translation_pl": "grubość; tusza, otyłość; (rzad.) gęstość (o cieczy)",
+  "example_pl": "Deska ma trzy centymetry grubości.",
+  "plural_note_pl": "Lm Dicken rzadko używana (Rohre in drei Dicken — rury o trzech różnych grubościach).",
+  "usage_note_pl": "Często z von i miarą: eine Dicke von 2 mm. Nie mylić z der / die Dicke — grubas, grubaska (odmienia się jak przymiotnik: ein Dicker, eine Dicke).",
+  "_src": "f975a93d",
+  "_src_reader": "4dcd9ebb"
  }
 }

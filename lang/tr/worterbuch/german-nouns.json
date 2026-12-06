@@ -36236,5 +36236,20 @@
   "usage_note_tr": "Hitap olarak — hem erkeğe hem kadına: Schatz, kommst du? Küçültme: das Schätzchen.",
   "_src": "77b92483",
   "_src_reader": "01bdab50"
+ },
+ "noun-5388": {
+  "translation_tr": "(edebî) gurbet, yaban eller",
+  "example_tr": "Uzun yıllar gurbette kaldıktan sonra köyüne döndü.",
+  "usage_note_tr": "Neredeyse her zaman edatla: in der Fremde (nerede?), in die Fremde (nereye?), aus der Fremde (nereden?). der / die Fremde ile karıştırılmamalı — yabancı, tanımadık kişi (sıfat gibi çekimlenir: ein Fremder, eine Fremde).",
+  "_src": "4ecdad5a",
+  "_src_reader": "d6d22c9a"
+ },
+ "noun-5389": {
+  "translation_tr": "kalınlık; dolgunluk, şişmanlık; (nadiren) koyuluk (sıvı için)",
+  "example_tr": "Tahtanın kalınlığı üç santimetre.",
+  "plural_note_tr": "Çoğulu (Dicken) nadiren kullanılır (Rohre in drei Dicken — üç farklı kalınlıkta borular).",
+  "usage_note_tr": "Sıklıkla von ve bir ölçüyle: eine Dicke von 2 mm. der / die Dicke ile karıştırılmamalı — şişman adam, şişman kadın (sıfat gibi çekimlenir: ein Dicker, eine Dicke).",
+  "_src": "f975a93d",
+  "_src_reader": "4dcd9ebb"
  }
 }
