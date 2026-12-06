@@ -83,8 +83,8 @@
   {
     "id": "verb-003",
     "infinitive": "werden",
-    "translation_ru": "становиться",
-    "translation_en": "to become",
+    "translation_ru": "становиться; (разг.) наладиться, получиться (как надо)",
+    "translation_en": "to become; (colloquial) to turn out well, to work out",
     "auxiliary": "sein",
     "example_de": "Sie wird Ärztin.",
     "example_cloze": "Sie {{c1::wird}} Ärztin.",
@@ -130,7 +130,9 @@
         "ihr": "werdet",
         "Sie": "werden Sie"
       }
-    }
+    },
+    "usage_note_ru": "«(разг.) наладиться, получиться (как надо)»: Keine Sorge, das wird schon wieder. — Не волнуйся, всё наладится.",
+    "usage_note_en": "«(colloquial) to turn out well, to work out»: Keine Sorge, das wird schon wieder. — Don't worry, it'll be fine."
   },
   {
     "id": "verb-004",

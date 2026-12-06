@@ -24438,6 +24438,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // es gibt keinen Weg zurück, es gibt nichts weiter — none), with its source: our dictionary or the outer one. Only where some part
       // ends in a particle of the separable index.)
       await loadSeparableParticles();
+      // (the class time of noun-classes.json — no_group_between)
+      await loadNounClasses();
       // (п. 9а: a word with no verb row of ours read by its parts — a separable particle and a form of our verb after it: hinein + warf,
       // hinein + geworfen, hinein + zu + werfen; the rows of the particle verb (base particle + lemma), for freeJoined)
       const joinedRows = new Map();
@@ -25211,14 +25213,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // `no_group_between: true` (reviewer 6.12; 486 / 487 … auf eine / die falsche Karte setzen) — between the parts of the pattern no object
             // of its own: no capital word and no personal or reflexive pronoun (PERSONAL_PRONOUN_WORD) outside a prepositional group; adverbs,
             // particles and a prepositional group may stand there (Er setzte damals bei der Wahl auf die falsche Karte; not: Er setzte die Tasse /
-            // sich auf die falsche Karte — setzen «поставить, посадить»).
+            // sich auf die falsche Karte — setzen «поставить, посадить»). A noun of the class time (noun-classes.json) is a group of time, no object
+            // (advisor 6.12, 493: Hier ist heute Abend nichts los; Er setzte am Ende des Abends alles auf eine Karte).
             if (m.no_group_between) for (let k = flat[0] + 1; k < flat.at(-1); k++) {
               if (flat.includes(k)) continue;
               if (prepositions.has(basePreposition(tokens[k][0])) && /^\p{Ll}/u.test(tokens[k][0])) {
                 while (k + 1 < flat.at(-1) && !flat.includes(k+1) && !(/^\p{Lu}/u.test(tokens[k][0]) && !/^\p{Lu}/u.test(tokens[k+1][0]))) k++;
                 continue;
               }
-              if (/^\p{Lu}/u.test(tokens[k][0]) && !opening[k] || PERSONAL_PRONOUN_WORD.test(keys[k])) return;
+              if (/^\p{Lu}/u.test(tokens[k][0]) && !opening[k] && !nounClassSets?.time?.has(keys[k]) || PERSONAL_PRONOUN_WORD.test(keys[k])) return;
             }
             if (m.no_finite_between) for (let k = flat[0] + 1; k < flat.at(-1); k++) {
               if (!flat.includes(k) && (clause[k] === clause[flat[0]] || m.list_commas) && personalHere(k)) return;
@@ -25274,6 +25277,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               const place = new Set([].concat(m.clause_rest_place || []).map(norm));
               const licence = new Set([].concat(m.clause_rest_place_after || []).map(norm));
               const beforeNumber = new Set([].concat(m.clause_rest_before_number || []).map(norm));
+              // `clause_rest_group_after`: after such a preposition its group — a personal pronoun, or up to three lower-case words and a
+              // capitalised noun (advisor 6.12, 493 mit jmdm. ist etwas los: Was ist los mit dir / mit deinem Bruder?); nothing else.
+              const groupAfter = new Set([].concat(m.clause_rest_group_after || []).map(norm));
               // Is the key at k a number (digits or an allowed number word)?
               const numberWord = k => k < tokens.length && (/^\d+$/u.test(keys[k]) || allowed.has(keys[k]) && /^(?:ein|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|halb|viertel)$/u.test(keys[k]));
               let licensed = flat.some(k => licence.has(keys[k]));
@@ -25294,6 +25300,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
                 if (beforeNumber.has(keys[k])) {
                   if (!(/^\s*\d/u.test(sentence.slice(tokens[k].index + tokens[k][0].length)) || k+1 < tokens.length && clause[k+1] === clause[k] && numberWord(k+1))) return true;
                   rest++; continue;
+                }
+                if (groupAfter.has(keys[k])) {
+                  let h = k + 1;
+                  if (h < tokens.length && clause[h] === clause[k] && PERSONAL_PRONOUN_WORD.test(keys[h])) { k = h; rest++; continue; }
+                  while (h < tokens.length && clause[h] === clause[k] && h - k <= 3 && !upper(tokens[h][0])) h++;
+                  if (!(h < tokens.length && clause[h] === clause[k] && upper(tokens[h][0]))) return true;
+                  while (h + 1 < tokens.length && clause[h+1] === clause[k] && upper(tokens[h+1][0])) h++;
+                  k = h; rest++; continue;
                 }
                 if (licence.has(keys[k])) licensed = true;
                 if (licensed && place.has(keys[k])) {
@@ -25389,8 +25403,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               m.choice_after_noun && prevAt >= 0 && clause[prevAt] === clause[flat[0]] && upper(tokens[prevAt][0]) && !opening[prevAt];
             // `choice_next` (advisor 6.12, «Astronaut» A19; 490 hier und da drüben) — a window when one of these words follows the match in its part
             const nextChoice = m.choice_next && nextAt < tokens.length && clause[nextAt] === clause[flat.at(-1)] && keyIn(nextAt, [].concat(m.choice_next));
+            // `choice_unless_dative: [words]` (advisor 6.12, 492: bare Das macht nichts — also «it does nothing», by form not told) — a window unless a dative stands between the last two parts: one of these words
+            // right before the last part (a dative pronoun, a particle: Das macht mir / doch nichts) or a group showing the Dativ by the shared
+            // objectOfCaseInPart (Das macht dem Kind / den Kindern nichts); Das macht das Kind nichts — a window.
+            const datives = m.choice_unless_dative && (() => { const last = flat.at(-1), before = flat.at(-2);
+              const between = []; for (let k = before + 1; k < last; k++) if (!flat.includes(k)) between.push(k);
+              return between.includes(last - 1) && keyIn(last - 1, [].concat(m.choice_unless_dative)) ||
+                between.length > 0 && objectOfCaseInPart(sentence, tokens, before, "Dativ", between); })();
             const positionChoice = m.choice_unless_opening_or_after && !opensPart(flat[0]) && !pieceEarlier(m.choice_unless_opening_or_after) ||
-              m.choice_before_mark && /^\s*[,;:.!?–—]/u.test(after) || nounChoice || nextChoice;
+              m.choice_before_mark && /^\s*[,;:.!?–—]/u.test(after) || nounChoice || nextChoice ||
+              !!m.choice_unless_dative && !datives;
             const choice = !!(m.choice_particle_at_end && particleAtEnd(m.choice_particle_at_end)) || (positionChoice || subjectWindow ? "own-or-expression" : false);
             const width = flat.at(-1) - flat[0], parts = chosen.filter(Boolean).length;
             // More recognised parts first (je … desto over a lone je + comparative), then — (dabei sein
@@ -26082,6 +26104,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const card = verb?.selected;
       // (the same verb, not one with a particle of its own: Es gibt nichts weiter — weitergeben is not geben)
       if (!card || norm(card.lemma || "").replace(/^sich\s+/u, "") !== head.verb) return result;
+      // `not_imperative: true` on a pattern of the record (advisor 6.12, 492 Macht nichts!) — the verb opening the part with no subject is the
+      // 3rd person singular with das left out, not an imperative: no verb line from an imperative reading (the line stays «Ausdruck»)
+      if (card.formFeatures?.tense === "Imperativ" && [].concat(byId.get(String(result.selected.dictionaryId))?.match || []).some(m => m?.not_imperative)) return result;
       // (ward): the tapped word is another word of the verb's chain — its auxiliary, modal or
       // lassen, also when it is a part of the expression (habe in Ich habe Angst gehabt, ward … das Urteil gesprochen): its own
       // verb card, naming the expression («Verb · Perfekt mit Angst haben», «Verb · Präteritum · Passiv mit das Urteil sprechen»).

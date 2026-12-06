@@ -52469,6 +52469,13 @@
             ]
           },
           {
+            "form": [
+              "damit",
+              "mit"
+            ],
+            "optional": true
+          },
+          {
             "form": "auf"
           },
           {
@@ -52495,7 +52502,7 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 2
+        "anchor": 3
       },
       {
         "parts": [
@@ -52516,6 +52523,13 @@
             ]
           },
           {
+            "form": [
+              "damit",
+              "mit"
+            ],
+            "optional": true
+          },
+          {
             "form": "auf"
           },
           {
@@ -52533,7 +52547,7 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 3,
+        "anchor": 4,
         "clause_rest": []
       }
     ],
@@ -52541,11 +52555,15 @@
       "positive": [
         "Niemand wusste, was es mit dem alten Turm auf sich hatte.",
         "Was hat es damit auf sich?",
-        "Ich frage mich, was es damit auf sich hat."
+        "Ich frage mich, was es damit auf sich hat.",
+        "Ich will endlich wissen, was es damit auf sich hat.",
+        "Was es mit diesem Brief auf sich hat, weiß niemand."
       ],
       "negative": [
         "Er hat es auf sich genommen.",
-        "Sie hat es auf sich bezogen."
+        "Sie hat es auf sich bezogen.",
+        "Damit hat er nichts zu tun.",
+        "Damit es klappt, hat er alles auf sich genommen."
       ]
     }
   },
@@ -70295,6 +70313,412 @@
       "negative": [
         "Ihr könnt mich mal anrufen.",
         "Kannst du mich mal?"
+      ]
+    }
+  },
+  {
+    "id": "expression-492",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "macht nichts!",
+    "translation_ru": "(разг.) ничего страшного!, не беда!, ничего!",
+    "translation_en": "(colloquial) never mind!, no problem!, that's all right!",
+    "example_de": "„Entschuldigung, ich bin zu spät.“ – „Macht nichts!“",
+    "example_ru": "«Извините, я опоздал». — «Ничего страшного!»",
+    "example_en": "“Sorry, I'm late.” – “Never mind!”",
+    "notes_ru": [
+      "Ответ на извинение или на мелкую неприятность. Бывает и полнее: Das macht nichts. Es macht nichts, wenn du später kommst.",
+      "Не путать: Das macht mir nichts aus. — Мне это не мешает, мне всё равно (глагол ausmachen); sich nichts aus etwas machen — не придавать значения, не любить."
+    ],
+    "notes_en": [
+      "A reply to an apology or a small mishap. Also fuller: Das macht nichts. Es macht nichts, wenn du später kommst.",
+      "Do not confuse: Das macht mir nichts aus. — I don't mind (the verb ausmachen); sich nichts aus etwas machen — not to care about something."
+    ],
+    "related_ids": [
+      "verb-006",
+      "pronoun-024",
+      "verb-114",
+      "expression-233"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/machen",
+    "source": "Duden, machen, Wendungen: «macht nichts! (umgangssprachlich: schon gut, nicht weiter schlimm!)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "das",
+              "es",
+              "dies",
+              "Das",
+              "Es",
+              "Dies",
+              "'s"
+            ]
+          },
+          {
+            "form": [
+              "macht",
+              "machte"
+            ],
+            "right_after_previous": true
+          },
+          {
+            "form": "nichts"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "clause_rest": [],
+        "choice_unless_dative": [
+          "mir",
+          "dir",
+          "ihm",
+          "ihr",
+          "uns",
+          "euch",
+          "ihnen",
+          "Ihnen",
+          "doch",
+          "ja",
+          "gar",
+          "überhaupt",
+          "wirklich"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Macht",
+              "Machte",
+              "macht",
+              "machte"
+            ],
+            "clause_start": true
+          },
+          {
+            "form": [
+              "das",
+              "es",
+              "dies"
+            ],
+            "not_next_capital": true,
+            "right_after_previous": true
+          },
+          {
+            "form": "nichts"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "clause_rest": [],
+        "choice_unless_dative": [
+          "mir",
+          "dir",
+          "ihm",
+          "ihr",
+          "uns",
+          "euch",
+          "ihnen",
+          "Ihnen",
+          "doch",
+          "ja",
+          "gar",
+          "überhaupt",
+          "wirklich"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Macht",
+              "macht"
+            ],
+            "clause_start": true
+          },
+          {
+            "form": "nichts",
+            "right_after_previous": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "clause_rest": [],
+        "not_imperative": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Macht",
+              "macht"
+            ],
+            "clause_start": true
+          },
+          {
+            "form": [
+              "doch",
+              "ja",
+              "gar",
+              "überhaupt",
+              "wirklich"
+            ],
+            "right_after_previous": true
+          },
+          {
+            "form": "nichts",
+            "after": [
+              "doch",
+              "ja",
+              "gar",
+              "überhaupt",
+              "wirklich"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "clause_rest": [],
+        "not_imperative": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Das macht mir nichts.",
+        "Macht nichts!",
+        "„Entschuldigung, ich bin zu spät.“ – „Macht nichts!“",
+        "Das macht doch nichts!",
+        "Macht doch nichts!"
+      ],
+      "negative": [
+        "Er macht nichts.",
+        "Das macht nichts aus.",
+        "Das macht nichts kaputt.",
+        "Macht er nichts?"
+      ]
+    }
+  },
+  {
+    "id": "expression-493",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "etwas ist los",
+    "translation_ru": "(разг.) (что-то) происходит, случилось",
+    "translation_en": "(colloquial) something is going on, something has happened",
+    "example_de": "Warum schreien alle? Was ist los?",
+    "example_ru": "Почему все кричат? Что случилось?",
+    "example_en": "Why is everybody shouting? What's going on?",
+    "notes_ru": [
+      "Was ist los? — Что случилось?, В чём дело? Mit ihm ist etwas los. — С ним что-то не так. Hier ist nichts los. — Здесь ничего не происходит, скучно. Am Wochenende ist im Park viel los. — По выходным в парке людно, оживлённо.",
+      "Не путать: jemanden, etwas los sein — избавиться от кого-, чего-либо; лишиться (Endlich bin ich die Erkältung los. — Наконец я избавился от простуды)."
+    ],
+    "notes_en": [
+      "Was ist los? — What's the matter?, What's going on? Mit ihm ist etwas los. — Something is wrong with him. Hier ist nichts los. — Nothing is going on here, it's boring. Am Wochenende ist im Park viel los. — At weekends the park is busy.",
+      "Do not confuse: jemanden, etwas los sein — to be rid of someone, something; to have lost (Endlich bin ich die Erkältung los. — At last I'm rid of the cold)."
+    ],
+    "related_ids": [
+      "expression-217",
+      "adverb-163"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/los_losgeloest_abgetrennt",
+    "source": "Duden, los (Adjektiv) 2 (umgangssprachlich): «etwas [Ungewöhnliches] geschieht; eine besondere Lage ist eingetreten»; was ist [denn hier] los?; in unserer Stadt ist nichts los",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "was",
+              "Was",
+              "etwas",
+              "Etwas",
+              "nichts",
+              "Nichts",
+              "nix",
+              "Nix",
+              "viel",
+              "Viel",
+              "wenig",
+              "Wenig",
+              "einiges",
+              "Einiges",
+              "allerhand",
+              "Allerhand",
+              "irgendwas",
+              "Irgendwas",
+              "irgendetwas",
+              "Irgendetwas"
+            ],
+            "not_next_capital": true
+          },
+          {
+            "form": [
+              "ist",
+              "war",
+              "sei",
+              "wäre",
+              "wär",
+              "Ist",
+              "War",
+              "Wäre"
+            ]
+          },
+          {
+            "form": "los"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "no_group_between": true,
+        "clause_rest": [
+          "gewesen",
+          "denn",
+          "eigentlich",
+          "bloß",
+          "nur",
+          "schon",
+          "wieder",
+          "jetzt",
+          "da",
+          "hier",
+          "dort",
+          "heute"
+        ],
+        "clause_rest_group_after": [
+          "mit"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "ist",
+              "war",
+              "sei",
+              "wäre",
+              "wär",
+              "Ist",
+              "War",
+              "Wäre"
+            ]
+          },
+          {
+            "form": [
+              "was",
+              "Was",
+              "etwas",
+              "Etwas",
+              "nichts",
+              "Nichts",
+              "nix",
+              "Nix",
+              "viel",
+              "Viel",
+              "wenig",
+              "Wenig",
+              "einiges",
+              "Einiges",
+              "allerhand",
+              "Allerhand",
+              "irgendwas",
+              "Irgendwas",
+              "irgendetwas",
+              "Irgendetwas"
+            ],
+            "not_next_capital": true
+          },
+          {
+            "form": "los"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "no_group_between": true,
+        "clause_rest": [
+          "gewesen",
+          "denn",
+          "eigentlich",
+          "bloß",
+          "nur",
+          "schon",
+          "wieder",
+          "jetzt",
+          "da",
+          "hier",
+          "dort",
+          "heute"
+        ],
+        "clause_rest_group_after": [
+          "mit"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "was",
+              "Was",
+              "etwas",
+              "Etwas",
+              "nichts",
+              "Nichts",
+              "nix",
+              "Nix",
+              "viel",
+              "Viel",
+              "wenig",
+              "Wenig",
+              "einiges",
+              "Einiges",
+              "allerhand",
+              "Allerhand",
+              "irgendwas",
+              "Irgendwas",
+              "irgendetwas",
+              "Irgendetwas"
+            ],
+            "not_next_capital": true
+          },
+          {
+            "form": "los"
+          },
+          {
+            "form": [
+              "ist",
+              "war",
+              "sei",
+              "wäre"
+            ],
+            "right_after_previous": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "no_group_between": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Was ist los?",
+        "Was ist mit dir los?",
+        "Hier ist nichts los.",
+        "Ist hier etwas los?",
+        "Warum schreien alle? Was ist los?"
+      ],
+      "negative": [
+        "Der Hund ist los.",
+        "Ist der Hund los?",
+        "Er ist viel Geld los."
       ]
     }
   }
