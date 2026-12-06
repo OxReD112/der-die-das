@@ -4995,8 +4995,8 @@
   {
     "id": "verb-094",
     "infinitive": "passieren",
-    "translation_ru": "происходить; случаться",
-    "translation_en": "to happen",
+    "translation_ru": "происходить; случаться; проходить, проезжать (мимо чего-либо, через что-либо)",
+    "translation_en": "to happen; to pass (through, by)",
     "auxiliary": "sein",
     "example_de": "Was ist gestern passiert?",
     "example_cloze": "Was ist gestern {{c1::passiert}}?",
@@ -5030,7 +5030,18 @@
         "sie": "passierten"
       }
     },
-    "imperative": "none"
+    "imperative": "none",
+    "complements": [
+      {
+        "pattern": "Akkusativ",
+        "meaning_ru": "проходить, проезжать (мимо чего-либо, через что-либо)",
+        "meaning_en": "to pass (through, by)",
+        "note_ru": "что-либо: Auf dem Weg haben wir mehrere Dörfer passiert. — По дороге мы проехали несколько деревень.",
+        "note_en": "something: Auf dem Weg haben wir mehrere Dörfer passiert. — On the way we passed several villages.",
+        "source": "Duden passieren 1a–1c «… auf die andere Seite gehen, fahren», «durch etwas hindurch-, … an jemandem, etwas vorbeigehen, -fahren» (hat)",
+        "source_kind": "duden"
+      }
+    ]
   },
   {
     "id": "verb-095",
@@ -6008,8 +6019,8 @@
   {
     "id": "verb-113",
     "infinitive": "ausgehen",
-    "translation_ru": "ходить куда-нибудь (развлекаться); гаснуть (о свете); исходить (от кого-либо, чего-либо), исходить (из чего-либо), предполагать",
-    "translation_en": "to go out; to go off (of a light); to come from, to emanate from, to start from, to proceed from, to assume",
+    "translation_ru": "ходить куда-нибудь (развлекаться); гаснуть (о свете); исходить (от кого-либо, чего-либо), исходить (из чего-либо), предполагать; кончаться, иссякать (у кого-либо: das Geld ging uns aus); заканчиваться, кончаться (хорошо, плохо, чем-либо)",
+    "translation_en": "to go out; to go off (of a light); to come from, to emanate from, to start from, to proceed from, to assume; to run out; to end, to turn out (well, badly)",
     "auxiliary": "sein",
     "example_de": "Am Freitagabend gehen wir oft aus.",
     "example_cloze": "Am Freitagabend {{c1::gehen}} wir oft {{c1::aus}}.",
@@ -6056,8 +6067,19 @@
         "note_ru": "исходить от кого-либо, чего-либо: Von diesem Platz gehen fünf Straßen aus. / исходить из чего-либо, предполагать: Wir gehen von falschen Zahlen aus.",
         "note_en": "to come from, to start from: Von diesem Platz gehen fünf Straßen aus. / to proceed from, to assume: Wir gehen von falschen Zahlen aus.",
         "prep_required": true
+      },
+      {
+        "pattern": "Dativ",
+        "meaning_ru": "кончаться, иссякать (у кого-либо: das Geld ging uns aus)",
+        "meaning_en": "to run out",
+        "note_ru": "у кого-либо кончается что-либо: Bald wird uns das Benzin ausgehen. — Скоро у нас кончится бензин.",
+        "note_en": "someone runs out of something: Bald wird uns das Benzin ausgehen. — We will soon run out of petrol.",
+        "source": "Duden ausgehen 8 «sich erschöpfen, zu Ende gehen, schwinden» (ist); das Geld ging uns aus",
+        "source_kind": "duden"
       }
-    ]
+    ],
+    "usage_note_ru": "«заканчиваться, кончаться (хорошо, плохо, чем-либо)»: Wie ist das Spiel ausgegangen? — Чем закончилась игра? Die Geschichte ist gut ausgegangen. — История закончилась хорошо.",
+    "usage_note_en": "«to end, to turn out (well, badly)»: Wie ist das Spiel ausgegangen? — How did the game end? Die Geschichte ist gut ausgegangen. — The story turned out well."
   },
   {
     "id": "verb-114",

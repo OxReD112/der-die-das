@@ -7171,6 +7171,9 @@ function apostropheText(text) {
       for (const need of ["Dativ","Akkusativ"]) {
         const ofCase = marks.filter(x => need === "Dativ" ? isDat(x) : !isDat(x));
         if (!ofCase.length) continue;
+        // (free dative rows of a separable verb without an accusative row are dativeSenseFirst's — a sure dative, not any group: Er geht
+        // heute Abend aus, Einige Initiativen gingen von ihm aus keep their meanings; advisor 6.12, batch 316)
+        if (need === "Dativ" && c.item?.separable_prefix && ofCase.every(x => x.required !== true) && !marks.some(x => !isDat(x))) continue;
         // Does meaning m take / need the case (a row of that case tied to it; needs: required: true)?
         const takes = m => ofCase.some(x => of(x, m)), needs = m => ofCase.some(x => x.required === true && of(x, m));
         if (!ru.some(takes) && !ru.some(needs)) continue;
@@ -28793,9 +28796,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a simple verb without sich too — by its record, no separable_prefix (advisor 5.12: the separable verbs vorkommen, nachkommen … wait for
       // the cards chat) — stehen «идти, быть к лицу»: Das Kleid steht dir gut —, when its part has no preposition's group, no pronominal
       // adverb, no direction: Er stand mir im Weg, Mir steht das Wasser bis zum Hals — as before)
-      const plain = (!c?.construction || ACTIVE_GROUP_CONSTRUCTIONS.has(c.construction.id)) && !item?.separable_prefix;
+      // (advisor 6.12, batch 316: a separable verb whose dative rows are all free — no required: ausgehen «кончаться» — by the same test, split
+      // or not: Dem Fahrer ging der Treibstoff aus, Bald wird uns das Benzin ausgehen, Mir sind die Ideen ausgegangen; required rows —
+      // vorkommen, nachkommen — keep their own step, requiredMeaningFirst)
+      const marks = (item?.complements || []).filter(x => x && String(x.pattern || "").trim() === "Dativ" && x.meaning_ru);
+      // (a card with an accusative row too — zusagen «обещать» — keeps the count of requiredMeaningFirst: Der Mann sagte alles zu)
+      const freeSeparable = !!item?.separable_prefix && marks.length > 0 && marks.every(x => x.required !== true) && !(item.complements || []).some(x => /Akkusativ/u.test(String(x?.pattern || "")));
+      const plain = (!c?.construction || ACTIVE_GROUP_CONSTRUCTIONS.has(c.construction.id) || freeSeparable && c.construction.id === "separable-verb") && (!item?.separable_prefix || freeSeparable);
       if (!c || !item || canonicalPos(c.pos) !== "Verb" || Number.isInteger(c.senseFirst) || c.construction?.id !== "reflexive-verb" && !plain) return result;
-      const marks = (item.complements || []).filter(x => x && String(x.pattern || "").trim() === "Dativ" && x.meaning_ru);
       if (!marks.length) return result;
       const ru = String(item.translation_ru || "").split(";").map(x => x.trim()).filter(Boolean);
       // (every dative meaning comes first, in the card's order — «сдаться (полиции); принять (вызов), ответить (на вопросы)»;
@@ -28820,12 +28828,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         for (let k = index + 1; k <= span.end; k++) if (CLAUSE_COORDINATOR_WORD.test(norm(tokens[k][0]))) { span.end = k - 1; break; }
         for (let k = index - 1; k >= span.start; k--) if (CLAUSE_COORDINATOR_WORD.test(norm(tokens[k][0]))) { span.start = k + 1; break; }
         if (indexRange(span.start, span.end).some(k => k !== index && verbRowsAt(tokens,k).some(r => ["bleiben","lassen"].includes(norm(r.base || ""))))) return result;
-        if (indexRange(span.start, span.end).some(k => prepositions.has(norm(tokens[k][0])) || pronominalPreposition(tokens[k][0])) ||
-          directionSignIn(tokens, span.start, span.end, {skip:new Set([index])})) return result;
+        // (the card's own particle — ausgehen … aus — is no direction and no preposition)
+        const ownAt = new Set([index, ...(c.construction?.spans || []).map(x => tokens.findIndex(t => t.index === x?.start)).filter(k => k >= 0)]);
+        if (indexRange(span.start, span.end).some(k => !ownAt.has(k) && (prepositions.has(norm(tokens[k][0])) || pronominalPreposition(tokens[k][0]))) ||
+          directionSignIn(tokens, span.start, span.end, {skip:ownAt})) return result;
         // (a word of the part that makes a separable verb with this one in our dictionaries or the external one — frei, nah: Es steht dir
         // frei, Der Mann steht mir nah — is that verb's particle: as before)
+        // (the card's own particle — ausgehen … aus — is no other verb's)
         const particles = new Set((separableBases.get(norm(cardLemmaBase(c) || "")) || []).map(row => norm(row.prefix)));
-        if (indexRange(span.start, span.end).some(k => k !== index && particles.has(norm(tokens[k][0])))) return result;
+        if (indexRange(span.start, span.end).some(k => !ownAt.has(k) && particles.has(norm(tokens[k][0])))) return result;
         // (a zu-infinitive or a dass / ob clause right after the part is its subject — Es steht dir frei, zu gehen: es is its correlate)
         const rest = sentence.slice(tokens[span.end].index + tokens[span.end][0].length);
         if (/^\s*,\s*(?:(?:\p{L}+\s+){0,4}zu\s+\p{L}|dass(?!\p{L})|daß(?!\p{L})|ob(?!\p{L}))/u.test(rest)) return result;
@@ -28842,7 +28853,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           !DATIVE_ONLY_PRONOUN_WORD.test(norm(tokens[k][0])) && !groups.some(g => k >= g.first && k <= g.last))) return result;
         p = span.start - 1; end = span.end + 1;
       }
-      const DAT_PRONOUN = DATIVE_ONLY_PRONOUN_WORD;
+      // (uns / euch — dative or accusative by the form — are the dative of a card without an accusative row, when the part has no wir / ihr
+      // of a reflexive reading: Bald wird uns das Benzin ausgehen; advisor 6.12, batch 316)
+      const noAccusative = !(item.complements || []).some(x => /Akkusativ/u.test(String(x?.pattern || "")));
+      const partWords = new Set(tokens.slice(Math.max(p + 1, 0), end).map(t => norm(t[0])));
+      const DAT_PRONOUN = {test:w => DATIVE_ONLY_PRONOUN_WORD.test(w) || noAccusative && (w === "uns" && !partWords.has("wir") || w === "euch" && !partWords.has("ihr"))};
       // Does a preposition (or a contraction) stand up to three words before token k?
       const afterPreposition = k => tokens.slice(Math.max(p + 1, k - 3), k).some(t => prepositions.has(norm(t[0])));
       let sure = false;
