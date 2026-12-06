@@ -3762,8 +3762,8 @@
   {
     "id": "verb-074",
     "infinitive": "gewinnen",
-    "translation_ru": "выигрывать; побеждать",
-    "translation_en": "to win",
+    "translation_ru": "выигрывать; побеждать; добывать, получать (сырьё, продукт)",
+    "translation_en": "to win; to extract, to obtain",
     "auxiliary": "haben",
     "example_de": "Unsere Mannschaft gewinnt das Spiel.",
     "example_cloze": "Unsere Mannschaft {{c1::gewinnt}} das Spiel.",
@@ -3807,7 +3807,9 @@
         "note_ru": "выигрывать у кого-либо, побеждать кого-либо: Unsere Mannschaft hat gegen den Meister gewonnen.",
         "note_en": "to win against someone, to beat someone: Unsere Mannschaft hat gegen den Meister gewonnen."
       }
-    ]
+    ],
+    "usage_note_ru": "«добывать, получать (сырьё, продукт)»: Aus Zuckerrüben gewinnt man Zucker. — Из сахарной свёклы получают сахар.",
+    "usage_note_en": "«to extract, to obtain»: Aus Zuckerrüben gewinnt man Zucker. — Sugar is obtained from sugar beet."
   },
   {
     "id": "verb-075",
@@ -6060,11 +6062,11 @@
   {
     "id": "verb-114",
     "infinitive": "ausmachen",
-    "translation_ru": "выключать; договариваться (о встрече)",
-    "translation_en": "to switch off; to arrange (a meeting)",
+    "translation_ru": "выключать; договариваться (о встрече); составлять (сумму, долю), равняться",
+    "translation_en": "to switch off; to arrange (a meeting); to amount to, to make up",
     "auxiliary": "haben",
-    "usage_note_ru": "В значении «выключать» разговорное; нейтрально — ausschalten.",
-    "usage_note_en": "Colloquial in the sense “switch off”; the neutral word is ausschalten.",
+    "usage_note_ru": "В значении «выключать» разговорное; нейтрально — ausschalten. «составлять (сумму, долю), равняться»: Wasser macht etwa 60 Prozent des Körpers aus. — Вода составляет около 60 процентов тела.",
+    "usage_note_en": "Colloquial in the sense “switch off”; the neutral word is ausschalten. «to amount to, to make up»: Wasser macht etwa 60 Prozent des Körpers aus. — Water makes up about 60 percent of the body.",
     "example_de": "Mach bitte den Fernseher aus.",
     "example_cloze": "{{c1::Mach}} bitte den Fernseher {{c1::aus}}.",
     "example_ru": "Выключи, пожалуйста, телевизор.",
@@ -6862,11 +6864,11 @@
   {
     "id": "verb-131",
     "infinitive": "dürfen",
-    "translation_ru": "мочь (иметь разрешение), можно",
-    "translation_en": "may, to be allowed to",
+    "translation_ru": "мочь (иметь разрешение), можно; (dürfte) вероятно, должно быть",
+    "translation_en": "may, to be allowed to; (dürfte) probably, should",
     "auxiliary": "haben",
-    "usage_note_ru": "nicht dürfen — «нельзя»: Hier darf man nicht parken. С другим инфинитивом в Perfekt обычно используется Ersatzinfinitiv: Ich habe nicht mitkommen dürfen.",
-    "usage_note_en": "nicht dürfen means “must not”: Hier darf man nicht parken. With another infinitive in the perfect, the Ersatzinfinitiv is usually used: Ich habe nicht mitkommen dürfen.",
+    "usage_note_ru": "nicht dürfen — «нельзя»: Hier darf man nicht parken. С другим инфинитивом в Perfekt обычно используется Ersatzinfinitiv: Ich habe nicht mitkommen dürfen. «(dürfte) вероятно, должно быть»: Das dürfte der richtige Weg sein. — Это, вероятно, правильный путь.",
+    "usage_note_en": "nicht dürfen means “must not”: Hier darf man nicht parken. With another infinitive in the perfect, the Ersatzinfinitiv is usually used: Ich habe nicht mitkommen dürfen. «(dürfte) probably, should»: Das dürfte der richtige Weg sein. — That should be the right way.",
     "example_de": "Darf ich das Fenster öffnen?",
     "example_cloze": "{{c1::Darf}} ich das Fenster öffnen?",
     "example_ru": "Могу я открыть окно?",
@@ -10745,8 +10747,8 @@
   {
     "id": "verb-201",
     "infinitive": "wandern",
-    "translation_ru": "ходить в походы; путешествовать пешком",
-    "translation_en": "to hike; to go hiking",
+    "translation_ru": "ходить в походы; путешествовать пешком; бродить, (перен.) блуждать, скользить (о взгляде), плыть (об облаках)",
+    "translation_en": "to hike; to go hiking; to wander, to roam, (figurative) to drift (of a glance, clouds)",
     "auxiliary": "sein",
     "example_de": "Im Urlaub wandern wir gern in den Alpen.",
     "example_cloze": "Im Urlaub {{c1::wandern}} wir gern in den Alpen.",
@@ -10779,7 +10781,9 @@
         "ihr": "wandertet",
         "sie": "wanderten"
       }
-    }
+    },
+    "usage_note_ru": "«бродить, (перен.) блуждать, скользить (о взгляде), плыть (об облаках)»: Er ließ den Blick über die Bücher wandern. — Он скользнул взглядом по книгам.",
+    "usage_note_en": "«to wander, to roam, (figurative) to drift (of a glance, clouds)»: Er ließ den Blick über die Bücher wandern. — He let his gaze wander over the books."
   },
   {
     "id": "verb-202",
@@ -53296,8 +53300,8 @@
   {
     "id": "verb-1036",
     "infinitive": "zurückgeben",
-    "translation_ru": "возвращать, отдавать обратно",
-    "translation_en": "to give back, to return",
+    "translation_ru": "возвращать, отдавать обратно; ответить, возразить",
+    "translation_en": "to give back, to return; to reply, to retort",
     "auxiliary": "haben",
     "example_de": "Ich gebe dir das Buch nächste Woche zurück.",
     "example_cloze": "Ich {{c1::gebe}} dir das Buch nächste Woche {{c1::zurück}}.",
@@ -53348,7 +53352,9 @@
         "note_en": "to give something back"
       }
     ],
-    "separable_prefix": "zurück"
+    "separable_prefix": "zurück",
+    "usage_note_ru": "«ответить, возразить»: „Das stimmt doch nicht“, gab sie zurück. — «Это же неправда», — возразила она.",
+    "usage_note_en": "«to reply, to retort»: „Das stimmt doch nicht“, gab sie zurück. — “That’s not true,” she retorted."
   },
   {
     "id": "verb-1037",

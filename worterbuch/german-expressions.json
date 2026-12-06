@@ -33935,7 +33935,6 @@
           },
           {
             "form": "wie",
-            "not_next_capital": true,
             "not_next": [
               "ich",
               "du",
@@ -33945,31 +33944,6 @@
               "wir",
               "ihr",
               "man",
-              "der",
-              "die",
-              "das",
-              "den",
-              "dem",
-              "ein",
-              "eine",
-              "einer",
-              "einem",
-              "mein",
-              "meine",
-              "dein",
-              "deine",
-              "sein",
-              "seine",
-              "ihre",
-              "unser",
-              "unsere",
-              "euer",
-              "eure",
-              "dieser",
-              "diese",
-              "dieses",
-              "jeder",
-              "jede",
               "möglich",
               "nur",
               "mich",
@@ -33977,10 +33951,6 @@
               "ihn",
               "uns",
               "euch",
-              "seinen",
-              "ihren",
-              "meinen",
-              "deinen",
               "irgend",
               "lange",
               "kaum",
@@ -34011,7 +33981,8 @@
         ],
         "order": "fixed",
         "scope": "adjacent",
-        "anchor": 1
+        "anchor": 1,
+        "choice_before_noun": true
       }
     ],
     "tests": {
@@ -34025,15 +33996,11 @@
         "Er ist so gut wie immer pünktlich."
       ],
       "negative": [
-        "Er spielt so gut wie sein Bruder.",
         "So gut wie heute war es lange nicht.",
         "Mach es so gut wie möglich.",
         "Ich helfe, so gut wie ich kann.",
-        "Sie singt so gut wie Maria.",
         "Sie kennt ihn so gut wie mich.",
-        "Er kennt sie so gut wie seinen Vater.",
-        "Es lief so gut wie lange nicht.",
-        "Sie singt so gut wie ihre Mutter."
+        "Es lief so gut wie lange nicht."
       ]
     }
   },
@@ -47895,7 +47862,8 @@
         ],
         "order": "fixed",
         "scope": "adjacent",
-        "anchor": 1
+        "anchor": 1,
+        "choice_after_noun": true
       }
     ],
     "tests": {
@@ -50622,6 +50590,49 @@
           },
           {
             "form": "genommen"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "genau",
+              "streng"
+            ],
+            "not_after": [
+              "sehr",
+              "so",
+              "zu",
+              "ganz",
+              "nicht",
+              "recht",
+              "ziemlich",
+              "besonders",
+              "allzu"
+            ]
+          },
+          {
+            "form": "genommen",
+            "not_clause_has": [
+              "hat",
+              "habe",
+              "hab",
+              "hast",
+              "haben",
+              "habt",
+              "hatte",
+              "hattest",
+              "hatten",
+              "hattet",
+              "hätte",
+              "hättest",
+              "hätten",
+              "hättet"
+            ]
           }
         ],
         "order": "fixed",
@@ -53798,6 +53809,24 @@
         "scope": "adjacent",
         "anchor": 1,
         "clause_rest": []
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Und"
+            ],
+            "sentence_start": true
+          },
+          {
+            "form": "ob"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1,
+        "last_clause": true,
+        "not_question": true
       }
     ],
     "tests": {
@@ -70038,6 +70067,234 @@
         "Er tat es zum Spaß.",
         "Er machte sich einen Spaß daraus, sie zu ärgern.",
         "Er hatte Spaß am Spiel."
+      ]
+    }
+  },
+  {
+    "id": "expression-489",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "Moment mal!",
+    "translation_ru": "минутку!, постой(те)-ка!, погоди(те)!",
+    "translation_en": "wait a minute!, hang on!",
+    "example_de": "Moment mal, wer hat das gesagt?",
+    "example_ru": "Минутку, кто это сказал?",
+    "example_en": "Wait a minute, who said that?",
+    "notes_ru": [
+      "Восклицание, когда хотят возразить или обратить внимание на другое. Бывает и без mal: Moment, das ist falsch!",
+      "Не путать: einen Moment bitte — минутку, пожалуйста (просьба подождать); im Moment — сейчас."
+    ],
+    "notes_en": [
+      "An exclamation to object or to point to something else. Also without mal: Moment, das ist falsch!",
+      "Do not confuse: einen Moment bitte — one moment, please (asking to wait); im Moment — at the moment."
+    ],
+    "related_ids": [
+      "noun-371",
+      "adverb-165"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Moment_Zeitpunkt",
+    "source": "Duden, Moment (Zeitpunkt), Wendungen: «Moment [mal]! (Floskel, durch die ein anderer Aspekt o. Ä. in einen Gedankengang gebracht werden soll)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": "Moment",
+            "not_after": [
+              "einen",
+              "ein",
+              "im",
+              "in",
+              "diesem",
+              "dem",
+              "den",
+              "der",
+              "jeden",
+              "jedem",
+              "einem",
+              "diesen",
+              "jenem",
+              "dieser",
+              "welchem",
+              "welchen",
+              "keinen",
+              "keinem",
+              "am",
+              "zum",
+              "vom",
+              "beim",
+              "im"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ]
+          },
+          {
+            "form": "mal"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Moment mal, wer hat das gesagt?",
+        "Moment mal!"
+      ],
+      "negative": [
+        "Einen Moment mal!",
+        "Im Moment habe ich keine Zeit."
+      ]
+    }
+  },
+  {
+    "id": "expression-490",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "hier und da",
+    "translation_ru": "кое-где, местами, тут и там; иногда, время от времени",
+    "translation_en": "here and there; now and then",
+    "example_de": "Im Garten blühen hier und da schon Tulpen.",
+    "example_ru": "В саду кое-где уже цветут тюльпаны.",
+    "example_en": "Here and there tulips are already blooming in the garden.",
+    "notes_ru": [
+      "Второе значение — время: Hier und da treffen wir uns noch. — Иногда мы ещё встречаемся. Вариант: hier und dort.",
+      "Не путать: …, und da du müde bist, … — здесь da после запятой значит «так как»."
+    ],
+    "notes_en": [
+      "The second sense is about time: Hier und da treffen wir uns noch. — Now and then we still meet. Variant: hier und dort.",
+      "Do not confuse: …, und da du müde bist, … — here da after a comma means «since»."
+    ],
+    "related_ids": [
+      "adverb-007",
+      "adverb-054"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/hier",
+    "source": "Duden, hier, Wendungen: «hier und da/dort (1. an manchen Stellen, an einigen Orten. 2. von Zeit zu Zeit, manchmal, bisweilen.)»",
+    "wortschatz_excluded": true,
+    "search_forms": [
+      "hier und dort"
+    ],
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "hier",
+              "Hier"
+            ]
+          },
+          {
+            "form": "und"
+          },
+          {
+            "form": [
+              "da",
+              "dort"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 2,
+        "not_split_clause": true,
+        "choice_next": [
+          "drüben",
+          "hinten",
+          "vorne",
+          "vorn",
+          "oben",
+          "unten",
+          "draußen",
+          "drinnen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Im Garten blühen hier und da schon Tulpen.",
+        "Hier und da sieht man noch Schnee."
+      ],
+      "negative": [
+        "Er war hier und da war sie.",
+        "Ich bleibe hier, und da du müde bist, fahre ich."
+      ]
+    }
+  },
+  {
+    "id": "expression-491",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "jemand kann mich mal",
+    "translation_ru": "(фам.) да пошли вы!, отстаньте!",
+    "translation_en": "(slang) get lost!, screw you!",
+    "example_de": "„Ich mache keine Überstunden mehr. Ihr könnt mich mal!“",
+    "example_ru": "«Больше никаких сверхурочных. Да пошли вы!»",
+    "example_en": "“I’m not doing any more overtime. Screw you!”",
+    "notes_ru": [
+      "Грубо; после mal нет инфинитива. Формы: du kannst mich mal, ihr könnt mich mal, Sie können mich mal.",
+      "Не путать: Ihr könnt mich mal anrufen. — Позвоните мне как-нибудь (после mal инфинитив — это не выражение)."
+    ],
+    "notes_en": [
+      "Rude; no infinitive after mal. Forms: du kannst mich mal, ihr könnt mich mal, Sie können mich mal.",
+      "Do not confuse: Ihr könnt mich mal anrufen. — Call me sometime (an infinitive after mal — not this expression)."
+    ],
+    "related_ids": [
+      "verb-017",
+      "adverb-165"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/koennen",
+    "source": "Duden, können: «<elliptisch:> (salopp verhüllend) Sie können mich mal (Sie können mich mal am Arsch lecken)»",
+    "wortschatz_excluded": true,
+    "search_forms": [
+      "du kannst mich mal",
+      "ihr könnt mich mal",
+      "Sie können mich mal"
+    ],
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{können}"
+            ],
+            "verb_kinds": [
+              "finite"
+            ]
+          },
+          {
+            "form": "mich"
+          },
+          {
+            "form": "mal"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "clause_rest": [
+          "gern",
+          "gerne",
+          "haben",
+          "gernhaben",
+          "am",
+          "Arsch",
+          "lecken",
+          "kreuzweise"
+        ],
+        "not_question": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Ihr könnt mich mal!",
+        "Die können mich mal gern haben."
+      ],
+      "negative": [
+        "Ihr könnt mich mal anrufen.",
+        "Kannst du mich mal?"
       ]
     }
   }

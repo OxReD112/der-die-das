@@ -3695,7 +3695,7 @@
   {
     "id": "adjective-400",
     "word": "gerade",
-    "translation_ru": "прямой; чётный",
+    "translation_ru": "прямой, прямо; чётный",
     "translation_en": "straight; even (number)",
     "reading_policy": "separate",
     "sense_id": "gerade:Adjektiv",
@@ -3710,8 +3710,8 @@
       "gerader",
       "gerades"
     ],
-    "usage_note_ru": "eine gerade Zahl — чётное число.",
-    "usage_note_en": "eine gerade Zahl — an even number."
+    "usage_note_ru": "eine gerade Zahl — чётное число. «прямой, прямо»: Der Rauch steigt gerade nach oben. — Дым поднимается прямо вверх.",
+    "usage_note_en": "eine gerade Zahl — an even number. «straight»: Der Rauch steigt gerade nach oben. — The smoke rises straight up."
   },
   {
     "id": "adjective-401",

@@ -7395,5 +7395,12 @@
   "translation_ru": "(разг.) толстяк, толстуха",
   "translation_en": "(colloquial) fat man, fat woman",
   "id": "light-0484"
+ },
+ {
+  "word": "hektisch",
+  "pos": "adj",
+  "translation_ru": "суматошный, лихорадочный; (мед., устарев.) чахоточный",
+  "translation_en": "hectic, frantic; (medicine, dated) hectic (of fever, flush)",
+  "id": "light-0485"
  }
 ]

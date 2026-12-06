@@ -1624,8 +1624,8 @@
   {
     "id": "adjective-078",
     "word": "richtig",
-    "translation_ru": "правильный; правильно",
-    "translation_en": "correct; right; correctly",
+    "translation_ru": "правильный; правильно; очень, по-настоящему (перед прилагательным: richtig gut)",
+    "translation_en": "correct; right; correctly; really, very",
     "parts_of_speech": [
       "Adjektiv",
       "Adverb"
@@ -1653,7 +1653,9 @@
         "example_cloze": "Du hast {{c1::richtig}} gerechnet.",
         "example_usage": "Adverbial"
       }
-    ]
+    ],
+    "usage_note_ru": "«очень, по-настоящему (перед прилагательным: richtig gut)»: Das war ein richtig guter Film. — Это был по-настоящему хороший фильм.",
+    "usage_note_en": "«really, very»: Das war ein richtig guter Film. — That was a really good film."
   },
   {
     "id": "adjective-adverb-042",
@@ -5385,8 +5387,8 @@
   {
     "id": "adjective-adverb-142",
     "word": "fein",
-    "translation_ru": "мелкий; тонкий; мелко",
-    "translation_en": "fine; delicate; finely",
+    "translation_ru": "мелкий; тонкий; мелко; (разг.) славный, хороший (в ответ: хорошо!)",
+    "translation_en": "fine; delicate; finely; (colloquial) nice, good (as an answer: fine!)",
     "parts_of_speech": [
       "Adjektiv",
       "Adverb"
@@ -5424,7 +5426,9 @@
         "example_cloze": "Das ist ein {{c1::feiner}} Stoff.",
         "example_usage": "Adjektiv"
       }
-    ]
+    ],
+    "usage_note_ru": "«(разг.) славный, хороший (в ответ: хорошо!)»: „Fein, dann bis morgen!“ — «Хорошо, тогда до завтра!»",
+    "usage_note_en": "«(colloquial) nice, good (as an answer: fine!)»: „Fein, dann bis morgen!“ — “Fine, see you tomorrow then!”"
   },
   {
     "id": "adjective-075",

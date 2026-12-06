@@ -2408,6 +2408,10 @@ function apostropheText(text) {
     // Per-resolver bounded LRU. Source text and tokenizer mode are the key;
     // contexts hold no dictionary/morphology results and die on resolver rebuild.
     const contextCache = new Map(), activeContexts = new Map();
+    // The particle verbs the reader reads in a sentence, for the search of expressions (constructionAt, readerParticle): by the sentence,
+    // a few last ones; built from this resolver's dictionaries, so it dies with it, and is cleared with the other facts on a new source
+    // version (syncSourceVersion; its key holds the version too).
+    const readerParticleCache = new Map();
     const contextEntryLimit=32, contextCharacterLimit=131072, contextTokenLimit=4096;
     let contextCharacters=0, contextTokenCount=0;
     // The shared context (tokens, offsets) of a sentence, built once while a resolution is active; a masked view of a source context keeps
@@ -3123,7 +3127,7 @@ function apostropheText(text) {
       retainedSourceVersion=version;
       sourceFacts.clear();morphologyFacts.clear();verbFacts.clear();
       readerProbes.clear();clearPartialSources();
-      grammarCache.clear();nounFrames.clear();separableNounEvidence.clear();separableDiscoveryCache.clear();subjectFactsCache.clear();articleNominalCache.clear();
+      grammarCache.clear();nounFrames.clear();separableNounEvidence.clear();separableDiscoveryCache.clear();subjectFactsCache.clear();articleNominalCache.clear();readerParticleCache.clear();
       observe('fact-invalidation',{reason:'source-version',version});
     }
     const incompleteGroups = new WeakSet();
@@ -24443,15 +24447,30 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             .map(r => ({...r, base:p + norm(String(r.base || ""))})); });
         if (rows.length) joinedRows.set(k, rows);
       }
-      const readerParticle = new Map();
-      if (tokens.some(t => /^\p{Ll}/u.test(t[0]) && separableParticleSet?.has(norm(t[0]))))
-        for (let k = 0; k < tokens.length; k++) {
-          if (!(/^\p{Ll}/u.test(tokens[k][0]) || k === 0) || !verbRowsAt(tokens, k).some(r => ["finite","imperative"].includes(r.kind) && !r.detached)) continue;
-          const ends = new Map(scanSeparableCandidates(tokens[k][0], await separableScope({sentence, tokenOffset: tokens[k].index}))
-            .filter(c => !c.construction.confidence && c.construction.spans[0].start === tokens[k].index)
-            .map(c => [tokens.findIndex(t => t.index === c.construction.spans.at(-1).start), c.source === "main" ? "main" : "outer"]));
-          if (ends.size) readerParticle.set(k, ends);
-        }
+      // (advisor 6.12, rule 13 — no change of the answer: read lazily — only when a record that asks for it is found (a verb slot, a free
+      // particle, tail_choice) or a tapped word is a separable particle; once for the sentence (readerParticleCache), and only for a verb whose
+      // part ends in a lower-case particle of the separable index — the only end particleEndAt takes)
+      let readerParticle = null;
+      const partEndOf = k => { let end = k; while (end + 1 < tokens.length && clause[end+1] === clause[k] && !/^(?:und|oder)$/u.test(keys[end+1])) end++;
+        return end; };
+      const ensureReaderParticle = async () => {
+        if (readerParticle) return;
+        const cacheKey = `${sourceVersion()}|${sentence}`;
+        if (readerParticleCache.has(cacheKey)) { readerParticle = readerParticleCache.get(cacheKey); return; }
+        readerParticle = new Map();
+        if (tokens.some(t => /^\p{Ll}/u.test(t[0]) && separableParticleSet?.has(norm(t[0]))))
+          for (let k = 0; k < tokens.length; k++) {
+            if (!(/^\p{Ll}/u.test(tokens[k][0]) || k === 0) || !verbRowsAt(tokens, k).some(r => ["finite","imperative"].includes(r.kind) && !r.detached)) continue;
+            const end = partEndOf(k);
+            if (end <= k || !/^\p{Ll}/u.test(tokens[end][0]) || !separableParticleSet?.has(keys[end])) continue;
+            const ends = new Map(scanSeparableCandidates(tokens[k][0], await separableScope({sentence, tokenOffset: tokens[k].index}))
+              .filter(c => !c.construction.confidence && c.construction.spans[0].start === tokens[k].index)
+              .map(c => [tokens.findIndex(t => t.index === c.construction.spans.at(-1).start), c.source === "main" ? "main" : "outer"]));
+            if (ends.size) readerParticle.set(k, ends);
+          }
+        if (readerParticleCache.size >= 16) readerParticleCache.delete(readerParticleCache.keys().next().value);
+        readerParticleCache.set(cacheKey, readerParticle);
+      };
       // in the search of expressions the s of a lone 's / ’s and of a contraction geht's /
       // gibt's / wie's / mir's is es — by the same function as the colloquial expansions (colloquialExpansions); not where they do not read es
       // ('s Haus — the dialect article before a capital noun). 's kommt ja nicht drauf an → 210 es kommt auf etw. an. Added to the
@@ -24669,6 +24688,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               (upper(raw[k]) === upper(tokens[i+k][0]) || !upper(raw[k]) && (opening[i+k] || verseAsIf(i+k))))) continue;
             const last = i + words.length - 1;
             // (`clause_start_after`: one of these words may open the clause before the part — Und was hat er für ein Auto?, Mit was für Leuten)
+            // `sentence_start: true` (advisor 6.12, A13; 362 Und ob!) — the part opens its sentence (opening — also after a quotation mark or a dash)
+            if (part.sentence_start && i > 0 && !opening[i]) continue;
             if (part.clause_start && i > 0 && clause[i-1] === clause[i] && !(part.clause_start_after && partList(part,"clause_start_after").includes(keys[i-1]) &&
               (i === 1 || clause[i-2] !== clause[i-1] || opening[i-1]))) continue;
             // `not_um_zu: true` — not the part when it opens its clause, the clause closes with a zu-infinitive (zu gewinnen,
@@ -24974,8 +24995,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Haus herum, von Anfang an: the shared CIRCUMPOSITION_ENDS and the word class circumposition-particle; nor a word after a degree word —
       // an adverb group: Er kam zur Ruhe weit weg, ganz weg: the shared ATTRIBUTE_DEGREE_WORD)
       const particleEndAt = (k, flat) => {
-        let end = k; while (end + 1 < tokens.length && clause[end+1] === clause[k] && !/^(?:und|oder)$/u.test(keys[end+1])) end++;
-        if (end <= k || flat.includes(end) || !/^\p{Ll}/u.test(tokens[end][0]) || !readerParticle.get(k)?.has(end)) return -1;
+        const end = partEndOf(k);
+        if (end <= k || flat.includes(end) || !/^\p{Ll}/u.test(tokens[end][0]) || !readerParticle?.get(k)?.has(end)) return -1;
         const frameEnd = tokens.slice(k+1, end).some(t => { const p = basePreposition(t[0]);
           return prepositions.has(p) && (wordClass("circumposition-particle").test(keys[end]) ||
             (CIRCUMPOSITION_ENDS[p] || []).includes(keys[end]) && !(p === "zu" && !isContraction(t[0]))); });
@@ -25050,6 +25071,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       let best = null, personalAt = new Map(), personalNeed = new Set();
       // (a tapped ordinal without a form of its own finds the records with an `ordinal` part — zum dreiundzwanzigsten Mal)
+      // (a tapped separable particle finds the records of the verb the reader joins it to — readerParticle, read here only for such a word)
+      if (separableParticleSet?.has(keys[index])) await ensureReaderParticle();
       const anchored = [...new Set([...(constructionAnchors.get(keys[index]) || []), ...(numeralGrammar(keys[index])?.kind === "ordinal" ? ordinalRecords : []),
         // (a tapped verb form finds the records with its verb as `{lemma}`)
         ...[...new Set([...verbRowsAt(tokens, index), ...(imperativeAnalyses.get(keys[index]) || [])].map(r => r.base))].flatMap(base => constructionAnchors.get(`{${base}}`) || []),
@@ -25057,13 +25080,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // reader joins to a verb of its part — the records of that verb: Ich werfe … einen Blick hinein)
         ...(joinedRows.get(index) || []).flatMap(r => [...(separableParticleSet || [])].filter(p => r.base.startsWith(p) && r.base.length > p.length)
           .flatMap(p => constructionAnchors.get(`{${r.base.slice(p.length)}}`) || [])),
-        ...tokens.flatMap((t,k) => readerParticle.get(k)?.has(index) ? [...new Set(verbRowsAt(tokens, k).map(r => r.base))].flatMap(base => constructionAnchors.get(`{${base}}`) || []) : [])])];
+        ...tokens.flatMap((t,k) => readerParticle?.get(k)?.has(index) ? [...new Set(verbRowsAt(tokens, k).map(r => r.base))].flatMap(base => constructionAnchors.get(`{${base}}`) || []) : [])])];
       for (const {entry, m} of anchored) matchEntry.set(m, entry);
       for (const {entry, m} of anchored) {
         const occ = [];
         // (only in expression records: so … dass, damit-pairs of conjunction records keep their conjunction parts)
         for (const part of m.parts) occ.push(await occurrences(part, entry.type === "Ausdruck", m));
         if (!occ[m.anchor].length) continue;
+        // (the records that read the reader's own particle verbs — a verb slot: particleVerbAt, freeParticleRecord; tail_choice)
+        if (slotLemmas(m).size || m.tail_choice) await ensureReaderParticle();
         // Are tokens a and b in the expression's scope (the sentence, or one part)?
         // `list_commas: true` (advisor 6.12, C1 В2; 398 ob … oder): the parts may stand in parts of the sentence parted only by commas — a list
         // (Ob Montag, Dienstag oder Mittwoch, …); no_finite_between then reads every piece between them (a finite verb in a piece — ob er kommt,
@@ -25111,6 +25136,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // no subject at all — not the expression (Wichtig ist dabei, … zu …).
             let subjectWindow = particleVerb === "window";
             // `other_accusative` (advisor 6.12, п. 3, 074–076): another accusative in the part — otherAccusative below
+            // `last_clause: true` (A13; 362 Und ob ich Hunger habe!) — the pattern stands in the last part of its sentence: no part follows it
+            // (Und ob er kommt, weiß ich nicht — an indirect question before its main clause, no expression).
+            if (m.last_clause && tokens.some((t,k) => k > flat.at(-1) && clause[k] !== clause[flat.at(-1)])) return;
+            // `not_split_clause: true` (advisor 6.12, A19; 490 hier und da) — not when the match does not open its part (only a conjunction may
+            // stand before it), a finite verb stands before it in the part and another one right after it: the und joins two parts
+            // (Er war hier und da war sie). Opening its part a verb after it is normal (Hier und da sieht man noch Schnee).
+            if (m.not_split_clause) {
+              let from = flat[0]; while (from > 0 && clause[from-1] === clause[flat[0]]) from--;
+              const opens = tokens.slice(from, flat[0]).every((t,n) => CLAUSE_COORDINATORS.includes(keys[from+n]));
+              const after1 = flat.at(-1) + 1;
+              if (!opens && tokens.slice(from, flat[0]).some((t,n) => finiteVerbToken(tokens[from+n])) &&
+                  after1 < tokens.length && clause[after1] === clause[flat.at(-1)] && finiteVerbToken(tokens[after1])) return;
+            }
+            // `not_question: true` (reviewer 6.12; 362) — not in a question: the sentence of the match ends with «?» (Und ob du das schaffst? —
+            // the doubt «а справишься ли ты?», not «ещё как!»)
+            if (m.not_question && /^[^.!?]*\?/u.test(sentence.slice(tokens[flat.at(-1)].index + tokens[flat.at(-1)][0].length))) return;
             // `dative_subject_choice` (advisor 6.12, 488 Spaß machen): the part decides — dativeSubjectChoice below
             if (m.dative_subject_choice) { const choice = dativeSubjectChoice(flat); if (choice === "no") return; if (choice === "window") subjectWindow = true; }
             if (m.other_accusative) { const other = otherAccusative(flat); if (other === "no") return; if (other === "window") subjectWindow = true; }
@@ -25330,8 +25371,23 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               return tokens.some((t,k) => k + piece.length <= flat[0] && piece.every((w,n) => keys[k+n] === w) &&
                 !/^\s*[,;:.!?–—]/u.test(sentence.slice(tokens[k+piece.length-1].index + tokens[k+piece.length-1][0].length))); });
             const lastTok = tokens[flat.at(-1)], after = sentence.slice(lastTok.index + lastTok[0].length);
+            // `choice_before_noun` (advisor 6.12, «Astronaut» A11; 157 so gut wie) — a window when a noun (a capital word) or a determiner
+            // (DETERMINER_WORD) follows the match in its part: so gut wie ein Jahr «почти / так же хорошо, как» — a comparison by the same form.
+            // `choice_after_noun` (A24; 298 am Ende) — a window when a noun (a capital word, not opening the sentence) stands right before the
+            // match in its part: eine Kugel am Ende «на конце / в конце концов».
+            const nextAt = flat.at(-1) + 1, prevAt = flat[0] - 1;
+            // (a determiner counts only before its noun — up to two lowercase words, then a capital word; kein-, all-, jed- are «almost
+            // none / all / every» after so gut wie — so gut wie keinen Einfluss, so gut wie alle kamen: no window; reviewer 6.12)
+            const determinerBeforeNoun = k => DETERMINER_WORD.test(keys[k]) && !/^(?:kein|all|jed)/u.test(keys[k]) &&
+              [k+1, k+2, k+3].some((j, n) => j < tokens.length && clause[j] === clause[k] && upper(tokens[j][0]) &&
+                [...Array(n).keys()].every(h => /^\p{Ll}/u.test(tokens[k+1+h][0])));
+            const nounChoice = m.choice_before_noun && nextAt < tokens.length && clause[nextAt] === clause[flat.at(-1)] &&
+                (upper(tokens[nextAt][0]) && !opening[nextAt] || determinerBeforeNoun(nextAt)) ||
+              m.choice_after_noun && prevAt >= 0 && clause[prevAt] === clause[flat[0]] && upper(tokens[prevAt][0]) && !opening[prevAt];
+            // `choice_next` (advisor 6.12, «Astronaut» A19; 490 hier und da drüben) — a window when one of these words follows the match in its part
+            const nextChoice = m.choice_next && nextAt < tokens.length && clause[nextAt] === clause[flat.at(-1)] && keyIn(nextAt, [].concat(m.choice_next));
             const positionChoice = m.choice_unless_opening_or_after && !opensPart(flat[0]) && !pieceEarlier(m.choice_unless_opening_or_after) ||
-              m.choice_before_mark && /^\s*[,;:.!?–—]/u.test(after);
+              m.choice_before_mark && /^\s*[,;:.!?–—]/u.test(after) || nounChoice || nextChoice;
             const choice = !!(m.choice_particle_at_end && particleAtEnd(m.choice_particle_at_end)) || (positionChoice || subjectWindow ? "own-or-expression" : false);
             const width = flat.at(-1) - flat[0], parts = chosen.filter(Boolean).length;
             // More recognised parts first (je … desto over a lone je + comparative), then — (dabei sein
@@ -26000,7 +26056,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (![...(constructionAnchors.get(norm(span.text)) || []), ...(constructionAnchors.get(`{${main}}`) || [])].some(({entry}) => entry.type === "Ausdruck")) continue;
         let found = null;
         try { found = await constructionAt(span.text, {...context, tokenOffset:span.start}); } catch (_) { found = null; }
-        if (!found || found.entry.type !== "Ausdruck" || found.spans.some(x => x.start === context.tokenOffset)) continue;
+        // (an expression shown as the window «the word / the expression» on its words — found.choice — is not named by the chain: the verb
+        // is, as before the expression; Er hätte nur Spaß gemacht → «Konjunktiv II mit machen»; advisor 6.12, registry 110)
+        if (!found || found.entry.type !== "Ausdruck" || found.choice || found.spans.some(x => x.start === context.tokenOffset)) continue;
         const head = expressionGrammar(found.entry, found.spans, String(context.sentence || "")).expressionHead;
         if (!head || head.start !== span.start || head.verb !== main) continue;
         const selected = {...card, construction:{...k, expressionName:found.entry.word, expressionSpans:found.spans}};

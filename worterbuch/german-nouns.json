@@ -179,12 +179,14 @@
     "word": "Mann",
     "article": "der",
     "plural": "Männer",
-    "translation_ru": "мужчина; муж",
-    "translation_en": "man; husband",
+    "translation_ru": "мужчина; муж; (фам.) ну и ну!, вот это да!",
+    "translation_en": "man; husband; (slang) man!, wow!",
     "example_de": "Der Mann wartet auf den Bus.",
     "example_cloze": "Der {{c1::Mann}} wartet auf den Bus.",
     "example_ru": "Мужчина ждёт автобус.",
-    "example_en": "The man is waiting for the bus."
+    "example_en": "The man is waiting for the bus.",
+    "usage_note_ru": "«(фам.) ну и ну!, вот это да!»: Mann, ist das heute heiß! — Ну и жара сегодня!",
+    "usage_note_en": "«(slang) man!, wow!»: Mann, ist das heute heiß! — Man, it’s hot today!"
   },
   {
     "id": "noun-016",
@@ -4501,12 +4503,14 @@
     "word": "Bahn",
     "article": "die",
     "plural": "Bahnen",
-    "translation_ru": "железная дорога; поезд; трамвай",
-    "translation_en": "railway; train; tram",
+    "translation_ru": "железная дорога; поезд; трамвай; траектория, орбита (небесного тела, снаряда)",
+    "translation_en": "railway; train; tram; orbit, trajectory",
     "example_de": "Ich fahre lieber mit der Bahn als mit dem Auto.",
     "example_cloze": "Ich fahre lieber mit der {{c1::Bahn}} als mit dem Auto.",
     "example_ru": "Я предпочитаю ездить поездом, а не на машине.",
-    "example_en": "I prefer to travel by train rather than by car."
+    "example_en": "I prefer to travel by train rather than by car.",
+    "usage_note_ru": "«траектория, орбита (небесного тела, снаряда)»: Der Satellit hat seine Bahn verlassen. — Спутник сошёл со своей орбиты.",
+    "usage_note_en": "«orbit, trajectory»: Der Satellit hat seine Bahn verlassen. — The satellite has left its orbit."
   },
   {
     "id": "noun-334",
