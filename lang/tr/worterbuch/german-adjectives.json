@@ -1934,10 +1934,10 @@
   "_src_reader": "c6587bf9"
  },
  "adjective-400": {
-  "translation_tr": "düz; çift (sayı için)",
+  "translation_tr": "düz, dosdoğru; çift (sayı için)",
   "example_tr": "Cetvelle düz bir çizgi çiz.",
-  "usage_note_tr": "eine gerade Zahl — çift sayı.",
-  "_src": "4fa17f48",
+  "usage_note_tr": "eine gerade Zahl — çift sayı. “düz, dosdoğru”: Der Rauch steigt gerade nach oben. — Duman dosdoğru yukarı yükseliyor.",
+  "_src": "e0d013c1",
   "_src_reader": "6e7b78d6"
  },
  "adjective-401": {

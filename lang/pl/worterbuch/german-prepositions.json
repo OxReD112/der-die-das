@@ -70,7 +70,7 @@
   "_src_reader": "ff7f6c13"
  },
  "preposition-006": {
-  "translation_pl": "od, z (skąd); przez kogoś, przez coś (w stronie biernej, przy imiesłowie); o (opowiadać o, słyszeć o); (zamiast Genitivu) kogoś, czegoś, przynależność",
+  "translation_pl": "od, z (skąd); przez kogoś, przez coś (w stronie biernej); o (opowiadać o, słyszeć o); (zamiast Genitivu) kogoś, czegoś, przynależność; wynoszący, o (przy mierze: eine Länge von 5 m)",
   "example_pl": "Prezent jest od mojej babci.",
   "government": [
    {
@@ -78,12 +78,12 @@
    }
   ],
   "forms_note_pl": "Forma ściągnięta: vom = von dem.",
-  "usage_note_pl": "Skąd: von der Arbeit — z pracy, vom Arzt — od lekarza. Czas: von 9 bis 17 Uhr — od 9.00 do 17.00. O czym: Er erzählt von seiner Reise. — Opowiada o swojej podróży. Przynależność, zwłaszcza w języku potocznym: das Auto von meinem Bruder = das Auto meines Bruders — samochód mojego brata. Kto wykonuje czynność — w stronie biernej i przy imiesłowie: Das Buch wurde von Kafka geschrieben. — Książka została napisana przez Kafkę; die von ihr geleitete Schule — szkoła, którą ona kieruje. Zamiast Genitivu (często): der Bau von Häusern — budowa domów, eine Freundin von mir — moja przyjaciółka.",
-  "_src": "fb549078",
-  "_src_reader": "19299cea"
+  "usage_note_pl": "Skąd: von der Arbeit — z pracy, vom Arzt — od lekarza. Czas: von 9 bis 17 Uhr — od 9.00 do 17.00. O czym: Er erzählt von seiner Reise. — Opowiada o swojej podróży. Przynależność, zwłaszcza w języku potocznym: das Auto von meinem Bruder = das Auto meines Bruders — samochód mojego brata. Kto wykonuje czynność — w stronie biernej i przy imiesłowie: Das Buch wurde von Kafka geschrieben. — Książka została napisana przez Kafkę; die von ihr geleitete Schule — szkoła, którą ona kieruje. Zamiast Genitivu (często): der Bau von Häusern — budowa domów, eine Freundin von mir — moja przyjaciółka. „wynoszący, o (przy mierze: eine Länge von 5 m)”: Wir messen eine Temperatur von 40 Grad. — Mierzymy temperaturę 40 stopni.",
+  "_src": "cd62d8c9",
+  "_src_reader": "07cbefbe"
  },
  "preposition-007": {
-  "translation_pl": "do (kogoś); do, na (kierunek: do osoby, miejsca, na wydarzenie)",
+  "translation_pl": "do (kogoś); do, na (kierunek: do osoby, miejsca, na wydarzenie); dla, w celu (cel: zu deinem Schutz)",
   "example_pl": "Idę do lekarza.",
   "government": [
    {
@@ -91,9 +91,9 @@
    }
   ],
   "forms_note_pl": "Formy ściągnięte: zum = zu dem, zur = zu der.",
-  "usage_note_pl": "zu Hause — w domu (a nach Hause — do domu). zu Fuß — pieszo. Cel: zum Lernen — do nauki. zu przed bezokolicznikiem (Ich habe keine Zeit zu lesen) i zu „zbyt” (zu groß) — to nie przyimek. Jeśli zu stoi na końcu zdania przy czasowniku (Mach die Tür zu), jest częścią czasownika zumachen.",
-  "_src": "a07d1af9",
-  "_src_reader": "ec578e5b"
+  "usage_note_pl": "zu Hause — w domu (a nach Hause — do domu). zu Fuß — pieszo. Cel: zum Lernen — do nauki. zu przed bezokolicznikiem (Ich habe keine Zeit zu lesen) i zu „zbyt” (zu groß) — to nie przyimek. Jeśli zu stoi na końcu zdania przy czasowniku (Mach die Tür zu), jest częścią czasownika zumachen. „dla, w celu (cel: zu deinem Schutz)”: Das mache ich nur zu deiner Sicherheit. — Robię to tylko dla twojego bezpieczeństwa.",
+  "_src": "8b353bd3",
+  "_src_reader": "b4a44a14"
  },
  "preposition-008": {
   "translation_pl": "od, począwszy od (o czasie, miejscu)",

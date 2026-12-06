@@ -446,15 +446,16 @@
   "_src_reader": "054cff2a"
  },
  "adjective-078": {
-  "translation_pl": "prawidłowy; prawidłowo",
+  "translation_pl": "prawidłowy; prawidłowo; bardzo, naprawdę (przed przymiotnikiem: richtig gut)",
   "example_pl": "To prawidłowy adres.",
   "additional_examples": [
    {
     "example_pl": "Policzyłeś prawidłowo."
    }
   ],
-  "_src": "e277cd97",
-  "_src_reader": "a31d7f36"
+  "usage_note_pl": "„bardzo, naprawdę (przed przymiotnikiem: richtig gut)”: Das war ein richtig guter Film. — To był naprawdę dobry film.",
+  "_src": "19c4657b",
+  "_src_reader": "8f2d1136"
  },
  "adjective-adverb-042": {
   "translation_pl": "rzadki; rzadko",
@@ -1563,15 +1564,16 @@
   "_src_reader": "26394f49"
  },
  "adjective-adverb-142": {
-  "translation_pl": "drobny; cienki, delikatny; drobno",
+  "translation_pl": "drobny; cienki, delikatny; drobno; (pot.) fajny, dobry (w odpowiedzi: dobrze!)",
   "example_pl": "Pokrój cebulę drobno.",
   "additional_examples": [
    {
     "example_pl": "To delikatna tkanina."
    }
   ],
-  "_src": "bfa81e30",
-  "_src_reader": "3a520a99"
+  "usage_note_pl": "„(pot.) fajny, dobry (w odpowiedzi: dobrze!)”: „Fein, dann bis morgen!“ — „Dobrze, to do jutra!”",
+  "_src": "ceaf9936",
+  "_src_reader": "5e15b8e1"
  },
  "adjective-075": {
   "translation_pl": "świeży; świeżo",

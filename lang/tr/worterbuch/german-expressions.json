@@ -4577,5 +4577,55 @@
   ],
   "_src": "b2ac99da",
   "_src_reader": "15e5bde8"
+ },
+ "expression-489": {
+  "translation_tr": "bir dakika!, dur(un) bakalım!, bekle(yin)!",
+  "example_tr": "Bir dakika, bunu kim söyledi?",
+  "notes_tr": [
+   "İtiraz etmek ya da başka bir şeye dikkat çekmek istendiğinde söylenir. mal olmadan da kullanılır: Moment, das ist falsch!",
+   "Karıştırılmamalı: einen Moment bitte — bir dakika lütfen (bekleme ricası); im Moment — şu anda."
+  ],
+  "_src": "fec42bd4",
+  "_src_reader": "3a4c7b5e"
+ },
+ "expression-490": {
+  "translation_tr": "yer yer, orada burada, kimi yerlerde; bazen, ara sıra",
+  "example_tr": "Bahçede yer yer laleler açmış bile.",
+  "notes_tr": [
+   "İkinci anlam — zaman: Hier und da treffen wir uns noch. — Ara sıra hâlâ buluşuyoruz. Varyant: hier und dort.",
+   "Karıştırılmamalı: …, und da du müde bist, … — burada virgülden sonraki da “-dığı için” anlamındadır."
+  ],
+  "_src": "cbdfb4b0",
+  "_src_reader": "1dd9d72f"
+ },
+ "expression-491": {
+  "translation_tr": "(teklifsiz) defolun!, rahat bırakın beni!",
+  "example_tr": "“Artık fazla mesai yok. Defolun!”",
+  "notes_tr": [
+   "Kaba; mal'dan sonra mastar gelmez. Biçimleri: du kannst mich mal, ihr könnt mich mal, Sie können mich mal.",
+   "Karıştırılmamalı: Ihr könnt mich mal anrufen. — Bir ara beni arayın (mal'dan sonra mastar varsa bu deyim değildir)."
+  ],
+  "_src": "66ccad19",
+  "_src_reader": "943bd802"
+ },
+ "expression-492": {
+  "translation_tr": "(konuş.) önemli değil!, sorun değil!, olsun!",
+  "example_tr": "“Özür dilerim, geç kaldım.” — “Önemli değil!”",
+  "notes_tr": [
+   "Bir özre ya da küçük bir aksiliğe verilen cevap. Daha uzun biçimi de vardır: Das macht nichts. Es macht nichts, wenn du später kommst.",
+   "Karıştırılmamalı: Das macht mir nichts aus. — Benim için sorun değil, bana fark etmez (ausmachen fiili); sich nichts aus etwas machen — bir şeye önem vermemek, bir şeyi sevmemek."
+  ],
+  "_src": "e8a7343e",
+  "_src_reader": "0e19495e"
+ },
+ "expression-493": {
+  "translation_tr": "(konuş.) (bir şey) oluyor, oldu",
+  "example_tr": "Neden herkes bağırıyor? Ne oldu?",
+  "notes_tr": [
+   "Was ist los? — Ne oldu?, Ne var? Mit ihm ist etwas los. — Onda bir terslik var. Hier ist nichts los. — Burada hiçbir şey olmuyor, sıkıcı. Am Wochenende ist im Park viel los. — Hafta sonları park kalabalık ve hareketli oluyor.",
+   "Karıştırılmamalı: jemanden, etwas los sein — birinden, bir şeyden kurtulmak; bir şeyi kaybetmek (Endlich bin ich die Erkältung los. — Sonunda soğuk algınlığından kurtuldum)."
+  ],
+  "_src": "ca736911",
+  "_src_reader": "01bc3ff3"
  }
 }

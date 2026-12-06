@@ -1671,8 +1671,16 @@
     "note_pl": "przekazywać (prawa) komuś: Sie tritt ihre Forderung an die Bank ab."
    }
   ],
-  "_src": "553312f5",
-  "_src_reader": "553312f5"
+  "sense_marks": [
+   {
+    "meaning_pl": "odchodzić, opuszczać (miejsce), schodzić ze sceny"
+   },
+   {
+    "meaning_pl": "(pot.) umierać"
+   }
+  ],
+  "_src": "a52816cc",
+  "_src_reader": "a52816cc"
  },
  "light-0309": {
   "translation_pl": "następować na przemian, przeplatać się; zmieniać się, wymieniać się (przy czymś)",
@@ -1853,8 +1861,13 @@
     }
    ]
   },
-  "_src": "57a382c5",
-  "_src_reader": "57a382c5"
+  "sense_marks": [
+   {
+    "meaning_pl": "(reg.) zaparowywać"
+   }
+  ],
+  "_src": "f04524f9",
+  "_src_reader": "f04524f9"
  },
  "light-0321": {
   "translation_pl": "zaopatrywać, dostarczać",
@@ -2167,8 +2180,16 @@
     "note_pl": "obgadywać kogoś: Sie ziehen ständig über ihre Nachbarn her."
    }
   ],
-  "_src": "6189708d",
-  "_src_reader": "6189708d"
+  "sense_marks": [
+   {
+    "meaning_pl": "iść, maszerować (z przodu, z tyłu, obok)"
+   },
+   {
+    "meaning_pl": "przeprowadzać się tutaj"
+   }
+  ],
+  "_src": "24dde635",
+  "_src_reader": "24dde635"
  },
  "light-0345": {
   "translation_pl": "osaczać, gonić, ścigać; szczuć, napuszczać; spieszyć się; pędzić, gnać; (pejor.) prowadzić nagonkę, siać nienawiść; (pejor.) podżegać",
@@ -2182,8 +2203,13 @@
     "note_pl": "napuszczać na kogoś: Er hetzte den Hund auf den Einbrecher."
    }
   ],
-  "_src": "539d627a",
-  "_src_reader": "539d627a"
+  "sense_marks": [
+   {
+    "meaning_pl": "pędzić, gnać"
+   }
+  ],
+  "_src": "8a19f740",
+  "_src_reader": "8a19f740"
  },
  "light-0346": {
   "translation_pl": "wychodzić (na zewnątrz); być wysyłanym, rozsyłanym (na zewnątrz); prowadzić na zewnątrz (o wyjściu); prowadzić, ciągnąć się (o drodze); wychodzić (na coś), być zwróconym (o oknie, pokoju); wykraczać poza granice, przekraczać",
@@ -2386,8 +2412,13 @@
     "note_pl": "podstępnie pozbawiać kogoś czegoś: Der Händler prellt die Kunden um ihr Wechselgeld."
    }
   ],
-  "_src": "f06e95f5",
-  "_src_reader": "f06e95f5"
+  "sense_marks": [
+   {
+    "meaning_pl": "uderzać się (o coś)"
+   }
+  ],
+  "_src": "1b0d3219",
+  "_src_reader": "1b0d3219"
  },
  "light-0362": {
   "translation_pl": "(pot.) mocować się, siłować się, przepychać się; (pot., przen.) walczyć, rywalizować (o coś)",
@@ -2429,8 +2460,13 @@
     "note_pl": "godzić w coś: Niemand darf an diesem Gesetz rütteln."
    }
   ],
-  "_src": "e061705a",
-  "_src_reader": "e061705a"
+  "sense_marks": [
+   {
+    "meaning_pl": "trząść się, podskakiwać (na drodze)"
+   }
+  ],
+  "_src": "84577aa4",
+  "_src_reader": "84577aa4"
  },
  "light-0365": {
   "translation_pl": "unikać, bać się, lękać się (czegoś); płoszyć się, uskakiwać (o koniu)",
@@ -2479,8 +2515,13 @@
     "note_pl": "opowiadać z zachwytem o kimś, czymś: Er schwärmt von dem Urlaub."
    }
   ],
-  "_src": "c5cfa581",
-  "_src_reader": "c5cfa581"
+  "sense_marks": [
+   {
+    "meaning_pl": "latać rojem, krążyć rojem"
+   }
+  ],
+  "_src": "597df084",
+  "_src_reader": "597df084"
  },
  "light-0369": {
   "translation_pl": "otrzeć, zedrzeć (skórę); szurać, sunąć ze zgrzytem (po czymś); (bud.) zdejmować wierzchnią warstwę gruntu; (górn.) prowadzić poszukiwania, szukać (kopalin); (górn.) wydobywać (metodą odkrywkową)",
@@ -2668,8 +2709,19 @@
     "note_pl": "zrastać się z czymś, (przen.) zżyć się z kimś, czymś: Sie ist mit ihrer Arbeit verwachsen."
    }
   ],
-  "_src": "a9c79468",
-  "_src_reader": "a9c79468"
+  "sense_marks": [
+   {
+    "meaning_pl": "goić się, zabliźniać się (o ranie, bliźnie)"
+   },
+   {
+    "meaning_pl": "zrastać się, stapiać się (w jedną całość)"
+   },
+   {
+    "meaning_pl": "zarastać (roślinami)"
+   }
+  ],
+  "_src": "4a8fa517",
+  "_src_reader": "4a8fa517"
  },
  "light-0383": {
   "translation_pl": "przechowywać, chować (bezpiecznie); (reg.) zachować, odłożyć (na później); (przestarz.) trzymać w areszcie; (podn., przestarz.) strzec, zabezpieczać",
@@ -2844,8 +2896,13 @@
     "note_pl": "podchodzić do kogoś, czegoś: Der Lehrer tritt auf den Schüler zu."
    }
   ],
-  "_src": "d0a9c06b",
-  "_src_reader": "d0a9c06b"
+  "sense_marks": [
+   {
+    "meaning_pl": "podchodzić, zbliżać się (do kogoś, czegoś)"
+   }
+  ],
+  "_src": "1e1d7ab3",
+  "_src_reader": "1e1d7ab3"
  },
  "light-0396": {
   "translation_pl": "(bezosob.) strach bierze, ogarnia groza (kogoś); (podn.) świtać, dnieć; (rzad.) siwieć",
@@ -2894,8 +2951,22 @@
     "note_pl": "odcinać się od czegoś: Die Partei rückt von ihrem Plan ab."
    }
   ],
-  "_src": "f308aa21",
-  "_src_reader": "f308aa21"
+  "sense_marks": [
+   {
+    "meaning_pl": "odsuwać się"
+   },
+   {
+    "meaning_pl": "odcinać się, dystansować się (od kogoś, czegoś)"
+   },
+   {
+    "meaning_pl": "odmaszerowywać, wyruszać (w szyku)"
+   },
+   {
+    "meaning_pl": "(pot.) odchodzić, oddalać się"
+   }
+  ],
+  "_src": "0e75227a",
+  "_src_reader": "0e75227a"
  },
  "light-0400": {
   "translation_pl": "(przestarz.) bardzo się niepokoić, zadręczać się strachem",
@@ -2954,8 +3025,22 @@
     "note_pl": "atakować kogoś, coś, walczyć przeciwko czemuś: Die Soldaten rennen gegen die Festung an."
    }
   ],
-  "_src": "3e828c85",
-  "_src_reader": "3e828c85"
+  "sense_marks": [
+   {
+    "meaning_pl": "przybiegać, przygnać"
+   },
+   {
+    "meaning_pl": "biec (pod wiatr itp.)"
+   },
+   {
+    "meaning_pl": "(pot.) wpadać, uderzać (z rozpędu)"
+   },
+   {
+    "meaning_pl": "atakować, rzucać się (na kogoś, coś)"
+   }
+  ],
+  "_src": "d721f4d5",
+  "_src_reader": "d721f4d5"
  },
  "light-0405": {
   "translation_pl": "(podn.) wdać się (w kogoś), udać się (w kogoś)",
@@ -3123,8 +3208,13 @@
     }
    ]
   },
-  "_src": "c1faf597",
-  "_src_reader": "c1faf597"
+  "sense_marks": [
+   {
+    "meaning_pl": "wdzierać się, napływać (o wodzie), przybywać (o mleku matki)"
+   }
+  ],
+  "_src": "9d5d0ff8",
+  "_src_reader": "9d5d0ff8"
  },
  "light-0419": {
   "translation_pl": "zaprzysięgać, wiązać przysięgą wierności; zobowiązywać (do przestrzegania czegoś), nastawiać, jednoczyć (wokół czegoś)",
@@ -3148,8 +3238,22 @@
     "note_pl": "zastępować kogoś: Ich springe heute für meine kranke Kollegin ein."
    }
   ],
-  "_src": "ec4acaa1",
-  "_src_reader": "ec4acaa1"
+  "sense_marks": [
+   {
+    "meaning_pl": "zastępować, wyręczać (kogoś), ratować sytuację"
+   },
+   {
+    "meaning_pl": "(sport.) rozpoczynać ćwiczenie skokiem"
+   },
+   {
+    "meaning_pl": "zatrzaskiwać się"
+   },
+   {
+    "meaning_pl": "cofać się w głąb, być cofniętym (o ścianie)"
+   }
+  ],
+  "_src": "fdfccb1f",
+  "_src_reader": "fdfccb1f"
  },
  "light-0421": {
   "translation_pl": "(bezosob.) być wstrętnym, budzić obrzydzenie (es ekelt mich — brzydzi mnie); napawać wstrętem, brzydzić (kogoś)",
@@ -3755,8 +3859,13 @@
   "reflexive": {
    "translation_pl": "uginać się"
   },
-  "_src": "2b640b04",
-  "_src_reader": "2b640b04"
+  "sense_marks": [
+   {
+    "meaning_pl": "skręcać (w ulicę, w drogę)"
+   }
+  ],
+  "_src": "42867b27",
+  "_src_reader": "42867b27"
  },
  "light-0472": {
   "translation_pl": "(podn.) obdarzać, być (komuś) danym, sądzonym; (podn.) wzywać (dokądś); (urz.) zawiadamiać (kogoś) o decyzji (w sprawie wniosku)",
@@ -3828,5 +3937,10 @@
   "translation_pl": "(pot.) grubas, grubaska",
   "_src": "34973dbf",
   "_src_reader": "34973dbf"
+ },
+ "light-0485": {
+  "translation_pl": "nerwowy, gorączkowy; (med., przestarz.) suchotniczy",
+  "_src": "8ac5d670",
+  "_src_reader": "8ac5d670"
  }
 }

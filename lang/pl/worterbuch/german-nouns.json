@@ -89,10 +89,11 @@
   "_src_reader": "0aad4491"
  },
  "noun-015": {
-  "translation_pl": "mężczyzna; mąż",
+  "translation_pl": "mężczyzna; mąż; (pot.) o rany!, no nie!",
   "example_pl": "Mężczyzna czeka na autobus.",
-  "_src": "24634632",
-  "_src_reader": "49962fff"
+  "usage_note_pl": "„(pot.) o rany!, no nie!”: Mann, ist das heute heiß! — O rany, ale dziś upał!",
+  "_src": "b49960a3",
+  "_src_reader": "ac165426"
  },
  "noun-016": {
   "translation_pl": "dom",
@@ -2289,10 +2290,11 @@
   "_src_reader": "a77ab20b"
  },
  "noun-333": {
-  "translation_pl": "kolej; pociąg; tramwaj",
+  "translation_pl": "kolej; pociąg; tramwaj; tor, orbita (ciała niebieskiego, pocisku)",
   "example_pl": "Wolę jeździć pociągiem niż samochodem.",
-  "_src": "8ba6fb74",
-  "_src_reader": "40b9e94a"
+  "usage_note_pl": "„tor, orbita (ciała niebieskiego, pocisku)”: Der Satellit hat seine Bahn verlassen. — Satelita opuścił swoją orbitę.",
+  "_src": "6fbe19b1",
+  "_src_reader": "f706383b"
  },
  "noun-334": {
   "translation_pl": "drzewo",

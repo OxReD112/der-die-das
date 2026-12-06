@@ -4577,5 +4577,55 @@
   ],
   "_src": "b2ac99da",
   "_src_reader": "15e5bde8"
+ },
+ "expression-489": {
+  "translation_pl": "chwileczkę!, zaraz, zaraz!, zaczekaj(cie)!",
+  "example_pl": "Chwileczkę, kto to powiedział?",
+  "notes_pl": [
+   "Wykrzyknienie, gdy chce się zaprotestować albo zwrócić uwagę na coś innego. Bywa też bez mal: Moment, das ist falsch!",
+   "Nie mylić: einen Moment bitte — chwileczkę, proszę (prośba o zaczekanie); im Moment — teraz."
+  ],
+  "_src": "fec42bd4",
+  "_src_reader": "3a4c7b5e"
+ },
+ "expression-490": {
+  "translation_pl": "gdzieniegdzie, miejscami, tu i tam; czasami, od czasu do czasu",
+  "example_pl": "W ogrodzie gdzieniegdzie kwitną już tulipany.",
+  "notes_pl": [
+   "Drugie znaczenie — czas: Hier und da treffen wir uns noch. — Czasami jeszcze się spotykamy. Wariant: hier und dort.",
+   "Nie mylić: …, und da du müde bist, … — tutaj da po przecinku znaczy „jako że”."
+  ],
+  "_src": "cbdfb4b0",
+  "_src_reader": "1dd9d72f"
+ },
+ "expression-491": {
+  "translation_pl": "(pot.) pocałujcie mnie gdzieś!, odczepcie się!",
+  "example_pl": "„Nie robię już żadnych nadgodzin. Pocałujcie mnie gdzieś!”",
+  "notes_pl": [
+   "Wyrażenie grubiańskie; po mal nie ma bezokolicznika. Formy: du kannst mich mal, ihr könnt mich mal, Sie können mich mal.",
+   "Nie mylić: Ihr könnt mich mal anrufen. — Zadzwońcie do mnie kiedyś (po mal jest bezokolicznik — to nie jest to wyrażenie)."
+  ],
+  "_src": "66ccad19",
+  "_src_reader": "943bd802"
+ },
+ "expression-492": {
+  "translation_pl": "(pot.) nic się nie stało!, nie szkodzi!, nic nie szkodzi!",
+  "example_pl": "„Przepraszam, spóźniłem się.” — „Nic się nie stało!”",
+  "notes_pl": [
+   "Odpowiedź na przeprosiny lub na drobną nieprzyjemność. Bywa też w pełniejszej formie: Das macht nichts. Es macht nichts, wenn du später kommst.",
+   "Nie mylić: Das macht mir nichts aus. — Nie przeszkadza mi to, jest mi wszystko jedno (czasownik ausmachen); sich nichts aus etwas machen — nie przywiązywać do czegoś wagi, nie przepadać za czymś."
+  ],
+  "_src": "e8a7343e",
+  "_src_reader": "0e19495e"
+ },
+ "expression-493": {
+  "translation_pl": "(pot.) (coś) się dzieje, stało się",
+  "example_pl": "Dlaczego wszyscy krzyczą? Co się stało?",
+  "notes_pl": [
+   "Was ist los? — Co się stało?, O co chodzi? Mit ihm ist etwas los. — Coś jest z nim nie tak. Hier ist nichts los. — Nic się tu nie dzieje, nudno. Am Wochenende ist im Park viel los. — W weekendy w parku jest tłoczno, gwarno.",
+   "Nie mylić: jemanden, etwas los sein — pozbyć się kogoś, czegoś; stracić (Endlich bin ich die Erkältung los. — Nareszcie pozbyłem się przeziębienia)."
+  ],
+  "_src": "ca736911",
+  "_src_reader": "01bc3ff3"
  }
 }

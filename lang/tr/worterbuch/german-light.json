@@ -1831,8 +1831,16 @@
     "note_tr": "birine (bir hakkı) devretmek: Sie tritt ihre Forderung an die Bank ab."
    }
   ],
-  "_src": "553312f5",
-  "_src_reader": "553312f5"
+  "sense_marks": [
+   {
+    "meaning_tr": "ayrılmak, (bir yeri) terk etmek, sahneden çekilmek"
+   },
+   {
+    "meaning_tr": "(konuş.) ölmek"
+   }
+  ],
+  "_src": "a52816cc",
+  "_src_reader": "a52816cc"
  },
  "light-0309": {
   "translation_tr": "sırayla değişmek, birbirini izlemek; nöbetleşmek, (bir işte) birbirinin yerine geçmek",
@@ -2013,8 +2021,13 @@
     }
    ]
   },
-  "_src": "57a382c5",
-  "_src_reader": "57a382c5"
+  "sense_marks": [
+   {
+    "meaning_tr": "(yöresel) buğulanmak"
+   }
+  ],
+  "_src": "f04524f9",
+  "_src_reader": "f04524f9"
  },
  "light-0321": {
   "translation_tr": "tedarik etmek, mal vermek",
@@ -2327,8 +2340,16 @@
     "note_tr": "birinin dedikodusunu yapmak: Sie ziehen ständig über ihre Nachbarn her."
    }
   ],
-  "_src": "6189708d",
-  "_src_reader": "6189708d"
+  "sense_marks": [
+   {
+    "meaning_tr": "(önünde, arkasında, yanında) gitmek, yürümek"
+   },
+   {
+    "meaning_tr": "buraya taşınmak"
+   }
+  ],
+  "_src": "24dde635",
+  "_src_reader": "24dde635"
  },
  "light-0345": {
   "translation_tr": "kovalamak, sürmek, peşine düşmek; üzerine salmak; acele etmek, telaş etmek; koşturmak, hızla gitmek; (olumsuz) karalama kampanyası yürütmek, nefret körüklemek; (olumsuz) kışkırtmak",
@@ -2342,8 +2363,13 @@
     "note_tr": "birinin üzerine salmak: Er hetzte den Hund auf den Einbrecher."
    }
   ],
-  "_src": "539d627a",
-  "_src_reader": "539d627a"
+  "sense_marks": [
+   {
+    "meaning_tr": "koşturmak, hızla gitmek"
+   }
+  ],
+  "_src": "8a19f740",
+  "_src_reader": "8a19f740"
  },
  "light-0346": {
   "translation_tr": "(dışarı) çıkmak; gönderilmek, dışarıya dağıtılmak; dışarıya açılmak (çıkış için); uzanmak, gitmek (yol için); (bir yere) bakmak, (bir yöne) açılmak (pencere, oda için); sınırları aşmak, geçmek",
@@ -2546,8 +2572,13 @@
     "note_tr": "birini bir şeyden dolandırmak: Der Händler prellt die Kunden um ihr Wechselgeld."
    }
   ],
-  "_src": "f06e95f5",
-  "_src_reader": "f06e95f5"
+  "sense_marks": [
+   {
+    "meaning_tr": "(bir yere) çarpmak"
+   }
+  ],
+  "_src": "1b0d3219",
+  "_src_reader": "1b0d3219"
  },
  "light-0362": {
   "translation_tr": "(konuş.) boğuşmak, güreşmek, itişip kakışmak; (konuş., mec.) (bir şey için) mücadele etmek, çekişmek",
@@ -2589,8 +2620,13 @@
     "note_tr": "bir şeye dokunmak: Niemand darf an diesem Gesetz rütteln."
    }
   ],
-  "_src": "e061705a",
-  "_src_reader": "e061705a"
+  "sense_marks": [
+   {
+    "meaning_tr": "(yolda) sarsıla sarsıla gitmek, sallanmak"
+   }
+  ],
+  "_src": "84577aa4",
+  "_src_reader": "84577aa4"
  },
  "light-0365": {
   "translation_tr": "(bir şeyden) kaçınmak, korkmak, çekinmek; ürkmek, ürküp geri kaçmak (at için)",
@@ -2639,8 +2675,13 @@
     "note_tr": "birini / bir şeyi coşkuyla anlatmak: Er schwärmt von dem Urlaub."
    }
   ],
-  "_src": "c5cfa581",
-  "_src_reader": "c5cfa581"
+  "sense_marks": [
+   {
+    "meaning_tr": "sürü hâlinde uçmak, dönüp durmak"
+   }
+  ],
+  "_src": "597df084",
+  "_src_reader": "597df084"
  },
  "light-0369": {
   "translation_tr": "(deriyi) sıyırmak, soymak; kazımak, (bir şeyin üzerinde) gıcırdayarak kaymak; (inşaat) toprağın üst katmanını kazımak; (madencilik) arama yapmak, (maden) aramak; (madencilik) (açık işletmeyle) çıkarmak",
@@ -2828,8 +2869,19 @@
     "note_tr": "bir şeyle kaynaşmak, (mec.) biriyle / bir şeyle bütünleşmek: Sie ist mit ihrer Arbeit verwachsen."
    }
   ],
-  "_src": "a9c79468",
-  "_src_reader": "a9c79468"
+  "sense_marks": [
+   {
+    "meaning_tr": "kapanmak, iyileşmek (yara, yara izi için)"
+   },
+   {
+    "meaning_tr": "birbirine kaynamak, bütünleşmek (tek bir bütün olarak)"
+   },
+   {
+    "meaning_tr": "(bitkilerle) kaplanmak"
+   }
+  ],
+  "_src": "4a8fa517",
+  "_src_reader": "4a8fa517"
  },
  "light-0383": {
   "translation_tr": "(güvenle) saklamak, muhafaza etmek; (yöresel) bir kenara koymak, (sonraya) bırakmak; (esk.) gözaltında tutmak; (edebî) (esk.) korumak, güvence altına almak",
@@ -3004,8 +3056,13 @@
     "note_tr": "birinin / bir şeyin yanına gitmek: Der Lehrer tritt auf den Schüler zu."
    }
   ],
-  "_src": "d0a9c06b",
-  "_src_reader": "d0a9c06b"
+  "sense_marks": [
+   {
+    "meaning_tr": "(birinin / bir şeyin) yanına gitmek, (birine / bir şeye) yaklaşmak"
+   }
+  ],
+  "_src": "1e1d7ab3",
+  "_src_reader": "1e1d7ab3"
  },
  "light-0396": {
   "translation_tr": "(kişisiz) ödü kopmak, içi ürpermek; (edebî) şafak sökmek; (nadiren) kırlaşmak",
@@ -3054,8 +3111,22 @@
     "note_tr": "bir şeyden uzak durmak: Die Partei rückt von ihrem Plan ab."
    }
   ],
-  "_src": "f308aa21",
-  "_src_reader": "f308aa21"
+  "sense_marks": [
+   {
+    "meaning_tr": "kenara çekilmek"
+   },
+   {
+    "meaning_tr": "(birinden / bir şeyden) uzak durmak, (birine / bir şeye) karşı mesafeli durmak"
+   },
+   {
+    "meaning_tr": "(sıra hâlinde) yola çıkmak, ayrılmak"
+   },
+   {
+    "meaning_tr": "(konuş.) gitmek, uzaklaşmak"
+   }
+  ],
+  "_src": "0e75227a",
+  "_src_reader": "0e75227a"
  },
  "light-0400": {
   "translation_tr": "(esk.) çok endişelenmek, korkudan perişan olmak",
@@ -3114,8 +3185,22 @@
     "note_tr": "birine / bir şeye saldırmak, bir şeye karşı mücadele etmek: Die Soldaten rennen gegen die Festung an."
    }
   ],
-  "_src": "3e828c85",
-  "_src_reader": "3e828c85"
+  "sense_marks": [
+   {
+    "meaning_tr": "koşarak gelmek, koşa koşa gelmek"
+   },
+   {
+    "meaning_tr": "(rüzgâra vb. karşı) koşmak"
+   },
+   {
+    "meaning_tr": "(konuş.) (koşarken) çarpmak, toslamak"
+   },
+   {
+    "meaning_tr": "(birine / bir şeye) saldırmak, hücum etmek"
+   }
+  ],
+  "_src": "d721f4d5",
+  "_src_reader": "d721f4d5"
  },
  "light-0405": {
   "translation_tr": "(edebî) (birine) çekmek, (birine) benzemek",
@@ -3283,8 +3368,13 @@
     }
    ]
   },
-  "_src": "c1faf597",
-  "_src_reader": "c1faf597"
+  "sense_marks": [
+   {
+    "meaning_tr": "birden dolmak, içeri akmak (su için), gelmek (anne sütü için)"
+   }
+  ],
+  "_src": "9d5d0ff8",
+  "_src_reader": "9d5d0ff8"
  },
  "light-0419": {
   "translation_tr": "yemin ettirmek, sadakat yeminiyle bağlamak; (bir şeye bağlı kalmaya) yükümlü kılmak, yönlendirmek, (bir şeyin etrafında) kenetlemek",
@@ -3308,8 +3398,22 @@
     "note_tr": "birinin yerine geçmek: Ich springe heute für meine kranke Kollegin ein."
    }
   ],
-  "_src": "ec4acaa1",
-  "_src_reader": "ec4acaa1"
+  "sense_marks": [
+   {
+    "meaning_tr": "(birinin) yerine geçmek, (birine) vekâlet etmek, yardıma koşmak"
+   },
+   {
+    "meaning_tr": "(spor) egzersize atlayarak başlamak"
+   },
+   {
+    "meaning_tr": "kilitlenmek, klik diye kapanmak"
+   },
+   {
+    "meaning_tr": "girinti yapmak, içeri çekik olmak (duvar için)"
+   }
+  ],
+  "_src": "fdfccb1f",
+  "_src_reader": "fdfccb1f"
  },
  "light-0421": {
   "translation_tr": "(kişisiz) iğrenç gelmek, tiksinti vermek (es ekelt mich — iğreniyorum); (birini) tiksindirmek, (birine) ters gelmek",
@@ -3915,8 +4019,13 @@
   "reflexive": {
    "translation_tr": "eğilmek, bel vermek"
   },
-  "_src": "2b640b04",
-  "_src_reader": "2b640b04"
+  "sense_marks": [
+   {
+    "meaning_tr": "(bir sokağa, yola) sapmak, dönmek"
+   }
+  ],
+  "_src": "42867b27",
+  "_src_reader": "42867b27"
  },
  "light-0472": {
   "translation_tr": "(yaz.) (birine bir şeyi) nasip etmek, (birine) nasip olmak; (yaz.) (bir yere) çağırmak; (resmî) (birine başvurusu hakkında) karar bildirmek",
@@ -3988,5 +4097,10 @@
   "translation_tr": "(konuş.) şişman adam, şişman kadın",
   "_src": "34973dbf",
   "_src_reader": "34973dbf"
+ },
+ "light-0485": {
+  "translation_tr": "telaşlı, telaş içinde, hummalı; (tıp, esk.) veremli",
+  "_src": "8ac5d670",
+  "_src_reader": "8ac5d670"
  }
 }

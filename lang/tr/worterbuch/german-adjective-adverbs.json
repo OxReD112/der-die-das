@@ -446,15 +446,16 @@
   "_src_reader": "054cff2a"
  },
  "adjective-078": {
-  "translation_tr": "doğru; doğru bir şekilde",
+  "translation_tr": "doğru; doğru bir şekilde; çok, gerçekten (sıfattan önce: richtig gut)",
   "example_tr": "Bu doğru adres.",
   "additional_examples": [
    {
     "example_tr": "Doğru hesapladın."
    }
   ],
-  "_src": "e277cd97",
-  "_src_reader": "a31d7f36"
+  "usage_note_tr": "“çok, gerçekten (sıfattan önce: richtig gut)”: Das war ein richtig guter Film. — Gerçekten iyi bir filmdi.",
+  "_src": "19c4657b",
+  "_src_reader": "8f2d1136"
  },
  "adjective-adverb-042": {
   "translation_tr": "nadir; nadiren",
@@ -1563,15 +1564,16 @@
   "_src_reader": "26394f49"
  },
  "adjective-adverb-142": {
-  "translation_tr": "ufak, küçük taneli; ince, zarif; ince ince",
+  "translation_tr": "ufak, küçük taneli; ince, zarif; ince ince; (konuş.) güzel, iyi (cevap olarak: tamam!)",
   "example_tr": "Soğanı ince ince doğra.",
   "additional_examples": [
    {
     "example_tr": "Bu ince bir kumaş."
    }
   ],
-  "_src": "bfa81e30",
-  "_src_reader": "3a520a99"
+  "usage_note_tr": "“(konuş.) güzel, iyi (cevap olarak: tamam!)”: „Fein, dann bis morgen!“ — “Tamam, o zaman yarın görüşürüz!”",
+  "_src": "ceaf9936",
+  "_src_reader": "5e15b8e1"
  },
  "adjective-075": {
   "translation_tr": "taze; yeni, az önce",

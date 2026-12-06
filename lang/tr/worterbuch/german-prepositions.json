@@ -70,7 +70,7 @@
   "_src_reader": "ff7f6c13"
  },
  "preposition-006": {
-  "translation_tr": "birinden, bir yerden (nereden); biri tarafından (Passiv, ortaç); bir şey hakkında, bir şeyden (anlatmak, duymak); (Genitiv hâli yerine) birinin, bir şeyin, aitlik",
+  "translation_tr": "birinden, bir yerden (nereden); biri tarafından (Passiv); bir şey hakkında, bir şeyden (anlatmak, duymak); (Genitiv hâli yerine) birinin, bir şeyin, aitlik; … büyüklüğünde, …lik (ölçüyle: eine Länge von 5 m)",
   "example_tr": "Hediye büyükannemden.",
   "government": [
    {
@@ -78,12 +78,12 @@
    }
   ],
   "forms_note_tr": "Birleşik biçim: vom = von dem.",
-  "usage_note_tr": "Nereden: von der Arbeit — işten, vom Arzt — doktordan. Zaman: von 9 bis 17 Uhr — saat 9.00'dan 17.00'ye kadar. Ne hakkında: Er erzählt von seiner Reise. — Yolculuğundan söz ediyor. Aitlik, özellikle konuşma dilinde: das Auto von meinem Bruder = das Auto meines Bruders — erkek kardeşimin arabası. Kim tarafından yapıldığı — Passiv cümlede ve ortaçla: Das Buch wurde von Kafka geschrieben. — Kitap Kafka tarafından yazıldı; die von ihr geleitete Schule — onun (kadın) yönettiği okul. Genitiv hâli yerine (sık): der Bau von Häusern — ev yapımı, eine Freundin von mir — kız arkadaşlarımdan biri.",
-  "_src": "fb549078",
-  "_src_reader": "19299cea"
+  "usage_note_tr": "Nereden: von der Arbeit — işten, vom Arzt — doktordan. Zaman: von 9 bis 17 Uhr — saat 9.00'dan 17.00'ye kadar. Ne hakkında: Er erzählt von seiner Reise. — Yolculuğundan söz ediyor. Aitlik, özellikle konuşma dilinde: das Auto von meinem Bruder = das Auto meines Bruders — erkek kardeşimin arabası. Kim tarafından yapıldığı — Passiv cümlede ve ortaçla: Das Buch wurde von Kafka geschrieben. — Kitap Kafka tarafından yazıldı; die von ihr geleitete Schule — onun (kadın) yönettiği okul. Genitiv hâli yerine (sık): der Bau von Häusern — ev yapımı, eine Freundin von mir — kız arkadaşlarımdan biri. “… büyüklüğünde, …lik (ölçüyle: eine Länge von 5 m)”: Wir messen eine Temperatur von 40 Grad. — 40 derecelik bir sıcaklık ölçüyoruz.",
+  "_src": "cd62d8c9",
+  "_src_reader": "07cbefbe"
  },
  "preposition-007": {
-  "translation_tr": "birine, birinin yanına; bir yere, bir etkinliğe (kişiye, yere, etkinliğe yön)",
+  "translation_tr": "birine, birinin yanına; bir yere, bir etkinliğe (kişiye, yere, etkinliğe yön); için, uğruna (amaç: zu deinem Schutz)",
   "example_tr": "Doktora gidiyorum.",
   "government": [
    {
@@ -91,9 +91,9 @@
    }
   ],
   "forms_note_tr": "Birleşik biçimler: zum = zu dem, zur = zu der.",
-  "usage_note_tr": "zu Hause — evde (ama nach Hause — eve). zu Fuß — yürüyerek. Amaç: zum Lernen — öğrenmek için. Mastar önündeki zu (Ich habe keine Zeit zu lesen) ve “fazla” anlamındaki zu (zu groß) edat değildir. zu cümlenin sonunda bir fiille birlikte duruyorsa (Mach die Tür zu), zumachen fiilinin bir parçasıdır.",
-  "_src": "a07d1af9",
-  "_src_reader": "ec578e5b"
+  "usage_note_tr": "zu Hause — evde (ama nach Hause — eve). zu Fuß — yürüyerek. Amaç: zum Lernen — öğrenmek için. Mastar önündeki zu (Ich habe keine Zeit zu lesen) ve “fazla” anlamındaki zu (zu groß) edat değildir. zu cümlenin sonunda bir fiille birlikte duruyorsa (Mach die Tür zu), zumachen fiilinin bir parçasıdır. “için, uğruna (amaç: zu deinem Schutz)”: Das mache ich nur zu deiner Sicherheit. — Bunu sadece senin güvenliğin için yapıyorum.",
+  "_src": "8b353bd3",
+  "_src_reader": "b4a44a14"
  },
  "preposition-008": {
   "translation_tr": "bir şeyden itibaren, bir yerden başlayarak (zaman, yer için)",

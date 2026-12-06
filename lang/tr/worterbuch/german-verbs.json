@@ -12,10 +12,11 @@
   "_src_reader": "479e3da8"
  },
  "verb-003": {
-  "translation_tr": "olmak",
+  "translation_tr": "olmak; (konuş.) yoluna girmek, düzelmek (olması gerektiği gibi)",
   "example_tr": "Doktor oluyor.",
-  "_src": "0ea8604c",
-  "_src_reader": "2143d1b9"
+  "usage_note_tr": "“(konuş.) yoluna girmek, düzelmek (olması gerektiği gibi)”: Keine Sorge, das wird schon wieder. — Merak etme, her şey yoluna girecek.",
+  "_src": "946ddc57",
+  "_src_reader": "31716c76"
  },
  "verb-004": {
   "translation_tr": "gitmek, yürümek",
@@ -596,8 +597,13 @@
     "note_tr": "birine / bir şeye rastlamak, beklenmedik bir şekilde karşılaşmak: Im Museum ist sie auf einen alten Bekannten getroffen."
    }
   ],
-  "_src": "db2de8a9",
-  "_src_reader": "3884732f"
+  "sense_marks": [
+   {
+    "meaning_tr": "(birine / bir şeye) rastlamak, denk gelmek, beklenmedik bir şekilde karşılaşmak"
+   }
+  ],
+  "_src": "b9ab4942",
+  "_src_reader": "dd0391a0"
  },
  "verb-058": {
   "translation_tr": "içmek",
@@ -816,15 +822,16 @@
   "_src_reader": "80c50fff"
  },
  "verb-074": {
-  "translation_tr": "kazanmak; yenmek",
+  "translation_tr": "kazanmak; yenmek; (ham madde, ürün) elde etmek, çıkarmak",
   "example_tr": "Takımımız maçı kazanıyor.",
   "complements": [
    {
     "note_tr": "birine karşı kazanmak, birini yenmek: Unsere Mannschaft hat gegen den Meister gewonnen."
    }
   ],
-  "_src": "2d932bb6",
-  "_src_reader": "61eef90a"
+  "usage_note_tr": "“(ham madde, ürün) elde etmek, çıkarmak”: Aus Zuckerrüben gewinnt man Zucker. — Şeker pancarından şeker elde edilir.",
+  "_src": "8f29cc2e",
+  "_src_reader": "5d14d35b"
  },
  "verb-075": {
   "translation_tr": "inanmak; sanmak",
@@ -1092,10 +1099,16 @@
   "_src_reader": "72d02488"
  },
  "verb-094": {
-  "translation_tr": "meydana gelmek; olmak",
+  "translation_tr": "meydana gelmek; olmak; (bir şeyin önünden, içinden) geçmek",
   "example_tr": "Dün ne oldu?",
-  "_src": "c06fae67",
-  "_src_reader": "59726dae"
+  "complements": [
+   {
+    "meaning_tr": "(bir şeyin önünden, içinden) geçmek",
+    "note_tr": "bir yerden geçmek: Auf dem Weg haben wir mehrere Dörfer passiert. — Yolda birkaç köyden geçtik."
+   }
+  ],
+  "_src": "aa11f43e",
+  "_src_reader": "092d2de3"
  },
  "verb-095": {
   "translation_tr": "hesaplamak; beklemek, hesaba katmak; (birileri / bir şeyler) arasında saymak, (bir şeye) dâhil etmek, (bir şeye) dâhil olmak",
@@ -1291,23 +1304,28 @@
   "_src_reader": "4f19f5d9"
  },
  "verb-113": {
-  "translation_tr": "dışarı çıkmak (eğlenmek için); sönmek (ışık için); (birinden / bir şeyden) çıkmak, kaynaklanmak, (bir şeyden) yola çıkmak, varsaymak",
+  "translation_tr": "dışarı çıkmak (eğlenmek için); sönmek (ışık için); (birinden / bir şeyden) çıkmak, kaynaklanmak, (bir şeyden) yola çıkmak, varsaymak; (birinin bir şeyi) bitmek, tükenmek (das Geld ging uns aus); sona ermek, bitmek (iyi, kötü, bir şeyle)",
   "example_tr": "Cuma akşamları sık sık dışarı çıkarız.",
   "complements": [
    {
     "meaning_tr": "(birinden / bir şeyden) çıkmak, kaynaklanmak, (bir şeyden) yola çıkmak, varsaymak",
     "note_tr": "birinden / bir şeyden çıkmak, kaynaklanmak: Von diesem Platz gehen fünf Straßen aus. / bir şeyden yola çıkmak, bir şeyi varsaymak: Wir gehen von falschen Zahlen aus."
+   },
+   {
+    "meaning_tr": "(birinin bir şeyi) bitmek, tükenmek (das Geld ging uns aus)",
+    "note_tr": "birinin bir şeyi bitiyor: Bald wird uns das Benzin ausgehen. — Yakında benzinimiz bitecek."
    }
   ],
-  "_src": "9b6c6bd7",
-  "_src_reader": "a035c793"
+  "usage_note_tr": "“sona ermek, bitmek (iyi, kötü, bir şeyle)”: Wie ist das Spiel ausgegangen? — Maç nasıl bitti? Die Geschichte ist gut ausgegangen. — Hikâye iyi bitti.",
+  "_src": "ce066c4e",
+  "_src_reader": "5ebc2c34"
  },
  "verb-114": {
-  "translation_tr": "kapatmak; (buluşmayı) kararlaştırmak",
-  "usage_note_tr": "“kapatmak” anlamında konuşma dilinde; nötr üslupta: ausschalten.",
+  "translation_tr": "kapatmak; (buluşmayı) kararlaştırmak; (tutar, pay) oluşturmak, etmek",
+  "usage_note_tr": "“kapatmak” anlamında konuşma dilinde; nötr üslupta: ausschalten. “(tutar, pay) oluşturmak, etmek”: Wasser macht etwa 60 Prozent des Körpers aus. — Su vücudun yaklaşık yüzde 60'ını oluşturur.",
   "example_tr": "Lütfen televizyonu kapat.",
-  "_src": "ed1e68ea",
-  "_src_reader": "33e5fe70"
+  "_src": "570bed2f",
+  "_src_reader": "e7dc1c0b"
  },
  "verb-115": {
   "translation_tr": "(giysiyi) çıkarmak; birinin üstünü çıkarmak",
@@ -1479,11 +1497,11 @@
   "_src_reader": "2a27fc88"
  },
  "verb-131": {
-  "translation_tr": "yapabilmek (izni olmak), olur (izin var)",
-  "usage_note_tr": "nicht dürfen — “olmaz, yasak”: Hier darf man nicht parken. Perfekt'te başka bir mastarla birlikte genellikle Ersatzinfinitiv kullanılır: Ich habe nicht mitkommen dürfen.",
+  "translation_tr": "yapabilmek (izni olmak), olur (izin var); (dürfte) muhtemelen, herhalde",
+  "usage_note_tr": "nicht dürfen — “olmaz, yasak”: Hier darf man nicht parken. Perfekt'te başka bir mastarla birlikte genellikle Ersatzinfinitiv kullanılır: Ich habe nicht mitkommen dürfen. “(dürfte) muhtemelen, herhalde”: Das dürfte der richtige Weg sein. — Bu herhalde doğru yol.",
   "example_tr": "Pencereyi açabilir miyim?",
-  "_src": "2150eb2a",
-  "_src_reader": "47ff64d1"
+  "_src": "000d2059",
+  "_src_reader": "9730b23a"
  },
  "verb-132": {
   "translation_tr": "duş almak",
@@ -2362,10 +2380,11 @@
   "_src_reader": "06747b9b"
  },
  "verb-201": {
-  "translation_tr": "doğa yürüyüşü yapmak; yaya gezmek",
+  "translation_tr": "doğa yürüyüşü yapmak; yaya gezmek; dolaşmak, (mec.) gezinmek, kaymak (bakış için), süzülmek (bulutlar için)",
   "example_tr": "Tatilde Alpler'de doğa yürüyüşü yapmayı severiz.",
-  "_src": "0884308a",
-  "_src_reader": "a69a9aa7"
+  "usage_note_tr": "“dolaşmak, (mec.) gezinmek, kaymak (bakış için), süzülmek (bulutlar için)”: Er ließ den Blick über die Bücher wandern. — Bakışlarını kitapların üzerinde gezdirdi.",
+  "_src": "48f6dac1",
+  "_src_reader": "ee0a51bc"
  },
  "verb-202": {
   "translation_tr": "çamaşır yıkamak; yıkamak",
@@ -6013,8 +6032,13 @@
   "translation_tr": "üşümek; donmak",
   "usage_note_tr": "Es friert — don yapıyor. Donmak (su için) — Perfekt sein ile: Der See ist gefroren.",
   "example_tr": "Üşüyorum, lütfen pencereyi kapat.",
-  "_src": "cc75e657",
-  "_src_reader": "95e27170"
+  "sense_marks": [
+   {
+    "meaning_tr": "donmak"
+   }
+  ],
+  "_src": "977552a2",
+  "_src_reader": "52c20dcf"
  },
  "verb-537": {
   "translation_tr": "götürmek; yönetmek; (bir şeye) yol açmak",
@@ -7347,8 +7371,13 @@
     "note_tr": "bir şeye bitişik olmak: Das Hotel stößt direkt an den Strand."
    }
   ],
-  "_src": "a8a78217",
-  "_src_reader": "751ff43c"
+  "sense_marks": [
+   {
+    "meaning_tr": "(bir şeye) bitişik olmak"
+   }
+  ],
+  "_src": "41e19b7c",
+  "_src_reader": "f5fc478f"
  },
  "verb-653": {
   "translation_tr": "grev yapmak",
@@ -7874,8 +7903,13 @@
     "note_tr": "bir şeyi"
    }
   ],
-  "_src": "f5e0c5d0",
-  "_src_reader": "80e5eb40"
+  "sense_marks": [
+   {
+    "meaning_tr": "yanmak"
+   }
+  ],
+  "_src": "553104a0",
+  "_src_reader": "f58bf96a"
  },
  "verb-696": {
   "translation_tr": "eğlenmek",
@@ -8644,7 +8678,7 @@
   "_src_reader": "092b6942"
  },
  "verb-760": {
-  "translation_tr": "(tutardan) kesmek, düşmek; (nevresimi, deriyi) çıkarmak, yüzmek; çekilmek, uzaklaşmak (askerler, duman için)",
+  "translation_tr": "(tutardan) kesmek, düşmek; (nevresimi, deriyi) çıkarmak, yüzmek; çekilmek, uzaklaşmak (askerler, duman için); (askerleri) geri çekmek",
   "usage_note_tr": "Nesneyle — hat abgezogen (kesti, çıkardı); çekilmek, uzaklaşmak — ist abgezogen: Die Truppen sind abgezogen. Der Rauch zieht ab. das Bett abziehen — nevresimleri çıkarmak; einem Tier das Fell abziehen — bir hayvanın derisini yüzmek.",
   "example_tr": "Masraflar maaştan kesiliyor.",
   "complements": [
@@ -8659,10 +8693,19 @@
    {
     "meaning_tr": "(nevresimi, deriyi) çıkarmak, yüzmek",
     "note_tr": "bir şeyi çıkarmak: Nach dem Besuch ziehe ich das Gästebett ab."
+   },
+   {
+    "meaning_tr": "(askerleri) geri çekmek",
+    "note_tr": "askerleri geri çekmek: Die Regierung hat ihre Soldaten aus dem Grenzgebiet abgezogen."
    }
   ],
-  "_src": "befe22a9",
-  "_src_reader": "b22ffbaf"
+  "sense_marks": [
+   {
+    "meaning_tr": "çekilmek, uzaklaşmak (askerler, duman için)"
+   }
+  ],
+  "_src": "34a192f3",
+  "_src_reader": "f75bdb5d"
  },
  "verb-761": {
   "translation_tr": "güncellemek",
@@ -11668,7 +11711,7 @@
   "_src_reader": "7c349a5b"
  },
  "verb-1036": {
-  "translation_tr": "geri vermek, iade etmek",
+  "translation_tr": "geri vermek, iade etmek; cevap vermek, karşılık vermek",
   "example_tr": "Kitabı sana gelecek hafta geri veririm.",
   "complements": [
    {
@@ -11678,8 +11721,9 @@
     "note_tr": "bir şeyi geri vermek"
    }
   ],
-  "_src": "02137db8",
-  "_src_reader": "8716d241"
+  "usage_note_tr": "“cevap vermek, karşılık vermek”: „Das stimmt doch nicht“, gab sie zurück. — “Bu doğru değil ki”, diye karşılık verdi.",
+  "_src": "9e7ad3f8",
+  "_src_reader": "c156b1ea"
  },
  "verb-1037": {
   "translation_tr": "(konuş.) geri almak",
@@ -20502,8 +20546,13 @@
     "note_tr": "bir şeyi alıp götürmek: Er hat den Müll fortgefahren."
    }
   ],
-  "_src": "47b23d0b",
-  "_src_reader": "d234302b"
+  "sense_marks": [
+   {
+    "meaning_tr": "(araçla) ayrılmak, uzaklaşmak"
+   }
+  ],
+  "_src": "f0b334ed",
+  "_src_reader": "c951d717"
  },
  "verb-1921": {
   "translation_tr": "(işi, geleneği) sürdürmek, devam ettirmek",
@@ -25741,8 +25790,16 @@
     "note_tr": "bir şeyi"
    }
   ],
-  "_src": "9cfdc485",
-  "_src_reader": "cb72722b"
+  "sense_marks": [
+   {
+    "meaning_tr": "kırılmak, paramparça olmak"
+   },
+   {
+    "meaning_tr": "(mec.) dağılmak, bitmek (dostluk, evlilik için)"
+   }
+  ],
+  "_src": "9d3abc6b",
+  "_src_reader": "2fb45fab"
  },
  "verb-2407": {
   "translation_tr": "dağılmak, çürüyüp gitmek, ufalanmak; (parçalara) bölünmek",
@@ -27981,8 +28038,13 @@
     "note_tr": "bir şeyi"
    }
   ],
-  "_src": "ec9965a2",
-  "_src_reader": "cd92efb7"
+  "sense_marks": [
+   {
+    "meaning_tr": "(sein ile) aynı eve taşınmak, birlikte yaşamaya başlamak"
+   }
+  ],
+  "_src": "8513acd2",
+  "_src_reader": "0db7d7b3"
  },
  "verb-2648": {
   "translation_tr": "(koltuğu, aynayı) ayarlamak, yerini değiştirmek; (geçidi) kapatmak, tıkamak; (yanlış yere) koymak; (sesini) değiştirmek",
@@ -29033,8 +29095,13 @@
     "note_tr": "bir şeyi (toprağı, patatesi)"
    }
   ],
-  "_src": "2da965b1",
-  "_src_reader": "7c9f2520"
+  "sense_marks": [
+   {
+    "meaning_tr": "hareket etmek, kalkmak"
+   }
+  ],
+  "_src": "3f03131e",
+  "_src_reader": "4d9b993f"
  },
  "verb-2791": {
   "translation_tr": "işlemeye başlamak, başlamak; kızarmak, kararmak, buğulanmak; (koşarak) hız almak; (limana) uğramak; (koşarken) çarpmak, toslamak; (bir şeye) karşı çıkmak, (bir şeye) karşı mücadele etmek",
@@ -29050,8 +29117,25 @@
     "note_tr": "bir şeye karşı çıkmak, bir şeye karşı mücadele etmek: gegen Vorurteile anlaufen"
    }
   ],
-  "_src": "137b0652",
-  "_src_reader": "92399616"
+  "sense_marks": [
+   {
+    "meaning_tr": "işlemeye başlamak, başlamak"
+   },
+   {
+    "meaning_tr": "kızarmak, kararmak, buğulanmak"
+   },
+   {
+    "meaning_tr": "(koşarak) hız almak"
+   },
+   {
+    "meaning_tr": "(koşarken) çarpmak, toslamak"
+   },
+   {
+    "meaning_tr": "(bir şeye) karşı çıkmak, (bir şeye) karşı mücadele etmek"
+   }
+  ],
+  "_src": "e72afcfe",
+  "_src_reader": "410d92aa"
  },
  "verb-2792": {
   "translation_tr": "(edebî) canlanmak, ferahlamak; (bir şeyle) ziyafet çekmek, (bir şeyin) tadını çıkarmak",
@@ -29142,8 +29226,13 @@
   "translation_tr": "(masayı, yeri) silmek, silip temizlemek; (tozu) almak, (gözyaşlarını) silmek; (bir şeyin üzerinde) elini gezdirmek; (sein ile) (bir yere) süzülmek, fırlamak",
   "usage_note_tr": "Staub wischen — toz almak; sich (Dativ) den Schweiß von der Stirn wischen — alnındaki teri silmek; (über den Bildschirm) wischen — (ekranda) parmağını kaydırmak. “(sein ile) (bir yere) süzülmek, fırlamak” anlamında — Perfekt sein ile: Die Katze ist ins Zimmer gewischt. — Kedi odaya süzülüverdi.",
   "example_tr": "Yemekten sonra Paul her zaman masayı siler.",
-  "_src": "6f607053",
-  "_src_reader": "ca6bc0ca"
+  "sense_marks": [
+   {
+    "meaning_tr": "(sein ile) (bir yere) süzülmek, fırlamak"
+   }
+  ],
+  "_src": "8816f6b3",
+  "_src_reader": "1e94a4d4"
  },
  "verb-2801": {
   "translation_tr": "aydınlatmak; (edebî) (bağlantıları, nedenleri) açıklığa kavuşturmak, netleştirmek",

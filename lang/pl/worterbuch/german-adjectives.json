@@ -1934,10 +1934,10 @@
   "_src_reader": "c6587bf9"
  },
  "adjective-400": {
-  "translation_pl": "prosty; parzysty",
+  "translation_pl": "prosty, prosto; parzysty",
   "example_pl": "Narysuj linijką prostą linię.",
-  "usage_note_pl": "eine gerade Zahl — liczba parzysta.",
-  "_src": "4fa17f48",
+  "usage_note_pl": "eine gerade Zahl — liczba parzysta. „prosty, prosto”: Der Rauch steigt gerade nach oben. — Dym unosi się prosto w górę.",
+  "_src": "e0d013c1",
   "_src_reader": "6e7b78d6"
  },
  "adjective-401": {

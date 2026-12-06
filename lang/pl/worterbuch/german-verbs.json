@@ -12,10 +12,11 @@
   "_src_reader": "479e3da8"
  },
  "verb-003": {
-  "translation_pl": "stawać się, zostawać",
+  "translation_pl": "stawać się, zostawać; (pot.) ułożyć się, udać się (jak trzeba)",
   "example_pl": "Zostaje lekarką.",
-  "_src": "0ea8604c",
-  "_src_reader": "2143d1b9"
+  "usage_note_pl": "„(pot.) ułożyć się, udać się (jak trzeba)”: Keine Sorge, das wird schon wieder. — Nie martw się, wszystko się ułoży.",
+  "_src": "946ddc57",
+  "_src_reader": "31716c76"
  },
  "verb-004": {
   "translation_pl": "iść, chodzić",
@@ -596,8 +597,13 @@
     "note_pl": "natknąć się na kogoś, na coś, niespodziewanie spotkać: Im Museum ist sie auf einen alten Bekannten getroffen."
    }
   ],
-  "_src": "db2de8a9",
-  "_src_reader": "3884732f"
+  "sense_marks": [
+   {
+    "meaning_pl": "natknąć się, natrafić (na kogoś, na coś), niespodziewanie spotkać"
+   }
+  ],
+  "_src": "b9ab4942",
+  "_src_reader": "dd0391a0"
  },
  "verb-058": {
   "translation_pl": "pić",
@@ -816,15 +822,16 @@
   "_src_reader": "80c50fff"
  },
  "verb-074": {
-  "translation_pl": "wygrywać; zwyciężać",
+  "translation_pl": "wygrywać; zwyciężać; wydobywać, pozyskiwać (surowiec, produkt)",
   "example_pl": "Nasza drużyna wygrywa mecz.",
   "complements": [
    {
     "note_pl": "wygrywać z kimś, pokonywać kogoś: Unsere Mannschaft hat gegen den Meister gewonnen."
    }
   ],
-  "_src": "2d932bb6",
-  "_src_reader": "61eef90a"
+  "usage_note_pl": "„wydobywać, pozyskiwać (surowiec, produkt)”: Aus Zuckerrüben gewinnt man Zucker. — Z buraków cukrowych pozyskuje się cukier.",
+  "_src": "8f29cc2e",
+  "_src_reader": "5d14d35b"
  },
  "verb-075": {
   "translation_pl": "wierzyć; sądzić",
@@ -1092,10 +1099,16 @@
   "_src_reader": "72d02488"
  },
  "verb-094": {
-  "translation_pl": "dziać się; zdarzać się",
+  "translation_pl": "dziać się; zdarzać się; przechodzić, przejeżdżać (obok czegoś, przez coś)",
   "example_pl": "Co się wczoraj stało?",
-  "_src": "c06fae67",
-  "_src_reader": "59726dae"
+  "complements": [
+   {
+    "meaning_pl": "przechodzić, przejeżdżać (obok czegoś, przez coś)",
+    "note_pl": "mijać coś, przejeżdżać przez coś: Auf dem Weg haben wir mehrere Dörfer passiert. — Po drodze przejechaliśmy przez kilka wsi."
+   }
+  ],
+  "_src": "aa11f43e",
+  "_src_reader": "092d2de3"
  },
  "verb-095": {
   "translation_pl": "liczyć, obliczać; spodziewać się, liczyć (na coś); zaliczać (do kogoś, czegoś), zaliczać się (do)",
@@ -1291,23 +1304,28 @@
   "_src_reader": "4f19f5d9"
  },
  "verb-113": {
-  "translation_pl": "wychodzić gdzieś (dla rozrywki); gasnąć (o świetle); wychodzić (od kogoś, czegoś), opierać się (na czymś), zakładać",
+  "translation_pl": "wychodzić gdzieś (dla rozrywki); gasnąć (o świetle); wychodzić (od kogoś, czegoś), opierać się (na czymś), zakładać; kończyć się, wyczerpywać się (komuś: das Geld ging uns aus); kończyć się (dobrze, źle, czymś)",
   "example_pl": "W piątek wieczorem często gdzieś wychodzimy.",
   "complements": [
    {
     "meaning_pl": "wychodzić (od kogoś, czegoś), opierać się (na czymś), zakładać",
     "note_pl": "wychodzić od kogoś, czegoś: Von diesem Platz gehen fünf Straßen aus. / opierać się na czymś, zakładać: Wir gehen von falschen Zahlen aus."
+   },
+   {
+    "meaning_pl": "kończyć się, wyczerpywać się (komuś: das Geld ging uns aus)",
+    "note_pl": "komuś kończy się coś: Bald wird uns das Benzin ausgehen. — Wkrótce skończy nam się benzyna."
    }
   ],
-  "_src": "9b6c6bd7",
-  "_src_reader": "a035c793"
+  "usage_note_pl": "„kończyć się (dobrze, źle, czymś)”: Wie ist das Spiel ausgegangen? — Jak skończył się mecz? Die Geschichte ist gut ausgegangen. — Historia skończyła się dobrze.",
+  "_src": "ce066c4e",
+  "_src_reader": "5ebc2c34"
  },
  "verb-114": {
-  "translation_pl": "wyłączać; umawiać się (na spotkanie)",
-  "usage_note_pl": "W znaczeniu „wyłączać” — potocznie; neutralnie — ausschalten.",
+  "translation_pl": "wyłączać; umawiać się (na spotkanie); stanowić, wynosić (kwotę, część)",
+  "usage_note_pl": "W znaczeniu „wyłączać” — potocznie; neutralnie — ausschalten. „stanowić, wynosić (kwotę, część)”: Wasser macht etwa 60 Prozent des Körpers aus. — Woda stanowi około 60 procent ciała.",
   "example_pl": "Wyłącz, proszę, telewizor.",
-  "_src": "ed1e68ea",
-  "_src_reader": "33e5fe70"
+  "_src": "570bed2f",
+  "_src_reader": "e7dc1c0b"
  },
  "verb-115": {
   "translation_pl": "zdejmować (ubranie); rozbierać",
@@ -1479,11 +1497,11 @@
   "_src_reader": "2a27fc88"
  },
  "verb-131": {
-  "translation_pl": "móc (mieć pozwolenie), można",
-  "usage_note_pl": "nicht dürfen — „nie wolno”: Hier darf man nicht parken. Z innym bezokolicznikiem w czasie Perfekt zwykle używa się formy Ersatzinfinitiv: Ich habe nicht mitkommen dürfen.",
+  "translation_pl": "móc (mieć pozwolenie), można; (dürfte) prawdopodobnie, zapewne",
+  "usage_note_pl": "nicht dürfen — „nie wolno”: Hier darf man nicht parken. Z innym bezokolicznikiem w czasie Perfekt zwykle używa się formy Ersatzinfinitiv: Ich habe nicht mitkommen dürfen. „(dürfte) prawdopodobnie, zapewne”: Das dürfte der richtige Weg sein. — To prawdopodobnie właściwa droga.",
   "example_pl": "Mogę otworzyć okno?",
-  "_src": "2150eb2a",
-  "_src_reader": "47ff64d1"
+  "_src": "000d2059",
+  "_src_reader": "9730b23a"
  },
  "verb-132": {
   "translation_pl": "brać prysznic",
@@ -2362,10 +2380,11 @@
   "_src_reader": "06747b9b"
  },
  "verb-201": {
-  "translation_pl": "chodzić na piesze wycieczki; wędrować",
+  "translation_pl": "chodzić na piesze wycieczki; wędrować; błąkać się, (przen.) błądzić, przesuwać się (o spojrzeniu), płynąć (o chmurach)",
   "example_pl": "Na urlopie chętnie chodzimy na piesze wycieczki w Alpach.",
-  "_src": "0884308a",
-  "_src_reader": "a69a9aa7"
+  "usage_note_pl": "„błąkać się, (przen.) błądzić, przesuwać się (o spojrzeniu), płynąć (o chmurach)”: Er ließ den Blick über die Bücher wandern. — Powiódł wzrokiem po książkach.",
+  "_src": "48f6dac1",
+  "_src_reader": "ee0a51bc"
  },
  "verb-202": {
   "translation_pl": "prać; myć",
@@ -6013,8 +6032,13 @@
   "translation_pl": "marznąć; zamarzać",
   "usage_note_pl": "Es friert — chwyta mróz. Zamarznąć (o wodzie) — Perfekt z sein: Der See ist gefroren.",
   "example_pl": "Marznę, zamknij, proszę, okno.",
-  "_src": "cc75e657",
-  "_src_reader": "95e27170"
+  "sense_marks": [
+   {
+    "meaning_pl": "zamarzać"
+   }
+  ],
+  "_src": "977552a2",
+  "_src_reader": "52c20dcf"
  },
  "verb-537": {
   "translation_pl": "prowadzić; kierować; doprowadzać (do czegoś)",
@@ -7347,8 +7371,13 @@
     "note_pl": "graniczyć z czymś: Das Hotel stößt direkt an den Strand."
    }
   ],
-  "_src": "a8a78217",
-  "_src_reader": "751ff43c"
+  "sense_marks": [
+   {
+    "meaning_pl": "graniczyć (z czymś)"
+   }
+  ],
+  "_src": "41e19b7c",
+  "_src_reader": "f5fc478f"
  },
  "verb-653": {
   "translation_pl": "strajkować",
@@ -7874,8 +7903,13 @@
     "note_pl": "coś"
    }
   ],
-  "_src": "f5e0c5d0",
-  "_src_reader": "80e5eb40"
+  "sense_marks": [
+   {
+    "meaning_pl": "spalać się"
+   }
+  ],
+  "_src": "553104a0",
+  "_src_reader": "f58bf96a"
  },
  "verb-696": {
   "translation_pl": "bawić się",
@@ -8644,7 +8678,7 @@
   "_src_reader": "092b6942"
  },
  "verb-760": {
-  "translation_pl": "odejmować, potrącać (z kwoty); ściągać (skórę, pościel); odchodzić, ulatniać się (o wojsku, dymie)",
+  "translation_pl": "odejmować, potrącać (z kwoty); ściągać (skórę, pościel); odchodzić, ulatniać się (o wojsku, dymie); wycofywać (wojska)",
   "usage_note_pl": "Z dopełnieniem — hat abgezogen (odjął, ściągnął); odchodzić, ulatniać się — ist abgezogen: Die Truppen sind abgezogen. Der Rauch zieht ab. das Bett abziehen — ściągnąć pościel; einem Tier das Fell abziehen — ściągnąć skórę ze zwierzęcia.",
   "example_pl": "Koszty są potrącane z pensji.",
   "complements": [
@@ -8659,10 +8693,19 @@
    {
     "meaning_pl": "ściągać (skórę, pościel)",
     "note_pl": "ściągać coś: Nach dem Besuch ziehe ich das Gästebett ab."
+   },
+   {
+    "meaning_pl": "wycofywać (wojska)",
+    "note_pl": "wycofywać wojska: Die Regierung hat ihre Soldaten aus dem Grenzgebiet abgezogen."
    }
   ],
-  "_src": "befe22a9",
-  "_src_reader": "b22ffbaf"
+  "sense_marks": [
+   {
+    "meaning_pl": "odchodzić, ulatniać się (o wojsku, dymie)"
+   }
+  ],
+  "_src": "34a192f3",
+  "_src_reader": "f75bdb5d"
  },
  "verb-761": {
   "translation_pl": "aktualizować",
@@ -11674,7 +11717,7 @@
   "_src_reader": "7c349a5b"
  },
  "verb-1036": {
-  "translation_pl": "zwracać, oddawać",
+  "translation_pl": "zwracać, oddawać; odpowiedzieć, zaoponować",
   "example_pl": "Oddam ci książkę w przyszłym tygodniu.",
   "complements": [
    {
@@ -11684,8 +11727,9 @@
     "note_pl": "zwracać coś"
    }
   ],
-  "_src": "02137db8",
-  "_src_reader": "8716d241"
+  "usage_note_pl": "„odpowiedzieć, zaoponować”: „Das stimmt doch nicht“, gab sie zurück. — „Przecież to nieprawda” — odparła.",
+  "_src": "9e7ad3f8",
+  "_src_reader": "c156b1ea"
  },
  "verb-1037": {
   "translation_pl": "(pot.) dostać z powrotem",
@@ -20508,8 +20552,13 @@
     "note_pl": "wywozić coś: Er hat den Müll fortgefahren."
    }
   ],
-  "_src": "47b23d0b",
-  "_src_reader": "d234302b"
+  "sense_marks": [
+   {
+    "meaning_pl": "odjeżdżać, wyjeżdżać"
+   }
+  ],
+  "_src": "f0b334ed",
+  "_src_reader": "c951d717"
  },
  "verb-1921": {
   "translation_pl": "kontynuować (dzieło, tradycję), prowadzić dalej",
@@ -25747,8 +25796,16 @@
     "note_pl": "coś"
    }
   ],
-  "_src": "9cfdc485",
-  "_src_reader": "cb72722b"
+  "sense_marks": [
+   {
+    "meaning_pl": "rozbijać się, łamać się (na kawałki)"
+   },
+   {
+    "meaning_pl": "(przen.) rozpadać się (o przyjaźni, małżeństwie)"
+   }
+  ],
+  "_src": "9d3abc6b",
+  "_src_reader": "2fb45fab"
  },
  "verb-2407": {
   "translation_pl": "rozpadać się, niszczeć, rozsypywać się; (na części) dzielić się",
@@ -27987,8 +28044,13 @@
     "note_pl": "coś"
    }
   ],
-  "_src": "ec9965a2",
-  "_src_reader": "cd92efb7"
+  "sense_marks": [
+   {
+    "meaning_pl": "(z sein) zamieszkać razem"
+   }
+  ],
+  "_src": "8513acd2",
+  "_src_reader": "0db7d7b3"
  },
  "verb-2648": {
   "translation_pl": "regulować, przestawiać (siedzenie, lusterko); zastawiać (przejście); przestawiać (w złe miejsce); zmieniać (głos)",
@@ -29039,8 +29101,13 @@
     "note_pl": "coś (ziemię, ziemniaki)"
    }
   ],
-  "_src": "2da965b1",
-  "_src_reader": "7c9f2520"
+  "sense_marks": [
+   {
+    "meaning_pl": "ruszać (z miejsca)"
+   }
+  ],
+  "_src": "3f03131e",
+  "_src_reader": "4d9b993f"
  },
  "verb-2791": {
   "translation_pl": "ruszyć, rozpocząć się; poczerwienieć, pociemnieć, zaparować; brać rozbieg; zawijać (do portu); wpadać (na coś w biegu); występować, walczyć (przeciwko czemuś)",
@@ -29056,8 +29123,25 @@
     "note_pl": "występować, walczyć przeciwko czemuś: gegen Vorurteile anlaufen"
    }
   ],
-  "_src": "137b0652",
-  "_src_reader": "92399616"
+  "sense_marks": [
+   {
+    "meaning_pl": "ruszyć, rozpocząć się"
+   },
+   {
+    "meaning_pl": "poczerwienieć, pociemnieć, zaparować"
+   },
+   {
+    "meaning_pl": "brać rozbieg"
+   },
+   {
+    "meaning_pl": "wpadać (na coś w biegu)"
+   },
+   {
+    "meaning_pl": "występować, walczyć (przeciwko czemuś)"
+   }
+  ],
+  "_src": "e72afcfe",
+  "_src_reader": "410d92aa"
  },
  "verb-2792": {
   "translation_pl": "(podn.) pokrzepić się, orzeźwić się; uraczyć się, delektować się (czymś)",
@@ -29148,8 +29232,13 @@
   "translation_pl": "wycierać, przecierać (stół, podłogę); ścierać, ocierać (kurz, łzy); przesuwać (ręką po czymś); (z sein) czmychnąć, śmignąć (dokądś)",
   "usage_note_pl": "Staub wischen — ścierać kurz; sich (Dativ) den Schweiß von der Stirn wischen — otrzeć pot z czoła; (über den Bildschirm) wischen — przesunąć palcem (po ekranie). „Czmychnąć (dokądś)” — Perfekt z sein: Die Katze ist ins Zimmer gewischt. — Kot czmychnął do pokoju.",
   "example_pl": "Po jedzeniu Paul zawsze przeciera stół.",
-  "_src": "6f607053",
-  "_src_reader": "ca6bc0ca"
+  "sense_marks": [
+   {
+    "meaning_pl": "(z sein) czmychnąć, śmignąć (dokądś)"
+   }
+  ],
+  "_src": "8816f6b3",
+  "_src_reader": "1e94a4d4"
  },
  "verb-2801": {
   "translation_pl": "oświetlać; (podn.) naświetlać, wyjaśniać (związki, przyczyny)",
