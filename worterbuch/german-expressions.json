@@ -60314,7 +60314,8 @@
         "scope": "clause",
         "anchor": 0,
         "no_finite_between": true,
-        "no_finite_after": true
+        "no_finite_after": true,
+        "list_commas": true
       }
     ],
     "tests": {
@@ -60322,12 +60323,14 @@
         "Ob Sommer oder Winter, er fährt jeden Tag mit dem Rad.",
         "Ob jung oder alt – alle machen mit.",
         "Ob Regen oder Sonne, wir gehen spazieren.",
-        "Ob mit dem Auto oder zu Fuß, der Weg ist weit."
+        "Ob mit dem Auto oder zu Fuß, der Weg ist weit.",
+        "Ob Montag, Dienstag oder Mittwoch, ich habe keine Zeit."
       ],
       "negative": [
         "Ich weiß nicht, ob er kommt oder nicht.",
         "Er fragt, ob sie Tee oder Kaffee möchte.",
-        "Ob er heute oder morgen kommt, weiß ich nicht."
+        "Ob er heute oder morgen kommt, weiß ich nicht.",
+        "Ob er kommt, ob sie bleibt oder nicht, ist egal."
       ]
     }
   },
@@ -69508,6 +69511,352 @@
       "negative": [
         "Beim Kauf nehmen wir uns Zeit.",
         "Er nahm am Kauf teil."
+      ]
+    }
+  },
+  {
+    "id": "expression-485",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "dem / allem Anschein nach",
+    "translation_ru": "по всей видимости, судя по всему",
+    "translation_en": "to all appearances, apparently",
+    "example_de": "Allem Anschein nach hat er den Zug verpasst.",
+    "example_ru": "По всей видимости, он опоздал на поезд.",
+    "example_en": "To all appearances, he missed the train.",
+    "notes_ru": [
+      "Слова стоят подряд и не меняются; в начале предложения или в середине: Sie ist allem Anschein nach schon nach Hause gegangen. Вариант dem Anschein nach — то же значение: Dem Anschein nach war alles in Ordnung.",
+      "Не путать: sich den Anschein geben — делать вид; nach allem, was … — после всего, что …"
+    ],
+    "notes_en": [
+      "The words come together and do not change; at the start of the sentence or in the middle: Sie ist allem Anschein nach schon nach Hause gegangen. The variant dem Anschein nach means the same: Dem Anschein nach war alles in Ordnung.",
+      "Do not confuse: sich den Anschein geben — to pretend; nach allem, was … — after everything that …"
+    ],
+    "related_ids": [
+      "noun-3871",
+      "adverb-387",
+      "preposition-004"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Anschein",
+    "source": "Duden, Anschein, Wendungen: «dem/allem Anschein nach (vermutlich; offenbar; anscheinend)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "allem",
+              "dem"
+            ]
+          },
+          {
+            "form": "Anschein"
+          },
+          {
+            "form": "nach",
+            "not_next_capital": true,
+            "not_next_determiner": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Allem Anschein nach hat er den Zug verpasst.",
+        "Sie ist allem Anschein nach schon nach Hause gegangen.",
+        "Dem Anschein nach war alles in Ordnung."
+      ],
+      "negative": [
+        "Er gab sich den Anschein, nach Hause zu gehen.",
+        "Nach allem, was passiert ist, bleibe ich hier.",
+        "Es hat den Anschein, als ob er krank wäre.",
+        "Er folgte dem Anschein nach Norden."
+      ]
+    }
+  },
+  {
+    "id": "expression-486",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "alles auf eine Karte setzen",
+    "translation_ru": "поставить всё на одну карту, рисковать всем",
+    "translation_en": "to stake everything on one card, to put all one's eggs in one basket",
+    "example_de": "Er setzt alles auf eine Karte.",
+    "example_ru": "Он ставит всё на одну карту.",
+    "example_en": "He is staking everything on one card.",
+    "notes_ru": [
+      "Части стоят в рамке предложения: Man sollte nicht alles auf eine Karte setzen. Не путать с прямым значением: Er setzt seinen Namen auf die Karte — пишет своё имя на открытке."
+    ],
+    "notes_en": [
+      "The parts sit in the sentence frame: Man sollte nicht alles auf eine Karte setzen. Do not confuse with the literal sense: Er setzt seinen Namen auf die Karte — he writes his name on the card."
+    ],
+    "related_ids": [
+      "noun-072",
+      "verb-319"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Karte",
+    "source": "Duden, Karte 5, Wendungen: «alles auf eine Karte setzen (alles riskieren)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{setzen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
+            ]
+          },
+          {
+            "form": "alles auf eine Karte"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "clause_rest": [],
+        "no_group_between": true
+      },
+      {
+        "parts": [
+          {
+            "form": "alles auf eine Karte"
+          },
+          {
+            "form": [
+              "{setzen}",
+              "zu {setzen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "clause_rest": [
+          "bin",
+          "bist",
+          "ist",
+          "sind",
+          "seid",
+          "war",
+          "warst",
+          "waren",
+          "wart",
+          "wäre",
+          "wären",
+          "sei",
+          "habe",
+          "hast",
+          "hat",
+          "haben",
+          "habt",
+          "hatte",
+          "hattest",
+          "hatten",
+          "hattet",
+          "hätte",
+          "hätten",
+          "kann",
+          "kannst",
+          "können",
+          "könnt",
+          "konnte",
+          "konnten",
+          "könnte",
+          "könnten",
+          "muss",
+          "musst",
+          "müssen",
+          "musste",
+          "mussten",
+          "müsste",
+          "soll",
+          "sollst",
+          "sollen",
+          "sollte",
+          "sollten",
+          "will",
+          "willst",
+          "wollen",
+          "wollte",
+          "wollten",
+          "darf",
+          "durfte",
+          "dürfte",
+          "mag",
+          "möchte",
+          "wird",
+          "wirst",
+          "werden",
+          "werdet",
+          "würde",
+          "würden",
+          "werde",
+          "wurde",
+          "wurden",
+          "haben",
+          "sein",
+          "werden",
+          "lassen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er setzt alles auf eine Karte.",
+        "Man sollte nicht alles auf eine Karte setzen.",
+        "Sie hat alles auf eine Karte gesetzt."
+      ],
+      "negative": [
+        "Er setzt seinen Namen auf die Karte.",
+        "Sie setzt eine Karte auf die andere.",
+        "Er setzt alles auf eine Lösung."
+      ]
+    }
+  },
+  {
+    "id": "expression-487",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "auf die falsche Karte setzen",
+    "translation_ru": "сделать ставку не на то, поставить не на ту лошадь",
+    "translation_en": "to back the wrong horse",
+    "example_de": "Mit diesem Projekt hat die Firma auf die falsche Karte gesetzt.",
+    "example_ru": "С этим проектом фирма сделала ставку не на то.",
+    "example_en": "With this project the company backed the wrong horse.",
+    "notes_ru": [
+      "О поддержке дела или человека, которые оказались ошибкой или неудачей: Sie hat bei der Wahl auf die falsche Karte gesetzt."
+    ],
+    "notes_en": [
+      "About backing a cause or person that turns out to be wrong or unsuccessful: Sie hat bei der Wahl auf die falsche Karte gesetzt."
+    ],
+    "related_ids": [
+      "noun-072",
+      "verb-319"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Karte",
+    "source": "Duden, Karte 5, Wendungen: «auf die falsche Karte setzen (eine Sache unterstützen, die sich als falsch oder erfolglos erweist)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{setzen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
+            ]
+          },
+          {
+            "form": "auf die falsche Karte"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "clause_rest": [],
+        "no_group_between": true
+      },
+      {
+        "parts": [
+          {
+            "form": "auf die falsche Karte"
+          },
+          {
+            "form": [
+              "{setzen}",
+              "zu {setzen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "clause_rest": [
+          "bin",
+          "bist",
+          "ist",
+          "sind",
+          "seid",
+          "war",
+          "warst",
+          "waren",
+          "wart",
+          "wäre",
+          "wären",
+          "sei",
+          "habe",
+          "hast",
+          "hat",
+          "haben",
+          "habt",
+          "hatte",
+          "hattest",
+          "hatten",
+          "hattet",
+          "hätte",
+          "hätten",
+          "kann",
+          "kannst",
+          "können",
+          "könnt",
+          "konnte",
+          "konnten",
+          "könnte",
+          "könnten",
+          "muss",
+          "musst",
+          "müssen",
+          "musste",
+          "mussten",
+          "müsste",
+          "soll",
+          "sollst",
+          "sollen",
+          "sollte",
+          "sollten",
+          "will",
+          "willst",
+          "wollen",
+          "wollte",
+          "wollten",
+          "darf",
+          "durfte",
+          "dürfte",
+          "mag",
+          "möchte",
+          "wird",
+          "wirst",
+          "werden",
+          "werdet",
+          "würde",
+          "würden",
+          "werde",
+          "wurde",
+          "wurden",
+          "haben",
+          "sein",
+          "werden",
+          "lassen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Mit diesem Projekt hat die Firma auf die falsche Karte gesetzt.",
+        "Sie setzte bei der Wahl auf die falsche Karte."
+      ],
+      "negative": [
+        "Er legte die falsche Karte auf den Tisch.",
+        "Er setzt seinen Namen auf die Karte.",
+        "Er setzte die Tasse auf die falsche Karte."
       ]
     }
   }

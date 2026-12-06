@@ -134483,5 +134483,243 @@
         "text": "setzt durch, hat durchgesetzt"
       }
     ]
+  },
+  {
+    "id": "verb-2807",
+    "infinitive": "umspannen",
+    "separable_prefix": "um",
+    "translation_ru": "перепрягать (лошадей); (электр.) трансформировать (ток)",
+    "translation_en": "to change (horses), to reharness; (electrical engineering) to transform (current)",
+    "auxiliary": "haben",
+    "usage_note_ru": "Отделяемый: spannt um, spannte um, hat umgespannt; umzuspannen. die Pferde umspannen; den Strom auf 12 Volt umspannen. Не путать: umspannen (неотделяемый: umspannt, hat umspannt) — обхватывать, охватывать.",
+    "usage_note_en": "Separable: spannt um, spannte um, hat umgespannt; umzuspannen. die Pferde umspannen; den Strom auf 12 Volt umspannen. Do not confuse: umspannen (inseparable: umspannt, hat umspannt) — to clasp, to span.",
+    "example_de": "Am Gasthof wurden die Pferde umgespannt.",
+    "example_cloze": "Am Gasthof wurden die Pferde {{c1::umgespannt}}.",
+    "example_ru": "У постоялого двора перепрягли лошадей.",
+    "example_en": "The horses were changed at the inn.",
+    "perfect_form": "haben umgespannt",
+    "forms": {
+      "Präsens": {
+        "ich": "spanne um",
+        "du": "spannst um",
+        "er/sie/es": "spannt um",
+        "wir": "spannen um",
+        "ihr": "spannt um",
+        "sie": "spannen um"
+      },
+      "Präteritum": {
+        "ich": "spannte um",
+        "du": "spanntest um",
+        "er/sie/es": "spannte um",
+        "wir": "spannten um",
+        "ihr": "spanntet um",
+        "sie": "spannten um"
+      },
+      "Konjunktiv II": {
+        "ich": "spannte um",
+        "du": "spanntest um",
+        "er/sie/es": "spannte um",
+        "wir": "spannten um",
+        "ihr": "spanntet um",
+        "sie": "spannten um"
+      },
+      "Imperativ": {
+        "du": "Spann um!",
+        "ihr": "Spannt um!",
+        "Sie": "Spannen Sie um!"
+      }
+    },
+    "complements": [
+      {
+        "pattern": "Akkusativ",
+        "note_ru": "перепрягать кого-либо, трансформировать что-либо",
+        "note_en": "to change (horses), to transform something"
+      }
+    ],
+    "see_also": [
+      {
+        "id": "verb-2808",
+        "text": "umspannt, hat umspannt"
+      }
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/umspannen_umgespannt"
+  },
+  {
+    "id": "verb-2808",
+    "infinitive": "umspannen",
+    "translation_ru": "обхватывать (руками), охватывать; охватывать, включать (период, область)",
+    "translation_en": "to clasp, to encircle (with one's arms or hands); to span, to cover (a period, an area)",
+    "auxiliary": "haben",
+    "usage_note_ru": "Неотделяемый: umspannt, umspannte, hat umspannt; zu umspannen. einen Ball mit beiden Händen umspannen — обхватить мяч обеими руками; die Ausstellung umspannt drei Jahrzehnte — выставка охватывает три десятилетия. Не путать: umspannen (отделяемый: spannt um, hat umgespannt) — перепрягать.",
+    "usage_note_en": "Inseparable: umspannt, umspannte, hat umspannt; zu umspannen. einen Ball mit beiden Händen umspannen — to clasp a ball with both hands; die Ausstellung umspannt drei Jahrzehnte — the exhibition spans three decades. Do not confuse: umspannen (separable: spannt um, hat umgespannt) — to change (horses).",
+    "example_de": "Die Mutter umspannte die kleine Hand des Kindes.",
+    "example_cloze": "Die Mutter {{c1::umspannte}} die kleine Hand des Kindes.",
+    "example_ru": "Мать обхватила маленькую ручку ребёнка.",
+    "example_en": "The mother clasped the child's small hand.",
+    "perfect_form": "haben umspannt",
+    "forms": {
+      "Präsens": {
+        "ich": "umspanne",
+        "du": "umspannst",
+        "er/sie/es": "umspannt",
+        "wir": "umspannen",
+        "ihr": "umspannt",
+        "sie": "umspannen"
+      },
+      "Präteritum": {
+        "ich": "umspannte",
+        "du": "umspanntest",
+        "er/sie/es": "umspannte",
+        "wir": "umspannten",
+        "ihr": "umspanntet",
+        "sie": "umspannten"
+      },
+      "Konjunktiv II": {
+        "ich": "umspannte",
+        "du": "umspanntest",
+        "er/sie/es": "umspannte",
+        "wir": "umspannten",
+        "ihr": "umspanntet",
+        "sie": "umspannten"
+      },
+      "Imperativ": {
+        "du": "Umspann!",
+        "ihr": "Umspannt!",
+        "Sie": "Umspannen Sie!"
+      }
+    },
+    "complements": [
+      {
+        "pattern": "Akkusativ",
+        "note_ru": "обхватывать, охватывать кого-, что-либо",
+        "note_en": "to clasp, to span someone or something"
+      }
+    ],
+    "see_also": [
+      {
+        "id": "verb-2807",
+        "text": "spannt um, hat umgespannt"
+      }
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/umspannen_beinhalten_umfassen"
+  },
+  {
+    "id": "verb-2809",
+    "infinitive": "umlagern",
+    "separable_prefix": "um",
+    "translation_ru": "перекладывать, перемещать (на другое место хранения)",
+    "translation_en": "to move (to another storage place), to relocate, to reposition",
+    "auxiliary": "haben",
+    "usage_note_ru": "Отделяемый: lagert um, lagerte um, hat umgelagert; umzulagern. Waren, Akten umlagern; einen Kranken umlagern — переложить больного. Не путать: umlagern (неотделяемый: umlagert, hat umlagert) — окружать, обступать.",
+    "usage_note_en": "Separable: lagert um, lagerte um, hat umgelagert; umzulagern. Waren, Akten umlagern; einen Kranken umlagern — to reposition a patient. Do not confuse: umlagern (inseparable: umlagert, hat umlagert) — to surround, to crowd around.",
+    "example_de": "Im Winter werden die Äpfel in den Keller umgelagert.",
+    "example_cloze": "Im Winter werden die Äpfel in den Keller {{c1::umgelagert}}.",
+    "example_ru": "Зимой яблоки перекладывают в подвал.",
+    "example_en": "In winter the apples are moved to the cellar.",
+    "perfect_form": "haben umgelagert",
+    "forms": {
+      "Präsens": {
+        "ich": "lagere um",
+        "du": "lagerst um",
+        "er/sie/es": "lagert um",
+        "wir": "lagern um",
+        "ihr": "lagert um",
+        "sie": "lagern um"
+      },
+      "Präteritum": {
+        "ich": "lagerte um",
+        "du": "lagertest um",
+        "er/sie/es": "lagerte um",
+        "wir": "lagerten um",
+        "ihr": "lagertet um",
+        "sie": "lagerten um"
+      },
+      "Konjunktiv II": {
+        "ich": "lagerte um",
+        "du": "lagertest um",
+        "er/sie/es": "lagerte um",
+        "wir": "lagerten um",
+        "ihr": "lagertet um",
+        "sie": "lagerten um"
+      },
+      "Imperativ": {
+        "du": "Lagere um!",
+        "ihr": "Lagert um!",
+        "Sie": "Lagern Sie um!"
+      }
+    },
+    "complements": [
+      {
+        "pattern": "Akkusativ",
+        "note_ru": "перекладывать что-либо, кого-либо",
+        "note_en": "to move something, someone"
+      }
+    ],
+    "see_also": [
+      {
+        "id": "verb-2810",
+        "text": "umlagert, hat umlagert"
+      }
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/umlagern_umgelagert"
+  },
+  {
+    "id": "verb-2810",
+    "infinitive": "umlagern",
+    "translation_ru": "окружать, обступать (толпой), осаждать",
+    "translation_en": "to surround, to crowd around, to besiege",
+    "auxiliary": "haben",
+    "usage_note_ru": "Неотделяемый: umlagert, umlagerte, hat umlagert; zu umlagern. Часто в пассиве: von Fans umlagert sein — быть окружённым фанатами. Не путать: umlagern (отделяемый: lagert um, hat umgelagert) — перекладывать.",
+    "usage_note_en": "Inseparable: umlagert, umlagerte, hat umlagert; zu umlagern. Often in the passive: von Fans umlagert sein — to be surrounded by fans. Do not confuse: umlagern (separable: lagert um, hat umgelagert) — to move to another storage place.",
+    "example_de": "Fans umlagerten den Eingang des Hotels.",
+    "example_cloze": "Fans {{c1::umlagerten}} den Eingang des Hotels.",
+    "example_ru": "Фанаты обступили вход в отель.",
+    "example_en": "Fans crowded around the hotel entrance.",
+    "perfect_form": "haben umlagert",
+    "forms": {
+      "Präsens": {
+        "ich": "umlagere",
+        "du": "umlagerst",
+        "er/sie/es": "umlagert",
+        "wir": "umlagern",
+        "ihr": "umlagert",
+        "sie": "umlagern"
+      },
+      "Präteritum": {
+        "ich": "umlagerte",
+        "du": "umlagertest",
+        "er/sie/es": "umlagerte",
+        "wir": "umlagerten",
+        "ihr": "umlagertet",
+        "sie": "umlagerten"
+      },
+      "Konjunktiv II": {
+        "ich": "umlagerte",
+        "du": "umlagertest",
+        "er/sie/es": "umlagerte",
+        "wir": "umlagerten",
+        "ihr": "umlagertet",
+        "sie": "umlagerten"
+      },
+      "Imperativ": {
+        "du": "Umlagere!",
+        "ihr": "Umlagert!",
+        "Sie": "Umlagern Sie!"
+      }
+    },
+    "complements": [
+      {
+        "pattern": "Akkusativ",
+        "note_ru": "окружать, обступать кого-, что-либо",
+        "note_en": "to surround someone, something"
+      }
+    ],
+    "see_also": [
+      {
+        "id": "verb-2809",
+        "text": "lagert um, hat umgelagert"
+      }
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/umlagern_umlagert"
   }
 ]

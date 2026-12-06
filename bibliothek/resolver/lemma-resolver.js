@@ -24614,6 +24614,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // `not_next_capital: true` — no capitalised word (a noun) right after the part in its clause
             // (eine Stunde nach dem anderen Termin — «другой», not «один за другим»; a list of nouns is never complete).
             if (part.not_next_capital && tokens[last+1] && clause[last+1] === clause[last] && upper(tokens[last+1][0])) continue;
+            // `not_next_determiner: true` — no determiner (the shared DETERMINER_WORD) right after the part in its clause: the part opens a group of
+            // its own (485: Er folgte dem Anschein nach dem Weg / nach all dem — nach + its group, not «dem Anschein nach»; reviewer 6.12).
+            if (part.not_next_determiner && tokens[last+1] && clause[last+1] === clause[last] && DETERMINER_WORD.test(keys[last+1])) continue;
             // `not_after_in_clause` — not when one of these pieces of adjacent words stands before the part in its clause (von einem Tag
             // zum andern, vom einen zum anderen — «от одного к другому», not zum einen … zum anderen; advisor 1.12). The order counts:
             // Zum anderen sprach er von einem Problem stays.
@@ -24816,7 +24819,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         for (const part of m.parts) occ.push(await occurrences(part, entry.type === "Ausdruck", m));
         if (!occ[m.anchor].length) continue;
         // Are tokens a and b in the expression's scope (the sentence, or one part)?
-        const inScope = (a,b) => m.scope === "sentence" || clause[a] === clause[b];
+        // `list_commas: true` (advisor 6.12, C1 В2; 398 ob … oder): the parts may stand in parts of the sentence parted only by commas — a list
+        // (Ob Montag, Dienstag oder Mittwoch, …); no_finite_between then reads every piece between them (a finite verb in a piece — ob er kommt,
+        // ob sie bleibt oder nicht — is no list).
+        const listCommas = (a,b) => { const [x,y] = a < b ? [a,b] : [b,a];
+          for (let k = x + 1; k <= y; k++) if (clause[k] !== clause[k-1] && !/^\s*,\s*$/u.test(tokenGap(sentence, tokens, k-1, k))) return false;
+          return true; };
+        const inScope = (a,b) => m.scope === "sentence" || clause[a] === clause[b] || m.list_commas && listCommas(a,b);
         // The search of the parts of a pattern from part p on, after the previous part prev; returns the chosen occurrences.
         const search = (p, prev, chosen) => {
           if (p === m.parts.length) {
@@ -24907,8 +24916,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               if (personalAt.has(k)) return personalAt.get(k);
               personalNeed.add(k); return false;
             };
+            // `no_group_between: true` (reviewer 6.12; 486 / 487 … auf eine / die falsche Karte setzen) — between the parts of the pattern no object
+            // of its own: no capital word and no personal or reflexive pronoun (PERSONAL_PRONOUN_WORD) outside a prepositional group; adverbs,
+            // particles and a prepositional group may stand there (Er setzte damals bei der Wahl auf die falsche Karte; not: Er setzte die Tasse /
+            // sich auf die falsche Karte — setzen «поставить, посадить»).
+            if (m.no_group_between) for (let k = flat[0] + 1; k < flat.at(-1); k++) {
+              if (flat.includes(k)) continue;
+              if (prepositions.has(basePreposition(tokens[k][0])) && /^\p{Ll}/u.test(tokens[k][0])) {
+                while (k + 1 < flat.at(-1) && !flat.includes(k+1) && !(/^\p{Lu}/u.test(tokens[k][0]) && !/^\p{Lu}/u.test(tokens[k+1][0]))) k++;
+                continue;
+              }
+              if (/^\p{Lu}/u.test(tokens[k][0]) && !opening[k] || PERSONAL_PRONOUN_WORD.test(keys[k])) return;
+            }
             if (m.no_finite_between) for (let k = flat[0] + 1; k < flat.at(-1); k++) {
-              if (!flat.includes(k) && clause[k] === clause[flat[0]] && personalHere(k)) return;
+              if (!flat.includes(k) && (clause[k] === clause[flat[0]] || m.list_commas) && personalHere(k)) return;
             }
             // `no_finite_after: true` — no person form of a verb after the last part up to the
             // end of its part of the sentence by the resolver's shared finitePlace (up to the next , ; : . ! ? – —, quotes and
