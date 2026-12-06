@@ -5096,6 +5096,1756 @@
    "word": "bekanntenkreis",
    "pos": "noun",
    "text": "tanıdık çevresi"
+  },
+  {
+   "word": "amerikanisch",
+   "pos": "adj",
+   "text": "Amerikan, Amerika'ya ait; Amerikalı"
+  },
+  {
+   "word": "britisch",
+   "pos": "adj",
+   "text": "İngiliz, Britanya'ya ait"
+  },
+  {
+   "word": "südlich",
+   "pos": "adj",
+   "text": "güney, güneydeki; (Genitiv hâliyle ya da von ile) -in güneyinde"
+  },
+  {
+   "word": "landkreis",
+   "pos": "noun",
+   "text": "ilçe (Almanya'da idarî bölge)"
+  },
+  {
+   "word": "county",
+   "pos": "noun",
+   "skip": "английское слово (County — округ в англоязычных странах), в тексте почти всегда часть названия"
+  },
+  {
+   "word": "ortsteil",
+   "pos": "noun",
+   "text": "semt, mahalle; (bir belediyeye bağlı) köy, yerleşim birimi"
+  },
+  {
+   "word": "preußisch",
+   "pos": "adj",
+   "text": "Prusya'ya ait, Prusyalı; (mec.) Prusyalı gibi disiplinli"
+  },
+  {
+   "word": "mark",
+   "pos": "noun",
+   "text": "mark (eski Alman parası); (tar.) uç bölge, sınır eyaleti; (das Mark) ilik, öz"
+  },
+  {
+   "word": "evangelisch",
+   "pos": "adj",
+   "text": "Protestan, Evanjelik (kilise); İncil'e ait, İncil'e dayanan"
+  },
+  {
+   "word": "nord",
+   "pos": "noun",
+   "text": "kuzey (pusulada, denizcilikte, yer adlarında: Hamburg-Nord)"
+  },
+  {
+   "word": "stadtteil",
+   "pos": "noun",
+   "text": "semt, mahalle (şehrin bir bölümü)"
+  },
+  {
+   "word": "absteigen",
+   "pos": "verb",
+   "text": "(attan, bisikletten) inmek; (spor) küme düşmek; (bir otelde) konaklamak"
+  },
+  {
+   "word": "römisch",
+   "pos": "adj",
+   "text": "Roma'ya ait, Romalı; Roma (rakamı, imparatorluğu)"
+  },
+  {
+   "word": "polnisch",
+   "pos": "adj",
+   "text": "Polonya'ya ait, Polonyalı; Lehçe"
+  },
+  {
+   "word": "verlaufen",
+   "pos": "verb",
+   "text": "(yol, sınır) uzanmak, geçmek; (olay) cereyan etmek, geçmek; (sich verlaufen) yolunu kaybetmek, (kalabalık) dağılmak"
+  },
+  {
+   "word": "college",
+   "pos": "noun",
+   "skip": "английское слово (College — колледж в англоязычных странах), в тексте обычно часть названия"
+  },
+  {
+   "word": "süd",
+   "pos": "noun",
+   "text": "güney (pusulada, denizcilikte, yer adlarında: Frankfurt-Süd)"
+  },
+  {
+   "word": "berliner",
+   "pos": "adj",
+   "text": "Berlin'e ait, Berlinli"
+  },
+  {
+   "word": "bayerisch",
+   "pos": "adj",
+   "text": "Bavyera'ya ait, Bavyeralı"
+  },
+  {
+   "word": "olympisch",
+   "pos": "adj",
+   "text": "olimpik, olimpiyat (Olympische Spiele: Olimpiyat Oyunları)"
+  },
+  {
+   "word": "volkszählung",
+   "pos": "noun",
+   "text": "nüfus sayımı"
+  },
+  {
+   "word": "gleichnamig",
+   "pos": "adj",
+   "text": "aynı adlı, adaş"
+  },
+  {
+   "word": "mittels",
+   "pos": "prep",
+   "text": "(Genitiv hâliyle) aracılığıyla, vasıtasıyla"
+  },
+  {
+   "word": "top",
+   "pos": "noun",
+   "text": "(kadın giysisi) kolsuz üst, bluz; (top sıfat olarak, konuş.) harika, birinci sınıf, son moda"
+  },
+  {
+   "word": "erstrecken",
+   "pos": "verb",
+   "text": "(sich erstrecken) uzanmak, yayılmak; (zaman) sürmek; (sich erstrecken auf) kapsamak"
+  },
+  {
+   "word": "promovieren",
+   "pos": "verb",
+   "text": "doktora yapmak, doktora unvanı almak; (birine) doktora unvanı vermek"
+  },
+  {
+   "word": "bundesliga",
+   "pos": "noun",
+   "text": "Bundesliga, federal lig (Almanya ve Avusturya'da en üst lig)"
+  },
+  {
+   "word": "ost",
+   "pos": "noun",
+   "text": "doğu (pusulada, denizcilikte, yer adlarında: Berlin-Ost)"
+  },
+  {
+   "word": "ausbauen",
+   "pos": "verb",
+   "text": "genişletmek, geliştirmek; sökmek, çıkarmak (parça); (çatı katı vb.) dönüştürmek, tadilat yapmak"
+  },
+  {
+   "word": "australisch",
+   "pos": "adj",
+   "text": "Avustralya'ya ait, Avustralyalı"
+  },
+  {
+   "word": "ortschaft",
+   "pos": "noun",
+   "text": "yerleşim yeri, köy, kasaba"
+  },
+  {
+   "word": "herzogtum",
+   "pos": "noun",
+   "text": "dukalık"
+  },
+  {
+   "word": "landtag",
+   "pos": "noun",
+   "text": "eyalet meclisi (Almanya, Avusturya); (tar.) zümreler meclisi"
+  },
+  {
+   "word": "spielzeit",
+   "pos": "noun",
+   "text": "sezon (tiyatro, spor); maç süresi, oyun süresi; (film) gösterimde kalma süresi"
+  },
+  {
+   "word": "dänisch",
+   "pos": "adj",
+   "text": "Danimarka'ya ait, Danimarkalı; Danca"
+  },
+  {
+   "word": "umbenennen",
+   "pos": "verb",
+   "text": "adını değiştirmek, yeniden adlandırmak"
+  },
+  {
+   "word": "empfehlenswert",
+   "pos": "adj",
+   "text": "tavsiye edilir, tavsiyeye değer"
+  },
+  {
+   "word": "münster",
+   "pos": "noun",
+   "text": "büyük kilise (manastır ya da katedral kilisesi), katedral"
+  },
+  {
+   "word": "bisherig",
+   "pos": "adj",
+   "text": "şimdiye kadarki, önceki"
+  },
+  {
+   "word": "publikation",
+   "pos": "noun",
+   "text": "yayın, yayım"
+  },
+  {
+   "word": "erbauen",
+   "pos": "verb",
+   "text": "inşa etmek, yapmak; (yaz.) (sich erbauen an) ruhen yücelmek, manevî zevk almak"
+  },
+  {
+   "word": "aufstieg",
+   "pos": "noun",
+   "text": "yükseliş, terfi; tırmanış, çıkış; (spor) üst lige çıkma"
+  },
+  {
+   "word": "zeitgenössisch",
+   "pos": "adj",
+   "text": "çağdaş; o döneme ait"
+  },
+  {
+   "word": "münden",
+   "pos": "verb",
+   "text": "(nehir) dökülmek; (in etwas) (bir yere) çıkmak, varmak; (mec.) (bir şeyle) sonuçlanmak"
+  },
+  {
+   "word": "wartezeit",
+   "pos": "noun",
+   "text": "bekleme süresi"
+  },
+  {
+   "word": "dortig",
+   "pos": "adj",
+   "text": "oradaki"
+  },
+  {
+   "word": "mittelalterlich",
+   "pos": "adj",
+   "text": "Orta Çağ'a ait, Orta Çağ; (mec.) çağ dışı, ilkel; (şaka yollu) orta yaşlı"
+  },
+  {
+   "word": "hinzukommen",
+   "pos": "verb",
+   "text": "eklenmek; (bir yere) gelmek, katılmak"
+  },
+  {
+   "word": "platzierung",
+   "pos": "noun",
+   "text": "(sıralamada) derece, yer; yerleştirme"
+  },
+  {
+   "word": "denkmalschutz",
+   "pos": "noun",
+   "text": "tarihî eser koruması (unter Denkmalschutz stehen: koruma altında olmak)"
+  },
+  {
+   "word": "bestehend",
+   "pos": "adj",
+   "text": "mevcut, var olan"
+  },
+  {
+   "word": "metal",
+   "pos": "noun",
+   "text": "metal (müzik türü)"
+  },
+  {
+   "word": "abzweigen",
+   "pos": "verb",
+   "text": "(yol) ayrılmak; (para vb.) bir amaç için ayırmak, bir kenara koymak"
+  },
+  {
+   "word": "hamburger",
+   "pos": "adj",
+   "text": "Hamburg'a ait, Hamburglu"
+  },
+  {
+   "word": "bekanntgeben",
+   "pos": "verb",
+   "text": "duyurmak, açıklamak, ilan etmek"
+  },
+  {
+   "word": "ernst",
+   "pos": "noun",
+   "text": "ciddiyet, ciddilik; (durumun) ağırlığı, vahameti; (im Ernst) ciddi olarak, şakasız"
+  },
+  {
+   "word": "aufstand",
+   "pos": "noun",
+   "text": "ayaklanma, isyan"
+  },
+  {
+   "word": "pfarrkirche",
+   "pos": "noun",
+   "text": "bölge kilisesi, cemaat kilisesi"
+  },
+  {
+   "word": "benachbart",
+   "pos": "adj",
+   "text": "komşu, bitişik"
+  },
+  {
+   "word": "jap",
+   "pos": "intj",
+   "skip": "сокращение jap. (= japanisch) в справке, не междометие; в Duden такого слова нет"
+  },
+  {
+   "word": "schweizerisch",
+   "pos": "adj",
+   "text": "İsviçre'ye ait, İsviçreli"
+  },
+  {
+   "word": "wende",
+   "pos": "noun",
+   "text": "dönüm noktası, köklü değişim, dönüş; (yıl, yüzyıl) dönümü; (die Wende) 1989'da Doğu Almanya'daki siyasi dönüşüm"
+  },
+  {
+   "word": "sächsisch",
+   "pos": "adj",
+   "text": "Saksonya'ya ait, Saksonyalı"
+  },
+  {
+   "word": "bauwerk",
+   "pos": "noun",
+   "text": "yapı, bina, eser"
+  },
+  {
+   "word": "weihen",
+   "pos": "verb",
+   "text": "kutsamak, takdis etmek (rahipliğe de); (kilise vb.) bir azizin adına adamak, ithaf etmek; (yaz.) (kendini bir şeye) adamak"
+  },
+  {
+   "word": "divers",
+   "pos": "adj",
+   "text": "çeşitli, türlü türlü; birkaç, birçok; (cinsiyet kaydında) ne kadın ne erkek, diğer"
+  },
+  {
+   "word": "ungarisch",
+   "pos": "adj",
+   "text": "Macar, Macaristan'a ait; Macarca"
+  },
+  {
+   "word": "ansiedeln",
+   "pos": "verb",
+   "text": "(sich ansiedeln) yerleşmek; yerleştirmek (insan, hayvan, işletme); (bir döneme, düzeye) yerleştirmek, konumlandırmak"
+  },
+  {
+   "word": "trotz",
+   "pos": "noun",
+   "text": "inat, dik kafalılık; (trotz: edat) -e rağmen"
+  },
+  {
+   "word": "indisch",
+   "pos": "adj",
+   "text": "Hint, Hindistan'a ait"
+  },
+  {
+   "word": "afrikanisch",
+   "pos": "adj",
+   "text": "Afrika'ya ait, Afrikalı"
+  },
+  {
+   "word": "marktwirtschaft",
+   "pos": "noun",
+   "text": "piyasa ekonomisi"
+  },
+  {
+   "word": "belgisch",
+   "pos": "adj",
+   "text": "Belçika'ya ait, Belçikalı"
+  },
+  {
+   "word": "folgezeit",
+   "pos": "noun",
+   "text": "sonraki dönem"
+  },
+  {
+   "word": "entstammen",
+   "pos": "verb",
+   "text": "(bir aileden, yerden) gelmek, (bir şeyden) kaynaklanmak"
+  },
+  {
+   "word": "errichtung",
+   "pos": "noun",
+   "text": "inşa, dikme; kurma, kuruluş"
+  },
+  {
+   "word": "überliefern",
+   "pos": "verb",
+   "text": "(kuşaktan kuşağa) aktarmak, nakletmek; (yaz.) (birini) teslim etmek"
+  },
+  {
+   "word": "unterbringen",
+   "pos": "verb",
+   "text": "yerleştirmek, barındırmak; (bir yere) sığdırmak"
+  },
+  {
+   "word": "fort",
+   "pos": "noun",
+   "text": "kale, tabya, istihkâm"
+  },
+  {
+   "word": "einwohnerzahl",
+   "pos": "noun",
+   "text": "nüfus (sayısı)"
+  },
+  {
+   "word": "höhepunkt",
+   "pos": "noun",
+   "text": "doruk, zirve"
+  },
+  {
+   "word": "oberbürgermeister",
+   "pos": "noun",
+   "text": "(büyük şehirde) belediye başkanı"
+  },
+  {
+   "word": "oftmals",
+   "pos": "adv",
+   "text": "sık sık, çoğu zaman"
+  },
+  {
+   "word": "asiatisch",
+   "pos": "adj",
+   "text": "Asya'ya ait, Asyalı"
+  },
+  {
+   "word": "siemens",
+   "pos": "noun",
+   "skip": "название фирмы (Siemens)"
+  },
+  {
+   "word": "landgericht",
+   "pos": "noun",
+   "text": "asliye mahkemesi (Almanya'da sulh mahkemesinin üstündeki mahkeme)"
+  },
+  {
+   "word": "beisetzen",
+   "pos": "verb",
+   "text": "(yaz.) defnetmek, gömmek"
+  },
+  {
+   "word": "publizieren",
+   "pos": "verb",
+   "text": "yayımlamak"
+  },
+  {
+   "word": "verbreitungsgebiet",
+   "pos": "noun",
+   "text": "yayılım alanı"
+  },
+  {
+   "word": "doppel",
+   "pos": "noun",
+   "text": "(spor) çiftler (maçı); kopya, ikinci nüsha"
+  },
+  {
+   "word": "nominieren",
+   "pos": "verb",
+   "text": "aday göstermek; (spor) kadroya almak"
+  },
+  {
+   "word": "zugehörig",
+   "pos": "adj",
+   "text": "(bir şeye) ait, bağlı; ilgili"
+  },
+  {
+   "word": "bord",
+   "pos": "noun",
+   "text": "güverte; (an Bord) gemide, uçakta, araçta; duvar rafı"
+  },
+  {
+   "word": "herausgabe",
+   "pos": "noun",
+   "text": "yayımlama (kitap, gazete); teslim etme, iade"
+  },
+  {
+   "word": "spieltag",
+   "pos": "noun",
+   "text": "maç günü, hafta (ligde)"
+  },
+  {
+   "word": "franzose",
+   "pos": "noun",
+   "text": "Fransız (erkek)"
+  },
+  {
+   "word": "repräsentantenhaus",
+   "pos": "noun",
+   "text": "Temsilciler Meclisi"
+  },
+  {
+   "word": "amtszeit",
+   "pos": "noun",
+   "text": "görev süresi"
+  },
+  {
+   "word": "ansässig",
+   "pos": "adj",
+   "text": "(bir yerde) yerleşik, oturan; (şirket vb.) merkezi (bir yerde) olan"
+  },
+  {
+   "word": "reformieren",
+   "pos": "verb",
+   "text": "reform etmek, yeniden düzenlemek; (reformiert) (din) Reforme kilisesine bağlı, Kalvinist"
+  },
+  {
+   "word": "ukrainisch",
+   "pos": "adj",
+   "text": "Ukrayna'ya ait, Ukraynalı; Ukraynaca"
+  },
+  {
+   "word": "kirchengemeinde",
+   "pos": "noun",
+   "text": "kilise cemaati (bölgesi)"
+  },
+  {
+   "word": "äußerst",
+   "pos": "adv",
+   "text": "son derece, çok"
+  },
+  {
+   "word": "dvd",
+   "pos": "noun",
+   "text": "DVD"
+  },
+  {
+   "word": "horst",
+   "pos": "noun",
+   "text": "(yırtıcı kuş) yuva; (askerlik) hava üssü; (jeol.) horst"
+  },
+  {
+   "word": "port",
+   "pos": "noun",
+   "text": "(bilişim) port, bağlantı noktası; (esk.) liman"
+  },
+  {
+   "word": "demokrat",
+   "pos": "noun",
+   "text": "demokrat"
+  },
+  {
+   "word": "ansteigen",
+   "pos": "verb",
+   "text": "yükselmek, artmak; (yol) dikleşmek, yükselmek"
+  },
+  {
+   "word": "kroatisch",
+   "pos": "adj",
+   "text": "Hırvat, Hırvatistan'a ait; Hırvatça"
+  },
+  {
+   "word": "badisch",
+   "pos": "adj",
+   "text": "Baden'e ait, Badenli"
+  },
+  {
+   "word": "nationalsozialist",
+   "pos": "noun",
+   "text": "nasyonal sosyalist, Nazi"
+  },
+  {
+   "word": "weiterentwicklung",
+   "pos": "noun",
+   "text": "daha da geliştirme, gelişme"
+  },
+  {
+   "word": "vereinzelt",
+   "pos": "adj",
+   "text": "tek tük, seyrek"
+  },
+  {
+   "word": "ineinander",
+   "pos": "adv",
+   "text": "iç içe; birbirine"
+  },
+  {
+   "word": "formation",
+   "pos": "noun",
+   "text": "dizilim, düzen; oluşum, (jeol.) formasyon; grup, topluluk"
+  },
+  {
+   "word": "eingliedern",
+   "pos": "verb",
+   "text": "(bir şeye) katmak, dâhil etmek, bağlamak"
+  },
+  {
+   "word": "fruchtbar",
+   "pos": "adj",
+   "text": "verimli, bereketli; doğurgan; (mec.) verimli, yararlı"
+  },
+  {
+   "word": "südosten",
+   "pos": "noun",
+   "text": "güneydoğu"
+  },
+  {
+   "word": "entspringen",
+   "pos": "verb",
+   "text": "(nehir) doğmak, kaynaklanmak; (bir şeyden) kaynaklanmak; (hapisten vb.) kaçmak"
+  },
+  {
+   "word": "bewohnen",
+   "pos": "verb",
+   "text": "(bir yerde) oturmak, yaşamak"
+  },
+  {
+   "word": "stehend",
+   "pos": "adj",
+   "text": "ayakta, duran; (su) durgun; daimî (ordu), kalıplaşmış (deyim)"
+  },
+  {
+   "word": "befindlich",
+   "pos": "adj",
+   "text": "(bir yerde) bulunan"
+  },
+  {
+   "word": "gliedern",
+   "pos": "verb",
+   "text": "(bölümlere) ayırmak, düzenlemek"
+  },
+  {
+   "word": "mündung",
+   "pos": "noun",
+   "text": "nehir ağzı; (silah) namlu ağzı; (yol, boru) çıkış ağzı"
+  },
+  {
+   "word": "syrisch",
+   "pos": "adj",
+   "text": "Suriye'ye ait, Suriyeli"
+  },
+  {
+   "word": "anhalt",
+   "pos": "noun",
+   "text": "dayanak, ipucu; (Anhalt) Almanya'da tarihî bölge"
+  },
+  {
+   "word": "pfalz",
+   "pos": "noun",
+   "text": "(tar.) imparator sarayı; (die Pfalz) Pfalz bölgesi"
+  },
+  {
+   "word": "anlehnen",
+   "pos": "verb",
+   "text": "(bir şeye) dayamak, yaslamak; (kapıyı) aralık bırakmak; (sich an etwas anlehnen) (bir şeyi) örnek almak"
+  },
+  {
+   "word": "fertigen",
+   "pos": "verb",
+   "text": "üretmek, imal etmek"
+  },
+  {
+   "word": "stilllegen",
+   "pos": "verb",
+   "text": "(işletmeyi, hattı) kapatmak, faaliyetini durdurmak"
+  },
+  {
+   "word": "bassist",
+   "pos": "noun",
+   "text": "basçı; bas sesli şarkıcı"
+  },
+  {
+   "word": "mercedes",
+   "pos": "noun",
+   "skip": "марка автомобиля (Mercedes), нарицательного значения нет"
+  },
+  {
+   "word": "ausgedehnt",
+   "pos": "adj",
+   "text": "geniş, engin; uzun süren (yürüyüş, kahvaltı vb.)"
+  },
+  {
+   "word": "aufteilung",
+   "pos": "noun",
+   "text": "bölme, paylaştırma"
+  },
+  {
+   "word": "arrondissement",
+   "pos": "noun",
+   "text": "arondisman (Fransa'da idarî bölge)"
+  },
+  {
+   "word": "kriegsende",
+   "pos": "noun",
+   "text": "savaşın sonu"
+  },
+  {
+   "word": "hall",
+   "pos": "noun",
+   "text": "yankı, yankılanma; (yaz.) (sönen) ses, çınlama"
+  },
+  {
+   "word": "los",
+   "pos": "noun",
+   "text": "kura, piyango bileti; (yaz.) kader, alın yazısı"
+  },
+  {
+   "word": "präfektur",
+   "pos": "noun",
+   "text": "valilik (Fransa); il, prefektörlük (Japonya)"
+  },
+  {
+   "word": "eiförmig",
+   "pos": "adj",
+   "text": "yumurta biçiminde, oval"
+  },
+  {
+   "word": "ensemble",
+   "pos": "noun",
+   "text": "topluluk (müzik, tiyatro); takım (giysi); (mimari) yapı grubu"
+  },
+  {
+   "word": "sonstig",
+   "pos": "adj",
+   "text": "diğer, başka"
+  },
+  {
+   "word": "tageszeitung",
+   "pos": "noun",
+   "text": "günlük gazete"
+  },
+  {
+   "word": "schweizer",
+   "pos": "adj",
+   "text": "İsviçre'ye ait, İsviçreli"
+  },
+  {
+   "word": "wagner",
+   "pos": "noun",
+   "text": "(yöresel; Avusturya, İsviçre) araba ustası (tahta araba ve tekerlek yapan)"
+  },
+  {
+   "word": "zivil",
+   "pos": "adj",
+   "text": "sivil, askerî olmayan; makul, kabul edilebilir (fiyat, koşul)"
+  },
+  {
+   "word": "abbau",
+   "pos": "noun",
+   "text": "azaltma, (kademeli) kaldırma; (maden) çıkarma; sökme, (kimya) parçalanma"
+  },
+  {
+   "word": "auswärtig",
+   "pos": "adj",
+   "text": "başka yerden gelen, dışarıdaki; dış, dış ilişkilerle ilgili (Auswärtiges Amt: Dışişleri Bakanlığı)"
+  },
+  {
+   "word": "flugplatz",
+   "pos": "noun",
+   "text": "havaalanı (çoğu kez küçük, sivil ya da askerî)"
+  },
+  {
+   "word": "renommiert",
+   "pos": "adj",
+   "text": "tanınmış, saygın"
+  },
+  {
+   "word": "hebräisch",
+   "pos": "adj",
+   "text": "İbrani; İbranice"
+  },
+  {
+   "word": "grundriss",
+   "pos": "noun",
+   "text": "kat planı, plan; ana hatlar, özet"
+  },
+  {
+   "word": "fertigstellung",
+   "pos": "noun",
+   "text": "tamamlama, bitirme"
+  },
+  {
+   "word": "power",
+   "pos": "noun",
+   "text": "(konuş.) güç, enerji"
+  },
+  {
+   "word": "regulär",
+   "pos": "adj",
+   "text": "kurallara uygun, usulüne uygun; olağan, normal (süre, fiyat); (konuş.) düpedüz"
+  },
+  {
+   "word": "osmanisch",
+   "pos": "adj",
+   "text": "Osmanlı"
+  },
+  {
+   "word": "corps",
+   "pos": "noun",
+   "text": "(askerlik) kolordu; öğrenci birliği; (diplomatisches Corps) kordiplomatik"
+  },
+  {
+   "word": "einfließen",
+   "pos": "verb",
+   "text": "(içine) akmak; (mec.) (bir şeye) katılmak, yansımak; (einfließen lassen) söz arasında belirtmek"
+  },
+  {
+   "word": "spital",
+   "pos": "noun",
+   "text": "(Avusturya, İsviçre) hastane"
+  },
+  {
+   "word": "high",
+   "pos": "adj",
+   "text": "(konuş.) kafası güzel (uyuşturucu); (konuş.) çok mutlu, coşkulu"
+  },
+  {
+   "word": "weiler",
+   "pos": "noun",
+   "text": "mezra, küçük köy"
+  },
+  {
+   "word": "bauarbeiten",
+   "pos": "noun",
+   "text": "inşaat çalışmaları"
+  },
+  {
+   "word": "schreibweise",
+   "pos": "noun",
+   "text": "yazılış, yazım; yazış tarzı, üslup"
+  },
+  {
+   "word": "hip",
+   "pos": "adj",
+   "text": "(konuş.) moda, havalı"
+  },
+  {
+   "word": "äußerste",
+   "pos": "adj",
+   "text": "en dıştaki, en uzak; son derece büyük, aşırı; en son (tarih, fiyat), en kötü (durum)"
+  },
+  {
+   "word": "gebrauch",
+   "pos": "noun",
+   "text": "kullanım; (Gebräuche) âdetler, gelenekler"
+  },
+  {
+   "word": "thematisieren",
+   "pos": "verb",
+   "text": "konu edinmek, gündeme getirmek"
+  },
+  {
+   "word": "antike",
+   "pos": "noun",
+   "text": "Antik Çağ; (çoğ. Antiken) antik sanat eseri"
+  },
+  {
+   "word": "erlangen",
+   "pos": "noun",
+   "skip": "В корпусе почти наверняка город Erlangen (имя места). Субстантивированный инфинитив das Erlangen отдельной статьи в Duden не имеет и покрывается глаголом erlangen; карточка «elde etme» на город была бы неверной"
+  },
+  {
+   "word": "lake",
+   "pos": "noun",
+   "skip": "английское слово в названии (Athens Lake); Lake по-немецки — рассол, не это"
+  },
+  {
+   "word": "erlernen",
+   "pos": "verb",
+   "text": "öğrenmek (bir beceriyi)"
+  },
+  {
+   "word": "münchner",
+   "pos": "noun",
+   "text": "Münihli"
+  },
+  {
+   "word": "restaurieren",
+   "pos": "verb",
+   "text": "restore etmek, onarmak"
+  },
+  {
+   "word": "stadtbezirk",
+   "pos": "noun",
+   "text": "semt, şehir bölgesi (idarî)"
+  },
+  {
+   "word": "promotion",
+   "pos": "noun",
+   "text": "doktora (derecesi alma); promosyon, (ürün) tanıtımı"
+  },
+  {
+   "word": "freiherr",
+   "pos": "noun",
+   "text": "baron"
+  },
+  {
+   "word": "vordergrund",
+   "pos": "noun",
+   "text": "ön plan"
+  },
+  {
+   "word": "sanieren",
+   "pos": "verb",
+   "text": "yenilemek, onarmak (bina); (şirketi) iyileştirmek, düze çıkarmak"
+  },
+  {
+   "word": "austreten",
+   "pos": "verb",
+   "text": "(bir kuruluştan, kiliseden) ayrılmak; (gaz, sıvı) sızmak, dışarı çıkmak; (konuş.) tuvalete gitmek"
+  },
+  {
+   "word": "böhmisch",
+   "pos": "adj",
+   "text": "Bohemya'ya ait, Bohemyalı; (konuş.) (böhmische Dörfer) anlaşılmaz şey"
+  },
+  {
+   "word": "weltcup",
+   "pos": "noun",
+   "text": "(spor) dünya kupası (sezon boyu süren yarış serisi, ör. kayak, biatlon)"
+  },
+  {
+   "word": "schottisch",
+   "pos": "adj",
+   "text": "İskoç, İskoçya'ya ait"
+  },
+  {
+   "word": "label",
+   "pos": "noun",
+   "text": "plak şirketi; etiket, marka"
+  },
+  {
+   "word": "gängig",
+   "pos": "adj",
+   "text": "yaygın, olağan; (mal) çok satılan"
+  },
+  {
+   "word": "henry",
+   "pos": "noun",
+   "skip": "имя (Henry) в названии премии"
+  },
+  {
+   "word": "vergleichsweise",
+   "pos": "adv",
+   "text": "nispeten, görece"
+  },
+  {
+   "word": "car",
+   "pos": "noun",
+   "skip": "английское слово (Car-Audio)"
+  },
+  {
+   "word": "sound",
+   "pos": "noun",
+   "text": "ses, tını (müzik)"
+  },
+  {
+   "word": "coaching",
+   "pos": "noun",
+   "text": "koçluk, rehberlik"
+  },
+  {
+   "word": "business",
+   "pos": "noun",
+   "text": "iş dünyası, ticaret; iş"
+  },
+  {
+   "word": "sparkasse",
+   "pos": "noun",
+   "text": "tasarruf bankası"
+  },
+  {
+   "word": "alt",
+   "pos": "noun",
+   "text": "(müzik) alto; koyu renkli bira (Altbier); (Jung und Alt) gençler ve yaşlılar, herkes"
+  },
+  {
+   "word": "dom",
+   "pos": "noun",
+   "text": "katedral, büyük kilise; (jeoloji) dom, kubbe biçimli kaya yapısı"
+  },
+  {
+   "word": "rektor",
+   "pos": "noun",
+   "text": "rektör (üniversite); okul müdürü"
+  },
+  {
+   "word": "express",
+   "pos": "noun",
+   "text": "ekspres tren (Avusturya; başka yerde esk.); (per Express) acele posta, ekspres gönderi"
+  },
+  {
+   "word": "thüringer",
+   "pos": "noun",
+   "text": "Thüringenli"
+  },
+  {
+   "word": "naturwissenschaftlich",
+   "pos": "adj",
+   "text": "doğa bilimleri ile ilgili, fen (bilimleri)"
+  },
+  {
+   "word": "forst",
+   "pos": "noun",
+   "text": "orman (işletilen), koru"
+  },
+  {
+   "word": "stadtverwaltung",
+   "pos": "noun",
+   "text": "belediye, şehir yönetimi"
+  },
+  {
+   "word": "haft",
+   "pos": "noun",
+   "text": "tutukluluk, gözaltı; hapis (cezası)"
+  },
+  {
+   "word": "siedler",
+   "pos": "noun",
+   "text": "yerleşimci"
+  },
+  {
+   "word": "irisch",
+   "pos": "adj",
+   "text": "İrlanda'ya ait, İrlandalı; İrlandaca"
+  },
+  {
+   "word": "gotisch",
+   "pos": "adj",
+   "text": "gotik (üslup); Got, Gotlara ait; Gotça"
+  },
+  {
+   "word": "lutherisch",
+   "pos": "adj",
+   "text": "Lutherci"
+  },
+  {
+   "word": "blütenstand",
+   "pos": "noun",
+   "text": "(bot.) çiçek durumu"
+  },
+  {
+   "word": "manga",
+   "pos": "noun",
+   "text": "manga (Japon çizgi romanı)"
+  },
+  {
+   "word": "bekleiden",
+   "pos": "verb",
+   "text": "(yaz.) (bir makamda) bulunmak, (görevi) yürütmek; giydirmek; (yaz.) kaplamak"
+  },
+  {
+   "word": "oblast",
+   "pos": "noun",
+   "text": "oblast (Rusya, Ukrayna'da idarî bölge)"
+  },
+  {
+   "word": "erbaut",
+   "pos": "adj",
+   "text": "inşa edilmiş, yapılmış; (konuş.) (nicht erbaut sein) memnun olmamak, hoşnut olmamak"
+  },
+  {
+   "word": "betrieblich",
+   "pos": "adj",
+   "text": "işletmeye ait, işletme"
+  },
+  {
+   "word": "lee",
+   "pos": "noun",
+   "text": "(denizcilik, coğrafya) rüzgâraltı, rüzgâr almayan taraf"
+  },
+  {
+   "word": "ostseite",
+   "pos": "noun",
+   "text": "doğu tarafı, doğu yakası, doğu cephesi"
+  },
+  {
+   "word": "abriss",
+   "pos": "noun",
+   "text": "yıkım (bina); özet, ana hatlar; (bilet) koparılan kısım"
+  },
+  {
+   "word": "befestigen",
+   "pos": "verb",
+   "text": "tutturmak, sabitlemek; sağlamlaştırmak, güçlendirmek; (askerî) tahkim etmek"
+  },
+  {
+   "word": "wanderweg",
+   "pos": "noun",
+   "text": "yürüyüş yolu, patika"
+  },
+  {
+   "word": "debütieren",
+   "pos": "verb",
+   "text": "ilk çıkışını yapmak, ilk kez sahneye çıkmak; (spor) ilk maçına çıkmak"
+  },
+  {
+   "word": "trio",
+   "pos": "noun",
+   "text": "üçlü (grup); (müzik) trio"
+  },
+  {
+   "word": "nachfolge",
+   "pos": "noun",
+   "text": "halef olma, yerine geçme"
+  },
+  {
+   "word": "hessisch",
+   "pos": "adj",
+   "text": "Hessen'e ait, Hessenli"
+  },
+  {
+   "word": "heimisch",
+   "pos": "adj",
+   "text": "yerli, memlekete ait; eve ait; (heimisch werden / sich heimisch fühlen) alışmak, kendini evinde hissetmek"
+  },
+  {
+   "word": "steigung",
+   "pos": "noun",
+   "text": "eğim (yukarı doğru); yokuş"
+  },
+  {
+   "word": "mecklenburgisch",
+   "pos": "adj",
+   "text": "Mecklenburg'a ait, Mecklenburglu"
+  },
+  {
+   "word": "herausragend",
+   "pos": "adj",
+   "text": "üstün, seçkin, olağanüstü"
+  },
+  {
+   "word": "provisorisch",
+   "pos": "adj",
+   "text": "geçici"
+  },
+  {
+   "word": "spitzname",
+   "pos": "noun",
+   "text": "lakap, takma ad"
+  },
+  {
+   "word": "römer",
+   "pos": "noun",
+   "text": "Romalı; ayaklı şarap kadehi (Ren şarabı için); (der Römer) Frankfurt belediye binası"
+  },
+  {
+   "word": "schlagzeug",
+   "pos": "noun",
+   "text": "bateri, davul takımı"
+  },
+  {
+   "word": "habilitieren",
+   "pos": "verb",
+   "text": "(sich habilitieren) doçentlik almak"
+  },
+  {
+   "word": "vornehmlich",
+   "pos": "adv",
+   "text": "özellikle, başlıca"
+  },
+  {
+   "word": "verfilmung",
+   "pos": "noun",
+   "text": "filme alma, film uyarlaması"
+  },
+  {
+   "word": "vorgeben",
+   "pos": "verb",
+   "text": "(hedef, kural) belirlemek, öngörmek; -mış gibi yapmak, bahane etmek; (spor) avans vermek"
+  },
+  {
+   "word": "massiv",
+   "pos": "noun",
+   "text": "dağ kütlesi, masif"
+  },
+  {
+   "word": "oberhalb",
+   "pos": "prep",
+   "text": "(Genitiv hâliyle ya da von ile) -in üstünde, yukarısında"
+  },
+  {
+   "word": "Heiligen",
+   "pos": "noun",
+   "text": "aziz, ermiş (der Heilige)"
+  },
+  {
+   "word": "Fame",
+   "pos": "noun",
+   "skip": "английское слово (Hall of Fame)"
+  },
+  {
+   "word": "kaiserlich",
+   "pos": "adj",
+   "text": "imparatora ait; imparatorluğa ait, imparatorluk"
+  },
+  {
+   "word": "ortsname",
+   "pos": "noun",
+   "text": "yer adı"
+  },
+  {
+   "word": "tournee",
+   "pos": "noun",
+   "text": "turne"
+  },
+  {
+   "word": "nordost",
+   "pos": "noun",
+   "text": "kuzeydoğu; kuzeydoğu rüzgârı, poyraz"
+  },
+  {
+   "word": "lotos",
+   "pos": "noun",
+   "text": "nilüfer, lotus"
+  },
+  {
+   "word": "spielfilm",
+   "pos": "noun",
+   "text": "uzun metrajlı film"
+  },
+  {
+   "word": "wehrmacht",
+   "pos": "noun",
+   "text": "(tar.) Wehrmacht (Nazi Almanyası silahlı kuvvetleri)"
+  },
+  {
+   "word": "bewirtschaften",
+   "pos": "verb",
+   "text": "işletmek (çiftlik, lokanta); (toprağı) ekip biçmek; (devlet) karneye bağlamak, denetimli dağıtmak"
+  },
+  {
+   "word": "rittergut",
+   "pos": "noun",
+   "text": "(tar.) şövalye malikânesi, büyük çiftlik arazisi"
+  },
+  {
+   "word": "bevölkerungszahl",
+   "pos": "noun",
+   "text": "nüfus (sayısı)"
+  },
+  {
+   "word": "unentschieden",
+   "pos": "noun",
+   "text": "beraberlik"
+  },
+  {
+   "word": "bevölkerungsdichte",
+   "pos": "noun",
+   "text": "nüfus yoğunluğu"
+  },
+  {
+   "word": "nürnberger",
+   "pos": "noun",
+   "text": "Nürnbergli"
+  },
+  {
+   "word": "frame",
+   "pos": "noun",
+   "skip": "английское слово (Minor Time Frame)"
+  },
+  {
+   "word": "herausbringen",
+   "pos": "verb",
+   "text": "(ürün, kitap) piyasaya çıkarmak, yayımlamak; dışarı çıkarmak; (konuş.) öğrenmek, çözmek"
+  },
+  {
+   "word": "keinerlei",
+   "pos": "adj",
+   "text": "hiçbir"
+  },
+  {
+   "word": "tragen",
+   "pos": "noun",
+   "text": "taşıma; (giysi, gözlük) giyme, takma; (zum Tragen kommen) etkisini göstermek, devreye girmek"
+  },
+  {
+   "word": "audio",
+   "pos": "noun",
+   "skip": "обрывок английского сочетания (Car-Audio)"
+  },
+  {
+   "word": "shop",
+   "pos": "noun",
+   "text": "dükkân, mağaza; (internet) çevrim içi mağaza"
+  },
+  {
+   "word": "crazy",
+   "pos": "adj",
+   "skip": "английское слово в названии (Crazy Donuts)"
+  },
+  {
+   "word": "kölner",
+   "pos": "adj",
+   "text": "Köln'e ait, Kölnlü"
+  },
+  {
+   "word": "keltisch",
+   "pos": "adj",
+   "text": "Kelt, Keltlere ait"
+  },
+  {
+   "word": "frankfurter",
+   "pos": "noun",
+   "text": "Frankfurtlu; (die Frankfurter) Frankfurt sosisi"
+  },
+  {
+   "word": "anmelden",
+   "pos": "verb",
+   "text": "(bir yere) kaydettirmek, bildirmek; (sich anmelden) kaydolmak, randevu almak; (talep, itiraz) ileri sürmek"
+  },
+  {
+   "word": "moderne",
+   "pos": "noun",
+   "text": "modern çağ, modernite; (sanat, edebiyat) modernizm"
+  },
+  {
+   "word": "bonner",
+   "pos": "adj",
+   "text": "Bonn'a ait, Bonnlu"
+  },
+  {
+   "word": "trieb",
+   "pos": "noun",
+   "text": "dürtü, içgüdü; (bitki) sürgün, filiz"
+  },
+  {
+   "word": "eingriff",
+   "pos": "noun",
+   "text": "müdahale; (tıp) ameliyat, girişim; (haklara) tecavüz"
+  },
+  {
+   "word": "niederland",
+   "pos": "noun",
+   "text": "(die Niederlande) Hollanda"
+  },
+  {
+   "word": "amtsgericht",
+   "pos": "noun",
+   "text": "sulh mahkemesi"
+  },
+  {
+   "word": "studentisch",
+   "pos": "adj",
+   "text": "öğrenci (öğrencilere ait)"
+  },
+  {
+   "word": "einstig",
+   "pos": "adj",
+   "text": "eski, bir zamanki"
+  },
+  {
+   "word": "favorisieren",
+   "pos": "verb",
+   "text": "tercih etmek, kayırmak; (spor) favori olarak görmek"
+  },
+  {
+   "word": "pflanzenart",
+   "pos": "noun",
+   "text": "bitki türü"
+  },
+  {
+   "word": "prof",
+   "pos": "noun",
+   "text": "(kısaltma, konuş.) profesör"
+  },
+  {
+   "word": "spannweite",
+   "pos": "noun",
+   "text": "kanat açıklığı; (köprü) açıklık; (mec.) yelpaze, kapsam"
+  },
+  {
+   "word": "anlehnung",
+   "pos": "noun",
+   "text": "(in Anlehnung an) (bir şeye) dayanarak, (bir şeyi) örnek alarak; yaslanma"
+  },
+  {
+   "word": "beweglich",
+   "pos": "adj",
+   "text": "hareketli, oynar; çevik, esnek; (huk.) taşınır (mal)"
+  },
+  {
+   "word": "off",
+   "pos": "adj",
+   "skip": "английское слово (on / off)"
+  },
+  {
+   "word": "brut",
+   "pos": "noun",
+   "text": "kuluçka; yavrular (kuş, balık); (konuş., olumsuz) takım, güruh"
+  },
+  {
+   "word": "bekanntheit",
+   "pos": "noun",
+   "text": "tanınmışlık, ün"
+  },
+  {
+   "word": "sozialdemokratisch",
+   "pos": "adj",
+   "text": "sosyal demokrat"
+  },
+  {
+   "word": "football",
+   "pos": "noun",
+   "text": "Amerikan futbolu"
+  },
+  {
+   "word": "vizemeister",
+   "pos": "noun",
+   "text": "ikinci (şampiyonada), şampiyonluk ikincisi"
+  },
+  {
+   "word": "campus",
+   "pos": "noun",
+   "text": "kampüs"
+  },
+  {
+   "word": "rajon",
+   "pos": "noun",
+   "skip": "нет ни в Duden, ни в DWDS (только Rayon в другом значении)"
+  },
+  {
+   "word": "nebenfluss",
+   "pos": "noun",
+   "text": "(akarsu) kol, yan kol"
+  },
+  {
+   "word": "mannigfaltig",
+   "pos": "adj",
+   "text": "(yaz.) çok çeşitli, türlü türlü"
+  },
+  {
+   "word": "anregung",
+   "pos": "noun",
+   "text": "öneri, fikir, teşvik; (iştah, dolaşım vb.) uyarma, canlandırma"
+  },
+  {
+   "word": "südafrikanisch",
+   "pos": "adj",
+   "text": "Güney Afrika'ya ait, Güney Afrikalı"
+  },
+  {
+   "word": "grande",
+   "pos": "noun",
+   "skip": "часть названия (Rio Grande do Sul)"
+  },
+  {
+   "word": "unterteilen",
+   "pos": "verb",
+   "text": "(alt bölümlere) ayırmak, bölmek"
+  },
+  {
+   "word": "act",
+   "pos": "noun",
+   "skip": "английское слово в названии (Sister Act)"
+  },
+  {
+   "word": "württembergisch",
+   "pos": "adj",
+   "text": "Württemberg'e ait, Württembergli"
+  },
+  {
+   "word": "uraufführung",
+   "pos": "noun",
+   "text": "ilk gösterim, prömiyer"
+  },
+  {
+   "word": "dna",
+   "pos": "noun",
+   "text": "DNA"
+  },
+  {
+   "word": "bistum",
+   "pos": "noun",
+   "text": "piskoposluk"
+  },
+  {
+   "word": "kilogramm",
+   "pos": "noun",
+   "text": "kilogram"
+  },
+  {
+   "word": "markant",
+   "pos": "adj",
+   "text": "belirgin, çarpıcı, göze çarpan"
+  },
+  {
+   "word": "domkapitel",
+   "pos": "noun",
+   "text": "katedral kurulu (kanonikler)"
+  },
+  {
+   "word": "polo",
+   "pos": "noun",
+   "text": "polo, çevgen (atlı top oyunu)"
+  },
+  {
+   "word": "habilitation",
+   "pos": "noun",
+   "text": "habilitasyon, doçentlik yeterliliği"
+  },
+  {
+   "word": "teilung",
+   "pos": "noun",
+   "text": "bölme, bölünme, paylaşma"
+  },
+  {
+   "word": "fraktionsvorsitzender",
+   "pos": "noun",
+   "text": "meclis grubu başkanı"
+  },
+  {
+   "word": "fußballverein",
+   "pos": "noun",
+   "text": "futbol kulübü"
+  },
+  {
+   "word": "mitarbeiten",
+   "pos": "verb",
+   "text": "(bir işte, projede) birlikte çalışmak, katkıda bulunmak; (derste) etkin katılmak"
+  },
+  {
+   "word": "rna",
+   "pos": "noun",
+   "text": "RNA"
+  },
+  {
+   "word": "schleuse",
+   "pos": "noun",
+   "text": "savak, bent kapağı; (gemi) kanal kilidi, geçiş havuzu; hava kilidi, güvenlik geçişi"
+  },
+  {
+   "word": "popularität",
+   "pos": "noun",
+   "text": "popülerlik, rağbet"
+  },
+  {
+   "word": "niedersächsisch",
+   "pos": "adj",
+   "text": "Aşağı Saksonya'ya ait, Aşağı Saksonyalı"
+  },
+  {
+   "word": "wohnhaus",
+   "pos": "noun",
+   "text": "konut, ev"
+  },
+  {
+   "word": "taufe",
+   "pos": "noun",
+   "text": "vaftiz; (gemi vb.) ad verme töreni"
+  },
+  {
+   "word": "bewaldet",
+   "pos": "adj",
+   "text": "ormanlık, ağaçlık"
+  },
+  {
+   "word": "überrest",
+   "pos": "noun",
+   "text": "kalıntı"
+  },
+  {
+   "word": "aufragen",
+   "pos": "verb",
+   "text": "yükselmek, yükseklere uzanmak (bina, ağaç)"
+  },
+  {
+   "word": "estnisch",
+   "pos": "adj",
+   "text": "Estonya'ya ait, Estonyalı; Estonca"
+  },
+  {
+   "word": "landeshauptstadt",
+   "pos": "noun",
+   "text": "eyalet başkenti"
+  },
+  {
+   "word": "defensiv",
+   "pos": "adj",
+   "text": "savunmaya yönelik, savunmacı; (sürüş) temkinli, ihtiyatlı"
+  },
+  {
+   "word": "unterart",
+   "pos": "noun",
+   "text": "alt tür"
+  },
+  {
+   "word": "flotte",
+   "pos": "noun",
+   "text": "filo, donanma"
+  },
+  {
+   "word": "entgegenstehen",
+   "pos": "verb",
+   "text": "(bir şeye) engel olmak, (bir şeyle) çelişmek"
+  },
+  {
+   "word": "reformation",
+   "pos": "noun",
+   "text": "(tar.) Reform hareketi, Reformasyon; (yaz.) yenileme"
+  },
+  {
+   "word": "stadtmauer",
+   "pos": "noun",
+   "text": "sur, şehir duvarı"
+  },
+  {
+   "word": "dynamo",
+   "pos": "noun",
+   "text": "dinamo"
+  },
+  {
+   "word": "brite",
+   "pos": "noun",
+   "text": "İngiliz (erkek), Britanyalı"
+  },
+  {
+   "word": "rückspiel",
+   "pos": "noun",
+   "text": "rövanş maçı"
+  },
+  {
+   "word": "zusammenschließen",
+   "pos": "verb",
+   "text": "birbirine bağlamak; (sich zusammenschließen) birleşmek, bir araya gelmek"
+  },
+  {
+   "word": "oratorium",
+   "pos": "noun",
+   "text": "oratoryo; (kilise) küçük ibadet salonu"
+  },
+  {
+   "word": "mexikanisch",
+   "pos": "adj",
+   "text": "Meksika'ya ait, Meksikalı"
+  },
+  {
+   "word": "gotteshaus",
+   "pos": "noun",
+   "text": "(yaz.) ibadethane, mabet, kilise"
+  },
+  {
+   "word": "bundesministerium",
+   "pos": "noun",
+   "text": "federal bakanlık"
+  },
+  {
+   "word": "elektrifizieren",
+   "pos": "verb",
+   "text": "elektriklendirmek"
+  },
+  {
+   "word": "diözese",
+   "pos": "noun",
+   "text": "piskoposluk bölgesi"
+  },
+  {
+   "word": "erzbistum",
+   "pos": "noun",
+   "text": "başpiskoposluk"
+  },
+  {
+   "word": "lateinamerikanisch",
+   "pos": "adj",
+   "text": "Latin Amerika'ya ait, Latin Amerikalı"
+  },
+  {
+   "word": "hauptsitz",
+   "pos": "noun",
+   "text": "genel merkez, merkez"
+  },
+  {
+   "word": "gesamtwertung",
+   "pos": "noun",
+   "text": "genel sıralama, genel klasman"
+  },
+  {
+   "word": "samtgemeinde",
+   "pos": "noun",
+   "text": "belediyeler birliği (Aşağı Saksonya'da)"
+  },
+  {
+   "word": "kanzel",
+   "pos": "noun",
+   "text": "kürsü (kilisede); (uçakta) kokpit"
+  },
+  {
+   "word": "ostküste",
+   "pos": "noun",
+   "text": "doğu kıyısı"
+  },
+  {
+   "word": "vernetzen",
+   "pos": "verb",
+   "text": "ağ ile bağlamak, birbirine bağlamak; (sich vernetzen) ilişki ağı kurmak"
+  },
+  {
+   "word": "sediment",
+   "pos": "noun",
+   "text": "tortu, çökelti"
+  },
+  {
+   "word": "freistaat",
+   "pos": "noun",
+   "text": "(Bavyera, Saksonya, Thüringen'in resmî adında) Özgür Devlet; (esk.) cumhuriyet"
+  },
+  {
+   "word": "umgebend",
+   "pos": "adj",
+   "text": "çevreleyen, çevredeki"
+  },
+  {
+   "word": "kirchspiel",
+   "pos": "noun",
+   "text": "(esk.) kilise bölgesi, cemaat"
+  },
+  {
+   "word": "queen",
+   "pos": "noun",
+   "skip": "английское слово в названии (Queens College)"
+  },
+  {
+   "word": "laie",
+   "pos": "noun",
+   "text": "meslekten olmayan, uzman olmayan, acemi; (din) ruhban sınıfından olmayan kişi"
+  },
+  {
+   "word": "drive",
+   "pos": "noun",
+   "skip": "английское слово в названии (Mega Drive)"
+  },
+  {
+   "word": "brasilianisch",
+   "pos": "adj",
+   "text": "Brezilya'ya ait, Brezilyalı"
+  },
+  {
+   "word": "zeitlich",
+   "pos": "adj",
+   "text": "zamana ilişkin, zamansal, zaman bakımından; (Avusturya) erken; (din) geçici, dünyevî"
+  },
+  {
+   "word": "auflaufen",
+   "pos": "verb",
+   "text": "birikmek, artmak (borç, faiz); (spor) sahaya çıkmak, oynamak; (gemi) karaya oturmak"
+  },
+  {
+   "word": "abs",
+   "pos": "noun",
+   "skip": "аббревиатура; форма «abs» совпадает с частым сокращением Abs. (Absatz — абзац/пункт закона, Absender) — по форме не различить, неверная карточка вероятна"
+  },
+  {
+   "word": "stadtgebiet",
+   "pos": "noun",
+   "text": "şehir alanı, belediye sınırları"
+  },
+  {
+   "word": "umliegend",
+   "pos": "adj",
+   "text": "çevredeki, civardaki"
+  },
+  {
+   "word": "luftstreitkräfte",
+   "pos": "noun",
+   "text": "hava kuvvetleri"
   }
  ]
 }
