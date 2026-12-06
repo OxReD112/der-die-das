@@ -14012,7 +14012,8 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true
       },
       {
         "parts": [
@@ -14180,7 +14181,9 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       },
       {
         "parts": [
@@ -14467,7 +14470,9 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       },
       {
         "parts": [
@@ -14765,7 +14770,9 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       },
       {
         "parts": [
@@ -14969,7 +14976,9 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       },
       {
         "parts": [
@@ -15081,7 +15090,9 @@
         "anchor": 0,
         "clause_rest": [
           "sein"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       }
     ],
     "tests": {
@@ -15258,7 +15269,8 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true
       },
       {
         "parts": [
@@ -15425,7 +15437,9 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       },
       {
         "parts": [
@@ -15710,7 +15724,9 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       },
       {
         "parts": [
@@ -16006,7 +16022,9 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       },
       {
         "parts": [
@@ -16209,7 +16227,9 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       },
       {
         "parts": [
@@ -16320,7 +16340,9 @@
         "anchor": 0,
         "clause_rest": [
           "sein"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       }
     ],
     "tests": {
@@ -16496,7 +16518,8 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true
       },
       {
         "parts": [
@@ -16666,7 +16689,9 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       },
       {
         "parts": [
@@ -16957,7 +16982,9 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       },
       {
         "parts": [
@@ -17259,7 +17286,9 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       },
       {
         "parts": [
@@ -17465,7 +17494,9 @@
           "zusammen",
           "zu",
           "aufeinander"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       },
       {
         "parts": [
@@ -17579,7 +17610,9 @@
         "anchor": 0,
         "clause_rest": [
           "sein"
-        ]
+        ],
+        "other_accusative": true,
+        "clause_rest_zu_infinitive": true
       }
     ],
     "tests": {
@@ -22476,18 +22509,18 @@
         "Wie geht es denn jetzt weiter?",
         "Wie geht es von hier zum Markt?",
         "Und wie ging es dann?",
-          "Wie geht es dorthin?",
-          "Wie geht es hierhin?",
-          "Wie geht es bergauf?",
-          "Wie geht es bergab?",
-          "Wie geht es denn los?",
-          "Wie geht es denn raus?",
-          "Wie geht es denn rein?",
-          "Wie geht es denn runter?",
-          "Wie geht es denn rauf?",
-          "Wie geht es denn vorwärts?",
-          "Wie geht es denn voran?",
-          "Wie geht es denn dann?"
+        "Wie geht es dorthin?",
+        "Wie geht es hierhin?",
+        "Wie geht es bergauf?",
+        "Wie geht es bergab?",
+        "Wie geht es denn los?",
+        "Wie geht es denn raus?",
+        "Wie geht es denn rein?",
+        "Wie geht es denn runter?",
+        "Wie geht es denn rauf?",
+        "Wie geht es denn vorwärts?",
+        "Wie geht es denn voran?",
+        "Wie geht es denn dann?"
       ]
     },
     "see_also": [

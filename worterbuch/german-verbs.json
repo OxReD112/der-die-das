@@ -19474,7 +19474,18 @@
       "translation_en": "to take one's mind off things, to distract oneself",
       "example_de": "Nach der Arbeit lenke ich mich mit Musik ab.",
       "example_ru": "После работы я отвлекаюсь музыкой.",
-      "example_en": "After work I take my mind off things with music."
+      "example_en": "After work I take my mind off things with music.",
+      "complements": [
+        {
+          "pattern": "von + Dativ",
+          "meaning_ru": "отвлекаться",
+          "meaning_en": "to take one's mind off things, to distract oneself",
+          "note_ru": "отвлекаться от чего-либо: Beim Lesen lenke ich mich von meinen Sorgen ab.",
+          "note_en": "to take one's mind off something: Beim Lesen lenke ich mich von meinen Sorgen ab.",
+          "source": "Duden ablenken 2.1 «von etwas abbringen, wegbringen» (den Verdacht von sich abzulenken); 2.2 «auf andere Gedanken bringen; zerstreuen» (jemanden, sich … ablenken)",
+          "source_kind": "duden"
+        }
+      ]
     }
   },
   {

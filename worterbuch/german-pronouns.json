@@ -3486,8 +3486,8 @@
   {
     "id": "pronoun-062",
     "word": "alles",
-    "translation_ru": "всё; (разг.) все (присутствующие)",
-    "translation_en": "everything, all; (colloquial) everyone (here)",
+    "translation_ru": "всё; (разг.) все (присутствующие); весь, вся, всё (перед существительным)",
+    "translation_en": "everything, all; (colloquial) everyone (here); all (before a noun)",
     "example_de": "Ich habe alles verstanden.",
     "example_cloze": "Ich habe {{c1::alles}} verstanden.",
     "example_ru": "Я всё понял.",
@@ -3514,8 +3514,8 @@
         }
       }
     ],
-    "usage_note_ru": "Средний род единственного числа от all: alles andere — всё остальное, mit allem zufrieden — всем доволен, alles Neue — всё новое. Все люди или вещи во множественном числе — alle: Alle sind da. Все (присутствующие) — разговорное, в возгласах: Alles einsteigen!",
-    "usage_note_en": "Neuter singular of all: alles andere — everything else, mit allem zufrieden — happy with everything, alles Neue — everything new. All people or things in the plural — alle: Alle sind da. Everyone (here) — colloquial, in calls: Alles einsteigen!",
+    "usage_note_ru": "Средний род единственного числа от all: alles andere — всё остальное, mit allem zufrieden — всем доволен, alles Neue — всё новое. Все люди или вещи во множественном числе — alle: Alle sind da. Все (присутствующие) — разговорное, в возгласах: Alles einsteigen! Перед существительным в единственном числе — «весь, вся, всё»: alles Wasser im Glas — вся вода в стакане.",
+    "usage_note_en": "Neuter singular of all: alles andere — everything else, mit allem zufrieden — happy with everything, alles Neue — everything new. All people or things in the plural — alle: Alle sind da. Everyone (here) — colloquial, in calls: Alles einsteigen! Before a singular noun — «all»: alles Wasser im Glas — all the water in the glass.",
     "search_forms": [
       "alles",
       "allem"

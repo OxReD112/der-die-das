@@ -201,6 +201,8 @@
   const PERSONAL_PRONOUN_WORD = /^(?:ich|du|er|sie|es|wir|ihr|man|mich|dich|ihn|uns|euch|mir|dir|ihm|ihnen|sich)$/u;
   // The personal pronouns that are only a Dativ by their form.
   const DATIVE_ONLY_PRONOUN_WORD = /^(?:mir|dir|ihm|ihnen)$/u;
+  // The pronouns of an accusative object: only an Akkusativ by their form (mich, dich, ihn, wen) and uns / euch (an Akkusativ or a Dativ).
+  const ACCUSATIVE_OBJECT_PRONOUN_WORD = /^(?:mich|dich|ihn|wen|uns|euch)$/u;
   // The pronouns and quantity words that stand for a group alone and are no determiner (DETERMINER_WORD has alle, jeder, keiner, einer,
   // dieser, welcher, mancher, solcher …): Er verbrannte vieles / mehr / genug.
   const PRONOUN_GROUP_WORD = /^(?:niemand|jemand|niemanden|jemanden|wer|wen|was|einander|derlei|dergleichen|(?:dutzend|hundert|tausend)\p{Ll}*|zuviel|soviel|wieviel|bisschen|reichlich|ausreichend|massenhaft|\p{Ll}+weise|nichts|etwas|viel|viele|vieles|wenig|wenige|weniges|weniger|mehr|genug|einige|einiges|eins|etlich\p{Ll}*|sämtlich\p{Ll}*)$/u;
@@ -24205,6 +24207,53 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // «how are things» and «how to get there»). Nothing of these → "yes" (Wie geht es hier?, Wie geht es Anna?).
       // The record may name words of the rest that are read as such a group (`tail_window`: 112 hier, da, dort — «how are things there» /
       // «how to get there»; advisor 5.12, Alena).
+      // `other_accusative` (advisor 6.12, п. 3; 074–076 eine Entscheidung / Wahl treffen, Maßnahmen treffen): another accusative in the part
+      // of the pattern — its clause between und / oder, outside a prepositional group, not the object of a zu-infinitive closing the clause
+      // (… getroffen ihn zu entlassen) — makes the noun of the pattern the subject (Mich hat die Entscheidung getroffen «задело»): a pronoun of
+      // an accusative object (ACCUSATIVE_OBJECT_PRONOUN_WORD) → "no"; a noun whose determiner shows only the accusative (determinerCasesAt,
+      // the shared enDeterminerCase for den / meinen …) → "window" — by the form also an accusative of time (den ganzen Tag, jeden Tag).
+      const otherAccusative = flat => {
+        const first = Math.min(...flat), last = Math.max(...flat), c = clause[first];
+        let from = first, to = last;
+        while (from > 0 && clause[from-1] === c && !/^(?:und|oder)$/u.test(keys[from-1])) from--;
+        while (to + 1 < tokens.length && clause[to+1] === c && !/^(?:und|oder)$/u.test(keys[to+1])) to++;
+        // (the verb of the pattern as an infinitive counts only under werden or a modal verb — Wen werden die Maßnahmen treffen?; under any
+        // other finite verb, an imperative or as a zu-infinitive the accusative belongs to that verb: Lass mich eine Entscheidung treffen,
+        // Sie sah ihn eine Entscheidung treffen, Er zwang mich eine Entscheidung zu treffen — reviewer 6.12)
+        const lemmaOf = r => norm(String(r.entry?.infinitive || r.entry?.word || r.base || "")).replace(/^sich /u, "");
+        const verb = flat.find(k => verbRowsAt(tokens, k).length);
+        if (verb !== undefined) {
+          const rows = verbRowsAt(tokens, verb);
+          if (keys[verb-1] === "zu" || rows.some(r => r.kind === "infinitive" && r.zu)) return "";
+          // (another finite verb, an imperative or a zu-infinitive in the part makes a form that is also an infinitive the infinitive — treffen of
+          // wir treffen; … treffen zu lassen, advisor 6.12)
+          const zuInfinitiveAt = k => verbRowsAt(tokens, k).some(r => r.kind === "infinitive" && (r.zu || keys[k-1] === "zu"));
+          const governor = [...Array(to - from + 1).keys()].map(n => from + n).filter(k => !flat.includes(k) && (/^\p{Ll}/u.test(tokens[k][0]) || k === from) &&
+            (verbRowsAt(tokens, k).some(r => ["finite","imperative"].includes(r.kind)) || zuInfinitiveAt(k)));
+          if (rows.some(r => r.kind === "infinitive") && governor.length &&
+            !governor.some(k => verbRowsAt(tokens, k).some(r => ["finite","infinitive"].includes(r.kind) && (lemmaOf(r) === "werden" || MODAL_VERBS.includes(lemmaOf(r)))))) return "";
+        }
+        // (a zu-infinitive closing the part takes the words after the pattern up to it: … getroffen ihn zu entlassen, … dich mitzunehmen)
+        const own = verbRowsAt(tokens, to);
+        if (to > last && (own.some(a => a.kind === "infinitive" && a.zu) || keys[to-1] === "zu" && own.some(a => a.kind === "infinitive"))) {
+          let k = last + 1; while (k < to && !/^\p{Lu}/u.test(tokens[k][0]) && !ACCUSATIVE_OBJECT_PRONOUN_WORD.test(keys[k]) && !determinerFeatures(tokens[k][0])) k++;
+          to = k - 1;
+        }
+        let result = "";
+        for (let k = from; k <= to; k++) {
+          if (flat.includes(k)) continue;
+          if (prepositions.has(basePreposition(tokens[k][0])) && /^\p{Ll}/u.test(tokens[k][0])) {
+            while (k + 1 <= to && !flat.includes(k+1) && !(k > from && /^\p{Lu}/u.test(tokens[k][0]) && !prepositions.has(basePreposition(tokens[k][0])))) k++;
+            continue;
+          }
+          if (ACCUSATIVE_OBJECT_PRONOUN_WORD.test(keys[k])) return "no";
+          if (/^\p{Lu}/u.test(tokens[k][0]) && k > from && ((cs => cs.size > 0 && cs.has("accusative") && cs.size === 1)(determinerCasesAt(k)) ||
+              (j => j >= from && PHRASE_EN_DET.test(keys[j]) && enDeterminerCase(tokens, k) === "Akkusativ")(
+                (j => { while (j >= from && /^\p{Ll}/u.test(tokens[j][0]) && !determinerFeatures(tokens[j][0]) && !PHRASE_EN_DET.test(keys[j])) j--; return j; })(k - 1))))
+            result = "window";
+        }
+        return result;
+      };
       // particle — a word of the pattern has a separable particle at the end of its part (particleEndAt — the reader's own search): a way, read before a
       // group of place (Wie geht es da lang? — langgehen; advisor 5.12); a dative still wins (Wie geht es dir da lang?).
       const tailChoice = (flat, m, particle) => {
@@ -24707,6 +24756,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // the expression» (Der Plan ist dabei, die Kosten zu senken — «план в том, чтобы…», the same form as Die Regierung ist dabei, …);
             // no subject at all — not the expression (Wichtig ist dabei, … zu …).
             let subjectWindow = particleVerb === "window";
+            // `other_accusative` (advisor 6.12, п. 3, 074–076): another accusative in the part — otherAccusative below
+            if (m.other_accusative) { const other = otherAccusative(flat); if (other === "no") return; if (other === "window") subjectWindow = true; }
             // `tail_choice` (advisor 5.12, 112 wie geht es): the rest of the part after the pattern decides — tailChoice below
             if (m.tail_choice) { const tail = tailChoice(flat, m, flat.some(k => particleEndAt(k, flat) >= 0)); if (tail === "no") return; if (tail === "window") subjectWindow = true; }
             if (m.subject_choice) {
@@ -24819,7 +24870,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               // pattern over two clauses (tat …, als ob; war dabei, … zu) — the list holds for the rest of the first part's clause,
               // after its last word there (Er tat, als ob — yes; Er tat seine Arbeit, als ob — no). One clause: unchanged.
               const restFrom = Math.max(...flat.filter(k => clause[k] === clause[flat[0]]));
-              for (let k = restFrom + 1; k < tokens.length && clause[k] === clause[flat[0]]; k++) {
+              // `clause_rest_zu_infinitive: true` (advisor 6.12, 074–076): a zu-infinitive closing the clause after the pattern takes its words —
+              // the comma before it is optional (… die Entscheidung getroffen ihn zu entlassen, … die Wahl getroffen dich mitzunehmen). Only by the
+              // key: elsewhere the words before such an infinitive can be the predicate of the pattern (Wir sehen uns gezwungen zu handeln — no 'sehen uns').
+              let restTo = restFrom; while (restTo + 1 < tokens.length && clause[restTo+1] === clause[flat[0]] && !CLAUSE_COORDINATORS.includes(keys[restTo+1])) restTo++;
+              const zuTail = m.clause_rest_zu_infinitive && restTo > restFrom && (rows => rows.some(r => r.kind === "infinitive" && r.zu) || keys[restTo-1] === "zu" && restTo - 1 > restFrom &&
+                rows.some(r => r.kind === "infinitive"))(verbRowsAt(tokens, restTo));
+              for (let k = restFrom + 1; k < tokens.length && clause[k] === clause[flat[0]] && !zuTail; k++) {
                 if (CLAUSE_COORDINATORS.includes(keys[k])) break;
                 // (digits are not tokens: um 8 Uhr — the number stands in the gap after um)
                 if (beforeNumber.has(keys[k])) {
