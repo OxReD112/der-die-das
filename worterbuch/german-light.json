@@ -3035,6 +3035,18 @@
     "note_en": "to assign (rights) to someone: Sie tritt ihre Forderung an die Bank ab.",
     "source_meaning": "Duden (3c): seine Ansprüche, Rechte einem anderen, an einen anderen abtreten"
    }
+  ],
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "уходить, покидать (место), уходить со сцены",
+    "meaning_en": "to leave, to withdraw, to exit (the stage)"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "(разг.) умирать",
+    "meaning_en": "(colloquial) to die, to pass on"
+   }
   ]
  },
  {
@@ -3404,7 +3416,14 @@
      "source_meaning": "Duden (1): der Schaden, die Summe beläuft sich auf etwa 650 Euro"
     }
    ]
-  }
+  },
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "(регион.) запотевать",
+    "meaning_en": "(regional) to steam up, to mist up"
+   }
+  ]
  },
  {
   "id": "light-0321",
@@ -4014,6 +4033,18 @@
     "source_meaning": "Duden (4): die Nachbarn zogen in übler Weise über das Mädchen her",
     "prep_required": true
    }
+  ],
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "идти, шагать (впереди, позади, рядом)",
+    "meaning_en": "to march along, to walk along (in front, behind, beside)"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "переезжать сюда",
+    "meaning_en": "to move here"
+   }
   ]
  },
  {
@@ -4046,6 +4077,13 @@
     "note_ru": "натравливать на кого-либо: Er hetzte den Hund auf den Einbrecher.",
     "note_en": "to set (an animal) on someone: Er hetzte den Hund auf den Einbrecher.",
     "correlative_only": true
+   }
+  ],
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "мчаться, нестись",
+    "meaning_en": "to dash, to race"
    }
   ]
  },
@@ -4443,6 +4481,13 @@
     "note_en": "to cheat someone out of something: Der Händler prellt die Kunden um ihr Wechselgeld.",
     "source_meaning": "Duden (1a): jemanden um die Belohnung, um sein Erbe prellen"
    }
+  ],
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "ударяться (обо что-либо)",
+    "meaning_en": "to bump, to crash (against something)"
+   }
   ]
  },
  {
@@ -4532,6 +4577,13 @@
     "note_ru": "посягать на что-либо: Niemand darf an diesem Gesetz rütteln.",
     "note_en": "to call something into question: Niemand darf an diesem Gesetz rütteln.",
     "source_meaning": "Duden (1b, übertragen): an den Grundfesten der Außenpolitik rütteln; an dem Vertrag darf nicht gerüttelt werden"
+   }
+  ],
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "ехать тряско, трястись (по дороге)",
+    "meaning_en": "to jolt along, to rattle along"
    }
   ]
  },
@@ -4629,6 +4681,13 @@
     "note_en": "to rave about someone/something: Er schwärmt von dem Urlaub.",
     "source_meaning": "Duden (2b): von dem Konzert schwärmt er heute noch",
     "prep_required": true
+   }
+  ],
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "летать роем, кружиться роем",
+    "meaning_en": "to fly in a swarm, to move in swarms"
    }
   ]
  },
@@ -4981,7 +5040,25 @@
     "meaning_en": "to grow together, to fuse, to become one",
     "note_ru": "срастаться с чем-либо, (перен.) сживаться с кем-либо/чем-либо: Sie ist mit ihrer Arbeit verwachsen.",
     "note_en": "to grow together with something, (figurative) to become one with someone/something: Sie ist mit ihrer Arbeit verwachsen.",
-    "source_meaning": "Duden (3): mit etwas zu einer Einheit zusammenwachsen; ein Organ ist mit einem anderen verwachsen"
+    "source_meaning": "Duden (3): mit etwas zu einer Einheit zusammenwachsen; ein Organ ist mit einem anderen verwachsen",
+    "auxiliary": "sein"
+   }
+  ],
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "заживать, затягиваться (о ране, рубце)",
+    "meaning_en": "to heal over, to close up (of a wound, scar)"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "срастаться, сливаться (в одно целое)",
+    "meaning_en": "to grow together, to fuse, to become one"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "зарастать (растениями)",
+    "meaning_en": "to become overgrown"
    }
   ]
  },
@@ -5325,7 +5402,15 @@
     "note_ru": "подходить к кому-либо, чему-либо: Der Lehrer tritt auf den Schüler zu.",
     "note_en": "to step up to someone or something: Der Lehrer tritt auf den Schüler zu.",
     "source_meaning": "Duden (1): auf jemanden zutreten",
-    "prep_required": true
+    "prep_required": true,
+    "auxiliary": "sein"
+   }
+  ],
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "подходить, приближаться (к кому-либо, чему-либо)",
+    "meaning_en": "to step up (to), to approach"
    }
   ]
  },
@@ -5423,6 +5508,28 @@
     "source_meaning": "Duden (3): er ist von seinen Äußerungen abgerückt",
     "correlative_only": true,
     "prep_required": true
+   }
+  ],
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "отодвигаться",
+    "meaning_en": "to move away, to edge away"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "отмежёвываться, дистанцироваться (от кого-либо, чего-либо)",
+    "meaning_en": "to distance oneself, to dissociate oneself (from)"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "выступать, уходить (строем)",
+    "meaning_en": "to march off, to move out"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "(разг.) уходить, удаляться",
+    "meaning_en": "(colloquial) to clear off, to slip away"
    }
   ]
  },
@@ -5545,7 +5652,30 @@
     "note_en": "to charge against someone or something: Die Soldaten rennen gegen die Festung an.",
     "source_meaning": "Duden (3.2): gegen feindliche Stellungen anrennen; gegen die Zeit anrennen",
     "correlative_only": true,
-    "prep_required": true
+    "prep_required": true,
+    "auxiliary": "sein"
+   }
+  ],
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "прибегать, примчаться",
+    "meaning_en": "to come running"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "бежать (против ветра и т. п.)",
+    "meaning_en": "to run (against the wind etc.)"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "(разг.) налетать, натыкаться (с разбегу)",
+    "meaning_en": "(colloquial) to run into, to crash into"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "атаковать, бросаться (на кого-либо, что-либо)",
+    "meaning_en": "to charge, to storm (against)"
    }
   ]
  },
@@ -5880,7 +6010,14 @@
      "prep_required": true
     }
    ]
-  }
+  },
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "хлынуть, врываться (о воде), прибывать (о грудном молоке)",
+    "meaning_en": "to rush in, to pour in (of water, of breast milk)"
+   }
+  ]
  },
  {
   "id": "light-0419",
@@ -5927,7 +6064,30 @@
     "meaning_en": "to stand in (for someone), to step in, to help out",
     "note_ru": "подменять кого-либо: Ich springe heute für meine kranke Kollegin ein.",
     "note_en": "to stand in for someone: Ich springe heute für meine kranke Kollegin ein.",
-    "source_meaning": "Duden (1): der junge Sänger musste für einen erkrankten Kollegen einspringen"
+    "source_meaning": "Duden (1): der junge Sänger musste für einen erkrankten Kollegen einspringen",
+    "auxiliary": "sein"
+   }
+  ],
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "подменять, замещать (кого-либо), выручать",
+    "meaning_en": "to stand in (for someone), to step in, to help out"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "(спорт.) начинать упражнение прыжком",
+    "meaning_en": "(sports) to begin an exercise with a jump"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "защёлкиваться",
+    "meaning_en": "to snap shut, to catch"
+   },
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "отступать вглубь, западать (о стене)",
+    "meaning_en": "to recede, to be set back (of a wall)"
    }
   ]
  },
@@ -7092,7 +7252,14 @@
    "translation_ru": "прогибаться",
    "translation_en": "to bend, to sag"
   },
-  "id": "light-0471"
+  "id": "light-0471",
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "сворачивать (в улицу, на дорогу)",
+    "meaning_en": "to turn (into a street, onto a road)"
+   }
+  ]
  },
  {
   "word": "bescheiden",

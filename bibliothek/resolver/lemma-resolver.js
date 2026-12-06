@@ -2316,6 +2316,10 @@ function apostropheText(text) {
       }
       return c;
     };
+    // The record a reading is read from: our card (item) or the light record over it (Alena: a light record is for the resolver
+    // grammatically a card — its sense_marks, pairs, auxiliary are read the same way); null for any other reading.
+    const lightById = new Map(lightRecords.map(e => [e.id, e]));
+    const recordOf = c => c?.source === "main" ? c.item || null : c?.light != null ? lightById.get(c.light) || null : null;
     // A candidate made from a light record alone, for a word no dictionary reads.
     const lightCandidate = (e, word) => {
       const pos = String(e.pos), c = {source:"fallback", lemma:e.word, pos, posLabel:canonicalPos(pos) || pos, translation:{}, meanings:[]};
@@ -27809,7 +27813,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Release the sentence's shared context (and the partial sources when none is left).
       const release=()=>{if(--active.references===0)activeContexts.delete(sentence);if(!activeContexts.size)clearPartialSources();};
       // The pipeline of one tap: the resolution and every step after the card choice, in order (see above).
-      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>englishByParts(result));
+      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
       // the first variant of a hyphen stub whose whole word is known; else «part of a word» for a function word, else.
       const known=r=>r&&r.status!=='unresolved'&&r.selected;
       // (E-Mail- und Telefonkontakt → E-Mail-Kontakt) a whole word with a hyphen that no dictionary lists is
@@ -29849,7 +29853,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // (a card with both auxiliaries — ["sein", "haben"] — is a sein card here: ist nach Hause geritten → Perfekt)
     const STATE_DATIVE = /^(?:mir|dir|ihm|ihnen|dem|einem|meinem|deinem|seinem|ihrem|unserem|eurem|diesem|jenem|jedem|keinem|denen)$/u;
     const STATE_ACC_DET = /^(?:die|das|eine|ein|einen|meine|mein|meinen|deine|dein|deinen|seine|sein|seinen|ihre|ihren|unsere|unser|unseren|eure|euer|euren|diese|dieses|diesen|keine|kein|keinen)$/u;
-    // Does the part around sein at p show an independent sein (a predicate, a place) rather than a Perfekt / state auxiliary?
+    // Does the part around sein at p show an independent sein (a predicate, a place) rather than a Perfekt / state auxiliary? The sign:
+    // "dative" or "direction" (8а reads which), false without one.
     function independentSeinSign(sentence, tokens, p) {
       let s = p, e = p;
       s = partStartAt(sentence,tokens,s,byMarks(GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL));
@@ -29862,12 +29867,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (i === p) continue;
         if (STATE_DATIVE.test(wordAt(tokens,i)) && !afterPrep(i)) {
           const n = /^(?:mir|dir|ihm|ihnen|denen)$/u.test(wordAt(tokens,i)) ? i : phraseEnd(i), next = tokens[n+1]?.[0] ?? "";
-          if (!postpositionAt(tokens,n+1,"dative") && !/^\p{Ll}\p{L}{3,}end$/u.test(next)) return true;
+          if (!postpositionAt(tokens,n+1,"dative") && !/^\p{Ll}\p{L}{3,}end$/u.test(next)) return "dative";
         }
-        if ((basePreposition(wordAt(tokens,i)) === "zu" || isDirectionContraction(wordAt(tokens,i))) && i < e) return true;
-        if (wordAt(tokens,i) === "nach" && i < e && (wordAt(tokens,(i+1)) === "hause" || /^\p{Lu}/u.test(tokens[i+1][0]) && !(forms.get(wordAt(tokens,(i+1))) || []).length || /^(?:die|das|den)$/u.test(wordAt(tokens,(i+1))))) return true;
-        if (/^(?:in|an|auf|über)$/u.test(wordAt(tokens,i)) && i < e && STATE_ACC_DET.test(wordAt(tokens,(i+1)))) return true;
-        if (/^(?:in|an|auf|über)$/u.test(wordAt(tokens,i)) && i < e && wordAt(tokens,(i+1)) === "den") { const n = phraseEnd(i+1); if (n > i+1 && !/n$/u.test(wordAt(tokens,n))) return true; }
+        if ((basePreposition(wordAt(tokens,i)) === "zu" || isDirectionContraction(wordAt(tokens,i))) && i < e) return "direction";
+        if (wordAt(tokens,i) === "nach" && i < e && (wordAt(tokens,(i+1)) === "hause" || /^\p{Lu}/u.test(tokens[i+1][0]) && !(forms.get(wordAt(tokens,(i+1))) || []).length || /^(?:die|das|den)$/u.test(wordAt(tokens,(i+1))))) return "direction";
+        if (/^(?:in|an|auf|über)$/u.test(wordAt(tokens,i)) && i < e && STATE_ACC_DET.test(wordAt(tokens,(i+1)))) return "direction";
+        if (/^(?:in|an|auf|über)$/u.test(wordAt(tokens,i)) && i < e && wordAt(tokens,(i+1)) === "den") { const n = phraseEnd(i+1); if (n > i+1 && !/n$/u.test(wordAt(tokens,n))) return "direction"; }
       }
       return false;
     }
@@ -29883,6 +29888,105 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (r?.selected?.construction?.stateOnly) return result;
       // (sein is read again without the state group — its own tense line)
       return pipeline(word,{...context,noStateGroup:true});
+    }
+    // (8а, advisor 6.12) The auxiliary of a meaning: an own verb card marks its meanings and pairs taken with the other auxiliary than its
+    // own (batch 308: sense_marks {rule: "aux-sein"} in a haben card, {rule: "aux-haben"} in a sein card — stoßen «граничить»;
+    // complements[].auxiliary); a meaning without the mark takes the card's auxiliary. Only a card with such marks: two twin cards of one
+    // verb (fahren, ziehen, treten, einziehen, zerbrechen …) keep what the perfect group decided (advisor 6.12). On the participle:
+    // - a marked pair of the auxiliary in the part, no accusative or reflexive pronoun beside it (treffen auf + Akk. with sein: Wir sind auf
+    //   Widerstand getroffen; stoßen an + Akk. with haben: Das Grundstück hat an den Wald gestoßen) — the pair's meaning, «Perfekt»;
+    // - haben — the meanings of haben first (Er hat abgezogen «вычитать»);
+    // - sein with a dative sign (seinCardNoState: Ihm ist … ) — the Perfekt of the sein meanings, first;
+    // - sein otherwise — a state of a haben meaning or the Perfekt of a sein meaning, which the form does not tell, a direction neither, an
+    //   accusative neither (a path, a distance, a time): the window — the card unchosen, its sein meaning first and its haben meaning next
+    //   on the line («уходить …; вычитать …»; Die Truppen sind abgezogen, Der Betrag ist vom Konto abgezogen).
+    // A card without marks keeps what it had (Die Tür ist zugeschlagen, Er war tief getroffen).
+    const AUX_RULES = {sein:"aux-sein", haben:"aux-haben"};
+    // The rows of the card's meanings marked with an auxiliary (sense_marks of its rule), [] without any.
+    const auxRows = (item, aux) => (Array.isArray(item?.sense_marks) ? item.sense_marks : []).map((x, i) => x && x.rule === AUX_RULES[aux] ? i : -1).filter(i => i >= 0);
+    // Has the card a meaning or a pair marked with an auxiliary?
+    const auxMarked = item => auxRows(item, "sein").length > 0 || auxRows(item, "haben").length > 0 || (item?.complements || []).some(x => x && x.auxiliary);
+    // The candidate c with its meanings of the auxiliary want first (the marked ones, or the unmarked ones of a card marked with the other
+    // auxiliary); null when the order stays.
+    function auxSenseOrder(c, want) {
+      const other = want === "sein" ? "haben" : "sein";
+      const r = recordOf(c), own = auxRows(r, want), rows = own.length ? own : auxRows(r, other), mode = own.length ? "first" : "free";
+      if (!rows.length) return null;
+      const marks = rows.map(i => r.sense_marks[i]);
+      const ru = markedSenses(r.translation_ru, marks, mode, "ru"), en = markedSenses(r.translation_en, marks, mode, "en");
+      // The place of the first meaning of want in a language (-1: none).
+      const place = lang => { const at = meaningPartsOf(r[`translation_${lang}`]), key = `meaning_${lang}`, m = marks.map(x => String(x?.[key] || "").trim());
+        return mode === "free" ? at.findIndex(x => !m.includes(x)) : at.findIndex(x => m.includes(x)); };
+      const k = place("ru"), kEn = place("en");
+      if (k < 0 || ru === null) return null;
+      return {...c, senseFirst:k, ...(kEn >= 0 && en !== null ? {senseFirstEn:kEn} : {}), senseEvidence:AUX_RULES[want], senseMark:{field:"sense", rows, mode}};
+    }
+    // The group of the candidate without its state («Perfekt mit …»).
+    const withoutState = c => { const k = c.construction; const {state, stateOnly, ...rest} = k; return {...c, construction:{...rest}}; };
+    async function auxiliarySense(word, context, result) {
+      if (!result || !context || !Number.isInteger(context.tokenOffset)) return result;
+      const grouped = (result.candidates || []).filter(c => recordOf(c) && isVerbCandidate(c) && c.construction?.id === "perfect-group");
+      if (!grouped.length || new Set(grouped.map(c => norm(c.lemma))).size !== 1) return result;
+      // (another reading chosen — a reflexive card, sich verbrennen «обжечься», sich stoßen «ушибаться»: the step leaves it)
+      if (result.selected && !grouped.some(c => c.dictionaryId === result.selected.dictionaryId)) return result;
+      const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'auxiliarySense');
+      const p = clickedTokenIndex(tokens,context.tokenOffset,word);
+      const spans = grouped[0].construction.spans || [];
+      const auxSpan = spans.find(x => x && x.start !== context.tokenOffset);
+      if (p < 0 || !auxSpan || !spans.some(x => x && x.start === context.tokenOffset)) return result;
+      const a = tokens.findIndex(t => t.index === auxSpan.start);
+      if (a < 0) return result;
+      const aux = (verbAnalyses.get(norm(tokens[a][0])) || []).map(r => norm(r.base || "")).find(b => b === "sein" || b === "haben");
+      if (!aux) return result;
+      // (with haben, the other own card of the verb with a meaning marked haben and no group — the sein card of stoßen beside hat …
+      // gestoßen, «граничить» — joins for its pair)
+      const siblings = aux === "haben" ? (result.candidates || []).filter(c => !grouped.includes(c) && recordOf(c) && isVerbCandidate(c) &&
+        !c.construction && norm(c.lemma) === norm(grouped[0].lemma) && auxRows(recordOf(c), "haben").length > 0)
+        .map(c => ({...c, construction:grouped[0].construction, formFeatures:grouped[0].formFeatures})) : [];
+      const cards = [...grouped, ...siblings];
+      if (!cards.some(c => auxMarked(recordOf(c)))) return result;
+      // the part around the participle (from the start of the part to its end)
+      let s = partStartAt(sentence,tokens,Math.min(a,p),byMarks(GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL)), e = Math.max(a,p);
+      while (e < tokens.length-1 && !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(tokenGap(sentence,tokens,e,e+1))) e++;
+      // a pair marked with this auxiliary in the part: its preposition, then a group of its case (a determiner or pronoun of the case, or
+      // a noun). (Only the mark: a pair of a sein-only card is often a direction, which a state has too.) The pair's meaning has no object:
+      // not with a direct accusative or a reflexive pronoun in the part (Er hat ihn an die Wand gestoßen is «толкать»).
+      const CASE_START = {Akkusativ:/^(?:den|die|das|einen|eine|ein|keinen|keine|kein|meinen|meine|mein|deinen|deine|dein|seinen|seine|sein|ihren|ihre|ihr|unseren|unsere|unser|euren|eure|euer|diesen|diese|dieses|jenen|jene|jenes|mich|dich|ihn|sie|es|uns|euch)$/u,
+        Dativ:/^(?:dem|der|den|einem|einer|keinem|keiner|meinem|meiner|deinem|deiner|seinem|seiner|ihrem|ihrer|unserem|unserer|eurem|eurer|diesem|dieser|jenem|jener|mir|dir|ihm|ihr|uns|euch|ihnen)$/u};
+      const pairOf = c => (recordOf(c).complements || []).filter(x => x && norm(String(x.auxiliary || "")) === aux &&
+        String(x.pattern || "").split("/").some(alt => { const m = /^\s*(\p{L}+)\s*\+\s*(Akkusativ|Dativ)\s*$/u.exec(alt); if (!m) return false;
+          for (let i = s; i < e; i++) if (i !== a && i !== p && norm(tokens[i][0]) === norm(m[1]) && (CASE_START[m[2]].test(norm(tokens[i+1][0])) || /^\p{Lu}/u.test(tokens[i+1][0]))) return true;
+          return false; }));
+      const accusative = a < p ? directAccusativeBetween(sentence,tokens,a,p) : directAccusativeBetween(sentence,tokens,s,p,s);
+      // (a reflexive pronoun: sich, or mich / dich / uns / euch with their own subject in the part — ich hat mich …; not the object of a
+      // preposition: auf mich zugetreten)
+      const REFLEXIVE_OF = {mich:"ich", dich:"du", uns:"wir", euch:"ihr"}, partWords = tokens.slice(s, e+1).map(t => norm(t[0]));
+      const reflexive = partWords.some((w, i) => !(i > 0 && prepositions.has(partWords[i-1])) && (w === "sich" || REFLEXIVE_OF[w] && partWords.includes(REFLEXIVE_OF[w])));
+      const paired = accusative || reflexive ? [] : cards.map(c => [c, pairOf(c)]).filter(([, x]) => x.length);
+      // the result with c chosen in place of its card
+      const choose = c => ({...result, candidates:[c, ...(result.candidates || []).filter(x => x.dictionaryId !== c.dictionaryId)], selected:c, preferred:c, status:"resolved"});
+      if (paired.length === 1) {
+        // (two rows of the pair with two meanings — the pair names no one of them: the card's meanings of the auxiliary first)
+        const [c, rows] = paired[0], row = new Set(rows.map(x => String(x.meaning_ru || ""))).size === 1 ? rows[0] : null;
+        if (!row) return choose(withoutState(auxSenseOrder(c, aux) || c));
+        const r = recordOf(c);
+        const ru = markedSenses(r.translation_ru, [row], "first", "ru"), en = markedSenses(r.translation_en, [row], "first", "en");
+        const k = meaningPartsOf(r.translation_ru).indexOf(String(row.meaning_ru || "").trim()), kEn = meaningPartsOf(r.translation_en).indexOf(String(row.meaning_en || "").trim());
+        return choose(withoutState({...c, ...(k >= 0 && ru !== null ? {senseFirst:k, senseEvidence:AUX_RULES[aux], senseMark:{...senseMarkOf(r, {field:"item", rows:[row], mode:"first"}), ...(c.source !== "main" ? {field:"light"} : {})}} : {}),
+          ...(kEn >= 0 && en !== null ? {senseFirstEn:kEn} : {})}));
+      }
+      // (below: one card of the group, marked; twin cards keep what the group decided)
+      // (a twin card of the verb among the readings — stoßen haben / sein, even when only one has the group — is a twin too)
+      const twins = (result.candidates || []).filter(c => recordOf(c) && isVerbCandidate(c) && norm(c.lemma) === norm(grouped[0].lemma));
+      if (grouped.length !== 1 || twins.length !== 1 || !auxMarked(recordOf(grouped[0]))) return result;
+      const card = result.selected || grouped[0];
+      if (aux === "haben") { const one = auxSenseOrder(card, "haben"); return one ? choose(one) : result; }
+      // (sein with a dative sign — the Perfekt of the sein meaning; a direction is no sign: a state has it too)
+      const dative = independentSeinSign(sentence, tokens, p) === "dative";
+      const first = auxSenseOrder(card, "sein") || card;
+      if (dative) return choose(withoutState(first));
+      if (!auxRows(recordOf(card), "sein").length && !auxRows(recordOf(card), "haben").length) return result;
+      return {...result, candidates:[first, ...(result.candidates || []).filter(x => x.dictionaryId !== card.dictionaryId)], selected:null, preferred:null, status:"ambiguous"};
     }
     // sein read again without the state group: its own tense line, when the participle shows no state.
     // A tap on sein resolves the participle once more (with noSeinProbe, no loop back here).

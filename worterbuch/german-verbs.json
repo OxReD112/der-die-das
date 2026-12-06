@@ -2791,7 +2791,15 @@
         "meaning_en": "to come across, to encounter, to run into",
         "note_ru": "наткнуться на кого-либо, что-либо, неожиданно встретить: Im Museum ist sie auf einen alten Bekannten getroffen.",
         "note_en": "to come across, to encounter someone or something: Im Museum ist sie auf einen alten Bekannten getroffen.",
-        "no_object": "Akkusativ"
+        "no_object": "Akkusativ",
+        "auxiliary": "sein"
+      }
+    ],
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "натолкнуться, наткнуться (на кого-, что-либо), неожиданно встретить",
+        "meaning_en": "to come across, to encounter, to run into"
       }
     ]
   },
@@ -27724,7 +27732,14 @@
         "ihr": "friert",
         "sie": "frieren"
       }
-    }
+    },
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "замерзать",
+        "meaning_en": "to freeze"
+      }
+    ]
   },
   {
     "id": "verb-537",
@@ -33639,7 +33654,8 @@
         "source": "DWDS (stoßen 8): ⟨etw. stößt an etw.⟩ etw. grenzt an etw. an; Duden (stoßen 6): an etwas grenzen — das Grundstück stößt unmittelbar an den Wald",
         "source_kind": "dwds",
         "correlative_only": true,
-        "prep_required": true
+        "prep_required": true,
+        "auxiliary": "haben"
       }
     ],
     "lookup_forms": {
@@ -33654,7 +33670,14 @@
         "id": "verb-2559"
       }
     ],
-    "no_accusative": true
+    "no_accusative": true,
+    "sense_marks": [
+      {
+        "rule": "aux-haben",
+        "meaning_ru": "граничить (с чем-либо)",
+        "meaning_en": "to border (on something), to adjoin (something)"
+      }
+    ]
   },
   {
     "id": "verb-653",
@@ -36074,6 +36097,13 @@
       {
         "id": "verb-695",
         "text": "sich verbrennen"
+      }
+    ],
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "сгорать",
+        "meaning_en": "to burn (up), to be burnt"
       }
     ]
   },
@@ -39460,8 +39490,8 @@
   {
     "id": "verb-760",
     "infinitive": "abziehen",
-    "translation_ru": "вычитать, удерживать (из суммы); снимать (шкуру, постельное бельё); уходить, удаляться (о войсках, дыме)",
-    "translation_en": "to subtract, to deduct; to strip (a skin, a bed); to withdraw, to leave (of troops, smoke)",
+    "translation_ru": "вычитать, удерживать (из суммы); снимать (шкуру, постельное бельё); уходить, удаляться (о войсках, дыме); отводить (войска)",
+    "translation_en": "to subtract, to deduct; to strip (a skin, a bed); to withdraw, to leave (of troops, smoke); to pull back (troops)",
     "auxiliary": [
       "haben",
       "sein"
@@ -39517,6 +39547,15 @@
         "meaning_en": "to strip (a skin, a bed)",
         "note_ru": "снимать что-либо: Nach dem Besuch ziehe ich das Gästebett ab.",
         "note_en": "to strip something: Nach dem Besuch ziehe ich das Gästebett ab."
+      },
+      {
+        "pattern": "Akkusativ",
+        "meaning_ru": "отводить (войска)",
+        "meaning_en": "to pull back (troops)",
+        "note_ru": "отводить войска: Die Regierung hat ihre Soldaten aus dem Grenzgebiet abgezogen.",
+        "note_en": "to pull back troops: Die Regierung hat ihre Soldaten aus dem Grenzgebiet abgezogen.",
+        "source": "Duden abziehen 12: «(Truppen) zurückziehen» (hat)",
+        "source_kind": "duden"
       }
     ],
     "separable_prefix": "ab",
@@ -39529,7 +39568,14 @@
         "ihr": "zieht ab",
         "sie": "ziehen ab"
       }
-    }
+    },
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "уходить, удаляться (о войсках, дыме)",
+        "meaning_en": "to withdraw, to leave (of troops, smoke)"
+      }
+    ]
   },
   {
     "id": "verb-761",
@@ -94889,7 +94935,14 @@
         "ihr": "fahrt fort",
         "Sie": "fahren Sie fort"
       }
-    }
+    },
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "уезжать, отъезжать",
+        "meaning_en": "to leave, to drive away"
+      }
+    ]
   },
   {
     "id": "verb-1921",
@@ -118257,6 +118310,18 @@
         "note_ru": "что-либо",
         "note_en": "something"
       }
+    ],
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "разбиваться, ломаться (на куски)",
+        "meaning_en": "to break, to shatter"
+      },
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "(перен.) распадаться (о дружбе, браке)",
+        "meaning_en": "to break up (of a friendship, a marriage)"
+      }
     ]
   },
   {
@@ -128623,6 +128688,13 @@
         "note_ru": "что-либо",
         "note_en": "something"
       }
+    ],
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "(с sein) съехаться, начать жить вместе",
+        "meaning_en": "(with sein) to move in together"
+      }
     ]
   },
   {
@@ -133666,7 +133738,14 @@
         "ihr": "fahrt an",
         "Sie": "fahren Sie an"
       }
-    }
+    },
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "трогаться (с места)",
+        "meaning_en": "to start (vehicle)"
+      }
+    ]
   },
   {
     "id": "verb-2791",
@@ -133728,7 +133807,8 @@
         "note_en": "to take action against something, to fight it: gegen Vorurteile anlaufen",
         "source": "Duden (2.2): angehen, Schritte unternehmen; gegen Vorurteile anlaufen",
         "source_kind": "duden",
-        "prep_required": true
+        "prep_required": true,
+        "auxiliary": "sein"
       }
     ],
     "separable_prefix": "an",
@@ -133738,7 +133818,34 @@
         "ihr": "lauft an",
         "Sie": "laufen Sie an"
       }
-    }
+    },
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "заработать, начаться",
+        "meaning_en": "to start up, to begin"
+      },
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "покраснеть, потускнеть, запотеть",
+        "meaning_en": "to turn red, to blush, to tarnish, to steam up"
+      },
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "разбегаться",
+        "meaning_en": "to take a run-up"
+      },
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "налетать, натыкаться (на бегу)",
+        "meaning_en": "to run into, to bump into (while running)"
+      },
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "выступать, бороться (против чего-либо)",
+        "meaning_en": "to take action, to fight (against something)"
+      }
+    ]
   },
   {
     "id": "verb-2792",
@@ -134174,7 +134281,14 @@
         "ihr": "wischtet",
         "sie": "wischten"
       }
-    }
+    },
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "(с sein) юркнуть, шмыгнуть (куда-либо)",
+        "meaning_en": "(with sein) to dart, to whisk (somewhere)"
+      }
+    ]
   },
   {
     "id": "verb-2801",
