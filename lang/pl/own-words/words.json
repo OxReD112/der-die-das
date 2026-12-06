@@ -2831,6 +2831,1756 @@
    "word": "zerstreuung",
    "pos": "noun",
    "text": "rozrywka, odprężenie; rozpraszanie, rozproszenie"
+  },
+  {
+   "word": "college",
+   "pos": "noun",
+   "skip": "английское слово в названии учебного заведения (Georgetown College)"
+  },
+  {
+   "word": "berliner",
+   "pos": "adj",
+   "skip": "городское прилагательное в роли имени (Berliner CDU)"
+  },
+  {
+   "word": "cup",
+   "pos": "noun",
+   "skip": "английское слово в названии соревнования (Nor-Am Cup)"
+  },
+  {
+   "word": "erstrecken",
+   "pos": "verb",
+   "text": "rozciągać się, ciągnąć się (sich erstrecken, w przestrzeni); trwać, ciągnąć się (w czasie); obejmować, dotyczyć (kogoś, czegoś)"
+  },
+  {
+   "word": "center",
+   "pos": "noun",
+   "skip": "английское слово в названии заведения (Vital Center)"
+  },
+  {
+   "word": "hinzukommen",
+   "pos": "verb",
+   "text": "dochodzić, dojść (jako coś dodatkowego); przychodzić, przyjść (na miejsce zdarzenia), dołączać, dołączyć (do kogoś)"
+  },
+  {
+   "word": "platzierung",
+   "pos": "noun",
+   "text": "(sport.) miejsce (w klasyfikacji, w zawodach); umieszczenie, rozmieszczenie (czegoś)"
+  },
+  {
+   "word": "denkmalschutz",
+   "pos": "noun",
+   "text": "ochrona zabytków"
+  },
+  {
+   "word": "hamburger",
+   "pos": "adj",
+   "skip": "городское прилагательное в роли имени (Hamburger Straße)"
+  },
+  {
+   "word": "jap",
+   "pos": "intj",
+   "skip": "сокращение jap. (= japanisch) в скобках, не междометие"
+  },
+  {
+   "word": "folgezeit",
+   "pos": "noun",
+   "text": "(książk.) okres następny, czas późniejszy (in der Folgezeit — w późniejszym okresie, później)"
+  },
+  {
+   "word": "entstammen",
+   "pos": "verb",
+   "text": "pochodzić, wywodzić się (z rodziny, środowiska); pochodzić (z jakiegoś okresu, źródła)"
+  },
+  {
+   "word": "überliefern",
+   "pos": "verb",
+   "text": "przekazywać, przekazać (potomnym, np. tradycję, tekst); (książk., przestarz.) wydawać, wydać (w czyjeś ręce)"
+  },
+  {
+   "word": "oftmals",
+   "pos": "adv",
+   "text": "często, wielokrotnie"
+  },
+  {
+   "word": "landgericht",
+   "pos": "noun",
+   "text": "sąd krajowy (w Niemczech, odpowiednik sądu okręgowego)"
+  },
+  {
+   "word": "verbreitungsgebiet",
+   "pos": "noun",
+   "text": "obszar występowania, zasięg (np. gatunku); obszar rozpowszechniania (np. gazety)"
+  },
+  {
+   "word": "tommy",
+   "pos": "noun",
+   "skip": "имя собственное (Tommy Hilfiger)"
+  },
+  {
+   "word": "herausgabe",
+   "pos": "noun",
+   "text": "wydanie, wydawanie (książki, czasopisma); wydanie, zwrot (rzeczy, np. dokumentów)"
+  },
+  {
+   "word": "spieltag",
+   "pos": "noun",
+   "text": "(sport.) kolejka (rozgrywek), dzień meczowy"
+  },
+  {
+   "word": "dvd",
+   "pos": "noun",
+   "text": "DVD, płyta DVD"
+  },
+  {
+   "word": "badisch",
+   "pos": "adj",
+   "text": "badeński"
+  },
+  {
+   "word": "vereinzelt",
+   "pos": "adj",
+   "text": "pojedynczy, sporadyczny, nieliczny"
+  },
+  {
+   "word": "royal",
+   "pos": "adj",
+   "skip": "английское слово в названии корабля (HMS Royal Sovereign)"
+  },
+  {
+   "word": "stehend",
+   "pos": "adj",
+   "text": "stojący; stały (np. stehendes Heer — stała armia, stehende Wendung — stały zwrot)"
+  },
+  {
+   "word": "stilllegen",
+   "pos": "verb",
+   "text": "unieruchamiać, unieruchomić (maszynę, zakład); zamykać, zamknąć, likwidować (kopalnię, linię kolejową)"
+  },
+  {
+   "word": "ausgedehnt",
+   "pos": "adj",
+   "text": "rozległy, obszerny (o terenie, posiadłości); długi, długotrwały (o spacerze, podróży)"
+  },
+  {
+   "word": "arrondissement",
+   "pos": "noun",
+   "text": "okręg, arrondissement (jednostka administracyjna we Francji); dzielnica, arrondissement (w Paryżu i innych dużych miastach Francji)"
+  },
+  {
+   "word": "hall",
+   "pos": "noun",
+   "skip": "фамилия (John Hall)"
+  },
+  {
+   "word": "letztere",
+   "pos": "adj",
+   "text": "ten ostatni, ten drugi (z dwóch wymienionych)"
+  },
+  {
+   "word": "schweizer",
+   "pos": "adj",
+   "text": "szwajcarski"
+  },
+  {
+   "word": "woraufhin",
+   "pos": "adv",
+   "text": "po czym, wskutek czego (w zdaniu względnym); na co, na jakiej podstawie (w pytaniu)"
+  },
+  {
+   "word": "power",
+   "pos": "noun",
+   "skip": "английское слово в названии студии (The Power Station)"
+  },
+  {
+   "word": "corps",
+   "pos": "noun",
+   "text": "(wojsk.) korpus; korporacja studencka, bractwo studenckie"
+  },
+  {
+   "word": "einfließen",
+   "pos": "verb",
+   "text": "wpływać, wpłynąć, napływać (do środka); (przen.) znajdować odzwierciedlenie, zostać uwzględnionym (w czymś); wtrącać, wtrącić mimochodem (etwas einfließen lassen)"
+  },
+  {
+   "word": "high",
+   "pos": "adj",
+   "skip": "английское слово в названии альбома (High Violet)"
+  },
+  {
+   "word": "bauarbeiten",
+   "pos": "noun",
+   "text": "roboty budowlane, prace budowlane"
+  },
+  {
+   "word": "hip",
+   "pos": "adj",
+   "skip": "фрагмент английского Hip-Hop"
+  },
+  {
+   "word": "äußerste",
+   "pos": "adj",
+   "text": "najdalszy, skrajny, krańcowy; największy, najwyższy możliwy (np. äußerste Vorsicht — największa ostrożność); ostateczny, ostatni możliwy"
+  },
+  {
+   "word": "thematisieren",
+   "pos": "verb",
+   "text": "poruszać, poruszyć (temat, problem), podejmować, podjąć temat (czegoś)"
+  },
+  {
+   "word": "weltcup",
+   "pos": "noun",
+   "text": "(sport.) Puchar Świata (cykl zawodów); puchar (trofeum za zwycięstwo w Pucharze Świata)"
+  },
+  {
+   "word": "car",
+   "pos": "noun",
+   "skip": "английское слово (Car-Audio), не швейц. Car «автобус»"
+  },
+  {
+   "word": "coaching",
+   "pos": "noun",
+   "text": "coaching"
+  },
+  {
+   "word": "business",
+   "pos": "noun",
+   "text": "biznes, interesy; (pejor.) robienie interesów, geszefciarstwo"
+  },
+  {
+   "word": "express",
+   "pos": "noun",
+   "skip": "название газеты (Kölner Express)"
+  },
+  {
+   "word": "cover",
+   "pos": "noun",
+   "skip": "английский термин в скобках (Exact Cover)"
+  },
+  {
+   "word": "oblast",
+   "pos": "noun",
+   "text": "obwód (jednostka administracyjna w Rosji, na Ukrainie, Białorusi i in.)"
+  },
+  {
+   "word": "erbaut",
+   "pos": "adj",
+   "text": "zbudowany, wzniesiony; (pot.) zachwycony (zwykle z przeczeniem: nicht erbaut sein — nie być zachwyconym)"
+  },
+  {
+   "word": "ostseite",
+   "pos": "noun",
+   "text": "strona wschodnia"
+  },
+  {
+   "word": "mecklenburgisch",
+   "pos": "adj",
+   "text": "meklemburski"
+  },
+  {
+   "word": "kunstakademie",
+   "pos": "noun",
+   "text": "akademia sztuk pięknych"
+  },
+  {
+   "word": "Fame",
+   "pos": "noun",
+   "skip": "английское название (Hall of Fame)"
+  },
+  {
+   "word": "tournee",
+   "pos": "noun",
+   "text": "tournée, trasa (koncertowa), objazd artystyczny"
+  },
+  {
+   "word": "lotos",
+   "pos": "noun",
+   "skip": "в примере марка автомобиля Lotus, не растение"
+  },
+  {
+   "word": "real",
+   "pos": "noun",
+   "skip": "испанское слово в титуле (Alférez Real)"
+  },
+  {
+   "word": "rittergut",
+   "pos": "noun",
+   "text": "majątek rycerski, majątek ziemski szlachty (dawniej)"
+  },
+  {
+   "word": "frame",
+   "pos": "noun",
+   "skip": "английский термин (Minor Time Frame)"
+  },
+  {
+   "word": "herausbringen",
+   "pos": "verb",
+   "text": "wydawać, wydać (książkę, płytę), wprowadzać na rynek (produkt); wynosić, wynieść (na zewnątrz); wydobywać, wydobyć z siebie (głos, słowo)"
+  },
+  {
+   "word": "audio",
+   "pos": "noun",
+   "skip": "английский компонент составного Car-Audio"
+  },
+  {
+   "word": "adobe",
+   "pos": "noun",
+   "skip": "название фирмы (Adobe)"
+  },
+  {
+   "word": "kölner",
+   "pos": "adj",
+   "skip": "городское прилагательное в роли имени (Kölner Dachwohnung)"
+  },
+  {
+   "word": "bonner",
+   "pos": "adj",
+   "skip": "городское прилагательное в роли имени (Bonner Innenministerium)"
+  },
+  {
+   "word": "niederland",
+   "pos": "noun",
+   "skip": "название страны (die Niederlande), лемма неверная"
+  },
+  {
+   "word": "studentisch",
+   "pos": "adj",
+   "text": "studencki"
+  },
+  {
+   "word": "prof",
+   "pos": "noun",
+   "skip": "сокращение звания перед именем (Prof. Helmut Bornefeld)"
+  },
+  {
+   "word": "anlehnung",
+   "pos": "noun",
+   "text": "nawiązanie, wzorowanie się (in Anlehnung an — nawiązując do, na wzór); oparcie, wsparcie (u kogoś)"
+  },
+  {
+   "word": "off",
+   "pos": "adj",
+   "skip": "английское слово в кавычках (\"on\"/\"off\")"
+  },
+  {
+   "word": "vizemeister",
+   "pos": "noun",
+   "text": "wicemistrz"
+  },
+  {
+   "word": "rajon",
+   "pos": "noun",
+   "skip": "нет ни в Duden, ни в DWDS (только Rayon в другом значении); в примере ошибочный род «die Rajon» — сомнительно"
+  },
+  {
+   "word": "grande",
+   "pos": "noun",
+   "skip": "часть топонима (Rio Grande do Sul)"
+  },
+  {
+   "word": "act",
+   "pos": "noun",
+   "skip": "английское название фильма (Sister Act)"
+  },
+  {
+   "word": "württembergisch",
+   "pos": "adj",
+   "text": "wirtemberski"
+  },
+  {
+   "word": "dna",
+   "pos": "noun",
+   "text": "DNA, kwas deoksyrybonukleinowy; (przen.) DNA, istota, natura (czegoś)"
+  },
+  {
+   "word": "domkapitel",
+   "pos": "noun",
+   "text": "kapituła katedralna"
+  },
+  {
+   "word": "habilitation",
+   "pos": "noun",
+   "text": "habilitacja"
+  },
+  {
+   "word": "fraktionsvorsitzender",
+   "pos": "noun",
+   "text": "przewodniczący klubu parlamentarnego, przewodniczący frakcji"
+  },
+  {
+   "word": "rna",
+   "pos": "noun",
+   "text": "RNA, kwas rybonukleinowy"
+  },
+  {
+   "word": "aufragen",
+   "pos": "verb",
+   "text": "wznosić się, sterczeć (w górę), górować (nad czymś)"
+  },
+  {
+   "word": "entgegenstehen",
+   "pos": "verb",
+   "text": "stać na przeszkodzie, przeszkadzać (czemuś); być sprzecznym, kłócić się (z czymś)"
+  },
+  {
+   "word": "gesamtwertung",
+   "pos": "noun",
+   "text": "klasyfikacja generalna, klasyfikacja ogólna"
+  },
+  {
+   "word": "samtgemeinde",
+   "pos": "noun",
+   "text": "(urz.) gmina zbiorowa, związek gmin (w Dolnej Saksonii)"
+  },
+  {
+   "word": "ostküste",
+   "pos": "noun",
+   "text": "wschodnie wybrzeże"
+  },
+  {
+   "word": "vernetzen",
+   "pos": "verb",
+   "text": "łączyć, połączyć (w sieć), łączyć ze sobą; nawiązywać kontakty (sich vernetzen), (vernetzt sein) mieć rozległe kontakty; (chem., techn.) sieciować"
+  },
+  {
+   "word": "umgebend",
+   "pos": "adj",
+   "text": "otaczający, okoliczny"
+  },
+  {
+   "word": "kirchspiel",
+   "pos": "noun",
+   "text": "(przestarz.) parafia, okręg parafialny"
+  },
+  {
+   "word": "queen",
+   "pos": "noun",
+   "skip": "часть названия (Queens College)"
+  },
+  {
+   "word": "drive",
+   "pos": "noun",
+   "skip": "название приставки (Mega Drive)"
+  },
+  {
+   "word": "studiengang",
+   "pos": "noun",
+   "text": "kierunek studiów, program studiów"
+  },
+  {
+   "word": "auflaufen",
+   "pos": "verb",
+   "text": "osiadać, osiąść na mieliźnie (o statku); narastać, gromadzić się (np. o odsetkach, kosztach); (sport.) wybiegać, wybiec na boisko, grać (w drużynie)"
+  },
+  {
+   "word": "abs",
+   "pos": "noun",
+   "text": "ABS, układ przeciwblokujący (hamulców)"
+  },
+  {
+   "word": "heavy",
+   "pos": "adj",
+   "skip": "английское слово в цитате песни"
+  },
+  {
+   "word": "super",
+   "pos": "noun",
+   "text": "benzyna super (wysokooktanowa)"
+  },
+  {
+   "word": "einlagern",
+   "pos": "verb",
+   "text": "magazynować, składować, przechowywać (np. opony, zapasy); odkładać się, osadzać się (sich einlagern)"
+  },
+  {
+   "word": "telekom",
+   "pos": "noun",
+   "skip": "название компании (Telekom)"
+  },
+  {
+   "word": "parlamentswahl",
+   "pos": "noun",
+   "text": "wybory parlamentarne"
+  },
+  {
+   "word": "amtierend",
+   "pos": "adj",
+   "text": "urzędujący, sprawujący urząd; obecny, aktualny (np. o mistrzu); pełniący obowiązki (np. premiera)"
+  },
+  {
+   "word": "down",
+   "pos": "adj",
+   "skip": "фрагмент английского Play-down"
+  },
+  {
+   "word": "erreichen",
+   "pos": "noun",
+   "text": "osiągnięcie (celu, wyniku), dojście (do czegoś); dotarcie (do miejsca)"
+  },
+  {
+   "word": "spirit",
+   "pos": "noun",
+   "skip": "имя персонажа (Spirit)"
+  },
+  {
+   "word": "durchfließen",
+   "pos": "verb",
+   "text": "przepływać (przez coś), płynąć (przez teren) (o rzece, prądzie)"
+  },
+  {
+   "word": "ammonit",
+   "pos": "noun",
+   "text": "amonit (wymarły głowonóg, także jego skamieniałość)"
+  },
+  {
+   "word": "endrunde",
+   "pos": "noun",
+   "text": "(sport.) runda finałowa, turniej finałowy, finały"
+  },
+  {
+   "word": "techno",
+   "pos": "noun",
+   "text": "techno (muzyka)"
+  },
+  {
+   "word": "varietät",
+   "pos": "noun",
+   "text": "(biol.) odmiana (rośliny, zwierzęcia, minerału); odmiana języka, wariant (w językoznawstwie)"
+  },
+  {
+   "word": "iberisch",
+   "pos": "adj",
+   "text": "iberyjski"
+  },
+  {
+   "word": "bankhaus",
+   "pos": "noun",
+   "text": "bank, dom bankowy"
+  },
+  {
+   "word": "hinterleib",
+   "pos": "noun",
+   "text": "odwłok (zwłaszcza owada)"
+  },
+  {
+   "word": "zahlenwert",
+   "pos": "noun",
+   "text": "wartość liczbowa"
+  },
+  {
+   "word": "staatsdienst",
+   "pos": "noun",
+   "text": "służba państwowa"
+  },
+  {
+   "word": "westseite",
+   "pos": "noun",
+   "text": "strona zachodnia"
+  },
+  {
+   "word": "kreistag",
+   "pos": "noun",
+   "text": "rada powiatu (w Niemczech)"
+  },
+  {
+   "word": "vize",
+   "pos": "noun",
+   "text": "(pot.) zastępca, wiceszef"
+  },
+  {
+   "word": "gleichsetzen",
+   "pos": "verb",
+   "text": "utożsamiać, utożsamić (z czymś); zrównywać, zrównać, stawiać na równi (z kimś, czymś)"
+  },
+  {
+   "word": "family",
+   "pos": "noun",
+   "skip": "английское слово в названии группы (The Kelly Family)"
+  },
+  {
+   "word": "nationalversammlung",
+   "pos": "noun",
+   "text": "zgromadzenie narodowe, parlament (w niektórych państwach); konstytuanta, zgromadzenie ustawodawcze"
+  },
+  {
+   "word": "überdecken",
+   "pos": "verb",
+   "text": "przykrywać, przykryć, zakrywać, zakryć; (przen.) maskować, tuszować, zagłuszać (np. zakłopotanie, zapach)"
+  },
+  {
+   "word": "privatdozent",
+   "pos": "noun",
+   "text": "docent prywatny (wykładowca z habilitacją, bez stanowiska profesora)"
+  },
+  {
+   "word": "talsperre",
+   "pos": "noun",
+   "text": "zapora wodna (w dolinie, wraz ze zbiornikiem)"
+  },
+  {
+   "word": "vorangegangen",
+   "pos": "adj",
+   "text": "poprzedni, wcześniejszy, miniony"
+  },
+  {
+   "word": "folgejahr",
+   "pos": "noun",
+   "text": "następny rok, kolejny rok"
+  },
+  {
+   "word": "rundfunkgebühr",
+   "pos": "noun",
+   "text": "abonament radiowo-telewizyjny, opłata abonamentowa"
+  },
+  {
+   "word": "flashen",
+   "pos": "verb",
+   "skip": "в примере существительное Flash (NAND-Flash), другая часть речи"
+  },
+  {
+   "word": "vorkommend",
+   "pos": "adj",
+   "text": "występujący, spotykany; zdarzający się"
+  },
+  {
+   "word": "niederösterreichisch",
+   "pos": "adj",
+   "text": "dolnoaustriacki"
+  },
+  {
+   "word": "holding",
+   "pos": "noun",
+   "text": "holding, spółka holdingowa"
+  },
+  {
+   "word": "house",
+   "pos": "noun",
+   "skip": "английское слово (House of Representatives)"
+  },
+  {
+   "word": "abzweig",
+   "pos": "noun",
+   "text": "odgałęzienie, rozgałęzienie (drogi, linii kolejowej); (techn.) odgałęźnik, trójnik (rury)"
+  },
+  {
+   "word": "sms",
+   "pos": "noun",
+   "skip": "аббревиатура SMS = Seiner Majestät Schiff в названии корабля, не SMS-сообщение"
+  },
+  {
+   "word": "gleichstellen",
+   "pos": "verb",
+   "text": "zrównywać, zrównać (w prawach), stawiać na równi"
+  },
+  {
+   "word": "vizemeisterschaft",
+   "pos": "noun",
+   "text": "wicemistrzostwo"
+  },
+  {
+   "word": "austragung",
+   "pos": "noun",
+   "text": "przeprowadzenie, rozegranie (zawodów), edycja (turnieju); rozstrzyganie, rozstrzygnięcie (sporu, konfliktu)"
+  },
+  {
+   "word": "knüpfen",
+   "pos": "verb",
+   "text": "wiązać, zawiązywać (supeł); nawiązywać, nawiązać (kontakty, przyjaźń); wiązać, łączyć (coś z czymś, np. warunki, nadzieje)"
+  },
+  {
+   "word": "bester",
+   "pos": "noun",
+   "skip": "фамилия (Bester)"
+  },
+  {
+   "word": "armutsgrenze",
+   "pos": "noun",
+   "text": "granica ubóstwa"
+  },
+  {
+   "word": "lost",
+   "pos": "noun",
+   "skip": "часть топонима (Lost Nation)"
+  },
+  {
+   "word": "anfangszeit",
+   "pos": "noun",
+   "text": "okres początkowy, początki; godzina rozpoczęcia (imprezy, zajęć)"
+  },
+  {
+   "word": "umsiedeln",
+   "pos": "verb",
+   "text": "przesiedlać, przesiedlić; przesiedlać się, przeprowadzać się"
+  },
+  {
+   "word": "fünfmal",
+   "pos": "adv",
+   "text": "pięć razy, pięciokrotnie"
+  },
+  {
+   "word": "hochaltar",
+   "pos": "noun",
+   "text": "ołtarz główny"
+  },
+  {
+   "word": "fruchtknoten",
+   "pos": "noun",
+   "text": "(bot.) zalążnia"
+  },
+  {
+   "word": "besiedelt",
+   "pos": "adj",
+   "text": "zasiedlony, zaludniony (dicht besiedelt — gęsto zaludniony)"
+  },
+  {
+   "word": "boy",
+   "pos": "noun",
+   "skip": "английское слово в названии (Blue Boys)"
+  },
+  {
+   "word": "hin",
+   "pos": "noun",
+   "skip": "фрагмент составного Hin- und Rückspiele, не существительное"
+  },
+  {
+   "word": "austragungsort",
+   "pos": "noun",
+   "text": "miejsce rozgrywania, miejsce przeprowadzenia (zawodów, imprezy)"
+  },
+  {
+   "word": "broke",
+   "pos": "adj",
+   "skip": "английское слово в названии песни (One Broken Heart)"
+  },
+  {
+   "word": "trail",
+   "pos": "noun",
+   "skip": "английское слово в названии тропы (Ridgetop Trail)"
+  },
+  {
+   "word": "nordseite",
+   "pos": "noun",
+   "text": "strona północna"
+  },
+  {
+   "word": "bestandsaufnahme",
+   "pos": "noun",
+   "text": "inwentaryzacja, spis stanu; (przen.) bilans, podsumowanie (sytuacji)"
+  },
+  {
+   "word": "pin",
+   "pos": "noun",
+   "text": "(techn.) pin, styk, nóżka (wtyku, układu scalonego); przypinka, znaczek"
+  },
+  {
+   "word": "englischsprachig",
+   "pos": "adj",
+   "text": "anglojęzyczny"
+  },
+  {
+   "word": "brass",
+   "pos": "noun",
+   "skip": "фамилия (Hans Brass)"
+  },
+  {
+   "word": "ostfront",
+   "pos": "noun",
+   "text": "front wschodni"
+  },
+  {
+   "word": "gießen",
+   "pos": "noun",
+   "skip": "название города (Universität Gießen)"
+  },
+  {
+   "word": "unterfamilie",
+   "pos": "noun",
+   "text": "(biol.) podrodzina"
+  },
+  {
+   "word": "part",
+   "pos": "noun",
+   "skip": "французское слово в названии романа (La Part de l'autre)"
+  },
+  {
+   "word": "kid",
+   "pos": "noun",
+   "skip": "английское слово в названии группы (Kids In Glass Houses)"
+  },
+  {
+   "word": "kurzerhand",
+   "pos": "adv",
+   "text": "bez namysłu, bez wahania, od ręki"
+  },
+  {
+   "word": "lebzeiten",
+   "pos": "noun",
+   "text": "czas życia (zu Lebzeiten — za życia)"
+  },
+  {
+   "word": "besiedlung",
+   "pos": "noun",
+   "text": "zasiedlenie, zasiedlanie, osadnictwo; zaludnienie"
+  },
+  {
+   "word": "dar",
+   "pos": "adv",
+   "skip": "отделяемая приставка глагола darstellen, не наречие"
+  },
+  {
+   "word": "restlos",
+   "pos": "adv",
+   "text": "całkowicie, zupełnie, bez reszty"
+  },
+  {
+   "word": "office",
+   "pos": "noun",
+   "skip": "английское название продукта (Microsoft Office)"
+  },
+  {
+   "word": "stadtwerke",
+   "pos": "noun",
+   "text": "miejskie przedsiębiorstwo komunalne, zakłady komunalne (wodociągi, energetyka itp.)"
+  },
+  {
+   "word": "selbstbestimmt",
+   "pos": "adj",
+   "text": "samodzielny, niezależny (o życiu, decyzjach)"
+  },
+  {
+   "word": "rostocker",
+   "pos": "adj",
+   "skip": "городское прилагательное в роли имени (Rostocker Stadtkern)"
+  },
+  {
+   "word": "stallung",
+   "pos": "noun",
+   "text": "budynek inwentarski, stajnia, obora (w lm: zabudowania inwentarskie)"
+  },
+  {
+   "word": "südseite",
+   "pos": "noun",
+   "text": "strona południowa"
+  },
+  {
+   "word": "smart",
+   "pos": "adj",
+   "skip": "марка автомобиля (Smart)"
+  },
+  {
+   "word": "volkspartei",
+   "pos": "noun",
+   "text": "partia masowa, partia ogólnonarodowa (adresowana do szerokich warstw społecznych); partia ludowa (w nazwach)"
+  },
+  {
+   "word": "wohnungsbau",
+   "pos": "noun",
+   "text": "budownictwo mieszkaniowe; budynek mieszkalny"
+  },
+  {
+   "word": "selbstdarstellung",
+   "pos": "noun",
+   "text": "autoprezentacja, kreowanie własnego wizerunku; autoportret"
+  },
+  {
+   "word": "marktwirtschaftlich",
+   "pos": "adj",
+   "text": "rynkowy, wolnorynkowy (dotyczący gospodarki rynkowej)"
+  },
+  {
+   "word": "parteichef",
+   "pos": "noun",
+   "text": "(pot.) szef partii, przewodniczący partii"
+  },
+  {
+   "word": "amtsinhaber",
+   "pos": "noun",
+   "text": "osoba sprawująca urząd, urzędujący (prezydent, burmistrz itp.)"
+  },
+  {
+   "word": "waldstück",
+   "pos": "noun",
+   "text": "kawałek lasu, lasek, zagajnik"
+  },
+  {
+   "word": "dresdner",
+   "pos": "adj",
+   "skip": "городское прилагательное в названии банка (Dresdner Bank)"
+  },
+  {
+   "word": "sander",
+   "pos": "noun",
+   "skip": "имя собственное (фамилия: Kletterer Sander)"
+  },
+  {
+   "word": "dachverband",
+   "pos": "noun",
+   "text": "organizacja nadrzędna, organizacja zrzeszająca (inne związki)"
+  },
+  {
+   "word": "hausen",
+   "pos": "noun",
+   "skip": "топоним (населённый пункт Hausen)"
+  },
+  {
+   "word": "wohnraum",
+   "pos": "noun",
+   "text": "powierzchnia mieszkalna, mieszkania; pomieszczenie mieszkalne"
+  },
+  {
+   "word": "staatschef",
+   "pos": "noun",
+   "text": "szef państwa, przywódca państwa"
+  },
+  {
+   "word": "aufkündigen",
+   "pos": "verb",
+   "skip": "сомнительный разбор: в примере видно только kündigte + предлог auf (mit Verweis auf), отделяемая приставка не подтверждается"
+  },
+  {
+   "word": "bundeshauptstadt",
+   "pos": "noun",
+   "text": "stolica federalna (stolica państwa związkowego, np. Niemiec, Austrii)"
+  },
+  {
+   "word": "politbüro",
+   "pos": "noun",
+   "text": "biuro polityczne, politbiuro"
+  },
+  {
+   "word": "mittelstürmer",
+   "pos": "noun",
+   "text": "(sport.) środkowy napastnik"
+  },
+  {
+   "word": "nahegelegen",
+   "pos": "adj",
+   "text": "pobliski, położony w pobliżu"
+  },
+  {
+   "word": "kicker",
+   "pos": "noun",
+   "skip": "название клуба (Kickers Offenbach)"
+  },
+  {
+   "word": "gate",
+   "pos": "noun",
+   "skip": "английское слово в имени собственном (Norman Gate)"
+  },
+  {
+   "word": "hardcore",
+   "pos": "noun",
+   "skip": "английский термин в названии жанра (Hardcore Techno)"
+  },
+  {
+   "word": "kristallsystem",
+   "pos": "noun",
+   "text": "(miner.) układ krystalograficzny"
+  },
+  {
+   "word": "kriegszeit",
+   "pos": "noun",
+   "text": "czas wojny, okres wojenny"
+  },
+  {
+   "word": "seitenschiff",
+   "pos": "noun",
+   "text": "(archit.) nawa boczna"
+  },
+  {
+   "word": "fantasy",
+   "pos": "noun",
+   "text": "fantasy (gatunek literacki i filmowy)"
+  },
+  {
+   "word": "vizekönig",
+   "pos": "noun",
+   "text": "wicekról"
+  },
+  {
+   "word": "kirchenschiff",
+   "pos": "noun",
+   "text": "(archit.) nawa (kościoła)"
+  },
+  {
+   "word": "täubling",
+   "pos": "noun",
+   "text": "gołąbek (grzyb)"
+  },
+  {
+   "word": "posaunenchor",
+   "pos": "noun",
+   "text": "chór puzonowy, orkiestra dęta (kościelna)"
+  },
+  {
+   "word": "arbeitsbereich",
+   "pos": "noun",
+   "text": "zakres obowiązków, dziedzina pracy; obszar roboczy, stanowisko pracy"
+  },
+  {
+   "word": "altersklasse",
+   "pos": "noun",
+   "text": "grupa wiekowa; (sport.) kategoria wiekowa"
+  },
+  {
+   "word": "konvent",
+   "pos": "noun",
+   "text": "(rel.) zgromadzenie zakonne, wspólnota klasztorna; klasztor; zjazd duchownych (ewangelickich)"
+  },
+  {
+   "word": "rechtsextremist",
+   "pos": "noun",
+   "text": "skrajny prawicowiec, prawicowy ekstremista"
+  },
+  {
+   "word": "freiburger",
+   "pos": "noun",
+   "skip": "жители города (die Freiburger) — по правилам пропускаем"
+  },
+  {
+   "word": "stadtverordnetenversammlung",
+   "pos": "noun",
+   "text": "rada miejska (zgromadzenie radnych miejskich); sesja rady miejskiej"
+  },
+  {
+   "word": "fernuniversität",
+   "pos": "noun",
+   "text": "uniwersytet zaoczny, uniwersytet kształcenia na odległość"
+  },
+  {
+   "word": "zwittrig",
+   "pos": "adj",
+   "text": "obojnaczy, dwupłciowy"
+  },
+  {
+   "word": "priorat",
+   "pos": "noun",
+   "text": "przeorat (klasztor zależny od opactwa); godność przeora"
+  },
+  {
+   "word": "drittklassig",
+   "pos": "adj",
+   "text": "(pejor.) trzeciorzędny, podrzędny; (sport.) trzecioligowy"
+  },
+  {
+   "word": "synthetisieren",
+   "pos": "verb",
+   "text": "(chem.) syntetyzować"
+  },
+  {
+   "word": "freistil",
+   "pos": "noun",
+   "text": "(sport.) styl dowolny (w pływaniu); styl wolny (w zapasach)"
+  },
+  {
+   "word": "literaturpreis",
+   "pos": "noun",
+   "text": "nagroda literacka"
+  },
+  {
+   "word": "normannisch",
+   "pos": "adj",
+   "text": "normański"
+  },
+  {
+   "word": "lebensgroß",
+   "pos": "adj",
+   "text": "naturalnej wielkości"
+  },
+  {
+   "word": "storchschnabel",
+   "pos": "noun",
+   "text": "(bot.) bodziszek; dziób bociana; pantograf"
+  },
+  {
+   "word": "mannschaftskapitän",
+   "pos": "noun",
+   "text": "(sport.) kapitan drużyny"
+  },
+  {
+   "word": "newton",
+   "pos": "noun",
+   "skip": "имя собственное (James Newton)"
+  },
+  {
+   "word": "sponsern",
+   "pos": "verb",
+   "text": "sponsorować"
+  },
+  {
+   "word": "sojus",
+   "pos": "noun",
+   "skip": "название космического корабля (Sojus T-7)"
+  },
+  {
+   "word": "umbiegen",
+   "pos": "verb",
+   "text": "zaginać, zagiąć (w bok); skręcać, skręcić (w inną stronę)"
+  },
+  {
+   "word": "viral",
+   "pos": "adj",
+   "text": "(med.) wirusowy; (inform.) wiralowy (szybko rozprzestrzeniający się w internecie)"
+  },
+  {
+   "word": "heranreichen",
+   "pos": "verb",
+   "text": "sięgać, dosięgać (czegoś); dorównywać (komuś, czemuś)"
+  },
+  {
+   "word": "werden",
+   "pos": "noun",
+   "text": "stawanie się, powstawanie; rozwój (im Werden sein = być w trakcie powstawania)"
+  },
+  {
+   "word": "pantheon",
+   "pos": "noun",
+   "text": "panteon (świątynia wszystkich bogów, miejsce pochówku zasłużonych); (rel.) panteon (ogół bogów)"
+  },
+  {
+   "word": "mülheimer",
+   "pos": "adj",
+   "skip": "прилагательное от названия города (Mülheimer Stadtteile)"
+  },
+  {
+   "word": "zwangsarbeiter",
+   "pos": "noun",
+   "text": "robotnik przymusowy"
+  },
+  {
+   "word": "brandenburger",
+   "pos": "noun",
+   "skip": "часть топонима (Brandenburger Tor)"
+  },
+  {
+   "word": "anfangsphase",
+   "pos": "noun",
+   "text": "faza początkowa, początkowy etap"
+  },
+  {
+   "word": "wing",
+   "pos": "noun",
+   "skip": "английское слово в названии клуба (Adirondack Red Wings)"
+  },
+  {
+   "word": "gliedern",
+   "pos": "verb",
+   "text": "dzielić, podzielić (na części); (sich gliedern) dzielić się, składać się (z czegoś)"
+  },
+  {
+   "word": "tagaktiv",
+   "pos": "adj",
+   "text": "(zool.) dzienny, aktywny w dzień"
+  },
+  {
+   "word": "body",
+   "pos": "noun",
+   "skip": "сомнительно: в примере особый меховой термин (Body aus Nerzvorderklauen), не одежда body — при сомнении пропуск"
+  },
+  {
+   "word": "erhitzung",
+   "pos": "noun",
+   "text": "ogrzewanie, nagrzewanie (się); podgrzanie"
+  },
+  {
+   "word": "überwintern",
+   "pos": "verb",
+   "text": "zimować, przezimować"
+  },
+  {
+   "word": "sechseckig",
+   "pos": "adj",
+   "text": "sześciokątny, sześcioboczny"
+  },
+  {
+   "word": "sachs",
+   "pos": "noun",
+   "skip": "имя собственное (Kurdjumov-Sachs-Beziehung)"
+  },
+  {
+   "word": "vornherein",
+   "pos": "adv",
+   "text": "(von vornherein) od początku, z góry, od razu"
+  },
+  {
+   "word": "weltrangliste",
+   "pos": "noun",
+   "text": "(sport.) ranking światowy, światowa lista rankingowa"
+  },
+  {
+   "word": "landesverband",
+   "pos": "noun",
+   "text": "związek krajowy, oddział krajowy (w Niemczech na szczeblu kraju związkowego)"
+  },
+  {
+   "word": "werbespot",
+   "pos": "noun",
+   "text": "spot reklamowy, reklama (w telewizji, radiu)"
+  },
+  {
+   "word": "bewerb",
+   "pos": "noun",
+   "text": "(austr.) (sport.) zawody, konkurs, rozgrywki"
+  },
+  {
+   "word": "bombardement",
+   "pos": "noun",
+   "text": "bombardowanie, ostrzał; (przen.) zasypywanie (np. listami, pytaniami); (sport.) ostrzał bramki"
+  },
+  {
+   "word": "namensgebung",
+   "pos": "noun",
+   "text": "nadanie nazwy, nadanie imienia; uroczystość nadania imienia"
+  },
+  {
+   "word": "berner",
+   "pos": "adj",
+   "skip": "прилагательное от названия города (Berner Platte)"
+  },
+  {
+   "word": "stationieren",
+   "pos": "verb",
+   "text": "rozmieszczać, rozmieścić (wojska, broń); (stationiert sein) stacjonować"
+  },
+  {
+   "word": "hauptwerk",
+   "pos": "noun",
+   "text": "główne dzieło, najważniejsze dzieło; (muz.) główna sekcja głosów organów; główny zakład (przedsiębiorstwa)"
+  },
+  {
+   "word": "dreitägig",
+   "pos": "adj",
+   "text": "trzydniowy"
+  },
+  {
+   "word": "theosophisch",
+   "pos": "adj",
+   "text": "teozoficzny"
+  },
+  {
+   "word": "existierend",
+   "pos": "adj",
+   "text": "istniejący"
+  },
+  {
+   "word": "beat",
+   "pos": "noun",
+   "text": "(muz.) beat, bit, wyraźny rytm; (muz.) muzyka beatowa, big-beat"
+  },
+  {
+   "word": "demo",
+   "pos": "noun",
+   "text": "(pot.) demonstracja, manifestacja; (muz.) demo, nagranie demonstracyjne; (inform.) wersja demonstracyjna (programu, gry)"
+  },
+  {
+   "word": "regierungsbezirk",
+   "pos": "noun",
+   "text": "rejencja (okręg administracyjny w kraju związkowym Niemiec)"
+  },
+  {
+   "word": "schenk",
+   "pos": "noun",
+   "skip": "имя собственное (Johann Schenk)"
+  },
+  {
+   "word": "weithin",
+   "pos": "adv",
+   "text": "daleko (wokoło), z daleka (widoczny); w dużej mierze, w znacznym stopniu"
+  },
+  {
+   "word": "amtmann",
+   "pos": "noun",
+   "text": "urzędnik (wyższego szczebla administracji); (dawniej) starosta, zarządca (dóbr lub okręgu)"
+  },
+  {
+   "word": "dezentral",
+   "pos": "adj",
+   "text": "zdecentralizowany, rozproszony; położony z dala od centrum"
+  },
+  {
+   "word": "blühend",
+   "pos": "adj",
+   "text": "kwitnący; pełen życia, kwitnący (o wyglądzie, wieku); (blühende Fantasie) bujny"
+  },
+  {
+   "word": "blattspreite",
+   "pos": "noun",
+   "text": "(bot.) blaszka liściowa"
+  },
+  {
+   "word": "wohnsiedlung",
+   "pos": "noun",
+   "text": "osiedle mieszkaniowe"
+  },
+  {
+   "word": "vorbilden",
+   "pos": "verb",
+   "text": "przygotowywać, przygotować (przekazując podstawową wiedzę); wstępnie kształtować"
+  },
+  {
+   "word": "baudenkmal",
+   "pos": "noun",
+   "text": "zabytek architektury, zabytkowa budowla"
+  },
+  {
+   "word": "mittelfeld",
+   "pos": "noun",
+   "text": "(sport.) środek boiska; (sport.) pomoc, linia pomocy; (sport.) środek stawki, środek tabeli"
+  },
+  {
+   "word": "landesherr",
+   "pos": "noun",
+   "text": "władca (kraju, terytorium), panujący"
+  },
+  {
+   "word": "privatbesitz",
+   "pos": "noun",
+   "text": "własność prywatna"
+  },
+  {
+   "word": "manual",
+   "pos": "noun",
+   "text": "(muz.) manuał (klawiatura organów, klawesynu); (przestarz.) podręcznik"
+  },
+  {
+   "word": "verwaltungsgebiet",
+   "pos": "noun",
+   "text": "obszar administracyjny, jednostka administracyjna"
+  },
+  {
+   "word": "geschäftstätigkeit",
+   "pos": "noun",
+   "text": "działalność gospodarcza, działalność handlowa"
+  },
+  {
+   "word": "hauptthema",
+   "pos": "noun",
+   "text": "główny temat; (muz.) temat główny"
+  },
+  {
+   "word": "mannheimer",
+   "pos": "noun",
+   "skip": "прилагательное от названия города в названии клуба (Mannheimer ERC)"
+  },
+  {
+   "word": "dreiseitig",
+   "pos": "adj",
+   "text": "trójstronny, trójboczny"
+  },
+  {
+   "word": "sommersemester",
+   "pos": "noun",
+   "text": "semestr letni"
+  },
+  {
+   "word": "vorletzte",
+   "pos": "adj",
+   "text": "przedostatni"
+  },
+  {
+   "word": "fortbestehen",
+   "pos": "verb",
+   "text": "trwać nadal, istnieć nadal, przetrwać"
+  },
+  {
+   "word": "umgestaltung",
+   "pos": "noun",
+   "text": "przekształcenie, przebudowa; reorganizacja"
+  },
+  {
+   "word": "bahnlinie",
+   "pos": "noun",
+   "text": "linia kolejowa"
+  },
+  {
+   "word": "more",
+   "pos": "noun",
+   "skip": "английское слово в названии фильма (One More River)"
+  },
+  {
+   "word": "triple",
+   "pos": "noun",
+   "skip": "английское слово в названии (Triple Crown)"
+  },
+  {
+   "word": "singer",
+   "pos": "noun",
+   "skip": "имя собственное (Bryan Singer)"
+  },
+  {
+   "word": "hethitisch",
+   "pos": "adj",
+   "text": "hetycki"
+  },
+  {
+   "word": "seinerseits",
+   "pos": "adv",
+   "text": "ze swojej strony, z jego strony"
+  },
+  {
+   "word": "sechsmal",
+   "pos": "adv",
+   "text": "sześć razy, sześciokrotnie"
+  },
+  {
+   "word": "wechselnd",
+   "pos": "adj",
+   "text": "zmienny, zmieniający się; (wechselnd bewölkt) zachmurzenie zmienne"
+  },
+  {
+   "word": "internierung",
+   "pos": "noun",
+   "text": "internowanie"
+  },
+  {
+   "word": "van",
+   "pos": "noun",
+   "skip": "часть фамилии (Rob Van Esdonk)"
+  },
+  {
+   "word": "verfilmen",
+   "pos": "verb",
+   "text": "ekranizować, zekranizować, przenosić na ekran; mikrofilmować"
+  },
+  {
+   "word": "mährisch",
+   "pos": "adj",
+   "text": "morawski"
+  },
+  {
+   "word": "abspalten",
+   "pos": "verb",
+   "text": "odłupywać, odszczepiać; (sich abspalten) odłączać się, oddzielać się (od partii, grupy); (chem.) odszczepiać"
+  },
+  {
+   "word": "professur",
+   "pos": "noun",
+   "text": "profesura, katedra (stanowisko profesora)"
+  },
+  {
+   "word": "laubblatt",
+   "pos": "noun",
+   "text": "liść (drzewa liściastego, rośliny)"
+  },
+  {
+   "word": "markenname",
+   "pos": "noun",
+   "text": "nazwa marki, nazwa handlowa"
+  },
+  {
+   "word": "bundesamt",
+   "pos": "noun",
+   "text": "urząd federalny"
+  },
+  {
+   "word": "bildend",
+   "pos": "adj",
+   "skip": "в примере (ein Sonatenrondo bildenden Satz) это причастие I от bilden («образующий»), а не прилагательное; в Duden нет отдельной статьи bildend (bildende Kunst — пример в статье bilden); «sztuki plastyczne» — существительное, не перевод прилагательного"
+  },
+  {
+   "word": "marin",
+   "pos": "adj",
+   "skip": "в примере другое слово и часть речи: существительное Marines (морская пехота США), а не прилагательное marin"
+  },
+  {
+   "word": "winterspiele",
+   "pos": "noun",
+   "text": "(lm) zimowe igrzyska olimpijskie"
+  },
+  {
+   "word": "denkmalgeschützt",
+   "pos": "adj",
+   "text": "zabytkowy, objęty ochroną konserwatorską, wpisany do rejestru zabytków"
+  },
+  {
+   "word": "naturnah",
+   "pos": "adj",
+   "text": "zbliżony do naturalnego, przyjazny naturze (np. o uprawie, lesie)"
+  },
+  {
+   "word": "beheimaten",
+   "pos": "verb",
+   "text": "(beheimatet sein) pochodzić (skądś), mieć siedzibę (gdzieś), występować (gdzieś); dawać nowy dom (komuś)"
+  },
+  {
+   "word": "münchner",
+   "pos": "adj",
+   "skip": "прилагательное от названия города (Münchner Umland)"
+  },
+  {
+   "word": "gefertigt",
+   "pos": "adj",
+   "text": "wykonany, wyprodukowany"
+  },
+  {
+   "word": "volkseigen",
+   "pos": "adj",
+   "text": "(w NRD) państwowy, uspołeczniony; (volkseigener Betrieb) przedsiębiorstwo państwowe"
+  },
+  {
+   "word": "rechtsextrem",
+   "pos": "adj",
+   "text": "skrajnie prawicowy, prawicowo-ekstremistyczny"
+  },
+  {
+   "word": "praktikabel",
+   "pos": "adj",
+   "text": "wykonalny, możliwy do zastosowania, praktyczny"
+  },
+  {
+   "word": "vorrunde",
+   "pos": "noun",
+   "text": "(sport.) runda wstępna, faza eliminacyjna"
+  },
+  {
+   "word": "weitreichend",
+   "pos": "adj",
+   "text": "daleko idący, dalekosiężny; dalekiego zasięgu"
+  },
+  {
+   "word": "bundesdeutsch",
+   "pos": "adj",
+   "text": "niemiecki (dotyczący RFN), zachodnioniemiecki (przed 1990); (o języku) właściwy niemczyźnie w RFN"
+  },
+  {
+   "word": "hinspiel",
+   "pos": "noun",
+   "text": "(sport.) pierwszy mecz (dwumeczu)"
+  },
+  {
+   "word": "freilegen",
+   "pos": "verb",
+   "text": "odsłaniać, odsłonić; odkopywać, odkopać"
+  },
+  {
+   "word": "bauform",
+   "pos": "noun",
+   "text": "forma architektoniczna; konstrukcja, typ konstrukcji (urządzenia)"
+  },
+  {
+   "word": "verbandsgemeinde",
+   "pos": "noun",
+   "text": "(urz.) związek gmin (w Niemczech)"
+  },
+  {
+   "word": "eingliederung",
+   "pos": "noun",
+   "text": "włączenie, wcielenie; integracja (społeczna, zawodowa)"
+  },
+  {
+   "word": "abteikirche",
+   "pos": "noun",
+   "text": "kościół opacki"
+  },
+  {
+   "word": "bundesweit",
+   "pos": "adj",
+   "text": "ogólnokrajowy, na terenie całego kraju (w państwie federalnym)"
+  },
+  {
+   "word": "zurückreichen",
+   "pos": "verb",
+   "text": "sięgać wstecz (do jakiegoś okresu), wywodzić się (z dawnych czasów); (książk.) oddawać, oddać (komuś coś)"
+  },
+  {
+   "word": "dato",
+   "pos": "adv",
+   "text": "(bis dato) dotąd, do tej pory, dotychczas; (przestarz.) dziś (w języku handlowym)"
+  },
+  {
+   "word": "ninja",
+   "pos": "noun",
+   "skip": "название видеоигры (Ninja Gaiden Black)"
+  },
+  {
+   "word": "anlagern",
+   "pos": "verb",
+   "text": "(chem.) przyłączać, przyłączyć; (sich anlagern) przyłączać się, osadzać się"
+  },
+  {
+   "word": "waschsalon",
+   "pos": "noun",
+   "text": "pralnia samoobsługowa"
+  },
+  {
+   "word": "personal",
+   "pos": "adj",
+   "skip": "другая часть речи: в примере существительное Personal, написанное со строчной буквы (freundliches personal)"
+  },
+  {
+   "word": "gegenanzeige",
+   "pos": "noun",
+   "text": "(med.) przeciwwskazanie"
+  },
+  {
+   "word": "hinderungsgrund",
+   "pos": "noun",
+   "text": "przeszkoda, przyczyna uniemożliwiająca (coś)"
+  },
+  {
+   "word": "unfreundlichkeit",
+   "pos": "noun",
+   "text": "nieuprzejmość, nieżyczliwość; nieuprzejme zachowanie, nieuprzejma uwaga"
+  },
+  {
+   "word": "luzerner",
+   "pos": "adj",
+   "skip": "прилагательное от названия города/кантона (Luzerner Grenze)"
+  },
+  {
+   "word": "ausgereift",
+   "pos": "adj",
+   "text": "dojrzały, w pełni rozwinięty; dopracowany, przemyślany"
+  },
+  {
+   "word": "hinbekommen",
+   "pos": "verb",
+   "text": "(pot.) dawać radę, dać radę (coś zrobić), poradzić sobie (z czymś)"
+  },
+  {
+   "word": "beschwerdebrief",
+   "pos": "noun",
+   "text": "list ze skargą, pisemna skarga"
+  },
+  {
+   "word": "allrounder",
+   "pos": "noun",
+   "text": "człowiek wszechstronny, wszechstronny zawodnik; urządzenie uniwersalne"
+  },
+  {
+   "word": "speiseplan",
+   "pos": "noun",
+   "text": "jadłospis, menu"
+  },
+  {
+   "word": "termingerecht",
+   "pos": "adj",
+   "text": "terminowy, w terminie"
+  },
+  {
+   "word": "richtigliegen",
+   "pos": "verb",
+   "text": "(pot.) mieć rację, nie mylić się"
+  },
+  {
+   "word": "highlight",
+   "pos": "noun",
+   "text": "(pot.) hit, wielka atrakcja; (środ.) punkt kulminacyjny, gwóźdź programu"
+  },
+  {
+   "word": "vermerken",
+   "pos": "verb",
+   "text": "odnotowywać, odnotować, zapisywać; zauważać, przyjmować (coś) do wiadomości"
+  },
+  {
+   "word": "positionierung",
+   "pos": "noun",
+   "text": "umiejscowienie, ustawienie; (ekon.) pozycjonowanie (na rynku); zajęcie stanowiska (politycznego)"
+  },
+  {
+   "word": "abgetrennt",
+   "pos": "adj",
+   "text": "oddzielony, wydzielony, odcięty"
+  },
+  {
+   "word": "geheimtipp",
+   "pos": "noun",
+   "text": "poufna wskazówka, sprawdzone (mało znane) miejsce; (o osobie) czarny koń, obiecujący (mało znany) talent"
+  },
+  {
+   "word": "bostoner",
+   "pos": "adj",
+   "skip": "прилагательное от названия города (Bostoner Grossraum)"
+  },
+  {
+   "word": "verleih",
+   "pos": "noun",
+   "text": "wypożyczanie, wynajem; wypożyczalnia; dystrybutor (filmów)"
+  },
+  {
+   "word": "vorallem",
+   "pos": "adv",
+   "skip": "опечатка: слитное написание vor allem"
+  },
+  {
+   "word": "cardigan",
+   "pos": "noun",
+   "skip": "название породы собак (Welsh Corgi Cardigan), не кардиган-одежда"
+  },
+  {
+   "word": "zahnreinigung",
+   "pos": "noun",
+   "text": "czyszczenie zębów; higienizacja (zabieg stomatologiczny)"
+  },
+  {
+   "word": "kundendienst",
+   "pos": "noun",
+   "text": "obsługa klienta, serwis; dział obsługi klienta, punkt serwisowy"
+  },
+  {
+   "word": "futon",
+   "pos": "noun",
+   "text": "futon"
+  },
+  {
+   "word": "zahnarztpraxis",
+   "pos": "noun",
+   "text": "gabinet stomatologiczny"
+  },
+  {
+   "word": "öfters",
+   "pos": "adv",
+   "text": "(reg.) często, nieraz"
+  },
+  {
+   "word": "wohngebiet",
+   "pos": "noun",
+   "text": "dzielnica mieszkaniowa, osiedle mieszkaniowe"
+  },
+  {
+   "word": "bestehenbleiben",
+   "pos": "verb",
+   "text": "utrzymywać się, pozostawać (w mocy), nadal istnieć"
+  },
+  {
+   "word": "karlsruher",
+   "pos": "noun",
+   "skip": "прилагательное от названия города (Karlsruher Urteil)"
+  },
+  {
+   "word": "pflanzer",
+   "pos": "noun",
+   "text": "hodowca (roślin), osoba uprawiająca rośliny; plantator (właściciel plantacji)"
+  },
+  {
+   "word": "schuldspruch",
+   "pos": "noun",
+   "text": "(praw.) wyrok skazujący, orzeczenie winy"
+  },
+  {
+   "word": "investment",
+   "pos": "noun",
+   "skip": "часть названия компании (Union-Investment), английское слово"
+  },
+  {
+   "word": "brachliegen",
+   "pos": "verb",
+   "text": "leżeć odłogiem; (przen.) pozostawać niewykorzystanym, marnować się"
+  },
+  {
+   "word": "beigeordneter",
+   "pos": "noun",
+   "text": "zastępca burmistrza, członek zarządu gminy (w Niemczech)"
+  },
+  {
+   "word": "rückwirkend",
+   "pos": "adj",
+   "text": "z mocą wsteczną, wsteczny, działający wstecz"
+  },
+  {
+   "word": "streitig",
+   "pos": "adj",
+   "text": "sporny; (jmdm. etw. streitig machen) rywalizować z kimś o coś, kwestionować czyjeś prawo do czegoś"
   }
  ]
 }
