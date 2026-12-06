@@ -1465,7 +1465,7 @@
   "_src_reader": "ece513a6"
  },
  "adverb-225": {
-  "translation_tr": "lütfen; rica ederim (“teşekkürler” sözüne cevap olarak); efendim?, pardon? (Wie bitte?)",
+  "translation_tr": "lütfen; rica ederim (teşekküre cevap olarak); efendim?, pardon? (Wie bitte?)",
   "example_tr": "Bana yardım edebilir misin lütfen?",
   "usage_note_tr": "Nezaket parçacığı: ricayı yumuşatır; başta, ortada ya da sonda gelebilir: Bitte setzen Sie sich! / Setzen Sie sich bitte! Danke! sözüne cevap olarak — Bitte! ya da Bitte schön! (rica ederim). Bir şey uzatırken — Bitte schön / Bitte sehr (buyurun). Karıştırılmamalı: fiil ve isimle: ich bitte (dich um …) — rica ediyorum; die Bitte — rica.",
   "_src": "5093261e",
@@ -2709,7 +2709,7 @@
   "_src_reader": "1f24ae90"
  },
  "adverb-401": {
-  "translation_tr": "bol bol, bolca, yeterince; epey, oldukça, fazlasıyla; aşkın, -den fazla / -dan fazla",
+  "translation_tr": "bol bol, bolca, yeterince; epey, oldukça, fazlasıyla; aşkın, -den/-dan fazla",
   "example_tr": "Çekinme, buyur; tencerede herkese yetecek kadar çorba daha var.",
   "usage_note_tr": "“Epey, fazlasıyla” anlamında (sıfattan önce) konuşma dilinde: reichlich teuer — epey pahalı. Sayıyla: reichlich drei Stunden — üç saati aşkın, üç saatten fazla.",
   "_src": "47f0b69c",
@@ -2791,7 +2791,7 @@
   "_src_reader": "480f949c"
  },
  "adverb-413": {
-  "translation_tr": "benim yüzümden, benim için; bence olur, bana kalırsa (karşı değilim); örneğin, diyelim",
+  "translation_tr": "benim yüzümden, benim için; bence olur (karşı değilim); örneğin, diyelim",
   "example_tr": "Lütfen planlarınızı benim yüzümden değiştirmeyin, ben tek başıma idare ederim.",
   "usage_note_tr": "“Bence olur, karşı değilim” anlamında konuşma dilinde: Meinetwegen! — Peki, bence sakıncası yok. Aynı şekilde: deinetwegen, seinetwegen, ihretwegen, unseretwegen, euretwegen.",
   "_src": "a7990937",
@@ -2861,7 +2861,7 @@
   "_src_reader": "7cdf5934"
  },
  "adverb-423": {
-  "translation_tr": "buna, bunun üstünde (burada); bundan sonra, ardından; bunun sonucunda, bunun üzerine",
+  "translation_tr": "buna, bunun üstünde (burada); bundan sonra, ardından; bunun üzerine, bu yüzden",
   "example_tr": "Buna maalesef sana net bir cevap veremem.",
   "usage_note_tr": "auf + nesne yerine geçer (darauf gibi ama hier ile — “işte buna”); insanlar için — auf + zamir. Hikâyelerde sık: Hierauf ging er fort. — Bundan sonra (ardından) gitti.",
   "sense_marks": [
@@ -2987,14 +2987,14 @@
   "_src_reader": "43b16001"
  },
  "adverb-439": {
-  "translation_tr": "bunun altında, onun altında (bunun altına); aralarında, bunlar dâhil; (miktar için) daha az, daha düşük",
+  "translation_tr": "bunun altında, altına; aralarında, bunlar dâhil; (miktar) daha az, daha düşük",
   "example_tr": "Halıyı kaldırdı ve altında eski bir anahtar buldu.",
   "usage_note_tr": "unter + nesne yerine geçer; insanlar için — unter + zamir (unter ihm). Aralarında: viele Gäste, darunter auch der Bürgermeister — aralarında belediye başkanının da bulunduğu birçok misafir. Was verstehst du darunter? — Bundan ne anlıyorsun? unter alan fiillerle: darunter leiden — bundan dolayı acı çekmek. Konuşma dilinde: drunter.",
   "_src": "4cd78551",
   "_src_reader": "c3c6952d"
  },
  "adverb-440": {
-  "translation_tr": "bunun hakkında, onun hakkında (konuşmak, bilmek); bundan, ondan; bunlardan, onlardan (bir kısmı)",
+  "translation_tr": "bunun hakkında (konuşmak, bilmek); bundan, ondan; bunlardan (bir kısmı)",
   "example_tr": "Bunun hakkında daha önce hiçbir şey duymadım.",
   "usage_note_tr": "von + nesne yerine geçer; insanlar için — von + zamir (von ihm). von alan fiil ve sıfatlarla: davon sprechen — bundan söz etmek, davon träumen — bunun hayalini kurmak, davon abhängen — buna bağlı olmak, davon überzeugt — buna inanmış. Bir kısım: Zwei davon sind kaputt. — Bunlardan ikisi bozuk. Karıştırılmamalı: davonlaufen, davonfahren — “uzağa” anlamında ayrılabilen ön ek.",
   "_src": "8aa45688",

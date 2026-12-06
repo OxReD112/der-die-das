@@ -111,7 +111,7 @@
   "_src_reader": "38ff5386"
  },
  "preposition-009": {
-  "translation_tr": "bir şeyin karşısında; birine karşı (tutum, davranış); bir şeye göre, bir şeyle karşılaştırıldığında",
+  "translation_tr": "bir şeyin karşısında; birine karşı (tutum, davranış); bir şeye göre, kıyasla",
   "example_tr": "Kafe istasyonun karşısında.",
   "government": [
    {
@@ -142,7 +142,7 @@
   "_src_reader": "5d483ebb"
  },
  "preposition-011": {
-  "translation_tr": "biri için, bir şey için; bir şeye karşılık (yerine, karşılığında); bir süreliğine",
+  "translation_tr": "biri için, bir şey için; bir şeye karşılık (yerine); bir süreliğine",
   "example_tr": "Bu, babam için bir hediye.",
   "government": [
    {
@@ -282,7 +282,7 @@
   "_src_reader": "13fdf55a"
  },
  "preposition-020": {
-  "translation_tr": "bir şeyin içinde, bir şeyin içine; bir süre sonra (zaman için); bir ayda, bir mevsimde (im Mai)",
+  "translation_tr": "bir şeyin içinde, içine; bir süre sonra (zaman); bir ayda, mevsimde (im Mai)",
   "example_tr": "Berlin'de oturuyoruz.",
   "government": [
    {
@@ -348,7 +348,7 @@
   "_src_reader": "48b53b51"
  },
  "preposition-024": {
-  "translation_tr": "bir şeyin önünde; bir şeyden önce (zaman için); bir süre önce; bir şeyden (sebep)",
+  "translation_tr": "bir şeyin önünde; bir şeyden önce (zaman); bir süre önce; bir şeyden (sebep)",
   "example_tr": "Araba evin önünde duruyor.",
   "government": [
    {

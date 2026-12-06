@@ -77,7 +77,7 @@
   "_src_reader": "6e9188b5"
  },
  "adjective-005": {
-  "translation_tr": "uzun (boyut için); uzun (zaman için); uzun süre; (bir süreden sonra) boyunca, süresince",
+  "translation_tr": "uzun (boyut); uzun (zaman); uzun süre; (bir süreden sonra) boyunca, süresince",
   "example_tr": "Uzun bir gündü.",
   "additional_examples": [
    {
@@ -336,7 +336,7 @@
   "_src_reader": "8328e9b5"
  },
  "adjective-adverb-031": {
-  "translation_tr": "net, anlaşılır; belirgin, açık; net bir şekilde; belirgin bir şekilde, gözle görülür bir şekilde",
+  "translation_tr": "net, anlaşılır; belirgin, açık; net olarak, açıkça; gözle görülür ölçüde",
   "example_tr": "Lütfen net konuş.",
   "additional_examples": [
    {
@@ -1585,7 +1585,7 @@
   "_src_reader": "141efda7"
  },
  "adjective-045": {
-  "translation_tr": "avantajlı, uygun; ucuz, uygun fiyatlı; ucuza, uygun fiyata; avantajlı bir şekilde",
+  "translation_tr": "avantajlı, uygun; ucuz, uygun fiyatlı; ucuza, uygun fiyata; avantajlı şekilde",
   "example_tr": "Burada ucuza alışveriş yapabilirsin.",
   "additional_examples": [
    {
@@ -2441,7 +2441,7 @@
   "_src_reader": "0f28d2ed"
  },
  "adjective-adverb-221": {
-  "translation_tr": "canlı, somut; imgeli, betimleyici; biçimlendirilebilir, plastik; canlı bir şekilde",
+  "translation_tr": "canlı, somut; imgeli, betimleyici; biçimlendirilebilir, plastik; canlı biçimde",
   "example_tr": "Canlı bir betimleme yapıyor.",
   "additional_examples": [
    {
@@ -2749,7 +2749,7 @@
   "_src_reader": "86e421c1"
  },
  "adjective-adverb-249": {
-  "translation_tr": "ılıman, yumuşak; hoşgörülü, müsamahakâr; acı olmayan (yemek için); yumuşakça; hoşgörüyle",
+  "translation_tr": "ılıman, yumuşak; hoşgörülü, müsamahakâr; acısız (yemek); yumuşakça; hoşgörüyle",
   "example_tr": "Bu yıl kış ılıman.",
   "additional_examples": [
    {
@@ -2948,7 +2948,7 @@
   "_src_reader": "ce184ef5"
  },
  "adjective-adverb-267": {
-  "translation_tr": "benzer, analoji gösteren; bir şeye benzer şekilde, analoji yoluyla; analog (dijital olmayan)",
+  "translation_tr": "benzer, analoji gösteren; benzer şekilde, analojiyle; analog (dijital olmayan)",
   "example_tr": "Bu benzer bir vaka.",
   "additional_examples": [
    {
@@ -4810,7 +4810,7 @@
   "_src_reader": "8a7c1133"
  },
  "adjective-adverb-434": {
-  "translation_tr": "perişan, üzgün; çok sarsılmış, aklı başından gitmiş; çözünmüş; dağıtılmış, feshedilmiş",
+  "translation_tr": "perişan, üzgün; sarsılmış, aklı başından gitmiş; çözünmüş; feshedilmiş",
   "example_tr": "Tamamen sarsılmış görünüyor.",
   "additional_examples": [
    {
@@ -4856,7 +4856,7 @@
   "_src_reader": "09a68580"
  },
  "adjective-adverb-438": {
-  "translation_tr": "bağımsız çalışan, kadrosuz; serbest çalışan; serbest olarak, bağımsız uzman olarak",
+  "translation_tr": "bağımsız çalışan, kadrosuz; serbest çalışan; bağımsız uzman olarak",
   "example_tr": "O, bağımsız çalışan bir sanatçı.",
   "additional_examples": [
    {
@@ -5279,7 +5279,7 @@
   "_src_reader": "75d1d06a"
  },
  "adjective-280": {
-  "translation_tr": "ürkütücü, tekinsiz; uğursuz, korkunç; müthiş, inanılmaz derecede (konuş., pekiştirme)",
+  "translation_tr": "ürkütücü, tekinsiz; uğursuz, korkunç; müthiş, inanılmaz derecede (konuş.)",
   "example_tr": "Park geceleri biraz tekinsiz.",
   "additional_examples": [
    {
@@ -5790,7 +5790,7 @@
   "_src_reader": "12fb14fd"
  },
  "adjective-adverb-460": {
-  "translation_tr": "iğrenç, tiksindirici; iğrenç bir şekilde, tiksindirici bir şekilde; aşağılık, adi (davranış için); korkunç derecede, müthiş (çok anlamında)",
+  "translation_tr": "iğrenç, tiksindirici; iğrenç biçimde, tiksindirerek; aşağılık, adi (davranış); korkunç derecede, müthiş (çok anlamında)",
   "example_tr": "Bu iğrenç tabloyu koltuğun üstüne kim astı?",
   "additional_examples": [
    {
@@ -5825,7 +5825,7 @@
   "_src_reader": "bf8ceedd"
  },
  "adjective-adverb-463": {
-  "translation_tr": "ısrarcı, sırnaşık; ısrarcı bir şekilde, sırnaşık bir şekilde; keskin, fazla ağır (koku için)",
+  "translation_tr": "ısrarcı, sırnaşık; ısrarla, sırnaşıkça; keskin, fazla ağır (koku için)",
   "example_tr": "Plajda ısrarcı satıcılar sürekli peşimize takıldı.",
   "additional_examples": [
    {
@@ -6387,7 +6387,7 @@
   "_src_reader": "421df360"
  },
  "adjective-adverb-512": {
-  "translation_tr": "zalim, acımasız; acımasızca, zalimce; ağır, eziyetli, korkunç; müthiş, korkunç derecede (pekiştirici)",
+  "translation_tr": "zalim, acımasız; acımasızca, zalimce; ağır, eziyetli, korkunç; korkunç derecede",
   "example_tr": "Pek çok izleyici bu savaş filmindeki acımasız sahnelere zor dayandı.",
   "additional_examples": [
    {
@@ -6423,7 +6423,7 @@
   "_src_reader": "9aee7389"
  },
  "adjective-adverb-515": {
-  "translation_tr": "cehennem gibi, dayanılmaz, korkunç; feci bir şekilde, müthiş, korkunç derecede; cehennemi, cehenneme ait",
+  "translation_tr": "cehennem gibi, dayanılmaz, korkunç; feci şekilde, müthiş; cehenneme ait",
   "example_tr": "Diş ameliyatından sonra iki gün boyunca cehennem gibi ağrı çektim.",
   "additional_examples": [
    {
@@ -6696,7 +6696,7 @@
   "_src_reader": "928f4556"
  },
  "adjective-adverb-539": {
-  "translation_tr": "ültimatom niteliğinde; ültimatom vererek, ültimatom şeklinde; eşsiz, rakipsiz (reklamda)",
+  "translation_tr": "ültimatom niteliğinde; ültimatom şeklinde; eşsiz, rakipsiz (reklamda)",
   "example_tr": "Sendika mayıs sonuna kadar ücret artışı yapılmasını ültimatom vererek talep etti.",
   "additional_examples": [
    {
@@ -6729,7 +6729,7 @@
   "_src_reader": "bf504143"
  },
  "adjective-adverb-542": {
-  "translation_tr": "gönül rahatlığıyla, çekinmeden, korkmadan; kendinden emin bir şekilde; kendinden emin, sakin",
+  "translation_tr": "gönül rahatlığıyla, çekinmeden, korkmadan; güvenle; kendinden emin, sakin",
   "example_tr": "Yedek anahtarı gönül rahatlığıyla bende bırak, ona iyi bakarım.",
   "additional_examples": [
    {

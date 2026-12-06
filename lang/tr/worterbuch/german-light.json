@@ -40,7 +40,7 @@
   "_src_reader": "9a884740"
  },
  "light-0009": {
-  "translation_tr": "(konuş.) kapalı, kapanmış; kapalı (dükkân için); ilikli, fermuarı çekilmiş; (konuş.) zom, körkütük sarhoş",
+  "translation_tr": "(konuş.) kapalı; kapalı (dükkân); ilikli, fermuarı kapalı; (konuş.) zom",
   "_src": "1382e111",
   "_src_reader": "1382e111"
  },
@@ -1547,7 +1547,7 @@
   "_src_reader": "9b86accc"
  },
  "light-0277": {
-  "translation_tr": "seslendirmek, sesle kaydetmek; birine dil dökmek, birini ikna etmeye çalışmak; (esk.) itiraz etmek; (esk.) uğramak, ziyaret etmek",
+  "translation_tr": "seslendirmek, sesle kaydetmek; ikna etmeye çalışmak; (esk.) itiraz etmek; (esk.) uğramak, ziyaret etmek",
   "_src": "7f8c5faf",
   "_src_reader": "7f8c5faf"
  },
@@ -1777,10 +1777,10 @@
   "_src_reader": "5f1323b6"
  },
  "light-0305": {
-  "translation_tr": "(taşıta) binme, giriş; giriş kapısı; (zor bir konuya) yaklaşım, konunun içine girme; başlangıç, (bir şeye) adım atma",
+  "translation_tr": "(taşıta) binme, giriş; giriş kapısı; (zor bir konuya) yaklaşım, konuya girme; başlangıç, (bir şeye) adım atma",
   "complements": [
    {
-    "meaning_tr": "(zor bir konuya) yaklaşım, konunun içine girme",
+    "meaning_tr": "(zor bir konuya) yaklaşım, konuya girme",
     "note_tr": "bir şeye yaklaşım (bir konuya): der Einstieg in diese Problematik"
    },
    {
@@ -2346,7 +2346,7 @@
   "_src_reader": "539d627a"
  },
  "light-0346": {
-  "translation_tr": "(dışarı) çıkmak; gönderilmek, (dışarıya) dağıtılmak; dışarıya açılmak (çıkış için); uzanmak, gitmek (yol için); (bir yere) bakmak, (bir yöne) açılmak (pencere, oda için); sınırları aşmak, geçmek",
+  "translation_tr": "(dışarı) çıkmak; gönderilmek, dışarıya dağıtılmak; dışarıya açılmak (çıkış için); uzanmak, gitmek (yol için); (bir yere) bakmak, (bir yöne) açılmak (pencere, oda için); sınırları aşmak, geçmek",
   "complements": [
    {
     "meaning_tr": "sınırları aşmak, geçmek",
@@ -2368,7 +2368,7 @@
   "_src_reader": "686dca8c"
  },
  "light-0348": {
-  "translation_tr": "kulak kabartmak, gizlice dinlemek; dinlemek, kulak vermek; (yöresel) söz dinlemek",
+  "translation_tr": "kulak kabartmak, gizlice dinlemek; kulak vermek; (yöresel) söz dinlemek",
   "complements": [
    {
     "note_tr": "bir şeye kulak kabartmak, bir şeyi dinlemek; (yöresel) birinin sözünü dinlemek: Sie horcht auf das Geräusch im Flur."
@@ -2628,10 +2628,10 @@
   "_src_reader": "aaa8186c"
  },
  "light-0368": {
-  "translation_tr": "sürü oluşturmak; sürü hâlinde uçmak, sürü hâlinde dönüp durmak; hayran olmak, bayılmak, deli gibi sevmek; coşkuyla anlatmak, övgüler yağdırmak",
+  "translation_tr": "sürü oluşturmak; sürü hâlinde uçmak, dönüp durmak; hayran olmak, bayılmak; coşkuyla anlatmak, övgüler yağdırmak",
   "complements": [
    {
-    "meaning_tr": "hayran olmak, bayılmak, deli gibi sevmek",
+    "meaning_tr": "hayran olmak, bayılmak",
     "note_tr": "birine / bir şeye bayılmak: Sie schwärmt für den neuen Lehrer."
    },
    {
@@ -2971,14 +2971,14 @@
   "_src_reader": "781a250a"
  },
  "light-0393": {
-  "translation_tr": "geri çekilmek, geri geri gitmek; (bir şeyden) kaçınmak, (bir şey karşısında) geri adım atmak; boyun eğmek",
+  "translation_tr": "geri çekilmek, geri geri gitmek; kaçınmak, geri adım atmak; boyun eğmek",
   "complements": [
    {
     "meaning_tr": "geri çekilmek, geri geri gitmek",
     "note_tr": "birinden / bir şeyden ürküp geri çekilmek: Sie weicht erschrocken vor dem Hund zurück."
    },
    {
-    "meaning_tr": "(bir şeyden) kaçınmak, (bir şey karşısında) geri adım atmak",
+    "meaning_tr": "kaçınmak, geri adım atmak",
     "note_tr": "bir şey karşısında geri adım atmak: Er weicht vor keiner Schwierigkeit zurück."
    }
   ],
@@ -3008,7 +3008,7 @@
   "_src_reader": "d0a9c06b"
  },
  "light-0396": {
-  "translation_tr": "(kişisiz) (birinin) ödü kopmak, (birinin) içi ürpermek; (edebî) şafak sökmek, gün ağarmak; (nadiren) kırlaşmak",
+  "translation_tr": "(kişisiz) ödü kopmak, içi ürpermek; (edebî) şafak sökmek; (nadiren) kırlaşmak",
   "reflexive": {
    "translation_tr": "(bir şeyden) korkmak, dehşete düşmek",
    "complements": [
@@ -3019,7 +3019,7 @@
   },
   "complements": [
    {
-    "meaning_tr": "(kişisiz) (birinin) ödü kopmak, (birinin) içi ürpermek",
+    "meaning_tr": "(kişisiz) ödü kopmak, içi ürpermek",
     "note_tr": "birinin bir şeyden ödü kopmak: Mir graut vor der Prüfung."
    }
   ],
@@ -3596,7 +3596,7 @@
   "_src_reader": "109d9bee"
  },
  "light-0445": {
-  "translation_tr": "çiftleşmek (tavşanlar için); (kaba) cinsel ilişkiye girmek; (konuş.) itmek, itip kakmak; (konuş.) yumruklamak, sarsmak, zorlamak",
+  "translation_tr": "çiftleşmek (tavşan); (kaba) cinsel ilişkiye girmek; (konuş.) itip kakmak; (konuş.) yumruklamak, sarsmak, zorlamak",
   "reflexive": {
    "translation_tr": "(konuş.) boğuşmak, güreşmek; (konuş.) bir yerini çarpmak"
   },

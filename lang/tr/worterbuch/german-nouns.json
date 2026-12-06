@@ -6730,7 +6730,7 @@
   "_src_reader": "a324ad5a"
  },
  "noun-1008": {
-  "translation_tr": "davet, resepsiyon (konuklar için); resepsiyon masası, kayıt masası; çekim (sinyalin), bağlantı",
+  "translation_tr": "davet, resepsiyon; resepsiyon masası, kayıt masası; çekim (sinyalin), bağlantı",
   "example_tr": "Nikâhtan sonra otelde küçük bir davet olacak.",
   "plural_note_tr": "“çekim (sinyalin), bağlantı” anlamında çoğulu yok; Empfänge — törensel davetler.",
   "_src": "2873a258",
@@ -15518,7 +15518,7 @@
   "_src_reader": "f6cc5c3d"
  },
  "noun-2295": {
-  "translation_tr": "ekran, gösterge ekranı; ürünlerin reklam amaçlı sergilenmesi; bu tür reklam aracı",
+  "translation_tr": "ekran, gösterge; ürünlerin reklam amaçlı sergilenmesi; bu tür reklam aracı",
   "example_tr": "Ekran şu anki sıcaklığı gösteriyor.",
   "_src": "4ed631a0",
   "_src_reader": "bc2d4724"
@@ -17219,7 +17219,7 @@
   "_src_reader": "5524871c"
  },
  "noun-2561": {
-  "translation_tr": "dağıtılma, fesih; sona erdirme; çözünme; ayrışma; bilmecenin çözümü; görüntü çözünürlüğü",
+  "translation_tr": "dağıtma, fesih; sona erme; çözünme; ayrışma; bilmece çözümü; görüntü çözünürlüğü",
   "example_tr": "Derneğin feshinden sonra üyeler özel olarak buluşmaya devam etti.",
   "plural_note_tr": "Çoğulu nadiren kullanılır.",
   "_src": "1d17a693",
@@ -18196,7 +18196,7 @@
   "_src_reader": "81069fb7"
  },
  "noun-2706": {
-  "translation_tr": "düğüm; topuz; kalınlaşma; doku yumrusu, nodül; knot, saatte bir deniz mili (hız birimi); kesişme noktası",
+  "translation_tr": "düğüm; topuz; kalınlaşma; doku yumrusu, nodül; knot (saatte bir deniz mili); kesişme noktası",
   "example_tr": "İpteki düğüm ancak zorlukla çözülebildi.",
   "_src": "c0ccf841",
   "_src_reader": "43a13f59"
@@ -18965,7 +18965,7 @@
   "_src_reader": "c81ee823"
  },
  "noun-2822": {
-  "translation_tr": "sıçrama; ani geçiş; kısa mesafe; çatlak; aşım (hayvanlarda çiftleşme); tavşanın arka bacağı; karaca sürüsü; jeolojik fay; güvertenin boyuna eğriliği; dokumacılıkta ağızlık",
+  "translation_tr": "sıçrama; ani geçiş; kısa mesafe; çatlak; aşım (çiftleşme); tavşanın arka bacağı; karaca sürüsü; jeolojik fay; güvertenin boyuna eğriliği; dokumacılıkta ağızlık",
   "example_tr": "Kedi hızlı bir sıçramayla pencere kenarına çıktı.",
   "usage_note_tr": "Kısa mesafe — konuşma dilinde; aşım — tarım; tavşanın bacağı ve karaca sürüsü — avcılık terimleri; öteki uzmanlık anlamları — jeoloji, gemi yapımı ve dokumacılık.",
   "_src": "b9b80470",
@@ -19484,7 +19484,7 @@
   "_src_reader": "257309a1"
  },
  "noun-2896": {
-  "translation_tr": "gözden geçirme, düzeltme; gözden geçirilmiş sürüm; aşırı çalışmaktan gelen yorgunluk",
+  "translation_tr": "gözden geçirme, düzeltme; gözden geçirilmiş sürüm; aşırı çalışma yorgunluğu",
   "example_tr": "Metin gözden geçirildikten sonra argümanlar daha açık bir düzene kavuştu.",
   "plural_note_tr": "Aşırı çalışmaktan gelen yorgunluk — Plural biçimi yok; Überarbeitungen — düzeltmeler ya da gözden geçirilmiş sürümler.",
   "_src": "27ccfcf5",
@@ -19914,7 +19914,7 @@
   "_src_reader": "b73d14c2"
  },
  "noun-2956": {
-  "translation_tr": "aydınlatma, bilgi; maden yatağının işletmeye açılması; metalurjide hammaddenin hazırlanması; bir maddenin ayrıştırılması ya da çözülmesi; kaya yüzleği; cezaevi hücresinin kapısının açılması",
+  "translation_tr": "aydınlatma, bilgi; maden yatağını işletmeye açma; metalurjide hammadde hazırlığı; bir maddenin ayrıştırılması ya da çözülmesi; kaya yüzleği; cezaevi hücresinin kapısının açılması",
   "example_tr": "İnceleme, arızanın nedeni hakkında bilgi verdi.",
   "usage_note_tr": "Bilgi anlamı dışındaki anlamlar madencilik, metalurji, kimya, biyoloji, jeoloji ve cezaevi düzenine aittir.",
   "complements": [
@@ -19990,7 +19990,7 @@
   "_src_reader": "68fcdb9e"
  },
  "noun-2964": {
-  "translation_tr": "yerine getirme, uygulama; bir emrin yerine getirilmesi; işçilik, son işlem; üretim türü, model; bir hareketin yapılması; anlatım",
+  "translation_tr": "yerine getirme, uygulama; emrin yerine getirilmesi; işçilik; model, tip; bir hareketin yapılması; anlatım",
   "example_tr": "Planın uygulanması son toplantıdan sonra başladı.",
   "plural_note_tr": "Uygulama, emrin yerine getirilmesi, son işlem ve hareketin yapılması süreçleri — Plural biçimi yok. Ausführungen üretim türlerini ve genellikle ayrıntılı anlatımı ifade eder.",
   "_src": "626726db",
@@ -20009,7 +20009,7 @@
   "_src_reader": "002d5101"
  },
  "noun-2967": {
-  "translation_tr": "dengeleme; tazminat, telafi; hesabın kapatılması; beraberlik; at yarışında handikap; handikaplı yarış",
+  "translation_tr": "dengeleme; tazminat, telafi; hesap kapatma; beraberlik; at yarışında handikap; handikaplı yarış",
   "example_tr": "İki grubun çıkarlarının dengelenmesi için başka görüşmeler gerekiyor.",
   "plural_note_tr": "Oyundaki beraberlik — Plural biçimi yok.",
   "usage_note_tr": "Hesabın kapatılması — bankacılık anlamı; handikap ve handikaplı yarış — at yarışı.",
@@ -21055,14 +21055,14 @@
   "_src_reader": "adc1f8ea"
  },
  "noun-3114": {
-  "translation_tr": "bağımlılıktan kurtulma, özgürleşme; bağımsızlık kazanma; kadınların eşit haklara kavuşması",
+  "translation_tr": "bağımlılıktan kurtulma, özgürleşme; bağımsızlık kazanma; kadın-erkek eşitliği",
   "example_tr": "Ekonomik bağımsızlık, özgürleşme yolunda önemli bir adımdı.",
   "plural_note_tr": "Çoğulu nadiren kullanılır.",
   "_src": "374f4c50",
   "_src_reader": "4ad95e48"
  },
  "noun-3115": {
-  "translation_tr": "açılma, serpilme; gelişme; niteliklerin ortaya çıkması; bir düşüncenin anlatılması; bir faaliyetin başlatılması",
+  "translation_tr": "açılma, serpilme; gelişme; niteliklerin ortaya çıkışı; düşüncenin anlatılması; bir faaliyetin başlatılması",
   "example_tr": "Yaprakların yavaş yavaş açılması günlük fotoğraflardan izlenebiliyordu.",
   "_src": "49b801a3",
   "_src_reader": "b8bd7212"
@@ -21111,7 +21111,7 @@
   "_src_reader": "e36384f9"
  },
  "noun-3123": {
-  "translation_tr": "yoksun bırakma; el koyma; bir hakkın geri alınması; bir maddenin çıkarılması; bağımlılık tedavisi",
+  "translation_tr": "mahrum etme; el koyma; hakkın iptali; maddenin çıkarılması; bağımlılık tedavisi",
   "example_tr": "Ehliyetinden yoksun bırakılması onu işe gidiş yolunu yeniden düzenlemeye zorladı.",
   "plural_note_tr": "Yoksun bırakma, el koyma ve madde çıkarma anlamlarında Plural biçimi yok; Entzüge — ayrı ayrı bağımlılık tedavileri.",
   "usage_note_tr": "Bağımlılık tedavisi — konuşma dilinde kullanılan anlam.",
@@ -21163,7 +21163,7 @@
   "_src_reader": "7d2fa0e6"
  },
  "noun-3131": {
-  "translation_tr": "yükselti; bir rütbeye yükseltilme; manevî coşku; ayaklanma; harç ve ücretlerin tahsili; araştırma, anket",
+  "translation_tr": "yükselti; rütbeye yükseltilme; manevî coşku; ayaklanma; harç, ücret tahsili; araştırma, anket",
   "example_tr": "Küçük yükseltiden bütün gölü görebiliyorduk.",
   "_src": "324cb8b7",
   "_src_reader": "74aab986"
@@ -21202,7 +21202,7 @@
   "_src_reader": "b6d98b9f"
  },
  "noun-3137": {
-  "translation_tr": "erişim sağlama; bir arazinin ya da kaynakların kullanıma açılması; açıklığa kavuşturma; çıkarım yoluyla belirleme",
+  "translation_tr": "erişim sağlama; arazinin, kaynakların kullanıma açılması; açıklığa kavuşturma; çıkarım yoluyla belirleme",
   "example_tr": "İmar alanının kullanıma açılması su şebekesine bağlanmayı da kapsıyor.",
   "_src": "7c30bcc1",
   "_src_reader": "18251e71"
@@ -21228,7 +21228,7 @@
   "_src_reader": "b1b629fd"
  },
  "noun-3141": {
-  "translation_tr": "yanardağ püskürmesi; Güneş'te gaz püskürmesi; bir hastalığın aniden ortaya çıkması; deri döküntüsü",
+  "translation_tr": "yanardağ püskürmesi; Güneş'te gaz püskürmesi; hastalığın aniden ortaya çıkması; deri döküntüsü",
   "example_tr": "Yanardağ püskürmesi tarlaları külle kapladı.",
   "usage_note_tr": "Yanardağ püskürmesi — jeoloji; ani hastalık ve döküntü — tıp.",
   "_src": "b6c8c4ce",
@@ -21550,7 +21550,7 @@
   "_src_reader": "55047be7"
  },
  "noun-3190": {
-  "translation_tr": "günümüz, içinde bulunduğumuz zaman; dil bilgisel şimdiki zaman; hazır bulunma, varlık",
+  "translation_tr": "günümüz, şimdi; dil bilgisel şimdiki zaman; hazır bulunma, varlık",
   "example_tr": "Sergi, geçmişten görüntüleri günümüzün sorularıyla buluşturuyor.",
   "_src": "865d672f",
   "_src_reader": "2df25e66"
@@ -23665,7 +23665,7 @@
   "_src_reader": "6d7f5281"
  },
  "noun-3492": {
-  "translation_tr": "ulaşılabilecek mesafe, el altı; menzil; etki alanı, erim; erişim (izleyici kitlesine)",
+  "translation_tr": "ulaşılabilecek mesafe, el altı; menzil; etki alanı, erim; erişim (izleyiciye)",
   "example_tr": "Telefon komodinin üstünde, hemen el altındaydı.",
   "usage_note_tr": "Ayrıca: menzil — Das E-Auto hat eine Reichweite von 400 Kilometern.",
   "_src": "b26dfba7",
@@ -23858,7 +23858,7 @@
   "_src_reader": "56f9cfa4"
  },
  "noun-3521": {
-  "translation_tr": "keskinlik (bıçağın), acılık (yemeğin); netlik, belirginlik; sertlik, haşinlik (ses tonu)",
+  "translation_tr": "keskinlik (bıçak), acılık (yemek); netlik, belirginlik; sertlik, haşinlik (ton)",
   "example_tr": "Bıçak keskinliğini kaybetti.",
   "plural_note_tr": "Neredeyse tüm anlamlarında çoğulu yok.",
   "_src": "ae9e8388",
@@ -25847,7 +25847,7 @@
   "_src_reader": "40749ae4"
  },
  "noun-3816": {
-  "translation_tr": "çıkış, gidiş; ayrılma (görevden), ayrılış, bitirme (okulu); ağızda kalan tat (şarabın); aletten iniş (jimnastik)",
+  "translation_tr": "çıkış, gidiş; ayrılma (görevden), bitirme (okulu); ağızda kalan tat (şarabın); aletten iniş (jimnastik)",
   "example_tr": "Onun sahneden çıkışından sonra salonda sessizlik oldu.",
   "plural_note_tr": "“gidiş, uzaklaşma” anlamında çoğulu yok.",
   "_src": "b3a4f84a",
@@ -25866,7 +25866,7 @@
   "_src_reader": "b60e86aa"
  },
  "noun-3819": {
-  "translation_tr": "nöbet değişimi, nöbeti devralan kişi (görevde, vardiyada); ayrılma, soyulma; ödeme, kapatma (borcun)",
+  "translation_tr": "nöbet değişimi, nöbeti devralan kişi; ayrılma, soyulma; ödeme, kapatma (borcun)",
   "example_tr": "Saat altıda nöbeti benden devralacak kişi geliyor, sonra işim bitiyor.",
   "_src": "ca1f4003",
   "_src_reader": "90c3ee2b"
@@ -28928,7 +28928,7 @@
   "_src_reader": "ca1b423e"
  },
  "noun-4282": {
-  "translation_tr": "boş hayal, kendini kandırma; yanılsama (algı yanılması); illüzyon (sanatın yarattığı)",
+  "translation_tr": "boş hayal, kendini kandırma; yanılsama (algı yanılması); illüzyon (sanatta)",
   "example_tr": "Birçok göçmen yurt dışındaki hayata dair hayallerini çabucak yitirir.",
   "_src": "3cabc3d9",
   "_src_reader": "385f2a3a"
@@ -30684,7 +30684,7 @@
   "_src_reader": "a5422042"
  },
  "noun-4555": {
-  "translation_tr": "dizin, indeks; sicil, kayıt defteri (resmî); register, ses aralığı (orgda, seste); dil düzeyi, üslup (konuşma tarzı)",
+  "translation_tr": "dizin, indeks; resmî sicil, kayıt defteri; register, ses aralığı (orgda, seste); dil düzeyi, üslup (konuşma tarzı)",
   "example_tr": "Kitabın sonundaki dizinde bütün isimler bulunuyor.",
   "usage_note_tr": "Kalıp ifade: alle Register ziehen — bütün kozlarını oynamak.",
   "_src": "7f1483cb",
@@ -31078,7 +31078,7 @@
   "_src_reader": "6bc6f425"
  },
  "noun-4615": {
-  "translation_tr": "korku, dehşet; ürkme, irkilme; dehşet verici şey (korku uyandıran); bela, kâbus (kişi için)",
+  "translation_tr": "korku, dehşet; ürkme, irkilme; dehşet verici şey; bela, kâbus (kişi için)",
   "example_tr": "Ön kapının ardına kadar açık olduğunu görünce dehşete düştük.",
   "plural_note_tr": "“korku, dehşet” (duygu) anlamında çoğulu yok.",
   "usage_note_tr": "“ürkme” anlamında özellikle yöresel, “dehşet verici şey” anlamında edebî dilde kullanılır; kişi için duygusal anlam taşır.",
@@ -31170,7 +31170,7 @@
   "_src_reader": "924b2cd4"
  },
  "noun-4629": {
-  "translation_tr": "kendini savunma, nefsi müdafaa; kendini haklı çıkarma (kendi savunmasında); kendini savunma (spor dalı)",
+  "translation_tr": "kendini savunma, nefsi müdafaa; kendini haklı çıkarma; kendini savunma (spor)",
   "example_tr": "Kursta katılımcılar kendini savunmanın basit tekniklerini öğreniyor.",
   "plural_note_tr": "“kendini savunma” ve “kendini savunma (spor dalı)” anlamlarında çoğulu yok.",
   "_src": "a3294611",
@@ -31220,7 +31220,7 @@
   "_src_reader": "89273a0a"
  },
  "noun-4637": {
-  "translation_tr": "site, konut mahallesi (küçük evlerden); yerleşim yeri, iskân yeri; site sakinleri; hayvan kolonisi",
+  "translation_tr": "site, konut mahallesi (küçük evlerden); yerleşim yeri; site sakinleri; hayvan kolonisi",
   "example_tr": "İstasyonun arkasındaki sitede bütün evler neredeyse aynı görünüyor.",
   "_src": "8efd46e3",
   "_src_reader": "362f0792"
@@ -31246,7 +31246,7 @@
   "_src_reader": "638c21df"
  },
  "noun-4641": {
-  "translation_tr": "ders notları; el yazması, metin (konuşmanın, sunumun); senaryo; betik (bilgisayar programı)",
+  "translation_tr": "ders notları; el yazması, metin (konuşma, sunum); senaryo; betik (program)",
   "example_tr": "Profesör ders notlarını internete koyuyor.",
   "plural_note_tr": "“senaryo” anlamında çoğulu genellikle Skripts.",
   "_src": "585b8893",
@@ -32256,7 +32256,7 @@
   "_src_reader": "da6a8bc9"
  },
  "noun-4792": {
-  "translation_tr": "sürüm, versiyon, varyant, baskı; olayların anlatımı, yorum; model, modifikasyon (ürünün)",
+  "translation_tr": "sürüm, versiyon, varyant, baskı; olayların anlatımı, yorum; model, modifikasyon",
   "example_tr": "Lütfen uygulamanın en yeni sürümünü indir.",
   "_src": "a38d884b",
   "_src_reader": "5e8a70d5"
@@ -32310,7 +32310,7 @@
   "_src_reader": "7ee86af4"
  },
  "noun-4799": {
-  "translation_tr": "savunucu (savunan kişi); savunma oyuncusu, defans oyuncusu (sporda); avukat, müdafi (mahkemede)",
+  "translation_tr": "savunucu; savunma oyuncusu, defans oyuncusu (sporda); avukat, müdafi (mahkemede)",
   "example_tr": "Kalenin savunucuları saldırıya üç gün boyunca dayandı.",
   "_src": "3a47ef0d",
   "_src_reader": "b76d2588"
@@ -36217,7 +36217,7 @@
   "_src_reader": "08aec8d1"
  },
  "noun-5385": {
-  "translation_tr": "depo, ambar; hazne, depolama yeri; tavan arası; bellek (bilgisayarın), depolama birimi",
+  "translation_tr": "depo, ambar; hazne, depolama yeri; tavan arası; bellek, depolama birimi",
   "usage_note_tr": "Bilişim: der Arbeitsspeicher — ana bellek, RAM; etwas im Speicher ablegen — bir şeyi belleğe kaydetmek. Krş. speichern — kaydetmek.",
   "example_tr": "Telefonumun belleği yine dolmuş.",
   "_src": "e3c917d4",

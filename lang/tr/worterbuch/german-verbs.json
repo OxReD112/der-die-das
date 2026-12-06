@@ -323,7 +323,7 @@
   "_src_reader": "c78c7d71"
  },
  "verb-031": {
-  "translation_tr": "görünmek; (nadiren) (birini) gözleriyle aramak; (iyi / kötü) durumda olmak (işler için)",
+  "translation_tr": "görünmek; (nadiren) (birini) gözleriyle aramak; (işler) iyi / kötü durumda olmak",
   "example_tr": "Bugün çok iyi görünüyorsun.",
   "complements": [
    {
@@ -335,7 +335,7 @@
     "note_tr": "birini gözleriyle aramak: Sie sah am Fenster nach ihrem Sohn aus."
    },
    {
-    "meaning_tr": "(iyi / kötü) durumda olmak (işler için)",
+    "meaning_tr": "(işler) iyi / kötü durumda olmak",
     "note_tr": "bir şeyin durumu (iyi / kötü) olmak (kişisiz es): Wie sieht es mit deinen Hausaufgaben aus?"
    }
   ],
@@ -2631,7 +2631,7 @@
   "_src_reader": "ad01c34e"
  },
  "verb-220": {
-  "translation_tr": "(bir şeye) bakmak, izlemek; incelemek; (biri / bir şey) olarak görmek, (biri / bir şey) sanmak",
+  "translation_tr": "(bir şeye) bakmak, izlemek; incelemek; (biri / bir şey) olarak görmek, sanmak",
   "usage_note_tr": "Bir şeye bakmak (film, daire) — sich (Dativ) etwas ansehen: Ich sehe mir die Wohnung morgen an. Biri / bir şey olarak görmek — als: Er sieht ihn als Freund an. — Onu arkadaşı olarak görüyor. Es wird als Gefahr angesehen. — Bu bir tehlike olarak görülüyor. Sıfatla: Ich sehe es als notwendig an. — Bunu gerekli görüyorum. Sanmak — für: Sie sah ihn für einen Fisch an. — Onu balık sandı.",
   "example_tr": "Seninle konuşurken lütfen bana bak.",
   "complements": [
@@ -2640,11 +2640,11 @@
    },
    {
     "note_tr": "birini / bir şeyi bir şey olarak görmek",
-    "meaning_tr": "(biri / bir şey) olarak görmek, (biri / bir şey) sanmak"
+    "meaning_tr": "(biri / bir şey) olarak görmek, sanmak"
    },
    {
     "note_tr": "birini / bir şeyi bir şey olarak görmek; birini / bir şeyi bir şey sanmak",
-    "meaning_tr": "(biri / bir şey) olarak görmek, (biri / bir şey) sanmak"
+    "meaning_tr": "(biri / bir şey) olarak görmek, sanmak"
    }
   ],
   "reflexive": {
@@ -3619,7 +3619,7 @@
   "_src_reader": "2e110bb4"
  },
  "verb-312": {
-  "translation_tr": "başarmak, halletmek, üstesinden gelmek; yetiştirmek, yetişmek; (konuş.) bir yere götürmek, taşımak, kaldırmak",
+  "translation_tr": "başarmak, halletmek; yetiştirmek, yetişmek; (konuş.) götürmek, kaldırmak",
   "usage_note_tr": "“yaratmak” anlamında güçlü fiil: schuf, geschaffen. Götürmek, uzaklaştırmak: Schafft mir den Kerl aus dem Haus! — Şu adamı evden çıkarın! jdn. aus dem Weg schaffen — yoldan çekmek, ortadan kaldırmak; sich (Dativ) jdn. / etw. vom Hals schaffen — birinden / bir şeyden kurtulmak; etw. aus der Welt schaffen — (bir sorunu, anlaşmazlığı) ortadan kaldırmak.",
   "example_tr": "Tek başına halledebilir misin?",
   "complements": [
@@ -3798,7 +3798,7 @@
   "_src_reader": "182fa974"
  },
  "verb-327": {
-  "translation_tr": "rahatsız etmek, engel olmak; birinin huzurunu kaçırmak; (düzeni, bağlantıyı, ilişkiyi) bozmak, parazit yapmak",
+  "translation_tr": "rahatsız etmek, engel olmak; huzurunu kaçırmak; (düzeni) bozmak, parazit yapmak",
   "usage_note_tr": "Bitte nicht stören! — Lütfen rahatsız etmeyin! Bozmak: die Ruhe und Ordnung stören — huzuru ve düzeni bozmak; eine gestörte Verbindung — bozuk bağlantı.",
   "example_tr": "Affedersiniz, rahatsız ediyor muyum?",
   "_src": "fdf8e346",
@@ -9037,7 +9037,7 @@
   "_src_reader": "af2a15e2"
  },
  "verb-797": {
-  "translation_tr": "(şapkayı, gözlüğü) takmak, giymek; (suyu, tencereyi) ocağa koymak; (metni) kaleme almak, hazırlamak",
+  "translation_tr": "(şapka, gözlük) takmak, giymek; (su, tencere) ocağa koymak; (metni) kaleme almak",
   "example_tr": "Bereni tak, dışarısı buz gibi!",
   "reflexive": {
    "translation_tr": "(yatakta) doğrulup oturmak, doğrulmak; (esk.) ata binmek",
@@ -9665,7 +9665,7 @@
   "_src_reader": "8ed21201"
  },
  "verb-856": {
-  "translation_tr": "çıkmak, yayımlanmak (kitap, dergi için); görünmek, ortaya çıkmak; gibi gelmek, gibi görünmek",
+  "translation_tr": "(kitap, dergi) çıkmak, yayımlanmak; görünmek, ortaya çıkmak; gibi görünmek",
   "usage_note_tr": "Das erscheint mir seltsam. — Bu bana tuhaf geliyor.",
   "example_tr": "Yeni romanı sonbaharda çıkıyor.",
   "_src": "94aeadbe",
@@ -10668,13 +10668,13 @@
   "_src_reader": "58ed45fd"
  },
  "verb-950": {
-  "translation_tr": "çekip koparmak, söküp çıkarmak; yırtmak, parçalamak; (bir şeyi) çekiştirmek, (bir şeye) asılmak",
+  "translation_tr": "koparmak, söküp çıkarmak; yırtmak, parçalamak; (bir şeyi) çekiştirmek, asılmak",
   "usage_note_tr": "Yırtılmak, kopmak — Perfekt sein ile. (konuş.) sich um etwas reißen — bir şey için can atmak: Um diesen Job reißt sich keiner.",
   "example_tr": "Kedi perdeyi kornişten çekip kopardı.",
   "complements": [
    {
     "note_tr": "bir şeyi çekip koparmak, söküp çıkarmak",
-    "meaning_tr": "çekip koparmak, söküp çıkarmak"
+    "meaning_tr": "koparmak, söküp çıkarmak"
    },
    {
     "note_tr": "bir şeyi yırtmak, parçalamak",
@@ -10682,7 +10682,7 @@
    },
    {
     "note_tr": "bir şeyi çekiştirmek: Der Hund riss an seiner Leine.",
-    "meaning_tr": "(bir şeyi) çekiştirmek, (bir şeye) asılmak"
+    "meaning_tr": "(bir şeyi) çekiştirmek, asılmak"
    }
   ],
   "reflexive": {
@@ -11050,20 +11050,20 @@
   "_src_reader": "0a424acf"
  },
  "verb-988": {
-  "translation_tr": "sürtünüp geçmek, hafifçe değmek; (bir konuya) değinmek; (bir şeyin) sınırında olmak, (bir şeye) yakın olmak",
+  "translation_tr": "hafifçe değmek, sıyırmak; (bir konuya) değinmek; (bir şeyin) sınırında olmak",
   "usage_note_tr": "Dolaşmak (ormanda, şehirde) — streifen sein ile: Wir sind stundenlang durch die Altstadt gestreift.",
   "example_tr": "Tıklım tıklım otobüste birinin sırt çantası omzuma sürtünüp geçti.",
   "complements": [
    {
     "note_tr": "birine / bir şeye sürtünüp geçmek, hafifçe değmek: Der Ball streifte den Pfosten.",
-    "meaning_tr": "sürtünüp geçmek, hafifçe değmek"
+    "meaning_tr": "hafifçe değmek, sıyırmak"
    },
    {
     "note_tr": "bir konuya değinmek: ein Thema nur kurz streifen",
     "meaning_tr": "(bir konuya) değinmek"
    },
    {
-    "meaning_tr": "(bir şeyin) sınırında olmak, (bir şeye) yakın olmak",
+    "meaning_tr": "(bir şeyin) sınırında olmak",
     "note_tr": "bir şeyin sınırında olmak, bir şeye yakın olmak: Seine Ordnungsliebe streift schon an Pedanterie."
    }
   ],
@@ -11823,7 +11823,7 @@
   "_src_reader": "4d65d76d"
  },
  "verb-1050": {
-  "translation_tr": "(telefonu, konuşmaları) gizlice dinlemek; (hastayı) dinlemek, muayene etmek; (dersi) sormak",
+  "translation_tr": "(telefon, konuşma) gizlice dinlemek; (hastayı) dinlemek; (dersi) sormak",
   "usage_note_tr": "(Hastayı) dinlemek: Der Kinderarzt hat das Baby gründlich abgehört. (Dersi) sormak: Mama hört mich vor dem Test immer die Verben ab. die Mailbox abhören — sesli mesajları dinlemek.",
   "example_tr": "Polis aylarca çetenin telefonlarını gizlice dinledi.",
   "_src": "ed6c9100",
@@ -13738,7 +13738,7 @@
   "_src_reader": "fccea172"
  },
  "verb-1246": {
-  "translation_tr": "(yeşillik, ceviz) ince doğramak; (odun) yarmak, kesmek; (toprağı) çapalamak, kabartmak; gagalamak; (bilişim) hacklemek",
+  "translation_tr": "(yeşillik, ceviz) ince doğramak; (odun) yarmak; (toprağı) çapalamak, kabartmak; gagalamak; (bilişim) hacklemek",
   "usage_note_tr": "(Bilgisayarı, hesabı) hacklemek: Unbekannte haben das E-Mail-Konto des Bürgermeisters gehackt.",
   "example_tr": "Pesto için fesleğeni ve cevizleri çok ince doğruyor.",
   "complements": [
@@ -13950,7 +13950,7 @@
   "_src_reader": "8a61704b"
  },
  "verb-1263": {
-  "translation_tr": "(sırrı, bir eşyayı) korumak, saklamak; (çocuklara) göz kulak olmak; (hayvanları) gütmek",
+  "translation_tr": "(sır, eşya) korumak, saklamak; (çocuklara) göz kulak olmak; (hayvanları) gütmek",
   "example_tr": "Aile, zencefilli kurabiye tarifini kuşaklardır bir hazine gibi saklıyor.",
   "reflexive": {
    "translation_tr": "kaçınmak, dikkat etmek",
@@ -15458,7 +15458,7 @@
   "_src_reader": "01dd1b53"
  },
  "verb-1427": {
-  "translation_tr": "kovalamak, takip etmek; (bir şeyin gidişatını) izlemek; (bir amacı) gütmek, (bir amacın) peşinden gitmek",
+  "translation_tr": "kovalamak, takip etmek; (gidişatı) izlemek; (bir amacı) gütmek, peşinden gitmek",
   "usage_note_tr": "İzlemek: Gespannt verfolgten wir, wie der Kran das Boot ins Wasser ließ. Bir amaç gütmek: Was für ein Ziel verfolgst du eigentlich mit diesem Projekt?",
   "example_tr": "Bir polis arabası çalıntı otomobili şehrin bir ucundan öbür ucuna kovaladı.",
   "_src": "a4495b35",
@@ -15527,7 +15527,7 @@
   "_src_reader": "627cf4e6"
  },
  "verb-1434": {
-  "translation_tr": "(tarihi, yeri) değiştirmek, başka bir zamana / yere almak; yanlış yere koymak; döşemek",
+  "translation_tr": "(tarih, yer) değiştirmek, başka zamana / yere almak; yanlış yere koymak; döşemek",
   "usage_note_tr": "Ayrıca: (kitap) yayımlamak. sich auf etwas (Akkusativ) verlegen — bir şeye yönelmek (bir yöntem olarak). Sıfat verlegen — mahcup, utangaç.",
   "example_tr": "Demiryolu grevi yüzünden buluşmamızı hiç düşünmeden ana istasyonun yanındaki bir kafeye aldık.",
   "complements": [
@@ -16568,7 +16568,7 @@
   "_src_reader": "1e4ccb97"
  },
  "verb-1528": {
-  "translation_tr": "itmek, iterek uzaklaştırmak; tiksindirmek; elden çıkarmak, (hisselerden, bir bölümden) kurtulmak",
+  "translation_tr": "itmek, iterek uzaklaştırmak; tiksindirmek; (hisse, bölüm) elden çıkarmak",
   "usage_note_tr": "Tiksindirmek: abstoßend — itici. Elden çıkarmak: Der Konzern will seine Hotelsparte abstoßen. — Holding, otel bölümünü elden çıkarmak istiyor. Ayrıca: (nakledilen organı) reddetmek; (tabakların kenarlarını) çarpıp kırmak.",
   "example_tr": "Kürekle kayığı kıyıdan itti.",
   "reflexive": {
@@ -19986,7 +19986,7 @@
   "_src_reader": "68f6641a"
  },
  "verb-1868": {
-  "translation_tr": "(vergi, ücret) almak, tahsil etmek; kaldırmak; (suçlama, itiraz) yöneltmek, ileri sürmek",
+  "translation_tr": "(vergi, ücret) almak, tahsil etmek; kaldırmak; (suçlama, itiraz) ileri sürmek",
   "usage_note_tr": "Biçimleri heben fiilindeki gibi: erhob, hat erhoben. Anklage / Einspruch erheben — dava açmak / itiraz etmek. Daten erheben — veri toplamak. das Glas erheben — kadeh kaldırmak. Yükselmek, ayaklanmak — sich erheben.",
   "example_tr": "Ocak ayından itibaren belediye turist otobüslerinden ücret alıyor.",
   "_src": "ca58ed64",
@@ -20485,17 +20485,17 @@
   "_src_reader": "51b76151"
  },
  "verb-1920": {
-  "translation_tr": "(bir şeyi yapmaya) devam etmek; (araçla) ayrılmak, uzaklaşmak; (bir şeyi) alıp götürmek",
+  "translation_tr": "(yapmaya) devam etmek; (araçla) ayrılmak, uzaklaşmak; (bir şeyi) alıp götürmek",
   "usage_note_tr": "Biçimleri fahren fiilindeki gibi: fährt fort, fuhr fort. Ayrılmak — sein ile: Die Gäste sind gerade fortgefahren — misafirler az önce gitti. Alıp götürmek — haben ile: Er hat den Müll fortgefahren. Devam etmek — haben ile (sein ile de): in seiner Rede fortfahren. Yazı dilinde kullanılır; konuşma dilinde: weitermachen.",
   "example_tr": "Başını kaldırmadan patates soymaya devam etti.",
   "complements": [
    {
     "note_tr": "bir şeye devam etmek",
-    "meaning_tr": "(bir şeyi yapmaya) devam etmek"
+    "meaning_tr": "(yapmaya) devam etmek"
    },
    {
     "note_tr": "yapmaya devam etmek",
-    "meaning_tr": "(bir şeyi yapmaya) devam etmek"
+    "meaning_tr": "(yapmaya) devam etmek"
    },
    {
     "meaning_tr": "(bir şeyi) alıp götürmek",
@@ -22368,7 +22368,7 @@
   "_src_reader": "b2800d86"
  },
  "verb-2092": {
-  "translation_tr": "(konuş.) kapı dışarı etmek, dışarı atmak; işten atmak, ihraç etmek; (gereksiz şeyleri) atmak",
+  "translation_tr": "(konuş.) kapı dışarı etmek; işten atmak, ihraç etmek; (gereksiz şeyleri) atmak",
   "usage_note_tr": "Güçlü fiil: schmiss raus, hat rausgeschmissen. İşten atmak: Sie haben ihn nach zwanzig Jahren rausgeschmissen. Geld zum Fenster rausschmeißen — parayı sokağa atmak. der Rausschmiss — işten atılma; kovulma.",
   "example_tr": "Kapı görevlisiyle tartıştıktan sonra hepimiz kulüpten kapı dışarı edildik.",
   "complements": [
@@ -22470,7 +22470,7 @@
   "_src_reader": "5e2f99de"
  },
  "verb-2100": {
-  "translation_tr": "(aynısıyla) karşılık vermek, teşekkür borcunu ödemek; öç almak; (spor) rövanşı almak",
+  "translation_tr": "(aynısıyla) karşılık vermek, vefa borcunu ödemek; öç almak; (spor) rövanşı almak",
   "usage_note_tr": "Yalnızca dönüşlü kullanılır. Ayrıca (hakarete, eleştiriye karşı) öç almak. (spor) (yenilginin) rövanşını almak. Okunuşu: [revãˈʃiːrən]. die Revanche — rövanş; karşılık olarak yapılan iyilik.",
   "example_tr": "Taşınmamda bana çok yardım ettin, şimdi nihayet ben de karşılık verebilirim.",
   "complements": [
@@ -23031,7 +23031,7 @@
   "_src_reader": "bf30db88"
  },
  "verb-2154": {
-  "translation_tr": "havaya uçurmak, patlatmak; (zincirleri, kapıyı) kırmak, kırıp açmak; (çimleri, sokağı) sulamak",
+  "translation_tr": "havaya uçurmak, patlatmak; (zincir, kapı) kırıp açmak; (çimleri, sokağı) sulamak",
   "usage_note_tr": "(mec.) den Rahmen sprengen — sınırları aşmak; eine Versammlung sprengen — bir toplantıyı dağıtmak. (edebî, ist ile) dörtnala koşmak. der Sprengstoff — patlayıcı.",
   "example_tr": "Pazar sabahı boş duran yüksek bina, yalnızca altı saniyede patlatılarak yıkıldı.",
   "_src": "037a2b4d",
@@ -23610,7 +23610,7 @@
   "_src_reader": "0e65b71c"
  },
  "verb-2211": {
-  "translation_tr": "(ağacı) kesmek, devirmek; (bir darbeyle) yere sermek; (konuş.) şaşkına çevirmek, sarsmak",
+  "translation_tr": "(ağacı) kesmek, devirmek; (darbeyle) yere sermek; (konuş.) şaşkına çevirmek",
   "usage_note_tr": "Präteritum haute um (edebî hieb um), Partizip umgehauen (yöresel umgehaut). (konuş.) sarsmak: Sein Auftritt hat das Publikum umgehauen. (teklifsiz) yere sermek, çarpmak (alkol, sıcak için).",
   "example_tr": "Kışın ormancılar şehir ormanında birkaç hastalıklı kayın ağacını kesiyor.",
   "_src": "09bba7e8",
@@ -24907,7 +24907,7 @@
   "_src_reader": "50131a5d"
  },
  "verb-2331": {
-  "translation_tr": "silip dağıtmak, bulanıklaştırmak; (izleri) ortadan kaldırmak; (farklılıkları) silmek, belirsizleştirmek",
+  "translation_tr": "silip dağıtmak, bulanıklaştırmak; (izleri) silmek; (farkları) belirsizleştirmek",
   "usage_note_tr": "Ayrıca Spuren verwischen — izleri ortadan kaldırmak. sich verwischen — silikleşmek, bulanıklaşmak (sınırlar, anılar için). Zayıf fiil: verwischte, hat verwischt.",
   "example_tr": "Gece yağan yağmur, çocukların kaldırımdaki tebeşir resimlerini silip dağıtmıştı.",
   "reflexive": {
@@ -25096,7 +25096,7 @@
   "_src_reader": "ec6cd665"
  },
  "verb-2349": {
-  "translation_tr": "göstermek, (uygulamalı olarak) tanıtmak; (seyirciye) sunmak; (birini hâkimin karşısına) çıkarmak",
+  "translation_tr": "göstermek, tanıtmak; (seyirciye) sunmak; (birini hâkimin karşısına) çıkarmak",
   "usage_note_tr": "Kime — Dativ hâlinde. Ayrıca (filmi, gösteriyi) göstermek; (gözaltındakini hâkimin karşısına) çıkarmak. (konuş.) jemanden vorführen — birini gülünç duruma düşürmek. Ayrılabilen: führte vor, hat vorgeführt. die Vorführung — gösterim, gösteri.",
   "example_tr": "Satıcı, kanepenin tek hareketle nasıl yatağa dönüştüğünü bize gösterdi.",
   "complements": [
@@ -25310,7 +25310,7 @@
   "_src_reader": "fd0b192a"
  },
  "verb-2367": {
-  "translation_tr": "sallanmak, oynamak; (konuş.) (başını, kalçalarını) sallamak; (konuş.) paytak paytak yürümek",
+  "translation_tr": "sallanmak, oynamak; (konuş.) (baş, kalça) sallamak; (konuş.) paytak yürümek",
   "usage_note_tr": "(konuş.) mit + Dativ: mit dem Schwanz wackeln — kuyruk sallamak. (konuş.) iş, firma için — tehlikede olmak. (Bir yere) paytak paytak yürümek — ist ile. Zayıf fiil: wackelte, hat gewackelt. wackelig — sallantılı, oynak.",
   "example_tr": "Ağır kitapları yerleştirirken eski raf endişe verici şekilde sallandı.",
   "_src": "225a1947",
@@ -26072,13 +26072,13 @@
   "_src_reader": "d655c490"
  },
  "verb-2439": {
-  "translation_tr": "istifa etmek, görevden çekilmek; geri çekilmek, geriye adım atmak; (sözleşmeden, haktan) caymak, vazgeçmek",
+  "translation_tr": "istifa etmek, görevden çekilmek; geri çekilmek; (sözleşmeden, haktan) caymak",
   "usage_note_tr": "Bu anlamlarda ist ile. Bir şeyden vazgeçmek — von + Dativ (satın almaktan, yolculuktan). Ayrıca geri planda kalmak: hinter etwas zurücktreten. hat ile — karşılık olarak tekme atmak. Ayrılabilen, güçlü fiil: tritt zurück, trat zurück, ist zurückgetreten. der Rücktritt — istifa; cayma.",
   "example_tr": "Yalnızca dört aydır görevde olan sağlık bakanı beklenmedik bir şekilde istifa etti.",
   "complements": [
    {
     "note_tr": "bir şeyden (sözleşmeden, haktan) vazgeçmek: vom Kaufvertrag zurücktreten",
-    "meaning_tr": "(sözleşmeden, haktan) caymak, vazgeçmek"
+    "meaning_tr": "(sözleşmeden, haktan) caymak"
    },
    {
     "note_tr": "bir görevden çekilmek: vom Amt des Bürgermeisters zurücktreten",
@@ -26135,7 +26135,7 @@
   "_src_reader": "8ff5b5e0"
  },
  "verb-2444": {
-  "translation_tr": "bir araya getirmek, tanıştırmak; (parayı) toplamak; (bir şeyi bir şeyle) ilişkilendirmek",
+  "translation_tr": "bir araya getirmek, tanıştırmak; (parayı) toplamak; (bir şeyle) ilişkilendirmek",
   "usage_note_tr": "Ayrıca (gereken parayı) toplamak; (konuş.) hatırlamak, (metni) eksiksiz söyleyebilmek. Ayrı yazılırsa zusammen bringen — birlikte getirmek. Ayrılabilen, karma fiil: brachte zusammen, hat zusammengebracht; Konjunktiv II brächte zusammen.",
   "example_tr": "En küçük kızın düğünü, küs aileleri sonunda yeniden bir araya getirdi.",
   "complements": [
@@ -26511,7 +26511,7 @@
   "_src_reader": "a509befb"
  },
  "verb-2481": {
-  "translation_tr": "(ışıkla) gözlerini kamaştırmak; (mec.) göz kamaştırmak, hayrete düşürmek; göz boyamak",
+  "translation_tr": "(ışıkla) gözünü kamaştırmak; (mec.) göz kamaştırmak, şaşırtmak; göz boyamak",
   "usage_note_tr": "Mec.: sich (von etwas) blenden lassen — (bir şeyin) parıltısına kanmak. (tar.) (ceza olarak) kör etmek. blendend — parlak, mükemmel: blendend aussehen. Zayıf fiil: blendete, hat geblendet. die Blende — diyafram (fotoğraf).",
   "example_tr": "Karanlık sinemadan çıktığımızda öğleden sonra güneşinin parlak ışığı gözlerimizi kamaştırdı.",
   "reflexive": {
@@ -26647,7 +26647,7 @@
   "_src_reader": "bb61ad83"
  },
  "verb-2492": {
-  "translation_tr": "katılaşmak, sertleşmek; (korkudan) donakalmak, kaskatı kesilmek; (soğuktan) uyuşmak, donmak",
+  "translation_tr": "katılaşmak, sertleşmek; (korkudan) donakalmak; (soğuktan) uyuşmak, donmak",
   "usage_note_tr": "(edebî) in Formalitäten erstarren — formalitelere saplanıp kalmak. erstarrt — katılaşmış; donup kalmış; die Starre — katılık, donukluk. Zayıf fiil, ge- olmadan: erstarrte, ist erstarrt.",
   "example_tr": "Döküldükten sonra çikolatanın buzdolabında yaklaşık bir saat katılaşması gerekir.",
   "complements": [
@@ -26832,7 +26832,7 @@
   "_src_reader": "1ea0af16"
  },
  "verb-2505": {
-  "translation_tr": "kafasını karıştırmak, şaşırtmak; dikkatini dağıtmak, rahatsız etmek; sinirlendirmek",
+  "translation_tr": "kafa karıştırmak, şaşırtmak; dikkatini dağıtmak, rahatsız etmek; sinirlendirmek",
   "usage_note_tr": "Dikkat: temel anlamı “sinirlendirmek” değil, “kafasını karıştırmak”. irritiert — şaşkın, kafası karışmış; irritierend — şaşırtıcı, kafa karıştırıcı. Zayıf fiil, ge- olmadan: irritierte, hat irritiert.",
   "example_tr": "Konuşmanın ortasında aniden susması kafamı her türlü sitemden daha çok karıştırdı.",
   "see_also_tr": [
@@ -26939,7 +26939,7 @@
   "_src_reader": "f180affd"
  },
  "verb-2514": {
-  "translation_tr": "ilgisini çekmek, cezbetmek, cazip gelmek; (cildi, gözleri) tahriş etmek; kızdırmak, kışkırtmak",
+  "translation_tr": "cezbetmek, cazip gelmek; (cildi, gözleri) tahriş etmek; kızdırmak, kışkırtmak",
   "usage_note_tr": "Ayrıca: jemanden zum Lachen / zum Widerspruch reizen — birini güldürmek, itiraza kışkırtmak. Kâğıt oyununda (Skat) — ihaleyi artırmak. Zayıf fiil: reizte, hat gereizt. reizend — sevimli, çok hoş; gereizt — sinirli, gergin; der Reiz — uyarıcı; çekicilik.",
   "example_tr": "Açıkçası Güney Amerika'yı baştan başa bisikletle dolaşmak bana çok cazip gelirdi.",
   "complements": [
@@ -27746,7 +27746,7 @@
   "_src_reader": "ec684203"
  },
  "verb-2624": {
-  "translation_tr": "düşünmek, düşünüp taşınmak; (bir şeyi) hatırlamak; kendine gelmek, aklını başına almak",
+  "translation_tr": "düşünüp taşınmak; (bir şeyi) hatırlamak; kendine gelmek, aklını başına almak",
   "usage_note_tr": "Hatırlamak — auf + Akkusativ (edebî + Genitiv): Ich besinne mich nicht auf seinen Namen. sich anders besinnen — fikrini değiştirmek. Güçlü fiil: besann, hat besonnen.",
   "example_tr": "Biraz düşündü, sonra “evet” dedi.",
   "complements": [
@@ -29037,7 +29037,7 @@
   "_src_reader": "7c9f2520"
  },
  "verb-2791": {
-  "translation_tr": "çalışmaya başlamak, başlamak; kızarmak, kararmak, buğulanmak; (koşarak) hız almak; (limana) uğramak; (koşarken) çarpmak, toslamak; (bir şeye) karşı çıkmak, (bir şeye) karşı mücadele etmek",
+  "translation_tr": "işlemeye başlamak, başlamak; kızarmak, kararmak, buğulanmak; (koşarak) hız almak; (limana) uğramak; (koşarken) çarpmak, toslamak; (bir şeye) karşı çıkmak, (bir şeye) karşı mücadele etmek",
   "usage_note_tr": "rot / rosa / blau anlaufen — kızarmak, pembeleşmek, morarmak: Er lief rot an. Die Brille läuft an — gözlük buğulanıyor. Das Silber ist angelaufen — gümüş karardı. Der Motor läuft an — motor çalışmaya başlıyor. Der Film läuft am Donnerstag an — film perşembe günü vizyona giriyor. Die Kosten laufen an — masraflar artıyor. angelaufen kommen — koşarak gelmek. einen Hafen anlaufen — limana uğramak (hat angelaufen): Das Schiff hat den Hafen angelaufen.",
   "example_tr": "Öğretmen adını söyleyince Paul kıpkırmızı kesildi.",
   "complements": [
@@ -29092,7 +29092,7 @@
   "_src_reader": "0b03ae19"
  },
  "verb-2794": {
-  "translation_tr": "(mektubu) posta kutusuna atmak; (bir sözü) araya sıkıştırmak, araya girerek söylemek; (camı) kırmak",
+  "translation_tr": "(mektubu) posta kutusuna atmak; (bir sözü) araya sıkıştırmak; (camı) kırmak",
   "usage_note_tr": "Söz — sıklıkla doğrudan anlatımdan sonra: „Das stimmt nicht“, warf sie ein. — “Bu doğru değil” diye araya girdi. Cam: Jemand hat die Scheibe eingeworfen. — Biri camı kırmış (taşla). Sporda: den Ball einwerfen — topu (taç atışıyla) oyuna atmak.",
   "example_tr": "İşe giderken mektubu posta kutusuna atabilir misin?",
   "complements": [
@@ -29183,7 +29183,7 @@
   "_src_reader": "ae35d192"
  },
  "verb-2805": {
-  "translation_tr": "yüklemek; (aküyü) şarj etmek, (silahı) doldurmak; (verileri) yüklemek; davet etmek",
+  "translation_tr": "yüklemek; (aküyü) şarj etmek, (silahı) doldurmak; (veri) yüklemek; davet etmek",
   "usage_note_tr": "Güçlü fiil: lädt, lud, hat geladen. Das Laden dauert zwei Stunden. — Şarj iki saat sürüyor. Seite wird geladen … — Sayfa yükleniyor … “davet etmek” anlamında yazı dilinde, genellikle einladen; vor Gericht laden — mahkemeye çağırmak. (konuş.) geladen sein — çok öfkeli olmak. Krş. der Laden — dükkân.",
   "example_tr": "Mobilyaları kamyonete yükledik.",
   "_src": "4473b06b",
