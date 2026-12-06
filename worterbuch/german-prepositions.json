@@ -2934,5 +2934,326 @@
       ]
     },
     "example_cloze": "Allen Prognosen {{c1::zum Trotz}} hat unsere Mannschaft das Spiel gewonnen."
+  },
+  {
+    "id": "preposition-067",
+    "type": "preposition",
+    "word": "jenseits",
+    "translation_ru": "по ту сторону, за (чем-либо)",
+    "translation_en": "beyond, on the other side of",
+    "example_de": "Jenseits des Flusses liegt ein kleines Dorf.",
+    "example_ru": "За рекой лежит маленькая деревня.",
+    "example_en": "Beyond the river there is a small village.",
+    "cases": [
+      "Genitiv",
+      "Dativ"
+    ],
+    "government": [
+      {
+        "pattern": "jenseits + Genitiv",
+        "case": "Genitiv",
+        "position": "before",
+        "status": "standard",
+        "note_ru": "по ту сторону чего-либо",
+        "note_en": "on the other side of something",
+        "example_de": "jenseits der Berge"
+      },
+      {
+        "pattern": "jenseits von + Dativ",
+        "case": "Dativ",
+        "position": "before",
+        "status": "also_correct",
+        "note_ru": "частый вариант, особенно если Genitiv не виден; у Duden — наречие с von",
+        "note_en": "common, especially when the Genitiv is not visible; in Duden an adverb with von",
+        "example_de": "jenseits vom Wald",
+        "combined_with": "von"
+      }
+    ],
+    "forms": null,
+    "usage_note_ru": "В переносном смысле: jenseits aller Vernunft — за гранью разумного. Не путать: das Jenseits — загробный мир (существительное с артиклем).",
+    "usage_note_en": "Figurative: jenseits aller Vernunft — beyond all reason. Do not confuse: das Jenseits — the afterlife (a noun with an article).",
+    "search_forms": [
+      "jenseits"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/jenseits_gegenueber_entgegengesetzt",
+    "example_cloze": "{{c1::Jenseits}} des Flusses liegt ein kleines Dorf."
+  },
+  {
+    "id": "preposition-068",
+    "type": "preposition",
+    "word": "diesseits",
+    "translation_ru": "по эту сторону (чего-либо)",
+    "translation_en": "on this side of",
+    "example_de": "Diesseits der Berge regnet es oft.",
+    "example_ru": "По эту сторону гор часто идёт дождь.",
+    "example_en": "On this side of the mountains it often rains.",
+    "cases": [
+      "Genitiv",
+      "Dativ"
+    ],
+    "government": [
+      {
+        "pattern": "diesseits + Genitiv",
+        "case": "Genitiv",
+        "position": "before",
+        "status": "standard",
+        "note_ru": "по эту сторону чего-либо",
+        "note_en": "on this side of something",
+        "example_de": "diesseits des Flusses"
+      },
+      {
+        "pattern": "diesseits von + Dativ",
+        "case": "Dativ",
+        "position": "before",
+        "status": "also_correct",
+        "note_ru": "частый вариант, особенно если Genitiv не виден; у Duden — наречие с von",
+        "note_en": "common, especially when the Genitiv is not visible; in Duden an adverb with von",
+        "example_de": "diesseits vom Kanal",
+        "combined_with": "von"
+      }
+    ],
+    "forms": null,
+    "usage_note_ru": "Не путать: das Diesseits — земная жизнь (существительное с артиклем).",
+    "usage_note_en": "Do not confuse: das Diesseits — earthly life (a noun with an article).",
+    "search_forms": [
+      "diesseits"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/diesseits_Praeposition",
+    "example_cloze": "{{c1::Diesseits}} der Berge regnet es oft."
+  },
+  {
+    "id": "preposition-069",
+    "type": "preposition",
+    "word": "abseits",
+    "translation_ru": "в стороне (от чего-либо), вдали (от чего-либо)",
+    "translation_en": "away from, off",
+    "example_de": "Das Hotel liegt ruhig abseits der Hauptstraße.",
+    "example_ru": "Гостиница стоит в тишине, в стороне от главной улицы.",
+    "example_en": "The hotel is in a quiet spot away from the main road.",
+    "cases": [
+      "Genitiv",
+      "Dativ"
+    ],
+    "government": [
+      {
+        "pattern": "abseits + Genitiv",
+        "case": "Genitiv",
+        "position": "before",
+        "status": "standard",
+        "note_ru": "в стороне от чего-либо",
+        "note_en": "away from something",
+        "example_de": "abseits der Straße"
+      },
+      {
+        "pattern": "abseits von + Dativ",
+        "case": "Dativ",
+        "position": "before",
+        "status": "also_correct",
+        "note_ru": "частый вариант, особенно если Genitiv не виден; у Duden — наречие с von",
+        "note_en": "common, especially when the Genitiv is not visible; in Duden an adverb with von",
+        "example_de": "abseits vom Lärm",
+        "combined_with": "von"
+      }
+    ],
+    "forms": null,
+    "usage_note_ru": "Не путать: das Abseits — офсайд, вне игры (спорт.); abseits stehen — стоять в стороне.",
+    "usage_note_en": "Do not confuse: das Abseits — offside (sports); abseits stehen — to stand aside.",
+    "search_forms": [
+      "abseits"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/abseits_Praeposition",
+    "example_cloze": "Das Hotel liegt ruhig {{c1::abseits}} der Hauptstraße."
+  },
+  {
+    "id": "preposition-070",
+    "type": "preposition",
+    "word": "oberhalb",
+    "translation_ru": "выше, над (чем-либо)",
+    "translation_en": "above",
+    "example_de": "Oberhalb der Stadt steht eine alte Burg.",
+    "example_ru": "Над городом стоит старый замок.",
+    "example_en": "Above the town there is an old castle.",
+    "cases": [
+      "Genitiv",
+      "Dativ"
+    ],
+    "government": [
+      {
+        "pattern": "oberhalb + Genitiv",
+        "case": "Genitiv",
+        "position": "before",
+        "status": "standard",
+        "note_ru": "выше чего-либо",
+        "note_en": "above something",
+        "example_de": "oberhalb des Sees"
+      },
+      {
+        "pattern": "oberhalb von + Dativ",
+        "case": "Dativ",
+        "position": "before",
+        "status": "also_correct",
+        "note_ru": "частый вариант, особенно если Genitiv не виден; у Duden — наречие с von",
+        "note_en": "common, especially when the Genitiv is not visible; in Duden an adverb with von",
+        "example_de": "oberhalb vom Hafen",
+        "combined_with": "von"
+      }
+    ],
+    "forms": null,
+    "usage_note_ru": "Противоположность — unterhalb.",
+    "usage_note_en": "Opposite: unterhalb.",
+    "search_forms": [
+      "oberhalb"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/oberhalb_Praeposition",
+    "example_cloze": "{{c1::Oberhalb}} der Stadt steht eine alte Burg."
+  },
+  {
+    "id": "preposition-071",
+    "type": "preposition",
+    "word": "unterhalb",
+    "translation_ru": "ниже, под (чем-либо)",
+    "translation_en": "below, beneath",
+    "example_de": "Die Hütte liegt unterhalb des Gipfels.",
+    "example_ru": "Хижина находится ниже вершины.",
+    "example_en": "The hut is below the summit.",
+    "cases": [
+      "Genitiv",
+      "Dativ"
+    ],
+    "government": [
+      {
+        "pattern": "unterhalb + Genitiv",
+        "case": "Genitiv",
+        "position": "before",
+        "status": "standard",
+        "note_ru": "ниже чего-либо",
+        "note_en": "below something",
+        "example_de": "unterhalb der Brücke"
+      },
+      {
+        "pattern": "unterhalb von + Dativ",
+        "case": "Dativ",
+        "position": "before",
+        "status": "also_correct",
+        "note_ru": "частый вариант, особенно если Genitiv не виден; у Duden — наречие с von",
+        "note_en": "common, especially when the Genitiv is not visible; in Duden an adverb with von",
+        "example_de": "unterhalb vom Gipfel",
+        "combined_with": "von"
+      }
+    ],
+    "forms": null,
+    "usage_note_ru": "Противоположность — oberhalb.",
+    "usage_note_en": "Opposite: oberhalb.",
+    "search_forms": [
+      "unterhalb"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/unterhalb_unter",
+    "example_cloze": "Die Hütte liegt {{c1::unterhalb}} des Gipfels."
+  },
+  {
+    "id": "preposition-072",
+    "type": "preposition",
+    "word": "mittels",
+    "translation_ru": "(канц.) посредством, с помощью (чего-либо)",
+    "translation_en": "(officialese) by means of",
+    "example_de": "Die Daten werden mittels eines Programms ausgewertet.",
+    "example_ru": "Данные обрабатываются с помощью программы.",
+    "example_en": "The data are analysed by means of a program.",
+    "cases": [
+      "Genitiv",
+      "Dativ"
+    ],
+    "government": [
+      {
+        "pattern": "mittels + Genitiv",
+        "case": "Genitiv",
+        "position": "before",
+        "status": "standard",
+        "note_ru": "посредством чего-либо",
+        "note_en": "by means of something",
+        "example_de": "mittels eines Seils"
+      },
+      {
+        "pattern": "mittels + Dativ",
+        "case": "Dativ",
+        "position": "before",
+        "status": "also_correct",
+        "note_ru": "во множественном числе без артикля (mittels Kabeln), в единственном — редко",
+        "note_en": "in the plural without an article (mittels Kabeln), rarely in the singular",
+        "example_de": "mittels Kabeln"
+      }
+    ],
+    "forms": null,
+    "usage_note_ru": "Существительное без артикля в единственном числе обычно без окончания: mittels Kabel. В обычной речи лучше mit.",
+    "usage_note_en": "A noun without an article in the singular usually has no ending: mittels Kabel. In everyday speech mit is better.",
+    "search_forms": [
+      "mittels"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/mittels",
+    "example_cloze": "Die Daten werden {{c1::mittels}} eines Programms ausgewertet."
+  },
+  {
+    "id": "preposition-073",
+    "type": "preposition",
+    "word": "zwecks",
+    "translation_ru": "(офиц.) с целью, для (чего-либо)",
+    "translation_en": "(officialese) for the purpose of",
+    "example_de": "Er wurde zwecks Befragung ins Büro gebeten.",
+    "example_ru": "Его пригласили в бюро для опроса.",
+    "example_en": "He was asked to come to the office for questioning.",
+    "cases": [
+      "Genitiv"
+    ],
+    "government": [
+      {
+        "pattern": "zwecks + Genitiv",
+        "case": "Genitiv",
+        "position": "before",
+        "status": "standard",
+        "note_ru": "с целью чего-либо",
+        "note_en": "for the purpose of something",
+        "example_de": "zwecks einer Prüfung"
+      }
+    ],
+    "forms": null,
+    "usage_note_ru": "Существительное без артикля обычно без окончания: zwecks Befragung.",
+    "usage_note_en": "A noun without an article usually has no ending: zwecks Befragung.",
+    "search_forms": [
+      "zwecks"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/zwecks",
+    "example_cloze": "Er wurde {{c1::zwecks}} Befragung ins Büro gebeten."
+  },
+  {
+    "id": "preposition-074",
+    "type": "preposition",
+    "word": "kraft",
+    "translation_ru": "(канц.) в силу, на основании (чего-либо)",
+    "translation_en": "(officialese) by virtue of, on the strength of",
+    "example_de": "Kraft ihrer Vollmacht durfte sie den Vertrag unterschreiben.",
+    "example_ru": "На основании доверенности она могла подписать договор.",
+    "example_en": "By virtue of her power of attorney she was allowed to sign the contract.",
+    "cases": [
+      "Genitiv"
+    ],
+    "government": [
+      {
+        "pattern": "kraft + Genitiv",
+        "case": "Genitiv",
+        "position": "before",
+        "status": "standard",
+        "note_ru": "в силу чего-либо",
+        "note_en": "by virtue of something",
+        "example_de": "kraft eines Beschlusses"
+      }
+    ],
+    "forms": null,
+    "usage_note_ru": "Не путать: die Kraft — сила (существительное): die Kraft des Windes — сила ветра.",
+    "usage_note_en": "Do not confuse: die Kraft — strength (a noun): die Kraft des Windes — the force of the wind.",
+    "search_forms": [
+      "kraft"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/kraft",
+    "example_cloze": "{{c1::Kraft}} ihrer Vollmacht durfte sie den Vertrag unterschreiben."
   }
 ]

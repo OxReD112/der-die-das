@@ -1,0 +1,5 @@
+{
+ "format_version": 1,
+ "note": "Second resolver chat 6.12 (advisor): classes of superlatives. place_order — adjectives of place and order whose superlative before a noun means «the nearest / topmost / outermost …» of a place or a row (am nächsten Bahnhof, am höchsten Punkt, am äußersten Rand): am + such a superlative + a masculine / neuter noun is an + dem, not the superlative of a quality (am schönsten Ort — a window). At the end of the part the superlative stays (Er wohnt am nächsten, Er sprang am weitesten). Not here: qualities (niedrigst-, schönst-), words with no superlative base (letzt-, erst- — already an + dem). The stems are the superlative without its ending, lower case.",
+ "place_order": ["nächst", "höchst", "oberst", "unterst", "äußerst", "vorderst", "hinterst", "tiefst", "innerst", "mittelst", "fernst", "weitest"]
+}

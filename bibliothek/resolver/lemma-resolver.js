@@ -5030,7 +5030,14 @@ function apostropheText(text) {
       // a noun reading of this form at all (vor Sorgen, von Bäumen — plurals)
       const barePreposition = d === index-1 && prepositions.has(norm(tokens[d][0])) && !contractionArticle(norm(tokens[d][0])) &&
         !candidates.some(c => ["Nomen","name"].includes(canonicalPos(c.pos)));
-      if (!barePreposition && !neuterDeterminer(norm(tokens[d][0]))) return null;
+      // a capital inside the utterance right after a lower-case word, no determiner — Beim Bremsen und Stoppen …, Er hasst Warten —, when no
+      // dictionary has a noun reading of this form: the capital is the noun's (advisor 6.12, «Астронавт» D12). Not a word in capitals (rule
+      // 2.12), not after «:» or a quote mark (no joined word before it — nominalSlot), not after a determiner or a contraction — mit der
+      // Linken, zu seiner Linken, zur Linken: the nominalized adjective's (the Mac run 6.12). Only the infinitive (-en / -ern / -eln) gives
+      // the noun from the verb; a personal form with its own outside verb entry (Glaub — glaub, Sach — sach) does not (advisor 6.12)
+      const bareCapital = d === index-1 && /(?:en|ern|eln)$/u.test(base) && /^\p{Ll}/u.test(tokens[d][0]) && !DETERMINER_WORD.test(norm(tokens[d][0])) && !contractionArticle(norm(tokens[d][0])) && !allCapsWord(word) && !allCapsWord(tokens[d][0]) &&
+        !candidates.some(c => ["Nomen","name"].includes(canonicalPos(c.pos)));
+      if (!barePreposition && !bareCapital && !neuterDeterminer(norm(tokens[d][0]))) return null;
       if (sameNoun.length) {
         const dn = contractionArticle(norm(tokens[d][0])) || norm(tokens[d][0]);
         const strongEs = d < index-1 && /es$/u.test(norm(tokens[index-1][0]));
@@ -13737,7 +13744,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // without an article a spelling that is also a finite form of the same
       // verb (Sie verlangten Geld) is not marked as a participle when the clause
       // has no other certain finite verb; the clause rules decide.
-      const finiteSpelling = candidate => !shared && !otherFinite && !(index > 0 && modifierAt(index-1)) && !articleOrPrepositionBefore(tokens,index) && articleKind === "strong" && !determinerEnding && !definite &&
+      // (an uninflected adjective of our own right before it, in lower case, is a modifier of the participle too — gefährlich bewertete
+      // Stoffe, modern inszenierte Stücke, as sehr gut bewertete; a capital first in the sentence may be a name — Reich studierte Kunst —
+      // and stays as before; advisor 6.12, «Астронавт» D3)
+      const bareAdjectiveBefore = index > 0 && /^\p{Ll}/u.test(tokens[index-1][0]) && /^\s+$/u.test(String(tokens[index].input ?? "").slice(tokens[index-1].index + tokens[index-1][0].length, tokens[index].index)) &&
+        (lemmas.get(norm(tokens[index-1][0])) || []).some(e => e.type === "Adjektiv" && norm(e.word) === norm(tokens[index-1][0]));
+      const finiteSpelling = candidate => !shared && !otherFinite && !(index > 0 && (modifierAt(index-1) || bareAdjectiveBefore)) && !articleOrPrepositionBefore(tokens,index) && articleKind === "strong" && !determinerEnding && !definite &&
         (verbAnalyses.get(norm(word)) || []).some(a => a.kind === "finite" && norm(a.base) === norm(candidate.lemma).replace(/^sich\s+/u,""));
       const marked = candidates.map(candidate => {
         const row = compatible.find(row => row.candidate === candidate && (shared || row.kind.startsWith("participle-") && !finiteSpelling(candidate)));
@@ -18019,6 +18031,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // makes the word a noun (Macht korrumpiert; Aussage des Verkäufers).
       'sentence-initial-noun-in-clause'(f) {
         if (!f.nouns.length || !f.verbs.length || !/^[A-ZÄÖÜ]/u.test(f.word) || !f.startsUtterance) return undefined;
+        // (an own preposition card of the word with a determiner after it — Trotz des Regens …, Trotz seines Bruders … — leaves the choice to
+        // the preposition's step, which reads the case of the group after it; advisor 6.12, «Астронавт» D17)
+        // (only with a determiner right after it, which opens the governed group: Trotz ist keine Lösung — the noun, as before)
+        if (OBJECT_DETERMINER.test(norm(f.tokens[f.index+1]?.[0] ?? "")) &&
+          f.candidates.some(c => c.source === "main" && c.item?.type === "preposition" && norm(c.lemma) === norm(f.word))) return undefined;
         const {tokens,index,end} = f;
         const laterFinite = Array.from({length:end-index},(_,k)=>index+1+k).some(i =>
           /^[a-zäöüß]/u.test(tokens[i][0]) && f.matches(i).some(e => e.type === "Verb" && f.finite(e,i) && norm(e.word) !== norm(tokens[i][0])));
@@ -18943,6 +18960,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (the attribute frame is stronger — the same attributeFrameDeterminer, 4.19 — der von ihr
         // kontrollierte Bereich; not with an adjective card of the form, which keeps its own path)
         if (finiteOnly.length && !f.candidates.some(c => c.source === "main" && canonicalPos(c.pos) === "Adjektiv") && attributeFrameDeterminer(f.tokens,f.index,f.start) >= 0) return undefined;
+        // (the bare stem of a verb in -ern / -eln — sicher, locker, besser — is no imperative (sichere, lockere) when our own adjective /
+        // adverb card has this spelling: that card; with an object right after it — Locker das Seil!, Sicher die Datei! — the colloquial
+        // imperative too: the window; advisor 6.12, «Астронавт» D19)
+        const bareStem = finiteOnly.filter(c => /(?:ern|eln)$/u.test(norm(c.lemma)) && norm(c.lemma).slice(0, -1) === norm(f.word));
+        const ownAdjective = f.candidates.filter(c => c.source === "main" && ["Adjektiv","Adverb"].includes(canonicalPos(c.pos)) && norm(c.lemma) === norm(f.word));
+        if (bareStem.length && bareStem.length === finiteOnly.length && ownAdjective.length) {
+          // (the object after particles — Sicher mal die Datei!, Locker bitte die Schraube!; not for a comparative of our own card — Besser
+          // ein Spatz in der Hand …, Besser die Hälfte als nichts: besser «лучше», reviewer 6.12)
+          let k = f.index + 1;
+          const joined = j => !!f.tokens[j] && /^\s+$/u.test(f.sentence.slice(f.tokens[j-1].index + f.tokens[j-1][0].length, f.tokens[j].index));
+          while (joined(k) && /^(?:mal|doch|bitte|halt|schnell|nur|eben|gleich|ja|einfach)$/u.test(norm(f.tokens[k][0]))) k++;
+          const next = norm(f.tokens[k]?.[0] ?? "");
+          const comparative = f.candidates.some(c => c.source === "main" && norm(String(c.item?.comparative || "")) === norm(f.word));
+          const objectAfter = !comparative && joined(k) && (OBJECT_DETERMINER.test(next) || /^(?:ihn|sie|es|mich|dich|uns|euch)$/u.test(next));
+          return objectAfter ? {...f.choose(finiteOnly,"bare-stem-adjective"),blocked:true} : f.choose(ownAdjective,"bare-stem-adjective");
+        }
         return finiteOnly.length && !f.nouns.length && !participleAlternative ? f.choose(finiteOnly,"validated-finite-form") : undefined;
       }
     };
@@ -19218,13 +19251,21 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       let bases=norm(word)==='am'&&next?(superlatives.get(norm(next[0]))||[]).filter(e=>!e.inflected_only):[]; // am meisten: not die meisten
       // Already available lexical data only; no neighbour lookup or recursive resolution.
       let nominal=false,windowExhausted=false;
-      for(const t of local){
+      // (am + a lower-case word in -sten: the word right after it decides — a capital noun is the group of the contraction (am nächsten
+      // Morgen, am ersten Mai, am letzten Tag); an adjective, a participle or the end of the part is the superlative (die am wenigsten
+      // bekannte Methode, das am besten ausgestattete Zimmer, Er wohnt am nächsten); advisor 6.12, «Астронавт» D18)
+      const stenWord=norm(word)==='am'&&!!next&&/^[a-zäöüß].*sten$/u.test(next[0]);
+      if(stenWord){const after=local[1];nominal=!!after&&/^[A-ZÄÖÜ]/u.test(after[0])&&(!(forms.get(norm(after[0]))||[]).length||(forms.get(norm(after[0]))||[]).some(e=>e.type==='Nomen'));}
+      else for(const t of local){
         const rows=forms.get(norm(t[0]))||[];
         if(/^[A-ZÄÖÜ]/u.test(t[0])){nominal=!rows.length||rows.some(e=>e.type==='Nomen');break;}
         if(grammaticalWords.has(norm(t[0]))||rows.some(e=>e.type==='Verb')&&!modifiers.has(norm(t[0]))||
           !rows.some(e=>['Adjektiv','Adverb'].includes(e.type))&&!modifiers.has(norm(t[0]))&&!/en$/u.test(t[0]))break;
         if(t===local[3])windowExhausted=true;
       }
+      // (a regular superlative of our own adjective / adverb card with no superlative field — wenig → am wenigsten: the positive + -sten /
+      // -esten; D18)
+      if(stenWord&&!bases.length){const n=norm(next[0]);bases=[n.slice(0,-4),n.slice(0,-5)].flatMap(p=>(lemmas.get(p)||[]).filter(e=>['Adjektiv','Adverb'].includes(e.type)&&!e.inflected_only&&!e.superlative)).slice(0,1);}
       // Expand missing own evidence only; retain all established own decisions.
       // One shared compact-index fetch, never a lexical lookup of the neighbour.
       if(norm(word)==='am'&&next&&!nominal&&!bases.length&&/^[a-zäöüß].*sten$/u.test(next[0])&&fallback.superlativeEntries) {
@@ -19239,6 +19280,24 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           }
           bases=[...unique.values()];
         } catch (_) { /* Missing optional evidence preserves the old explicit choice. */ }
+      }
+      // (am + a superlative in -sten + a noun (advisor 6.12): an + dem + adjective + noun needs a masculine / neuter singular — a feminine or
+      // plural noun of our card is the superlative (am meisten Angst, am liebsten Pizza); a time unit, a part of the day or a period
+      // (data/noun-classes.json: am nächsten Morgen / Tag) — the contraction; any other noun — a day, a month, a season (Am besten Montag /
+      // am nächsten Montag), a masculine / neuter noun or one with no card (am liebsten Kuchen, am besten Platz) — the window. An ordinal
+      // is no superlative (am ersten Tag, am sechsten …) — the contraction.)
+      let stenWindow=false;
+      if(stenWord&&nominal&&bases.length&&!(forms.get(norm(next[0]))||[]).some(e=>e.type==='numeral')){
+        const noun=norm(local[1][0]), classes=await loadNounClasses();
+        const readings=(forms.get(noun)||[]).filter(e=>e.type==='Nomen').flatMap(e=>[...(norm(e.word)===noun?[e.article||'?']:[]),
+          ...(String(e.plural||'').split(/\s*,\s*/u).map(norm).includes(noun)?['plural']:[])]);
+        // (a superlative of place and order — data/superlative-classes.json, place_order: am nächsten Bahnhof, am höchsten Punkt — before
+        // a masculine / neuter noun is an + dem too; advisor 6.12)
+        let placeOrder=false;
+        try{placeOrder=!!fallback.superlativeClasses&&(await fallback.superlativeClasses()).placeOrder.has(norm(next[0]).replace(/en$/u,''));}catch(_){placeOrder=false;}
+        if(!(classes.timeUnit.has(noun)||classes.partOfDay?.has(noun)||classes.period.has(noun))){
+          if(readings.length&&readings.every(r=>r==='die'||r==='plural'))nominal=false; else if(!placeOrder)stenWindow=true;
+        }
       }
       const component=(lemmas.get(parts[0])||[]).map(mainCandidate).find(c=>canonicalPos(c.pos)==='prep') || null;
       let translation={en:'',ru:''};
@@ -19259,8 +19318,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         !(['noun','name'].includes(c.pos)&&/\b(?:acronym|initialism) of\b/iu.test(c.translation?.en||'')&&word!==word.toUpperCase()));
       const uncertainSuper=norm(word)==='am'&&next&&!nominal&&!bases.length&&/sten$/u.test(norm(next[0]));
       const confidentSuper=bases.length===1&&!nominal&&/^[a-zäöüß]/u.test(next[0]);
-      const choice=!context||!local.length&&!extraContext||competitors.length>0||uncertainSuper||bases.length>1||bases.length>0&&!nominal&&windowExhausted;
-      const result=confidentSuper?[...supers,...competitors]:[contraction,...(!nominal?supers:[]),...competitors];
+      const choice=!context||!local.length&&!extraContext||competitors.length>0||uncertainSuper||stenWindow||bases.length>1||bases.length>0&&!nominal&&windowExhausted;
+      const result=confidentSuper?[...supers,...competitors]:[contraction,...(!nominal||stenWindow?supers:[]),...competitors];
       return {candidates:result,selected:choice?null:confidentSuper?supers[0]:contraction,evidence:choice?'contraction-choice':confidentSuper?bases[0].fallbackSuperlative?'fallback-am-superlative':'dictionary-am-superlative':extraContext||'preposition-article'};
     }
     // Drop an external «superlative of X» form record when our adjective card covers the form (lowercase attributive use).
@@ -28990,7 +29049,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // the grammatical classes «time» and «measure» of nouns — data/noun-classes.json (fallback.nounClasses);
     // without the file the classes are empty
     let nounClassSets = null;
-    const EMPTY_NOUN_CLASSES = Object.freeze({time:new Set(), timeUnit:new Set(), timePoint:new Set(), measure:new Set(), money:new Set(), timeCompoundHead:new Set(), timeSpan:new Set(), extent:new Set(), count:new Set(), calendar:new Set(), period:new Set()});
+    const EMPTY_NOUN_CLASSES = Object.freeze({time:new Set(), timeUnit:new Set(), partOfDay:new Set(), timePoint:new Set(), measure:new Set(), money:new Set(), timeCompoundHead:new Set(), timeSpan:new Set(), extent:new Set(), count:new Set(), calendar:new Set(), period:new Set()});
     // Read data/noun-classes.json (time, measure …) once; a failed load is not kept.
     async function loadNounClasses() {
       if (nounClassSets) return nounClassSets;
@@ -30367,6 +30426,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return [w, w + "s", w + "es", w + "e", w + "n", w + "en", pl].filter(Boolean); };
       const fitting = nouns.filter(c => nounForms(c).includes(f));
       if (!fitting.length) return result;
+      // (an own adverb / particle of the same spelling opening the utterance with no determiner — Mal sehen, ob …: the particle mal, not das
+      // Mal; advisor 6.12, «Астронавт» A14)
+      const particle = candidates.find(c => c.source === "main" && ["Adverb","Partikel"].includes(canonicalPos(c.pos)) && norm(c.lemma) === f);
+      if (particle) return {...result, candidates:[particle, ...candidates.filter(c => c !== particle && !isVerb(c))], selected:particle, preferred:particle, status:"resolved"};
       const noun = fitting.find(c => c.source === "main") || fitting[0];
       const rest = candidates.filter(c => !isVerb(c) && c !== noun);
       return {...result, candidates:[noun, ...rest], selected:noun, preferred:noun, status:"resolved"};

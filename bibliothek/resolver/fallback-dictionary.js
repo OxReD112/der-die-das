@@ -174,6 +174,15 @@
   // duration; extent: measure.length + measure.distance; count: measure.count; calendar: unit, part_of_day, day, month, holiday, season —
   // a time on the clock or the calendar). Missing or invalid
   // file: empty classes (no time / measure sign).
+  // The classes of superlatives (data/superlative-classes.json; second resolver chat 6.12): place_order — the stems of the superlatives
+  // of place and order (nächst, höchst, äußerst …) as a Set; a failed load is not kept.
+  const superlativeClassesUrl=new URL('data/superlative-classes.json?v=20261206-r2-place-order-1',document.currentScript.src);
+  let superlativeClassesPromise=null;
+  function superlativeClasses() {
+    if(!superlativeClassesPromise)superlativeClassesPromise=dataFetch(superlativeClassesUrl).then(r=>{if(!r.ok)throw Error('Superlative classes unavailable');return r.json();})
+      .then(d=>Object.freeze({placeOrder:new Set((d.place_order||[]).map(s=>String(s).toLowerCase()))})).catch(e=>{superlativeClassesPromise=null;throw e;});
+    return superlativeClassesPromise;
+  }
   const nounClassesUrl=new URL('data/noun-classes.json?v=20261202-links-time-era',document.currentScript.src);
   let nounClassesPromise=null;
   // The noun classes (time, measure), loaded once; empty sets when the file is missing.
@@ -187,7 +196,7 @@
       // Leben / Rennen (Nachtleben, Autorennen))
       const notHeads=new Set(['Uhr','Mal','Zeit','Weile','Leben','Rennen']);
       const heads=new Set(Object.entries(d.time).filter(([k])=>k!=='point').flatMap(([,g])=>(g||[]).filter(e=>!notHeads.has(e.word)).flatMap(e=>e.forms||[])));
-      return Object.freeze({time:set(Object.values(d.time)),timeUnit:set([d.time.unit]),timePoint:set([d.time.point]),period:set([d.time.period]),measure:set(Object.values(d.measure)),money:set([d.measure.money]),
+      return Object.freeze({time:set(Object.values(d.time)),timeUnit:set([d.time.unit]),partOfDay:set([d.time.part_of_day]),timePoint:set([d.time.point]),period:set([d.time.period]),measure:set(Object.values(d.measure)),money:set([d.measure.money]),
         timeCompoundHead:heads,timeSpan:set([d.time.unit,d.time.part_of_day,d.time.season,d.time.period]),extent:set([d.measure.length,d.measure.distance]),
         count:set([d.measure.count]),calendar:set([d.time.unit,d.time.part_of_day,d.time.day,d.time.month,d.time.holiday,d.time.season])});
     }).catch(e=>{nounClassesPromise=null;throw e;});
@@ -1045,5 +1054,5 @@
     for (const hypothesis of weakHypotheses(word)) if (await mayBeVerb(hypothesis.lemma)) return true;
     return false;
   }
-  window.DeutschFallbackDictionary = {nounClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,diminutiveBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
+  window.DeutschFallbackDictionary = {nounClasses,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,diminutiveBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
 })();
