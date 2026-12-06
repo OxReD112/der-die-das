@@ -160,7 +160,7 @@
   "example-senses": {
    "source": "deutsch-home/wortschatz/example-senses.json",
    "key": "id",
-   "items": 5435,
+   "items": 5437,
    "done": 5435
   }
  },
@@ -234,7 +234,7 @@
    "done": 129
   },
   "wortschatz/example-senses.json": {
-   "items": 5435,
+   "items": 5437,
    "done": 5435
   },
   "worterbuch/german-adjective-adverbs.json": {
@@ -263,8 +263,8 @@
    "done": 58
   },
   "worterbuch/german-expressions.json": {
-   "items": 484,
-   "texts": 1613,
+   "items": 488,
+   "texts": 1629,
    "done": 484
   },
   "worterbuch/german-function-words.json": {
@@ -298,8 +298,8 @@
    "done": 62
   },
   "worterbuch/german-verbs.json": {
-   "items": 2800,
-   "texts": 10659,
+   "items": 2804,
+   "texts": 10675,
    "done": 2800
   },
   "ui.json": {
