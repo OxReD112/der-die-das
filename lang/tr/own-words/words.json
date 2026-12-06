@@ -8791,6 +8791,151 @@
    "word": "zweieinhalb",
    "pos": "num",
    "text": "iki buçuk"
+  },
+  {
+   "word": "a",
+   "pos": "character",
+   "text": "a harfi (Alman alfabesi)"
+  },
+  {
+   "word": "b",
+   "pos": "character",
+   "text": "b harfi (Alman alfabesi)"
+  },
+  {
+   "word": "c",
+   "pos": "character",
+   "text": "c harfi (Alman alfabesi)"
+  },
+  {
+   "word": "d",
+   "pos": "character",
+   "text": "d harfi (Alman alfabesi)"
+  },
+  {
+   "word": "e",
+   "pos": "character",
+   "text": "e harfi (Alman alfabesi)"
+  },
+  {
+   "word": "f",
+   "pos": "character",
+   "text": "f harfi (Alman alfabesi)"
+  },
+  {
+   "word": "g",
+   "pos": "character",
+   "text": "g harfi (Alman alfabesi)"
+  },
+  {
+   "word": "h",
+   "pos": "character",
+   "text": "h harfi (Alman alfabesi)"
+  },
+  {
+   "word": "i",
+   "pos": "character",
+   "text": "i harfi (Alman alfabesi)"
+  },
+  {
+   "word": "j",
+   "pos": "character",
+   "text": "j harfi (Alman alfabesi)"
+  },
+  {
+   "word": "k",
+   "pos": "character",
+   "text": "k harfi (Alman alfabesi)"
+  },
+  {
+   "word": "l",
+   "pos": "character",
+   "text": "l harfi (Alman alfabesi)"
+  },
+  {
+   "word": "m",
+   "pos": "character",
+   "text": "m harfi (Alman alfabesi)"
+  },
+  {
+   "word": "n",
+   "pos": "character",
+   "text": "n harfi (Alman alfabesi)"
+  },
+  {
+   "word": "o",
+   "pos": "character",
+   "text": "o harfi (Alman alfabesi)"
+  },
+  {
+   "word": "p",
+   "pos": "character",
+   "text": "p harfi (Alman alfabesi)"
+  },
+  {
+   "word": "q",
+   "pos": "character",
+   "text": "q harfi (Alman alfabesi)"
+  },
+  {
+   "word": "r",
+   "pos": "character",
+   "text": "r harfi (Alman alfabesi)"
+  },
+  {
+   "word": "s",
+   "pos": "character",
+   "text": "s harfi (Alman alfabesi)"
+  },
+  {
+   "word": "t",
+   "pos": "character",
+   "text": "t harfi (Alman alfabesi)"
+  },
+  {
+   "word": "u",
+   "pos": "character",
+   "text": "u harfi (Alman alfabesi)"
+  },
+  {
+   "word": "v",
+   "pos": "character",
+   "text": "v harfi (Alman alfabesi)"
+  },
+  {
+   "word": "w",
+   "pos": "character",
+   "text": "w harfi (Alman alfabesi)"
+  },
+  {
+   "word": "x",
+   "pos": "character",
+   "text": "x harfi (Alman alfabesi)"
+  },
+  {
+   "word": "y",
+   "pos": "character",
+   "text": "y harfi (Alman alfabesi)"
+  },
+  {
+   "word": "z",
+   "pos": "character",
+   "text": "z harfi (Alman alfabesi)"
+  },
+  {
+   "word": "ß",
+   "pos": "character",
+   "text": "ß harfi (Alman alfabesi)"
+  },
+  {
+   "word": "ä",
+   "pos": "character",
+   "text": "ä harfi (Alman alfabesi)"
+  },
+  {
+   "word": "ü",
+   "pos": "character",
+   "text": "ü harfi (Alman alfabesi)"
   }
  ]
 }

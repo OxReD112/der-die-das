@@ -4721,6 +4721,151 @@
    "word": "gleiches",
    "pos": "noun",
    "text": "to samo, coś takiego samego (Gleiches mit Gleichem vergelten — odpłacić tym samym)"
+  },
+  {
+   "word": "a",
+   "pos": "character",
+   "text": "litera a (alfabetu niemieckiego)"
+  },
+  {
+   "word": "b",
+   "pos": "character",
+   "text": "litera b (alfabetu niemieckiego)"
+  },
+  {
+   "word": "c",
+   "pos": "character",
+   "text": "litera c (alfabetu niemieckiego)"
+  },
+  {
+   "word": "d",
+   "pos": "character",
+   "text": "litera d (alfabetu niemieckiego)"
+  },
+  {
+   "word": "e",
+   "pos": "character",
+   "text": "litera e (alfabetu niemieckiego)"
+  },
+  {
+   "word": "f",
+   "pos": "character",
+   "text": "litera f (alfabetu niemieckiego)"
+  },
+  {
+   "word": "g",
+   "pos": "character",
+   "text": "litera g (alfabetu niemieckiego)"
+  },
+  {
+   "word": "h",
+   "pos": "character",
+   "text": "litera h (alfabetu niemieckiego)"
+  },
+  {
+   "word": "i",
+   "pos": "character",
+   "text": "litera i (alfabetu niemieckiego)"
+  },
+  {
+   "word": "j",
+   "pos": "character",
+   "text": "litera j (alfabetu niemieckiego)"
+  },
+  {
+   "word": "k",
+   "pos": "character",
+   "text": "litera k (alfabetu niemieckiego)"
+  },
+  {
+   "word": "l",
+   "pos": "character",
+   "text": "litera l (alfabetu niemieckiego)"
+  },
+  {
+   "word": "m",
+   "pos": "character",
+   "text": "litera m (alfabetu niemieckiego)"
+  },
+  {
+   "word": "n",
+   "pos": "character",
+   "text": "litera n (alfabetu niemieckiego)"
+  },
+  {
+   "word": "o",
+   "pos": "character",
+   "text": "litera o (alfabetu niemieckiego)"
+  },
+  {
+   "word": "p",
+   "pos": "character",
+   "text": "litera p (alfabetu niemieckiego)"
+  },
+  {
+   "word": "q",
+   "pos": "character",
+   "text": "litera q (alfabetu niemieckiego)"
+  },
+  {
+   "word": "r",
+   "pos": "character",
+   "text": "litera r (alfabetu niemieckiego)"
+  },
+  {
+   "word": "s",
+   "pos": "character",
+   "text": "litera s (alfabetu niemieckiego)"
+  },
+  {
+   "word": "t",
+   "pos": "character",
+   "text": "litera t (alfabetu niemieckiego)"
+  },
+  {
+   "word": "u",
+   "pos": "character",
+   "text": "litera u (alfabetu niemieckiego)"
+  },
+  {
+   "word": "v",
+   "pos": "character",
+   "text": "litera v (alfabetu niemieckiego)"
+  },
+  {
+   "word": "w",
+   "pos": "character",
+   "text": "litera w (alfabetu niemieckiego)"
+  },
+  {
+   "word": "x",
+   "pos": "character",
+   "text": "litera x (alfabetu niemieckiego)"
+  },
+  {
+   "word": "y",
+   "pos": "character",
+   "text": "litera y (alfabetu niemieckiego)"
+  },
+  {
+   "word": "z",
+   "pos": "character",
+   "text": "litera z (alfabetu niemieckiego)"
+  },
+  {
+   "word": "ä",
+   "pos": "character",
+   "text": "litera ä, a z umlautem (alfabetu niemieckiego)"
+  },
+  {
+   "word": "ü",
+   "pos": "character",
+   "text": "litera ü, u z umlautem (alfabetu niemieckiego)"
+  },
+  {
+   "word": "ß",
+   "pos": "character",
+   "text": "litera ß, ostre s, eszett (alfabetu niemieckiego)"
   }
  ]
 }
