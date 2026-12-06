@@ -1425,7 +1425,7 @@ function apostropheText(text) {
           out.push({...r, text: a, link, stem: true,
             rank: r.source !== 'main' ? 3.5 : link ? ((await readings(a, ['Nomen'], true)).some(n => n.source === 'main') ? 2.2 : 0.2) : nen ? 0.2 : 0.35});
         if (!link && a.length >= min) {
-          for (const r of (await readings(a, ['Nomen'])).filter(r => r.form && r.number === 'plural')) out.push({...r, text: a, link: '', plural: true, rank: 2.5});
+          for (const r of (await readings(a, ['Nomen'])).filter(r => r.form && r.number === 'plural' && !r.declPlural)) out.push({...r, text: a, link: '', plural: true, rank: 2.5});
           // an own noun without its -e comes before the stem of an own verb (0.35) — after a word written as it is (0.3: Funk- = Funk «радио»,
           // not Funke): Straf- = Strafe, End- = Ende (an own noun also from three letters)
           for (const r of await droppedEReadings(a)) out.push({...r, text: a, link: '', drop: 'e', rank: r.source === 'main' ? 0.32 : 3});
@@ -5375,12 +5375,19 @@ function apostropheText(text) {
               continue;
             }
             if (g.unresolved || !g.meanings?.length) continue;
-            rows.push({pos:P[g.pos],lemma:g.word,source:"fallback",form:norm(g.word) !== s,en:(g.pos === "noun" ? agentNounEn(g.meanings) : g.meanings).join("; "),
-              gerund:g.meanings.every(m => /^gerund of /u.test(m))});
+            // (advisor 6.12, C1 Р1) a feminine noun's plural from its record's declension — the fact a word alone is read by
+            // (externalNounFacts): Verhaltens + Auffälligkeiten (die Auffälligkeit); only as the last part (declPlural — the first part
+            // does not take it: Odenwaldbahn is no Ode + Wald + Bahn)
+            const plural = g.pos === "noun" && norm(g.word) !== s && g.noun?.article === "die" && (g.noun?.plural || []).includes(s) &&
+              !(g.noun?.singular || []).includes(s);
+            rows.push({pos:P[g.pos],lemma:g.word,source:"fallback",form:norm(g.word) !== s,...(plural ? {number:"plural",declPlural:true} : {}),
+              en:(g.pos === "noun" ? agentNounEn(g.meanings) : g.meanings).join("; "),gerund:g.meanings.every(m => /^gerund of /u.test(m))});
           }
         }
         // fasern: the record linked to faser and the form note «plural of Faser» are one reading — plural.
         for (const r of rows) if (r.form && !r.number && rows.some(o => o.number === "plural" && o.pos === r.pos && norm(o.lemma) === norm(r.lemma))) r.number = "plural";
+        // (a plural the record lists as a form — Loggien «plural of Loggia» — is an ordinary plural, a first part too)
+        for (const r of rows) if (r.declPlural && rows.some(o => o !== r && o.number === "plural" && !o.declPlural && o.pos === r.pos && norm(o.lemma) === norm(r.lemma))) delete r.declPlural;
         if (failed) return rows;
         if (wordFormationReadings.size >= 4096) wordFormationReadings.delete(wordFormationReadings.keys().next().value);
         wordFormationReadings.set(s,rows);
@@ -29825,6 +29832,32 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (await subordinate(p)) line = true;
         else if (!(await verbFinal(p))) break;
         if (p.hard) break;
+      }
+      // (advisor 6.12, C1 Р4) The first part of the chain before so decides: walk back over the clauses (a subordinate one, a
+      // relative one, a zu-phrase) to a main clause, the start or a part with und / aber. A clause of what is known / said — a
+      // w-word but wie, dass / daß, ob —, a relative clause or a zu-phrase right after a main clause is that clause's own part: so
+      // does not resume it — no line (Er weiß, was er will, so sagt er; …, was sie gerade brauchen, um … zu bleiben, so
+      // argumentieren sie; Er versuchte, es zu verstehen, so …). A clause of time / cause / condition or wie keeps the line, also
+      // after a main clause (ließ ihm sagen, weil er …, so wollte er; Du hast mir … gedient, wie der Dienst war, so …).
+      if (line) {
+        // Is the part a zu-phrase (zu + the infinitive at its end; um / ohne / statt … zu)?
+        const zuPhrase = async p => p.to - p.from >= 2 && await verbFinal(p) && (norm(tokens[p.to-2][0]) === "zu" ||
+          /^(?:um|ohne|statt|anstatt)$/u.test(norm(tokens[p.from][0])) && tokens.slice(p.from, p.to).some(t => norm(t[0]) === "zu"));
+        // Is the part a clause of what is known / said, a relative clause or a zu-phrase? (not with und / aber inside: die Nüsse waren
+        // seine Speise und wenn Schnee kam — a main clause and a clause of condition)
+        const ownPart = async p => { const w = norm(tokens[p.from][0]);
+          return await zuPhrase(p) || await verbFinal(p) && (SO_WH.test(w) || /^(?:dass|daß|ob)$/u.test(w) || RELATIVE_WORDS.has(w)) &&
+            !tokens.slice(p.from + 1, p.to).some(t => SO_COORD.test(norm(t[0]))); };
+        let first = -1;
+        for (let k = 0; k < parts.length; k++) {
+          const p = parts[k];
+          if (!(await subordinate(p)) && !(await ownPart(p))) break;
+          first = k;
+          if (opener(p) !== p.from || p.hard) break;
+        }
+        const f = parts[first], before = parts[first+1];
+        if (f && before && !f.hard && opener(f) === f.from && await ownPart(f) && opener(before) === before.from &&
+          await hasFinite(before) && !(await subordinate(before)) && !(await verbFirst(before)) && !(await ownPart(before))) line = false;
       }
       return line ? {...result, soResumptive:true} : result;
     }

@@ -156,7 +156,7 @@
   // Spellings that may be a part of a compound or the base of a derived word (Bloom
   // filter, dev/bibliothek/scripts/build-word-formation-parts.cjs; same hashing as the verb membership). Missing or
   // invalid filter: no word formation at all (never a download per letter position).
-  const wordPartsUrl=new URL('data/word-formation-parts.json?v=20261110-step-1',document.currentScript.src);
+  const wordPartsUrl=new URL('data/word-formation-parts.json?v=20261206-r2-c1-plural-1',document.currentScript.src);
   let wordPartsPromise=null;
   // The word-formation filter, loaded once: may a spelling be a part of a compound (mayBePart)?
   function wordParts() {
