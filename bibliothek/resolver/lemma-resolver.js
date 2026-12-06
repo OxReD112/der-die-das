@@ -24306,6 +24306,44 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // «how are things» and «how to get there»). Nothing of these → "yes" (Wie geht es hier?, Wie geht es Anna?).
       // The record may name words of the rest that are read as such a group (`tail_window`: 112 hier, da, dort — «how are things there» /
       // «how to get there»; advisor 5.12, Alena).
+      // `dative_subject_choice` (advisor 6.12, C1 В1; 488 Spaß machen «нравиться», Alena's exception): the part of the pattern — its clause
+      // between und / oder — decides: an imperative (the verb first, no subject, «!» after the part: Mach keinen Spaß!) → "no"; the subject
+      // du / ihr with mir / uns (Duden «du machst mir [vielleicht] Spaß!») → "window"; a dative outside a prepositional group
+      // (DATIVE_ONLY_PRONOUN_WORD, uns / euch, ihr not right after the verb of the pattern, a group whose determiner shows only the dative —
+      // determinerCasesAt, the shared enDeterminerCase) or the subject es / das as a pronoun (das not before a noun: das Spiel is an
+      // article; das before a verb form is the pronoun) → "yes"; otherwise "window" (by the form also «шутить»: Er macht nur Spaß).
+      const dativeSubjectChoice = flat => {
+        const first = Math.min(...flat), last = Math.max(...flat), c = clause[first];
+        let from = first, to = last;
+        while (from > 0 && clause[from-1] === c && !/^(?:und|oder)$/u.test(keys[from-1])) from--;
+        while (to + 1 < tokens.length && clause[to+1] === c && !/^(?:und|oder)$/u.test(keys[to+1])) to++;
+        const verb = flat.find(k => verbRowsAt(tokens, k).length);
+        const words = [...Array(to - from + 1).keys()].map(n => from + n).filter(k => !flat.includes(k));
+        const subjectWord = k => /^(?:ich|du|er|sie|es|wir|ihr|man|das|dies|der|die)$/u.test(keys[k]) || /^\p{Lu}/u.test(tokens[k][0]) && k > from;
+        if (verb === from && !words.some(subjectWord) && /!/u.test(sentence.slice(tokens[to].index + tokens[to][0].length).split(/[.?]/u)[0])) return "no";
+        if (words.some(k => /^(?:du|ihr)$/u.test(keys[k]) && (k === from || k === verb + 1)) && words.some(k => /^(?:mir|uns)$/u.test(keys[k]))) return "window";
+        // (ihr is the subject when a finite verb of the part has the person ihr and no other subject stands in it — Habt ihr Spaß gemacht?,
+        // …, dass ihr Spaß macht; reviewer 6.12; another subject: es / das, ich … wir, a capital word)
+        const ihrSubject = [...words, ...flat].some(k => verbRowsAt(tokens, k).some(r => r.kind === "finite" && r.person === "ihr")) &&
+          !words.some(k => /^(?:ich|du|er|sie|es|wir|das|dies|man)$/u.test(keys[k]) || /^\p{Lu}/u.test(tokens[k][0]) && k > from);
+        let dative = false, pronounSubject = false;
+        for (let n = 0; n < words.length; n++) {
+          const k = words[n];
+          // (a prepositional group — up to its noun, over adjacent words; zu before an infinitive is no preposition: Kuchen zu backen machte ihnen Spaß)
+          if (prepositions.has(basePreposition(tokens[k][0])) && /^\p{Ll}/u.test(tokens[k][0]) &&
+              !(keys[k] === "zu" && zuInfinitiveTokenAt(tokens, k+1) && verbRowsAt(tokens, k+1).some(r => r.kind === "infinitive"))) {
+            while (n + 1 < words.length && words[n+1] === words[n] + 1 && !(/^\p{Lu}/u.test(tokens[words[n]][0]) && !/^\p{Lu}/u.test(tokens[words[n+1]][0]))) n++;
+            continue;
+          }
+          if (DATIVE_ONLY_PRONOUN_WORD.test(keys[k]) || /^(?:uns|euch)$/u.test(keys[k]) || keys[k] === "ihr" && k !== from && k !== verb + 1 && !ihrSubject) dative = true;
+          else if (/^\p{Lu}/u.test(tokens[k][0]) && k > from && ((cs => cs.size > 0 && cs.has("dative") && cs.size === 1)(determinerCasesAt(k)) ||
+              (j => j >= from && PHRASE_EN_DET.test(keys[j]) && enDeterminerCase(tokens, k) === "Dativ")(
+                (j => { while (j >= from && /^\p{Ll}/u.test(tokens[j][0]) && !determinerFeatures(tokens[j][0]) && !PHRASE_EN_DET.test(keys[j])) j--; return j; })(k - 1)))) dative = true;
+          else if (keys[k] === "es" || /^(?:das|dies)$/u.test(keys[k]) && !(k + 1 <= to && (/^\p{Lu}/u.test(tokens[k+1][0]) && !flat.includes(k+1) ||
+              /^\p{Ll}/u.test(tokens[k+1][0]) && !verbRowsAt(tokens, k+1).length && k + 2 <= to && /^\p{Lu}/u.test(tokens[k+2][0])))) pronounSubject = true;
+        }
+        return dative || pronounSubject ? "yes" : "window";
+      };
       // `other_accusative` (advisor 6.12, п. 3; 074–076 eine Entscheidung / Wahl treffen, Maßnahmen treffen): another accusative in the part
       // of the pattern — its clause between und / oder, outside a prepositional group, not the object of a zu-infinitive closing the clause
       // (… getroffen ihn zu entlassen) — makes the noun of the pattern the subject (Mich hat die Entscheidung getroffen «задело»): a pronoun of
@@ -24865,6 +24903,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // no subject at all — not the expression (Wichtig ist dabei, … zu …).
             let subjectWindow = particleVerb === "window";
             // `other_accusative` (advisor 6.12, п. 3, 074–076): another accusative in the part — otherAccusative below
+            // `dative_subject_choice` (advisor 6.12, 488 Spaß machen): the part decides — dativeSubjectChoice below
+            if (m.dative_subject_choice) { const choice = dativeSubjectChoice(flat); if (choice === "no") return; if (choice === "window") subjectWindow = true; }
             if (m.other_accusative) { const other = otherAccusative(flat); if (other === "no") return; if (other === "window") subjectWindow = true; }
             // `tail_choice` (advisor 5.12, 112 wie geht es): the rest of the part after the pattern decides — tailChoice below
             if (m.tail_choice) { const tail = tailChoice(flat, m, flat.some(k => particleEndAt(k, flat) >= 0)); if (tail === "no") return; if (tail === "window") subjectWindow = true; }

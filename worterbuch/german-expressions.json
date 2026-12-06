@@ -69859,5 +69859,186 @@
         "Er setzte die Tasse auf die falsche Karte."
       ]
     }
+  },
+  {
+    "id": "expression-488",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "Spaß machen",
+    "translation_ru": "нравиться, доставлять удовольствие (кому-либо)",
+    "translation_en": "to be fun, to enjoy",
+    "example_de": "Das macht mir Spaß.",
+    "example_ru": "Мне это нравится.",
+    "example_en": "I enjoy this.",
+    "notes_ru": [
+      "Кому нравится — Dativ, подлежащее — дело или занятие: Das Kochen macht ihm Spaß. — Ему нравится готовить. Es hat uns allen Spaß gemacht. — Нам всем понравилось. Macht es dir Spaß? — Тебе нравится?",
+      "(разг.) Также «шутить», обычно с nur, doch: Keine Sorge, ich mache nur Spaß. — Не волнуйся, я просто шучу. По форме не всегда видно, какое значение: Die Kinder machen viel Spaß. — С детьми весело.",
+      "Не путать: Mach keinen Spaß! — (разг.) Не может быть!; Du machst mir vielleicht Spaß! — (ирон.) Ну ты даёшь!; sich einen Spaß daraus machen, … zu … — находить (озорное) удовольствие в том, чтобы …; zum Spaß — в шутку, ради удовольствия; Spaß beiseite — шутки в сторону.",
+      "Написание Spass — австрийский вариант и швейцарское (без ß) написание."
+    ],
+    "notes_en": [
+      "Who enjoys it is in the Dativ; the subject is the thing or activity: Das Kochen macht ihm Spaß. — He enjoys cooking. Es hat uns allen Spaß gemacht. — We all enjoyed it. Macht es dir Spaß? — Do you enjoy it?",
+      "(colloquial) Also «to joke», usually with nur, doch: Keine Sorge, ich mache nur Spaß. — Don't worry, I'm only joking. The form does not always show which sense: Die Kinder machen viel Spaß. — The children are great fun.",
+      "Do not confuse: Mach keinen Spaß! — (colloquial) You're kidding!; Du machst mir vielleicht Spaß! — (ironic) You've got a nerve!; sich einen Spaß daraus machen, … zu … — to take (mischievous) delight in doing …; zum Spaß — for fun, as a joke; Spaß beiseite — joking aside.",
+      "The spelling Spass is the Austrian variant and the Swiss spelling (no ß)."
+    ],
+    "search_forms": [
+      "Spass machen"
+    ],
+    "related_ids": [
+      "noun-398",
+      "verb-006"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Spasz",
+    "source": "Duden, Spaß 2 «Freude, Vergnügen, das man an einem bestimmten Tun hat», Beispiele: «etwas macht großen, richtigen, viel, keinen Spaß», «die Arbeit, das Autofahren macht ihm Spaß»; Wendung «[na,] du machst mir [vielleicht] Spaß! (ironisch …)»; Spaß 1: «er hat doch nur Spaß gemacht (umgangssprachlich; hat es nicht [so] ernst gemeint)»; «Spaß, österreichisch auch Spass». Kein Wendungseintrag — Ausnahme (Alena 6.12)",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{machen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
+            ]
+          },
+          {
+            "form": [
+              "Spaß",
+              "Spass"
+            ],
+            "not_after": [
+              "einen",
+              "keinem",
+              "zum",
+              "vom",
+              "im",
+              "am",
+              "beim"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "dative_subject_choice": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Spaß",
+              "Spass"
+            ],
+            "not_after": [
+              "einen",
+              "keinem",
+              "zum",
+              "vom",
+              "im",
+              "am",
+              "beim"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ]
+          },
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "clause_rest": [
+          "bin",
+          "bist",
+          "ist",
+          "sind",
+          "seid",
+          "war",
+          "warst",
+          "waren",
+          "wart",
+          "wäre",
+          "wären",
+          "sei",
+          "habe",
+          "hast",
+          "hat",
+          "haben",
+          "habt",
+          "hatte",
+          "hattest",
+          "hatten",
+          "hattet",
+          "hätte",
+          "hätten",
+          "kann",
+          "kannst",
+          "können",
+          "könnt",
+          "konnte",
+          "konnten",
+          "könnte",
+          "könnten",
+          "muss",
+          "musst",
+          "müssen",
+          "musste",
+          "mussten",
+          "müsste",
+          "soll",
+          "sollst",
+          "sollen",
+          "sollte",
+          "sollten",
+          "will",
+          "willst",
+          "wollen",
+          "wollte",
+          "wollten",
+          "darf",
+          "durfte",
+          "dürfte",
+          "mag",
+          "möchte",
+          "wird",
+          "wirst",
+          "werden",
+          "werdet",
+          "würde",
+          "würden",
+          "werde",
+          "wurde",
+          "wurden",
+          "haben",
+          "sein",
+          "werden",
+          "lassen"
+        ],
+        "dative_subject_choice": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Das macht mir Spaß.",
+        "Es hat uns allen Spaß gemacht.",
+        "Macht es dir Spaß?"
+      ],
+      "negative": [
+        "Er tat es zum Spaß.",
+        "Er machte sich einen Spaß daraus, sie zu ärgern.",
+        "Er hatte Spaß am Spiel."
+      ]
+    }
   }
 ]
