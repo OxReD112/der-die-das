@@ -901,7 +901,8 @@
   const FORMATION_TEXT = {
     erei:{Verb:['-erei: занятие (часто надоевшее)','-erei: activity (often tiresome)'],Nomen:['-erei: место для …','-erei: place for …']},
     ig:['-ig: с … / похожий на …','-ig: with … / like …'], lich:['-lich: с … / похожий на …','-lich: with … / like …'],
-    bar:['-bar: можно …','-bar: can be …'], un:['un-: не-','un-: not …']};
+    bar:['-bar: можно …','-bar: can be …'], un:['un-: не-','un-: not …'],
+    reduplication:['звуковой повтор (часть парного слова)','reduplication (part of a paired word)']};
   // a bound first part is named with its hyphen: «rück- — назад, обратно; задний»
   const formationName = p => p.pos === 'Nomen' ? p.lemma.charAt(0).toUpperCase() + p.lemma.slice(1) : p.pos === 'Präfix' ? `${p.lemma}-` : p.lemma;
   // A part shows its first two meanings; the rest is counted for «ещё N значений» (the part's own card).
@@ -973,6 +974,9 @@
   function formationLines(f, language) {
     if (f.kind === 'particle-verb') return particleVerbLines(f, language);
     if (f.kind === 'name') return [{text:nameLiteral(f, language), more:0, entryId:null}];
+    // (2в) a part of a paired word repeating its neighbour (Bi-Ba): the one fixed line
+    if (f.kind === 'reduplication') { const t = FORMATION_TEXT.reduplication;
+      return [isPack(language) ? {text:L(language, ...t), more:0, entryId:null, language:packPhrase(language, t[1], t[0]) ? language : 'en'} : {text:L(language, ...t), more:0, entryId:null}]; }
     // The line of one part: its name and meaning, signed «Возможно, от» for a derived base.
     const gloss = (p, prefix = '') => { const m = formationMeaning(p, language);
       // «ещё N значений» for every part, own or external: the external meanings are in the split whole.
@@ -1051,6 +1055,12 @@
   function formationCard(candidate, language, lookup = () => null) {
     // The card of a word explained by its parts (compound, derived word, name, particle verb).
     const f = candidate.formation, cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    // (2в) a part of a paired word (Bi-Ba-Butzemann → Bi, Ba): the part as written, no grammar, the fixed line; the repeating parts lit
+    if (f.kind === 'reduplication') {
+      const [line] = formationLines(f, language);
+      return {heading:f.lemma, grammar:'', text:line.text, lines:[{text:line.text, more:0, helpEntry:null}], textLanguage:line.language || language, missing:false, derived:true,
+        note:'', more:0, spans:candidate.compound?.spans || null, helpEntry:null};
+    }
     if (f.kind === 'name') {
       const text = nameLiteral(f, language);
       return {heading:f.lemma, grammar:'Name', text, lines:[{text, more:0, helpEntry:null}], textLanguage:isPack(language) ? 'en' : language, missing:false, derived:true,

@@ -7182,5 +7182,19 @@
   "translation_ru": "(разг.) идти вдоль (дороги, улицы, берега), идти туда, в ту сторону; (разг.) знать, что к чему (wissen, wo es langgeht)",
   "translation_en": "(colloquial) to go along, to walk along (a road, a street, a bank), to go that way; (colloquial) to know the score (wissen, wo es langgeht)",
   "id": "light-0480"
+ },
+ {
+  "word": "ruckzuck",
+  "pos": "adv",
+  "translation_ru": "(разг.) мигом, в два счёта",
+  "translation_en": "(colloquial) in no time, in two shakes",
+  "id": "light-0481"
+ },
+ {
+  "word": "holterdiepolter",
+  "pos": "adv",
+  "translation_ru": "(разг.) сломя голову, впопыхах",
+  "translation_en": "(colloquial) helter-skelter, headlong",
+  "id": "light-0482"
  }
 ]

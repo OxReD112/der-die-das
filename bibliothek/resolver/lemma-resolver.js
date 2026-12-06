@@ -23411,8 +23411,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // The form decides over an abbreviation: a reading of the external dictionary written in capitals
         // only (SE, EM — an initialism) is not this word written otherwise (se, Se, em: the same letters, at most the first a capital) — the
         // record of that written form stands before it; a form of the initialism itself (UFOs beside UFO) is not another form
-        const otherForm = c => c.source === "fallback" && typeof c.written === "string" && /^\p{Lu}{2,}$/u.test(c.written) &&
-          c.written !== String(word) && norm(c.written) === norm(word) && !/\p{Lu}{2}/u.test(String(word));
+        const otherForm = c => initialismOfOtherSpelling(c, word);
         const guessed = resolution.candidates.length && resolution.candidates.every(c => c.formation || c.compound || c.composition && c.source !== "fallback" || otherForm(c));
         const records = !resolution.candidates.length || guessed ? lightByForm.get(norm(word)) || [] : [];
         if (records.length) {
@@ -30285,6 +30284,65 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       return result;
     }
+    // A reading of the external dictionary written in capitals only (SE, EM, BA — an initialism) is not this word written otherwise (se, Se,
+    // em, Ba: the same letters, at most the first a capital); a form of the initialism itself (UFOs beside UFO) is not another form.
+    function initialismOfOtherSpelling(c, word) {
+      return c.source === "fallback" && typeof c.written === "string" && /^\p{Lu}{2,}$/u.test(c.written) &&
+        c.written !== String(word) && norm(c.written) === norm(word) && !/\p{Lu}{2}/u.test(String(word));
+    }
+    // (2в, 6.12.2026) Two neighbouring parts of a hyphenated word repeat each other by form (any case, both of two letters at least, each with
+    // a vowel): the same letters (tunga-tunga, Ha-Ha), the same consonants with another vowel (Bi-Ba, Tick-Tack, Big-Bag) or the same
+    // letters (two at least) after another beginning before the first vowel (Hokus-Pokus, Walkie-Talkie). E-Mail, Ex-Mann, Nord-Süd, Wi-Fi,
+    // Hi-Fi (a short form: one letter shared): no repetition.
+    const REDUP_VOWEL = /[aeiouyäöü]/gu;
+    function reduplicated(a, b) {
+      const x = norm(a), y = norm(b);
+      if (x.length < 2 || y.length < 2 || !x.match(REDUP_VOWEL) || !y.match(REDUP_VOWEL)) return false;
+      if (x === y) return true;
+      if (x.replace(REDUP_VOWEL,"") === y.replace(REDUP_VOWEL,"")) return true;
+      const onset = w => w.slice(0,w.search(/[aeiouyäöü]/u)), rest = x.slice(onset(x).length);
+      return rest.length >= 2 && rest === y.slice(onset(y).length);
+    }
+    // The repeating parts around the tap (Bi-Ba in Bi-Ba-Butzemann) — the whole of them joined is looked up first (Wirr-Warr → der Wirrwarr,
+    // Hokus-Pokus → der Hokuspokus: the first part as written, the next ones lowercased; a word in capitals stays so); without its card, when
+    // one part of them has no card of its own (ours, a light record, the external dictionary — an initialism of another spelling, BA for Ba,
+    // is none), each part is «звуковой повтор (часть парного слова)» (Bi, Ba; tunga-tunga; Big-Bag) — not in a run in capitals. Both parts with cards (Haus-Maus,
+    // Ha-Ha, Nord-Nord-West, Chi-Chi) — each keeps its own reading. Called by resolveHyphenated when the whole word has no card.
+    async function resolveReduplication(word, context, chainStart, chainEnd) {
+      const sentence = context.sentence, at = context.tokenOffset;
+      const parts = [...sentence.slice(chainStart,chainEnd).matchAll(/[\p{L}\p{M}\d]+/gu)].map(m => ({text:m[0],start:chainStart+m.index}));
+      const k = parts.findIndex(p => p.start === at);
+      if (k < 0) return null;
+      let first = k, last = k;
+      while (first > 0 && reduplicated(parts[first-1].text,parts[first].text)) first--;
+      while (last < parts.length-1 && reduplicated(parts[last].text,parts[last+1].text)) last++;
+      if (first === last) return null;
+      const run = parts.slice(first,last+1), start = run[0].start, end = run.at(-1).start+run.at(-1).text.length, form = sentence.slice(start,end);
+      const span = {text:form,start,end}, compound = {form,part:word,spans:[span]};
+      const own = (c, spelling) => c.pos !== "character" && !c.formation && !c.compound && !initialismOfOtherSpelling(c,spelling);
+      const upper = run.every(p => p.text === p.text.toUpperCase());
+      const joined = run.map((p,i) => i === 0 || upper ? p.text : p.text.toLowerCase()).join("");
+      const whole = await resolveFollowingReference(joined,{...context,sentence:sentence.slice(0,start)+joined+sentence.slice(end),tokenOffset:start});
+      const cards = (whole?.candidates || []).filter(c => norm(c.lemma) === norm(joined) && own(c,joined));
+      if (cards.length) {
+        whole.candidates = cards;
+        if (!cards.includes(whole.selected)) whole.selected = cards.length === 1 ? cards[0] : null;
+        if (!cards.includes(whole.preferred)) whole.preferred = whole.selected;
+        return markWhole(whole,cards,word,{...context,tokenOffset:at},form,start,end);
+      }
+      // (a run in capitals is an initialism, not a repetition: UV-UV-Licht, BI-BA)
+      if (upper) return null;
+      for (const p of run) {
+        const alone = await resolveFollowingReference(p.text,{...context,tokenOffset:p.start});
+        if (!(alone?.candidates || []).some(c => own(c,p.text))) {
+          const formation = {kind:"reduplication",form,lemma:word};
+          const translation = {en:window.BibliothekMeaningDisplay?.formationText?.(formation,"en") || "",ru:window.BibliothekMeaningDisplay?.formationText?.(formation,"ru") || ""};
+          const card = {source:"fallback",lemma:word,pos:"reduplication",translation,formation,item:null,compound};
+          return {status:"resolved",candidates:[card],selected:card,preferred:card,evidence:"reduplication"};
+        }
+      }
+      return null;
+    }
     // a part of a hyphenated word (U | - | Bahn) first looks up the
     // whole word (die U-Bahn — метро) and highlights it; without a card for the
     // whole word the tapped part keeps its own reading (Nord-Süd-Verbindung → Verbindung).
@@ -30298,7 +30356,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const compound = sentence.slice(start,end);
       const whole = await resolveFollowingReference(compound,{...context,tokenOffset:start});
       const cards = (whole?.candidates || []).filter(c => norm(c.lemma).includes("-") && c.pos !== "character");
-      if (!cards.length) return null;
+      if (!cards.length) return resolveReduplication(word,context,start,end);
+      return markWhole(whole,cards,word,context,compound,start,end);
+    }
+    // The card of a whole hyphenated word (or of its repeating parts joined: Wirr-Warr → der Wirrwarr) on the tapped part: each candidate
+    // carries the word and its span, a noun pairs with the article before it. Called by resolveHyphenated and resolveReduplication.
+    async function markWhole(whole, cards, word, context, compound, start, end) {
       const span = {text:compound,start,end};
       // (in der S-Bahn — the article was linked to nothing) the article before the whole
       // word pairs with it as with any noun (rule of the pair): the pair is read from the last part (EU-Kommission —
