@@ -2968,11 +2968,11 @@
   "_src_reader": "87f7da24"
  },
  "adverb-437": {
-  "translation_tr": "bunu, onu (düşünmek, hatırlamak), buna (inanmak); bunun üzerinde, onun üzerinde, buna (tutunmak)",
+  "translation_tr": "bunu, onu (düşünmek, hatırlamak), buna (inanmak), bundan (şüphe etmek); bunun üzerinde, onun üzerinde, buna (tutunmak)",
   "example_tr": "Lütfen kapıyı kilitlemeyi unutma.",
-  "usage_note_tr": "an + nesne yerine geçer; insanlar için — an + zamir (an ihn). an alan fiil ve sıfatlarla: daran denken — bunu hatırlamak, daran glauben — buna inanmak, daran arbeiten — bunun üzerinde çalışmak, interessiert daran — bununla ilgilenen. Es liegt daran, dass … — Bunun sebebi şu: … Konuşma dilinde: dran.",
-  "_src": "e1637cca",
-  "_src_reader": "a929157f"
+  "usage_note_tr": "an + nesne yerine geçer; insanlar için — an + zamir (an ihn). an alan fiil ve sıfatlarla: daran denken — bunu hatırlamak, daran glauben — buna inanmak, daran zweifeln — bundan şüphe etmek, daran arbeiten — bunun üzerinde çalışmak, interessiert daran — bununla ilgilenen. Es liegt daran, dass … — Bunun sebebi şu: … Konuşma dilinde: dran.",
+  "_src": "4e95cdea",
+  "_src_reader": "39e9fb7f"
  },
  "adverb-438": {
   "translation_tr": "bu yüzden, bu nedenle; bunu, bununla (rica etmek, ilgilenmek); bunun etrafında",

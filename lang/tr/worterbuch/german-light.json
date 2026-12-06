@@ -938,14 +938,14 @@
   "_src_reader": "da64ba2c"
  },
  "light-0156": {
-  "translation_tr": "sarmak, sargıyla bağlamak; ciltlemek; dâhil etmek, katmak",
+  "translation_tr": "dâhil etmek, katmak (bir şeye); sarmak, sargıyla bağlamak; ciltlemek",
   "complements": [
    {
-    "note_tr": "bir şeyle ciltlemek; bir şeye dâhil etmek: ein Buch in Leder einbinden; die Eltern in die Planung einbinden"
+    "note_tr": "bir şeye dâhil etmek; bir şeyle ciltlemek: die Eltern in die Planung einbinden; ein Buch in Leder einbinden"
    }
   ],
-  "_src": "3d0d8151",
-  "_src_reader": "3d0d8151"
+  "_src": "c334b48f",
+  "_src_reader": "c334b48f"
  },
  "light-0157": {
   "translation_tr": "cep telefonsuz; cep telefonu kullanımının yasak olduğu",
@@ -3917,5 +3917,56 @@
   },
   "_src": "2b640b04",
   "_src_reader": "2b640b04"
+ },
+ "light-0472": {
+  "translation_tr": "(yaz.) (birine bir şeyi) nasip etmek, (birine) nasip olmak; (yaz.) (bir yere) çağırmak; (resmî) (birine başvurusu hakkında) karar bildirmek",
+  "reflexive": {
+   "translation_tr": "(yaz.) (bir şeyle) yetinmek"
+  },
+  "_src": "ce167f67",
+  "_src_reader": "ce167f67"
+ },
+ "light-0473": {
+  "translation_tr": "ezip toz etmek, öğütmek; (mec.) ezmek, yıpratmak",
+  "reflexive": {
+   "translation_tr": "(mec.) yıpranmak, kendini tüketmek"
+  },
+  "_src": "ad12241e",
+  "_src_reader": "ad12241e"
+ },
+ "light-0474": {
+  "translation_tr": "(esk.) geçenlerde, yakınlarda",
+  "_src": "ca8dd9c3",
+  "_src_reader": "ca8dd9c3"
+ },
+ "light-0475": {
+  "translation_tr": "İngilizce (metin, yayın); İngilizce konuşan (nüfus)",
+  "_src": "098980ee",
+  "_src_reader": "098980ee"
+ },
+ "light-0476": {
+  "translation_tr": "yetişmekte olan, büyüyen",
+  "_src": "245916cb",
+  "_src_reader": "245916cb"
+ },
+ "light-0477": {
+  "translation_tr": "ergen, genç, genç kız; (huk.) 18–20 yaş arasındaki kişi",
+  "_src": "185eaf6a",
+  "_src_reader": "185eaf6a"
+ },
+ "light-0478": {
+  "translation_tr": "yatma, yatağa gitme",
+  "_src": "54d61cc1",
+  "_src_reader": "54d61cc1"
+ },
+ "light-0479": {
+  "translation_tr": "(çocuk) iz sürme oyunu, ipucu avı; (spor) kâğıt izi takipli atlı av",
+  "_src": "7f0c4ef7",
+  "_src_reader": "7f0c4ef7"
+ },
+ "light-0480": {
+  "translation_tr": "(konuş.) (yol, cadde, kıyı) boyunca yürümek, o tarafa gitmek; (konuş.) (wissen, wo es langgeht) işin nasıl yürüdüğünü bilmek",
+  "_src": "b142dcde",
+  "_src_reader": "b142dcde"
  }
 }

@@ -77,16 +77,16 @@
   "_src_reader": "6e9188b5"
  },
  "adjective-005": {
-  "translation_tr": "uzun (boyut için); uzun (zaman için); uzun süre",
+  "translation_tr": "uzun (boyut için); uzun (zaman için); uzun süre; (bir süreden sonra) boyunca, süresince",
   "example_tr": "Uzun bir gündü.",
   "additional_examples": [
    {
     "example_tr": "Uzun süre bekledik."
    }
   ],
-  "usage_note_tr": "Wie lange? — Ne kadar süre? Konuşma dilinde ayrıca lang: Wie lang dauert das?",
-  "_src": "88e68170",
-  "_src_reader": "5aebe76f"
+  "usage_note_tr": "Wie lange? — Ne kadar süre? Konuşma dilinde ayrıca lang: Wie lang dauert das? Bir süreden sonra — “boyunca”: drei Wochen lang — üç hafta boyunca, den ganzen Tag lang — bütün gün.",
+  "_src": "19f4ecbd",
+  "_src_reader": "1e97a7a8"
  },
  "adjective-093": {
   "translation_tr": "güçlü, kuvvetli; büyük ölçüde, çok",
@@ -5836,7 +5836,7 @@
   "_src_reader": "74477e3c"
  },
  "adjective-adverb-464": {
-  "translation_tr": "dikkat çekici, göze çarpan, gösterişli; belirgin bir şekilde, göze çarpacak bir şekilde; tuhaf, şüpheli; tuhaf bir şekilde, şüpheli bir şekilde",
+  "translation_tr": "dikkat çekici, göze çarpan, gösterişli; belirgin bir şekilde, göze çarpacak bir şekilde; tuhaf, alışılmadık, şüpheli; tuhaf bir şekilde, alışılmadık biçimde, şüpheli bir şekilde",
   "example_tr": "Dikkat çekici yeşil saçları sayesinde onu ta uzaktan görebiliyorsun.",
   "additional_examples": [
    {
@@ -5844,8 +5844,8 @@
    }
   ],
   "usage_note_tr": "Tıpta ve eğitimde “anormal, (normdan) sapma gösteren” anlamında: ein auffälliger Befund.",
-  "_src": "df013280",
-  "_src_reader": "0883bf32"
+  "_src": "dc49b023",
+  "_src_reader": "8ad9f5b7"
  },
  "adjective-adverb-465": {
   "translation_tr": "görünüşe göre, anlaşılan; apaçık, belli",

@@ -175,13 +175,8 @@
   "translation_pl": "wszyscy, wszystkie",
   "example_pl": "Wszyscy już są.",
   "usage_note_pl": "W tabeli — liczba mnoga. Alles znaczy „wszystko”: Alles ist gut. Przed rodzajnikiem lub zaimkiem dzierżawczym możliwe jest all: all die Bücher, all meine Freunde.",
-  "form_translations": [
-   {
-    "pl": "wszystko"
-   }
-  ],
-  "_src": "42debd05",
-  "_src_reader": "8b1e1ee9"
+  "_src": "93419201",
+  "_src_reader": "d408c345"
  },
  "pronoun-026": {
   "translation_pl": "pozostali; inni; inny",
@@ -235,7 +230,7 @@
   "_src_reader": "08fba8a1"
  },
  "pronoun-033": {
-  "translation_pl": "ten",
+  "translation_pl": "ten, ta, to; ci, te",
   "example_pl": "Ta książka mi się podoba.",
   "usage_note_pl": "Wskazuje na osobę lub rzecz: dieser Mann, diese Frau, dieses Kind, diese Bücher. Może występować bez rzeczownika: Ich nehme dieses.",
   "form_translations": [
@@ -247,7 +242,7 @@
   "_src_reader": "37e02e60"
  },
  "pronoun-034": {
-  "translation_pl": "ten sam",
+  "translation_pl": "ten sam, ta sama, to samo, ci sami, te same",
   "example_pl": "Jedziemy tym samym autobusem.",
   "usage_note_pl": "Pisze się łącznie: derselbe, dieselbe, dasselbe. Podkreśla, że chodzi o tę samą osobę lub rzecz; der gleiche może oznaczać inną, ale taką samą.",
   "_src": "aaa22f9f",
@@ -471,5 +466,12 @@
   "usage_note_pl": "Wyraz potoczny. Czasownik — w 3. osobie liczby pojedynczej: Da kann unsereiner nicht mithalten. — Tu nasz brat nie nadąży.",
   "_src": "0578abd0",
   "_src_reader": "952f06ff"
+ },
+ "pronoun-062": {
+  "translation_pl": "wszystko; (pot.) wszyscy (obecni)",
+  "example_pl": "Wszystko zrozumiałem.",
+  "usage_note_pl": "Rodzaj nijaki liczby pojedynczej od all: alles andere — wszystko inne, mit allem zufrieden — zadowolony ze wszystkiego, alles Neue — wszystko, co nowe. Wszyscy ludzie lub wszystkie rzeczy w liczbie mnogiej — alle: Alle sind da. Wszyscy (obecni) — potocznie, w okrzykach: Alles einsteigen!",
+  "_src": "00e7e1db",
+  "_src_reader": "52c48b29"
  }
 }

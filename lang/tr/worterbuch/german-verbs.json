@@ -1883,16 +1883,24 @@
   "_src_reader": "565ad772"
  },
  "verb-161": {
-  "translation_tr": "durmak, yatmak (yatay olarak); bulunmak; (birine) bağlı olmak, (birinden / bir şeyden) kaynaklanmak",
-  "usage_note_tr": "Güney Almanya'da, Avusturya'da ve İsviçre'de Perfekt sein ile: ist gelegen. Bağlı olmak, kaynaklanmak — genellikle kişisiz, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — Projenin başarılı olup olmaması artık size bağlı.",
+  "translation_tr": "durmak, yatmak (yatay olarak); bulunmak; (birine) bağlı olmak, (birinden / bir şeyden) kaynaklanmak; (birine) önemli olmak, (birine) değerli olmak",
+  "usage_note_tr": "Güney Almanya'da, Avusturya'da ve İsviçre'de Perfekt sein ile: ist gelegen. Bağlı olmak, kaynaklanmak — genellikle kişisiz, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — Projenin başarılı olup olmaması artık size bağlı. Önemli, değerli olmak — jemandem liegt viel / nichts an jemandem, etwas: Mir liegt viel an dir. — Benim için çok değerlisin.",
   "example_tr": "Telefon masanın üstünde duruyor.",
   "complements": [
    {
     "note_tr": "nerede? — yer: Dativ ile Wechselpräposition"
+   },
+   {
+    "meaning_tr": "(birine) bağlı olmak, (birinden / bir şeyden) kaynaklanmak",
+    "note_tr": "es liegt an jemandem, etwas — birine bağlı olmak, sebep birinde / bir şeyde olmak: Woran liegt es? Es liegt an dir."
+   },
+   {
+    "meaning_tr": "(birine) önemli olmak, (birine) değerli olmak",
+    "note_tr": "jemandem liegt viel / nichts an jemandem, etwas — biri / bir şey birine çok önemli / hiç önemli değil: Mir liegt viel an dir. Ihm liegt nichts daran."
    }
   ],
-  "_src": "34bff173",
-  "_src_reader": "0eb075ac"
+  "_src": "9e559d13",
+  "_src_reader": "e2ec5154"
  },
  "verb-162": {
   "translation_tr": "kiralamak; kira ile tutmak",
@@ -2164,10 +2172,14 @@
   "complements": [
    {
     "note_tr": "nerede? — yer: Dativ ile Wechselpräposition"
+   },
+   {
+    "meaning_tr": "(birine) yakışmak, gitmek",
+    "note_tr": "birine bir şey yakışmak (giysi, renk): Der neue Mantel steht ihm sehr gut. — Yeni palto ona çok yakışıyor."
    }
   ],
-  "_src": "780cc5b1",
-  "_src_reader": "75fdb890"
+  "_src": "e4a42d6a",
+  "_src_reader": "f4a8983d"
  },
  "verb-189": {
   "translation_tr": "(dik) koymak, yerleştirmek",
@@ -3786,11 +3798,11 @@
   "_src_reader": "182fa974"
  },
  "verb-327": {
-  "translation_tr": "rahatsız etmek, engel olmak; birinin huzurunu kaçırmak",
-  "usage_note_tr": "Bitte nicht stören! — Lütfen rahatsız etmeyin!",
+  "translation_tr": "rahatsız etmek, engel olmak; birinin huzurunu kaçırmak; (düzeni, bağlantıyı, ilişkiyi) bozmak, parazit yapmak",
+  "usage_note_tr": "Bitte nicht stören! — Lütfen rahatsız etmeyin! Bozmak: die Ruhe und Ordnung stören — huzuru ve düzeni bozmak; eine gestörte Verbindung — bozuk bağlantı.",
   "example_tr": "Affedersiniz, rahatsız ediyor muyum?",
-  "_src": "009da2cb",
-  "_src_reader": "14aa7547"
+  "_src": "fdf8e346",
+  "_src_reader": "17646b92"
  },
  "verb-328": {
   "translation_tr": "kavga etmek; tartışmak",
@@ -4234,15 +4246,18 @@
  },
  "verb-366": {
   "translation_tr": "dikkatini dağıtmak",
-  "usage_note_tr": "Kafa dağıtmak — sich ablenken.",
   "example_tr": "Telefon ders çalışırken dikkatimi dağıtıyor.",
   "complements": [
    {
     "note_tr": "birinin dikkatini bir şeyden dağıtmak"
    }
   ],
-  "_src": "83aaba09",
-  "_src_reader": "4dd98d23"
+  "reflexive": {
+   "translation_tr": "kafa dağıtmak, kendini oyalamak",
+   "example_tr": "İşten sonra müzikle kafa dağıtıyorum."
+  },
+  "_src": "ca6c97a9",
+  "_src_reader": "c1d1a5f7"
  },
  "verb-367": {
   "translation_tr": "anlaşmak, sözleşmek; çıkarmak, sökmek",
@@ -13070,20 +13085,20 @@
   "_src_reader": "a2e75a84"
  },
  "verb-1179": {
-  "translation_tr": "(bir şeye) razı olmak, (bir şeye) kendini vermek, (biriyle) gönülden ilgilenmek; (olumsuz) (biriyle) düşüp kalkmak",
+  "translation_tr": "(bir şeye) razı olmak, (biriyle) ilgilenmek, (bir işe) girişmek; (olumsuz) (biriyle) düşüp kalkmak",
   "example_tr": "Böyle riskli bir işe asla razı olmazdım.",
   "complements": [
    {
-    "note_tr": "bir şeye razı olmak, kendini vermek; biriyle gönülden ilgilenmek",
-    "meaning_tr": "(bir şeye) razı olmak, (bir şeye) kendini vermek, (biriyle) gönülden ilgilenmek"
+    "note_tr": "bir şeye razı olmak, biriyle / bir şeyle ilgilenmek (ilgi göstermek), bir işe girişmek: Sie lässt sich auf jeden Schüler ein.",
+    "meaning_tr": "(bir şeye) razı olmak, (biriyle) ilgilenmek, (bir işe) girişmek"
    },
    {
     "note_tr": "biriyle düşüp kalkmak",
     "meaning_tr": "(olumsuz) (biriyle) düşüp kalkmak"
    }
   ],
-  "_src": "97abce32",
-  "_src_reader": "53fbeb35"
+  "_src": "a46e5673",
+  "_src_reader": "5c3aa93c"
  },
  "verb-1180": {
   "translation_tr": "başlatmak, açmak; (dava) açmak, (önlem) almak",

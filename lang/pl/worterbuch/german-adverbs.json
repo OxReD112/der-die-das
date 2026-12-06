@@ -2968,11 +2968,11 @@
   "_src_reader": "87f7da24"
  },
  "adverb-437": {
-  "translation_pl": "o tym, o nim (myśleć, pamiętać), w to (wierzyć); na tym, na nim, za to (trzymać się)",
+  "translation_pl": "o tym, o nim (myśleć, pamiętać), w to (wierzyć, wątpić); na tym, na nim, za to (trzymać się)",
   "example_pl": "Pamiętaj, proszę, żeby zamknąć drzwi na klucz.",
-  "usage_note_pl": "Zastępuje an + rzecz; o ludziach — an + zaimek (an ihn). Z czasownikami i przymiotnikami z an: daran denken — pamiętać o tym, daran glauben — wierzyć w to, daran arbeiten — pracować nad tym, interessiert daran — zainteresowany tym. Es liegt daran, dass … — Rzecz w tym, że … Potocznie: dran.",
-  "_src": "e1637cca",
-  "_src_reader": "a929157f"
+  "usage_note_pl": "Zastępuje an + rzecz; o ludziach — an + zaimek (an ihn). Z czasownikami i przymiotnikami z an: daran denken — pamiętać o tym, daran glauben — wierzyć w to, daran zweifeln — wątpić w to, daran arbeiten — pracować nad tym, interessiert daran — zainteresowany tym. Es liegt daran, dass … — Rzecz w tym, że … Potocznie: dran.",
+  "_src": "4e95cdea",
+  "_src_reader": "39e9fb7f"
  },
  "adverb-438": {
   "translation_pl": "dlatego, z tego powodu; o to (prosić, troszczyć się); wokół tego",

@@ -793,14 +793,14 @@
   "_src_reader": "da64ba2c"
  },
  "light-0156": {
-  "translation_pl": "owijać, bandażować; oprawiać; angażować, włączać",
+  "translation_pl": "angażować, włączać (w coś); owijać, bandażować; oprawiać",
   "complements": [
    {
-    "note_pl": "oprawiać w coś; włączać w coś: ein Buch in Leder einbinden; die Eltern in die Planung einbinden"
+    "note_pl": "włączać w coś; oprawiać w coś: die Eltern in die Planung einbinden; ein Buch in Leder einbinden"
    }
   ],
-  "_src": "3d0d8151",
-  "_src_reader": "3d0d8151"
+  "_src": "c334b48f",
+  "_src_reader": "c334b48f"
  },
  "light-0157": {
   "translation_pl": "bez telefonów komórkowych; gdzie nie wolno korzystać z telefonu",
@@ -3757,5 +3757,56 @@
   },
   "_src": "2b640b04",
   "_src_reader": "2b640b04"
+ },
+ "light-0472": {
+  "translation_pl": "(podn.) obdarzać, być (komuś) danym, sądzonym; (podn.) wzywać (dokądś); (urz.) zawiadamiać (kogoś) o decyzji (w sprawie wniosku)",
+  "reflexive": {
+   "translation_pl": "(podn.) zadowalać się (czymś)"
+  },
+  "_src": "ce167f67",
+  "_src_reader": "ce167f67"
+ },
+ "light-0473": {
+  "translation_pl": "rozcierać, ucierać (na proszek); (przen.) niszczyć, wyczerpywać",
+  "reflexive": {
+   "translation_pl": "(przen.) wyczerpywać się, opadać z sił"
+  },
+  "_src": "ad12241e",
+  "_src_reader": "ad12241e"
+ },
+ "light-0474": {
+  "translation_pl": "(przestarz.) niedawno, ostatnio",
+  "_src": "ca8dd9c3",
+  "_src_reader": "ca8dd9c3"
+ },
+ "light-0475": {
+  "translation_pl": "anglojęzyczny (o tekście, wydaniu); mówiący po angielsku (o ludności)",
+  "_src": "098980ee",
+  "_src_reader": "098980ee"
+ },
+ "light-0476": {
+  "translation_pl": "dorastający",
+  "_src": "245916cb",
+  "_src_reader": "245916cb"
+ },
+ "light-0477": {
+  "translation_pl": "nastolatek, nastolatka, młody człowiek; (praw.) osoba w wieku od 18 do 20 lat",
+  "_src": "185eaf6a",
+  "_src_reader": "185eaf6a"
+ },
+ "light-0478": {
+  "translation_pl": "pójście spać, kładzenie się spać",
+  "_src": "54d61cc1",
+  "_src_reader": "54d61cc1"
+ },
+ "light-0479": {
+  "translation_pl": "(dziecięca) gra w podchody, gra terenowa według wskazówek; (sport.) pogoń konna po papierowym tropie",
+  "_src": "7f0c4ef7",
+  "_src_reader": "7f0c4ef7"
+ },
+ "light-0480": {
+  "translation_pl": "(pot.) iść wzdłuż (drogi, ulicy, brzegu), iść tamtędy, w tamtą stronę; (pot.) wiedzieć, co jest grane (wissen, wo es langgeht)",
+  "_src": "b142dcde",
+  "_src_reader": "b142dcde"
  }
 }

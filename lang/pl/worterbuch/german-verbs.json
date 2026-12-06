@@ -1883,16 +1883,24 @@
   "_src_reader": "565ad772"
  },
  "verb-161": {
-  "translation_pl": "leżeć; znajdować się; zależeć (od kogoś), być spowodowanym (przez kogoś, coś)",
-  "usage_note_pl": "W południowych Niemczech, w Austrii i Szwajcarii Perfekt z sein: ist gelegen. Zależeć, być spowodowanym — zwykle bezosobowo, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — To, czy projekt się uda, zależy teraz od was.",
+  "translation_pl": "leżeć; znajdować się; zależeć (od kogoś), być spowodowanym (przez kogoś, coś); być ważnym, drogim (dla kogoś)",
+  "usage_note_pl": "W południowych Niemczech, w Austrii i Szwajcarii Perfekt z sein: ist gelegen. Zależeć, być spowodowanym — zwykle bezosobowo, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — To, czy projekt się uda, zależy teraz od was. Być ważnym, drogim — jemandem liegt viel / nichts an jemandem, etwas: Mir liegt viel an dir. — Bardzo mi na tobie zależy.",
   "example_pl": "Telefon leży na stole.",
   "complements": [
    {
     "note_pl": "gdzie? — miejsce: Wechselpräposition z Dativem"
+   },
+   {
+    "meaning_pl": "zależeć (od kogoś), być spowodowanym (przez kogoś, coś)",
+    "note_pl": "es liegt an jemandem, etwas — to zależy od kogoś, przyczyna leży w kimś, czymś: Woran liegt es? Es liegt an dir."
+   },
+   {
+    "meaning_pl": "być ważnym, drogim (dla kogoś)",
+    "note_pl": "jemandem liegt viel / nichts an jemandem, etwas — komuś bardzo zależy / wcale nie zależy na kimś, czymś: Mir liegt viel an dir. Ihm liegt nichts daran."
    }
   ],
-  "_src": "34bff173",
-  "_src_reader": "0eb075ac"
+  "_src": "9e559d13",
+  "_src_reader": "e2ec5154"
  },
  "verb-162": {
   "translation_pl": "wynajmować (od kogoś)",
@@ -2164,10 +2172,14 @@
   "complements": [
    {
     "note_pl": "gdzie? — miejsce: Wechselpräposition z Dativem"
+   },
+   {
+    "meaning_pl": "pasować, być do twarzy (komuś)",
+    "note_pl": "komuś jest w czymś do twarzy (o ubraniu, kolorze): Der neue Mantel steht ihm sehr gut. — W nowym płaszczu jest mu bardzo do twarzy."
    }
   ],
-  "_src": "780cc5b1",
-  "_src_reader": "75fdb890"
+  "_src": "e4a42d6a",
+  "_src_reader": "f4a8983d"
  },
  "verb-189": {
   "translation_pl": "stawiać",
@@ -3786,11 +3798,11 @@
   "_src_reader": "182fa974"
  },
  "verb-327": {
-  "translation_pl": "przeszkadzać; niepokoić",
-  "usage_note_pl": "Bitte nicht stören! — Nie przeszkadzać!",
+  "translation_pl": "przeszkadzać; niepokoić; zakłócać, naruszać (porządek, łączność, stosunki)",
+  "usage_note_pl": "Bitte nicht stören! — Nie przeszkadzać! Zakłócać: die Ruhe und Ordnung stören — zakłócać spokój i porządek; eine gestörte Verbindung — zakłócone połączenie.",
   "example_pl": "Przepraszam, czy przeszkadzam?",
-  "_src": "009da2cb",
-  "_src_reader": "14aa7547"
+  "_src": "fdf8e346",
+  "_src_reader": "17646b92"
  },
  "verb-328": {
   "translation_pl": "kłócić się; spierać się",
@@ -4234,15 +4246,18 @@
  },
  "verb-366": {
   "translation_pl": "rozpraszać",
-  "usage_note_pl": "Oderwać się (od czegoś) — sich ablenken.",
   "example_pl": "Telefon rozprasza mnie podczas nauki.",
   "complements": [
    {
     "note_pl": "odrywać od czegoś"
    }
   ],
-  "_src": "83aaba09",
-  "_src_reader": "4dd98d23"
+  "reflexive": {
+   "translation_pl": "odrywać się (myślami od czegoś)",
+   "example_pl": "Po pracy odrywam się od wszystkiego przy muzyce."
+  },
+  "_src": "ca6c97a9",
+  "_src_reader": "c1d1a5f7"
  },
  "verb-367": {
   "translation_pl": "umawiać się; zdejmować (odrywać)",
@@ -13076,20 +13091,20 @@
   "_src_reader": "a2e75a84"
  },
  "verb-1179": {
-  "translation_pl": "zgadzać się (na coś), wdawać się (w coś); (pejor.) zadawać się (z kimś)",
+  "translation_pl": "zgadzać się, zajmować się (kimś), wdawać się; (pejor.) zadawać się (z kimś)",
   "example_pl": "Na taki ryzykowny interes nigdy bym się nie zgodził.",
   "complements": [
    {
-    "note_pl": "zgadzać się na coś, wdawać się w coś",
-    "meaning_pl": "zgadzać się (na coś), wdawać się (w coś)"
+    "note_pl": "zgadzać się na coś, zajmować się kimś, czymś (poświęcać uwagę), wdawać się w coś: Sie lässt sich auf jeden Schüler ein.",
+    "meaning_pl": "zgadzać się, zajmować się (kimś), wdawać się"
    },
    {
     "note_pl": "zadawać się z kimś",
     "meaning_pl": "(pejor.) zadawać się (z kimś)"
    }
   ],
-  "_src": "97abce32",
-  "_src_reader": "53fbeb35"
+  "_src": "a46e5673",
+  "_src_reader": "5c3aa93c"
  },
  "verb-1180": {
   "translation_pl": "rozpoczynać, otwierać; wszczynać (postępowanie), podejmować (kroki)",

@@ -70,7 +70,7 @@
   "_src_reader": "ff7f6c13"
  },
  "preposition-006": {
-  "translation_pl": "od, z (skąd); przez kogoś, przez coś (w stronie biernej, przy imiesłowie); o (opowiadać o, słyszeć o); przynależność (zamiast Genitivu)",
+  "translation_pl": "od, z (skąd); przez kogoś, przez coś (w stronie biernej, przy imiesłowie); o (opowiadać o, słyszeć o); (zamiast Genitivu) kogoś, czegoś, przynależność",
   "example_pl": "Prezent jest od mojej babci.",
   "government": [
    {
@@ -78,9 +78,9 @@
    }
   ],
   "forms_note_pl": "Forma ściągnięta: vom = von dem.",
-  "usage_note_pl": "Skąd: von der Arbeit — z pracy, vom Arzt — od lekarza. Czas: von 9 bis 17 Uhr — od 9.00 do 17.00. O czym: Er erzählt von seiner Reise. — Opowiada o swojej podróży. Przynależność, zwłaszcza w języku potocznym: das Auto von meinem Bruder = das Auto meines Bruders — samochód mojego brata. Kto wykonuje czynność — w stronie biernej i przy imiesłowie: Das Buch wurde von Kafka geschrieben. — Książka została napisana przez Kafkę; die von ihr geleitete Schule — szkoła, którą ona kieruje.",
-  "_src": "9c5a75b3",
-  "_src_reader": "4427177d"
+  "usage_note_pl": "Skąd: von der Arbeit — z pracy, vom Arzt — od lekarza. Czas: von 9 bis 17 Uhr — od 9.00 do 17.00. O czym: Er erzählt von seiner Reise. — Opowiada o swojej podróży. Przynależność, zwłaszcza w języku potocznym: das Auto von meinem Bruder = das Auto meines Bruders — samochód mojego brata. Kto wykonuje czynność — w stronie biernej i przy imiesłowie: Das Buch wurde von Kafka geschrieben. — Książka została napisana przez Kafkę; die von ihr geleitete Schule — szkoła, którą ona kieruje. Zamiast Genitivu (często): der Bau von Häusern — budowa domów, eine Freundin von mir — moja przyjaciółka.",
+  "_src": "fb549078",
+  "_src_reader": "19299cea"
  },
  "preposition-007": {
   "translation_pl": "do (kogoś); do, na (kierunek: do osoby, miejsca, na wydarzenie)",

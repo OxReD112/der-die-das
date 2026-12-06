@@ -175,13 +175,8 @@
   "translation_tr": "hepsi, herkes",
   "example_tr": "Herkes çoktan geldi.",
   "usage_note_tr": "Tabloda çoğul biçimler var. Alles “her şey” demektir: Alles ist gut. Artikelden ya da iyelik zamirinden önce all da olur: all die Bücher, all meine Freunde.",
-  "form_translations": [
-   {
-    "tr": "her şey"
-   }
-  ],
-  "_src": "42debd05",
-  "_src_reader": "8b1e1ee9"
+  "_src": "93419201",
+  "_src_reader": "d408c345"
  },
  "pronoun-026": {
   "translation_tr": "geri kalanlar; diğerleri, başkaları; başka, diğer",
@@ -235,7 +230,7 @@
   "_src_reader": "08fba8a1"
  },
  "pronoun-033": {
-  "translation_tr": "bu",
+  "translation_tr": "bu; bunlar",
   "example_tr": "Bu kitabı beğeniyorum.",
   "usage_note_tr": "Bir kişiyi ya da şeyi gösterir: dieser Mann, diese Frau, dieses Kind, diese Bücher. İsimsiz de kullanılabilir: Ich nehme dieses.",
   "form_translations": [
@@ -471,5 +466,12 @@
   "usage_note_tr": "Konuşma dilinde kullanılır. Fiil 3. tekil kişide: Da kann unsereiner nicht mithalten. — Bizim gibiler buna ayak uyduramaz.",
   "_src": "0578abd0",
   "_src_reader": "952f06ff"
+ },
+ "pronoun-062": {
+  "translation_tr": "her şey; (konuş.) herkes (orada bulunanlar)",
+  "example_tr": "Her şeyi anladım.",
+  "usage_note_tr": "all kelimesinin tekil nötr biçimi: alles andere — geri kalan her şey, mit allem zufrieden — her şeyden memnun, alles Neue — yeni olan her şey. Çoğuldaki tüm insanlar ya da şeyler — alle: Alle sind da. Herkes (orada bulunanlar) — konuşma dilinde, ünlemlerde: Alles einsteigen!",
+  "_src": "00e7e1db",
+  "_src_reader": "52c48b29"
  }
 }
