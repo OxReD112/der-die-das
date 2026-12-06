@@ -1028,5 +1028,119 @@
   "usage_note_tr": "İki kelimelik ifade (Duden sözlüğünde: jemandem, einer Sache zum Trotz — trotz, entgegen). Trotz ismi — “inat” (aus Trotz) — başka bir kelimedir.",
   "_src": "e2917a16",
   "_src_reader": "19bfb103"
+ },
+ "preposition-067": {
+  "translation_tr": "bir şeyin öte yanında, bir şeyin ötesinde",
+  "example_tr": "Nehrin öte yanında küçük bir köy var.",
+  "government": [
+   {
+    "note_tr": "bir şeyin öte yanında"
+   },
+   {
+    "note_tr": "sık kullanılır, özellikle Genitiv görünmüyorsa; Duden'de von ile kullanılan zarf"
+   }
+  ],
+  "usage_note_tr": "Mecazî anlamda: jenseits aller Vernunft — aklın sınırlarının ötesinde. Karıştırılmamalı: das Jenseits — öbür dünya (artikelli isim).",
+  "_src": "6cf417f0",
+  "_src_reader": "fdea5d75"
+ },
+ "preposition-068": {
+  "translation_tr": "bir şeyin bu yanında, bir şeyin bu tarafında",
+  "example_tr": "Dağların bu yanında sık sık yağmur yağar.",
+  "government": [
+   {
+    "note_tr": "bir şeyin bu yanında"
+   },
+   {
+    "note_tr": "sık kullanılır, özellikle Genitiv görünmüyorsa; Duden'de von ile kullanılan zarf"
+   }
+  ],
+  "usage_note_tr": "Karıştırılmamalı: das Diesseits — dünya hayatı (artikelli isim).",
+  "_src": "05e65da6",
+  "_src_reader": "c50dd8ac"
+ },
+ "preposition-069": {
+  "translation_tr": "bir şeyden uzakta, bir şeyin dışında",
+  "example_tr": "Otel, ana caddeden uzakta, sakin bir yerde.",
+  "government": [
+   {
+    "note_tr": "bir şeyden uzakta"
+   },
+   {
+    "note_tr": "sık kullanılır, özellikle Genitiv görünmüyorsa; Duden'de von ile kullanılan zarf"
+   }
+  ],
+  "usage_note_tr": "Karıştırılmamalı: das Abseits — ofsayt (spor); abseits stehen — kenarda durmak.",
+  "_src": "b3961ab4",
+  "_src_reader": "9edd8d91"
+ },
+ "preposition-070": {
+  "translation_tr": "bir şeyin yukarısında, bir şeyin üstünde",
+  "example_tr": "Şehrin yukarısında eski bir kale var.",
+  "government": [
+   {
+    "note_tr": "bir şeyin yukarısında"
+   },
+   {
+    "note_tr": "sık kullanılır, özellikle Genitiv görünmüyorsa; Duden'de von ile kullanılan zarf"
+   }
+  ],
+  "usage_note_tr": "Karşıtı: unterhalb.",
+  "_src": "30561ce0",
+  "_src_reader": "350d3064"
+ },
+ "preposition-071": {
+  "translation_tr": "bir şeyin aşağısında, bir şeyin altında",
+  "example_tr": "Kulübe zirvenin aşağısında.",
+  "government": [
+   {
+    "note_tr": "bir şeyin aşağısında"
+   },
+   {
+    "note_tr": "sık kullanılır, özellikle Genitiv görünmüyorsa; Duden'de von ile kullanılan zarf"
+   }
+  ],
+  "usage_note_tr": "Karşıtı: oberhalb.",
+  "_src": "f2b196ca",
+  "_src_reader": "cc762205"
+ },
+ "preposition-072": {
+  "translation_tr": "(resmî) bir şey aracılığıyla, bir şeyin yardımıyla",
+  "example_tr": "Veriler bir program yardımıyla değerlendirilir.",
+  "government": [
+   {
+    "note_tr": "bir şey aracılığıyla"
+   },
+   {
+    "note_tr": "çoğulda artikelsiz (mittels Kabeln), tekilde nadir"
+   }
+  ],
+  "usage_note_tr": "Artikelsiz tekil isim genellikle çekim eki almaz: mittels Kabel. Günlük konuşmada mit daha uygundur.",
+  "_src": "eb066854",
+  "_src_reader": "ae269858"
+ },
+ "preposition-073": {
+  "translation_tr": "(resmî) bir şey amacıyla, bir şey için",
+  "example_tr": "İfadesi alınmak üzere büroya çağrıldı.",
+  "government": [
+   {
+    "note_tr": "bir şey amacıyla"
+   }
+  ],
+  "usage_note_tr": "Artikelsiz isim genellikle çekim eki almaz: zwecks Befragung.",
+  "_src": "07e2a9c1",
+  "_src_reader": "e8939692"
+ },
+ "preposition-074": {
+  "translation_tr": "(resmî) bir şeyin gereği olarak, bir şeye dayanarak",
+  "example_tr": "Vekâletnamesine dayanarak sözleşmeyi imzalamaya yetkiliydi.",
+  "government": [
+   {
+    "note_tr": "bir şeyin gereği olarak"
+   }
+  ],
+  "usage_note_tr": "Karıştırılmamalı: die Kraft — güç (isim): die Kraft des Windes — rüzgârın gücü.",
+  "_src": "d5a7372a",
+  "_src_reader": "b05f63d2"
  }
 }

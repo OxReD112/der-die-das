@@ -2,7 +2,7 @@
  "lang": "pl",
  "name": "Polski",
  "format_version": 1,
- "version": "fb4c30cad008",
+ "version": "833dcda10d94",
  "source_commit": "cb3b6449b2b1c4ba35cd3c7f4e438d956b21943e",
  "exercise_files": {
   "partikeln__sentences": {
@@ -273,8 +273,8 @@
    "done": 50
   },
   "worterbuch/german-light.json": {
-   "items": 484,
-   "texts": 999,
+   "items": 483,
+   "texts": 998,
    "done": 441
   },
   "worterbuch/german-nouns.json": {
@@ -288,9 +288,9 @@
    "done": 24
   },
   "worterbuch/german-prepositions.json": {
-   "items": 66,
-   "texts": 334,
-   "done": 66
+   "items": 74,
+   "texts": 372,
+   "done": 74
   },
   "worterbuch/german-pronouns.json": {
    "items": 62,
