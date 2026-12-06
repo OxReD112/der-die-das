@@ -3735,7 +3735,7 @@
   {
    "word": "aufkündigen",
    "pos": "verb",
-   "skip": "сомнительный разбор: в примере видно только kündigte + предлог auf (mit Verweis auf), отделяемая приставка не подтверждается"
+   "text": "wypowiadać, wypowiedzieć (umowę, posłuszeństwo); (książk.) zrywać, zerwać (przyjaźń, stosunki)"
   },
   {
    "word": "bundeshauptstadt",
@@ -4275,7 +4275,7 @@
   {
    "word": "bildend",
    "pos": "adj",
-   "skip": "в примере (ein Sonatenrondo bildenden Satz) это причастие I от bilden («образующий»), а не прилагательное; в Duden нет отдельной статьи bildend (bildende Kunst — пример в статье bilden); «sztuki plastyczne» — существительное, не перевод прилагательного"
+   "text": "plastyczny (bildende Kunst — sztuki plastyczne); kształcący, rozwijający"
   },
   {
    "word": "marin",

@@ -468,10 +468,10 @@
   "_src_reader": "952f06ff"
  },
  "pronoun-062": {
-  "translation_pl": "wszystko; (pot.) wszyscy (obecni)",
+  "translation_pl": "wszystko; (pot.) wszyscy (obecni); cały, cała, całe (przed rzeczownikiem)",
   "example_pl": "Wszystko zrozumiałem.",
-  "usage_note_pl": "Rodzaj nijaki liczby pojedynczej od all: alles andere — wszystko inne, mit allem zufrieden — zadowolony ze wszystkiego, alles Neue — wszystko, co nowe. Wszyscy ludzie lub wszystkie rzeczy w liczbie mnogiej — alle: Alle sind da. Wszyscy (obecni) — potocznie, w okrzykach: Alles einsteigen!",
-  "_src": "00e7e1db",
-  "_src_reader": "52c48b29"
+  "usage_note_pl": "Rodzaj nijaki liczby pojedynczej od all: alles andere — wszystko inne, mit allem zufrieden — zadowolony ze wszystkiego, alles Neue — wszystko, co nowe. Wszyscy ludzie lub wszystkie rzeczy w liczbie mnogiej — alle: Alle sind da. Wszyscy (obecni) — potocznie, w okrzykach: Alles einsteigen! Przed rzeczownikiem w liczbie pojedynczej — „cały, cała, całe”: alles Wasser im Glas — cała woda w szklance.",
+  "_src": "eae61df8",
+  "_src_reader": "bda8cf9e"
  }
 }

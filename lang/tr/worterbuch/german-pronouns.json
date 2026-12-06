@@ -468,10 +468,10 @@
   "_src_reader": "952f06ff"
  },
  "pronoun-062": {
-  "translation_tr": "her şey; (konuş.) herkes (orada bulunanlar)",
+  "translation_tr": "her şey; (konuş.) herkes (orada bulunanlar); bütün, tüm (isimden önce)",
   "example_tr": "Her şeyi anladım.",
-  "usage_note_tr": "all kelimesinin tekil nötr biçimi: alles andere — geri kalan her şey, mit allem zufrieden — her şeyden memnun, alles Neue — yeni olan her şey. Çoğuldaki tüm insanlar ya da şeyler — alle: Alle sind da. Herkes (orada bulunanlar) — konuşma dilinde, ünlemlerde: Alles einsteigen!",
-  "_src": "00e7e1db",
-  "_src_reader": "52c48b29"
+  "usage_note_tr": "all kelimesinin tekil nötr biçimi: alles andere — geri kalan her şey, mit allem zufrieden — her şeyden memnun, alles Neue — yeni olan her şey. Çoğuldaki tüm insanlar ya da şeyler — alle: Alle sind da. Herkes (orada bulunanlar) — konuşma dilinde, ünlemlerde: Alles einsteigen! Tekil isimden önce — «bütün, tüm»: alles Wasser im Glas — bardaktaki bütün su.",
+  "_src": "eae61df8",
+  "_src_reader": "bda8cf9e"
  }
 }

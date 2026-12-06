@@ -4254,10 +4254,16 @@
   ],
   "reflexive": {
    "translation_pl": "odrywać się (myślami od czegoś)",
-   "example_pl": "Po pracy odrywam się od wszystkiego przy muzyce."
+   "example_pl": "Po pracy odrywam się od wszystkiego przy muzyce.",
+   "complements": [
+    {
+     "meaning_pl": "odrywać się (myślami od czegoś)",
+     "note_pl": "odrywać się od czegoś: Beim Lesen lenke ich mich von meinen Sorgen ab."
+    }
+   ]
   },
-  "_src": "ca6c97a9",
-  "_src_reader": "c1d1a5f7"
+  "_src": "e7e4b8e0",
+  "_src_reader": "cd2fd5ce"
  },
  "verb-367": {
   "translation_pl": "umawiać się; zdejmować (odrywać)",
