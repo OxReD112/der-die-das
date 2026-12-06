@@ -4626,6 +4626,101 @@
    "word": "zucken",
    "pos": "verb",
    "text": "drgać, drgnąć; wzdrygać się, wzdrygnąć się; błyskać, migać (o płomieniu, błyskawicy)"
+  },
+  {
+   "word": "dreiundzwanzigste",
+   "pos": "adj",
+   "text": "dwudziesty trzeci"
+  },
+  {
+   "word": "schlagartig",
+   "pos": "adv",
+   "text": "nagle, gwałtownie, z miejsca"
+  },
+  {
+   "word": "abstimmen",
+   "pos": "verb",
+   "text": "głosować (nad czymś); uzgadniać, dopasowywać (coś do czegoś); (sich abstimmen) porozumiewać się, uzgadniać (z kimś)"
+  },
+  {
+   "word": "auflösen",
+   "pos": "verb",
+   "text": "rozpuszczać (w płynie); rozwiązywać (zagadkę, umowę, organizację), likwidować; (sich auflösen) rozpuszczać się, rozpływać się, rozpadać się"
+  },
+  {
+   "word": "verkrampfen",
+   "pos": "verb",
+   "text": "(sich verkrampfen) kurczyć się, sztywnieć, zaciskać się (o mięśniach, dłoniach); (sich verkrampfen) spinać się, usztywniać się (psychicznie)"
+  },
+  {
+   "word": "inner",
+   "pos": "adj",
+   "text": "wewnętrzny; duchowy, psychiczny (das innere Leben — życie wewnętrzne)"
+  },
+  {
+   "word": "irre",
+   "pos": "adj",
+   "text": "(pot.) niesamowity, odjazdowy, niesamowicie (irre gut); zdezorientowany, zbity z tropu; (przestarz., pejor.) obłąkany, szalony"
+  },
+  {
+   "word": "dutzend",
+   "pos": "adj",
+   "text": "dziesiątki, mnóstwo (dutzende Menschen — dziesiątki ludzi); tuzin"
+  },
+  {
+   "word": "große",
+   "pos": "noun",
+   "text": "dorosły, starszy, starsza (o dziecku: unser Großer — nasz starszy); Wielki (przydomek: Karl der Große — Karol Wielki); (im Großen und Ganzen) ogólnie rzecz biorąc"
+  },
+  {
+   "word": "heben",
+   "pos": "verb",
+   "text": "podnosić, unosić; podnosić, poprawiać (poziom, nastrój); (sich heben) podnosić się, unosić się"
+  },
+  {
+   "word": "schmiegen",
+   "pos": "verb",
+   "text": "(sich schmiegen) tulić się, przytulać się (do kogoś, czegoś); (sich schmiegen) przylegać (o ubraniu); przytulać (policzek do czegoś)"
+  },
+  {
+   "word": "verbessern",
+   "pos": "verb",
+   "text": "ulepszać, poprawiać; poprawiać (błąd, kogoś mówiącego); (sich verbessern) poprawiać się, polepszać się"
+  },
+  {
+   "word": "verteilen",
+   "pos": "verb",
+   "text": "rozdzielać, rozdawać; rozkładać, rozprowadzać (równomiernie); (sich verteilen) rozchodzić się, rozpraszać się"
+  },
+  {
+   "word": "sichtlich",
+   "pos": "adv",
+   "text": "wyraźnie, widocznie"
+  },
+  {
+   "word": "willentlich",
+   "pos": "adv",
+   "text": "(książk.) umyślnie, świadomie"
+  },
+  {
+   "word": "zehntausendfach",
+   "pos": "adj",
+   "text": "dziesięciotysiąckrotny; dziesięć tysięcy razy"
+  },
+  {
+   "word": "zwanzigmal",
+   "pos": "adv",
+   "text": "dwadzieścia razy"
+  },
+  {
+   "word": "zwanzigminütig",
+   "pos": "adj",
+   "text": "dwudziestominutowy"
+  },
+  {
+   "word": "gleiches",
+   "pos": "noun",
+   "text": "to samo, coś takiego samego (Gleiches mit Gleichem vergelten — odpłacić tym samym)"
   }
  ]
 }
