@@ -7196,5 +7196,37 @@
   "translation_ru": "(разг.) сломя голову, впопыхах",
   "translation_en": "(colloquial) helter-skelter, headlong",
   "id": "light-0482"
+ },
+ {
+  "word": "Fremder",
+  "pos": "noun",
+  "gender": [
+   "m",
+   "f"
+  ],
+  "plural": "Fremden",
+  "forms": [
+   "Fremde",
+   "Fremden"
+  ],
+  "translation_ru": "чужак, чужая, приезжий, приезжая; незнакомец, незнакомка",
+  "translation_en": "outsider, newcomer; stranger",
+  "id": "light-0483"
+ },
+ {
+  "word": "Dicker",
+  "pos": "noun",
+  "gender": [
+   "m",
+   "f"
+  ],
+  "plural": "Dicken",
+  "forms": [
+   "Dicke",
+   "Dicken"
+  ],
+  "translation_ru": "(разг.) толстяк, толстуха",
+  "translation_en": "(colloquial) fat man, fat woman",
+  "id": "light-0484"
  }
 ]

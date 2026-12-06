@@ -72636,5 +72636,63 @@
     "example_en": "The children buried a treasure in the garden.",
     "usage_note_ru": "В обращении — и к мужчине, и к женщине: Schatz, kommst du? Уменьшительное: das Schätzchen.",
     "usage_note_en": "As a form of address — to a man or a woman: Schatz, kommst du? Diminutive: das Schätzchen."
+  },
+  {
+    "id": "noun-5388",
+    "word": "Fremde",
+    "article": "die",
+    "plural": "—",
+    "translation_ru": "(высок.) чужбина, чужие края",
+    "translation_en": "(elevated) foreign parts, a foreign land",
+    "example_de": "Nach vielen Jahren in der Fremde kehrte er in sein Dorf zurück.",
+    "example_cloze": "Nach vielen Jahren in der {{c1::Fremde}} kehrte er in sein Dorf zurück.",
+    "example_ru": "После многих лет на чужбине он вернулся в свою деревню.",
+    "example_en": "After many years in foreign parts he returned to his village.",
+    "usage_note_ru": "Почти всегда с предлогом: in der Fremde (где?), in die Fremde (куда?), aus der Fremde (откуда?). Не путать с der / die Fremde — чужой человек, незнакомец (склоняется как прилагательное: ein Fremder, eine Fremde).",
+    "usage_note_en": "Almost always with a preposition: in der Fremde (where?), in die Fremde (where to?), aus der Fremde (where from?). Not to be confused with der / die Fremde — a stranger (declined like an adjective: ein Fremder, eine Fremde).",
+    "related_ids": [
+      "adjective-115",
+      "noun-330"
+    ],
+    "person_reading": {
+      "articles": [
+        "der",
+        "die"
+      ],
+      "light": "light-0483",
+      "source": "Duden: Fremder / Fremde (substantiviertes Adjektiv)"
+    },
+    "source": "Duden Fremde, die (Ausland): «unbekanntes, fern der eigenen Heimat liegendes Land; [weit entferntes] Ausland», Gebrauch: gehoben",
+    "source_url": "https://www.duden.de/rechtschreibung/Fremde_Ausland"
+  },
+  {
+    "id": "noun-5389",
+    "word": "Dicke",
+    "article": "die",
+    "plural": "Dicken",
+    "translation_ru": "толщина; полнота, тучность; (редко) густота (о жидкости)",
+    "translation_en": "thickness; fatness, stoutness; (rare) thickness, consistency (of a liquid)",
+    "example_de": "Das Brett hat eine Dicke von drei Zentimetern.",
+    "example_cloze": "Das Brett hat eine {{c1::Dicke}} von drei Zentimetern.",
+    "example_ru": "Толщина доски — три сантиметра.",
+    "example_en": "The board is three centimetres thick.",
+    "plural_note_ru": "Множественное число Dicken — редко (Rohre in drei Dicken — трубы трёх разных толщин).",
+    "plural_note_en": "The plural Dicken is rare (Rohre in drei Dicken — pipes of three different thicknesses).",
+    "usage_note_ru": "Часто с von и мерой: eine Dicke von 2 mm. Не путать с der / die Dicke — толстяк, толстушка (склоняется как прилагательное: ein Dicker, eine Dicke).",
+    "usage_note_en": "Often with von and a measure: eine Dicke von 2 mm. Not to be confused with der / die Dicke — a fat man / woman (declined like an adjective: ein Dicker, eine Dicke).",
+    "related_ids": [
+      "adjective-007",
+      "noun-1878"
+    ],
+    "person_reading": {
+      "articles": [
+        "der",
+        "die"
+      ],
+      "light": "light-0484",
+      "source": "Duden: Dicker / Dicke (substantiviertes Adjektiv)"
+    },
+    "source": "Duden Dicke, die (Ausdehnung): 1 «das Dicksein; Umfänglichkeit»; 2 «(in Verbindung mit Maßangaben) querschnittliche Ausdehnung …»; 3 «Dickflüssigkeit» (selten)",
+    "source_url": "https://www.duden.de/rechtschreibung/Dicke_das_Dicksein_Ausdehnung"
   }
 ]

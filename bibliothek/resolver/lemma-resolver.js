@@ -5093,6 +5093,66 @@ function apostropheText(text) {
     // after it, and no blocking noun reading among the candidates (der Alte, etwas Gutes, die Reisenden, das Beste). Capitals inside a
     // sentence mark nominal use; names keep their head noun (das Rote Kreuz). The base meaning is shown with a grammatical label; the gender
     // is shown only when the form gives one. Returns the candidate(s) or null.
+    // (3а, advisor 6.12) Our noun card N with person_reading (die Fremde «чужбина», die Dicke «толщина»: Duden has a separate entry of the
+    // person, der / die Fremde, declined like an adjective) beside the nominalized adjective of that person — the form decides which
+    // reading the tapped word is: "own" (the card), "person" (the nominalized adjective with the text of the person's light record —
+    // person_reading.light: der Fremde «чужак, незнакомец»), "neuter" (the nominalized adjective as it is) or "window" (the card and the
+    // person). The words before the tap:
+    // the determiner, after any declined adjectives, and the word before it.
+    // - N + n: the plural of the card if it has one (die Dicken — window), else the person (mit der Fremden, die Fremden);
+    // - der / einer / meiner … N after a preposition, or zur N: the feminine dative / genitive — the person would take -n (aus der Fremden) → own;
+    //   meiner / keiner / einer … N without one → own as well (the masculine person is mein Fremder);
+    // - der N without a preposition: the masculine person (Der Fremde klopfte, wie der Fremde, Camus Der Fremde) — but right after a noun the
+    //   genitive of the card (die Reize der Fremde) → window;
+    // - das N, N-s → the neuter nominalization (das Fremde, etwas Fremdes — no person); N-r, N-m → the person (ein Fremder); die / eine / meine … N → window (Eine Fremde stand vor der Tür, in die Fremde), N von + a number → own
+    //   (eine Dicke von 2 mm); no determiner → window.
+    // Null: no such card, or a form these do not name.
+    function personReadingChoice(word, context) {
+      const sentence = String(context?.sentence || ""), at = context?.tokenOffset;
+      if (!Number.isInteger(at) || !/^\p{Lu}/u.test(word)) return null;
+      const surface = norm(word);
+      const entry = [...(lemmas.get(surface) || []), ...(lemmas.get(surface.replace(/[nrsm]$/u,"")) || [])]
+        .find(e => e.type === "Nomen" && e.person_reading && ["", "n", "r", "s", "m"].some(x => norm(e.word) + x === surface));
+      if (!entry) return null;
+      // (Fremder, Fremdem — only the adjective's endings; Fremdes — the neuter, das Fremde)
+      if (surface === norm(entry.word) + "s") return {entry,choice:"neuter"};
+      if (surface !== norm(entry.word) + "n" && surface !== norm(entry.word)) return {entry,choice:"person"};
+      if (surface !== norm(entry.word)) return String(entry.plural || "").split(/\s*,\s*/u).map(norm).includes(surface) ? {entry,choice:"window"} : {entry,choice:"person"};
+      const before = [...sentence.slice(0,at).matchAll(/[\p{L}\p{M}\d]+/gu)];
+      let k = before.length - 1;
+      while (k >= 0 && /^\p{Ll}+(?:e|en|er|es|em)$/u.test(before[k][0]) && !DETERMINER_WORD.test(before[k][0]) && !prepositions.has(norm(before[k][0]))) k--;
+      const d = k >= 0 ? before[k][0] : "", det = norm(d), prev = k > 0 ? before[k-1] : null;
+      const afterPreposition = !!prev && prepositions.has(norm(prev[0])) && !contractionArticle(prev[0]);
+      if (contractionArticle(det) === "der") return {entry,choice:"own"};
+      if (det === "das") return {entry,choice:"neuter"};
+      if (/^(?:ein|kein|mein|dein|sein|ihr|unser|eur|jed)er$/u.test(det) || det === "einer") return {entry,choice:"own"};
+      if (det === "der" || /^(?:dies|jen)er$/u.test(det)) {
+        if (afterPreposition) return {entry,choice:"own"};
+        // (right after a noun: the genitive of the card; a capital determiner opens the sentence or a title — Camus Der Fremde)
+        if (prev && /^\p{Lu}/u.test(prev[0]) && /^\p{Ll}/u.test(d) && !clauseInitial(sentence,prev.index)) return {entry,choice:"window"};
+        // (advisor 6.12) the part has a subject already — a pronoun only ever nominative (ich, du, er, wir, ihr; not sie / Sie: Sie sah der
+        // Fremde) — and no copula or naming verb in the part (Er ist der Fremde, Er blieb der Fremde, Wenn er der Fremde ist): der N is the dative / genitive of the card or the
+        // person → window (Er entfloh der Fremde, Er gab der Fremde ein Buch); after wie / als it is compared, not governed (wie der Fremde)
+        // (the part around der N: the words before it up to a punctuation mark, and after it — the copula of a verb-final part: Wenn er der
+        // Fremde ist)
+        const tail = sentence.slice(at + word.length).split(/[,;:.!?]/u)[0];
+        const part = [...before.slice(0,k).filter(t => !/[,;:.!?]/u.test(sentence.slice(t.index + t[0].length, before[k].index))),
+          ...tail.matchAll(/[\p{L}\p{M}]+/gu)];
+        if (!(prev && /^(?:wie|als)$/u.test(norm(prev[0]))) && part.some(t => NOMINATIVE_PRONOUNS.includes(norm(t[0]))) &&
+          !part.some(t => (verbAnalyses.get(norm(t[0])) || []).some(a => COPULA_OR_NAMING.has(norm(a.base || ""))))) return {entry,choice:"window"};
+        return {entry,choice:"person",det,title:/^\p{Lu}/u.test(d) && !!prev && /^\p{Lu}/u.test(prev[0]) && !clauseInitial(sentence,prev.index)};
+      }
+      if (/^(?:die|eine|keine|meine|deine|seine|ihre|unsere|eure|diese|jene)$/u.test(det)) {
+        // (N von + a number — eine Dicke von 2 mm, von zwei Zentimetern, von einem Meter; one word of measure may stand before it: von etwa
+        // 2 mm, von knapp einem Meter — advisor 6.12)
+        const next = /^\s+von\s+(?:(?:etwa|ungefähr|rund|knapp|fast|beinahe|gut|über|unter|mindestens|höchstens|maximal|ca\.)\s+)?([\p{L}\p{M}\d]+)/u.exec(sentence.slice(at + word.length));
+        const number = next && (/^\d/u.test(next[1]) || /^ein(?:e|em|er|es)?$/u.test(norm(next[1])) ||
+          (lemmas.get(norm(next[1])) || []).some(e => ["Zahlwort","numeral"].includes(e.type)));
+        return {entry,choice:number ? "own" : "window"};
+      }
+      if (!DETERMINER_WORD.test(det)) return {entry,choice:"window"};
+      return null;
+    }
     function generalAdjectiveNoun(word, context, candidates) {
       if (!/^[A-ZÄÖÜ][a-zäöüß]/u.test(word) || !context || !Number.isInteger(context.tokenOffset)) return null;
       // Inside the sentence a verb homograph without a construction does not block the nominal reading (wie die Verrückten — verrückten of
@@ -5205,7 +5265,11 @@ function apostropheText(text) {
       // Rechtes — not des Rechtes of das Recht; nichts Gutes)
       const markerHomograph = c => NOMINAL_MARKERS.has(determiner) && determiner !== "was" && ending === "es" &&
         ["Nomen","name"].includes(canonicalPos(c.pos)) && [base,stem0].includes(norm(c.lemma));
-      if (others.length && !(opener && others.every(c => outsideHomograph(c) || ownHomograph(c) || markerHomograph(c)))) return null;
+      // (3а) our card with person_reading whose form is not its own alone (personReadingChoice) blocks nothing — the person stands beside it
+      const personCard = personReadingChoice(word,context);
+      const ownReading = c => c.source === "main" && canonicalPos(c.pos) === "Nomen" && !!personCard && personCard.choice !== "own" &&
+        c.dictionaryId === personCard.entry.id;
+      if (others.length && !(opener && others.every(c => outsideHomograph(c) || ownHomograph(c) || markerHomograph(c) || ownReading(c)))) return null;
       const {sentence,tokens,index} = slot, next = tokens[index+1];
       // A compound hyphen or any capitalised next word (a head or part of a name:
       // die Neue Zürcher Zeitung) keeps the adjective attributive.
@@ -17165,7 +17229,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // Deutschen)? Not die Weise «способ» beside der Weise (no such forms; die Katze — zwei Katzen). `mixedOnly`: the first sign alone.
     function declinedAsAdjective(entry, {mixedOnly = false} = {}) {
       const word = String(entry?.word || '');
-      if (!/[a-zäöüß]e$/u.test(word)) return false;
+      if (!/[a-zäöüß]e$/u.test(word) || entry?.person_reading) return false;
       const escaped = word.replace(/[.*+?^${}()|[\]\\]/gu,'\\$&');
       const signs = mixedOnly ? `ein\\s+${escaped}r` : `ein\\s+${escaped}r|zwei\\s+${escaped}|des\\s+${escaped}n`;
       return new RegExp(`(?:^|·)\\s*(?:${signs})\\s*(?:·|$)`,'u').test(String(entry.declension_forms || ''));
@@ -23401,6 +23465,42 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (resolution.selected) resolution.selected = resolution.candidates.find(c => vocabularyIdentity(c) === vocabularyIdentity(resolution.selected)) || resolution.selected;
         if (resolution.preferred) resolution.preferred = resolution.candidates.find(c => vocabularyIdentity(c) === vocabularyIdentity(resolution.preferred)) || resolution.preferred;
       };
+      // (3а) our card with person_reading and the nominalized adjective of the person: the form decides (personReadingChoice) — the card
+      // alone, the person alone (its text the person's light record), the neuter nominalization, or the window of the card and the person
+      { const pick = personReadingChoice(word, context);
+        const own = pick && resolution.candidates.find(c => c.source === "main" && c.dictionaryId === pick.entry.id);
+        const nominal = resolution.candidates.filter(c => c.usage?.role === "nominalized" && c.usage?.kind === "adjective");
+        const record = pick && lightRecords.find(e => e.id === pick.entry.person_reading.light);
+        // the nominalized reading with the person's text (its heading by the form: der Fremde); ownHeadword keeps the Russian record of the
+        // spelling Fremde / Dicke away (Dicke «толщина» is the card's word, not the person)
+        const person = record ? nominal.map(c => ({...c, translation:{en:String(record.translation_en || ""), ru:String(record.translation_ru || "")},
+          usage:{...c.usage, noun:{lemma:record.word, translation:{en:String(record.translation_en || ""), ru:String(record.translation_ru || "")}}, ownHeadword:true}, light:record.id})) : nominal;
+        // the outside readings of the person's spelling (fremder «stranger») give way to the record
+        const outside = c => record && c.source === "fallback" && !c.usage && canonicalPos(c.pos) === "Nomen" &&
+          [norm(record.word), ...(record.forms || []).map(norm)].includes(norm(c.lemma));
+        if (pick && pick.choice === "own" && own) {
+          resolution.candidates = resolution.candidates.filter(c => !nominal.includes(c));
+          resolution.selected = own; resolution.preferred = own;
+        } else if (pick && pick.choice === "neuter") {
+          resolution.candidates = resolution.candidates.filter(c => c !== own);
+          if (resolution.selected === own) { resolution.selected = nominal.length === 1 ? nominal[0] : null; resolution.preferred = resolution.selected; }
+        } else if (pick && pick.choice === "person" && !nominal.length && record && !pick.title) {
+          // (no nominalized reading beside the card — der große Dicke, an adjective before: the person's record, its heading the word of the
+          // card with the article of the form)
+          const article = /r$/u.test(norm(word)) && norm(word) !== norm(pick.entry.word) || pick.choice === "person" && /^(?:der|dies|jen)/u.test(String(pick.det || "")) ? "der" : null;
+          const c = {...lightCandidate(record, word), lemma:pick.entry.word, ...(article ? {nounArticle:article} : {})};
+          resolution.candidates = [c, ...resolution.candidates.filter(x => x !== own && !outside(x))];
+          resolution.selected = c; resolution.preferred = c;
+        } else if (pick && pick.choice === "person" && (own || nominal.length)) {
+          // (no nominalized reading — after a capital word, Camus Der Fremde, the rule of the nominalization reads a name: the card goes all
+          // the same, the outside readings stay)
+          const rest = resolution.candidates.filter(c => c !== own && !nominal.includes(c) && !(person.length && outside(c)));
+          resolution.candidates = [...person, ...rest];
+          resolution.selected = person.length === 1 ? person[0] : resolution.candidates.length === 1 ? resolution.candidates[0] : null;
+          resolution.preferred = resolution.selected;
+        } else if (pick && pick.choice === "window" && own && person.length) {
+          resolution.candidates = [own, ...person]; resolution.selected = null; resolution.preferred = null; resolution.status = "ambiguous";
+        } }
       // the light records: (2) over a reading of the external dictionary with the same word and part of speech — its
       // text and fields; (3) a word no dictionary reads — the record is the spare reading (create: lightOver / lightCandidate)
       if (lightRecords.length) {
