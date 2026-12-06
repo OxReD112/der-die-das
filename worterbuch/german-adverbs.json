@@ -5291,14 +5291,14 @@
   {
     "id": "adverb-437",
     "word": "daran",
-    "translation_ru": "об этом, о нём (думать, помнить), в это (верить); на этом, на нём, за это (держаться)",
-    "translation_en": "of it, about it (to think, remember), in it (to believe); on it, at it, to it",
+    "translation_ru": "об этом, о нём (думать, помнить), в это (верить), в этом (сомневаться); на этом, на нём, за это (держаться)",
+    "translation_en": "of it, about it (to think, remember), in it (to believe), about it (to doubt); on it, at it, to it",
     "example_de": "Denk bitte daran, die Tür abzuschließen.",
     "example_ru": "Пожалуйста, не забудь запереть дверь.",
     "example_en": "Please remember to lock the door.",
     "example_cloze": "Denk bitte {{c1::daran}}, die Tür abzuschließen.",
-    "usage_note_ru": "Заменяет an + вещь; для людей — an + местоимение (an ihn). С глаголами и прилагательными с an: daran denken — помнить об этом, daran glauben — верить в это, daran arbeiten — работать над этим, interessiert daran — заинтересован в этом. Es liegt daran, dass … — Дело в том, что … Разговорно: dran.",
-    "usage_note_en": "Replaces an + a thing; for people use an + pronoun (an ihn). With verbs and adjectives taking an: daran denken — to remember it, daran glauben — to believe in it, daran arbeiten — to work on it, interessiert daran — interested in it. Es liegt daran, dass … — It's because … Colloquially: dran."
+    "usage_note_ru": "Заменяет an + вещь; для людей — an + местоимение (an ihn). С глаголами и прилагательными с an: daran denken — помнить об этом, daran glauben — верить в это, daran zweifeln — сомневаться в этом, daran arbeiten — работать над этим, interessiert daran — заинтересован в этом. Es liegt daran, dass … — Дело в том, что … Разговорно: dran.",
+    "usage_note_en": "Replaces an + a thing; for people use an + pronoun (an ihn). With verbs and adjectives taking an: daran denken — to remember it, daran glauben — to believe in it, daran zweifeln — to doubt it, daran arbeiten — to work on it, interessiert daran — interested in it. Es liegt daran, dass … — It's because … Colloquially: dran."
   },
   {
     "id": "adverb-438",

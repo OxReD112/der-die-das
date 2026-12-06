@@ -187,8 +187,8 @@
     "id": "preposition-006",
     "type": "preposition",
     "word": "von",
-    "translation_ru": "от, с, из (откуда); кем, чем (в пассиве, при причастии); о (рассказывать о, слышать о); принадлежность (вместо Genitiv)",
-    "translation_en": "from; by (passive, participle); about (erzählen von), of (hören von); of (possession)",
+    "translation_ru": "от, с, из (откуда); кем, чем (в пассиве, при причастии); о (рассказывать о, слышать о); (вместо родительного падежа) кого-, чего-либо, принадлежность",
+    "translation_en": "from; by (passive, participle); about (erzählen von), of (hören von); of (instead of the genitive, possession)",
     "example_de": "Das Geschenk ist von meiner Oma.",
     "example_ru": "Подарок от моей бабушки.",
     "example_en": "The present is from my grandma.",
@@ -212,8 +212,8 @@
     "forms": null,
     "forms_note_ru": "Слитная форма: vom = von dem.",
     "forms_note_en": "Contracted form: vom = von dem.",
-    "usage_note_ru": "Откуда: von der Arbeit — с работы, vom Arzt — от врача. Время: von 9 bis 17 Uhr — с 9 до 17 часов. О чём: Er erzählt von seiner Reise. — Он рассказывает о своей поездке. Принадлежность, особенно в разговорной речи: das Auto von meinem Bruder = das Auto meines Bruders — машина моего брата. Кем сделано — в пассиве и при причастии: Das Buch wurde von Kafka geschrieben. — Книга написана Кафкой; die von ihr geleitete Schule — школа, которой она руководит.",
-    "usage_note_en": "Where from: von der Arbeit — from work, vom Arzt — from the doctor's. Time: von 9 bis 17 Uhr — from 9 to 5. About: Er erzählt von seiner Reise. — He talks about his trip. Possession, especially in speech: das Auto von meinem Bruder = das Auto meines Bruders — my brother's car. The doer — in the passive and with a participle: Das Buch wurde von Kafka geschrieben. — The book was written by Kafka; die von ihr geleitete Schule — the school run by her.",
+    "usage_note_ru": "Откуда: von der Arbeit — с работы, vom Arzt — от врача. Время: von 9 bis 17 Uhr — с 9 до 17 часов. О чём: Er erzählt von seiner Reise. — Он рассказывает о своей поездке. Принадлежность, особенно в разговорной речи: das Auto von meinem Bruder = das Auto meines Bruders — машина моего брата. Кем сделано — в пассиве и при причастии: Das Buch wurde von Kafka geschrieben. — Книга написана Кафкой; die von ihr geleitete Schule — школа, которой она руководит. Вместо родительного падежа (часто): der Bau von Häusern — строительство домов, eine Freundin von mir — моя подруга.",
+    "usage_note_en": "Where from: von der Arbeit — from work, vom Arzt — from the doctor's. Time: von 9 bis 17 Uhr — from 9 to 5. About: Er erzählt von seiner Reise. — He talks about his trip. Possession, especially in speech: das Auto von meinem Bruder = das Auto meines Bruders — my brother's car. The doer — in the passive and with a participle: Das Buch wurde von Kafka geschrieben. — The book was written by Kafka; die von ihr geleitete Schule — the school run by her. Instead of the genitive (often): der Bau von Häusern — the building of houses, eine Freundin von mir — a friend of mine.",
     "search_forms": [
       "von"
     ],

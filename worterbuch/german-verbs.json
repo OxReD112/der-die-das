@@ -17361,11 +17361,11 @@
   {
     "id": "verb-327",
     "infinitive": "stören",
-    "translation_ru": "мешать; беспокоить",
-    "translation_en": "to disturb; to bother",
+    "translation_ru": "мешать; беспокоить; нарушать (порядок, связь, отношения), создавать помехи",
+    "translation_en": "to disturb; to bother; to disrupt, to interfere with (order, reception, relations)",
     "auxiliary": "haben",
-    "usage_note_ru": "Bitte nicht stören! — Не беспокоить!",
-    "usage_note_en": "Bitte nicht stören! — Do not disturb!",
+    "usage_note_ru": "Bitte nicht stören! — Не беспокоить! Нарушать: die Ruhe und Ordnung stören — нарушать покой и порядок; eine gestörte Verbindung — нарушенная связь.",
+    "usage_note_en": "Bitte nicht stören! — Do not disturb! To disrupt: die Ruhe und Ordnung stören — to disturb the peace; eine gestörte Verbindung — a disrupted connection.",
     "example_de": "Entschuldigung, störe ich?",
     "example_cloze": "Entschuldigung, {{c1::störe}} ich?",
     "example_ru": "Извините, я не помешаю?",
@@ -19399,8 +19399,6 @@
     "translation_ru": "отвлекать",
     "translation_en": "to distract",
     "auxiliary": "haben",
-    "usage_note_ru": "Отвлечься — sich ablenken.",
-    "usage_note_en": "To take your mind off something: sich ablenken.",
     "example_de": "Das Handy lenkt mich beim Lernen ab.",
     "example_cloze": "Das Handy {{c1::lenkt}} mich beim Lernen {{c1::ab}}.",
     "example_ru": "Телефон отвлекает меня от учёбы.",
@@ -19440,6 +19438,13 @@
         "ihr": "lenktet ab",
         "sie": "lenkten ab"
       }
+    },
+    "reflexive": {
+      "translation_ru": "отвлекаться",
+      "translation_en": "to take one's mind off things, to distract oneself",
+      "example_de": "Nach der Arbeit lenke ich mich mit Musik ab.",
+      "example_ru": "После работы я отвлекаюсь музыкой.",
+      "example_en": "After work I take my mind off things with music."
     }
   },
   {
@@ -59965,8 +59970,8 @@
   {
     "id": "verb-1179",
     "infinitive": "sich einlassen",
-    "translation_ru": "соглашаться (на что-либо), ввязываться (во что-либо); (неодобр.) связываться (с кем-либо)",
-    "translation_en": "to agree to, to get involved in; (derogatory) to get involved with (someone)",
+    "translation_ru": "соглашаться, заниматься (кем-либо), ввязываться; (неодобр.) связываться (с кем-либо)",
+    "translation_en": "to agree to, to engage with (someone), to get involved in; (derogatory) to get involved with (someone)",
     "auxiliary": "haben",
     "example_de": "Auf so einen riskanten Deal würde ich mich nie einlassen.",
     "example_cloze": "Auf so einen riskanten Deal würde ich mich nie {{c1::einlassen}}.",
@@ -60002,10 +60007,10 @@
     "complements": [
       {
         "pattern": "auf + Akkusativ",
-        "note_ru": "соглашаться на что-либо, ввязываться во что-либо",
-        "note_en": "to agree to, to get involved in something",
-        "meaning_ru": "соглашаться (на что-либо), ввязываться (во что-либо)",
-        "meaning_en": "to agree to, to get involved in"
+        "note_ru": "соглашаться на что-либо, заниматься кем-, чем-либо (уделять внимание), ввязываться во что-либо: Sie lässt sich auf jeden Schüler ein.",
+        "note_en": "to agree to something, to engage with someone or something (to give one's attention), to get involved in something: Sie lässt sich auf jeden Schüler ein.",
+        "meaning_ru": "соглашаться, заниматься (кем-либо), ввязываться",
+        "meaning_en": "to agree to, to engage with (someone), to get involved in"
       },
       {
         "pattern": "mit + Dativ",

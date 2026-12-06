@@ -24128,6 +24128,45 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Als ob / Als wenn with a capital inside the sentence opens a verse line (… so heimisch dort,
       // Als ob es Wahrheit wär'.) — the capital is no evidence there; the pair is read as at the start of the sentence.
       const verseAsIf = j => keys[j] === "als" && ["ob","wenn"].includes(keys[j+1]) && clause[j+1] === clause[j] && /^\p{Ll}/u.test(tokens[j+1]?.[0] ?? "");
+      // `tail_choice` (advisor 5.12; 112 wie geht es (dir)?): the rest of the part after the pattern (to und / oder or a comma). A dative «to
+      // whom» outside a prepositional group — a dative pronoun (the shared DATIVE_ONLY_PRONOUN_WORD, CONSTRUCTION_REFLEXIVE_DATIVE, ihr) or a
+      // group whose determiner shows the dative (determinerCasesAt: deiner Mutter, dem Projekt, der Firma) → "yes", whatever follows (Wie geht
+      // es dir in Berlin?). Else a way or a manner → "no": zu / zum / zur but zu Hause, nach without a determiner (nach Berlin, nach Hause),
+      // ins / in with a determiner of the accusative, not of the dative (in den Park, in die Stadt), über, durch, am …sten, a comparative of our adjective cards (comparativeForms,
+      // irregularComparatives: schneller, besser), a direction adverb (the shared DIRECTION_ADVERB: dahin, zurück). Else any other prepositional
+      // group → "window" (in Berlin, bei euch, auf Deutsch, ohne Auto, mit dem Bus, nach der Operation, zu Hause, seit gestern — by form both
+      // «how are things» and «how to get there»). Nothing of these → "yes" (Wie geht es hier?, Wie geht es Anna?).
+      // The record may name words of the rest that are read as such a group (`tail_window`: 112 hier, da, dort — «how are things there» /
+      // «how to get there»; advisor 5.12, Alena).
+      // particle — a word of the pattern has a separable particle at the end of its part (particleEndAt — the reader's own search): a way, read before a
+      // group of place (Wie geht es da lang? — langgehen; advisor 5.12); a dative still wins (Wie geht es dir da lang?).
+      const tailChoice = (flat, m, particle) => {
+        const last = Math.max(...flat); let dative = false, way = false, group = false;
+        for (let k = last + 1; k < tokens.length && clause[k] === clause[last] && !/^(?:und|oder)$/u.test(keys[k]) &&
+            !/,/u.test(tokenGap(sentence, tokens, k-1, k)); k++) {
+          const w = keys[k];
+          if (w === "am" && /sten$/u.test(keys[k+1] || "")) { way = true; k++; continue; }
+          const p = basePreposition(tokens[k][0]);
+          if (prepositions.has(p) && /^\p{Ll}/u.test(tokens[k][0])) {
+            // the group: the words up to its noun (capitalised) or the next preposition
+            let end = k; while (end + 1 < tokens.length && clause[end+1] === clause[k] && !/^(?:und|oder)$/u.test(keys[end+1]) &&
+              !prepositions.has(basePreposition(tokens[end+1][0])) && !(end > k && /^\p{Lu}/u.test(tokens[end][0]))) end++;
+            const next = keys[k+1] || "", det = k + 1 <= end && determinerFeatures(tokens[k+1][0]);
+            // (after a preposition only its cases count: in die Stadt — the accusative, its nominative is no reading here)
+            const accusative = k + 1 <= end && (cs => cs.has("accusative") && !cs.has("dative"))(determinerCasesAt(end));
+            if (p === "zu" && next !== "hause" || p === "nach" && !det || p === "in" && (w === "ins" || accusative) || p === "über" || p === "durch") way = true;
+            else group = true;
+            k = end; continue;
+          }
+          if (DATIVE_ONLY_PRONOUN_WORD.test(w) || CONSTRUCTION_REFLEXIVE_DATIVE.includes(w) || w === "ihr") { dative = true; continue; }
+          if ([].concat(m.tail_window || []).includes(w)) { group = true; continue; }
+          if (/^\p{Lu}/u.test(tokens[k][0]) && (cs => cs.size > 0 && cs.has("dative") && !cs.has("nominative") && !cs.has("accusative"))(determinerCasesAt(k))) { dative = true; continue; }
+        // (den / meinen … + the noun: the dative plural by the noun's number — the shared enDeterminerCase: den Leuten, den alten Eltern)
+        if (/^\p{Lu}/u.test(tokens[k][0]) && (j => j > last && PHRASE_EN_DET.test(keys[j]) && enDeterminerCase(tokens, k) === "Dativ")(
+          (j => { while (j > last && /^\p{Ll}/u.test(tokens[j][0]) && !determinerFeatures(tokens[j][0]) && !PHRASE_EN_DET.test(keys[j])) j--; return j; })(k - 1))) { dative = true; continue; }
+          if (irregularComparatives.has(w) || comparativeForms.has(w) && !/^\p{Lu}/u.test(tokens[k+1]?.[0] || "") || DIRECTION_ADVERB.test(w)) way = true;
+        }
+        return dative ? "yes" : way || particle ? "no" : group ? "window" : "yes"; };
       // The cases the determiner of the noun at i shows (advisor 4.12, п. 9а): the nearest determiner before it in its part over lower-case
       // words (einen kurzen Blick), its features (the shared determinerFeatures) that agree with our noun card of the word — its gender by
       // the article, the singular; its plural form the plural. No determiner, or no noun card — an empty set.
@@ -24601,6 +24640,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // the expression» (Der Plan ist dabei, die Kosten zu senken — «план в том, чтобы…», the same form as Die Regierung ist dabei, …);
             // no subject at all — not the expression (Wichtig ist dabei, … zu …).
             let subjectWindow = particleVerb === "window";
+            // `tail_choice` (advisor 5.12, 112 wie geht es): the rest of the part after the pattern decides — tailChoice below
+            if (m.tail_choice) { const tail = tailChoice(flat, m, flat.some(k => particleEndAt(k, flat) >= 0)); if (tail === "no") return; if (tail === "window") subjectWindow = true; }
             if (m.subject_choice) {
               const own = k => (forms.get(keys[k]) || []).map(e => e.type);
               let kind = "none";

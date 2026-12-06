@@ -305,8 +305,8 @@
   {
     "id": "adjective-005",
     "word": "lang",
-    "translation_ru": "длинный; долгий; долго",
-    "translation_en": "long; for a long time",
+    "translation_ru": "длинный; долгий; долго; (после указания срока) в течение, на протяжении",
+    "translation_en": "long; for a long time; (after a period of time) for, long",
     "parts_of_speech": [
       "Adjektiv",
       "Adverb"
@@ -351,8 +351,8 @@
         "example_usage": "Adverbial"
       }
     ],
-    "usage_note_ru": "Wie lange? — Как долго? В разговорной речи также lang: Wie lang dauert das?",
-    "usage_note_en": "Wie lange? — How long? In speech also lang: Wie lang dauert das?"
+    "usage_note_ru": "Wie lange? — Как долго? В разговорной речи также lang: Wie lang dauert das? После указания срока — «в течение»: drei Wochen lang — в течение трёх недель, den ganzen Tag lang — весь день.",
+    "usage_note_en": "Wie lange? — How long? In speech also lang: Wie lang dauert das? After a period of time — «for»: drei Wochen lang — for three weeks, den ganzen Tag lang — all day long."
   },
   {
     "id": "adjective-093",
@@ -19622,8 +19622,8 @@
   {
     "id": "adjective-adverb-464",
     "word": "auffällig",
-    "translation_ru": "заметный, бросающийся в глаза, броский; заметно, броско; необычный, подозрительный; необычно, подозрительно",
-    "translation_en": "noticeable, eye-catching, flashy; noticeably, conspicuously; unusual, suspicious; unusually, suspiciously",
+    "translation_ru": "заметный, бросающийся в глаза, броский; заметно, броско; необычный, странный, подозрительный; необычно, странно, подозрительно",
+    "translation_en": "noticeable, eye-catching, flashy; noticeably, conspicuously; unusual, strange, suspicious; unusually, strangely, suspiciously",
     "parts_of_speech": [
       "Adjektiv",
       "Adverb"

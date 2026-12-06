@@ -1567,15 +1567,15 @@
   "id": "light-0156",
   "word": "einbinden",
   "pos": "verb",
-  "translation_en": "to wrap, to bandage; to bind, to cover; to involve, to integrate",
-  "translation_ru": "завёртывать, перевязывать; переплетать; вовлекать, включать",
+  "translation_en": "to involve, to integrate; to wrap, to bandage; to bind, to cover",
+  "translation_ru": "вовлекать, включать (во что-либо); завёртывать, перевязывать; переплетать",
   "complements": [
    {
     "pattern": "in + Akkusativ",
     "source": "Duden: «ein Werk in rotes Leder einbinden»; «ein Gebiet ins Verkehrsnetz einbinden»",
     "source_kind": "duden",
-    "note_ru": "переплетать во что-либо; включать во что-либо: ein Buch in Leder einbinden; die Eltern in die Planung einbinden",
-    "note_en": "to bind in something; to integrate into something: ein Buch in Leder einbinden; die Eltern in die Planung einbinden"
+    "note_ru": "включать во что-либо; переплетать во что-либо: die Eltern in die Planung einbinden; ein Buch in Leder einbinden",
+    "note_en": "to integrate into something; to bind in something: die Eltern in die Planung einbinden; ein Buch in Leder einbinden"
    }
   ]
  },
@@ -7105,5 +7105,82 @@
    "translation_en": "(elevated) to be content (with something)"
   },
   "id": "light-0472"
+ },
+ {
+  "word": "zerreiben",
+  "pos": "verb",
+  "translation_ru": "растирать, перетирать (в порошок); (перен.) уничтожать, изматывать",
+  "translation_en": "to grind (down), to crush (to powder); (figurative) to destroy, to wear down",
+  "auxiliary": "haben",
+  "reflexive": {
+   "translation_ru": "(перен.) изматываться, выбиваться из сил",
+   "translation_en": "(figurative) to wear oneself out"
+  },
+  "id": "light-0473"
+ },
+ {
+  "word": "jüngst",
+  "pos": "adv",
+  "translation_ru": "(устарев.) недавно, на днях",
+  "translation_en": "(dated) recently, the other day",
+  "id": "light-0474"
+ },
+ {
+  "word": "englischsprachig",
+  "pos": "adj",
+  "translation_ru": "англоязычный (о тексте, издании); англоговорящий (о населении)",
+  "translation_en": "English-language (of a text, a publication); English-speaking (of people)",
+  "id": "light-0475"
+ },
+ {
+  "word": "heranwachsend",
+  "pos": "adj",
+  "translation_ru": "подрастающий",
+  "translation_en": "growing up, adolescent",
+  "id": "light-0476"
+ },
+ {
+  "word": "Heranwachsende",
+  "pos": "noun",
+  "gender": [
+   "m",
+   "f"
+  ],
+  "plural": "Heranwachsenden",
+  "forms": [
+   "Heranwachsender"
+  ],
+  "translation_ru": "подросток, молодой человек, девушка; (юр.) лицо от 18 до 20 лет",
+  "translation_en": "adolescent, young person; (law) young adult (aged 18 to 20)",
+  "id": "light-0477"
+ },
+ {
+  "word": "Zubettgehen",
+  "pos": "noun",
+  "gender": "n",
+  "forms": [
+   "Zubettgehens"
+  ],
+  "translation_ru": "отход ко сну",
+  "translation_en": "going to bed, bedtime",
+  "id": "light-0478"
+ },
+ {
+  "word": "Schnitzeljagd",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Schnitzeljagden",
+  "translation_ru": "(детская) игра-поиск по следу, по подсказкам, квест; (спорт.) конная охота по бумажному следу",
+  "translation_en": "paper chase, scavenger hunt (children's game); (sports) paper chase on horseback (a hunt following a paper trail)",
+  "id": "light-0479"
+ },
+ {
+  "word": "langgehen",
+  "pos": "verb",
+  "auxiliary": "sein",
+  "separable_prefix": "lang",
+  "translation_ru": "(разг.) идти вдоль (дороги, улицы, берега), идти туда, в ту сторону; (разг.) знать, что к чему (wissen, wo es langgeht)",
+  "translation_en": "(colloquial) to go along, to walk along (a road, a street, a bank), to go that way; (colloquial) to know the score (wissen, wo es langgeht)",
+  "id": "light-0480"
  }
 ]
