@@ -8700,11 +8700,11 @@
   {
     "id": "verb-161",
     "infinitive": "liegen",
-    "translation_ru": "лежать; находиться; зависеть (от кого-либо), происходить (из-за кого-, чего-либо)",
-    "translation_en": "to lie; to be (located); to be up to (someone), to be due to (someone, something)",
+    "translation_ru": "лежать; находиться; зависеть (от кого-либо), происходить (из-за кого-, чего-либо); быть важным, дорогим (кому-либо)",
+    "translation_en": "to lie; to be (located); to be up to (someone), to be due to (someone, something); to matter (to someone), to be important (to someone)",
     "auxiliary": "haben",
-    "usage_note_ru": "На юге Германии, в Австрии и Швейцарии Perfekt с sein: ist gelegen. Зависеть, происходить из-за — обычно безлично, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — Удастся ли проект, теперь зависит от вас.",
-    "usage_note_en": "In southern Germany, Austria and Switzerland the perfect takes sein: ist gelegen. To be up to, to be due to — usually impersonal, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — Whether the project succeeds is now up to you.",
+    "usage_note_ru": "На юге Германии, в Австрии и Швейцарии Perfekt с sein: ist gelegen. Зависеть, происходить из-за — обычно безлично, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — Удастся ли проект, теперь зависит от вас. Быть важным, дорогим — jemandem liegt viel / nichts an jemandem, etwas: Mir liegt viel an dir. — Ты мне очень дорог.",
+    "usage_note_en": "In southern Germany, Austria and Switzerland the perfect takes sein: ist gelegen. To be up to, to be due to — usually impersonal, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — Whether the project succeeds is now up to you. To matter — jemandem liegt viel / nichts an jemandem, etwas: Mir liegt viel an dir. — You mean a lot to me.",
     "example_de": "Das Handy liegt auf dem Tisch.",
     "example_cloze": "Das Handy {{c1::liegt}} auf dem Tisch.",
     "example_ru": "Телефон лежит на столе.",
@@ -8733,6 +8733,36 @@
         "pattern": "in / auf / an … + Dativ",
         "note_ru": "где? — место: Wechselpräposition с Dativ",
         "note_en": "where? — location: two-way preposition + Dativ"
+      },
+      {
+        "pattern": "an + Dativ",
+        "meaning_ru": "зависеть (от кого-либо), происходить (из-за кого-, чего-либо)",
+        "meaning_en": "to be up to (someone), to be due to (someone, something)",
+        "no_object": "Dativ",
+        "group_forms": [
+          "da-form",
+          "wo-form",
+          "personal-pronoun"
+        ],
+        "note_ru": "es liegt an jemandem, etwas — зависит от кого-либо, дело в ком-, чём-либо: Woran liegt es? Es liegt an dir.",
+        "note_en": "es liegt an jemandem, etwas — it is up to someone, it is due to someone or something: Woran liegt es? Es liegt an dir.",
+        "source": "Duden liegen 9.1 (von jemandes Entscheidung abhängen; es liegt ganz allein an / bei dir, ob …); 9.2 (Grammatik: unpersönlich): «durch jemanden, etwas verschuldet, begründet, verursacht sein; auf etwas zurückzuführen sein»; ich weiß nicht, woran es liegt; es lag an ihm",
+        "source_kind": "duden"
+      },
+      {
+        "pattern": "an + Dativ",
+        "meaning_ru": "быть важным, дорогим (кому-либо)",
+        "meaning_en": "to matter (to someone), to be important (to someone)",
+        "group_forms": [
+          "da-form",
+          "wo-form",
+          "personal-pronoun"
+        ],
+        "requires_object": "Dativ",
+        "note_ru": "jemandem liegt viel / nichts an jemandem, etwas — кому-либо очень важен / совсем не важен кто-, что-либо: Mir liegt viel an dir. Ihm liegt nichts daran.",
+        "note_en": "jemandem liegt viel / nichts an jemandem, etwas — someone or something matters a lot / not at all to someone: Mir liegt viel an dir. Ihm liegt nichts daran.",
+        "source": "Duden liegen 10.2: «zu den Menschen, Dingen usw. gehören, auf die jemand Wert legt bzw. die jemand schätzt …»; es lag mir viel an ihrer Mitarbeit",
+        "source_kind": "duden"
       }
     ],
     "lookup_forms": {
