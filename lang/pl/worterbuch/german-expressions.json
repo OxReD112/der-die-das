@@ -4537,5 +4537,45 @@
   ],
   "_src": "f9f7e798",
   "_src_reader": "030f5fd3"
+ },
+ "expression-485": {
+  "translation_pl": "najwyraźniej, jak się wydaje",
+  "example_pl": "Najwyraźniej spóźnił się na pociąg.",
+  "notes_pl": [
+   "Słowa stoją obok siebie i się nie zmieniają; na początku zdania lub w środku: Sie ist allem Anschein nach schon nach Hause gegangen. Wariant dem Anschein nach — to samo znaczenie: Dem Anschein nach war alles in Ordnung.",
+   "Nie mylić: sich den Anschein geben — udawać; nach allem, was … — po tym wszystkim, co …"
+  ],
+  "_src": "3b1b74df",
+  "_src_reader": "46e79560"
+ },
+ "expression-486": {
+  "translation_pl": "postawić wszystko na jedną kartę, ryzykować wszystkim",
+  "example_pl": "Stawia wszystko na jedną kartę.",
+  "notes_pl": [
+   "Części stoją w ramie zdania: Man sollte nicht alles auf eine Karte setzen. Nie mylić ze znaczeniem dosłownym: Er setzt seinen Namen auf die Karte — wpisuje swoje imię na kartkę."
+  ],
+  "_src": "4fe85e83",
+  "_src_reader": "fbf8bf6e"
+ },
+ "expression-487": {
+  "translation_pl": "postawić na niewłaściwą kartę, postawić na złego konia",
+  "example_pl": "Tym projektem firma postawiła na niewłaściwą kartę.",
+  "notes_pl": [
+   "O poparciu sprawy lub osoby, które okazały się błędem lub porażką: Sie hat bei der Wahl auf die falsche Karte gesetzt."
+  ],
+  "_src": "5e06e66f",
+  "_src_reader": "adfadc82"
+ },
+ "expression-488": {
+  "translation_pl": "podobać się, sprawiać przyjemność (komuś)",
+  "example_pl": "To mi się podoba.",
+  "notes_pl": [
+   "Komu się podoba — Dativ, podmiotem jest rzecz lub zajęcie: Das Kochen macht ihm Spaß. — Lubi gotować. Es hat uns allen Spaß gemacht. — Wszystkim nam się podobało. Macht es dir Spaß? — Podoba ci się?",
+   "(pot.) Także „żartować”, zwykle z nur, doch: Keine Sorge, ich mache nur Spaß. — Nie martw się, tylko żartuję. Z formy nie zawsze widać, które to znaczenie: Die Kinder machen viel Spaß. — Z dziećmi jest wesoło.",
+   "Nie mylić: Mach keinen Spaß! — (pot.) Niemożliwe!; Du machst mir vielleicht Spaß! — (iron.) No wiesz co!; sich einen Spaß daraus machen, … zu … — znajdować (psotną) przyjemność w tym, żeby …; zum Spaß — dla żartu, dla przyjemności; Spaß beiseite — żarty na bok.",
+   "Pisownia Spass — wariant austriacki i pisownia szwajcarska (bez ß)."
+  ],
+  "_src": "b2ac99da",
+  "_src_reader": "15e5bde8"
  }
 }

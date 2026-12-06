@@ -29209,5 +29209,53 @@
   ],
   "_src": "4eb4d8f5",
   "_src_reader": "501fca66"
+ },
+ "verb-2807": {
+  "translation_pl": "przeprzęgać (konie); (elektr.) transformować (prąd)",
+  "usage_note_pl": "Rozdzielny: spannt um, spannte um, hat umgespannt; umzuspannen. die Pferde umspannen; den Strom auf 12 Volt umspannen. Nie mylić: umspannen (nierozdzielny: umspannt, hat umspannt) — obejmować, ogarniać.",
+  "example_pl": "Przy zajeździe przeprzęgnięto konie.",
+  "complements": [
+   {
+    "note_pl": "przeprzęgać kogoś, transformować coś"
+   }
+  ],
+  "_src": "6e83a1e7",
+  "_src_reader": "3e7720c8"
+ },
+ "verb-2808": {
+  "translation_pl": "obejmować (rękami), ogarniać; obejmować, zawierać (okres, obszar)",
+  "usage_note_pl": "Nierozdzielny: umspannt, umspannte, hat umspannt; zu umspannen. einen Ball mit beiden Händen umspannen — objąć piłkę obiema rękami; die Ausstellung umspannt drei Jahrzehnte — wystawa obejmuje trzy dziesięciolecia. Nie mylić: umspannen (rozdzielny: spannt um, hat umgespannt) — przeprzęgać.",
+  "example_pl": "Matka objęła małą rączkę dziecka.",
+  "complements": [
+   {
+    "note_pl": "obejmować, ogarniać kogoś, coś"
+   }
+  ],
+  "_src": "d40b81fb",
+  "_src_reader": "ab2fe41f"
+ },
+ "verb-2809": {
+  "translation_pl": "przekładać, przenosić (w inne miejsce przechowywania)",
+  "usage_note_pl": "Rozdzielny: lagert um, lagerte um, hat umgelagert; umzulagern. Waren, Akten umlagern; einen Kranken umlagern — przełożyć chorego. Nie mylić: umlagern (nierozdzielny: umlagert, hat umlagert) — otaczać, obstępować.",
+  "example_pl": "Zimą jabłka przenosi się do piwnicy.",
+  "complements": [
+   {
+    "note_pl": "przekładać coś, kogoś"
+   }
+  ],
+  "_src": "cae00e67",
+  "_src_reader": "36934c15"
+ },
+ "verb-2810": {
+  "translation_pl": "otaczać, obstępować (tłumem), oblegać",
+  "usage_note_pl": "Nierozdzielny: umlagert, umlagerte, hat umlagert; zu umlagern. Często w stronie biernej: von Fans umlagert sein — być otoczonym przez fanów. Nie mylić: umlagern (rozdzielny: lagert um, hat umgelagert) — przekładać.",
+  "example_pl": "Fani obstąpili wejście do hotelu.",
+  "complements": [
+   {
+    "note_pl": "otaczać, obstępować kogoś, coś"
+   }
+  ],
+  "_src": "f1c81622",
+  "_src_reader": "e7ffe1f5"
  }
 }

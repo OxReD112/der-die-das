@@ -29203,5 +29203,53 @@
   ],
   "_src": "4eb4d8f5",
   "_src_reader": "501fca66"
+ },
+ "verb-2807": {
+  "translation_tr": "(atları) değiştirmek, yeniden arabaya koşmak; (elektrik) (akımı) dönüştürmek",
+  "usage_note_tr": "Ayrılabilen: spannt um, spannte um, hat umgespannt; umzuspannen. die Pferde umspannen; den Strom auf 12 Volt umspannen. Karıştırılmamalı: ayrılmayan umspannen (umspannt, hat umspannt) — kavramak, kapsamak.",
+  "example_tr": "Hanın önünde atlar değiştirildi.",
+  "complements": [
+   {
+    "note_tr": "atları değiştirmek, bir şeyi dönüştürmek"
+   }
+  ],
+  "_src": "6e83a1e7",
+  "_src_reader": "3e7720c8"
+ },
+ "verb-2808": {
+  "translation_tr": "(elleriyle) kavramak, sarmak; (dönemi, alanı) kapsamak, içine almak",
+  "usage_note_tr": "Ayrılmayan: umspannt, umspannte, hat umspannt; zu umspannen. einen Ball mit beiden Händen umspannen — topu iki eliyle kavramak; die Ausstellung umspannt drei Jahrzehnte — sergi otuz yılı kapsıyor. Karıştırılmamalı: ayrılabilen umspannen (spannt um, hat umgespannt) — atları değiştirmek.",
+  "example_tr": "Anne, çocuğun küçük elini kavradı.",
+  "complements": [
+   {
+    "note_tr": "birini / bir şeyi kavramak, kapsamak"
+   }
+  ],
+  "_src": "d40b81fb",
+  "_src_reader": "ab2fe41f"
+ },
+ "verb-2809": {
+  "translation_tr": "yerini değiştirmek, başka yere taşımak (başka bir depolama yerine)",
+  "usage_note_tr": "Ayrılabilen: lagert um, lagerte um, hat umgelagert; umzulagern. Waren, Akten umlagern; einen Kranken umlagern — hastanın yatış pozisyonunu değiştirmek. Karıştırılmamalı: ayrılmayan umlagern (umlagert, hat umlagert) — etrafını sarmak, çevresine üşüşmek.",
+  "example_tr": "Kışın elmalar kilere taşınır.",
+  "complements": [
+   {
+    "note_tr": "bir şeyin / birinin yerini değiştirmek"
+   }
+  ],
+  "_src": "cae00e67",
+  "_src_reader": "36934c15"
+ },
+ "verb-2810": {
+  "translation_tr": "etrafını sarmak, (kalabalık hâlinde) çevresine üşüşmek, kuşatmak",
+  "usage_note_tr": "Ayrılmayan: umlagert, umlagerte, hat umlagert; zu umlagern. Sıklıkla edilgen çatıda: von Fans umlagert sein — hayranlarla çevrili olmak. Karıştırılmamalı: ayrılabilen umlagern (lagert um, hat umgelagert) — yerini değiştirmek, başka yere taşımak.",
+  "example_tr": "Hayranlar otelin girişinin etrafını sardı.",
+  "complements": [
+   {
+    "note_tr": "birinin / bir şeyin etrafını sarmak"
+   }
+  ],
+  "_src": "f1c81622",
+  "_src_reader": "e7ffe1f5"
  }
 }

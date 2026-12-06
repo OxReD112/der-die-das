@@ -4537,5 +4537,45 @@
   ],
   "_src": "f9f7e798",
   "_src_reader": "030f5fd3"
+ },
+ "expression-485": {
+  "translation_tr": "görünüşe bakılırsa, anlaşılan",
+  "example_tr": "Görünüşe bakılırsa treni kaçırdı.",
+  "notes_tr": [
+   "Kelimeler yan yana durur ve değişmez; cümlenin başında ya da ortasında: Sie ist allem Anschein nach schon nach Hause gegangen. dem Anschein nach biçimi de aynı anlamdadır: Dem Anschein nach war alles in Ordnung.",
+   "Karıştırılmamalı: sich den Anschein geben — …mış gibi yapmak; nach allem, was … — … olan her şeyden sonra."
+  ],
+  "_src": "3b1b74df",
+  "_src_reader": "46e79560"
+ },
+ "expression-486": {
+  "translation_tr": "her şeyi tek bir karta oynamak, her şeyi riske atmak",
+  "example_tr": "Her şeyi tek bir karta oynuyor.",
+  "notes_tr": [
+   "Parçalar cümle çerçevesi içinde durur: Man sollte nicht alles auf eine Karte setzen. Gerçek anlamıyla karıştırılmamalı: Er setzt seinen Namen auf die Karte — adını kartpostala yazıyor."
+  ],
+  "_src": "4fe85e83",
+  "_src_reader": "fbf8bf6e"
+ },
+ "expression-487": {
+  "translation_tr": "yanlış şeye oynamak, yanlış ata oynamak",
+  "example_tr": "Firma bu projeyle yanlış ata oynadı.",
+  "notes_tr": [
+   "Sonradan hata ya da başarısızlık olduğu anlaşılan bir işi veya kişiyi desteklemek hakkında: Sie hat bei der Wahl auf die falsche Karte gesetzt."
+  ],
+  "_src": "5e06e66f",
+  "_src_reader": "adfadc82"
+ },
+ "expression-488": {
+  "translation_tr": "hoşuna gitmek, (birine) zevk vermek",
+  "example_tr": "Bu hoşuma gidiyor.",
+  "notes_tr": [
+   "Kimin hoşuna gittiği Dativ ile; özne bir iş ya da uğraştır: Das Kochen macht ihm Spaß. — Yemek yapmak onun hoşuna gidiyor. Es hat uns allen Spaß gemacht. — Hepimizin hoşuna gitti. Macht es dir Spaß? — Hoşuna gidiyor mu?",
+   "Konuşma dilinde ayrıca “şaka yapmak” anlamında, genellikle nur, doch ile: Keine Sorge, ich mache nur Spaß. — Merak etme, sadece şaka yapıyorum. Biçimden hangi anlamın kastedildiği her zaman anlaşılmaz: Die Kinder machen viel Spaß. — Çocuklarla çok eğlenceli.",
+   "Karıştırılmamalı: Mach keinen Spaß! — (konuş.) Olamaz!; Du machst mir vielleicht Spaß! — (alay yollu) Pes doğrusu!; sich einen Spaß daraus machen, … zu … — …mekten (muzipçe) zevk almak; zum Spaß — şakasına, eğlence olsun diye; Spaß beiseite — şaka bir yana.",
+   "Spass yazımı — Avusturya'da kullanılan biçim ve İsviçre'deki (ß'siz) yazım."
+  ],
+  "_src": "b2ac99da",
+  "_src_reader": "15e5bde8"
  }
 }
