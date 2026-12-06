@@ -425,7 +425,13 @@
     // (19.11.2026) a nominalized word of an own card (der Alte — alt adjective-001, das Laufen — laufen): the pack text of that card
     // (usage.baseText[code]; meaning-display.js «Od alt — stary»)
     const nominal = resolution.candidates.filter(c => c && c.usage?.role === "nominalized" && c.usage.baseDictionaryId != null && !c.usage.baseText?.[code]);
-    if (!formed.length && !byEnglishParts.length && !simple.length && !nominal.length && !resolution.candidates.some(c => c && c.formOf)) return;
+    // (06.12.2026, advisor) … and of a base of the external dictionary (das Kurven — kurven; a «gerund of X» record: das Anziehen —
+    // anziehen): the base's pack dictionary record / own word (lookup), «Od kurven — …» in the pack instead of English
+    const GERUND = /^gerund of\s+([\p{L}\p{M}]+)\s*$/iu;
+    const externalBase = resolution.candidates.filter(c => c && c.usage?.role === "nominalized" && c.usage.baseDictionaryId == null && c.usage.base &&
+      ["infinitive","participle","adjective"].includes(c.usage.kind) && !c.usage.baseText?.[code]);
+    const gerunds = resolution.candidates.filter(c => c && c.source === "fallback" && !c.usage && GERUND.test(String(c.translation?.en || "").trim()) && !c.gerundBaseText?.[code]);
+    if (!formed.length && !byEnglishParts.length && !simple.length && !nominal.length && !externalBase.length && !gerunds.length && !resolution.candidates.some(c => c && c.formOf)) return;
     // (the same deadline as the own cards — counted from the start of their load: the first tap never waits for all of them)
     const load = ownTexts(code).catch(() => null), left = (ownStarted.get(code) || 0) + OWN_WAIT_MS - Date.now();
     const texts = await (typeof setTimeout === "function" ? Promise.race([load, new Promise(resolve => setTimeout(() => resolve(null), Math.max(0, left)))]) : load);
@@ -452,6 +458,14 @@
     const partText = async p => !p || typeof p !== "object" ? "" :
       ownText(p.dictionaryId, p.en) || (p.source !== "main" && p.lemma && p.pos ? await dictionaryText(p.lemma, p.pos) : "");
     const withPack = async p => { if (!p || typeof p !== "object") return p; const t = await partText(p); return t ? {...p, pack:{...(p.pack || {}), [code]:t}} : p; };
+    await Promise.all(externalBase.map(async c => {
+      const t = await dictionaryText(c.usage.base, c.usage.kind === "adjective" ? "adj" : "verb");
+      if (t) c.usage = {...c.usage, externalBaseText:{...(c.usage.externalBaseText || {}), [code]:t}};
+    }));
+    await Promise.all(gerunds.map(async c => {
+      const t = await dictionaryText(GERUND.exec(String(c.translation.en).trim())[1], "verb");
+      if (t) c.gerundBaseText = {...(c.gerundBaseText || {}), [code]:t};
+    }));
     // (advisor 19.11) «form of X» (resolver: candidate.formOf) — the base's pack text: its own card, else the pack dictionary's record
     await Promise.all(resolution.candidates.filter(c => c && c.formOf && typeof c.formOf === "object" && !c.formOf.text?.[code]).map(async c => {
       const t = ownText(c.formOf.dictionaryId, c.formOf.text?.en) || (c.formOf.dictionaryId == null ? await dictionaryText(c.formOf.base, c.formOf.pos) : "");

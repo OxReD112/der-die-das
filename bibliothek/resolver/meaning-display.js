@@ -1293,7 +1293,7 @@
     if (candidate.formation?.kind === 'particle-verb') return particleVerbCard(resolution, candidate, options);
     if (candidate.formation) return formationCard(candidate, language, lookup);
     const confirmed = !!options.confirmed;
-    const k = constructionMarks(candidate, confirmed, language);
+    const k = constructionMarks(candidate, confirmed, options.marksLanguage ? textLanguage(options.marksLanguage) : language);
     let headingText = heading(candidate), type = partOfSpeech(candidate, confirmed), marks = [...k.marks], text = null, helpEntry = candidate.item || null, more = 0;
     // an external initialism / acronym keeps the spelling of the text: USA, not «Usa» (the external
     // dictionary keeps its keys in lowercase)
@@ -1403,7 +1403,13 @@
       else if (language === 'en' && ownNoun) text = {text:ownNoun, language};
       else {
         // a pack language: the own base card's pack text (pack-translations.js usage.baseText) — «Od alt — stary»
-        const own = isPack(language) && usage?.baseText?.[language] ? fit(usage.baseText[language]) : entryFit(baseEntry, language), ownEn = entryFit(baseEntry, 'en');
+        // (06.12.2026) …, and the pack text of a base of the external dictionary (das Anziehen «Od anziehen — zakładać»): usage.externalBaseText of a
+        // nominalized word, candidate.gerundBaseText of a «gerund of X» record — pack-translations.js, the base's pack dictionary record / own word
+        // (the base's external record comes last, after the own base entry and the sibling's meaning: das Lieblichere keeps
+        // «Od lieblich — miły …» of the sibling record)
+        const packBase = isPack(language) ? usage?.baseText?.[language] || '' : '';
+        const own = packBase ? fit(packBase) : entryFit(baseEntry, language), ownEn = entryFit(baseEntry, 'en');
+        const packExternal = isPack(language) ? fit(usage?.externalBaseText?.[language] || (gerund ? candidate.gerundBaseText?.[language] : '') || '') : {text:'', rest:0};
         // without an own card of the base, the base word's external record among the candidates
         // gives its meaning (das Grinsen — «От grinsen — скалиться, усмехаться»; das Glucksen — «From glucksen — to gurgle»
         // instead of «verbal noun»).
@@ -1426,7 +1432,7 @@
         // the pack, an English one with its mark — «Od herumschleichen — herum — … · schleichen — …»
         const siblingParts = () => { if (!isPack(language) || !sibling || realMeaning(language)) return '';
           const lines = englishPartsLines(sibling, language); return lines?.some(l => l.language === language) ? lines.map(l => l.text).join(' · ') : ''; };
-        const meaning = own.text || (isPack(language) ? '' : compact(synthetic(candidate.translation?.[language]))) || siblingText(language) || siblingParts();
+        const meaning = own.text || (isPack(language) ? '' : compact(synthetic(candidate.translation?.[language]))) || siblingText(language) || siblingParts() || packExternal.text;
         const english = !meaning && language !== 'en' ? ownEn.text || compact(synthetic(candidate.translation?.en)) || ownNoun || siblingText('en') : '';
         // The noun's own meaning in this language comes first (das Grinsen «ухмылка») — unless an own card of the verb is there
         // and the noun's record has several readings (das Übersetzen «переправа; перевод» — the verb card decides).
@@ -1439,7 +1445,7 @@
           const own = language === 'ru' || language === 'en' || !isPack(language) ? '' : packPhrase(language, '{0} (in order; the noun left out)', '{0} (по счёту; существительное опущено)');
           text = {text:own ? fill(own, [meaning]) : language === 'ru' || language === 'en' ? L(language, '{0} (по счёту; существительное опущено)', '{0} (in order; the noun left out)', meaning) : meaning, language}; more = 0; }
         else if (nounOwn) text = {text:compactIn(String(candidate.translation[language]).replace(/^gerund of[^;]*;?/iu, ''), language), language};
-        else if (meaning) { text = {text:fromText(base, usage?.superlative && language === 'ru' ? superlativeRu(meaning) : meaning, language), language}; more = own.text ? own.rest : 0; }
+        else if (meaning) { text = {text:fromText(base, usage?.superlative && language === 'ru' ? superlativeRu(meaning) : meaning, language), language}; more = own.text ? own.rest : meaning === packExternal.text ? packExternal.rest : 0; }
         // (the frame «От X —» in the language shown, the English after it with the mark)
         else if (english) { text = {text:fromText(base, `${englishPrefix(language)}${english}`, language), language:'en'}; more = ownEn.text ? ownEn.rest : 0; }
       }
@@ -1591,7 +1597,7 @@
         (resolution?.candidates || []).some(c => c !== candidate && c.source === 'fallback' && pos(c) === 'Verb' && norm(c.lemma) === norm(usage.base) &&
           !c.construction && englishPartsLines(c, pack)?.some(l => l.language === pack));
       // (and a nominalized word of an own card whose pack text is read: der Alte — «Od alt — stary»)
-      const nominalOwn = shown === 'en' && usage?.role === 'nominalized' && !!usage.baseText?.[pack] && !usage.noun;
+      const nominalOwn = shown === 'en' && usage?.role === 'nominalized' && (!!usage.baseText?.[pack] || !!usage.externalBaseText?.[pack]) && !usage.noun;
       // (a participle of a verb with no own participle card and no pack text — the frame «Od X —» in the pack, the
       // English meaning after it with the mark: «Od fernsteuern — angielski: …», not «angielski: From fernsteuern — …»)
       const participleFrame = shown === 'en' && (usage?.role === 'attributive' || usage?.role === 'adverbial') && !!participleName(usage) &&
@@ -1600,7 +1606,8 @@
       // text: «Od glucksen — angielski: …» (cardCore's frame)
       const nominalFrame = shown === 'en' && (usage?.role === 'nominalized' && !!usage.base && !usage.noun ||
         pos(candidate) === 'Nomen' && /^gerund of\s+[\p{L}\p{M}]+$/iu.test(String(candidate.translation?.en || '').trim())) && !!packPhrase(pack, 'From {0} — {1}', 'От {0} — {1}');
-      options = {...options, language:nominalParts || nominalOwn || participleFrame || nominalFrame ? pack : shown};
+      // (06.12.2026, advisor) the translatable marks of the grammar line («state», …) in the pack even when the card is the English one
+      options = {...options, language:nominalParts || nominalOwn || participleFrame || nominalFrame ? pack : shown, marksLanguage:pack};
     }
     const result = cardCore(resolution, candidate, options);
     const k = candidate?.construction, language = textLanguage(options.language);
