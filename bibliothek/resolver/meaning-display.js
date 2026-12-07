@@ -585,6 +585,7 @@
     auxiliary:{ru:'Вспомогательный глагол · отдельно не переводится', en:'Auxiliary verb · not translated separately'},
     passive:{ru:'Вспомогательный глагол пассива', en:'Passive auxiliary · be'},
     futureOrPassive:{ru:'Вспомогательный глагол · будущее время или пассив', en:'Auxiliary verb · future or passive'},
+    futureOrBecome:{ru:'Вспомогательный глагол · будущее время или «становиться»', en:'Auxiliary verb · future or «become»'},
     // würde in narration is also «future in the past»;
     // the form does not tell them apart, so every würde + infinitive shows both.
     conditional:{ru:'Условная конструкция · бы / будущее в прошлом', en:'Conditional construction · would'},
@@ -703,6 +704,9 @@
       }
       // werden + a form that is both infinitive and participle, no evidence either way.
       case 'werden-future-or-passive': return {marks:[`Futur I / Passiv mit ${name}`], role:isMain ? null : 'futureOrPassive', spans};
+      // werden + a comma list closed by the infinitive (Er wird Brot, Milch und Käse kaufen) — Futur I or a part of its own, the becoming.
+      case 'werden-future-or-become': if (k.mood === 'Konjunktiv I') return {marks:[isMain ? 'Konjunktiv I' : `Konjunktiv I / ${L(language, 'становиться', 'become')} mit ${name}`], role:isMain ? null : 'futureOrBecome', spans};
+        return {marks:[`Futur I / ${L(language, 'становиться', 'become')} mit ${name}`], role:isMain ? null : 'futureOrBecome', spans};
       // gelesen «Passiv mit müssen», muss / werden «Passiv mit lesen».
       // (the modal names its mood / tense as in the active group — müsse gelesen werden «Konjunktiv I · Passiv mit lesen»,
       // musste … «Präteritum · Passiv mit …»; Präsens indicative stays «Passiv mit …»)

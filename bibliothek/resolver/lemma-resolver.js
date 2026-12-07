@@ -7703,7 +7703,8 @@ function apostropheText(text) {
     // ending after it (an undeclined degree word between may stand: überwiegend tonigen), then the noun before any verb form or other mark
     // (commas of the same list are fine) — eine maßvolle, schrittweise Belastung; einen dunklen, warmen Ton. Not a list of nouns, not a
     // clause after the comma. The same modifier test as nounPhrasePair.
-    function commaModifierPair(sentence, tokens, a, strict = false) {
+    const CONTRAST_PAIR_WORDS = new Set(["aber","doch","jedoch"]);
+    function commaModifierPair(sentence, tokens, a, strict = false, contrast = false) {
       // The lower-case word at token i.
       const w = i => norm(tokens[i][0]);
       if (a < 1 || a+2 >= tokens.length || !/^\s*,\s*$/u.test(tokenGap(sentence,tokens,a,a+1))) return false;
@@ -7739,6 +7740,8 @@ function apostropheText(text) {
       const like = i => modifier(i) || (!strict || openedNear(a)) && shape(i) || participleAttr(i) && opened(a);
       if (!like(a) || strict && !opened(a) && !openedNear(a)) return false;
       let b = a+1;
+      // (contrast — a contrasting aber / doch / jedoch right after the comma: eine schwache, aber klare Linie)
+      if (contrast) { if (!CONTRAST_PAIR_WORDS.has(w(b)) || !/^\s+$/u.test(tokenGap(sentence,tokens,b,b+1))) return false; b++; }
       if (degree(b) && !prepositions.has(w(b)) && /^\s+$/u.test(tokenGap(sentence,tokens,b,b+1))) b++;
       // (a group with a preposition before the second modifier: auf zwei Jahre, mit Wasser — up to four words, no mark inside)
       if (prepositions.has(w(b)) && !DETERMINER_WORD.test(w(b))) { let j = b+1;
@@ -8150,9 +8153,12 @@ function apostropheText(text) {
       // "Soldatensender Calais" … produziert) is skipped like the one between dashes: the clause goes on after it and the words inside never
       // compete.
       const quoteJoin = new Set(), titles = quotedTitles(sentence,tokens,gap), parens = parenthesisSpans(sentence,tokens);
-      const commaJoin = new Set();
+      const commaJoin = new Set(), listInfinitiveCommas = new Set(), listCloserJoin = new Set();
       // modifiers through a comma inside one noun phrase (commaModifierPair) — eine maßvolle, schrittweise Belastung
       for (let a = 1; a+2 < tokens.length; a++) if (commaModifierPair(sentence, tokens, a)) commaJoin.add(a);
+      // (… and with a contrasting aber / doch / jedoch after the comma, which then opens no part — eine schwache, aber klare Linie)
+      const contrastJoin = new Set();
+      for (let a = 1; a+3 < tokens.length; a++) if (commaModifierPair(sentence, tokens, a, false, true)) { commaJoin.add(a); contrastJoin.add(a+1); }
       // («nicht nur …, sondern auch …» is one pair too — the comma right before sondern auch is no boundary when nicht nur stands earlier in
       // the same part, with no verb form and no other mark between: wird nicht nur von Charon, sondern auch von Pluto umkreist)
       for (let a = 2; a+2 < tokens.length; a++) {
@@ -8393,17 +8399,45 @@ function apostropheText(text) {
           let e = m; while (e+1 < tokens.length && e-m < 2 && /^\s+$/u.test(clauseGapAfter(sentence,tokens,e)) && COMMA_LIST_PARTICIPLE_TAIL.test(norm(tokens[e+1][0]))) e++;
           // (a participle that is also a finite form — bezahlt, erklärt, verloren, verschlossen, verreist — proves nothing without a closing
           // auxiliary after it: Wir hatten Pech, Peter und Maria verloren; Er hat keine Zeit, Peter oder Maria bezahlt)
-          if (e === m && verbRowsAt(tokens,m).some(x => x.kind === "finite")) return false;
+          // (with und the members are a plural subject: only a plural finite form is such a clause — verloren; versucht, erklärt is no plural
+          // form: hat es mit Brennern, Öfen und Tiegeln versucht)
+          if (e === m && verbRowsAt(tokens,m).some(x => x.kind === "finite" && (norm(tokens[k][0]) !== "und" || !x.person || ["wir","sie"].includes(x.person)))) return false;
           return e+1 >= tokens.length || /^\s*[.;:!?…]/u.test(clauseGapAfter(sentence,tokens,e)) || /^\s*,\s*$/u.test(clauseGapAfter(sentence,tokens,e)) || COORDINATORS_WITHOUT_COMMA.includes(norm(tokens[e+1][0])) && /^\s+$/u.test(clauseGapAfter(sentence,tokens,e)); };
+        // (for werden only: the list closed by a bare infinitive — Er wird Brot, Milch und Käse kaufen. The infinitive is also the plural
+        // finite form, so «Milch und Käse kaufen» may be a part of its own and «Er wird Brot» the becoming: both readings stay — the group is
+        // «Futur I / становиться», listInfinitive; advisor 7.12)
+        const endsInInfinitive = k => { let m = k+1;
+          for (; m < tokens.length; m++) { if (!/^\s+$/u.test(clauseGapAfter(sentence,tokens,m-1))) return false;
+            if (/^\p{Ll}/u.test(tokens[m][0]) && (verbAnalyses.get(norm(tokens[m][0])) || []).some(x => x.kind === "infinitive")) break;
+            if (!(nominalWord(m) || modifierMember(m)) || COMMA_LIST_CLOSERS.has(norm(tokens[m][0]))) return false; }
+          if (m >= tokens.length || m === k+1 || !(m+1 >= tokens.length || /^\s*[.;:!?…]/u.test(clauseGapAfter(sentence,tokens,m)))) return false;
+          // ("plural" — the infinitive is also the plural finite form, kaufen: both readings; "only" — sein, whose plural is sind: Er wird
+          // Lehrer, Arzt und Pilot sein is Futur I only; reviewer 7.12)
+          return {at:m, kind:(verbAnalyses.get(norm(tokens[m][0])) || []).some(x => x.kind === "finite" && ["wir","sie"].includes(x.person)) ? "plural" : "only"}; };
+        // (a list of adjectives / adverbs only — no noun, no pronoun — cannot be a subject: the closing word is the infinitive, Futur I
+        // alone — Er wird müde, hungrig und durstig sein, Er wird heute, morgen und übermorgen arbeiten; advisor 7.12)
+        // (not a quantity word that may be a subject itself — viele, alle, manche, beide, andere: Es wird dunkel, kalt und viele frieren; reviewer 7.12)
+        const modifierMember = i => /^\p{Ll}/u.test(tokens[i][0]) && !SUBJECT_PRONOUNS.has(norm(tokens[i][0])) &&
+          !PRONOUN_GROUP_WORD.test(norm(tokens[i][0])) && !/^(?:all|manch|beid|ander|jed|kein)\p{Ll}*$/u.test(norm(tokens[i][0])) &&
+          (adjectivalForm(tokens[i][0]) || ownModifierForm(tokens[i][0])) && !(forms.get(norm(tokens[i][0])) || []).some(e => e.type === "Pronomen");
         for (let a = 0; a+1 < tokens.length; a++) {
-          if (!commaAt(a) || !nominalWord(a)) continue;
+          if (!commaAt(a) || !(nominalWord(a) || consumer === 'werdenGroup' && modifierMember(a))) continue;
           // (the members are alike: a group with a preposition before the comma, a group with an article after it is a new part)
           { let j = a; while (j > 0 && /^\s+$/u.test(clauseGapAfter(sentence,tokens,j-1)) && !prepositions.has(norm(tokens[j-1][0])) && !DETERMINER_WORD.test(norm(tokens[j-1][0])) && nominalWord(j-1)) j--;
             if (j > 0 && /^\s+$/u.test(clauseGapAfter(sentence,tokens,j-1)) && prepositions.has(norm(tokens[j-1][0])) && DETERMINER_WORD.test(norm(tokens[a+1][0]))) continue; }
           const commas = [a];
           for (let k = a+1; k < tokens.length && k-a <= 25; k++) {
-            if (!nominalWord(k)) break;
-            if (COMMA_LIST_CLOSERS.has(norm(tokens[k][0])) && k > a+1) { if (endsInParticiple(k)) for (const c of commas) commaJoin.add(c); break; }
+            if (!(nominalWord(k) || consumer === 'werdenGroup' && modifierMember(k))) break;
+            if (COMMA_LIST_CLOSERS.has(norm(tokens[k][0])) && k > a+1) {
+              if (endsInParticiple(k)) for (const c of commas) commaJoin.add(c);
+              // (the first member a noun: an adjective before the comma is the predicate of werden — Er wird müde, Anna und Tom lachen)
+              else if (consumer === 'werdenGroup') { const tail = endsInInfinitive(k);
+                const modifiersOnly = tail && [...Array(tail.at - a).keys()].map(n => a + n).every(i => i === k || modifierMember(i));
+                if (tail && (capitalNounAt(sentence,tokens,a) || modifiersOnly))
+                  // (the und / oder of the list is no boundary either: a last member that is also a verb form — und sicher arbeiten, sicher
+                  // the imperative of sichern)
+                  { listCloserJoin.add(k); for (const c of commas) { commaJoin.add(c); if (tail.kind === "plural" && !modifiersOnly) listInfinitiveCommas.add(c); } } }
+              break; }
             if (k+1 >= tokens.length) break;
             if (commaAt(k)) { commas.push(k); continue; }
             if (!/^\s+$/u.test(clauseGapAfter(sentence,tokens,k))) break;
@@ -8412,13 +8446,13 @@ function apostropheText(text) {
       }
       let start = selected, end = selected;
       for (;;) {
-        if (start > 0 && connected(start-1,start) && (!boundaries.has(norm(tokens[start-1][0]),sentence,tokens,start-1) || midClauseDoch(sentence,tokens,start-1) || midClauseAber(sentence,tokens,start-1) && aberParticle(start-1) || joinable(start-1,insertionBefore.get(start-1) ?? start-2))) { start--; continue; }
+        if (start > 0 && connected(start-1,start) && (!boundaries.has(norm(tokens[start-1][0]),sentence,tokens,start-1) || contrastJoin.has(start-1) || listCloserJoin.has(start-1) || midClauseDoch(sentence,tokens,start-1) || midClauseAber(sentence,tokens,start-1) && aberParticle(start-1) || joinable(start-1,insertionBefore.get(start-1) ?? start-2))) { start--; continue; }
         const a = insertionBefore.get(start);
         if (a !== undefined && !boundaries.has(norm(tokens[a][0]),sentence,tokens,a)) { skip(a,start); start = a; continue; }
         break;
       }
       for (;;) {
-        if (end+1 < tokens.length && connected(end,end+1) && (!boundaries.has(norm(tokens[end+1][0]),sentence,tokens,end+1) || midClauseDoch(sentence,tokens,end+1) || midClauseAber(sentence,tokens,end+1) && aberParticle(end+1) || joinable(end+1))) { end++; continue; }
+        if (end+1 < tokens.length && connected(end,end+1) && (!boundaries.has(norm(tokens[end+1][0]),sentence,tokens,end+1) || contrastJoin.has(end+1) || listCloserJoin.has(end+1) || midClauseDoch(sentence,tokens,end+1) || midClauseAber(sentence,tokens,end+1) && aberParticle(end+1) || joinable(end+1))) { end++; continue; }
         const b = insertionAfter.get(end);
         if (b !== undefined && (!boundaries.has(norm(tokens[b][0]),sentence,tokens,b) || joinable(b,end))) { skip(end,b); end = b; continue; }
         break;
@@ -8469,7 +8503,17 @@ function apostropheText(text) {
       // Is the word at i a modifier inside the chain (a capital noun inside the sentence, an adjective form, or a participle right before the
       // closing verb)?
       const middleModifier = (i, strict = false) => /^\p{Lu}/u.test(tokens[i][0]) ? !clauseInitial(sentence, tokens[i].index) || consumer === 'werdenGroup' && initialSubject(i) :
-        adjectivalForm(tokens[i][0]) || ownModifierForm(tokens[i][0]) || !strict && (i === end-1 || i === end-2 && verbs(end-1).length) && verbs(i).some(e=>participleOf(e,i));
+        adjectivalForm(tokens[i][0]) || ownModifierForm(tokens[i][0]) || !strict && (i === end-1 || i === end-2 && verbs(end-1).length) && verbs(i).some(e=>participleOf(e,i)) ||
+        // (a participle right after a degree word of «how much» is a state, not a second predicate — So betreten hatte ich ihn nie erlebt,
+        // Ich hatte ihn so gefangen nie gesehen — when a later participle / infinitive of the part closes the frame; alone it is the Perfekt
+        // itself: Er hat sehr gelacht; not zu: zu betreten is the zu-infinitive; advisor 7.12)
+        i > start && STATE_DEGREE_WORDS.includes(norm(tokens[i-1][0])) && norm(tokens[i-1][0]) !== "zu" && /^\s+$/u.test(tokenGap(sentence,tokens,i-1,i)) && verbs(i).some(e=>participleOf(e,i)) &&
+          (() => { for (let k = i+1; k <= end; k++) {
+            // (not across und / oder / a comma — two participles of one Perfekt: Ich habe sehr gelitten und geschwiegen; reviewer 7.12; nor
+            // across wie / als — a comparison: Er wurde so behandelt wie er es verdient)
+            if (["und","oder","wie","als"].includes(norm(tokens[k][0])) || /,/u.test(tokenGap(sentence,tokens,k-1,k))) return false;
+            if (/^\p{Ll}/u.test(tokens[k][0]) && verbs(k).some(e => participleOf(e,k) || norm(e.word) === norm(tokens[k][0]))) return true; }
+            return false; })();
       // A declined form right before a noun, after a verb, a determiner, a number or a preposition, is attributive (werden vereinbarte Termine
       // auch eingehalten), not a second predicate.
       const DECLINED_BEFORE = /^(?:der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|kein\p{L}*|mein\p{L}*|dein\p{L}*|sein\p{L}*|ihr\p{L}*|unser\p{L}*|eur\p{L}*|dies\p{L}*|jen\p{L}*|jed\p{L}*|welch\p{L}*|all\p{L}*|viel\p{L}*|wenig\p{L}*|mehrere|einig\p{L}*|beid\p{L}*|manch\p{L}*|solch\p{L}*|\d+)$/u;
@@ -8509,7 +8553,8 @@ function apostropheText(text) {
       // The span of token i: {text, start, end}.
       const span = (i) => tokenSpan(tokens,i);
       return {sentence,tokens,selected,start,end,indices:Array.from({length:end-start+1},(_,i)=>start+i).filter(i=>!skipped.has(i)),
-        connected,matches,verbs,phraseFits,finiteIn,participleOf,nounToken,possessiveBeforeNoun,possibleVerb,competing,span};
+        connected,matches,verbs,phraseFits,finiteIn,participleOf,nounToken,possessiveBeforeNoun,possibleVerb,competing,span,
+        listInfinitive:[...listInfinitiveCommas].some(a => a >= start && a < end)};
     }
     // zu-infinitive groups and als. haben / sein + zu (zuGroupIn: hat … zu tun, ist zu lösen, a noun of ours with its own zu-infinitive,
     // an adjective that governs it), the zu-infinitive of a zu-modal verb (G6_VERBS: scheinen, brauchen …) and of um / ohne / statt (zuInfinitiveGroup,
@@ -9714,8 +9759,19 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // adverb card: wird zerstreut als Zierpflanze … genutzt)
         const alsNoun = indices.some(i => i > head.i && i < Math.max(...linked) && alsNounPhrase(tokens,i,Math.max(...linked)) &&
           !indices.some(k => k > head.i && k < i && participles(k).length && !adjectivalForm(tokens[k][0])));
+        // (a comma list closed by the infinitive — Er wird Brot, Milch und Käse kaufen: or a part «Er wird Brot» of its own, the becoming;
+        // verbalClause listInfinitive — both readings, one card: «Futur I / становиться»; advisor 7.12)
+        if (id === "werden-future" && clause.listInfinitive) {
+          // (no link: in the reading «становиться» werden and the infinitive are not one group — only the tap on werden names both
+          // readings, the infinitive keeps its own card; advisor 7.12)
+          if (selected !== head.i) continue;
+          linked = [head.i];
+          id = "werden-future-or-become";
+          note = {en:"Futur I or becoming",ru:"Futur I или становление"};
+          meaning = {en:"auxiliary: future or become",ru:"вспомогательный глагол: будущее время или «становиться»"};
+        }
         // (er werde … fragen — Konjunktiv I in reported speech)
-        if (id === "werden-future" && konj1Sign(clause.sentence, tokens, head.i, basePreposition)) extra = {...extra, mood:"Konjunktiv I", ...(konj1AsIf(tokens, head.i) ? {asIf:true} : {})};
+        if (["werden-future","werden-future-or-become"].includes(id) && konj1Sign(clause.sentence, tokens, head.i, basePreposition)) extra = {...extra, mood:"Konjunktiv I", ...(konj1AsIf(tokens, head.i) ? {asIf:true} : {})};
         result.push({id,...extra,note,meaning:head.e.word === "werden" && selected !== head.i ? null : meaning,lemma:groupLemma,roles,spans:[...linked].sort((a,b)=>a-b).map(clause.span),
           ...(alsNoun ? {alsNoun:true} : {}),...(coordinatedLemma ? {coordinatedLemma,coordinated:String(main[0].word).replace(/^sich\s+/u,"")} : {})});
       }
@@ -9890,7 +9946,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         .filter(e => e.type === "Verb" && norm(String(e.perfect_form || "").split(/\s+/).pop()) === rest) : [];
       own = [...new Map(own.map(e => [e.id ?? e.word, e])).values()];
       if (own.some(e => norm(e.word) === rest)) own = own.filter(e => norm(e.word) === rest);
-      if (!own.length || new Set(own.map(e => norm(e.word))).size !== 1) return [];
+      if (!own.length || new Set(own.map(e => norm(e.word).replace(/^sich\s+/u,""))).size !== 1) return [];
       return [{word:prefix + norm(own[0].word).replace(/^sich\s+/u,""),type:"Verb",auxiliaries:auxiliariesOf(own[0])}];
     }
     // Grammar probes must not evict the reader's lexical/display cache.
@@ -12991,10 +13047,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         let facts;
         try { facts = await lexicalLookup(form,'externalPerfectGroup'); } catch (_) { return null; }
         const lemmas = await externalParticipleLemmas(form,facts,'externalParticipleLemmas');
-        if (lemmas.size !== 1) continue;
-        const [lemma] = lemmas;
+        // (a particle + the participle of an own verb that no dictionary has as one word — weiterbewegt, hinausgewandert — is that particle
+        // verb's participle with the own verb's auxiliaries, as in the werden group: particleParticiple)
+        const built = lemmas.size ? [] : particleOwnParticiple(form);
+        if (lemmas.size !== 1 && built.length !== 1) continue;
+        const [lemma] = built.length ? [built[0].word] : lemmas;
         let auxiliaries;
-        try { auxiliaries = await fallback.perfectAuxiliaries(lemma); } catch (_) { return null; }
+        try { auxiliaries = built.length ? built[0].auxiliaries : await fallback.perfectAuxiliaries(lemma); } catch (_) { return null; }
         // A verb of the Russian dictionary alone has no auxiliary rows; haben + its participle closing the clause is its
         // Perfekt (als er die Löwen gesänftigt hatte, hatte sich … angeknackst) — sein is left alone (a state: eingraviert waren).
         if (!auxiliaries.length && head.e.word === "haben" && facts.some(g => !g.kind && g.russianOnly && norm(g.word) === lemma)) auxiliaries = ["haben"];
@@ -26671,7 +26730,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const card = (lemmas.get(row[0]) || []).find(e => canonicalPos(e.type) === "Adverb" && e.translation_ru);
       return card ? [row[0], String(card.translation_ru), String(card.translation_en || row[2])] : row;
     }
-    const DIRECTIONAL_CHAINS = new Set(["kommen-participle","perfect-group","modal-group","lassen-infinitive","werden-passive","werden-future","modal-perfect-infinitive"]);
+    const DIRECTIONAL_CHAINS = new Set(["kommen-participle","perfect-group","modal-group","lassen-infinitive","werden-passive","werden-future","werden-future-or-become","modal-perfect-infinitive"]);
     // Is form an own form of the directional entry (its infinitive or word)?
     function directionalOwnForm(entry, form) {
       const forms = new Set([entry.infinitive, entry.word].filter(Boolean).map(norm));
@@ -27178,8 +27237,24 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (!chosen || chosen.usage) { if (zuFound) return result; continue; }
         // weg sein, zurück sein, herum sein «кончиться» are two words (no verb *wegsein); zurückmusste — a modal: no card.
         if (AUXILIARY_AND_MODAL_WORD.test(plain(chosen))) return result;
-        // Another construction of the rest (sich hinabbeugen: reflexive, wollte hinausrennen: modal) is not carried over: no card.
-        if ((inner?.candidates || []).some(c => !chain(c))) return result;
+        // Another construction of the rest (sich hinabbeugen: reflexive, wollte hinausrennen: modal) is not carried over: no card —
+        // unless the whole verb of each such reading is in a dictionary as a verb of its own, not built of its parts (sich weiterbewegen:
+        // weiterbewegen; advisor 7.12): its chain reading goes on below, the full verb's card is the answer. (A word of another kind — the
+        // adjective bewegt — is no such reading.)
+        // (only the reflexive reading; any other construction — a modal passive: hinzugezählt werden soll — no card here, as before; run c1hf)
+        const reflexive = c => /^reflexive/u.test(String(c.construction?.id || "")) && canonicalPos(c.pos) === "Verb";
+        const otherBases = [...new Set((inner?.candidates || []).filter(c => !chain(c) && reflexive(c)).map(plain))];
+        if ((inner?.candidates || []).some(c => !chain(c) && !reflexive(c))) return result;
+        if (otherBases.length) {
+          let whole = true;
+          for (const b of otherBases) {
+            let r = null; try { r = await resolveWithDiagnostics(particle + b, {sentence:particle + b, tokenOffset:0}); } catch (_) { r = null; }
+            // (a record of its own — not a verb built of its parts: no formation; a Kaikki record with no English gloss counts too —
+            // weiterbewegen —, as a meaning of another language decides nothing and the choice is the same in every interface language)
+            if (!(r?.candidates || []).some(c => plain(c) === particle + b && canonicalPos(c.pos) === "Verb" && !c.formation)) { whole = false; break; }
+          }
+          if (!whole) return result;
+        }
         // The own cards of the verb that list this form (an own card names its forms: geschleift is weak schleifen «тащить»,
         // not the card's strong schleifen «шлифовать», schliff / geschliffen — no card). Two cards of the verb (ziehen
         // «тянуть» / «переезжать», treten, stoßen) are both shown as parts, a line each: nothing is chosen.
@@ -27709,7 +27784,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // sich auf den Thron setzen — the window sich setzen / setzen keeps «möchte … setzen» lit. A window with another word (gefunden as
     // an adjective, a noun) or two different chains keeps no chain.
     const VERB_CHAIN_CONSTRUCTIONS = new Set(["modal-group","perfect-group","modal-future","modal-passive","modal-perfect","modal-zu","modal-direction",
-      "werden-future-or-passive","werden-future-passive","werden-future-perfect","werden-conditional-perfect","werden-passive","werden-passive-perfect","future-perfect",
+      "werden-future-or-passive","werden-future-or-become","werden-future-passive","werden-future-perfect","werden-conditional-perfect","werden-passive","werden-passive-perfect","future-perfect",
       "external-modal","external-passive","external-perfect","lassen","lassen-infinitive","kommen-participle","perception-infinitive","zu-chain","verb-group"]);
     // A window the verb chain of the part decides (the card of the chain's verb).
     function windowChain(word, context, result) {
