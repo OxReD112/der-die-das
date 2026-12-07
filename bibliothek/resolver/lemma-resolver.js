@@ -11110,12 +11110,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     async function warmPhraseNouns(sentence) {
       await warmVerbPrepositionRows();
       const tokens = sharedTokens(String(sentence || ""),'warmPhraseNouns');
-      for (let i = 0; i + 1 < tokens.length; i++) {
-        const prep = norm(tokens[i][0]);
+      for (let i = -1; i + 1 < tokens.length; i++) {
+        const prep = i >= 0 ? norm(tokens[i][0]) : "";
         // (any preposition before an -en determiner — mit seinen Freunden is a dative plural, not an accusative; and a
         // bare noun after a two-way preposition — auf Felsvorsprüngen, plural + -n, is a dative plural; allen after a two-way preposition, as
         // prepositionPhraseCase reads it — an allen Halmen)
-        if (!(TWO_WAY_PREPOSITION.test(prep) || ANY_PREPOSITION.test(prep))) continue;
+        // (an -en determiner with no preposition too — the object of the part: Den Leuten geht das Wasser aus — for objectCaseShownAt and
+        // dativeSenseFirst; advisor 7.12)
+        if (!(TWO_WAY_PREPOSITION.test(prep) || ANY_PREPOSITION.test(prep) || PHRASE_EN_DET_ANY.test(norm(tokens[i+1][0])))) continue;
         const enDet = PHRASE_EN_DET_ANY.test(norm(tokens[i+1][0])) || TWO_WAY_PREPOSITION.test(prep) && PHRASE_EN_DET.test(norm(tokens[i+1][0]));
         if (!enDet && !(TWO_WAY_PREPOSITION.test(prep) && /^\p{Lu}\p{Ll}+n$/u.test(tokens[i+1][0]))) continue;
         let k = enDet ? phraseHead(tokens,i+2) : i+1;
@@ -29033,6 +29035,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const enMarkedEarly = markedSenses(item.translation_en, marks, "all", "en");
       if (!indices.length || indices.every((i, n) => i === n) && !(enMarkedEarly?.first > 0 || enMarkedEarly?.several)) return result;
       const sentence = String(context?.sentence || ""), tokens = sharedTokens(sentence,'dativeSenseFirst');
+      await warmPhraseNouns(sentence);
       let p, end;
       if (c.construction?.id === "reflexive-verb") {
         const pronoun = c.construction.pronoun; p = tokens.findIndex(t => t.index === pronoun?.start);
@@ -29064,8 +29067,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // the dative group but the part's first — a bare noun the count does not see; Blau steht ihm, Die Jacke steht deiner Schwester gut)
         const groups = countedGroups(sentence, tokens, span.start, span.end, index, "out", true);
         if (!groups || groups.length > 1) return result;
+        // (den / seinen … + a plural noun in -n — the dative plural by the noun's number, enGroupCase: Den Leuten geht das Wasser aus)
         const inDative = new Set();
-        for (let k = span.start; k <= span.end; k++) if (DATIVE_SINGULAR_DETERMINERS.includes(norm(tokens[k][0])) || FEM_DAT_DET.test(norm(tokens[k][0])))
+        for (let k = span.start; k <= span.end; k++) if (DATIVE_SINGULAR_DETERMINERS.includes(norm(tokens[k][0])) || FEM_DAT_DET.test(norm(tokens[k][0])) ||
+          PHRASE_EN_DET_ANY.test(norm(tokens[k][0])) && enGroupCase(tokens, k) === "Dativ")
           for (let n = k; n <= span.end; n++) { inDative.add(n); if (n > k && /^\p{Lu}/u.test(tokens[n][0])) break; }
         let first = span.start; while (first < index && CLAUSE_COORDINATOR_WORD.test(norm(tokens[first][0]))) first++;
         if (indexRange(span.start, span.end).some(k => k !== first && k !== index && /^\p{Lu}/u.test(tokens[k][0]) && !inDative.has(k) &&
@@ -29079,11 +29084,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const DAT_PRONOUN = {test:w => DATIVE_ONLY_PRONOUN_WORD.test(w) || noAccusative && (w === "uns" && !partWords.has("wir") || w === "euch" && !partWords.has("ihr"))};
       // Does a preposition (or a contraction) stand up to three words before token k?
       const afterPreposition = k => tokens.slice(Math.max(p + 1, k - 3), k).some(t => prepositions.has(norm(t[0])));
+      // (ihr is the dative when the part's finite verb has the third person singular and no form of ihr — Ihr ging die Puste aus; Ihr geht
+      // nach Hause, Ihr gingt aus: the subject; ihr before its noun — Ihr Bruder ging aus — the possessive; advisor 7.12)
+      const finiteRows = indexRange(Math.max(p + 1, 0), end - 1).flatMap(k => verbRowsAt(tokens, k).filter(r => r.kind === "finite"));
+      const ihrDative = k => !possessiveIhrAt(tokens, k, -1, end - 1) && finiteRows.some(r => r.person === "er/sie/es") && !finiteRows.some(r => r.person === "ihr");
+      // (den / seinen … + a plural noun in -n is the dative plural — Den Leuten geht das Wasser aus; den Wagen, den Kunden — a singular: the
+      // accusative; by the noun's number — enGroupCase, its external numbers read here; advisor 7.12)
       let sure = false;
       for (let k = p + 1; k < end && !sure; k++) {
         const t = norm(tokens[k][0]);
         if (afterPreposition(k)) continue;
-        if (DAT_PRONOUN.test(t)) { sure = true; break; }
+        if (DAT_PRONOUN.test(t) || t === "ihr" && ihrDative(k)) { sure = true; break; }
+        if (PHRASE_EN_DET_ANY.test(t) && enGroupCase(tokens, k) === "Dativ") { sure = true; break; }
         const genitive = k > 0 && /^\p{Lu}/u.test(tokens[k-1][0]) && k-1 !== p;
         if (genitive) continue;
         if (DATIVE_SINGULAR_DETERMINERS.includes(t) || FEM_DAT_DET.test(t)) {
