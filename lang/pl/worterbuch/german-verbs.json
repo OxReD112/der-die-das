@@ -29110,7 +29110,7 @@
   "_src_reader": "4d9b993f"
  },
  "verb-2791": {
-  "translation_pl": "ruszyć, rozpocząć się; poczerwienieć, pociemnieć, zaparować; brać rozbieg; zawijać (do portu); wpadać (na coś w biegu); występować, walczyć (przeciwko czemuś)",
+  "translation_pl": "ruszyć, rozpocząć się; poczerwienieć, pociemnieć, zaparować; brać rozbieg; zawijać (do portu); wpadać (na coś w biegu); występować, walczyć (przeciwko czemuś); biec, posuwać się (pod wiatr, pod prąd)",
   "usage_note_pl": "rot / rosa / blau anlaufen — poczerwienieć, zaróżowić się, zsinieć: Er lief rot an. Die Brille läuft an — okulary parują. Das Silber ist angelaufen — srebro pociemniało. Der Motor läuft an — silnik zapala. Der Film läuft am Donnerstag an — film wchodzi na ekrany w czwartek. Die Kosten laufen an — koszty rosną. angelaufen kommen — przybiec. einen Hafen anlaufen — zawijać do portu (hat angelaufen): Das Schiff hat den Hafen angelaufen.",
   "example_pl": "Kiedy nauczyciel wymienił jego imię, Paul zrobił się czerwony jak burak.",
   "complements": [
@@ -29119,8 +29119,16 @@
     "note_pl": "do czegoś (den Hafen, eine Insel)"
    },
    {
+    "meaning_pl": "wpadać (na coś w biegu)",
+    "note_pl": "wpaść na coś w biegu: Er ist im Dunkeln gegen die Tür angelaufen."
+   },
+   {
     "meaning_pl": "występować, walczyć (przeciwko czemuś)",
     "note_pl": "występować, walczyć przeciwko czemuś: gegen Vorurteile anlaufen"
+   },
+   {
+    "meaning_pl": "biec, posuwać się (pod wiatr, pod prąd)",
+    "note_pl": "biec pod wiatr, pod prąd: Die Läufer sind lange gegen den starken Wind angelaufen."
    }
   ],
   "sense_marks": [
@@ -29138,10 +29146,13 @@
    },
    {
     "meaning_pl": "występować, walczyć (przeciwko czemuś)"
+   },
+   {
+    "meaning_pl": "biec, posuwać się (pod wiatr, pod prąd)"
    }
   ],
-  "_src": "e72afcfe",
-  "_src_reader": "410d92aa"
+  "_src": "5dfe02f0",
+  "_src_reader": "6db5767c"
  },
  "verb-2792": {
   "translation_pl": "(podn.) pokrzepić się, orzeźwić się; uraczyć się, delektować się (czymś)",

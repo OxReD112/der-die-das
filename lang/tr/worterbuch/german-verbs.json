@@ -29104,7 +29104,7 @@
   "_src_reader": "4d9b993f"
  },
  "verb-2791": {
-  "translation_tr": "işlemeye başlamak, başlamak; kızarmak, kararmak, buğulanmak; (koşarak) hız almak; (limana) uğramak; (koşarken) çarpmak, toslamak; (bir şeye) karşı çıkmak, (bir şeye) karşı mücadele etmek",
+  "translation_tr": "işlemeye başlamak, başlamak; kızarmak, kararmak, buğulanmak; (koşarak) hız almak; (limana) uğramak; (koşarken) çarpmak, toslamak; (bir şeye) karşı çıkmak, (bir şeye) karşı mücadele etmek; (rüzgâra, akıntıya karşı) koşmak, ilerlemek",
   "usage_note_tr": "rot / rosa / blau anlaufen — kızarmak, pembeleşmek, morarmak: Er lief rot an. Die Brille läuft an — gözlük buğulanıyor. Das Silber ist angelaufen — gümüş karardı. Der Motor läuft an — motor çalışmaya başlıyor. Der Film läuft am Donnerstag an — film perşembe günü vizyona giriyor. Die Kosten laufen an — masraflar artıyor. angelaufen kommen — koşarak gelmek. einen Hafen anlaufen — limana uğramak (hat angelaufen): Das Schiff hat den Hafen angelaufen.",
   "example_tr": "Öğretmen adını söyleyince Paul kıpkırmızı kesildi.",
   "complements": [
@@ -29113,8 +29113,16 @@
     "note_tr": "bir yere uğramak (den Hafen, eine Insel)"
    },
    {
+    "meaning_tr": "(koşarken) çarpmak, toslamak",
+    "note_tr": "koşarken bir şeye çarpmak: Er ist im Dunkeln gegen die Tür angelaufen."
+   },
+   {
     "meaning_tr": "(bir şeye) karşı çıkmak, (bir şeye) karşı mücadele etmek",
     "note_tr": "bir şeye karşı çıkmak, bir şeye karşı mücadele etmek: gegen Vorurteile anlaufen"
+   },
+   {
+    "meaning_tr": "(rüzgâra, akıntıya karşı) koşmak, ilerlemek",
+    "note_tr": "rüzgâra, akıntıya karşı koşmak: Die Läufer sind lange gegen den starken Wind angelaufen."
    }
   ],
   "sense_marks": [
@@ -29132,10 +29140,13 @@
    },
    {
     "meaning_tr": "(bir şeye) karşı çıkmak, (bir şeye) karşı mücadele etmek"
+   },
+   {
+    "meaning_tr": "(rüzgâra, akıntıya karşı) koşmak, ilerlemek"
    }
   ],
-  "_src": "e72afcfe",
-  "_src_reader": "410d92aa"
+  "_src": "5dfe02f0",
+  "_src_reader": "6db5767c"
  },
  "verb-2792": {
   "translation_tr": "(edebî) canlanmak, ferahlamak; (bir şeyle) ziyafet çekmek, (bir şeyin) tadını çıkarmak",

@@ -11455,24 +11455,9 @@
  "noun-1706": {
   "translation_pl": "związek; połączenie; połączenie komunikacyjne",
   "example_pl": "Połączenie z internetem zostało przerwane.",
-  "complements": [
-   {
-    "note_pl": "kontakt, łączność z kimś, czymś: die Verbindung zur Außenwelt"
-   },
-   {
-    "note_pl": "związek, połączenie między czymś a czymś"
-   },
-   {
-    "meaning_pl": "związek",
-    "note_pl": "związek, połączenie z czymś: Er steht in Verbindung mit der Polizei."
-   },
-   {
-    "meaning_pl": "połączenie",
-    "note_pl": "związek, połączenie z czymś: Er steht in Verbindung mit der Polizei."
-   }
-  ],
-  "_src": "f047a44d",
-  "_src_reader": "60fdd034"
+  "usage_note_pl": "Związek, połączenie z kimś, czymś — z różnymi przyimkami: die Verbindung zur Außenwelt, die Verbindung mit der Firma, die Verbindung zwischen zwei Städten, eine direkte Verbindung nach Berlin.",
+  "_src": "bee0874a",
+  "_src_reader": "2a5dab4b"
  },
  "noun-1707": {
   "translation_pl": "zakaz",

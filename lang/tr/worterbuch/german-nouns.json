@@ -11455,24 +11455,9 @@
  "noun-1706": {
   "translation_tr": "ilişki, bağ; bağlantı; ulaşım bağlantısı",
   "example_tr": "İnternet bağlantısı kesildi.",
-  "complements": [
-   {
-    "note_tr": "biriyle / bir şeyle ilişki: die Verbindung zur Außenwelt"
-   },
-   {
-    "note_tr": "iki şey arasında bağ, iki yer arasında ulaşım bağlantısı"
-   },
-   {
-    "meaning_tr": "ilişki, bağ",
-    "note_tr": "bir şeyle ilişki, bir şeyle bağlantı: Er steht in Verbindung mit der Polizei."
-   },
-   {
-    "meaning_tr": "bağlantı",
-    "note_tr": "bir şeyle ilişki, bir şeyle bağlantı: Er steht in Verbindung mit der Polizei."
-   }
-  ],
-  "_src": "f047a44d",
-  "_src_reader": "60fdd034"
+  "_src": "bee0874a",
+  "_src_reader": "2a5dab4b",
+  "usage_note_tr": "Biriyle, bir şeyle bağ, ilişki — farklı edatlarla: die Verbindung zur Außenwelt, die Verbindung mit der Firma, die Verbindung zwischen zwei Städten, eine direkte Verbindung nach Berlin."
  },
  "noun-1707": {
   "translation_tr": "yasak",
