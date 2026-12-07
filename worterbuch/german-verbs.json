@@ -7287,8 +7287,8 @@
   {
     "id": "verb-140",
     "infinitive": "fliegen",
-    "translation_ru": "летать; лететь",
-    "translation_en": "to fly",
+    "translation_ru": "летать; лететь; вести, пилотировать (самолёт); перевозить самолётом (грузы, людей)",
+    "translation_en": "to fly; to fly, to pilot (an aircraft); to fly (goods, people), to transport by air",
     "auxiliary": "sein",
     "usage_note_ru": "Если fliegen с прямым дополнением (ein Flugzeug fliegen — управлять самолётом), в Perfekt используется haben.",
     "usage_note_en": "When fliegen has a direct object (ein Flugzeug fliegen — to pilot a plane), the perfect takes haben.",
@@ -7324,7 +7324,27 @@
         "ihr": "fliegt",
         "sie": "fliegen"
       }
-    }
+    },
+    "complements": [
+      {
+        "pattern": "Akkusativ",
+        "meaning_ru": "вести, пилотировать (самолёт)",
+        "meaning_en": "to fly, to pilot (an aircraft)",
+        "note_ru": "что-либо: Sie hat die Maschine sicher nach Hamburg geflogen. — Она благополучно привела самолёт в Гамбург.",
+        "note_en": "something: Sie hat die Maschine sicher nach Hamburg geflogen. — She flew the plane safely to Hamburg.",
+        "source": "Duden fliegen 5b «(ein Luftfahrzeug) steuern»",
+        "source_kind": "duden"
+      },
+      {
+        "pattern": "Akkusativ",
+        "meaning_ru": "перевозить самолётом (грузы, людей)",
+        "meaning_en": "to fly (goods, people), to transport by air",
+        "note_ru": "кого-, что-либо: Die Firma hat die Ersatzteile über Nacht nach Lissabon geflogen. — Фирма за ночь доставила запчасти самолётом в Лиссабон.",
+        "note_en": "someone, something: Die Firma hat die Ersatzteile über Nacht nach Lissabon geflogen. — The company flew the spare parts to Lisbon overnight.",
+        "source": "Duden fliegen 7 «mit einem Luftfahrzeug befördern» (hat)",
+        "source_kind": "duden"
+      }
+    ]
   },
   {
     "id": "verb-141",
@@ -49204,8 +49224,8 @@
   {
     "id": "verb-954",
     "infinitive": "rollen",
-    "translation_ru": "катиться",
-    "translation_en": "to roll",
+    "translation_ru": "катиться; катить (что-либо)",
+    "translation_en": "to roll; to roll (something)",
     "auxiliary": "sein",
     "usage_note_ru": "Катить что-либо — Perfekt с haben: Die Kinder haben eine riesige Schneekugel durch den Garten gerollt. die Augen / mit den Augen rollen — вращать глазами, закатывать глаза.",
     "usage_note_en": "To roll something takes haben: Die Kinder haben eine riesige Schneekugel durch den Garten gerollt. die Augen / mit den Augen rollen — to roll one's eyes.",
@@ -49240,7 +49260,25 @@
         "ihr": "rolltet",
         "sie": "rollten"
       }
-    }
+    },
+    "sense_marks": [
+      {
+        "rule": "aux-haben",
+        "meaning_ru": "катить (что-либо)",
+        "meaning_en": "to roll (something)"
+      }
+    ],
+    "complements": [
+      {
+        "pattern": "Akkusativ",
+        "meaning_ru": "катить (что-либо)",
+        "meaning_en": "to roll (something)",
+        "note_ru": "что-либо: Er hat den Ball ins Tor gerollt. — Он закатил мяч в ворота.",
+        "note_en": "something: Er hat den Ball ins Tor gerollt. — He rolled the ball into the goal.",
+        "source": "Duden rollen 2.1 «in eine rollende Bewegung bringen, drehend, wälzend fortbewegen» (hat)",
+        "source_kind": "duden"
+      }
+    ]
   },
   {
     "id": "verb-955",

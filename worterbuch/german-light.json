@@ -7410,5 +7410,12 @@
   "translation_ru": "(с числом, перед существительным) на столько-то, такого-то номера, года (die 30er-Zone — зона 30, ein 20er Pack — упаковка по 20, ein 2010er Riesling — рислинг 2010 года)",
   "translation_en": "(with a number, before a noun) of this number, of this year (die 30er-Zone — the 30 zone, ein 20er Pack — a pack of 20, ein 2010er Riesling — a 2010 Riesling)",
   "id": "light-0487"
+ },
+ {
+  "word": "betreten",
+  "pos": "adj",
+  "translation_ru": "смущённый, сконфуженный, растерянный",
+  "translation_en": "embarrassed, sheepish, awkward",
+  "id": "light-0488"
  }
 ]

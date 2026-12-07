@@ -2350,7 +2350,12 @@ function apostropheText(text) {
     const NO_CHOICE_ADJECTIVES = new Set(["lauter"]);
     entries = entries.filter(e => !(e?.type === "Adjektiv" && NO_CHOICE_ADJECTIVES.has(norm(e.word || ""))));
     // The Perfekt auxiliaries of a card: haben / sein.
-    const auxiliariesOf = e => e?.auxiliaries || String(e?.auxiliary || "").split(/\s*\/\s*|\s+/u).map(norm).filter(Boolean);
+    // (and the auxiliary of a meaning marked with the other one — sense_marks aux-haben in a sein card, aux-sein in a haben card, a card or a
+    // light record alike: rollen «катить» — Er hat den Ball ins Tor gerollt; the meaning is chosen by auxiliarySense, 8а; advisor 7.12)
+    const MARK_AUXILIARY = {"aux-haben":"haben", "aux-sein":"sein"};
+    const auxiliariesOf = e => { const own = e?.auxiliaries || String(e?.auxiliary || "").split(/\s*\/\s*|\s+/u).map(norm).filter(Boolean);
+      const marked = (Array.isArray(e?.sense_marks) ? e.sense_marks : []).map(x => MARK_AUXILIARY[x?.rule]).filter(Boolean);
+      return marked.some(x => !own.includes(x)) ? [...new Set([...own, ...marked])] : own; };
     // doch / damit inside the part (damit: the conjunction by the verb-final sign, damitOpensPart below).
     // denn without its comma before a subject + finite verb — sie hatte, es hat, der Bus ist, was hätte — is the causal conjunction of a
     // sloppy text: Sie hat nicht angerufen denn sie hatte keine Zeit; the particle stands after the finite verb and its subject: Haben Euch
@@ -8781,7 +8786,7 @@ function apostropheText(text) {
             while (firstOfSecond - 2 >= start && /^(?:und|oder)$/u.test(norm(tokens[firstOfSecond-1][0])) && /^\p{Lu}/u.test(tokens[firstOfSecond-2][0]) && !PUNCT_GAP.test(tokenGap(clause.sentence,tokens,firstOfSecond-2,firstOfSecond))) firstOfSecond = groupFirst(firstOfSecond-2);
             const ownObject = second !== undefined && nouns.includes(firstOfSecond - 1) && !PUNCT_GAP.test(tokenGap(clause.sentence,tokens,firstOfSecond-1,firstOfSecond)) ||
               other.some(i => i > nouns[0] && i < tail && /^(?:das|dies|es|ihn|diesen|diese|dieses|alles)$/u.test(norm(tokens[i][0])));
-            const t = zuInfinitiveTransitivity.get(norm(main[0].word));
+            const t = verbTransitivity.get(norm(main[0].word));
             if (ownObject || t === "intransitive") continue;
             if (t !== "transitive") objectWindow = true;
           }
@@ -11175,11 +11180,24 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     let indefiniteQuantity = null, negativeQuantity = new Set(), wordClassSets = null;
     // the words a pair's requires_any asks for: its own list, or the class it names (null — not known yet)
     const requiredWords = f => Array.isArray(f.requiresAny) ? new Set(f.requiresAny.map(w => norm(String(w)))) : typeof f.requiresAny === "string" && wordClassSets ? wordClassSets.get(f.requiresAny) || null : null;
-    // (the safeguard of haben + zu by form) whether a zu-infinitive of the sentence can take an accusative object:
-    // our card's complements (an «Akkusativ» frame) or the external English dictionary's tags (Kaikki: any transitive sense) —
+    // (the safeguard of haben + zu by form) whether a verb can take an accusative
+    // object: our card's complements (an «Akkusativ» frame) or the external English dictionary's tags (Kaikki: any transitive sense) —
     // «transitive»; a card with only sein / every external sense intransitive — «intransitive»; nothing known — null. Warmed per lemma on a
     // tap whose sentence has a zu-infinitive, read by zuGroupIn (which is not async).
-    const zuInfinitiveTransitivity = new Map();
+    const verbTransitivity = new Map();
+    // Read whether the verb b is transitive (see above), once per lemma.
+    async function warmTransitivityOf(b) {
+      if (verbTransitivity.has(b)) return;
+      verbTransitivity.set(b, null);
+      const cards = (lemmas.get(b) || []).filter(e => e.type === "Verb");
+      // (a frame of bare cases with the accusative — «Akkusativ», «Dativ + Akkusativ»; not a preposition's — «auf + Akkusativ»)
+      const bareAccusative = c => { const parts = String(c.pattern || "").split("+").map(x => x.trim()); return parts.includes("Akkusativ") && parts.every(x => /^(?:Akkusativ|Dativ|Genitiv|Nominativ)$/u.test(x)); };
+      if (cards.some(e => (e.complements || []).some(bareAccusative))) { verbTransitivity.set(b, "transitive"); return; }
+      let tags = [];
+      if (fallback.lookupFacts) { try { tags = ((await fallback.lookupFacts(b)).groups || []).filter(g => g.pos === "verb").flatMap(g => [...(g.transitivity || []), ...Object.values(g.transitivityOf || {})]); } catch (_) { tags = []; } }
+      if (tags.some(t => t === "transitive" || t === "both")) verbTransitivity.set(b, "transitive");
+      else if (tags.length && tags.every(t => t === "intransitive") || cards.length && cards.every(e => String(e.auxiliary || "").trim() === "sein")) verbTransitivity.set(b, "intransitive");
+    }
     // Read, for every zu-infinitive of the sentence, whether its verb is transitive (see above), before the sync zuGroupIn.
     async function warmZuTransitivity(context) {
       const sentence = String(context?.sentence || "");
@@ -11189,18 +11207,29 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const w = norm(tokens[i][0]);
         const joined = zuForms.get(w) || [];
         const bases = joined.length ? joined.map(e => norm(e.word)) : i > 0 && norm(tokens[i-1][0]) === "zu" && /^\p{Ll}/u.test(tokens[i][0]) ? [w] : [];
-        for (const b of bases) {
-          if (zuInfinitiveTransitivity.has(b)) continue;
-          zuInfinitiveTransitivity.set(b, null);
-          const cards = (lemmas.get(b) || []).filter(e => e.type === "Verb");
-          // (a frame of bare cases with the accusative — «Akkusativ», «Dativ + Akkusativ»; not a preposition's — «auf + Akkusativ»)
-          const bareAccusative = c => { const parts = String(c.pattern || "").split("+").map(x => x.trim()); return parts.includes("Akkusativ") && parts.every(x => /^(?:Akkusativ|Dativ|Genitiv|Nominativ)$/u.test(x)); };
-          if (cards.some(e => (e.complements || []).some(bareAccusative))) { zuInfinitiveTransitivity.set(b, "transitive"); continue; }
-          let tags = [];
-          if (fallback.lookupFacts) { try { tags = ((await fallback.lookupFacts(b)).groups || []).filter(g => g.pos === "verb").flatMap(g => [...(g.transitivity || []), ...Object.values(g.transitivityOf || {})]); } catch (_) { tags = []; } }
-          if (tags.some(t => t === "transitive" || t === "both")) zuInfinitiveTransitivity.set(b, "transitive");
-          else if (tags.length && tags.every(t => t === "intransitive") || cards.length && cards.every(e => String(e.auxiliary || "").trim() === "sein")) zuInfinitiveTransitivity.set(b, "intransitive");
-        }
+        for (const b of bases) await warmTransitivityOf(b);
+      }
+    }
+    // (haben + an object + the participle of a verb with no haben; advisor 7.12) whether the verb is transitive for that rule: an «Akkusativ»
+    // frame of our card or light record, or every tagged sense of the external verb transitive (transitiveOnly) — mixed tags, as on main
+    // (schwellen: the weak transitive verb beside the strong one; advisor 7.12). true / false, warmed per lemma, read by verbGroupIn.
+    const participleTransitive = new Map();
+    async function warmParticipleTransitiveOf(b) {
+      if (participleTransitive.has(b)) return;
+      participleTransitive.set(b, false);
+      const bareAccusative = c => { const parts = String(c.pattern || "").split("+").map(x => x.trim()); return parts.includes("Akkusativ") && parts.every(x => /^(?:Akkusativ|Dativ|Genitiv|Nominativ)$/u.test(x)); };
+      const cards = [...(lemmas.get(b) || []).filter(e => e.type === "Verb"), ...[lightByWordPos.get(`${b}|verb`)].filter(Boolean)];
+      participleTransitive.set(b, cards.some(e => (e.complements || []).some(bareAccusative)) || await transitiveOnly(b));
+    }
+    // Read, for every participle of a sentence with a form of haben, whether its verb is transitive for that rule, before the sync verbGroupIn.
+    async function warmParticipleTransitivity(context) {
+      const sentence = String(context?.sentence || "");
+      if (!/\b(?:hab|hat|hät)\p{Ll}*\b/iu.test(sentence)) return;
+      for (const t of sharedTokens(sentence, 'warmParticipleTransitivity')) {
+        if (!/^\p{Ll}/u.test(t[0])) continue;
+        // (only a verb whose cards have no haben — the only ones the rule reads; reviewer 7.12)
+        for (const a of verbAnalyses.get(norm(t[0])) || []) if (a.kind === "participle" && a.base &&
+            !(lemmas.get(norm(a.base)) || []).some(e => e.type === "Verb" && auxiliariesOf(e).includes("haben"))) await warmParticipleTransitiveOf(norm(a.base));
       }
     }
     // Read the word classes of verb-prepositions.json (indefinite-quantity …) once.
@@ -11577,6 +11606,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       for (let j = start; j <= end; j++) if (ownFinite(j)) return false;
       const counted = countedGroups(sentence, tokens, start, end, at, oblique);
       return !!counted && counted.length === 2 && counted.some(g => g.cases.has("accusative"));
+    }
+    // Two groups Nom / Akk in the part of `at` (one of them may be the Akkusativ), a case of Dativ / Genitiv by the form too allowed — the
+    // nouns' genders are not loaded here (Der Pilot — der of a feminine noun is Dativ too): with haben, which has no second nominative,
+    // the second group is the object (Der Pilot hat die Maschine geflogen). A group only Dativ / Genitiv by its form is out (Er hat dem Kind
+    // gefallen); a part with sich or a group inside the tapped word — no count (countedGroups).
+    function twoGroupsWithAccusative(sentence, tokens, at) {
+      const {start, end} = partSpanAt(sentence,tokens,at,FINITE_ALONE_PART);
+      const counted = countedGroups(sentence, tokens, start, end, at, "out", true);
+      return !!counted && counted.length === 2 && counted.some(g => g.cases.has("accusative") || g.name);
     }
     // (advisor 3.12, п. 0а) Is the group of token q the subject of the finite verb at `at` by the form — the part's only group Nom / Akk
     // (names too), standing after the finite verb in the second place (Gestern traf Peter auf …, Dann gab Maria mit …, In Berlin gibt
@@ -12918,6 +12956,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             linked = [head.i,tail-1,tail]; roles = [head.e,...lexical,...modal];
           } else {
             main = withReflexive(matches(tail),reflexiveRows(tail,"Partizip II")).filter(e => clause.participleOf(e,tail) && auxiliariesOf(e).includes(head.e.word) && wordsBefore(e,tail));
+            // (haben + an object in the Akkusativ in the part + the participle of a verb whose data has no haben: its transitive meaning takes
+            // haben — Der Pilot hat die Maschine nach Rom geflogen, Er hat das Eis geschmolzen; Duden, advisor 7.12. The object by the count of
+            // the part's groups Nom / Akk: two, one of them Akkusativ)
+            if (!main.length && head.e.word === "haben" && twoGroupsWithAccusative(clause.sentence, tokens, tail))
+              main = withReflexive(matches(tail),reflexiveRows(tail,"Partizip II")).filter(e => clause.participleOf(e,tail) && !auxiliariesOf(e).includes("haben") && wordsBefore(e,tail) &&
+                participleTransitive.get(norm(String(e.word || "").replace(/^sich\s+/u, ""))) === true);
             // (sein + the participle of a verb whose card has only haben — ist repariert, sind … unterstellt — is
             // the state passive, not Perfekt: the group «состояние» only. (Konjunktiv II / I too — verwandelt wäre, seien vernichtet.) Not with an own or external adjective card of
             // the form — the window «adjective first» stays — and not with a verb that also has sein: «/ состояние»)
@@ -13121,7 +13165,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const stateOnly = !context?.noStateGroup && head.e.word === "sein" && auxiliaries.length > 0 && !auxiliaries.includes("sein") && auxiliaries.includes("haben") &&
           !participleAdjectiveCard(form) && !(forms.get(norm(form)) || []).some(e => e.type === "Adjektiv") &&
           !facts.some(g => !g.kind && !g.unresolved && canonicalPos(g.pos) === "Adjektiv" && norm(g.word) === norm(form)) && lemmaOpensParticiple(lemma,form);
-        if (!auxiliaries.includes(head.e.word) && !stateOnly) continue;
+        // (haben + an object in the Akkusativ beside a verb whose data has no haben — as for our cards: its transitive meaning; advisor 7.12)
+        if (head.e.word === "haben" && auxiliaries.length > 0 && !auxiliaries.includes("haben")) await warmParticipleTransitiveOf(norm(lemma));
+        const transitiveHaben = head.e.word === "haben" && auxiliaries.length > 0 && !auxiliaries.includes("haben") && twoGroupsWithAccusative(clause.sentence, tokens, tail) &&
+          participleTransitive.get(norm(lemma)) === true;
+        if (!auxiliaries.includes(head.e.word) && !stateOnly && !transitiveHaben) continue;
         // (the new state: not with und / oder right after sein — sei und zudem betont —, nor for a verb the Kaikki tags mark only intransitive —
         // flattern, zerschellen: the auxiliary rows of the export miss their sein)
         if (stateOnly && (head.i < tail && stateJoinedBetween(tokens,head.i,tail) || await onlyIntransitiveLemma(lemma))) continue;
@@ -30746,6 +30794,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         !c.construction && norm(c.lemma) === norm(grouped[0].lemma) && auxRows(recordOf(c), "haben").length > 0)
         .map(c => ({...c, construction:grouped[0].construction, formFeatures:grouped[0].formFeatures})) : [];
       const cards = [...grouped, ...siblings];
+      // (haben with the participle of a card with no haben — the group of «haben + Akk», a verb transitive by its «Akkusativ» frame: the
+      // meanings of that frame first — Der Pilot hat die Maschine nach Rom geflogen: «вести, пилотировать»; advisor 7.12)
+      if (aux === "haben" && grouped.length === 1 && !cards.some(c => auxMarked(recordOf(c)))) {
+        const c = grouped[0], r = recordOf(c);
+        const rows = auxiliariesOf(r).includes("haben") ? [] : (r.complements || []).filter(x => String(x?.pattern || "").trim() === "Akkusativ" && String(x.meaning_ru || "").trim());
+        const k = rows.length ? meaningPartsOf(r.translation_ru).indexOf(String(rows[0].meaning_ru).trim()) : -1;
+        if (k < 0) return result;
+        const kEn = meaningPartsOf(r.translation_en).indexOf(String(rows[0].meaning_en || "").trim());
+        const choose = x => ({...result, candidates:[x, ...(result.candidates || []).filter(y => y.dictionaryId !== x.dictionaryId)], selected:x, preferred:x, status:"resolved"});
+        return choose({...c, senseFirst:k, senseEvidence:AUX_RULES.haben, senseMark:{...senseMarkOf(r, {field:"item", rows, mode:"first"}), ...(c.source !== "main" ? {field:"light"} : {})},
+          ...(kEn >= 0 ? {senseFirstEn:kEn} : {})});
+      }
       if (!cards.some(c => auxMarked(recordOf(c)))) return result;
       // the part around the participle (from the start of the part to its end)
       let s = partStartAt(sentence,tokens,Math.min(a,p),byMarks(GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL)), e = Math.max(a,p);
@@ -31461,6 +31521,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (the word classes and the noun classes, read once: the time signs of the steps after the choice read both)
       await warmWordClasses(); await loadNounClasses(); await warmVerbPrepositionRows();
       await warmZuTransitivity(context);
+      await warmParticipleTransitivity(context);
       // zu of «zu dritt / zu dreien» opens the card of the numeral after it.
       if (norm(word) === "zu" && Number.isInteger(context?.tokenOffset)) {
         const sentence = String(context.sentence || ""), m = /^[ \t]+([\p{L}\p{M}]+)/u.exec(sentence.slice(context.tokenOffset+word.length));
