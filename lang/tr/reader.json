@@ -221,6 +221,11 @@
    "tr": "Yardımcı fiil · gelecek zaman ya da edilgen çatı"
   },
   {
+   "en": "Auxiliary verb · future or «become»",
+   "ru": "Вспомогательный глагол · будущее время или «становиться»",
+   "tr": "Yardımcı fiil · gelecek zaman ya da “… olmak”"
+  },
+  {
    "en": "Conditional construction · would",
    "ru": "Условная конструкция · бы / будущее в прошлом",
    "tr": "Koşul yapısı · -ArdI / geçmişteki gelecek"
@@ -846,9 +851,24 @@
    "tr": "Futur I ya da Passiv"
   },
   {
+   "en": "Futur I or becoming",
+   "ru": "Futur I или становление",
+   "tr": "Futur I ya da “… olmak”"
+  },
+  {
+   "en": "become",
+   "ru": "становиться",
+   "tr": "olmak"
+  },
+  {
    "en": "auxiliary: future or passive",
    "ru": "вспомогательный глагол: будущее время или пассив",
    "tr": "yardımcı fiil: gelecek zaman ya da edilgen çatı"
+  },
+  {
+   "en": "auxiliary: future or become",
+   "ru": "вспомогательный глагол: будущее время или «становиться»",
+   "tr": "yardımcı fiil: gelecek zaman ya da “… olmak”"
   },
   {
    "en": "Inference",
@@ -1116,6 +1136,11 @@
    "tr": "dışarı (arkasından, altından), ileri"
   },
   {
+   "en": "out (from behind, from under), forward",
+   "ru": "наружу (из-за, из-под), вперёд",
+   "tr": "dışarı (arkasından, altından), ileri"
+  },
+  {
    "en": "away; over",
    "ru": "прочь; поверх, через",
    "tr": "uzağa; üstünden, üzerinden"
@@ -1284,6 +1309,16 @@
    "en": "part of a word: {0}… — ending as in {1}",
    "ru": "часть слова: {0}… — конец как в {1}",
    "tr": "kelime parçası: {0}… — sonu {1} kelimesindeki gibi"
+  },
+  {
+   "en": "reduplication (part of a paired word)",
+   "ru": "звуковой повтор (часть парного слова)",
+   "tr": "ses tekrarı (ikilemenin parçası)"
+  },
+  {
+   "en": "here: for",
+   "ru": "здесь: в течение",
+   "tr": "burada: … boyunca"
   }
  ],
  "pronouns": [
