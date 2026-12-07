@@ -4643,6 +4643,20 @@ function apostropheText(text) {
               return first.length>=3&&w.endsWith(h)&&(anyCompound||nounClasses.time.has(first)||nounClasses.time.has(first.replace(/s$/u,'')));});
             // Is there an object group after sich in the clause — a determiner of ACC + up to two adjectives + a noun, not a time / measure group, not
             // a dative plural, not before a comma; with timeObject a counted time noun before the closing word counts too? true / false.
+            // Is token i a bare noun (a capital word with a noun card, no determiner, preposition, adjective or und / oder right before it, not a
+            // word of time, not the first word of the clause)?
+            // (no preposition, determiner or als / wie between sich and the noun — duckt sich vor zwei Klatschern, wandte sich der Linearen
+            // Optimierung zu, stellte sich als Mensch heraus; not a word of the subject's name — richtete sich Onkel Vernon auf)
+            const bareObjectNoun=i=>{
+              if(!/^\p{Lu}/u.test(tokens[i][0])||clauseInitial(sentence,tokens[i].index)||!(forms.get(words[i])||[]).some(e=>e.type==='Nomen')||timeWord(words[i]))return false;
+              if(Math.abs(subjectAt-i)===1&&/^\p{Lu}/u.test(tokens[subjectAt][0]))return false;
+              // (a title before a name — zeigte sich Abt Moses' Politik gegenüber — is a group of its own, not a bare object)
+              if(i+1<tokens.length&&/^\p{Lu}/u.test(tokens[i+1][0])&&/^\s+$/u.test(tokenGap(sentence,tokens,i,i+1))||i-1>pronoun&&/^\p{Lu}/u.test(tokens[i-1][0]))return false;
+              // (a noun + preposition + noun pair is a phrase of manner — Hals über Kopf, Schritt für Schritt; reviewer 7.12)
+              if(i+2<tokens.length&&prepositions.has(words[i+1])&&/^\p{Lu}/u.test(tokens[i+2][0]))return false;
+              if(words.slice(pronoun+1,i).some(w=>prepositions.has(w)||(forms.get(w)||[]).some(e=>e.type==='preposition')||DETERMINER_WORD.test(w)||COMPARISON_PARTICLES.includes(w)))return false;
+              const before=words[i-1]||'';
+              return i-1===pronoun||!/^(?:und|oder|sowie|sondern|aber)$/u.test(before)&&!/^[a-zäöüß]+(?:e|en|er|es|em)$/u.test(tokens[i-1][0])&&!GAP_SENTENCE.test(tokenGap(sentence,tokens,i-1,i));};
             const objectGroupWith=(ACC,timeObject=false)=>!freeDative&&caseName!=='Akkusativ'&&(()=>{
               for(let i=pronoun+1;i<=clause.end;i++){
                 // (the group stays before a comma — sich … erinnern sollen, aber die Schönheit …)
@@ -4656,6 +4670,11 @@ function apostropheText(text) {
                 const quantity=ACC===ACCUSATIVE_CAPABLE_DETERMINER&&/^(?:viel|wenig|mehr)$/u.test(words[i])&&
                   subjectAt!==null&&subjectAt<pronoun&&words[subjectAt]!=='es'&&
                   (quantityNoun(i+1)||i+2<=clause.end&&/^[a-zäöüß]+(?:e|en|er|es|em)$/u.test(tokens[i+1][0])&&!prepositions.has(words[i+1])&&quantityNoun(i+2));
+                // (a bare noun group after sich — no determiner: Heute sehen wir uns Steine an — is the object when the subject stands before sich,
+                // or when the subject is another group after sich: Überall werden sich Forscher die Proben ansehen — one of the two is the
+                // object; not a member of a list with the subject (Freunde und Kollegen), not a word of time; advisor 7.12, «Астронавт» B46)
+                // (an Imperativ has no subject word: Seht euch Fotos an!)
+                if(ACC===ACCUSATIVE_CAPABLE_DETERMINER&&i!==subjectAt&&(subjectAt!==null||a.kind==='imperative')&&bareObjectNoun(i))return true;
                 if(i===subjectAt||!ACC.test(words[i])&&!quantity||/^\p{Lu}/u.test(tokens[i][0])&&!clauseInitial(sentence,tokens[i].index))continue;
                 // (a preposition may stand before all / beide: durch all die Hausaufgaben)
                 const before=/^(?:all|alle|beide)$/u.test(words[i-1])&&i-2>pronoun?words[i-2]:words[i-1];
@@ -6003,7 +6022,28 @@ function apostropheText(text) {
         if (clauseNounFacts.size > 4096) clauseNounFacts.clear();
         clauseNounFacts.set(key,facts.rows.map(r => ({number:r.number,gender:r.gender,cases:[...(r.cases || [])]})));
       }));
+      // (a capital word with no determiner before it in the part, for the subject of a Partizip II spelled as a Präsens: a common noun
+      // only — «weak», the noun may be the subject or a headline's object (Fehler entdeckt); a word with another reading, a name or an
+      // unknown word — its own facts; advisor 7.12, «Астронавт» D1)
+      const span = partSpanAt(sentence,tokens,index,PARTICIPLE_SUBJECT_PART);
+      await Promise.all(indexRange(span.start, span.end).filter(i => i !== index && /^\p{Lu}/u.test(tokens[i][0]) &&
+        !(i > 0 && DETERMINER_WORD.test(norm(tokens[i-1][0]))) && !bareCapitalFacts.has(clauseNounKey(sentence,tokens[i]))).map(async i => {
+        const morph = await tokenMorphology(tokens[i],{discoverModifiers:false},'grammarRank').catch(() => null);
+        if (!morph || morph.errors.length) return;
+        // (a compound noun no dictionary has whole — Augenbewegung — is a noun by its parts; a «maybe a name» split counts too: the result
+        // is the window, never Partizip II)
+        const formed = !morph.candidates.length && await wordFormationCandidate(tokens[i][0], {sentence, tokenOffset:tokens[i].index}).catch(() => null);
+        const compound = formed?.formation?.kind === "compound" && formed.formation.pos === "Nomen";
+        if (bareCapitalFacts.size > 4096) bareCapitalFacts.clear();
+        // (a name — the external record's «name» — can be the subject; another reading is a word of another part of speech that is no
+        // interjection — Schon, Gut, Wie, Uns —, not a capital noun's odd lower-case record: Bewegung / bewegung «intj»)
+        const OTHER = new Set(["Adjektiv","Adverb","Partikel","Konjunktion","Präposition","Pronomen","Numerale","Artikel"]);
+        bareCapitalFacts.set(clauseNounKey(sentence,tokens[i]), {noun:!!compound || morph.candidates.some(c => c.pos !== "name" && canonicalPos(c.pos) === "Nomen" && norm(c.lemma) === norm(tokens[i][0])),
+          other:morph.candidates.some(c => OTHER.has(canonicalPos(c.pos))), name:morph.candidates.some(c => c.pos === "name")});
+      }));
     }
+    // The capital words of a part without a determiner before them — bareCapitalFacts in grammarNounFacts: {noun, other}.
+    const bareCapitalFacts = new Map();
     // The participle facts of the tapped word for the sync row participle-adjective, prepared in the async stage like the noun facts: which
     // external verbs the word is the past participle of (externalParticipleLemmas — the English dictionary «past participle of …», never a
     // present form: bedeckt «covers») and each such verb's Perfekt auxiliaries from the dictionary (perfectAuxiliaries: Kaikki and the light
@@ -15808,6 +15848,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // a preposition); not after zu. A part ends at a mark, a subordinator and und / oder before a clause of its own (Sie beschrieben den
     // Weg und haben gelacht). No subject — no finite verb: Wie beschrieben, …; Die Kinder, kaum erschienen, sangen.
     const FINITE_ALONE_PART = Object.freeze({marks:GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL, coordinators:"clause"});
+    // The part of a Partizip II spelled as a Präsens (participleSubject): quotes and brackets do not end it — der Begriff "Schwan" nicht
+    // erlaubt, dass Tryptophan zu Tyrosin (und umgekehrt) häufiger mutiert.
+    const PARTICIPLE_SUBJECT_PART = Object.freeze({marks:/[,;:.!?–—…]/u, coordinators:"clause"});
     // Does a plural subject with no noun stand at token k of the part [.., end] (advisor 2.12)? die + a lowercase word in -en with a
     // reading of an adjective, a pronoun or a numeral of our cards and none of a verb (die anderen, die meisten, die beiden, die ersten —
     // not the relative die + verb: Die Kinder, die spielten), or a word of the shared determiner table with a nominative plural reading
@@ -23058,6 +23101,65 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // a dash, a quote; after a comma or und / oder only a form the own card lists as Imperativ alone (Warte, warte, nimm mich
         // mit), since a part after a comma is often a main clause after a subordinate one (Was der Hund bewacht, geht euch nichts an);
         // no subject pronoun after it (kommt es, fliegt sie raus: es / sie after a -t form); no «?» at the end of its sentence.
+        // The subject of a Partizip II spelled as a Präsens: "none" — its part has no word that can be its subject (Schon erledigt, Gut
+        // vorbereitet, Uns trainiert und …; or the part's other finite verb has no er / ihr form: Gut trainiert und ausgeruht gingen wir los)
+        // → Partizip II; "weak" — only a common noun with no determiner or alles / nichts (Fehler entdeckt, Alles erledigt) → both
+        // labels; null — a subject (a pronoun, a determiner, jeder / niemand …, a name or an unknown capital word) or the form opens its part
+        // with words after it (Entdeckt die Welt!, Trainiert jeden Tag! — the Imperativ rules) → as before. The subject words are the ones
+        // of emptySubjectSlot.
+        const participleSubject = () => {
+          const sentence = String(context?.sentence || ""), tokens = sharedTokens(sentence, "formFeatures"), at = clickedTokenIndex(tokens, context?.tokenOffset, word);
+          if (at < 0) return null;
+          const {start, end} = partSpanAt(sentence, tokens, at, PARTICIPLE_SUBJECT_PART);
+          let first = start; while (first < at && CLAUSE_COORDINATOR_WORD.test(norm(tokens[first][0]))) first++;
+          // (first in its part — after und / oder too: a shared subject or an Imperativ (und gehört mir, und versucht euch, Entdeckt die
+          // Welt!) — with words after it, or alone before a clause or «!» (Entschuldigt, wenn ich störe))
+          if (at === first && (end > at || start < at || /^\s*(?:!|,\s*(?:wenn|dass|daß|ob|weil|falls)(?![\p{L}\p{M}]))/u.test(sentence.slice(tokens[at].index + tokens[at][0].length)))) return null;
+          const others = indexRange(start, end).filter(k => k !== at);
+          // (a reflexive pronoun of the part goes with a finite verb: etwas bewegt sich, befasst sich mit)
+          if (others.some(k => norm(tokens[k][0]) === "sich")) return null;
+          // (a part right after a subordinate / relative part continues the clause before it, whose subject may stand there — dass die
+          // Sprache, die eine Person spricht, den Weg ihres Denkens beeinflusst)
+          if (start > 0) { const prev = partSpanAt(sentence, tokens, start - 1, PARTICIPLE_SUBJECT_PART).start, head = norm(tokens[prev][0]);
+            if (prev < start - 1 && (opensSubordinatePartByWord(head) || /^(?:der|die|das|den|dem|deren|dessen|denen|welche[rsnm]?|wo|wer|was)$/u.test(head))) return null; }
+          // (a Partizip II of a short phrase ends its group: a word after it in its part that is not in a group with a preposition — an
+          // adverb, nichts, a noun, a pronoun — makes it the Präsens: Dazu gehört eigentlich nichts, Hier regiert eigentlich niemand; übersät
+          // mit Pickeln stays; advisor 7.12)
+          for (let k = at + 1; k <= end; k++) {
+            if (SLOT_PREPOSITIONS.test(norm(tokens[k][0]))) { while (k + 1 <= end && !/^\p{Lu}/u.test(tokens[k+1][0])) k++; k++; continue; }
+            // (a series of participles: Uns trainiert und fit gehalten — und / oder and a part ending in a participle)
+            if (/^(?:und|oder)$/u.test(norm(tokens[k][0])) && (verbAnalyses.get(norm(tokens[end][0])) || []).some(r => r.kind === "participle")) break;
+            return null;
+          }
+          let weak = false;
+          for (let i = 0; i < others.length; i++) {
+            const k = others[i], w = tokens[k][0], low = norm(w);
+            // (a group after a preposition is no subject, with a list joined to it — mit Braten und Kuchen; bis / seit / während opening the
+            // part are conjunctions — bis Filch mich erwischt)
+            if (SLOT_PREPOSITIONS.test(low) && !(k === start && /^(?:bis|seit|während)$/u.test(low))) {
+              // (the group ends at its noun, or before a subject word after its first word — in dem er aus seinem Leben berichtet, in dem
+              // eine … von ihrem Treffen erzählt)
+              do { const from = i; while (i + 1 < others.length && !/^\p{Lu}/u.test(tokens[others[i+1]][0]) &&
+                  !(i > from && NOMINATIVE_WORDS.test(norm(tokens[others[i+1]][0])) && !/^(?:alles|nichts|etwas|was)$/u.test(norm(tokens[others[i+1]][0])) || /^(?:ich|du|er|sie|es|wir|ihr|man)$/u.test(norm(tokens[others[i+1]][0])))) i++;
+                if (i + 1 < others.length && /^\p{Lu}/u.test(tokens[others[i+1]][0])) i++; }
+              while (i + 1 < others.length && /^(?:und|oder|sowie)$/u.test(norm(tokens[others[i+1]][0])));
+              continue;
+            }
+            if (/^(?:alles|nichts)$/u.test(low)) { weak = true; continue; }
+            if (/^\d/u.test(w) || NOMINATIVE_WORDS.test(low)) return null;
+            if (!/^\p{Lu}/u.test(w) || IMPERATIVE_CAPITAL_OBJECTS.test(w) || k > 0 && DETERMINER_WORD.test(norm(tokens[k-1][0]))) continue;
+            // (an adjective with its ending before the noun makes a group that can be the subject: böser Fluch, frisches Wasser)
+            if (k > start && /^\p{Ll}+(?:e|en|er|es|em)$/u.test(tokens[k-1][0]) && k - 1 !== at) return null;
+            const facts = bareCapitalFacts.get(clauseNounKey(sentence, tokens[k]));
+            // (a name or an unknown word can be the subject; the capital first word of its part with another reading is that word — Schon,
+            // Gut, Wie; a common noun is «weak»)
+            if (!facts || facts.name) return null;
+            if (k === start && facts.other) continue;
+            if (!facts.noun) return null;
+            weak = true;
+          }
+          return weak ? "weak" : "none";
+        };
         const imperativeSigns = () => {
           const sentence = String(context?.sentence || ""), at = sources.get("Imperativ")?.start ?? context?.tokenOffset;
           if (!Number.isInteger(at)) return null;
@@ -23354,6 +23456,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // form: gesammelt, getötet, gemeint, eingesperrt) — «Partizip II» (not «Verb» alone when no Perfekt / passive link took it).
         // (the clicked word itself is the participle; participleOnly: an expression that mirrors this verb's line does not take it —
         // in die Tat umgesetzt stays «Feste Wendung», no tense inside an expression)
+        // (a Partizip II without ge- spelled as the Präsens er / ihr form and the plural Imperativ — entdeckt, erledigt, vorbereitet,
+        // trainiert — with no auxiliary: participleSubject; advisor 7.12, «Астронавт» D1, D2)
+        if (labels.has("Partizip II") && labels.has("Präsens") && [...labels].every(t => ["Partizip II","Partizip","Präsens","Konjunktiv I","Imperativ","?"].includes(t)) && !/\s/u.test(base)) {
+          const slot = participleSubject();
+          if (slot === "none") return {tense:"Partizip II", subjectless:true};
+          if (slot === "weak") return {tense:"Präsens / Partizip II"};
+        }
         if (labels.has("Partizip II") && [...labels].every(t => ["Partizip II","Partizip"].includes(t)) && sources.get("Partizip II")?.form === form && !/\s/u.test(base)) return {tense:"Partizip II", participleOnly:true};
         if (labels.size !== 1 || !["Präteritum","Imperativ","Konjunktiv II"].includes(only)) return null;
         // An imperative opens its clause; elsewhere the same spelling is another form or another word.
@@ -29942,6 +30051,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (а)
       const p2 = verbs.find(c => c.formFeatures?.tense === "Partizip II");
       if (!p2 || result.selected === p2 && result.status === "resolved") return result;
+      // (a Partizip II only by its empty subject place — participleSubject — does not take the place of an adjective of the form: von dem
+      // Schlag ganz überrascht stays the adjective of its pair)
+      if (p2.formFeatures.subjectless && candidates.some(c => canonicalPos(c.pos) === "Adjektiv")) return result;
       // (the part between commas / dashes; a bracket or a quote does not end it — Kevin Feucht (29) alias Kevin von Anhalt getrennt)
       const EDGE = GAP_SENTENCE_DASHES_ELLIPSIS;
       let start = partStartAt(sentence,tokens,at,byMarks(EDGE));
