@@ -4582,10 +4582,10 @@
   "translation_pl": "chwileczkę!, zaraz, zaraz!, zaczekaj(cie)!",
   "example_pl": "Chwileczkę, kto to powiedział?",
   "notes_pl": [
-   "Wykrzyknienie, gdy chce się zaprotestować albo zwrócić uwagę na coś innego. Bywa też bez mal: Moment, das ist falsch!",
+   "Wykrzyknienie, gdy chce się zaprotestować albo zwrócić uwagę na coś innego. Bywa też bez mal: Moment, ich bin noch nicht fertig!",
    "Nie mylić: einen Moment bitte — chwileczkę, proszę (prośba o zaczekanie); im Moment — teraz."
   ],
-  "_src": "fec42bd4",
+  "_src": "975b7ddb",
   "_src_reader": "3a4c7b5e"
  },
  "expression-490": {
@@ -4627,5 +4627,44 @@
   ],
   "_src": "ca736911",
   "_src_reader": "01bc3ff3"
+ },
+ "expression-494": {
+  "translation_pl": "(pot.) o rety!, a to dopiero!, mój Boże!",
+  "example_pl": "O rety, ale wielki pies!",
+  "notes_pl": [
+   "Okrzyk zdziwienia, przykrej niespodzianki, przestrachu. Warianty: ach, du heiliger Strohsack!; gerechter Strohsack!",
+   "Nie mylić: Im Stall lag ein alter Strohsack. — W stajni leżał stary siennik (bez heiliger — dosłownie)."
+  ],
+  "_src": "047a435b",
+  "_src_reader": "57715b61"
+ },
+ "expression-495": {
+  "translation_pl": "(pot.) do diabła!, psiakrew!",
+  "example_pl": "Do diabła, gdzie są moje klucze?",
+  "notes_pl": [
+   "Przekleństwo z irytacji; krócej — verflixt!, verflixt noch mal!",
+   "Nie mylić: Die Wunde ist zugenäht. — Rana jest zaszyta (bez verflixt und — dosłownie, od zunähen)."
+  ],
+  "_src": "6755228e",
+  "_src_reader": "b4f25f9b"
+ },
+ "expression-496": {
+  "translation_pl": "(pot.) popsuć (komuś) sprawę, plany",
+  "example_pl": "Brzydka pogoda całkiem nam popsuła wycieczkę.",
+  "notes_pl": [
+   "Z Dativem osoby: jemandem … in die Suppe spucken. Bez Dativu (Er hat aus Versehen in die Suppe gespuckt) — można zrozumieć dosłownie: napluł do zupy."
+  ],
+  "_src": "d1685682",
+  "_src_reader": "a025157e"
+ },
+ "expression-497": {
+  "translation_pl": "(posp.) odwal się!, spadaj!",
+  "example_pl": "Odwal się wreszcie, nie mam już ochoty!",
+  "notes_pl": [
+   "Forma do kilku osób: leckt mich (doch)! Podobnie: jemand kann mich mal (spadajcie!).",
+   "Nie mylić: Unser Hund leckt mich jeden Morgen wach. — Nasz pies co rano budzi mnie, liżąc (leckt — nie tryb rozkazujący, jest podmiot)."
+  ],
+  "_src": "651e5991",
+  "_src_reader": "7d3d082d"
  }
 }

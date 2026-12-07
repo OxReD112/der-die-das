@@ -1070,8 +1070,8 @@
     "note_tr": "sık kullanılır, özellikle Genitiv görünmüyorsa; Duden'de von ile kullanılan zarf"
    }
   ],
-  "usage_note_tr": "Karıştırılmamalı: das Abseits — ofsayt (spor); abseits stehen — kenarda durmak.",
-  "_src": "b3961ab4",
+  "usage_note_tr": "Karıştırılmamalı: das Abseits — ofsayt (spor); abseitsstehen (bitişik yazılır) — kenarda durmak; (spor) ofsaytta olmak (= im Abseits stehen).",
+  "_src": "ce9ab256",
   "_src_reader": "9edd8d91"
  },
  "preposition-070": {
@@ -1127,8 +1127,8 @@
     "note_tr": "bir şey amacıyla"
    }
   ],
-  "usage_note_tr": "Artikelsiz isim genellikle çekim eki almaz: zwecks Befragung.",
-  "_src": "07e2a9c1",
+  "usage_note_tr": "İsim artikelsiz olsa da Genitiv hâlindedir: zwecks Umbaus der Küche — mutfağın yenilenmesi için; dişil isimlerde çekim eki görünmez: zwecks Befragung.",
+  "_src": "9f5cf1e6",
   "_src_reader": "e8939692"
  },
  "preposition-074": {

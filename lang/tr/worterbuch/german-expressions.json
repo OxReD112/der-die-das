@@ -4582,10 +4582,10 @@
   "translation_tr": "bir dakika!, dur(un) bakalım!, bekle(yin)!",
   "example_tr": "Bir dakika, bunu kim söyledi?",
   "notes_tr": [
-   "İtiraz etmek ya da başka bir şeye dikkat çekmek istendiğinde söylenir. mal olmadan da kullanılır: Moment, das ist falsch!",
+   "Ünlem: itiraz etmek ya da başka bir şeye dikkat çekmek istendiğinde söylenir. Bazen mal olmadan da kullanılır: Moment, ich bin noch nicht fertig!",
    "Karıştırılmamalı: einen Moment bitte — bir dakika lütfen (bekleme ricası); im Moment — şu anda."
   ],
-  "_src": "fec42bd4",
+  "_src": "975b7ddb",
   "_src_reader": "3a4c7b5e"
  },
  "expression-490": {
@@ -4627,5 +4627,44 @@
   ],
   "_src": "ca736911",
   "_src_reader": "01bc3ff3"
+ },
+ "expression-494": {
+  "translation_tr": "(teklifsiz) vay anasını!, vay be!, aman Allahım!",
+  "example_tr": "Vay anasını, ne kocaman köpek!",
+  "notes_tr": [
+   "Şaşkınlık, hoş olmayan bir sürpriz ya da korku ünlemi. Varyantları: ach, du heiliger Strohsack!; gerechter Strohsack!",
+   "Karıştırılmamalı: Im Stall lag ein alter Strohsack. — Ahırda eski bir saman yatak duruyordu (heiliger olmadan — gerçek anlamıyla)."
+  ],
+  "_src": "047a435b",
+  "_src_reader": "57715b61"
+ },
+ "expression-495": {
+  "translation_tr": "(konuş.) hay aksi şeytan!, lanet olsun!",
+  "example_tr": "Hay aksi şeytan, anahtarlarım nerede?",
+  "notes_tr": [
+   "Canı sıkılınca söylenen bir lanet ünlemi; daha kısası: verflixt!, verflixt noch mal!",
+   "Karıştırılmamalı: Die Wunde ist zugenäht. — Yara dikili (verflixt und olmadan — gerçek anlamıyla, zunähen fiilinden)."
+  ],
+  "_src": "6755228e",
+  "_src_reader": "b4f25f9b"
+ },
+ "expression-496": {
+  "translation_tr": "(teklifsiz) (birinin) işini, planlarını bozmak, işine çomak sokmak",
+  "example_tr": "Kötü hava gezimizi büsbütün berbat etti.",
+  "notes_tr": [
+   "Kişi Dativ hâlinde: jemandem … in die Suppe spucken. Dativ olmadan (Er hat aus Versehen in die Suppe gespuckt) gerçek anlamda da anlaşılabilir: çorbaya tükürdü."
+  ],
+  "_src": "d1685682",
+  "_src_reader": "a025157e"
+ },
+ "expression-497": {
+  "translation_tr": "(kaba) bırak yakamı!, defol git!",
+  "example_tr": "Bırak yakamı, artık canım istemiyor!",
+  "notes_tr": [
+   "Birden çok kişiye: leckt mich (doch)! Anlamca yakın: jemand kann mich mal (defolun!).",
+   "Karıştırılmamalı: Unser Hund leckt mich jeden Morgen wach. — Köpeğimiz her sabah beni yalayarak uyandırıyor (leckt burada emir kipi değil, öznesi var)."
+  ],
+  "_src": "651e5991",
+  "_src_reader": "7d3d082d"
  }
 }
