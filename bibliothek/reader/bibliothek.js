@@ -1058,7 +1058,7 @@
     // 08.11.2026 (speed chat): the reader loads worterbuch/reader/ — the cards without their examples and notes (built from
     // worterbuch/german-*.json by dev/bibliothek/scripts/build-reader-dictionaries.cjs, same version); the details come with
     // the reference card (ensureCardDetails). A file in the old form (a list of cards) is read as before.
-    const versionOf = path => path === "german-light.json" ? "20261207-zzzzzzzz-z322-moment-note-1" : path === "german-function-words.json" ? "20261129-wn-x265-case-names-1" : path === "german-verbs.json" ? "20261207-zzzzzzzzl-z310-anlaufen-gegen-2" : path === "german-nouns.json" ? "20261207-zzzzzzzzl-z313-verbindung-pairs-3" : ["german-adjectives.json","german-adjective-adverbs.json"].includes(path) ? "20261206-zzzzzz-z314-ast-cards-1" : path === "german-adverbs.json" ? "20261206-zzzzzz-z314-ast-cards-1" : path === "german-expressions.json" ? "20261207-zzzzzzzz-z322a-expr-5" : path === "german-pronouns.json" ? "20261206-zzr2-z302-alles-noun-2" : path === "german-numerals.json" ? "20261129-wn-x265-case-names-1" : ["german-conjunctions.json","german-prepositions.json"].includes(path) ? "20261207-zzzzzzz-z323-zwecks-abseits-1" : "20261129-wn-x265-case-names-1";
+    const versionOf = path => path === "german-light.json" ? "202612071734-wn-z326-number-er-3" : path === "german-function-words.json" ? "20261129-wn-x265-case-names-1" : path === "german-verbs.json" ? "20261207-zzzzzzzzl-z310-anlaufen-gegen-2" : path === "german-nouns.json" ? "20261207-zzzzzzzzl-z313-verbindung-pairs-3" : ["german-adjectives.json","german-adjective-adverbs.json"].includes(path) ? "202612071622-z324-decade-er" : path === "german-adverbs.json" ? "20261206-zzzzzz-z314-ast-cards-1" : path === "german-expressions.json" ? "20261207-zzzzzzzz-z322a-expr-5" : path === "german-pronouns.json" ? "20261206-zzr2-z302-alles-noun-2" : path === "german-numerals.json" ? "20261129-wn-x265-case-names-1" : ["german-conjunctions.json","german-prepositions.json"].includes(path) ? "20261207-zzzzzzz-z323-zwecks-abseits-1" : "20261129-wn-x265-case-names-1";
     const get = path => dataFetch(`../worterbuch/reader/${path}?v=${versionOf(path)}`).then(r => { if (!r.ok) throw new Error("dictionary load failed"); return r.json(); })
       .then(data => { if (Array.isArray(data)) return data;
         if (data?.format_version !== 1 || !Array.isArray(data.entries) || !(data.details_parts >= 1)) throw new Error("dictionary load failed");
@@ -1250,7 +1250,9 @@
     let userConfirmed = !!restored;
     if (request !== lookupRequest) return;
     const reference=window.BibliothekPronounReference;
-    const pronounCandidates=[...resolution.candidates,...lemmaResolver.match(word)].filter(reference.isPronoun).filter((candidate,index,all)=>all.findIndex(other=>other.dictionaryId===candidate.dictionaryId)===index);
+    // (B58, advisor 7.12: a place the resolver found no card for by its form — formNotFound: er glued to digits, der 6er — takes no pronoun
+    // record of the bare word either: «не найдено», not «er — он»)
+    const pronounCandidates=[...resolution.candidates,...(resolution.formNotFound?[]:lemmaResolver.match(word))].filter(reference.isPronoun).filter((candidate,index,all)=>all.findIndex(other=>other.dictionaryId===candidate.dictionaryId)===index);
     // G65 (24.10.2026): a pronoun record whose recorded construction was found (was für ein) shows that construction (or the choice
     // between it and the word's own reading, split_choice), not the summary.
     // (L15 step 4, reference F12-B5j: uns of lass uns — the card of wir «нас» in the lassen group, not the summary)

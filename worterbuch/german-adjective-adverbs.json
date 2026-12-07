@@ -22463,5 +22463,41 @@
     ],
     "usage_note_ru": "О положении, отношениях, нервах: Die Lage ist angespannt. — Положение напряжённое. Наречие — напряжённо, сосредоточенно: angespannt zuhören. От anspannen — напрягать (силы, мышцы). Не путать с gespannt — с интересом, в ожидании: gespannt zuhören — слушать затаив дыхание.",
     "usage_note_en": "Of a situation, relations, nerves: Die Lage ist angespannt. — The situation is tense. As an adverb — intently: angespannt zuhören. From anspannen — to tense, to strain (muscles, forces). Do not confuse with gespannt — eagerly, in suspense: gespannt zuhören."
+  },
+  {
+    "id": "adjective-adverb-544",
+    "word": "-er (Jahrzehnt)",
+    "translation_ru": "-е (годы), десятилетие; (о возрасте) за … (in den 80ern — за восемьдесят)",
+    "translation_en": "the …s (decade); (of age) in one's …s",
+    "parts_of_speech": [
+      "Adjektiv"
+    ],
+    "search_forms": [
+      "80er",
+      "50er",
+      "1950er",
+      "1980er",
+      "80er-Jahre",
+      "1950er-Jahre",
+      "80ern",
+      "1980ern"
+    ],
+    "example_de": "Die Musik klingt nach den 1970er-Jahren.",
+    "example_ru": "Музыка звучит как в семидесятые годы.",
+    "example_en": "The music sounds like the 1970s.",
+    "example_cloze": "Die Musik klingt nach den {{c1::1970er}}-Jahren.",
+    "additional_examples": [
+      {
+        "example_de": "Mein Großvater ist schon in den 80ern.",
+        "example_ru": "Моему дедушке уже за восемьдесят.",
+        "example_en": "My grandfather is already in his eighties.",
+        "example_cloze": "Mein Großvater ist schon in den {{c1::80ern}}.",
+        "example_usage": "Lebensalter"
+      }
+    ],
+    "usage_note_ru": "Часть слов с числом: 1950er / die 50er — пятидесятые годы; die 1980er-Jahre, in den 1980ern — в 1980-е. Те же формы и о возрасте: in den 80ern sein — быть за восемьдесят; по форме не различить. Словами: die Achtzigerjahre, achtziger Jahre.",
+    "usage_note_en": "Used with a number: 1950er / die 50er — the fifties; die 1980er-Jahre, in den 1980ern — in the 1980s. The same forms are used of age: in den 80ern sein — to be in one's eighties; the form does not show which. In words: die Achtzigerjahre, achtziger Jahre.",
+    "source_url": "https://www.duden.de/rechtschreibung/Achtzigerjahre",
+    "source": "Duden: achtziger (Adjektiv; Schreibung mit Ziffern: 80er) 2; Achtzigerjahre (Pluralwort; 80er-Jahre, 80er Jahre) 1 Lebensjahrzehnt, 2 Jahrzehnt"
   }
 ]

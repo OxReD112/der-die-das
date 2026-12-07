@@ -102,7 +102,7 @@
     { file: "german-prepositions.json", version: "20261206-zzzzzz-z317b-als-2", type: "preposition" },
     // function words: each card keeps its own type (particle, adverb …); those for the book reader only are worterbuch_hidden
     { file: "german-function-words.json", version: "20261126-wn-x246-function-hidden-2", type: null },
-    { file: "german-adjective-adverbs.json", version: "20261206-zzzzzz-z314-ast-cards-1", type: "adjective" },
+    { file: "german-adjective-adverbs.json", version: "202612071622-z324-decade-er", type: "adjective" },
     // E1 (22.10.2026, user): expression cards (vor sich hin) are shown here too; a missing file is no expressions.
     { file: "german-expressions.json", version: "20261207-zzzzzzzz-z322a-expr-5", type: "expression", optional: true }
   ].map(Object.freeze));

@@ -3057,6 +3057,21 @@ function apostropheText(text) {
     // An English ordinal: 1st, 2nd, 3rd, 4th, 11th …
     const englishOrdinal = v => v + (v % 100 >= 11 && v % 100 <= 13 ? "th" : ({1:"st",2:"nd",3:"rd"})[v % 10] || "th");
     const generatedNumerals = new Map();
+    let digitEndingIndex = null;
+    // The own cards by the ending written right after digits in their search_forms (80er, 1980ern → er, ern), built once: ending → [{card,
+    // lastDigits}] — the last digits the forms show (all 0 for a decade: 80er, 1950er — so 6er, 1911er are no decade).
+    function digitEndingCards() {
+      if (digitEndingIndex) return digitEndingIndex;
+      digitEndingIndex = new Map();
+      for (const e of entries) for (const f of e.search_forms || []) {
+        const m = /^(\d+)(\p{Ll}+)$/u.exec(norm(f));
+        if (!m) continue;
+        const rows = digitEndingIndex.get(m[2]) || [], row = rows.find(r => r.card === e) || (rows.push({card:e, lastDigits:new Set()}), rows.at(-1));
+        row.lastDigits.add(m[1].at(-1));
+        digitEndingIndex.set(m[2], rows);
+      }
+      return digitEndingIndex;
+    }
     // The generated numeral entry of a word, or null when it is no regular numeral (cached per spelling).
     function numeralEntry(word) {
       const parsed = numeralGrammar(word);
@@ -28500,7 +28515,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Release the sentence's shared context (and the partial sources when none is left).
       const release=()=>{if(--active.references===0)activeContexts.delete(sentence);if(!activeContexts.size)clearPartialSources();};
       // The pipeline of one tap: the resolution and every step after the card choice, in order (see above).
-      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
+      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
       // the first variant of a hyphen stub whose whole word is known; else «part of a word» for a function word, else.
       const known=r=>r&&r.status!=='unresolved'&&r.selected;
       // (E-Mail- und Telefonkontakt → E-Mail-Kontakt) a whole word with a hyphen that no dictionary lists is
@@ -29622,6 +29637,77 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const chosen = mainCandidate(record), rest = (result?.candidates || []).filter(c => c.dictionaryId !== record.id);
       return keepDecision(result,{...(result || {}),candidates:[chosen,...rest],selected:chosen,preferred:chosen,status:'resolved',evidence:'unit-after-number'},
         {outcome:'selected',rule:'unit-after-number',reason:'number-before'});
+    }
+    // A word written right after digits with no space — 1950er, die 80er, in den 1980ern — is the card whose search_forms carry digits +
+    // this very ending and a last digit its forms show (digitEndingCards), alone: no pronoun er is joined to a number (Seit 1990 er arbeitet
+    // — a space — stays er; die 6er im Kartendeck, das 1911er — no decade — as before);
+    // «Астронавт» B58, advisor 7.12.
+    async function digitEnding(word, context, result) {
+      const last = /(\d)$/u.exec(String(context?.sentence || "").slice(0, context?.tokenOffset ?? 0))?.[1];
+      if (!context || !Number.isInteger(context.tokenOffset) || !last) return result;
+      // (a word of the number suffix -er — er, ern, ers, erin, erinnen — glued to digits with no card for it is no pronoun er: «не найдено»
+      // — der 6er, ein 1911er, des 50ers, eine 68erin; advisor 7.12; formNotFound: the reader adds no pronoun record of the bare word)
+      // A light noun record of the suffix itself («-er», batch 326: der 6er, ein 50er — Duden -er 5, a person or thing by a number) is that
+      // reading, by the forms of a masculine -er noun: -ers (genitive), -ern (dative plural) — des 50ers, auf zwei 8000ern; a form no record
+      // has (eine 68erin) stays «не найдено».
+      const suffix = /^er(?:n|s|in|innen)?$/u.test(String(word || ""));
+      // The part of speech by the form (advisor 7.12): the bare suffix joined to a capital word by a hyphen (die 30er-Zone, 10er-Karten) or
+      // right before a noun of its group (ein 20er Pack, einen 2010er Riesling, den 6er Bus) is the adjective record (indeclinable, so -ers /
+      // -ern never); otherwise — der 6er, ein 50er, die 6er im Kartendeck — the noun record.
+      const suffixRecord = async () => {
+        const w = norm(word), after = String(context.sentence || "").slice(context.tokenOffset + String(word).length);
+        const pos = !/[ns]$/u.test(w) && (/^-\p{Lu}/u.test(after) || /^\s+\p{Lu}/u.test(after) && await nounOfGroupAfter()) ? "adj" : "noun";
+        const bases = [w, ...(pos === "noun" && /er[ns]$/u.test(w) ? [w.slice(0, -1)] : [])];
+        for (const base of bases) {
+          const records = (lightByForm.get("-" + base) || []).filter(e => e.pos === pos);
+          if (records.length === 1) return records[0];
+        }
+        return null;
+      };
+      // Is the capital word after the suffix the noun of its group — a noun of our data or the external dictionary (nounFactsAt), not a
+      // time word (noun classes: den 6er Montag), not only a name (einen 50er Peter), agreeing with the determiner before the number when there is
+      // one (determinerFeatures — mit dem 6er Richtung Zentrum: dem + Richtung no group; den 6er Bus is)? advisor 7.12
+      async function nounOfGroupAfter() {
+        const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'digitEnding'), at = clickedTokenIndex(tokens,context.tokenOffset,word);
+        const next = tokens[at+1];
+        if (at < 0 || !next || !/^\s+$/u.test(tokenGap(sentence,tokens,at,at+1))) return false;
+        if ((await loadNounClasses()).time.has(norm(next[0]))) return false;
+        const facts = await nounFactsAt(tokens,at+1,'digitEnding').catch(() => null);
+        // (the noun readings, not those of a name — einen 50er Peter has none; die 6er Busse keeps Bus beside the surname Busse)
+        const rows = (facts?.rows || []).filter(r => r.card?.pos !== "name");
+        if (!rows.length) return false;
+        // (the determiner right before the digits — the digits are no token: the gap before the suffix is the space and the number)
+        const det = at > 0 && /^\s+\d+$/u.test(tokenGap(sentence,tokens,at-1,at)) ? determinerFeatures(tokens[at-1][0]) : null;
+        return !det || agreeingFeatures(det,{readings:rows,modifiers:[]}).length > 0;
+      }
+      const notFound = async () => {
+        if (!suffix) return result;
+        const record = await suffixRecord();
+        if (record) {
+          const read = lightCandidate(record, word);
+          return keepDecision(result,{...(result || {}),candidates:[read],selected:read,preferred:read,status:'resolved',evidence:'digit-ending-suffix'},
+            {outcome:'selected',rule:'digit-ending',reason:record.id});
+        }
+        return keepDecision(result,{...(result || {}),candidates:[],selected:null,preferred:null,status:'unresolved',
+          unresolvedMeanings:[],formNotFound:true,evidence:'digit-ending-not-found'},{outcome:'unresolved',rule:'digit-ending',reason:'digits-before-no-card'});
+      };
+      const cards = (digitEndingCards().get(norm(word)) || []).filter(r => r.lastDigits.has(last));
+      if (cards.length !== 1) return cards.length ? result : notFound();
+      // (a card whose forms all end in 0 is the decade: only on a decade form — 10–90 or a four-digit year in 0, and a plural group: -Jahre(n)
+      // after it, or die / den / der before it with no other noun after it; -ern after den. Not einen 50er, dem 10er Bus, einen 2010er Riesling,
+      // der 30er-Zone, 10er-Karten, einen 8000er, mit einem 100er; reviewer 7.12)
+      if (cards[0].lastDigits.size === 1 && cards[0].lastDigits.has("0")) {
+        const sentence = String(context.sentence || ""), before = sentence.slice(0, context.tokenOffset), after = sentence.slice(context.tokenOffset + String(word).length);
+        // (adjectives may stand between: in den frühen 1980ern; a list joined to -Jahre: der 1960er- und 1970er-Jahre)
+        const m = /(?:^|[^\p{L}\p{N}])(\p{L}+)(?:\s+(?!(?:die|den|der)\s)\p{Ll}+(?:e|en|er|es|em))*\s+(\d+)$/u.exec(before), digits = (/(\d+)$/u.exec(before) || [])[1], det = m ? norm(m[1]) : "";
+        if (!/^(?:[1-9]0|1\d\d0|20\d0)$/u.test(digits || "")) return notFound();
+        const years = /^(?:\s*-?\s*(?:und|oder|bis)\s+\d+er)?(?:\s*-\s*|\s+)Jahren?(?![\p{L}])/u.test(after);
+        const plural = norm(word) === "ern" ? det === "den" : ["die","den","der"].includes(det) && !/^(?:-|\s+)\p{Lu}/u.test(after);
+        if (!years && !plural) return notFound();
+      }
+      const chosen = mainCandidate(cards[0].card);
+      return keepDecision(result,{...(result || {}),candidates:[chosen],selected:chosen,preferred:chosen,status:'resolved',evidence:'digit-ending'},
+        {outcome:'selected',rule:'digit-ending',reason:'digits-before'});
     }
     // An inflected weiter- (weitere, weiteren …) is our card weitere (see above); weit when the part compares.
     async function weitereCard(word, context, result) {

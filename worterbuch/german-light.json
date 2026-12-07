@@ -7395,5 +7395,20 @@
   "translation_ru": "суматошный, лихорадочный; (мед., устарев.) чахоточный",
   "translation_en": "hectic, frantic; (medicine, dated) hectic (of fever, flush)",
   "id": "light-0485"
+ },
+ {
+  "word": "-er",
+  "pos": "noun",
+  "gender": "m",
+  "translation_ru": "(с числом) номер, купюра, монета, урожай года, вещь с этим числом (der 6er — автобус номер 6, ein 50er — купюра в 50)",
+  "translation_en": "(with a number) number, banknote, coin, vintage, item with this number (der 6er — the number 6 bus, ein 50er — a fifty)",
+  "id": "light-0486"
+ },
+ {
+  "word": "-er",
+  "pos": "adj",
+  "translation_ru": "(с числом, перед существительным) на столько-то, такого-то номера, года (die 30er-Zone — зона 30, ein 20er Pack — упаковка по 20, ein 2010er Riesling — рислинг 2010 года)",
+  "translation_en": "(with a number, before a noun) of this number, of this year (die 30er-Zone — the 30 zone, ein 20er Pack — a pack of 20, ein 2010er Riesling — a 2010 Riesling)",
+  "id": "light-0487"
  }
 ]
