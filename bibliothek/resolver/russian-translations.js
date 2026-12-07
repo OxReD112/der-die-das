@@ -113,9 +113,48 @@
     }
     return rest.trim() && rest !== text ? {text:rest.trim(), codes} : {text, codes:[]};
   }
+  // Our own Russian words (06.12.2026, Alena + advisor; as lang/<code>/own-words of the packs): data/own-words-ru.json
+  // {format_version: 1, words: [{word, pos, text} | {word, pos, skip}]} — our translation of a word of the external dictionary
+  // (the word with that part of speech is in Kaikki: dev/lang/check-own-words-ru.cjs) the Russian Wiktionary does not know or
+  // translates badly. Display only — the resolver never reads it; asked before the Russian dictionary (lookup), so it also
+  // replaces a Wiktionary text. No source link. Read once; missing or broken — no own words (as before), asked again a minute later.
+  const ownWordsUrl = new URL("data/own-words-ru.json?v=202612071624-own-ru-2", document.currentScript.src);
+  let ownWordsFile = null, ownWordsFailedAt = -Infinity;
+  function ownWords() {
+    if (!ownWordsFile && Date.now() - ownWordsFailedAt < 60000) return Promise.resolve(new Map());
+    if (!ownWordsFile) ownWordsFile = dataFetch(ownWordsUrl).then(r => { if (!r.ok) throw new Error("Own words unavailable"); return r.json(); })
+      .then(data => {
+        if (data?.format_version !== 1 || !Array.isArray(data.words)) throw new Error("Invalid own words");
+        const map = new Map();
+        for (const row of data.words) if (row && typeof row.word === "string" && typeof row.pos === "string" && typeof row.text === "string" && row.text.trim())
+          map.set(`${row.word.normalize("NFC").toLowerCase()}\u0000${posOf(row.pos)}`, {word:row.word, text:row.text.trim()});
+        return map;
+      })
+      .catch(() => { ownWordsFile = null; ownWordsFailedAt = Date.now(); return new Map(); });
+    return ownWordsFile;
+  }
+  // The own word as a lookup result: its meanings (split at «;» outside brackets); those naming «sich» are the «sich X» ones
+  // (reflexive marks «opt», kept without sich too) — the popup shows them for ich klinke mich aus, as for a dictionary verb
+  async function ownWord(word, pos) {
+    const row = (await ownWords()).get(`${word.toLowerCase()}\u0000${pos}`);
+    if (!row) return null;
+    const meanings = [];
+    let depth = 0, current = "";
+    for (const ch of row.text) {
+      if (ch === "(") depth++;
+      if (ch === ")") depth = Math.max(0, depth - 1);
+      if (ch === ";" && !depth) { if (current.trim()) meanings.push(current.trim()); current = ""; } else current += ch;
+    }
+    if (current.trim()) meanings.push(current.trim());
+    const reflexive = Object.fromEntries(meanings.filter(m => /(^|[\s(])sich\s/u.test(m)).map(m => [m, "opt"]));
+    return {language:"ru", source:"", own:true, entries:[{word:row.word, pos, senses:[{glosses:meanings}], shown:meanings}], meanings,
+      ...(Object.keys(reflexive).length ? {reflexive} : {})};
+  }
   async function lookup(lemma, partOfSpeech) {
     const word = String(lemma || "").normalize("NFC").trim(), pos = posOf(partOfSpeech);
     if (!word || !pos) return null;
+    const own = await ownWord(word, pos);
+    if (own) return own;
     // English noun keys are often lowercase. Only nouns may use an initial
     // capital alias; never casefold the entire Russian dictionary or merge POS.
     const spellings = [...new Set(pos === "noun"
