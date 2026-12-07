@@ -432,6 +432,8 @@
   const QUESTION_WORDS = new Set(["wie","wo","wohin","woher","warum","weshalb","weswegen","wieso","wann","was","wer","wen","wem","wessen"]);
   // Is the word a question word, a wo(r)- pronominal adverb too (woran, worüber, womit)?
   const isQuestionWord = w => QUESTION_WORDS.has(w) || /^wor?(?:an|auf|aus|bei|durch|für|gegen|in|mit|nach|über|um|unter|von|vor|zu)$/u.test(w);
+  // Is the word a wo-word — wo, wohin, woher, a wo(r)- pronominal adverb (womit, woran)? (the place clause after da, — scanSeparableCandidates)
+  const isWoWord = w => /^wo/u.test(w) && isQuestionWord(w);
   const RELATIVE_WORDS = new Set(["der","die","das","dem","den","deren","dessen","denen","welcher","welche","welches","welchem","welchen"]);
   // denn inside the part — no punctuation mark before it — is the particle, as doch (Was hat er denn gesagt?, Seid Ihr denn nicht
   // verwundet?); after a mark it stays the conjunction (…, denn er war müde).
@@ -6181,6 +6183,18 @@ function apostropheText(text) {
     const separableNounEvidence = new Map();
     // The separable-verb candidates of a tapped stem or particle: the bracket from the stem to the particle that closes its part, with every
     // guard above. secondary — the tentative pass across commas and coordinators. Returns [{candidate with construction separable-verb, spans}].
+    // Is the particle word at j an adverb by its form (advisor 6.12, «Астронавт» C13, C15, C16)? da right before a comma and a wo-word — the
+    // place the clause after it names (steht der Schrank da, wo früher das Bett war — stehen; not was / wie: Er stand da, wie vom Blitz
+    // getroffen — dastehen); vorher / nachher right after wie / als — the time of a comparison (so langsam wie vorher); a comparative + und +
+    // another comparative — a row of comparatives (rollt weiter und schneller; weiter und weiter, näher und näher — one word repeated — stay
+    // the particle). For the separable verbs of the dictionaries (scanSeparableCandidates) and the verbs built of their parts alike.
+    function particleAdverbByForm(sentence, tokens, j) {
+      const w = norm(tokens[j]?.[0] ?? ""), gapAt = (a, b) => tokenGap(sentence, tokens, a, b);
+      if (w === "da") return j+1 < tokens.length && /,/u.test(gapAt(j, j+1)) && isWoWord(norm(tokens[j+1][0]));
+      if (/^(?:vorher|nachher)$/u.test(w)) return j > 0 && /^(?:wie|als)$/u.test(norm(tokens[j-1][0])) && /^\s+$/u.test(gapAt(j-1, j));
+      const comparativeAt = k => k >= 0 && k < tokens.length && /^\p{Ll}/u.test(tokens[k][0]) && (irregularComparatives.has(norm(tokens[k][0])) || comparativeForms.has(norm(tokens[k][0])));
+      return comparativeAt(j) && [[j+1, j+2], [j-1, j-2]].some(([u, k]) => norm(tokens[u]?.[0] ?? "") === "und" && comparativeAt(k) && norm(tokens[k][0]) !== w);
+    }
     function scanSeparableCandidates(word, context, secondary = false, pendingNouns = new Set(), nounEvidence = separableNounEvidence) {
       if (!context || !Number.isInteger(context.tokenOffset)) return [];
       const sentence = shoutedSentence(String(context.separableSentence || context.sentence || "")), tokens = sharedTokens(sentence,'scanSeparableCandidates',sentenceContext(String(context.sentence || '')));
@@ -6681,6 +6695,12 @@ function apostropheText(text) {
           // lang right after a group of time is «в течение», no particle (Er ging eine Weile lang, Wir liefen zwei Stunden lang — gehen, laufen;
           // timeGroupBefore, advisor 6.12): Er ging die Straße lang, Hier geht es lang stay langgehen
           const duration = norm(tokens[j][0]) === "lang" && timeGroupBefore(sentence, tokens, j);
+          // (a particle word its form makes an adverb — particleAdverbByForm: da, wo …; wie vorher; weiter und schneller)
+          const adverbForm = particleAdverbByForm(sentence, tokens, j);
+          // (C14) fest with another group of the part after it — the adverb «крепко» or the particle with the group moved out (Das Auto sitzt fest
+          // im Schlamm): by the form both, a window; the group of the particle verb's own pair keeps the verb (Er hält fest an dem Plan — festhalten)
+          const festGroup = norm(tokens[j][0]) === "fest" && !closes && trailing && prepositions.has(basePreposition(tokens[j+1]?.[0] ?? ""));
+          const pairGroupAfter = pair => complementFacts(pair.entry?.complements || []).some(f => f.pair?.prep === basePreposition(tokens[j+1]?.[0] ?? ""));
           // hin right after vor + a reflexive pronoun is the phrase «vor sich hin» (arbeitete still vor sich hin, murmelte vor sich hin), not the
           // particle — except with verbs of placing and holding, where it is literal (stellte es vor sich hin: hinstellen).
           const vorSichHin = norm(tokens[j][0]) === "hin" && reflexivePronouns.has(norm(tokens[j-1]?.[0] ?? "")) && norm(tokens[j-2]?.[0] ?? "") === "vor";
@@ -6735,7 +6755,7 @@ function apostropheText(text) {
             const pairedVerb = own.some(e => String(e.auxiliary || "").trim() === "haben") && own.some(e => String(e.auxiliary || "").trim() === "sein");
             return pairedVerb && verbRowsAt(tokens,prev).some(a => a.kind === "finite") && /^\p{Ll}/u.test(tokens[prev][0]) ? "possible" : null;
           })();
-          const pairs = (closes || trailing) && !nominalParticle(i,j) && !graded && !repeated && !duration && !expressionWord(j) && !/^[A-ZÄÖÜ]/u.test(tokens[j][0]) && !alleAfterPronoun(tokens,j) && !weiterAfterIndefinite(tokens,j) ? possible.filter(pair => pair.prefix === norm(tokens[j][0]) &&
+          const pairs = (closes || trailing) && !nominalParticle(i,j) && !graded && !repeated && !duration && !adverbForm && !expressionWord(j) && !/^[A-ZÄÖÜ]/u.test(tokens[j][0]) && !alleAfterPronoun(tokens,j) && !weiterAfterIndefinite(tokens,j) ? possible.filter(pair => pair.prefix === norm(tokens[j][0]) &&
             // (es gibt «имеется» is a closed construction — subject es + geben + accusative; a particle does not join geben there: Es gibt keinen Weg
             // zurück, gibt es … nur noch den Weg zurück nach Hause. es right before or after the form and no other subject before it in the part — a
             // personal pronoun or an article + noun: Er gibt es ihm zurück, Das Kind gibt es nicht her keep zurückgeben / hergeben)
@@ -6789,7 +6809,7 @@ function apostropheText(text) {
               results.push({...mainCandidate(pair.entry),construction:{id:"separable-verb",spans,
                 // (a particle um right before zu + an infinitive may be the conjunction um … zu — kam um zu helfen: kommen or umkommen; a
                 // window, advisor 3.12, п. 20)
-                ...(crossed || objectInside === "possible" && intransitiveSein(pair) || openerGroupAt(j) ? {confidence:"tentative"} : {}),
+                ...(crossed || objectInside === "possible" && intransitiveSein(pair) || openerGroupAt(j) || festGroup && !pairGroupAfter(pair) ? {confidence:"tentative"} : {}),
                 // (the particle before a prepositional Nachfeld — by nachfeldRestFits or as a directional particle, zog sich zurück in sein Zimmer — is
                 // marked for the reflexive search, which links it like a final particle)
                 ...(nachfeldParticle || trailingOther && prepositions.has(norm(tokens[j+1]?.[0] ?? "")) ? {nachfeld:true} : {})}});
@@ -7999,16 +8019,20 @@ function apostropheText(text) {
           // (words with no verb — not wie / als … before a subject group, the start of a clause going on after the comma: …, wie dieser Freund, mit
           // seinem Fortkommen unzufrieden, … geflüchtet hatte)
           // (a capital word with finite readings and no noun card in the middle of the sentence is a verb too — Er kommt, Wartet Anna, an:
-          // no insertion; a group right after a noun before the comma is its apposition or a list member — Er gab das Buch, das Heft, zurück)
+          // no insertion. A group with no verb right after a noun — its apposition or a list member, Er rief Anna, die Nachbarin, an; Er gab das
+          // Buch, das Heft, zurück — is an insertion too: by both readings the particle and the pair are the part's verb's; advisor 6.12)
           const capitalVerb = i => i > 0 && /^\p{Lu}/u.test(tokens[i][0]) && rowsOf(i).some(r => r.kind === "finite") && !(forms.get(norm(tokens[i][0])) || []).some(e => e.type === "Nomen");
-          // (a noun group only — ending in its noun: not seinen Turban richtend, a participle phrase — kam Quirrell, seinen Turban richtend, …)
-          const listMember = DETERMINER_WORD.test(first) && /^\p{Lu}/u.test(tokens[a][0]) && !clauseInitial(sentence, tokens[a].index) && /^\p{Lu}/u.test(tokens[b][0]);
-          const verbless = inner.length <= 8 && !inner.some(i => lowFinite(i) || chainVerb(i) || capitalVerb(i)) && !listMember &&
+          const verbless = inner.length <= 8 && !inner.some(i => lowFinite(i) || chainVerb(i) || capitalVerb(i)) &&
             !(insertedClauseOpenerAt(sentence,tokens,a+1) && (DETERMINER_WORD.test(norm(tokens[a+2]?.[0] ?? "")) || SUBJECT_PRONOUNS.has(norm(tokens[a+2]?.[0] ?? ""))));
           const clause = insertedClauseOpenerAt(sentence,tokens,a+1) && finishedClauseAfter(sentence,tokens,a,rowsOf) === b;
           const zuClause = /^(?:um|ohne|statt|anstatt)$/u.test(first) && (norm(tokens[b-1][0]) === "zu" && chainVerb(b) || zuForms.has(norm(tokens[b][0])));
           const mainInserted = inner.length === 2 && lowFinite(a+1) && nameOrPronoun(b);
-          if (!(verbless || clause || zuClause || mainInserted)) continue;
+          // (so + an adjective / adverb + its subject + the finite verb at the end is a clause of concession too — so seltsam es klingen mag,
+          // so oft er konnte, so sehr er sich auch bemühte; advisor 6.12, «Астронавт» A12)
+          const soClause = first === "so" && b-a >= 4 && /^\p{Ll}/u.test(tokens[a+2][0]) && (forms.get(norm(tokens[a+2][0])) || []).some(e => ["Adjektiv","Adverb"].includes(e.type)) &&
+            (SUBJECT_PRONOUNS.has(norm(tokens[a+3][0])) || DETERMINER_WORD.test(norm(tokens[a+3][0])) || /^\p{Lu}/u.test(tokens[a+3][0])) &&
+            finishedClauseAfter(sentence,tokens,a,rowsOf) === b;
+          if (!(verbless || clause || zuClause || mainInserted || soClause)) continue;
           const h = partStartBefore(a), before = indexRange(h, a);
           if (opensClause(h)) continue;
           let e = b+1; while (e+1 < tokens.length && !partStopsAfter(sentence,tokens,e)) e++;
@@ -8017,7 +8041,11 @@ function apostropheText(text) {
           // (nor before a zu group of its own — …, dass er es getan hat, um uns zu ärgern / abzulenken: um opens the zu-infinitive, no group of
           // the verb; um with no zu-infinitive in the part is the preposition — bat Julius, der Herausgeber, um einen Beitrag)
           const zuGroup = ZU_INFINITIVE_OPENERS.includes(norm(tokens[b+1][0])) && after.some(i => zuInfinitiveTokenAt(tokens, i) || zuForms.has(norm(tokens[i][0])));
-          if (CLAUSE_COORDINATOR_WORD.test(norm(tokens[b+1][0])) || /^(?:sowie|bzw|beziehungsweise|sondern)$/u.test(norm(tokens[b+1][0])) || insertedClauseOpenerAt(sentence,tokens,b+1) || zuGroup) continue;
+          // (a d-word right before a capital word after it is the article of the part's group, no relative clause — …, den Direktor nie zu
+          // Gesicht; A12)
+          const articleAfter = RELATIVE_WORDS.has(norm(tokens[b+1][0])) && /^\p{Lu}/u.test(tokens[b+2]?.[0] ?? "");
+          if (CLAUSE_COORDINATOR_WORD.test(norm(tokens[b+1][0])) || /^(?:sowie|bzw|beziehungsweise|sondern)$/u.test(norm(tokens[b+1][0])) ||
+            insertedClauseOpenerAt(sentence,tokens,b+1) && !articleAfter || zuGroup) continue;
           // (one word after the second comma: an insertion only before the separable particle closing the part — Er kam, wie immer, an;
           // else a list — Sie blieb ruhig, freundlich, gelassen)
           if (after.length === 1 && !(/^\p{Ll}/u.test(tokens[b+1][0]) && SEPARABLE_PARTICLE_WORDS.test(norm(tokens[b+1][0])))) continue;
@@ -11075,8 +11103,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     }
     // Read, once per sentence, the list of pairs and the number facts of the nouns after den / a two-way preposition (for enDeterminerCase
     // and bareDativePlural).
-    async function warmPhraseNouns(sentence) {
+    // Read the list of pairs once (the sync readers — verbPairOn — need it from the first tap on: the same answer on any tap order).
+    async function warmVerbPrepositionRows() {
       if (verbPrepositionRows === null && fallback.verbPrepositions) { try { verbPrepositionRows = await fallback.verbPrepositions(); } catch (_) { /* no list — no condition */ } }
+    }
+    async function warmPhraseNouns(sentence) {
+      await warmVerbPrepositionRows();
       const tokens = sharedTokens(String(sentence || ""),'warmPhraseNouns');
       for (let i = 0; i + 1 < tokens.length; i++) {
         const prep = norm(tokens[i][0]);
@@ -21539,12 +21571,24 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     }
     // a noun of our data — its card or its light record — with its own pair «prep + Kasus» (complements); the
     // inflected form by the card's forms, else the stem without a case ending (Verstoßes, Streits)
+    // The verb of a noun made from it — the nominalized infinitive (das Warten auf den Bus) and the noun in -ung (die Beteiligung an der
+    // Studie): its pairs go to the noun (nounVerb, resolveInternal) and its group after the noun is the noun's (nounOwnPairOn).
+    const nounVerbOf = (lemma, usage) => usage?.role === 'nominalized' && usage.kind === 'infinitive' ? norm(usage.base || '')
+      : /ung$/u.test(norm(lemma || '')) && norm(lemma).length > 5 ? norm(lemma).replace(/([^aeiouäöü])(er|el)ung$/u, '$1$2n').replace(/ung$/u, 'en') : '';
+    // Does the verb take the preposition as its pair (the governance list, else the complements of its card)? Not durch: after a noun of
+    // the verb durch names the doer, as von in the passive (eine Auszeichnung durch die Initiative).
+    const verbPairOn = (verb, prep) => !!verb && prep !== 'durch' && (vpRows(verbPrepositionRows, verb).some(r => r[1] === prep) ||
+      (lemmas.get(verb) || []).some(e => e.type === 'Verb' && complementFacts(e.complements || []).some(f => f.pair && f.pair.case !== 'Nominativ' && f.pair.prep === prep)));
     const nounOwnPairOn = (noun, prep) => {
       const n = norm(noun);
       const stems = [n, ...['es','s','en','n','e'].filter(x => n.endsWith(x) && n.length - x.length >= 3).map(x => n.slice(0, -x.length))];
       // («zu + Infinitiv» is no preposition zu)
       const has = list => complementFacts(list || []).some(f => f.head === prep && !f.infinitive);
-      return stems.some(st => (forms.get(st) || []).some(e => e.type === 'Nomen' && has(e.complements)) || has(lightByWordPos.get(`${st}|noun`)?.complements));
+      // (a noun made from a verb with the pair — its transferred pair takes the place as its own does: Er war wegen seiner Verbindung mit der
+      // Firma bekannt — not bekannt + mit; advisor 6.12; our cards and the light records alike)
+      const fromVerb = (lemma, usage) => verbPairOn(nounVerbOf(lemma, usage), prep);
+      return stems.some(st => (forms.get(st) || []).some(e => e.type === 'Nomen' && (has(e.complements) || fromVerb(e.word, e.usage))) ||
+        has(lightByWordPos.get(`${st}|noun`)?.complements) || !!lightByWordPos.get(`${st}|noun`) && fromVerb(st));
     };
     // A group of time by the classes of data/noun-classes.json (not a list in the code) after the preposition at p — no pair of a verb: one
     // place for the verb's pair on the preposition (verbPrepositionLink) and for a reflexive verb's own complement (analyseReflexiveSentence,
@@ -21707,8 +21751,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a noun made from a verb takes its verb's pairs — the nominalized infinitive (das Warten auf den
       // Bus) and the noun in -ung (die Beteiligung an der Studie): the pair's preposition right after the noun. No new data: the verb's
       // rows of the list, else the complements of its own card)
-      const nounVerb = !isVerb && !isPreposition && type === 'Nomen' && /^\p{Lu}/u.test(String(word)) ? (card.usage?.role === 'nominalized' && card.usage.kind === 'infinitive' ? norm(card.usage.base || '')
-        : /ung$/u.test(norm(card.lemma || '')) && norm(card.lemma).length > 5 ? norm(card.lemma).replace(/([^aeiouäöü])(er|el)ung$/u, '$1$2n').replace(/ung$/u, 'en') : '') : '';
+      const nounVerb = !isVerb && !isPreposition && type === 'Nomen' && /^\p{Lu}/u.test(String(word)) ? nounVerbOf(card.lemma, card.usage) : '';
       // (the governance list; a noun's own complements «X + Kasus» —
       // die Antwort auf die Frage, das Interesse an Musik, der Zuschuss zu den Kosten — by the same path: the preposition right after
       // the noun; its own pairs first, else its verb's)
@@ -26353,6 +26396,36 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           } else found = null;
         }
       }
+      // (a comma insertion — insertedClauseSpans: a subordinate clause, um … zu, words with no verb, an inserted main clause, so + adjective
+      // + subject + verb — does not cut an expression around it: the expression is searched in the sentence without the insertions, its spans
+      // put back (advisor 6.12, «Астронавт» A12: Dann bekommen Sie, so seltsam es klingen mag, den Direktor nie zu Gesicht); a word inside an
+      // insertion is searched as it stands. The probe sentence reads the expression's grammar, as the contracted one above.)
+      if (!found && !contracted && Number.isInteger(context?.tokenOffset)) {
+        const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence, 'insertionExpression');
+        const at = tokens.findIndex(t => t.index === context.tokenOffset);
+        const spans = at >= 0 ? insertedClauseSpans(sentence, tokens, "chain") : [];
+        if (spans.length && !spans.some(([a, b]) => at > a && at <= b)) {
+          // (the cut of each insertion: from the end of the word before its first comma to the word after its second comma, one space left)
+          // (two insertions sharing a comma — …, das Heft, die Mappe, … — are one cut: overlapping cuts merged; reviewer 7.12)
+          const cuts = [];
+          for (const c of spans.map(([a, b]) => ({from:tokens[a].index + tokens[a][0].length, to:tokens[b+1].index})).sort((x, y) => x.from - y.from)) {
+            const prev = cuts.at(-1);
+            if (prev && c.from <= prev.to) prev.to = Math.max(prev.to, c.to); else cuts.push({...c});
+          }
+          let probe = "", last = 0;
+          for (const c of cuts) { probe += sentence.slice(last, c.from) + " "; last = c.to; }
+          probe += sentence.slice(last);
+          // an offset of the sentence → of the probe, and back
+          const toProbe = o => o - cuts.filter(c => o >= c.to).reduce((d, c) => d + c.to - c.from - 1, 0);
+          const fromProbe = o => { let d = 0; for (const c of cuts) if (o >= c.from - d + 1) d += c.to - c.from - 1; return o + d; };
+          let other = null;
+          try { other = await constructionAt(word, {...context, sentence:probe, tokenOffset:toProbe(context.tokenOffset)}); } catch (_) { other = null; }
+          if (other) {
+            contracted = {grammarSpans:other.spans, sentence:probe};
+            found = {...other, spans:other.spans.map(x => ({...x, start:fromProbe(x.start), end:fromProbe(x.end)}))};
+          }
+        }
+      }
       // (von … abgesehen right before a finite haben / werden at the start of the sentence — Von wenigen
       // Ausnahmen abgesehen hat er recht — is the expression «кроме» or the perfect of absehen (Von dem Plan abgesehen hat er nicht) by
       // form alike: the window of the word's own reading and the expression. The expression is found as with the comma the
@@ -26554,7 +26627,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       ["heraus","наружу (сюда)","out (towards)"],["hinüber","на ту сторону","over, across"],["herüber","на эту сторону","over, across"],
       ["herum","вокруг; туда-сюда","around"],["umher","вокруг; туда-сюда","around"],["zurück","назад, обратно","back"],
       ["fort","прочь","away"],["weg","прочь","away"],["davon","прочь","away"],["voran","вперёд","ahead, forward"],["voraus","вперёд","ahead, forward"],
-      ["vorwärts","вперёд","ahead, forward"],["empor","вверх","up(wards)"],
+      ["vorwärts","вперёд","ahead, forward"],["empor","вверх","up(wards)"],["hervor","наружу (из-за, из-под), вперёд","out (from behind, from under), forward"],
       // (auseinander-, dahin- — transparent particles too; dahin with both meanings, «away» first — as in its joined verbs)
       ["auseinander","в разные стороны","apart"],["dahin","прочь, мимо; туда","away, along; there"],
       // (mit-, weiter-, zusammen-, vorbei- — transparent particles; los- stays outside)
@@ -26688,11 +26761,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a finite form of a verb of the external dictionary counts as ours — hüpfte, trollte, hol)
       const analysesOf = new Map();
       // the words of the part are looked up together; the loop below reads them in order — the same rows
-      for (let k = a; k <= b; k++) if (!verbRowsAt(tokens,k).some(x => x.kind === "finite") && /^\p{Ll}/u.test(tokens[k][0]))
+      // (a form whose own finite rows are only those of separable verbs with their particle elsewhere — rutscht of ausrutschen — takes the
+      // external plain reading too: Die Katze rutscht hervor, «Астронавт» C9)
+      const plainFinite = rows => rows.some(x => x.kind === "finite" && !x.detached);
+      for (let k = a; k <= b; k++) if (!plainFinite(verbRowsAt(tokens,k)) && /^\p{Ll}/u.test(tokens[k][0]))
         tokenAnalyses(tokens[k][0], undefined, "separatedDirectional").catch(() => {});
       for (let k = a; k <= b; k++) {
         let rows = verbAnalyses.get(norm(tokens[k][0])) || [];
-        if (!rows.some(x => x.kind === "finite") && /^\p{Ll}/u.test(tokens[k][0])) {
+        if (!plainFinite(rows) && /^\p{Ll}/u.test(tokens[k][0])) {
           try { rows = [...rows, ...(await tokenAnalyses(tokens[k][0], undefined, "separatedDirectional")).filter(x => x.kind === "finite")]; } catch (_) {}
         }
         analysesOf.set(k, rows);
@@ -26729,6 +26805,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (v < 0 || at !== v && at !== b) return result;
       // (weiter right after nichts / etwas — erzählte nichts weiter — is the adverb, no particle)
       if (norm(tokens[b][0]) === "weiter" && b > 0 && /^(?:nichts|etwas|was)$/u.test(norm(tokens[b-1][0])) && /^\s+$/u.test(tokenGap(sentence,tokens,(b - 1),b))) return result;
+      // (a particle word its form makes an adverb — rollt weiter und schneller: particleAdverbByForm)
+      if (particleAdverbByForm(sentence, tokens, b)) return result;
       // (a declined participle / adjective before a noun is no finite verb — traditionell überlieferte Verfahren,
       // einer weichen, feuchten Wiese … heraus)
       if (v + 1 < tokens.length && /^\p{Lu}/u.test(tokens[v + 1][0])) {
@@ -26743,12 +26821,35 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (lowerFinite > 1 || v - a > 5) return result;
       const inPart = tokens.slice(a, b).map(t => norm(t[0]));
       if (inPart.some(t => (verbAnalyses.get(t) || []).some(x => TENSE_AUXILIARY_WORD.test(norm(x.base))))) return result;
-      if (inPart.slice(0, v - a).some(t => /^(?:an|auf|aus|bei|durch|für|gegen|hinter|in|mit|nach|neben|ohne|über|um|unter|von|vor|zu|zwischen)$/u.test(basePreposition(t)))) return result;
-      const CIRCUM = {hinweg:/^(?:über|darüber)$/u, herum:/^(?:um|darum)$/u, hervor:/^(?:hinter|unter|dahinter|darunter)$/u, hinaus:/^(?:über|darüber)$/u};
+      // (a prepositional group opening the part before the finite verb in the second place, its subject right after it, is the first field —
+      // Nach dem Essen wanderten die Gäste hinaus, Nach und nach wanderten sie hinaus; advisor 6.12, «Астронавт» C12: the verb lowercase, no
+      // determiner right before it, the part opening with the preposition — after und / oder too: und nach dem Essen …, nach und nach …)
+      const fieldStart = /^(?:und|oder)$/u.test(norm(tokens[a][0])) ? a + 1 : a;
+      const firstField = /^\p{Ll}/u.test(tokens[v][0]) && finite(v) && v > fieldStart && prepositions.has(basePreposition(tokens[fieldStart][0])) &&
+        !DETERMINER_WORD.test(norm(tokens[v-1][0])) && !LOWERCASE_DECLINED_WORD.test(tokens[v-1][0]) && !!tokens[v+1] &&
+        (SUBJECT_PRONOUNS.has(norm(tokens[v+1][0])) || DETERMINER_WORD.test(norm(tokens[v+1][0])) || /^\p{Lu}/u.test(tokens[v+1][0]));
+      if (!firstField && inPart.slice(0, v - a).some(t => /^(?:an|auf|aus|bei|durch|für|gegen|hinter|in|mit|nach|neben|ohne|über|um|unter|von|vor|zu|zwischen)$/u.test(basePreposition(t)))) return result;
+      // (unter / hinter X hervor may be the circumposition or the particle — the window below; advisor 6.12, «Астронавт» C9)
+      const CIRCUM = {hinweg:/^(?:über|darüber)$/u, herum:/^(?:um|darum)$/u, hinaus:/^(?:über|darüber)$/u};
+      const hervorFrame = P === "hervor" && inPart.some(t => /^(?:hinter|unter|dahinter|darunter)$/u.test(t));
       if (CIRCUM[P] && inPart.some(t => CIRCUM[P].test(t))) return result;
       const vForm = norm(tokens[v][0]);
-      const bases = [...new Set((imperative ? imperativeRows.get(v) || [] : analysesOf.get(v) || []).filter(x => x.kind === (imperative ? "imperative" : "finite")).map(x => norm(x.base)))];
+      const bases = [...new Set((imperative ? imperativeRows.get(v) || [] : analysesOf.get(v) || []).filter(x => x.kind === (imperative ? "imperative" : "finite") && !x.detached).map(x => norm(x.base)))];
       if (!bases.length || bases.some(x => /^(?:sein|haben|werden|können|müssen|dürfen|sollen|wollen|mögen|möchten|lassen)$/u.test(x))) return result;
+      // (a verb with an inseparable prefix — be-, ver-, ent-, er-, ge-, zer-, miss-, emp- before a verb of ours — takes no directional
+      // particle by the build: verläuft ein Weg hinauf — verlaufen; a dictionary's own card of both stays above: herausbekommen,
+      // zurückerobern; advisor 6.12)
+      const inseparable = x => { const m = /^(be|ver|ent|er|ge|zer|miss|emp)(.{3,})$/u.exec(x); return !!m && (lemmas.get(m[2]) || []).some(e => e.type === "Verb"); };
+      if (bases.every(inseparable)) return result;
+      // (a form of two different verbs — raste: rasen and rasten — is not built: which verb, the form does not say; the tapped word's own
+      // window stays; run anv 7.12)
+      // (the verb's own reading decides it: raste is the window of rasen and rasten, schlief is schlafen)
+      let verbReading = null;
+      try { verbReading = v === at ? result : await resolveWithDiagnostics(tokens[v][0], {...context, tokenOffset:tokens[v].index}); } catch (_) { verbReading = null; }
+      // (our card's verb is the reading when there is one — schlafen over the outside dictionary's schliefen)
+      const readings = (verbReading?.status === "ambiguous" ? verbReading.candidates || [] : []).filter(c => /^verb$/iu.test(String(c.pos || "")));
+      const ownVerbs = new Set((readings.some(c => c.source === "main") ? readings.filter(c => c.source === "main") : readings).map(c => norm(c.lemma || "")));
+      if (bases.length > 1 || ownVerbs.size > 1) return result;
       // a chain in the part (ist … hinausgeeilt is the joined form) — only the simple finite verb
       if (tokens.slice(a, b + 1).some((t, i) => a + i !== v && (verbAnalyses.get(norm(t[0])) || []).some(x => ["participle","infinitive"].includes(x.kind)) && /^\p{Ll}/u.test(t[0]) && a + i !== b)) return result;
       // the verb's card already joins the particle (zurücklaufen) or a dictionary has «particle + verb»:
@@ -26783,7 +26884,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const rec = {...c, construction:{id:"separable-verb", spans:[tokenSpan(tokens,v), tokenSpan(tokens,b)]}};
         return {...r, candidates:[rec], preferred:rec, selected:rec, status:"resolved", evidence:"directional-split-record"};
       }
-      if (!c || c.formation?.kind !== "particle-verb" || c.construction || !bases.some(x => /n$/u.test(x) && norm(c.lemma) === P + x)) return result;
+      // (entgegen with no record of the joined verb is the adverb «навстречу» — the particle of a verb with no card or the postposition after
+      // the dative, the same meaning: Hagrids Gesicht strahlte ihm entgegen; Mac run w266, postposition-cards-qa — not built of its parts)
+      if (!c || c.formation?.kind !== "particle-verb" || c.construction || P === "entgegen" || !bases.some(x => /n$/u.test(x) && norm(c.lemma) === P + x)) return result;
       // (acceptance step (1к): the particle of direction right before a preposition — folgte Hagrid hinaus auf den
       // Felsen — makes the group the direction, as in verbPrepositionLink; the pair the verb took in the joined probe (hinausfolgte Hagrid
       // auf …) does not hold in the sentence)
@@ -26794,8 +26897,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const cand = {...c1, construction:{id:"directional-split", lemma:c.lemma, spans:[tokenSpan(tokens,v), tokenSpan(tokens,b)]}};
       // (zusammen with no card of «zusammen + the verb» — the records were asked above — is by the form also the adverb «вместе / в сумме»:
       // Wir kochen zusammen, Was macht das zusammen? — the window of the tapped word's own reading (the verb, or the adverb zusammen) and the
-      // parts; advisor 5.12, п. 1а)
-      if (P === "zusammen") {
+      // parts; advisor 5.12, п. 1а). So is hervor closing unter / hinter X — the circumposition or the particle: eilte / sagte hinter der Bar /
+      // Zeitung hervor (advisor 6.12)
+      if (P === "zusammen" || hervorFrame) {
         // (the word's own selected card, or its candidates of a part of speech the form allows — a lowercase verb form is no noun: macht
         // not die Macht, kochen not das Kochen; reviewer 5.12)
         const lower = /^\p{Ll}/u.test(tokens[at][0]);
@@ -31070,7 +31174,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // then resolveFollowingReference → resolveInternal. Called by resolveWithDiagnostics, the first stage of the pipeline.
     async function resolvePublic(word, context) {
       // (the word classes and the noun classes, read once: the time signs of the steps after the choice read both)
-      await warmWordClasses(); await loadNounClasses();
+      await warmWordClasses(); await loadNounClasses(); await warmVerbPrepositionRows();
       await warmZuTransitivity(context);
       // zu of «zu dritt / zu dreien» opens the card of the numeral after it.
       if (norm(word) === "zu" && Number.isInteger(context?.tokenOffset)) {

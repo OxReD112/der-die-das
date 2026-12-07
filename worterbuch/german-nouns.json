@@ -22703,36 +22703,8 @@
     "example_cloze": "Die {{c1::Verbindung}} zum Internet ist unterbrochen.",
     "example_ru": "Соединение с интернетом прервано.",
     "example_en": "The internet connection has been interrupted.",
-    "complements": [
-      {
-        "pattern": "zu + Dativ",
-        "note_ru": "связь с кем-либо, чем-либо: die Verbindung zur Außenwelt",
-        "note_en": "connection with someone, something: die Verbindung zur Außenwelt"
-      },
-      {
-        "pattern": "zwischen + Dativ",
-        "note_ru": "связь, сообщение между чем-либо",
-        "note_en": "connection between"
-      },
-      {
-        "pattern": "mit + Dativ",
-        "source": "Duden (статья слова)",
-        "source_kind": "duden",
-        "meaning_ru": "связь",
-        "meaning_en": "connection",
-        "note_ru": "связь, соединение с чем-либо: Er steht in Verbindung mit der Polizei.",
-        "note_en": "connection with something: Er steht in Verbindung mit der Polizei."
-      },
-      {
-        "pattern": "mit + Dativ",
-        "source": "Duden (статья слова)",
-        "source_kind": "duden",
-        "meaning_ru": "соединение",
-        "meaning_en": "link",
-        "note_ru": "связь, соединение с чем-либо: Er steht in Verbindung mit der Polizei.",
-        "note_en": "connection with something: Er steht in Verbindung mit der Polizei."
-      }
-    ]
+    "usage_note_ru": "Связь с кем-, чем-либо — с разными предлогами: die Verbindung zur Außenwelt, die Verbindung mit der Firma, die Verbindung zwischen zwei Städten, eine direkte Verbindung nach Berlin.",
+    "usage_note_en": "Connection with someone, something — with different prepositions: die Verbindung zur Außenwelt, die Verbindung mit der Firma, die Verbindung zwischen zwei Städten, eine direkte Verbindung nach Berlin."
   },
   {
     "id": "noun-1707",

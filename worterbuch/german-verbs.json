@@ -133780,8 +133780,8 @@
   {
     "id": "verb-2791",
     "infinitive": "anlaufen",
-    "translation_ru": "заработать, начаться; покраснеть, потускнеть, запотеть; разбегаться; заходить (в порт); налетать, натыкаться (на бегу); выступать, бороться (против чего-либо)",
-    "translation_en": "to start up, to begin; to turn red, to blush, to tarnish, to steam up; to take a run-up; to call at (a port); to run into, to bump into (while running); to take action, to fight (against something)",
+    "translation_ru": "заработать, начаться; покраснеть, потускнеть, запотеть; разбегаться; заходить (в порт); налетать, натыкаться (на бегу); выступать, бороться (против чего-либо); бежать, двигаться (против ветра, течения)",
+    "translation_en": "to start up, to begin; to turn red, to blush, to tarnish, to steam up; to take a run-up; to call at (a port); to run into, to bump into (while running); to take action, to fight (against something); to run, to move (against the wind, the current)",
     "auxiliary": [
       "sein",
       "haben"
@@ -133830,12 +133830,33 @@
       },
       {
         "pattern": "gegen + Akkusativ",
+        "meaning_ru": "налетать, натыкаться (на бегу)",
+        "meaning_en": "to run into, to bump into (while running)",
+        "note_ru": "налететь на что-либо на бегу: Er ist im Dunkeln gegen die Tür angelaufen.",
+        "note_en": "to run into something: Er ist im Dunkeln gegen die Tür angelaufen.",
+        "source": "Duden anlaufen 2a: «beim Laufen gegen jemanden, etwas prallen» (ist); gegen die Parkuhr anlaufen",
+        "source_kind": "duden",
+        "prep_required": true,
+        "auxiliary": "sein"
+      },
+      {
+        "pattern": "gegen + Akkusativ",
         "meaning_ru": "выступать, бороться (против чего-либо)",
         "meaning_en": "to take action, to fight (against something)",
-        "correlative_only": true,
         "note_ru": "выступать, бороться против чего-либо: gegen Vorurteile anlaufen",
         "note_en": "to take action against something, to fight it: gegen Vorurteile anlaufen",
         "source": "Duden (2.2): angehen, Schritte unternehmen; gegen Vorurteile anlaufen",
+        "source_kind": "duden",
+        "prep_required": true,
+        "auxiliary": "sein"
+      },
+      {
+        "pattern": "gegen + Akkusativ",
+        "meaning_ru": "бежать, двигаться (против ветра, течения)",
+        "meaning_en": "to run, to move (against the wind, the current)",
+        "note_ru": "бежать против ветра, течения: Die Läufer sind lange gegen den starken Wind angelaufen.",
+        "note_en": "to run against the wind, the current: Die Läufer sind lange gegen den starken Wind angelaufen.",
+        "source": "Duden anlaufen 2c: «unter Überwindung einer entgegengerichteten Kraft laufen» (ist); gegen den Wind anlaufen",
         "source_kind": "duden",
         "prep_required": true,
         "auxiliary": "sein"
@@ -133874,6 +133895,11 @@
         "rule": "aux-sein",
         "meaning_ru": "выступать, бороться (против чего-либо)",
         "meaning_en": "to take action, to fight (against something)"
+      },
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "бежать, двигаться (против ветра, течения)",
+        "meaning_en": "to run, to move (against the wind, the current)"
       }
     ]
   },
