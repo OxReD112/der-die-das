@@ -18,3 +18,5 @@ name_like (converter 2.1.0, 2026-10-22): senses of nouns that are proper names (
 Reflexive marks (converter 2.2.0, 2026-10-27): verb senses whose Russian gloss starts with «sich ~», «(sich)» … marked; texts unchanged.
 
 Reading of doublets (converter 2.3.0, 2026-10-31): sense.reading for separable / inseparable doublet verbs where the Russian Wiktionary forms show it; texts unchanged.
+
+Gender (converter 2.4.0, 2026-11-22): record.gender of noun records from the Russian Wiktionary gender categories of the article (m / f / n); texts unchanged.

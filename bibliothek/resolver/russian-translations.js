@@ -25,11 +25,11 @@
   // hasWhole(word, language) -> Promise<boolean>: «maybe» — the Russian record may then be asked (lookup); false — surely
   // not. Only the Russian interface: for another language false, and nothing is downloaded. The file (~73 KB gzip) is read
   // once, at the first question. No reader code asks it yet (the second resolver chat decides where).
-  const wholeWordsUrl = new URL("data/ru-whole-words.json?v=20261110-ru-whole-1", document.currentScript.src);
+  const wholeWordsUrl = new URL("data/ru-whole-words.json?v=20261122-ru-whole-1", document.currentScript.src);
   let wholeWords = null;
   // Version in the data addresses (26.10.2026): the reader's data cache (bibliothek/dictionary-cache-sw.js) keeps a
   // versioned file for good — a changed part or manifest needs a new version here (dev/bibliothek/tools/data-versions.json).
-  const version = "1024-2";
+  const version = "1024-3";
   // D19 (16.10.2026): bounded like the parts in fallback-dictionary.js; an
   // evicted part is requested again when needed (same file, same result).
   const partLimit = 60;
@@ -170,7 +170,10 @@
       // apart from the text. The stored translation keeps the source gloss (derived lines, der/die pairs, Wortschatz keep
       // their inline label, review 22.10); `shown` is the gloss without its labels for the card, `labels` its codes.
       const labels = {}, shown = [], reflexive = {}, names = new Set();
-      const entries = matched.map(row => ({recordId:row.record_id,word:row.word,pos:row.pos,sourceUrl:row.source_url,
+      // (advisor 22.11, 5ec06d799) the gender of the record (`gender`: ["f"], ["m","n"] — nouns only) and the texts it shows: the resolver's
+      // choice by gender (candidate.genderChoice) keeps the records of that gender
+      const entries = matched.map(row => { const rowShown = []; const entry = {recordId:row.record_id,word:row.word,pos:row.pos,sourceUrl:row.source_url,
+        ...(Array.isArray(row.gender) && row.gender.length ? {gender:row.gender.filter(g => /^[mfn]$/u.test(g))} : {}),
         senses:row.senses.filter(s => s.display_status === "translation" && Array.isArray(s.data?.glosses))
           .map(s => ({senseIndex:s.sense_index,sourceId:s.data.id,glosses:s.data.glosses.map((g,i) => {
               if (typeof g !== "string" || !g.trim()) return "";
@@ -183,7 +186,7 @@
               const cut = mark && mark[1] > 0 && mark[1] < g.length ? cutLeadingLabels(g.slice(mark[1]).trim(), known) : {text:g, codes:[]};
               const text = withoutHiddenParts(cut.text,row.word,row.pos,hidden);
               if (text) {
-                shown.push(text);
+                shown.push(text); rowShown.push(text);
                 // (advisor 06.11) a sense the source marks as a name (name_like: Runkel «Рункель», a town; Braun «Браун (фамилия)»)
                 if (Array.isArray(s.name_like) && s.name_like.length) names.add(text);
                 // The first gloss with this text decides (Zunge: «анат. язык» before «кулин. язык» — one key «язык»).
@@ -191,7 +194,7 @@
               }
               return source;
             }).filter(Boolean)}))
-          .filter(s => s.glosses.length)})).filter(row => row.senses.length);
+          .filter(s => s.glosses.length)}; return {...entry,shown:rowShown}; }).filter(row => row.senses.length);
       if (entries.length) {
         const labelled = Object.values(labels).some(codes => codes.length);
         return {language:"ru",source:"Russian Wiktionary / Kaikki.org",entries,
@@ -202,6 +205,21 @@
       }
     }
     return null;
+  }
+  // (advisor 22.11, one choice by gender) the resolver chose the gender of an external noun by its determiner (candidate.genderChoice: m / f /
+  // n — die Heide, das Erbe): only the records of that gender, when the records have genders and some of them have it; otherwise all
+  function byGender(result, gender, homonyms) {
+    if (!result || !/^[mfn]$/u.test(String(gender || "")) || !result.entries.every(e => Array.isArray(e.gender))) return result;
+    const kept = result.entries.filter(e => e.gender.includes(gender));
+    // (no record of that gender — an der Alster, am Bache: no Russian text; the card shows the English meanings of that gender or
+    // «перевод не найден», advisor 22.11 — not the records of the other gender. A record of a gender that has no meanings of its own in
+    // the English dictionary is the same word in another gender — den Kehricht, Russian «das Kehricht»: its text stays)
+    if (!kept.length) return Array.isArray(homonyms) && !result.entries.some(e => e.gender.some(g => homonyms.includes(g))) ? result : null;
+    if (kept.length === result.entries.length) return result;
+    const texts = new Set(kept.flatMap(e => e.shown || []));
+    return {...result,entries:kept,meanings:[...new Set(kept.flatMap(row => row.senses.flatMap(s => s.glosses)))],genderChoice:gender,
+      ...(result.shown ? {shown:result.shown.filter(t => texts.has(t))} : {}),
+      ...(result.labels ? {labels:Object.fromEntries(Object.entries(result.labels).filter(([t]) => texts.has(t)))} : {})};
   }
   async function enrich(resolution, language) {
     observe('enrich-start', {language,candidates:resolution.candidates.length});
@@ -232,7 +250,7 @@
       const key = JSON.stringify([candidate.lemma,posOf(candidate.pos)]);
       if (!pending.has(key)) pending.set(key,lookup(candidate.lemma,candidate.pos));
       try {
-        const result = await pending.get(key);
+        const result = byGender(await pending.get(key), candidate.genderChoice, candidate.genderHomonyms);
         if (result) {
           candidate.translation = {...candidate.translation,ru:result.meanings.join("; ")};
           candidate.russianTranslation = result;
