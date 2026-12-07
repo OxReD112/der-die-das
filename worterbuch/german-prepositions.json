@@ -3056,8 +3056,8 @@
       }
     ],
     "forms": null,
-    "usage_note_ru": "Не путать: das Abseits — офсайд, вне игры (спорт.); abseits stehen — стоять в стороне.",
-    "usage_note_en": "Do not confuse: das Abseits — offside (sports); abseits stehen — to stand aside.",
+    "usage_note_ru": "Не путать: das Abseits — офсайд, вне игры (спорт.); abseitsstehen (слитно) — стоять в стороне; (спорт.) быть в офсайде (= im Abseits stehen).",
+    "usage_note_en": "Do not confuse: das Abseits — offside (sports); abseitsstehen (one word) — to stand aside; (sports) to be offside (= im Abseits stehen).",
     "search_forms": [
       "abseits"
     ],
@@ -3216,8 +3216,8 @@
       }
     ],
     "forms": null,
-    "usage_note_ru": "Существительное без артикля обычно без окончания: zwecks Befragung.",
-    "usage_note_en": "A noun without an article usually has no ending: zwecks Befragung.",
+    "usage_note_ru": "Существительное и без артикля стоит в Genitiv: zwecks Umbaus der Küche — для перестройки кухни; у женского рода окончания не видно: zwecks Befragung.",
+    "usage_note_en": "A noun without an article is also in the Genitiv: zwecks Umbaus der Küche — for rebuilding the kitchen; with a feminine noun the ending is not visible: zwecks Befragung.",
     "search_forms": [
       "zwecks"
     ],

@@ -24936,6 +24936,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             if (part.next === "comparative" && !(tokens[last+1] && clause[last+1] === clause[last] && await comparativeToken(tokens,last+1,same))) continue;
             if (part.next === "degree" && !(tokens[last+1] && clause[last+1] === clause[last] && await degreeToken(tokens[last+1]))) continue;
             if (part.not_next && tokens[last+1] && keyIn(last+1, partList(part,"not_next"))) continue;
+            // `not_next_phrase: ["w1 w2", …]` (advisor 6.12, 481: zu verstehen und zu lernen — a row of infinitives, no expression) — not
+            // right before one of these word sequences in its clause
+            if (part.not_next_phrase && [].concat(part.not_next_phrase).some(ph => String(ph).split(/\s+/u).every((w, n) =>
+                last + 1 + n < tokens.length && clause[last + 1 + n] === clause[last] && keys[last + 1 + n] === norm(w)))) continue;
             // `not_next_number: true` — no number in digits
             // right after the part (digits are not tokens: Die Pause ist um 10 — the time, not «закончиться»; Er ging zu Haus 5).
             if (part.not_next_number && /^\s*\d/u.test(sentence.slice(tokens[last].index + tokens[last][0].length))) continue;
@@ -25248,9 +25252,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             }
             // `noun_before_choice: true` on a part (the reviewer 2.12; 481 zu verstehen geben) — a capital word right before the part inside
             // the sentence (not opening it) may take the part itself (Er gab sich Mühe / Zeit / Gelegenheit zu verstehen) and the expression has
-            // its object there too (Er gab ihr seinen Unmut zu verstehen): the window «the word / the expression»
+            // its object there too (Er gab ihr seinen Unmut zu verstehen): the window «the word / the expression». Not when the group ending in
+            // that word shows the Dativ by its form — the shared objectOfCaseInPart over its determiner and adjectives (advisor 6.12: Sie gab es
+            // dem Chef zu verstehen, Er gab den Kindern zu verstehen); a name or der + a feminine noun shows no case — the window stays.
+            // (the group: its determiner and adjectives right before the noun — not a pronoun before it: Er gab ihm Zeit zu verstehen keeps the window)
+            const dativeGroupBefore = k => { let j = k; while (j - 1 >= 0 && clause[j-1] === clause[k] && !flat.includes(j-1) &&
+                LOWERCASE_DECLINED_WORD.test(tokens[j-1][0]) && !PERSONAL_PRONOUN_WORD.test(keys[j-1])) j--;
+              const group = []; for (let i = j; i <= k; i++) group.push(i);
+              return j < k && objectOfCaseInPart(sentence, tokens, k, "Dativ", group); };
             if (m.parts.some((part,p) => part.noun_before_choice && chosen[p] && (k => k >= 0 && clause[k] === clause[chosen[p][0]] && !opening[k] &&
-                /^\p{Lu}/u.test(tokens[k][0]))(chosen[p][0] - 1))) subjectWindow = true;
+                /^\p{Lu}/u.test(tokens[k][0]) && !dativeGroupBefore(k))(chosen[p][0] - 1))) subjectWindow = true;
             // `not_separable: true` — not the expression when the code of separable verbs makes a separable verb of its verb in this
             // part (its particle at the end: Er gibt Bescheid weiter — weitergeben; advisor 1.12), no list of particles of its own
             if (m.not_separable && flat.some(k => /^\p{Ll}/u.test(tokens[k][0]) &&
@@ -25469,9 +25480,29 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               const between = []; for (let k = before + 1; k < last; k++) if (!flat.includes(k)) between.push(k);
               return between.includes(last - 1) && keyIn(last - 1, [].concat(m.choice_unless_dative)) ||
                 between.length > 0 && objectOfCaseInPart(sentence, tokens, before, "Dativ", between); })();
+            // `dative_in_part: {words, else}` (advisor 6.12; 496 jmdm. in die Suppe spucken, 481 Er gab es ihr zu verstehen) — a dative in the part
+            // of the pattern (its clause between und / oder, outside the pattern and outside prepositional groups) by the shared objectOfCaseInPart,
+            // or one of `words` (uns / euch — Akkusativ and Dativ alike by form; ihr — also the nominative of the plural); ihr counts only when it is not the subject (no finite verb of the
+            // person ihr in the part — Ihr spuckt in die Suppe). Without it: `else` "window" (Das Kind hat in die Suppe gespuckt) or "no" (Da gab
+            // es nichts zu verstehen — es gibt).
+            const dativeInPart = m.dative_in_part && (() => { const c = clause[flat[0]];
+              let from = Math.min(...flat), to = Math.max(...flat);
+              while (from > 0 && clause[from-1] === c && !/^(?:und|oder)$/u.test(keys[from-1])) from--;
+              while (to + 1 < tokens.length && clause[to+1] === c && !/^(?:und|oder)$/u.test(keys[to+1])) to++;
+              const part = []; for (let k = from; k <= to; k++) part.push(k);
+              // (ihr is the subject only with a finite verb of the person ihr and no other subject in the part — Er spuckt ihr in die Suppe: er)
+              const ihrSubject = part.some(k => verbRowsAt(tokens, k).some(r => r.kind === "finite" && r.person === "ihr")) &&
+                !part.some(k => !flat.includes(k) && (/^(?:ich|du|er|sie|es|wir|das|dies|man)$/u.test(keys[k]) || /^\p{Lu}/u.test(tokens[k][0]) && k > from));
+              const span = part.filter(k => !flat.includes(k) && !(keys[k] === "ihr" && ihrSubject));
+              const inPrep = span.length ? prepositionGroupWords(tokens, Math.min(...span), Math.max(...span)) : new Set();
+              // (a listed word — not ihr as a possessive before its noun: ihr Kind)
+              return span.some(k => !inPrep.has(k) && keyIn(k, [].concat(m.dative_in_part.words || [])) &&
+                  !(keys[k] === "ihr" && k + 1 < tokens.length && /^\p{Lu}/u.test(tokens[k+1][0]))) ||
+                span.length > 0 && objectOfCaseInPart(sentence, tokens, flat[0], "Dativ", span); })();
+            if (m.dative_in_part && !dativeInPart && m.dative_in_part.else === "no") return;
             const positionChoice = m.choice_unless_opening_or_after && !opensPart(flat[0]) && !pieceEarlier(m.choice_unless_opening_or_after) ||
               m.choice_before_mark && /^\s*[,;:.!?–—]/u.test(after) || nounChoice || nextChoice ||
-              !!m.choice_unless_dative && !datives;
+              !!m.choice_unless_dative && !datives || !!m.dative_in_part && !dativeInPart;
             const choice = !!(m.choice_particle_at_end && particleAtEnd(m.choice_particle_at_end)) || (positionChoice || subjectWindow ? "own-or-expression" : false);
             const width = flat.at(-1) - flat[0], parts = chosen.filter(Boolean).length;
             // More recognised parts first (je … desto over a lone je + comparative), then — (dabei sein

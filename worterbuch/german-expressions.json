@@ -69219,6 +69219,11 @@
               "und",
               "oder",
               "sowie"
+            ],
+            "not_next_phrase": [
+              "und zu",
+              "oder zu",
+              "sowie zu"
             ]
           }
         ],
@@ -69235,6 +69240,11 @@
               "und",
               "oder",
               "sowie"
+            ],
+            "not_next_phrase": [
+              "und zu",
+              "oder zu",
+              "sowie zu"
             ]
           },
           {
@@ -69249,18 +69259,67 @@
         "order": "fixed",
         "scope": "clause",
         "anchor": 0
+      },
+      {
+        "parts": [
+          {
+            "form": "{geben}",
+            "verb_kinds": [
+              "finite",
+              "imperative"
+            ],
+            "not_after": [
+              "es"
+            ]
+          },
+          {
+            "form": [
+              "es",
+              "'s",
+              "’s"
+            ],
+            "right_after_previous": true
+          },
+          {
+            "form": "zu verstehen",
+            "noun_before_choice": true,
+            "not_after": [
+              "und",
+              "oder",
+              "sowie"
+            ],
+            "not_next_phrase": [
+              "und zu",
+              "oder zu",
+              "sowie zu"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "dative_in_part": {
+          "words": [
+            "uns",
+            "euch",
+            "ihr"
+          ],
+          "else": "no"
+        }
       }
     ],
     "tests": {
       "positive": [
         "Er gab ihm zu verstehen, dass er gehen solle.",
         "Sie hat ihm deutlich zu verstehen gegeben, dass sie nicht kommt.",
-        "Ich weiß, dass er ihr heimlich zu verstehen gibt, was er will."
+        "Ich weiß, dass er ihr heimlich zu verstehen gibt, was er will.",
+        "Er gab es ihr zu verstehen."
       ],
       "negative": [
         "Es gibt hier viel zu verstehen.",
         "Gibt es hier etwas zu verstehen?",
-        "Er gab vor, es zu verstehen."
+        "Er gab vor, es zu verstehen.",
+        "Da gab es nichts zu verstehen."
       ]
     }
   },
@@ -70099,11 +70158,11 @@
     "example_ru": "Минутку, кто это сказал?",
     "example_en": "Wait a minute, who said that?",
     "notes_ru": [
-      "Восклицание, когда хотят возразить или обратить внимание на другое. Бывает и без mal: Moment, das ist falsch!",
+      "Восклицание, когда хотят возразить или обратить внимание на другое. Бывает и без mal: Moment, ich bin noch nicht fertig!",
       "Не путать: einen Moment bitte — минутку, пожалуйста (просьба подождать); im Moment — сейчас."
     ],
     "notes_en": [
-      "An exclamation to object or to point to something else. Also without mal: Moment, das ist falsch!",
+      "An exclamation to object or to point to something else. Also without mal: Moment, ich bin noch nicht fertig!",
       "Do not confuse: einen Moment bitte — one moment, please (asking to wait); im Moment — at the moment."
     ],
     "related_ids": [
@@ -70719,6 +70778,300 @@
         "Der Hund ist los.",
         "Ist der Hund los?",
         "Er ist viel Geld los."
+      ]
+    }
+  },
+  {
+    "id": "expression-494",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "heiliger Strohsack!",
+    "translation_ru": "(фам.) батюшки!, вот это да!, боже мой!",
+    "translation_en": "(slang) holy cow!, good heavens!",
+    "example_de": "Heiliger Strohsack, ist das ein riesiger Hund!",
+    "example_ru": "Батюшки, вот это огромная собака!",
+    "example_en": "Holy cow, that's a huge dog!",
+    "notes_ru": [
+      "Возглас удивления, неприятной неожиданности, испуга. Варианты: ach, du heiliger Strohsack!; gerechter Strohsack!",
+      "Не путать: Im Stall lag ein alter Strohsack. — В сарае лежал старый соломенный тюфяк (без heiliger — буквально)."
+    ],
+    "notes_en": [
+      "An exclamation of surprise, unpleasant surprise or fright. Variants: ach, du heiliger Strohsack!; gerechter Strohsack!",
+      "Do not confuse: Im Stall lag ein alter Strohsack. — An old straw mattress lay in the barn (without heiliger — literal)."
+    ],
+    "related_ids": [
+      "light-0058",
+      "adjective-364"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Strohsack",
+    "source": "Duden, Strohsack, Wendungen: «[ach, du] heiliger/gerechter Strohsack! (salopp: Ausruf der Verwunderung, der unangenehmen Überraschung, des Erschreckens)»",
+    "wortschatz_excluded": true,
+    "search_forms": [
+      "gerechter Strohsack"
+    ],
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "heiliger",
+              "Heiliger",
+              "gerechter",
+              "Gerechter"
+            ],
+            "not_after": [
+              "ein",
+              "eine",
+              "einen",
+              "einem",
+              "einer",
+              "der",
+              "die",
+              "das",
+              "den",
+              "dem",
+              "des",
+              "kein",
+              "keine",
+              "keinen",
+              "mein",
+              "dein",
+              "sein",
+              "ihr",
+              "unser",
+              "euer",
+              "dieser",
+              "jener",
+              "Ein",
+              "Der",
+              "Die",
+              "Das",
+              "Kein",
+              "Mein",
+              "Dein",
+              "Sein"
+            ]
+          },
+          {
+            "form": "Strohsack"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Heiliger Strohsack!",
+        "Ach du heiliger Strohsack, ist das spät!"
+      ],
+      "negative": [
+        "Er schlief auf einem Strohsack."
+      ]
+    }
+  },
+  {
+    "id": "expression-495",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "verflixt und zugenäht!",
+    "translation_ru": "(разг.) чёрт побери!, проклятье!",
+    "translation_en": "(colloquial) damn it!, blast it!",
+    "example_de": "Verflixt und zugenäht, wo sind meine Schlüssel?",
+    "example_ru": "Чёрт побери, где мои ключи?",
+    "example_en": "Damn it, where are my keys?",
+    "notes_ru": [
+      "Ругательство при досаде; короче — verflixt!, verflixt noch mal!",
+      "Не путать: Die Wunde ist zugenäht. — Рана зашита (без verflixt und — буквально, от zunähen)."
+    ],
+    "notes_en": [
+      "A curse of annoyance; shorter: verflixt!, verflixt noch mal!",
+      "Do not confuse: Die Wunde ist zugenäht. — The wound has been stitched up (without verflixt und — literal, from zunähen)."
+    ],
+    "related_ids": [
+      "adjective-adverb-488",
+      "expression-391",
+      "expression-392"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/verflixt",
+    "source": "Duden, verflixt (umgangssprachlich), Wendungen: «verflixt [noch mal]!; verflixt noch eins!; verflixt und zugenäht! (Flüche)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "verflixt",
+              "Verflixt"
+            ]
+          },
+          {
+            "form": "und"
+          },
+          {
+            "form": "zugenäht"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 2
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Verflixt und zugenäht!"
+      ],
+      "negative": [
+        "Die Wunde ist zugenäht."
+      ]
+    }
+  },
+  {
+    "id": "expression-496",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "jemandem in die Suppe spucken",
+    "translation_ru": "(фам.) испортить (кому-либо) дело, планы",
+    "translation_en": "(slang) to spoil (someone's) plans, to rain on (someone's) parade",
+    "example_de": "Das schlechte Wetter hat uns den Ausflug gründlich in die Suppe gespuckt.",
+    "example_ru": "Плохая погода нам совсем испортила поездку.",
+    "example_en": "The bad weather completely spoiled our trip.",
+    "notes_ru": [
+      "С дательным лица: jemandem … in die Suppe spucken. Без дательного (Er hat aus Versehen in die Suppe gespuckt) — можно понять буквально: плюнул в суп."
+    ],
+    "notes_en": [
+      "With the Dativ of a person: jemandem … in die Suppe spucken. Without the Dativ (Er hat aus Versehen in die Suppe gespuckt) it can be literal: spat into the soup."
+    ],
+    "related_ids": [
+      "noun-484",
+      "verb-981"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Suppe_Speise_Gericht_Bruehe",
+    "source": "Duden, Suppe, Wendungen: «jemandem in die Suppe spucken (salopp: jemandem eine Sache verderben)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": "{spucken}",
+            "verb_kinds": [
+              "finite",
+              "imperative"
+            ]
+          },
+          {
+            "form": "in die Suppe"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "dative_in_part": {
+          "words": [
+            "uns",
+            "euch",
+            "ihr"
+          ],
+          "else": "window"
+        }
+      },
+      {
+        "parts": [
+          {
+            "form": "in die Suppe"
+          },
+          {
+            "form": [
+              "{spucken}",
+              "zu {spucken}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "dative_in_part": {
+          "words": [
+            "uns",
+            "euch",
+            "ihr"
+          ],
+          "else": "window"
+        }
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er hat mir in die Suppe gespuckt.",
+        "Spuck ihm nicht in die Suppe!"
+      ],
+      "negative": [
+        "Er gab Salz in die Suppe."
+      ]
+    }
+  },
+  {
+    "id": "expression-497",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "leck mich (doch)!",
+    "translation_ru": "(груб.) отстань!, да пошёл ты!",
+    "translation_en": "(vulgar) get lost!, leave me alone!",
+    "example_de": "Leck mich doch, ich habe keine Lust mehr!",
+    "example_ru": "Да отстань ты, мне больше не хочется!",
+    "example_en": "Get lost, I don't feel like it any more!",
+    "notes_ru": [
+      "Форма для нескольких лиц: leckt mich (doch)! Близко по смыслу: jemand kann mich mal (да пошли вы!).",
+      "Не путать: Unser Hund leckt mich jeden Morgen wach. — Наша собака каждое утро будит меня, облизывая (leckt — не повелительное наклонение, есть подлежащее)."
+    ],
+    "notes_en": [
+      "For several people: leckt mich (doch)! Similar in meaning: jemand kann mich mal (get lost!).",
+      "Do not confuse: Unser Hund leckt mich jeden Morgen wach. — Our dog licks me awake every morning (leckt is not an imperative, there is a subject)."
+    ],
+    "related_ids": [
+      "verb-1298",
+      "expression-491"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/lecken_lutschen",
+    "source": "Duden, lecken (lutschen) 1a, Wendungen (текущая страница duden.de/rechtschreibung/lecken_lutschen): «leck, leckt mich [doch]! (derb: lass, lasst mich [doch] in Ruhe!)»; отдельно Arsch: «leck mich am Arsch! (derb: lass mich in Ruhe!)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "Leck",
+              "leck",
+              "Leckt",
+              "leckt"
+            ],
+            "clause_start": true
+          },
+          {
+            "form": "mich",
+            "right_after_previous": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "clause_rest": [
+          "doch",
+          "mal",
+          "bloß",
+          "ja"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Leck mich doch!",
+        "Leckt mich!"
+      ],
+      "negative": [
+        "Der Hund leckt mich.",
+        "Leck mich nicht!"
       ]
     }
   }
