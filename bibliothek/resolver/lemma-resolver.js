@@ -17713,6 +17713,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // ending after der/ein/kein/mein/dies- (or the strong ending without one)
     // shows which gender card fits. One gender left → that card; plural or both
     // genders → the masculine card with a shared der/die display (genderPair).
+    // The definite article a strong adjective ending stands for (gewisser — der: dative / genitive feminine, …).
+    const STRONG_ENDING_ARTICLE = Object.freeze({er:"der",e:"die",es:"das",em:"dem",en:"den"});
     async function adjectivalNounAgreement(word, context, candidates) {
       if (!Number.isInteger(context?.tokenOffset) || !/^[A-ZÄÖÜ]/u.test(word)) return null;
       // (a) only cards declined like an adjective themselves (own declension_forms): not die Weise «способ» beside der Weise «мудрец»
@@ -17734,8 +17736,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       let det = index-1;
       while (det >= 0 && index-det <= 3 && joinedTokens(sentence,tokens,det,det+1) && /^[a-zäöüß]/u.test(tokens[det][0]) &&
         !determinerFeatures(tokens[det][0]) && (modifiers.get(norm(tokens[det][0])) || []).length) det--;
-      const features = det >= 0 && joinedTokens(sentence,tokens,det,det+1) ? determinerFeatures(tokens[det][0]) : null;
-      const prepAt = features ? det-1 : index-1;
+      let features = det >= 0 && joinedTokens(sentence,tokens,det,det+1) ? determinerFeatures(tokens[det][0]) : null;
+      // (no determiner, a preposition before the modifiers — in gewisser Weise, auf besondere Weise: the first modifier's strong ending
+      // tells the case, gender and number as a determiner does — -er as der, -e as die, -es as das, -em as dem, -en as den; advisor 8.12)
+      let strongAt = -1, strongArticle = null;
+      if (!features) {
+        // the first modifier after the preposition: past the walked modifiers (in gewisser Weise), or — before our feminine noun of the
+        // same spelling only — the word right before the noun that the walk does not know as a modifier but that declines like one (auf
+        // andere Weise; not «nach alle Verwandte», where alle is no adjective)
+        const first = det >= 0 && det < index-1 && joinedTokens(sentence,tokens,det,det+1) && prepositionCardsByForm.get(norm(tokens[det][0])) ? det+1 :
+          homographForm && det === index-1 && det > 0 && joinedTokens(sentence,tokens,det-1,det) && prepositionCardsByForm.get(norm(tokens[det-1][0])) ? det : -1;
+        const endings = first >= 0 ? [...((await modifierEndings(tokens[first],'adjectivalNounAgreement'))?.endings || [])] : [];
+        const articles = new Set(endings.map(e => STRONG_ENDING_ARTICLE[e]).filter(Boolean));
+        if (articles.size === 1) { strongAt = first; strongArticle = [...articles][0]; features = determinerFeatures(strongArticle); }
+      }
+      if (strongAt >= 0) det = strongAt;
+      const prepAt = strongAt >= 0 ? strongAt-1 : features ? det-1 : index-1;
       const preposition = prepAt >= 0 && joinedTokens(sentence,tokens,prepAt,prepAt+1) ? prepositionCardsByForm.get(norm(tokens[prepAt][0])) : null;
       const governed = preposition ? governedCases(preposition) : null;
       // (zwei weitere Verdächtige / zwei neue Verdächtige: a number or a strong quantifier before the modifiers is no
@@ -17746,10 +17762,24 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // as the general nominalization; the modifiers between share the ending of the word: die beiden Kranken)
       const between = features ? tokens.slice(det+1,index) : [];
       if (between.some(t => !(modifiers.get(norm(t[0])) || []).some(r => r.ending === ending))) return null;
-      const determinerWord = features ? norm(tokens[det][0]) : '';
+      const determinerWord = features ? (strongAt >= 0 ? strongArticle : norm(tokens[det][0])) : '';
       const prepositionWord = preposition ? norm(tokens[prepAt][0]) : '';
-      const readings = new Set([...adjectiveNounGenders(determinerWord,ending,prepositionWord)].map(g => ({male:'masculine',female:'feminine'})[g] || g)
-        .filter(r => ['masculine','feminine','plural'].includes(r)));
+      // (a strong modifier before our feminine ordinary noun — in gewisser Weise, auf besondere Weise: the group's case, gender and number by
+      // the modifier and the preposition alone; a feminine singular takes the noun die Weise — the nominalized singular would be «gewissem
+      // Weisen»; a plural beside it (auf kluge Weise: also «wise men») leaves the nominalized plural among the other meanings: advisor 8.12)
+      if (homographForm && strongAt >= 0) {
+        const rows = features.filter(f => !governed || governed.has(f.case));
+        const feminine = rows.some(f => f.number === 'singular' && f.gender === 'feminine');
+        return feminine && rows.every(f => f.number === 'plural' || f.number === 'singular' && f.gender === 'feminine') && homograph.length === 1 ?
+          {candidate:homograph[0],evidence:'adjectival-noun-agreement'} : null;
+      }
+      const toReadings = genders => [...genders].map(g => ({male:'masculine',female:'feminine'})[g] || g).filter(r => ['masculine','feminine','plural'].includes(r));
+      // (after a strong modifier the nominalized noun takes the weak ending as after its determiner — mit neuem Bekannten — or the strong
+      // one as with no determiner — für alte Bekannte: a feminine accusative or a plural of both genders; either only where the modifier's
+      // own case, gender and number allow it: neuem is no plural; reviewer 8.12)
+      const fits = r => features.some(f => (!governed || governed.has(f.case)) && (r === 'plural' ? f.number === 'plural' : f.number === 'singular' && f.gender === r));
+      const readings = new Set(strongAt >= 0 ? [...toReadings(adjectiveNounGenders(determinerWord,ending,prepositionWord)),
+        ...toReadings(adjectiveNounGenders('',ending,prepositionWord))].filter(fits) : toReadings(adjectiveNounGenders(determinerWord,ending,prepositionWord)));
       if (!readings.size) return null;
       // (c) a feminine singular reading only (auf diese Weise): our feminine ordinary noun; any other reading: no decision here
       if (homographForm) { return readings.size === 1 && readings.has('feminine') && homograph.length === 1 ? {candidate:homograph[0],evidence:'adjectival-noun-agreement'} : null; }
