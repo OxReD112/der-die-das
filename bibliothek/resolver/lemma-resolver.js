@@ -498,7 +498,8 @@
   // other direction.
   const SWISS_SS_REFERENCE = /^(?:(?:Switzerland and Liechtenstein )?standard|alternative) spelling of /iu;
   // The ß spelling of a Swiss ss spelling, or null.
-  const swissSpelling = s => /ss/u.test(String(s)) ? String(s).replace(/ss/gu, "ß") : null;
+  // (a word that already has ß is no Swiss spelling — Swiss German has no ß: Fließwasser is not «Fließwaßer»; advisor 8.12)
+  const swissSpelling = s => /ss/u.test(String(s)) && !/ß/u.test(String(s)) ? String(s).replace(/ss/gu, "ß") : null;
   // A regular infinitive in -en / -eln / -ern; irregular ones (sein, tun …) are exceptions where it is used.
   // A verb card that takes «zu + Infinitiv» in its complements (anfangen, aufhören, anbieten, aufgeben …): its particle right after the
   // finite verb may stand before the extraposed zu-infinitive group — fing an darüber zu lachen, hörte auf laut zu lachen.
@@ -31409,7 +31410,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Swiss ss (swissSpelling): no record of the ss spelling at all — the ß spelling, when it has one.
       // (also when the only reading is a split with an English-only part: Strassenrennen — Straßenrennen, not Strass + Rennen)
       const weakOnly = (result?.candidates || []).length > 0 && result.candidates.every(c => c.formation?.kind === "compound" && c.formation.parts.some(p => !p.ru));
-      if (/ss/u.test(String(word)) && (!(result?.candidates || []).length || weakOnly)) {
+      if (swissSpelling(word) && (!(result?.candidates || []).length || weakOnly)) {
         const read = await resolveFollowingReferenceOnce(word, context, swissSpelling(word));
         // (the ß spelling replaces an English-only split only with a reading of its own, not with another split: Schnitzmesser)
         if (weakOnly && (read?.candidates || []).some(c => c.formation?.kind === "compound" && c.formation.parts.some(p => !p.ru))) return result;
@@ -31480,6 +31481,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           const lower = /^\p{Ll}/u.test(a) ? a : b, upper = lower === a ? b : a;
           const pick = /^\p{Ll}/u.test(word) || utteranceStart ? lower : upper;
           targets.clear(); targets.add(pick);
+        }
+      }
+      // (a Swiss ss spelling that the external dictionary has as «Switzerland … standard spelling of Straße» beside records of other words,
+      // and no card of ours — Strasse, Strassen beside der Strass «rhinestone»: the ß spelling's card of ours; advisor 8.12)
+      const swiss = swissSpelling(word);
+      // (beside a name — Strassen, a town in Luxembourg; Füssen, a town in Bavaria — only after a determiner: die Strassen, not «in Füssen»)
+      const nameBeside = candidates.some(c => c.pos === "name" || canonicalPos(c.pos) === "Name");
+      const prevWord = /(\p{L}+)\s+$/u.exec(before)?.[1];
+      if (swiss && candidates.every(c => c.source !== "main") && (!nameBeside || prevWord && determinerFeatures(prevWord))) {
+        let reference = false;
+        try { reference = (await lexicalLookup(word,'swissReference')).some(g => (g.meanings || []).some(m => {
+          const t = SWISS_SS_REFERENCE.test(m) ? String(m).replace(SWISS_SS_REFERENCE,"").trim() : "";
+          return t && norm(swiss).startsWith(norm(t)); })); } catch (_) { reference = false; }
+        if (reference) {
+          const read = await readAs(word, context, swiss, candidates, utteranceStart);
+          if ((read?.selected || read?.preferred)?.source === "main") return read;
         }
       }
       const [target] = targets;

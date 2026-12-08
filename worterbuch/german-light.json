@@ -7451,5 +7451,18 @@
     "required": true
    }
   ]
+ },
+ {
+  "word": "Fließgewässer",
+  "pos": "noun",
+  "gender": "n",
+  "plural": "Fließgewässer",
+  "forms": [
+   "Fließgewässers",
+   "Fließgewässern"
+  ],
+  "translation_ru": "проточный водоём, водоток (река, ручей)",
+  "translation_en": "flowing water, watercourse (river, stream)",
+  "id": "light-0491"
  }
 ]
