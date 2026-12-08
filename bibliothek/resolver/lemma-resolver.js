@@ -198,6 +198,9 @@
   // The capital words of the polite address — no noun (Sie, Ihnen, Ihr).
   const POLITE_ADDRESS_WORD = /^(?:Sie|Ihnen|Ihr)$/u;
   // The personal pronouns, nominative to dative, with man and sich.
+  // über / unter / bis before a number: a bound of the number («more than», «less than», «up to»), not a preposition of its own group —
+  // kam auf über 39 %, kam auf unter 10 %
+  const NUMBER_BOUND_WORDS = new Set(["über","unter","bis"]);
   const PERSONAL_PRONOUN_WORD = /^(?:ich|du|er|sie|es|wir|ihr|man|mich|dich|ihn|uns|euch|mir|dir|ihm|ihnen|sich)$/u;
   // The personal pronouns that are only a Dativ by their form.
   const DATIVE_ONLY_PRONOUN_WORD = /^(?:mir|dir|ihm|ihnen)$/u;
@@ -6761,8 +6764,17 @@ function apostropheText(text) {
               // (run110 books: the part (up to und / oder / aber) must end in its prepositional group, not in a lowercase verb or particle —
               // wollte übel mit ihr wirtschaften, rückte ein wenig näher an das Glas heran)
               let last = j+1; while (last < e && !["und","oder","aber"].includes(norm(tokens[last+1][0]))) last++;
-              if (/^\p{Ll}/u.test(tokens[last][0])) return false;
-              if (!prepositions.has(norm(tokens[j+1]?.[0] ?? "")) || !nachfeldRestFits(tokens, j+1, e, j)) return false;
+              // (its end may be a personal pronoun or a numeral — rief an bei ihm, kam an um sieben; one word alone is the group itself when it is
+              // a da(r)- word — hörte auf damit — or a preposition before digits, which are no tokens — kam an um 7; advisor 8.12)
+              // (über / unter / bis before a number say «more than / less than / up to» — the number is the particle's own object: kam auf über
+              // 39 %, stieg auf bis 40; NUMBER_BOUND_WORDS)
+              // (only for a particle with no adjective / adverb card of its own — fest, zurück, mit are kind 2, as on main: drückte sie fest an sich)
+              const plainParticle = !(forms.get(norm(tokens[j][0])) || []).some(e => e.type === "Adjektiv" || e.type === "Adverb");
+              const groupAlone = plainParticle && last === j+1 && (daPrepositionWord(norm(tokens[j+1][0])) ||
+                prepositions.has(norm(tokens[j+1][0])) && !NUMBER_BOUND_WORDS.has(norm(tokens[j+1][0])) &&
+                /^\s*\d/u.test(sentence.slice(tokens[j+1].index + tokens[j+1][0].length)));
+              if (/^\p{Ll}/u.test(tokens[last][0]) && !groupAlone && !(plainParticle && (PERSONAL_PRONOUN_WORD.test(norm(tokens[last][0])) || numeralToken(tokens[last])))) return false;
+              if (!groupAlone && (!prepositions.has(norm(tokens[j+1]?.[0] ?? "")) || !nachfeldRestFits(tokens, j+1, e, j))) return false;
               // (the shape of the attribute frame — a group, a declined form, its noun: mit in der Dunkelheit hüpfender Laterne — makes the
               // word the preposition of that noun; attributeFrameDeterminer, and the bare frame right after a noun)
               // (two determiners in a row — gegen die den Kürzeren — is no Nachfeld phrase: zog das Team aus zu Hause gegen die den …)
@@ -9389,13 +9401,19 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     }
     // The words tokens[from..tail] after the verb form at verbIndex are a Nachfeld: a prepositional phrase, um / ohne / statt … zu, or a
     // zu-infinitive (bare — only when the verb's card takes zu + Infinitiv, or anyZu).
+    // A numeral token: a word of a numeral card (sieben, zwanzig); digits are no tokens (groupAlone reads them in the gap).
+    const numeralToken = t => (forms.get(norm(t[0])) || []).some(e => e.type === "numeral" || e.type === "Zahlwort");
+    // A da(r)- word of a preposition of the cards — da + a preposition, dar- before a vowel (damit, dabei, darauf, daran, dafür).
+    const daPrepositionWord = w => { const m = /^da(r?)(\p{L}+)$/u.exec(w);
+      return !!m && prepositions.has(m[2]) && (m[1] === "r") === /^[aeiouäöü]/u.test(m[2]); };
     function nachfeldRestFits(tokens, from, tail, verbIndex, anyZu = false) {
       if (from > tail) return false;
-      const zuEnd = zuInfinitiveTokenAt(tokens, tail) ||
-        /^\p{Ll}/u.test(tokens[tail][0]) && zuForms.has(norm(tokens[tail][0]));
+      // (zu + a personal pronoun is a prepositional group, no zu-infinitive — sah auf zu ihm; advisor 8.12)
+      const zuEnd = !PERSONAL_PRONOUN_WORD.test(norm(tokens[tail][0])) && (zuInfinitiveTokenAt(tokens, tail) ||
+        /^\p{Ll}/u.test(tokens[tail][0]) && zuForms.has(norm(tokens[tail][0])));
       // Is the token a plain word of a comparison (a capital, preposition, determiner, or a non-verb word)?
       const plainWord = t => { const w = norm(t[0]);
-        if (/^\p{Lu}/u.test(t[0]) || prepositions.has(w) || DETERMINER_WORD.test(w)) return true;
+        if (/^\p{Lu}/u.test(t[0]) || prepositions.has(w) || DETERMINER_WORD.test(w) || numeralToken(t)) return true;
         const rows = forms.get(w) || [];
         if (rows.some(e => e.type === "Verb") || (verbAnalyses.get(w) || []).length) return false;
         return LOWERCASE_DECLINED_WORD.test(t[0]) || rows.some(e => ["Adverb","Adjektiv","Pronomen","article","Zahlwort","numeral"].includes(e.type)); };
@@ -9417,7 +9435,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           (a.entry.complements || []).some(c => ZU_INFINITIVE_COMPLEMENT.test(String(c.pattern || ""))));
         // (a prepositional phrase by its preposition at the start; its end may be a personal pronoun — gewartet auf ihn, angerufen bei ihm,
         // weggeputzt ohne dich; advisor 8.12)
-        return prepositions.has(first) && rest.some(t => /^\p{Lu}/u.test(t[0]) || DETERMINER_WORD.test(norm(t[0])) || PERSONAL_PRONOUN_WORD.test(norm(t[0])));
+        // (or a numeral — kam an um sieben, um 7; advisor 8.12)
+        return prepositions.has(first) && rest.some(t => /^\p{Lu}/u.test(t[0]) || DETERMINER_WORD.test(norm(t[0])) || PERSONAL_PRONOUN_WORD.test(norm(t[0])) ||
+          numeralToken(t));
       }
     }
     // The werden group of the tapped word: the plain part first, then with dashes / ellipses as boundaries, then without als (a passive
