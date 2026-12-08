@@ -98,7 +98,7 @@
     { file: "german-adjectives.json", version: "20261206-zzzzzz-z314-ast-cards-1", type: "adjective" },
     { file: "german-adverbs.json", version: "20261206-zzzzzz-z314-ast-cards-1", type: "adverb" },
     { file: "german-conjunctions.json", version: "20261206-zzzzzz-z317b-als-2", type: "conjunction" },
-    { file: "german-pronouns.json", version: "20261206-zzr2-z302-alles-noun-2", type: "pronoun" },
+    { file: "german-pronouns.json", version: "202612082157-wn-z329-was-etwas-1", type: "pronoun" },
     { file: "german-prepositions.json", version: "20261206-zzzzzz-z317b-als-2", type: "preposition" },
     // function words: each card keeps its own type (particle, adverb …); those for the book reader only are worterbuch_hidden
     { file: "german-function-words.json", version: "20261126-wn-x246-function-hidden-2", type: null },

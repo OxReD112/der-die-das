@@ -2251,8 +2251,8 @@
   {
     "id": "pronoun-042",
     "word": "was",
-    "translation_ru": "что",
-    "translation_en": "what",
+    "translation_ru": "что; (разг.) что-нибудь, что-то (= etwas)",
+    "translation_en": "what; (colloquial) something (= etwas)",
     "example_de": "Was möchtest du essen?",
     "example_ru": "Что ты хочешь съесть?",
     "example_en": "What would you like to eat?",
@@ -2275,8 +2275,8 @@
         }
       }
     ],
-    "usage_note_ru": "Вопрос о предмете или содержании. С предлогом обычно используются wo(r)-формы: womit, worüber. Wessen — редкий Genitiv; отдельной обычной формы Dativ нет.",
-    "usage_note_en": "Asks about a thing or content. With a preposition, usually use wo(r)-forms: womit, worüber. Wessen is a rare Genitiv; there is no ordinary separate Dativ form.",
+    "usage_note_ru": "Вопрос о предмете или содержании. С предлогом обычно используются wo(r)-формы: womit, worüber. Wessen — редкий Genitiv; отдельной обычной формы Dativ нет. Разговорное was = etwas «что-то, что-нибудь»: Haben Sie was zu essen? — У вас есть что-нибудь поесть? Da stimmt was nicht. — Тут что-то не так.",
+    "usage_note_en": "Asks about a thing or content. With a preposition, usually use wo(r)-forms: womit, worüber. Wessen is a rare Genitiv; there is no ordinary separate Dativ form. Colloquial was = etwas “something”: Haben Sie was zu essen? — Do you have something to eat? Da stimmt was nicht. — Something is wrong here.",
     "search_forms": [
       "was",
       "wessen"

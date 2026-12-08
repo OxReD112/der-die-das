@@ -15904,6 +15904,48 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // not Er hat was verkauft, Er hat das Haus wie ein Profi gestrichen (the chain of hat is open: damitOpensPart)
       return damitOpensPart(sentence,tokens,i,{finiteBefore:true});
     }
+    // Is was at token i the colloquial «etwas» (Haben Sie was?, Ich hab was gegessen, Da stimmt was nicht, Wir gehen was trinken)? Not
+    // the first word of the sentence or of a part after a mark (Was hast du?, Er fragte, was sie will; Das, was er sagt, …), and not a
+    // question word that opens a part without a comma (questionWordOpensAt: Er fragte was sie will). Shared — the expressions chat
+    // reads «etwas» in its patterns by it (advisor 8.12).
+    // It stands inside a clause whose finite verb comes before it (the middle field: Ich hab was, Da stimmt was, Haben Sie was), not right
+    // after und / aber / oder … (aber was half das?, und was machst du da?) and not where nothing finite precedes it in its part
+    // (»alles was ich wünsche«, Ein was?).
+    function indefiniteWasAt(sentence, tokens, i) {
+      // (a capital Was inside the sentence starts a title or a quoted question — Film Was für ein Genie; a hyphen or = joins it to the
+      // word before — Du-weißt-schon-was, Abgleich = was soll sein, -- was zum einen)
+      if (!tokens?.[i] || tokens[i][0] !== "was" || i === 0) return false;
+      if (/[,;:.!?()«»„“"‚‘–—…=-]/u.test(tokenGap(sentence,tokens,i-1,i))) return false;
+      if (CLAUSE_COORDINATOR_WORD.test(norm(tokens[i-1][0]))) return false;
+      // (etwas takes no article: after a determiner was is a noun of the echo or opens the clause — Ich bin ein was?, das was notwendig war)
+      // (ihr, sie are personal pronouns too: Wollt ihr was trinken?)
+      if (determinerFeatures(tokens[i-1][0]) && !PERSONAL_PRONOUN_WORD.test(norm(tokens[i-1][0]))) return false;
+      const marks = byMarks(GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL);
+      const start = partStartAt(sentence,tokens,i,marks);
+      // (inside a part a pure subordinator opens before was, the verb at its end is the subordinator's: ob sie was Giftiges fänden,
+      // dass was kommt)
+      if (indexRange(start, i-1).some(k => subordinatorKind(norm(tokens[k][0])) === "pure")) return !questionWordOpensAt(sentence,tokens,i);
+      // (a finite verb after was in its part that cannot be an infinitive or a participle is the verb of the clause was opens — nehmen
+      // was kommt, erklärt was sie macht, günstiger als was … waren; Wir gehen was trinken, hätte er mal was erwähnt keep theirs)
+      const end = partEndAt(sentence,tokens,i,marks);
+      const clauseVerb = k => /^\p{Ll}/u.test(tokens[k][0]) && verbRowsAt(tokens,k).some(r => r.kind === 'finite' && !r.detached) &&
+        !verbRowsAt(tokens,k).some(r => r.kind === 'infinitive' || r.kind === 'participle');
+      let last = i;
+      while (last < end && !CLAUSE_COORDINATOR_WORD.test(norm(tokens[last+1][0]))) last++;
+      if (indexRange(i+1, last).some(clauseVerb)) return false;
+      // (advisor 8.12: an own subject between was and the verb at the end of the part (up to und / oder …) — a nominative pronoun or a determiner, not after a
+      // preposition — makes was the opener of that clause: das tragen was andere kaufen, Ich weiß was er will; was Neues / was Schönes is
+      // «что-то новое», no subject: Ich hab was Neues gekauft)
+      const subjectAt = k => formsWith({cases:["nominative"]}).has(norm(tokens[k][0])) && /^\p{Ll}/u.test(tokens[k][0]) &&
+        !(prepositions.has(norm(tokens[k-1][0])) && !contractionArticle(norm(tokens[k-1][0])));
+      if (last > i+1 && verbRowsAt(tokens,last).length && indexRange(i+1, last-1).some(subjectAt)) return false;
+      // (the first word of the part may be a capitalized finite verb: Haben Sie was?; the colloquial 1st person without its -e — hab, glaub,
+      // mach — is the finite form of its -e spelling)
+      const finiteAt = k => finiteVerbToken(tokens[k]) || joinedFiniteToken(tokens[k]) || k === start && verbRowsAt(tokens,k).some(r => r.kind === 'finite' && !r.detached) ||
+        /^\p{Ll}+$/u.test(tokens[k][0]) && verbRowsOf(norm(tokens[k][0]) + "e").some(r => r.kind === 'finite' && r.person === 'ich' && !r.detached);
+      if (!indexRange(start, i-1).some(finiteAt)) return false;
+      return !questionWordOpensAt(sentence,tokens,i);
+    }
     function subordinatorOpensAt(sentence, tokens, i) {
       // (advisor 7.12) a question word or welch- without a comma opens a subordinate clause in the same check: not the first word of the
       // sentence, no finite form right after it, a finite verb at the end of its part — Er hat gefragt wie es ihr geht, Sie hat erzählt
@@ -28900,7 +28942,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Release the sentence's shared context (and the partial sources when none is left).
       const release=()=>{if(--active.references===0)activeContexts.delete(sentence);if(!activeContexts.size)clearPartialSources();};
       // The pipeline of one tap: the resolution and every step after the card choice, in order (see above).
-      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
+      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
       // the first variant of a hyphen stub whose whole word is known; else «part of a word» for a function word, else.
       const known=r=>r&&r.status!=='unresolved'&&r.selected;
       // (E-Mail- und Telefonkontakt → E-Mail-Kontakt) a whole word with a hyphen that no dictionary lists is
@@ -29431,6 +29473,25 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (!finite(end) || !rows(end).some(a => a.kind === "finite" && a.person === "er/sie/es")) return result;
       const x = {...card, posLabel:"Relativ- / Interrogativpronomen", translation:{...WER_RELATIVE_LINE}, construction:{id:"modal-particle", label:"wer", spans:[{text:tokens[at][0], start:tokens[at].index, end:tokens[at].index + tokens[at][0].length}]}};
       return {...result, candidates:[x, ...candidates.filter(y => y !== card)], selected:x, preferred:x, status:"resolved"};
+    }
+    // was as the colloquial «etwas» (indefiniteWasAt): the card of was whose meaning has more than one piece shows its later pieces
+    // first — «(разг.) что-нибудь, что-то (= etwas); что» (batch 329; advisor 8.12); the reader shows that line, not the pronoun summary.
+    async function wasEtwas(word, context, result) {
+      if (norm(word) !== "was" || !result || !context || !Number.isInteger(context.tokenOffset)) return result;
+      const candidates = result.candidates || [], pieces = t => String(t || "").split(/\s*;\s*/u).filter(Boolean);
+      // (the cards of the word: the candidates, or — a pronoun the reader adds itself — our records of the spelling)
+      const own = (forms.get(norm(word)) || []).map(entry => mainCandidate(entry));
+      const cards = [...candidates, ...own].filter((c, k, all) => c?.source === "main" && norm(c.lemma) === "was" && pieces(c.item?.translation_ru).length > 1 &&
+        all.findIndex(o => o?.item?.id === c.item?.id) === k);
+      if (cards.length !== 1) return result;
+      // (an expression or a construction found for it keeps its card: Ach was, was … angeht, was für, was soll das heißen)
+      if (result.selected && (result.selected.construction || result.selected.source !== "main" || norm(result.selected.lemma) !== "was")) return result;
+      const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'wasEtwas'), at = clickedTokenIndex(tokens,context.tokenOffset,word);
+      if (at < 0 || !indefiniteWasAt(sentence,tokens,at)) return result;
+      const card = cards[0], later = t => { const p = pieces(t); return [...p.slice(1), p[0]].join("; "); };
+      const x = {...card, posLabel:"Pronomen", translation:{ru:later(card.item.translation_ru), en:later(card.item.translation_en)},
+        construction:{id:"modal-particle", label:"was", spans:[{text:tokens[at][0], start:tokens[at].index, end:tokens[at].index + tokens[at][0].length}]}};
+      return {...result, candidates:[x, ...candidates.filter(y => y.item?.id !== card.item?.id)], selected:x, preferred:x, status:"resolved"};
     }
     // lauter as the uninflected «nothing but» — «Partikel · здесь: одни, сплошь» — when (a) vor lauter
     // + noun (vor lauter Anstrengung «от сплошного…»), (b) adjectives / participles in -e / -es right after it up to a noun (lauter gute Kräuter,
