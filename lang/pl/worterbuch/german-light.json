@@ -3964,13 +3964,13 @@
   "_src_reader": "47c95124"
  },
  "light-0490": {
-  "translation_pl": "(komuś) wolno, zależeć od uznania (kogoś); być wolnym, niezajętym (o pomieszczeniu); stać osobno, bez podparcia",
+  "translation_pl": "(komuś) wolno, zależeć od uznania (kogoś); stać osobno, bez podparcia; być wolnym, niezajętym (o pomieszczeniu)",
   "complements": [
    {
     "meaning_pl": "(komuś) wolno, zależeć od uznania (kogoś)"
    }
   ],
-  "_src": "2ae68544",
-  "_src_reader": "2ae68544"
+  "_src": "e992ac20",
+  "_src_reader": "e992ac20"
  }
 }
