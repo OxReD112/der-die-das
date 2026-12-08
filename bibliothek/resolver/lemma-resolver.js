@@ -2247,6 +2247,12 @@ function apostropheText(text) {
     const lightRecords = (Array.isArray(light) ? light : []).filter(e => e && typeof e === "object" && e.id != null && e.word && e.pos);
     const lightByWordPos = new Map(lightRecords.map(e => [`${norm(e.word)}|${e.pos}`, e]));
     const lightByForm = new Map();
+    // (a separable verb with no forms of its own: its joined participle is the particle + a participle of its base by the verb rows —
+    // freigestanden: frei + gestanden of stehen; every card of the base; read at the tap, when the rows are built; advisor 8.12, batch 332)
+    const lightSeparableNoForms = lightRecords.filter(e => e.pos === "verb" && e.separable_prefix && !(Array.isArray(e.forms) && e.forms.length) &&
+      norm(e.word).startsWith(norm(e.separable_prefix)));
+    const joinedLightParticiple = word => lightSeparableNoForms.filter(e => { const p = norm(e.separable_prefix), base = norm(e.word).slice(p.length);
+      return word.startsWith(p) && (verbAnalyses.get(word.slice(p.length)) || []).some(a => a.kind === "participle" && norm(a.base || "") === base); });
     for (const e of lightRecords) for (const f of new Set([e.word, ...(e.plural ? [e.plural] : []), ...(Array.isArray(e.forms) ? e.forms : [])].map(x => norm(String(x || ""))).filter(Boolean)))
       lightByForm.set(f, [...(lightByForm.get(f) || []), e]);
     const LIGHT_FIELDS = ["auxiliary", "complements", "reflexive", "separable_prefix"];
@@ -2304,7 +2310,16 @@ function apostropheText(text) {
             const classes = base.wordClasses ? await base.wordClasses() : {};
             rows = preps.map(r => r[3] && typeof r[3].requires_any === "string" ? [r[0], r[1], r[2], {...r[3], requires_any:classes[r[3].requires_any] || []}] : r);
             return rows; }; })()} : {}),
-          ...(seps.length && base.separableEntries ? {separableEntries:async () => [...(await base.separableEntries()), ...seps]} : {})});
+          ...(seps.length && base.separableEntries ? {separableEntries:(() => { let rows = null; return async () => {
+            if (rows) return rows;
+            // (a record the external index does not know takes the forms of its base from the rows of the same base — freistehen: the
+            // rows of aufstehen, stehen … give steht, stand; advisor 8.12, batch 332)
+            const external = await base.separableEntries(), baseForms = new Map();
+            for (const [word, prefix, stems] of external) { const b = norm(word).slice(norm(prefix).length); if (!baseForms.has(b)) baseForms.set(b, new Set()); for (const x of stems || []) baseForms.get(b).add(x); }
+            const known = new Set(external.map(r => norm(r[0])));
+            rows = [...external, ...seps.map(([word, p, stems, meanings]) => known.has(word) ? [word, p, stems, meanings] :
+              [word, p, [...new Set([...stems, ...(baseForms.get(word.slice(p.length)) || [])])], meanings])];
+            return rows; }; })()} : {})});
       }
     }
     // An external reading with the fields of its light record laid over it (text, gender of the heading, forms, complements …).
@@ -2976,10 +2991,18 @@ function apostropheText(text) {
       }
     }
     // The candidate object of one of our cards (or of an imported separable verb of the external index).
-    const mainCandidate = item => item.importedSeparable ? {
+    // (a light record of an imported separable verb with complements of its own is that verb's card for the meaning steps — its rows and
+    // meanings as item, as an own card's: the Dativ row of freistehen «быть вправе»; advisor 8.12. Only the fields the meaning steps read:
+    // no id, auxiliary or reflexive — a rule that reads c.item?.auxiliary / reflexive of an imported verb needs them in the card's format)
+    const lightItemOf = word => { const e = lightByWordPos.get(`${norm(word)}|verb`);
+      // (only a record with a bare case row — the rows the meaning steps read; a pair row stays the verb + preposition list's, and the
+      // text of the other languages stays the record's own: hinausgehen keeps its Turkish / Polish line)
+      return e && Array.isArray(e.complements) && e.complements.some(c => /^(?:Dativ|Akkusativ|Dativ \+ Akkusativ)$/u.test(String(c?.pattern || "").trim())) ? {word:e.word,type:"Verb",importedSeparable:true,light:e.id,separable_prefix:e.separable_prefix,
+        translation_ru:e.translation_ru || "",translation_en:e.translation_en || "",complements:e.complements} : null; };
+    const mainCandidate = item => item.importedSeparable ? (light => ({
       source:"fallback",lemma:item.word,pos:"verb",posLabel:"Verb",meanings:item.meanings,
-      translation:{en:item.meanings.join("; "),ru:""}
-    } : ({ source:"main", dictionaryId:item.id, lemma:item.word, pos:item.type, posLabel:item.pos_label || item.parts_of_speech?.join(" / ") || item.type, // pos_label: the card's own part-of-speech line (jedoch «Adverb / Konjunktion»)
+      translation:{en:item.meanings.join("; "),ru:""},...(light ? {item:light} : {})
+    }))(lightItemOf(item.word)) : ({ source:"main", dictionaryId:item.id, lemma:item.word, pos:item.type, posLabel:item.pos_label || item.parts_of_speech?.join(" / ") || item.type, // pos_label: the card's own part-of-speech line (jedoch «Adverb / Konjunktion»)
       translation:{en:item.translation_en || "",ru:item.translation_ru || ""}, item,
       ...(reflexiveEntries.has(item) ? {reflexiveLexical:{baseLemma:norm(item.word).replace(/^sich\s+/u,""),evidence:"dictionary-reflexive-lemma"}} : {}) });
     // Numerals are a closed, fully regular grammar. A tapped cardinal or ordinal without an own card (fünfzig, siebenhundertunddreizehn,
@@ -10049,15 +10072,28 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const verb = await externalParticiple(rest);
       return verb.length === 1 ? [{word:prefix + norm(verb[0].word).replace(/^sich\s+/u,""),type:"Verb"}] : [];
     }
+    // The particle of the separable index before the participle of its own verb in w — frei in freigestanden (freistehen); null when none.
+    function indexParticleBeforeParticiple(w) {
+      for (let i = 2; i <= w.length - 5; i++) {
+        const prefix = w.slice(0, i), rest = w.slice(i);
+        if (rest.startsWith("ge") && (verbAnalyses.get(rest) || []).some(a => a.kind === "participle" &&
+          (separableBases.get(norm(a.base || "")) || []).some(r => norm(r.prefix) === prefix))) return prefix;
+      }
+      return null;
+    }
     // The particle verbs whose participle form is: a particle + the participle of an own verb, no dictionary having the whole word.
     function particleOwnParticiple(form) {
       const w = norm(form);
       if (form !== w || (forms.get(w) || []).length) return [];
-      // (um / über / durch / unter / wieder … only before ge-: umgewechselt is separable; umfahren / übersetzt are no such form)
-      const prefix = (/^(?:vorwärts|rückwärts|voran|voraus|wieder|um|über|durch|unter)(?=ge)/u.exec(w) || PARTICLE_INFINITIVE_PREFIX.exec(w))?.[0], rest = prefix ? w.slice(prefix.length) : '';
+      // (um / über / durch / unter / wieder … only before ge-: umgewechselt is separable; umfahren / übersetzt are no such form; or a particle
+      // of the separable index for that very verb — frei + gestanden: freistehen, a light record; advisor 8.12)
+      const listed = (/^(?:vorwärts|rückwärts|voran|voraus|wieder|um|über|durch|unter)(?=ge)/u.exec(w) || PARTICLE_INFINITIVE_PREFIX.exec(w))?.[0];
+      const prefix = listed || indexParticleBeforeParticiple(w), rest = prefix ? w.slice(prefix.length) : '';
       let own = rest.length > 2 ? [...(forms.get(rest) || []),...(verbAnalyses.get(rest) || []).filter(a => a.kind === 'participle' && a.entry).map(a => a.entry)]
         .filter(e => e.type === "Verb" && norm(String(e.perfect_form || "").split(/\s+/).pop()) === rest) : [];
       own = [...new Map(own.map(e => [e.id ?? e.word, e])).values()];
+      // (a particle of the index: only the verbs it is indexed with — gestanden of stehen, not of gestehen)
+      if (!listed) own = own.filter(e => (separableBases.get(norm(e.word).replace(/^sich\s+/u,"")) || []).some(r => norm(r.prefix) === prefix));
       if (own.some(e => norm(e.word) === rest)) own = own.filter(e => norm(e.word) === rest);
       if (!own.length || new Set(own.map(e => norm(e.word).replace(/^sich\s+/u,""))).size !== 1) return [];
       return [{word:prefix + norm(own[0].word).replace(/^sich\s+/u,""),type:"Verb",auxiliaries:auxiliariesOf(own[0])}];
@@ -24199,7 +24235,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // record of that written form stands before it; a form of the initialism itself (UFOs beside UFO) is not another form
         const otherForm = c => initialismOfOtherSpelling(c, word);
         const guessed = resolution.candidates.length && resolution.candidates.every(c => c.formation || c.compound || c.composition && c.source !== "fallback" || otherForm(c));
-        const records = !resolution.candidates.length || guessed ? lightByForm.get(norm(word)) || [] : [];
+        const records = !resolution.candidates.length || guessed ? lightByForm.get(norm(word)) || joinedLightParticiple(norm(word)) : [];
         if (records.length) {
           const list = records.map(e => lightCandidate(e, word));
           resolution.candidates = list; resolution.selected = list.length === 1 ? list[0] : null; resolution.preferred = resolution.selected;

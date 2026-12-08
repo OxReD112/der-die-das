@@ -7431,5 +7431,25 @@
   "translation_ru": "пачка, связка (небольшая)",
   "translation_en": "pack, bundle (small)",
   "id": "light-0489"
+ },
+ {
+  "word": "freistehen",
+  "pos": "verb",
+  "translation_ru": "(кому-либо) быть вправе, предоставляться на усмотрение (кого-либо); пустовать, быть незанятым (о помещении); стоять отдельно, без опоры",
+  "translation_en": "to be up to (someone), to be free (to do something); to stand empty, to be vacant; to stand free, to be freestanding",
+  "auxiliary": [
+   "haben",
+   "sein"
+  ],
+  "separable_prefix": "frei",
+  "id": "light-0490",
+  "complements": [
+   {
+    "pattern": "Dativ",
+    "meaning_ru": "(кому-либо) быть вправе, предоставляться на усмотрение (кого-либо)",
+    "meaning_en": "to be up to (someone), to be free (to do something)",
+    "required": true
+   }
+  ]
  }
 ]
