@@ -26739,7 +26739,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (auxBases.size === 1 && auxBases.has("sein") && own.length && own.every(a => a.entry &&
             String(a.entry.auxiliary || "").split(/\s*\/\s*|\s+/u).map(norm).filter(Boolean).every(x => x === "haben") && norm(a.entry.auxiliary || "") !== "")) tense = null;
         } else if (clause.some(t => futureWerden(t) && partRows.some((r, k) => r.some(a => a.kind === "infinitive" && ofVerb(a)) &&
-            werdenGroupPair(clauseTokens, t.i, clauseTokens.findIndex(x => x.index === spans[k].start)))) &&
+            // (not a zu-infinitive part — Mit der Arbeit fertig zu werden wird schwer sein: wird is the Futur of sein; advisor 8.12, group В)
+            (i => i >= 0 && norm(clauseTokens[i-1]?.[0] || "") !== "zu" && werdenGroupPair(clauseTokens, t.i, i))(clauseTokens.findIndex(x => x.index === spans[k].start)))) &&
           !clause.some(t => t.rows.some(a => a.kind === "finite" && modalLemmas.has(a.base)))) {
           tense = "Futur I";   // er wird sich auf den Weg machen
         } else {
@@ -26776,7 +26777,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         try { found = await constructionAt(span.text, {...context, tokenOffset:span.start}); } catch (_) { found = null; }
         // (an expression shown as the window «the word / the expression» on its words — found.choice — is not named by the chain: the verb
         // is, as before the expression; Er hätte nur Spaß gemacht → «Konjunktiv II mit machen»; advisor 6.12, registry 110)
-        if (!found || found.entry.type !== "Ausdruck" || found.choice || found.spans.some(x => x.start === context.tokenOffset)) continue;
+        // (so is the window of the literal reading — literal_window of the matched pattern: Er hat das Fahrrad im Regen stehen lassen → hat
+        // «Perfekt mit lassen»; advisor 8.12, group В)
+        if (!found || found.entry.type !== "Ausdruck" || found.choice || found.literalWindow || found.spans.some(x => x.start === context.tokenOffset)) continue;
         const head = expressionGrammar(found.entry, found.spans, String(context.sentence || "")).expressionHead;
         if (!head || head.start !== span.start || head.verb !== main) continue;
         const selected = {...card, construction:{...k, expressionName:found.entry.word, expressionSpans:found.spans}};

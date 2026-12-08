@@ -71663,7 +71663,8 @@
         "order": "fixed",
         "scope": "clause",
         "anchor": 1,
-        "dative_subject_choice": true
+        "dative_subject_choice": true,
+        "not_imperative": true
       },
       {
         "parts": [

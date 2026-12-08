@@ -1325,12 +1325,11 @@
       // (the «Partizip II» of a lone participle form is the verb's own line, not the expression's)
       const line = ev.candidate.construction?.stateOnly ? [] : cardBase(ev.resolution, evCandidate, {...options}).grammar.split(' · ').slice(1)
         .filter(m => !(m === 'Partizip II' && ev.candidate.formFeatures?.participleOnly));
-      // (a reflexive pronoun of the heading: sich, uns in wir sehen uns — «Reflexiv» is the expression itself)
-      // (also a reflexive pronoun among the expression's own parts — a variant: sich … aufgehoben fühlen)
-      const sich = /(?:^|\s)(?:sich|mich|dich|uns|euch|mir|dir)(?:['’]s)?(?=\s|$)/u.test(norm(candidate.lemma || '')) ||
-        (k.spans || []).some(x => /^(?:sich|mich|dich|uns|euch|mir|dir)$/u.test(norm(x.text || '')));
+      // (no «Reflexiv» in the line of an expression: a reflexive pronoun of the heading or of its parts is the expression itself — sich, uns in
+      // wir sehen uns, sich … aufgehoben fühlen; one outside the heading of an expression with no sich is its dative — Macht euch das Spaß?
+      // (488), advisor 8.12, group В)
       marks = line.map(m => m.replace(new RegExp(` mit (?:sich )?${ev.verb.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}$`, 'u'), ''))
-        .filter(m => m && !(sich && m === 'Reflexiv') && !/\+\s*(?:Akkusativ|Dativ|Genitiv|Infinitiv)/u.test(m));
+        .filter(m => m && m !== 'Reflexiv' && !/\+\s*(?:Akkusativ|Dativ|Genitiv|Infinitiv)/u.test(m));
       // (the verb's line says nothing — a plain Verb: the tense the resolver established stays: es gibt — gäbe «Konjunktiv II»)
       if (candidate.expressionTense && !marks.length) marks.push(candidate.expressionTense);
       // (the highlight is the expression plus the auxiliary / modal of its verb's chain)
