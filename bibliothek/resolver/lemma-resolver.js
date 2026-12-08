@@ -1685,11 +1685,13 @@ function apostropheText(text) {
           {pos: 'Name', lemma: name, source: 'bound', form: false, text: base, link: '', ru: 'название места', en: 'place name'},
           {pos: 'Adjektiv', lemma: 'er', source: 'main', form: false, text: 'er', ending: '', half: true, ru: 'er', en: 'er'}]};
       }
-      // such a split is always «Name / Nomen · Kompositum» (both readings), also with a sign of a noun; a word with an adjective ending
-      // (Orthopädische, Halleschen) is no noun split
+      // a word with an adjective ending (Orthopädische, Halleschen) is no noun split
       // (an adjective has no «Name /» reading: wulstartig, bayernweit stay «не нашёл»)
       if (!ctx.weakSplit || !noun || c.parts.some(p => !p.ru && (!p.en || NOTE_GLOSS.test(p.en))) || /sch(?:e|en|er|es|em)$/u.test(w)) return r;
-      return {...c, maybeName: true};
+      // (its label «Name / Nomen» or «Nomen» is the context's, as for any split — a translation of a part in this or that language
+      // decides nothing: advisor 8.12, principle 4; englishOnly keeps the reading where it was the last try — a joined stub, the ss
+      // spelling — as before)
+      return {...c, englishOnly: true};
     }
     // Split w into two parts (three when two fail) with a known last part and a known first part at every cut; returns {parts} for one
     // split, {ambiguous} for several, null for none.
@@ -5916,7 +5918,8 @@ function apostropheText(text) {
           lemma = capitalise(w.slice(0,at) + headText);
           gender = number ? "die" : headGender;
         } else lemma = w.slice(0,at) + head.text;
-        formation = {kind:"compound",parts:parts.map(part),half:(!noun || found.compound.maybeName) && head.half ? head.text : null,...(found.compound.maybeName ? {maybeName:true} : {})};
+        formation = {kind:"compound",parts:parts.map(part),half:(!noun || found.compound.maybeName) && head.half ? head.text : null,...(found.compound.maybeName ? {maybeName:true} : {}),
+          ...(found.compound.englishOnly ? {englishOnly:true} : {})};
         // «maybe a name»: no article of its own (a place or a person — not «das Dorf» of the sentence)
         // (a contraction as the only sign must agree with the gender of the last part: zur Rosenwald (zu der, Wald is der) is no common noun —
         // «Name / Nomen · Kompositum» as without a sign)
@@ -28711,7 +28714,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return {candidates:[c],preferred:c,selected:c,status:'resolved',unresolvedMeanings:[],evidence:'hyphen-compound'};};
       // a joined word read only as an English-only split («Name / Nomen») gives way to the fragment's own reading
       // (Stechpalmen- und Mistelzweigen: Stechpalmen «Plural», not Stechpalmenzweige = Stechpalme + Zweig)
-      const weakJoin=r=>{const f=r&&r.selected&&r.selected.formation;return !!(f&&f.kind==='compound'&&f.maybeName&&f.parts.some(p=>!p.ru));};
+      const weakJoin=r=>{const f=r&&r.selected&&r.selected.formation;return !!(f&&f.kind==='compound'&&(f.maybeName||f.englishOnly)&&f.parts.some(p=>!p.ru));};
       // The stub of «X- und Y»: the first variant whose whole word resolves (or the own-noun compound), else the fragment or the plain tap.
       const ellipsis=async e=>{for(const v of e.variants){let r=null;try{r=await pipeline(v.word,v.context);}catch(_){r=null;}if(!known(r)||weakJoin(r))r=await hyphenCompound(v);if(known(r)&&!weakJoin(r)){const x=ellipsisResult(r,v);if(x)return x;}}
         return e.fragment?ellipsisResult(null,e.fragment):pipeline(word,context);};
@@ -31255,7 +31258,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // split included (Kommißbrot — Kommissbrot, Nußhecken — Nuss + Hecken, Roßkäfer — Ross + Käfer); a split only as a common noun
       // and only when no part keeps the ß (Maßtheorie, Feuerstoß: ß after a long vowel — the modern spelling; Pißbutt: no sign of a noun)
       const f = card?.formation, oldSplit = !f || f.kind !== "compound" ||
-        !f.maybeName && (f.parts || []).every(p => !/ß/u.test(String(p.lemma || p.text || "")));
+        !f.maybeName && !f.englishOnly && (f.parts || []).every(p => !/ß/u.test(String(p.lemma || p.text || "")));
       if (!(result?.candidates || []).length && (read?.candidates || []).length && card && oldSplit) return read;
       return card && card.source === "main" ? read : result;
     }

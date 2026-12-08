@@ -7417,5 +7417,19 @@
   "translation_ru": "смущённый, сконфуженный, растерянный",
   "translation_en": "embarrassed, sheepish, awkward",
   "id": "light-0488"
+ },
+ {
+  "word": "Pack",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Packe",
+  "forms": [
+   "Packs",
+   "Packes",
+   "Packen"
+  ],
+  "translation_ru": "пачка, связка (небольшая)",
+  "translation_en": "pack, bundle (small)",
+  "id": "light-0489"
  }
 ]
