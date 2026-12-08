@@ -25130,6 +25130,55 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
         return result;
       };
+      // Does the group of the word at i open a main clause — its adjectives (lower-case words that are no finite verb, preposition or personal
+      // pronoun) and determiners before it are the first place of the clause (the shared mainClauseFirstPlace)? (advisor 8.12, Б1 / Б3)
+      const groupOpensMainClause = i => {
+        let j = i;
+        while (j > 0 && clause[j-1] === clause[i] && /^\p{Ll}/u.test(tokens[j-1][0]) && !determinerAt(tokens, keys, clause, j-1) &&
+          !verbRowsAt(tokens, j-1).some(r => r.kind === "finite") && !prepositions.has(basePreposition(tokens[j-1][0])) && !PERSONAL_PRONOUN_WORD.test(keys[j-1])) j--;
+        if (j > 0 && clause[j-1] === clause[i] && determinerAt(tokens, keys, clause, j-1)) j--;
+        return mainClauseFirstPlace(sentence, tokens, keys, clause, opening, i, j);
+      };
+      // `nominative_subject: true` (advisor 8.12, Б1; 074–076 with the noun first: Welche Entscheidung hast du getroffen?, Die Entscheidung hat der
+      // Chef getroffen) — the noun of the pattern stands before the verb as its object, so another group of the part of the last part must be
+      // the subject in the nominative (its clause between und / oder, outside a prepositional group, not the object of a zu-infinitive closing
+      // the clause — as otherAccusative): a nominative pronoun (NOMINATIVE_PRONOUNS, man) or a noun whose determiner shows only the nominative
+      // (determinerCasesAt) → "yes"; an accusative object pronoun (ACCUSATIVE_OBJECT_PRONOUN_WORD) or a noun showing only the accusative → "no"
+      // (Die Entscheidung hat ihn / den Chef getroffen «задело»); sie, es, a noun of both cases or with no determiner (die Chefin, Peter) →
+      // "window"; no such group → "no".
+      const nominativeSubject = flat => {
+        const last = Math.max(...flat), c = clause[last];
+        let from = last, to = last;
+        while (from > 0 && clause[from-1] === c && !/^(?:und|oder)$/u.test(keys[from-1])) from--;
+        while (to + 1 < tokens.length && clause[to+1] === c && !/^(?:und|oder)$/u.test(keys[to+1])) to++;
+        const own = verbRowsAt(tokens, to);
+        if (to > last && (own.some(a => a.kind === "infinitive" && a.zu) || keys[to-1] === "zu" && own.some(a => a.kind === "infinitive"))) {
+          let k = last + 1; while (k < to && !/^\p{Lu}/u.test(tokens[k][0]) && !ACCUSATIVE_OBJECT_PRONOUN_WORD.test(keys[k]) && !determinerFeatures(tokens[k][0])) k++;
+          to = k - 1;
+        }
+        let yes = false, window = false;
+        for (let k = from; k <= to; k++) {
+          if (flat.includes(k)) continue;
+          if (prepositions.has(basePreposition(tokens[k][0])) && /^\p{Ll}/u.test(tokens[k][0])) {
+            while (k + 1 <= to && !flat.includes(k+1) && !(k > from && /^\p{Lu}/u.test(tokens[k][0]) && !prepositions.has(basePreposition(tokens[k][0])))) k++;
+            continue;
+          }
+          // (a word right before a noun of its group is its determiner: ihr Chef)
+          if (k + 1 <= to && /^\p{Ll}/u.test(tokens[k][0]) && /^\p{Lu}/u.test(tokens[k+1][0]) && !flat.includes(k+1) && determinerFeatures(tokens[k][0])) continue;
+          if (ACCUSATIVE_OBJECT_PRONOUN_WORD.test(keys[k])) return "no";
+          if (NOMINATIVE_PRONOUNS.includes(keys[k]) || keys[k] === "man") { yes = true; continue; }
+          if (/^(?:sie|es)$/u.test(keys[k])) { window = true; continue; }
+          if (/^\p{Lu}/u.test(tokens[k][0]) && k > from && !opening[k]) {
+            const cs = determinerCasesAt(k);
+            const en = (j => j >= from && PHRASE_EN_DET.test(keys[j]) ? enDeterminerCase(tokens, k) : null)(
+              (j => { while (j >= from && /^\p{Ll}/u.test(tokens[j][0]) && !determinerFeatures(tokens[j][0]) && !PHRASE_EN_DET.test(keys[j])) j--; return j; })(k - 1));
+            if (en === "Akkusativ" || cs.size && cs.has("accusative") && !cs.has("nominative")) return "no";
+            if (cs.size && cs.has("nominative") && !cs.has("accusative")) yes = true;
+            else if (!cs.size || cs.has("nominative")) window = true;
+          }
+        }
+        return yes ? "yes" : window ? "window" : "no";
+      };
       // particle — a word of the pattern has a separable particle at the end of its part (particleEndAt — the reader's own search): a way, read before a
       // group of place (Wie geht es da lang? — langgehen; advisor 5.12); a dative still wins (Wie geht es dir da lang?).
       const tailChoice = (flat, m, particle) => {
@@ -25244,6 +25293,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // determiner (determinerCasesAt): Ein Blick auf die Karte wirft Licht auf das Problem, Der Blick auf die Zahlen wirft Fragen auf —
             // the subject, not the expression; no determiner or one of several cases (Blicke, die Blicke) — as before
             if (part.case && words.length === 1 && (() => { const cs = determinerCasesAt(i); return cs.size && !cs.has(part.case); })()) continue;
+            // `group_opens_clause: true` (advisor 8.12, Б1; 074–076 Welche Entscheidung hast du getroffen?) — the noun of the part opens a main
+            // clause with its group (groupOpensMainClause); not after a verb or another word of the clause (Hat dich die Entscheidung getroffen?,
+            // Nach der Entscheidung hat er …)
+            if (part.group_opens_clause && words.length === 1 && !groupOpensMainClause(i)) continue;
             // `subordinate: true` — the part stands in a subordinate part of the sentence (its first word opens one by the shared
             // opensSubordinatePartAt: dass sie dabei ist, …), not in a main clause (Eine Idee dabei ist, … — dabei is the noun's)
             if (part.subordinate && !opensSubordinatePartAt(sentence, tokens, tokens.findIndex((t,k) => clause[k] === clause[i]))) continue;
@@ -25443,14 +25496,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               tokens.some((t,k) => clause[k] === clause[i] && (keys[k] === "es" || /['’]s$/u.test(keys[k]) || keys[k] === "s" && /['’]$/u.test(gap(k))))) continue;
             if (part.clause_has && !tokens.some((t,k) => clause[k] === clause[i] && keyIn(k, partList(part,"clause_has")))) continue;
             // `not_clause_has` (jdm. ist nach etw. — not with zumute, that is jdm. ist nach etw. zumute) —
-            // the reverse of clause_has, none of these words in the part's clause.
+            // the reverse of clause_has, none of these words in the part's clause; an entry {lemma} — no form of that verb (advisor 8.12).
             // An entry of several words is a piece of adjacent words (008 mit etwas zu tun haben: not with «Hände voll» —
             // that is 455 alle Hände voll zu tun haben; not one word voll: der voll besetzte Zug). The words of the part itself are not
             // counted, nor the zu of another zu-infinitive (the shared zuInfinitiveTokenAt and an infinitive after it — not zu und: Er warf Harry
             // einen schnellen Blick zu und sah …, run r200): 393 lists the particle zu — not the zu of «zu
             // {werfen}» (einen genauen Blick auf die Pläne zu werfen) nor of zu knacken (… zu knacken und böse Blicke zu werfen; advisor 4.12, run r199).
-            if (part.not_clause_has && partList(part,"not_clause_has").some(entry => { const piece = entry.split(/\s+/u);
-              return tokens.some((t,k) => (k < i || k > last) && !(keys[k] === "zu" && zuInfinitiveTokenAt(tokens, k+1) && verbRowsAt(tokens, k+1).some(r => r.kind === "infinitive")) && piece.every((w,n) => k+n < tokens.length && clause[k+n] === clause[i] && (n || keyIn(k,[w])) && (!n || keys[k+n] === w))); })) continue;
+            // `not_clause_has_at_end: true` (advisor 8.12, Б2; 334 genau genommen) — the list holds only when the part closes its clause: after
+            // it in the clause stand only words of the list (Er hat es genau genommen; …, dass er es genau genommen hat — not the expression);
+            // another word after it — the part is an insertion (Das hat genau genommen nichts zu bedeuten, Er hat streng genommen recht).
+            const notClauseHasHolds = !part.not_clause_has_at_end ||
+              tokens.every((t,k) => k <= last || clause[k] !== clause[i] || keyIn(k, partList(part,"not_clause_has")));
+            if (part.not_clause_has && notClauseHasHolds && partList(part,"not_clause_has").some(entry => { const piece = entry.split(/\s+/u);
+              // (an entry {lemma} — any form of that verb of ours, verbFormOf: 474 not with {treten} / {stehen} …, advisor 8.12)
+              const slot = piece.length === 1 && VERB_SLOT.exec(piece[0]);
+              return tokens.some((t,k) => (k < i || k > last) && !(keys[k] === "zu" && zuInfinitiveTokenAt(tokens, k+1) && verbRowsAt(tokens, k+1).some(r => r.kind === "infinitive")) &&
+                (slot ? clause[k] === clause[i] && verbFormOf(k, slot[1]) : piece.every((w,n) => k+n < tokens.length && clause[k+n] === clause[i] && (n || keyIn(k,[w])) && (!n || keys[k+n] === w)))); })) continue;
             // (a reflexive part agrees with the subject — CONSTRUCTION_REFLEXIVE_DATIVE above)
             if (part.reflexive) {
               const shared = await sentenceSubjectFacts(sentence,'constructionAt');
@@ -25671,6 +25732,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // `dative_subject_choice` (advisor 6.12, 488 Spaß machen): the part decides — dativeSubjectChoice below
             if (m.dative_subject_choice) { const choice = dativeSubjectChoice(flat); if (choice === "no") return; if (choice === "window") subjectWindow = true; }
             if (m.other_accusative) { const other = otherAccusative(flat); if (other === "no") return; if (other === "window") subjectWindow = true; }
+            if (m.nominative_subject) { const subject = nominativeSubject(flat); if (subject === "no") return; if (subject === "window") subjectWindow = true; }
             // `tail_choice` (advisor 5.12, 112 wie geht es): the rest of the part after the pattern decides — tailChoice below
             if (m.tail_choice) { const tail = tailChoice(flat, m, flat.some(k => particleEndAt(k, flat) >= 0)); if (tail === "no") return; if (tail === "window") subjectWindow = true; }
             if (m.subject_choice) {
@@ -25784,7 +25846,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // the end of its clause (punctuation, a new clause, und / oder / aber / denn / sondern) only these words (any case) or
             // numbers may stand; nothing at all is allowed too (Wir sehen uns!). Wir sehen uns morgen / am Montag / in drei Tagen —
             // yes; Wir sehen uns heute Fotos an, … gezwungen, … als Sieger, … nicht in der Lage — no.
-            if (m.clause_rest && (() => {
+            // `clause_rest_open_start` (advisor 8.12, Б3) — the pattern of adjacent parts opens a main clause (groupOpensMainClause): the rest of
+            // the clause is not read, the pattern is the fronted group. "infinitive": only when its last word is an infinitive or a participle
+            // and a finite verb follows it (Eine Entscheidung zu treffen ist schwer, Alles auf eine Karte setzen wollte er nicht, In Kauf
+            // genommen wurde das Risiko; not Im Regen ließ er den Hund laufen); true: any verb, with a candidate for the subject after it — a
+            // subject pronoun, das / dies, a determiner or a capital word (Spaß macht es schon — 488 with its choice; Spaß macht glücklich —
+            // Spaß is the subject, no expression; reviewer 8.12).
+            const openStart = m.clause_rest_open_start && flat.every((t,k) => !k || t === flat[k-1] + 1) && groupOpensMainClause(flat[0]) &&
+              (m.clause_rest_open_start !== "infinitive" ? tokens.some((t,k) => k > flat.at(-1) && clause[k] === clause[flat[0]] &&
+                (SUBJECT_PRONOUNS.has(keys[k]) || /^(?:das|dies)$/u.test(keys[k]) || determinerAt(tokens, keys, clause, k) || /^\p{Lu}/u.test(t[0]))) : (last => /^\p{Ll}/u.test(tokens[last][0]) &&
+                verbRowsAt(tokens, last).some(r => ["infinitive","participle"].includes(r.kind)) && last + 1 < tokens.length && clause[last+1] === clause[last] &&
+                /^\p{Ll}/u.test(tokens[last+1][0]) && verbRowsAt(tokens, last+1).some(r => r.kind === "finite"))(flat.at(-1)));
+            if (m.clause_rest && !openStart && (() => {
               const allowed = new Set([].concat(m.clause_rest).map(norm));
               // `clause_rest_place`: after at least one listed word a place phrase is allowed too — one of these
               // prepositions, then up to two lowercase words (article, adjective) and a capitalised noun (heute Abend im Kino,
@@ -27008,6 +27081,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (found.choice === "preposition-first" && rest.length)
         return {...resolution, preferred:rest[0], selected:null, status:"ambiguous", candidates:[...rest.slice(0,1), candidate, ...rest.slice(1)]};
       // (the window of two: the word's own reading — the verb / the preposition — and the expression)
+      // (but on the auxiliary of the verb chain — haben / sein / werden / a modal verb with its group: the card of the auxiliary is right
+      // with both readings, as on an auxiliary outside the pattern: Die Entscheidung hat sie getroffen — hat «Perfekt mit treffen»; reviewer 8.12)
+      if (found.choice === "own-or-expression" && rest.length && ["perfect-group","werden-future","modal-group"].includes(rest[0].construction?.id) &&
+          ["haben","sein","werden",...MODAL_VERBS].includes(norm(String(rest[0].lemma || ""))))
+        return resolution;
       if (found.choice === "own-or-expression" && rest.length)
         return {...resolution, preferred:rest[0], selected:null, status:"ambiguous", evidence:"expression-or-verb", candidates:[rest[0], candidate]};
       const candidates = [candidate, ...rest];
@@ -30947,6 +31025,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     const withoutState = c => { const k = c.construction; const {state, stateOnly, ...rest} = k; return {...c, construction:{...rest}}; };
     async function auxiliarySense(word, context, result) {
       if (!result || !context || !Number.isInteger(context.tokenOffset)) return result;
+      // (the window of an expression and the verb stays a window, as in windowByForm — Die Entscheidung hat die Chefin getroffen, advisor 8.12)
+      if (result.status === "ambiguous" && ['expression-or-verb-pair','expression-or-verb','expression-or-literal'].includes(result.evidence)) return result;
       const grouped = (result.candidates || []).filter(c => recordOf(c) && isVerbCandidate(c) && c.construction?.id === "perfect-group");
       if (!grouped.length || new Set(grouped.map(c => norm(c.lemma))).size !== 1) return result;
       // (another reading chosen — a reflexive card, sich verbrennen «обжечься», sich stoßen «ушибаться»: the step leaves it)
