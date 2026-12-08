@@ -14751,7 +14751,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // the dictionary form that is also its plural (die Interferometer) keeps the plural beside the record's gender
         // (a record with no plural column — die Stadtwerke, die Inka, der Massensterben — may be the plural; no dative rule then)
         const recordPlural = recordGenders.length && (!!c.externalPluralAlso || !c.externalPluralKnown);
-        const plural = ownPlural || rows.some(a => a.number === "plural") || recordPlural;
+        // (our card with no plural — plural «—», das Pack «сброд» — takes no plural from the export's rows of its spelling: die Packe is
+        // der Pack)
+        const noPlural = !!c.item && String(c.item.plural || "").trim() === "—";
+        const plural = ownPlural || !noPlural && rows.some(a => a.number === "plural") || recordPlural;
         let singular = !c.item?.plural_only && (word === s || rows.some(a => a.number === "singular"));
         let singularCases = ownSingular ? new Set() : cases;
         // Facts from the export's form notes replace its partial case tags.
@@ -17309,6 +17312,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // capital word right after (den Wiener Dichter — a place adjective) — the rule does not apply. Our card of another gender that does not
     // agree gives way to the external noun that does (im Persischen Golf — der Golf «gulf», not das Golf).
     const GENDER_ARTICLE = {m:"der",f:"die",n:"das"};
+    // The features of a noun right after a cardinal above one: a plural of any case, or a masculine / neuter measure in the singular.
+    const CARDINAL_GROUP_FEATURES = Object.freeze(["nominative","accusative","dative","genitive"].flatMap(c => [{case:c,number:"plural",declension:"strong"},
+      ...["masculine","neuter"].map(gender => ({case:c,number:"singular",gender,declension:"strong"}))]));
     const GENDER_POINTER = /\b(?:form|spelling|equivalent|plural|singular|synonym|diminutive|abbreviation|agent noun|feminine|masculine|variant|inflection|participle)\s+of\b/iu;
     // The genders of an external noun record: its article(s) and the gender of each meaning.
     async function externalNounGenders(c) {
@@ -17356,7 +17362,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const mods = [];
       // (a preposition ends the group: aus dem mit Würfeln … gespielten Spiel — «dem» belongs to Spiel, not to Würfeln)
       while (m >= 0 && joined(m,m+1) && index-m <= 3 && /^[a-zäöüß]/u.test(tokens[m][0]) && !determinerFeatures(tokens[m][0]) && !contractionArticle(tokens[m][0]) &&
-        !prepositionCardsByForm.get(norm(tokens[m][0]))) {
+        !prepositionCardsByForm.get(norm(tokens[m][0])) && numeralGrammar(tokens[m][0])?.kind !== "cardinal") {
         const endings = await modifierEndings(tokens[m],"externalGenderAgreement");
         if (!endings) break;
         mods.unshift(endings); m--;
@@ -17366,7 +17372,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // «European championship»; the number says nothing of the gender)
       if (raw && /\d/u.test(sentence.slice(tokens[m].index,tokens[index].index))) return null;
       const article = raw ? contractionArticle(raw) : null;
-      const features = raw ? determinerFeatures(article || raw) : null;
+      // (a cardinal above one right before the noun — zwei Packe, zwei Pack Milch: a plural of any case, or a measure of the masculine or
+      // neuter left in the singular, as zwei Glas Bier — the number does not choose between der and das)
+      const cardinal = raw && !article && !determinerFeatures(raw) ? numeralGrammar(raw) : null;
+      const features = raw ? determinerFeatures(article || raw) || (cardinal?.kind === "cardinal" && cardinal.value > 1 ? CARDINAL_GROUP_FEATURES : null) : null;
       if (!features) return null;
       const governed = !article && m > 0 && joined(m-1,m) && prepositionCardsByForm.get(norm(tokens[m-1][0])) ? governedCases(prepositionCardsByForm.get(norm(tokens[m-1][0]))) : null;
       // Do the readings agree with the group's features?
@@ -17386,9 +17395,24 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           : nounReadings(word,{...morph,candidates:[{...o.card,nounArticle:article,nounArticles:undefined,meaningGenders:undefined}]})
             .filter(r => r.gender === gender || r.number === "plural" && r.gender == null);
         if (readings.length && agrees(readings))
-          rows.push({...o,pluralOnly:!agrees(readings.filter(r => r.number !== "plural"))});
+          rows.push({...o,pluralOnly:!agrees(readings.filter(r => r.number !== "plural")),ownForm:!!table || norm(o.card.lemma) === s});
       }
       const genders = new Set(rows.map(r => r.gender));
+      // (our card and one external noun of another gender both agree — In diesem Moment, am Morgen, der Hut: the form does not decide;
+      // advisor 7.12: our card stays, the other gender joins the other meanings — see the caller)
+      if (genders.size === 2) {
+        const ownRows = rows.filter(r => r.card.source === "main"), otherRows = rows.filter(r => r.card.source === "fallback");
+        // (only a form of that gender's own: in its own declension table, or its base form — die Hände is no form of das Hand «Handspiel»,
+        // which has no table; am Morgen is das Morgen itself; advisor 8.12)
+        if (ownRows.length && otherRows.length && new Set(otherRows.map(r => r.card)).size === 1 && new Set(otherRows.map(r => r.gender)).size === 1 &&
+            otherRows[0].ownForm && genderMeanings(otherRows[0].card,otherRows[0].gender).kept.length)
+          return {both:true,own:ownRows[0].card,candidate:otherRows[0].card,gender:otherRows[0].gender};
+        // (one external record of both genders, no card of ours — des Münsters, der / das Münster: the record agrees as a whole, with the
+        // meanings of both genders)
+        // (by a singular only: a plural says nothing of the gender — südlich der Alpen, die Angeln)
+        if (!ownRows.length && new Set(otherRows.map(r => r.card)).size === 1 && !hidden.includes(otherRows[0].card) && !otherRows.every(r => r.pluralOnly))
+          return {candidate:otherRows[0].card,gender:null,overOwn:false};
+      }
       if (genders.size !== 1) return null;
       const chosen = rows.filter(r => r.card.source === "fallback");
       // (only our card agrees and the external noun of another gender does not — am Rand eines Dachs: das Dach, not der Dachs «badger»)
@@ -17403,7 +17427,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (chosen.every(r => r.pluralOnly) && !genderMeanings(chosen[0].card,chosen[0].gender).kept.length) return null;
       // (the other gender of our word wins only by its singular — a plural article says nothing of the gender, and a plural
       // may belong to a third word: die Laden — die Lade)
-      if (hidden.includes(chosen[0].card) && chosen.every(r => r.pluralOnly)) return null;
+      // (unless our cards of the word have no plural — plural «—»: die Packe is der Pack, das Pack «сброд» has none)
+      if (hidden.includes(chosen[0].card) && chosen.every(r => r.pluralOnly) && !own.every(c => String(c.item.plural || "").trim() === "—")) return null;
       return {candidate:chosen[0].card,gender:chosen[0].gender,overOwn:own.length > 0};
     }
     // the meanings of the chosen gender: the English meanings of that gender — a pointer («alternative form of Elster») is
@@ -21320,7 +21345,28 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // one choice by gender for the external nouns: externalGenderAgreement / applyGenderChoice
       {
         const choice = await externalGenderAgreement(word,context,resolution.candidates).catch(() => null);
-        if (choice?.own) {
+        // The other gender's record, with only that gender's meanings; a light record of the word is laid over it only when its gender is
+        // that one (lightOver skips light: false).
+        const otherGender = c => {
+          const rec = lightByWordPos.get(`${norm(c.candidate.lemma)}|${c.candidate.pos}`);
+          const recGenders = rec ? (Array.isArray(rec.gender) ? rec.gender : rec.gender != null ? [rec.gender] : []).map(String) : [];
+          return {record:applyGenderChoice({...c.candidate,otherGenders:undefined,...(rec && !recGenders.includes(c.gender) ? {light:false} : {})}, c.gender),
+            ours:recGenders.includes(c.gender)};
+        };
+        if (choice?.both) {
+          // both genders agree (advisor 7.12): both in our data — our card and a light record of the other gender (ein Pack Milch, zwei Pack
+          // Milch) — the window; the other gender only in the external dictionary — our card as it is, the other gender among the other
+          // meanings (In diesem Moment: das Moment)
+          const {record,ours} = otherGender(choice), rest = resolution.candidates.filter(c => c !== choice.candidate);
+          // (the neuter that is the infinitive of a verb of ours — das Laden, das Wagen: the verbal noun — is no other gender of the noun;
+          // reviewer 8.12)
+          if (choice.gender === "n" && (lemmas.get(norm(choice.candidate.lemma)) || []).some(e => e.type === "Verb")) {}
+          else if (ours) selection.override(resolution,'external-gender-agreement',{selected:null,candidates:[choice.own,record,...rest.filter(c => c !== choice.own)],evidence:'gender-both-ours'});
+          else if (resolution.selected) resolution.candidates = [...rest,record];
+          // (nothing chosen yet: the form fits our card, as when only our card agrees; the other gender after it — only for the same word
+          // in both genders, not another word our card was found for: Eigentümer is not das Eigentum)
+          else if (norm(choice.own.lemma) === norm(choice.candidate.lemma)) selection.override(resolution,'external-gender-agreement',{selected:choice.own,candidates:[choice.own,...rest.filter(c => c !== choice.own),record],evidence:'external-gender-agreement'});
+        } else if (choice?.own) {
           // (the selection already is this noun — das Warten auf den Bus: the nominalized infinitive with its link auf + Akkusativ stays)
           if (resolution.selected !== choice.candidate && !(resolution.selected && canonicalPos(resolution.selected.pos) === 'Nomen' &&
             norm(resolution.selected.lemma) === norm(choice.candidate.lemma)))
@@ -21335,7 +21381,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (!(resolution.selected && canonicalPos(resolution.selected.pos) === 'Ausdruck'))
             selection.override(resolution,'external-gender-agreement',{selected:chosen,candidates:[chosen,...resolution.candidates],evidence:'external-gender-other'});
         } else if (choice) {
-          const chosen = applyGenderChoice(choice.candidate, choice.gender);
+          const chosen = choice.gender ? applyGenderChoice(choice.candidate, choice.gender) : choice.candidate;
           resolution.candidates = resolution.candidates.map(c => c === choice.candidate ? chosen : c);
           if (resolution.selected === choice.candidate || resolution.preferred === choice.candidate || choice.overOwn || !resolution.selected)
             selection.override(resolution,'external-gender-agreement',{selected:chosen,candidates:[chosen,...resolution.candidates.filter(c => c !== chosen)],evidence:'external-gender-agreement'});

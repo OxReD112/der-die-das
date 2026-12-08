@@ -446,8 +446,25 @@
     // accusative, dative, genitive — singular, then plural): eines Dachs is das Dach, not der Dachs «badger» (des Dachses)
     const CASES = ["nominative","accusative","dative","genitive"];
     const cases = {};
-    const byGender = facts.flatMap(f => [...(typeof f.decl === "string" && /^[mfn]$/u.test(String(f.g || "")) ? [[f.g, f.decl]] : []),
-      ...(Array.isArray(f.alt) ? f.alt.filter(a => /^[mfn]$/u.test(String(a?.[0] || "")) && typeof a?.[1] === "string") : [])]);
+    // (a record of two genders — g «m:n»: each gender takes the most special tables that name it — an alternative of its own gender alone
+    // (der Ort «m», das Ort «n»), else an alternative of several genders (der / das Pack: «m:n»), else the head table (decl); an alternative
+    // with no table (das Hand «Handspiel»: «n:f», "") gives its gender none — das Hand gets no plural Hände; das Tor keeps its «n» table,
+    // der Tor «fool» its «m» one)
+    const byGender = facts.flatMap(f => {
+      const alts = Array.isArray(f.alt) ? f.alt.filter(a => /^[mfn](?::[mfn])*$/u.test(String(a?.[0] || "")) && typeof a?.[1] === "string") : [];
+      const genders = String(f.g || "").split(":").filter(g => /^[mfn]$/u.test(g));
+      const tables = g => {
+        const single = alts.filter(a => a[0] === g);
+        if (single.length) return single;
+        const several = alts.filter(a => String(a[0]).split(":").includes(g));
+        if (several.length) return several;
+        return typeof f.decl === "string" && genders.includes(g) ? [[g, f.decl]] : [];
+      };
+      const all = [...new Set([...genders, ...alts.flatMap(a => String(a[0]).split(":"))])];
+      // (a record of one gender keeps its head table beside its alternatives, as before)
+      if (genders.length === 1 && typeof f.decl === "string") return [[genders[0], f.decl], ...alts.filter(a => /^[mfn]$/u.test(a[0]) && a[1])];
+      return all.flatMap(g => tables(g).filter(t => t[1]).map(t => [g, t[1]]));
+    });
     for (const [g, d] of byGender) if (d.split("|").length === 8) d.split("|").forEach((cell, i) => spell(cell).forEach(f => {
       const slot = ((cases[g] ||= {})[f] ||= {singular:[], plural:[]})[i < 4 ? "singular" : "plural"];
       if (!slot.includes(CASES[i % 4])) slot.push(CASES[i % 4]);
