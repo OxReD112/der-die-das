@@ -4661,10 +4661,31 @@
   "translation_pl": "(posp.) odwal się!, spadaj!",
   "example_pl": "Odwal się wreszcie, nie mam już ochoty!",
   "notes_pl": [
+   "Wariant: leck mich am Arsch! — to samo, również wulgarne.",
    "Forma do kilku osób: leckt mich (doch)! Podobnie: jemand kann mich mal (spadajcie!).",
    "Nie mylić: Unser Hund leckt mich jeden Morgen wach. — Nasz pies co rano budzi mnie, liżąc (leckt — nie tryb rozkazujący, jest podmiot)."
   ],
-  "_src": "651e5991",
+  "_src": "ad7fcd17",
   "_src_reader": "7d3d082d"
+ },
+ "expression-498": {
+  "translation_pl": "(pot.) przechwalać się, chełpić się, za dużo obiecywać",
+  "example_pl": "Przed meczem nasz trener za bardzo się przechwalał.",
+  "notes_pl": [
+   "Zwykle z zu: Nimm den Mund nicht zu voll! — Nie przechwalaj się / nie obiecuj za dużo!",
+   "Nie mylić: Er nahm den Mund voll Wasser. — Nabrał pełne usta wody (dosłownie)."
+  ],
+  "_src": "9cd13704",
+  "_src_reader": "843fd09e"
+ },
+ "expression-499": {
+  "translation_pl": "nic nie znaczyć, nie mieć znaczenia",
+  "example_pl": "Mała rysa na samochodzie nic nie znaczy.",
+  "notes_pl": [
+   "Zwykle: Das hat nichts auf sich. — To nic nie znaczy, drobiazg. sich stoi tu w Dativie.",
+   "Por. was es mit etw. auf sich hat — o co tu chodzi. Nie mylić: Er hat die Schuld auf sich genommen. — Wziął winę na siebie."
+  ],
+  "_src": "dcf8b973",
+  "_src_reader": "a75ceef8"
  }
 }

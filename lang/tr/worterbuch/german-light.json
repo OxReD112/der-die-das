@@ -4097,5 +4097,35 @@
   "translation_tr": "telaşlı, telaş içinde, hummalı; (tıp, esk.) veremli",
   "_src": "8ac5d670",
   "_src_reader": "8ac5d670"
+ },
+ "light-0486": {
+  "translation_tr": "(sayıyla) numara, banknot, madenî para, … yılı rekoltesi, bu sayıyı taşıyan şey (der 6er — 6 numaralı otobüs, ein 50er — 50'lik banknot)",
+  "_src": "7a834f26",
+  "_src_reader": "7a834f26"
+ },
+ "light-0487": {
+  "translation_tr": "(sayıyla, isimden önce) …lik, … numaralı, … yılı (die 30er-Zone — hız sınırı 30 olan bölge, ein 20er Pack — 20'li paket, ein 2010er Riesling — 2010 rekolteli Riesling)",
+  "_src": "cb322e23",
+  "_src_reader": "cb322e23"
+ },
+ "light-0488": {
+  "translation_tr": "mahcup, utanmış, şaşkın",
+  "_src": "6f70da50",
+  "_src_reader": "6f70da50"
+ },
+ "light-0489": {
+  "translation_tr": "paket, deste (küçük)",
+  "_src": "47c95124",
+  "_src_reader": "47c95124"
+ },
+ "light-0490": {
+  "translation_tr": "(birine) kalmış olmak, (birinin) isteğine bırakılmış olmak; ayrı durmak, desteksiz durmak; boş durmak, kullanılmamak (yer, oda için)",
+  "complements": [
+   {
+    "meaning_tr": "(birine) kalmış olmak, (birinin) isteğine bırakılmış olmak"
+   }
+  ],
+  "_src": "e992ac20",
+  "_src_reader": "e992ac20"
  }
 }

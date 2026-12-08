@@ -3942,5 +3942,35 @@
   "translation_pl": "nerwowy, gorączkowy; (med., przestarz.) suchotniczy",
   "_src": "8ac5d670",
   "_src_reader": "8ac5d670"
+ },
+ "light-0486": {
+  "translation_pl": "(z liczbą) numer, banknot, moneta, rocznik, rzecz z tą liczbą (der 6er — autobus numer 6, „szóstka”, ein 50er — banknot o nominale 50, „pięćdziesiątka”)",
+  "_src": "7a834f26",
+  "_src_reader": "7a834f26"
+ },
+ "light-0487": {
+  "translation_pl": "(z liczbą, przed rzeczownikiem) na tyle a tyle, o takim numerze, z takiego roku (die 30er-Zone — strefa 30, ein 20er Pack — opakowanie po 20 sztuk, ein 2010er Riesling — riesling z rocznika 2010)",
+  "_src": "cb322e23",
+  "_src_reader": "cb322e23"
+ },
+ "light-0488": {
+  "translation_pl": "zmieszany, zakłopotany, skonsternowany",
+  "_src": "6f70da50",
+  "_src_reader": "6f70da50"
+ },
+ "light-0489": {
+  "translation_pl": "paczka, wiązka (niewielka)",
+  "_src": "47c95124",
+  "_src_reader": "47c95124"
+ },
+ "light-0490": {
+  "translation_pl": "(komuś) wolno, zależeć od uznania (kogoś); być wolnym, niezajętym (o pomieszczeniu); stać osobno, bez podparcia",
+  "complements": [
+   {
+    "meaning_pl": "(komuś) wolno, zależeć od uznania (kogoś)"
+   }
+  ],
+  "_src": "2ae68544",
+  "_src_reader": "2ae68544"
  }
 }

@@ -6752,5 +6752,17 @@
   "usage_note_tr": "Durum, ilişkiler, sinirler için: Die Lage ist angespannt. — Durum gergin. Zarf olarak — dikkat kesilerek, pür dikkat: angespannt zuhören. anspannen fiilinden gelir — (gücü, kasları) germek. Karıştırılmamalı: gespannt — merakla, heyecanla bekleyerek: gespannt zuhören — nefesini tutarak dinlemek.",
   "_src": "87892caa",
   "_src_reader": "ff21cdd5"
+ },
+ "adjective-adverb-544": {
+  "translation_tr": "…'li yıllar, on yıllık dönem; (yaş için) …'lerinde, …'ini aşmış (in den 80ern — seksenlerinde)",
+  "example_tr": "Müzik kulağa yetmişli yıllardaki gibi geliyor.",
+  "additional_examples": [
+   {
+    "example_tr": "Dedem seksenini geçti bile."
+   }
+  ],
+  "usage_note_tr": "Rakamla yazılan bir kelimenin parçası: 1950er / die 50er — ellili yıllar; die 1980er-Jahre, in den 1980ern — 1980'lerde. Yaş için de aynı biçimler: in den 80ern sein — seksenlerinde olmak; biçimden ayırt edilemez. Yazıyla: die Achtzigerjahre, achtziger Jahre.",
+  "_src": "05c11f93",
+  "_src_reader": "ac31947e"
  }
 }

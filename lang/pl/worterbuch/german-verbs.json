@@ -1570,11 +1570,21 @@
   "_src_reader": "c33aa4d7"
  },
  "verb-140": {
-  "translation_pl": "latać; lecieć",
+  "translation_pl": "latać; lecieć; prowadzić, pilotować (samolot); przewozić samolotem (ładunki, ludzi)",
   "usage_note_pl": "Jeśli fliegen ma dopełnienie bliższe (ein Flugzeug fliegen — pilotować samolot), w czasie Perfekt używa się haben.",
   "example_pl": "Latem lecimy do Hiszpanii.",
-  "_src": "f8bdd105",
-  "_src_reader": "68bcf4d5"
+  "complements": [
+   {
+    "meaning_pl": "prowadzić, pilotować (samolot)",
+    "note_pl": "coś: Sie hat die Maschine sicher nach Hamburg geflogen. — Bezpiecznie doprowadziła samolot do Hamburga."
+   },
+   {
+    "meaning_pl": "przewozić samolotem (ładunki, ludzi)",
+    "note_pl": "kogoś, coś: Die Firma hat die Ersatzteile über Nacht nach Lissabon geflogen. — Firma w ciągu nocy dostarczyła części zamienne samolotem do Lizbony."
+   }
+  ],
+  "_src": "a3fd3f49",
+  "_src_reader": "c5680af5"
  },
  "verb-141": {
   "translation_pl": "jeść śniadanie",
@@ -10804,11 +10814,22 @@
   "_src_reader": "81f14bfc"
  },
  "verb-954": {
-  "translation_pl": "toczyć się",
+  "translation_pl": "toczyć się; toczyć (coś)",
   "usage_note_pl": "Toczyć coś — Perfekt z haben: Die Kinder haben eine riesige Schneekugel durch den Garten gerollt. die Augen / mit den Augen rollen — przewracać oczami.",
   "example_pl": "Piłka potoczyła się pod zaparkowany samochód.",
-  "_src": "abfb783e",
-  "_src_reader": "3eb667bf"
+  "sense_marks": [
+   {
+    "meaning_pl": "toczyć (coś)"
+   }
+  ],
+  "complements": [
+   {
+    "meaning_pl": "toczyć (coś)",
+    "note_pl": "coś: Er hat den Ball ins Tor gerollt. — Wtoczył piłkę do bramki."
+   }
+  ],
+  "_src": "57206677",
+  "_src_reader": "b68d5848"
  },
  "verb-955": {
   "translation_pl": "wiosłować (łodzią)",

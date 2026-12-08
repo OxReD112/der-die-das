@@ -6752,5 +6752,17 @@
   "usage_note_pl": "O sytuacji, stosunkach, nerwach: Die Lage ist angespannt. — Sytuacja jest napięta. Przysłówek — z napięciem, w skupieniu: angespannt zuhören. Od anspannen — napinać (siły, mięśnie). Nie mylić z gespannt — z zaciekawieniem, w oczekiwaniu: gespannt zuhören — słuchać z zapartym tchem.",
   "_src": "87892caa",
   "_src_reader": "ff21cdd5"
+ },
+ "adjective-adverb-544": {
+  "translation_pl": "lata …-te, dziesięciolecie; (o wieku) po …-tce (in den 80ern — po osiemdziesiątce)",
+  "example_pl": "Ta muzyka brzmi jak z lat siedemdziesiątych.",
+  "additional_examples": [
+   {
+    "example_pl": "Mój dziadek jest już po osiemdziesiątce."
+   }
+  ],
+  "usage_note_pl": "Element słów z liczbą: 1950er / die 50er — lata pięćdziesiąte; die 1980er-Jahre, in den 1980ern — w latach 80. Te same formy także o wieku: in den 80ern sein — być po osiemdziesiątce; z formy nie da się odróżnić. Słowami: die Achtzigerjahre, achtziger Jahre.",
+  "_src": "05c11f93",
+  "_src_reader": "ac31947e"
  }
 }

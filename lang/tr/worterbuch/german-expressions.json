@@ -4661,10 +4661,31 @@
   "translation_tr": "(kaba) bırak yakamı!, defol git!",
   "example_tr": "Bırak yakamı, artık canım istemiyor!",
   "notes_tr": [
+   "Varyant: leck mich am Arsch! — aynı anlamda, o da kaba.",
    "Birden çok kişiye: leckt mich (doch)! Anlamca yakın: jemand kann mich mal (defolun!).",
    "Karıştırılmamalı: Unser Hund leckt mich jeden Morgen wach. — Köpeğimiz her sabah beni yalayarak uyandırıyor (leckt burada emir kipi değil, öznesi var)."
   ],
-  "_src": "651e5991",
+  "_src": "ad7fcd17",
   "_src_reader": "7d3d082d"
+ },
+ "expression-498": {
+  "translation_tr": "(konuş.) böbürlenmek, büyük konuşmak, yüksekten atmak",
+  "example_tr": "Maçtan önce antrenörümüz fazla büyük konuştu.",
+  "notes_tr": [
+   "Genellikle zu ile: Nimm den Mund nicht zu voll! — Böbürlenme / gereğinden fazla söz verme!",
+   "Karıştırılmamalı: Er nahm den Mund voll Wasser. — Ağzını suyla doldurdu (gerçek anlamıyla)."
+  ],
+  "_src": "9cd13704",
+  "_src_reader": "843fd09e"
+ },
+ "expression-499": {
+  "translation_tr": "hiçbir anlamı olmamak, önemi olmamak",
+  "example_tr": "Arabadaki küçük çiziğin hiçbir önemi yok.",
+  "notes_tr": [
+   "Genellikle: Das hat nichts auf sich. — Bunun bir önemi yok, önemsiz bir şey. sich burada Dativ hâlindedir.",
+   "Krş. was es mit etwas auf sich hat — işin aslı ne. Karıştırılmamalı: Er hat die Schuld auf sich genommen. — Suçu üstüne aldı."
+  ],
+  "_src": "dcf8b973",
+  "_src_reader": "a75ceef8"
  }
 }

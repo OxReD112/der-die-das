@@ -1570,11 +1570,21 @@
   "_src_reader": "c33aa4d7"
  },
  "verb-140": {
-  "translation_tr": "uçmak; uçakla gitmek",
+  "translation_tr": "uçmak; uçakla gitmek; (uçağı) kullanmak, uçurmak; uçakla taşımak (yük, insan)",
   "usage_note_tr": "fliegen doğrudan nesneyle kullanılırsa (ein Flugzeug fliegen — uçak kullanmak), Perfekt haben ile kurulur.",
   "example_tr": "Yazın uçakla İspanya'ya gidiyoruz.",
-  "_src": "f8bdd105",
-  "_src_reader": "68bcf4d5"
+  "complements": [
+   {
+    "meaning_tr": "(uçağı) kullanmak, uçurmak",
+    "note_tr": "bir şeyi: Sie hat die Maschine sicher nach Hamburg geflogen. — Uçağı Hamburg'a sağ salim götürdü."
+   },
+   {
+    "meaning_tr": "uçakla taşımak (yük, insan)",
+    "note_tr": "birini, bir şeyi: Die Firma hat die Ersatzteile über Nacht nach Lissabon geflogen. — Firma yedek parçaları bir gecede uçakla Lizbon'a ulaştırdı."
+   }
+  ],
+  "_src": "a3fd3f49",
+  "_src_reader": "c5680af5"
  },
  "verb-141": {
   "translation_tr": "kahvaltı etmek",
@@ -10798,11 +10808,22 @@
   "_src_reader": "81f14bfc"
  },
  "verb-954": {
-  "translation_tr": "yuvarlanmak",
+  "translation_tr": "yuvarlanmak; (bir şeyi) yuvarlamak",
   "usage_note_tr": "Bir şeyi yuvarlamak — Perfekt haben ile: Die Kinder haben eine riesige Schneekugel durch den Garten gerollt. die Augen / mit den Augen rollen — gözlerini devirmek.",
   "example_tr": "Top, park hâlindeki arabanın altına yuvarlandı.",
-  "_src": "abfb783e",
-  "_src_reader": "3eb667bf"
+  "sense_marks": [
+   {
+    "meaning_tr": "(bir şeyi) yuvarlamak"
+   }
+  ],
+  "complements": [
+   {
+    "meaning_tr": "(bir şeyi) yuvarlamak",
+    "note_tr": "bir şeyi: Er hat den Ball ins Tor gerollt. — Topu kaleye yuvarladı."
+   }
+  ],
+  "_src": "57206677",
+  "_src_reader": "b68d5848"
  },
  "verb-955": {
   "translation_tr": "kürek çekmek (kayıkta)",
