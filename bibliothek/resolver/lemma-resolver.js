@@ -429,10 +429,12 @@
     /^\S+\s*·\s*Subjekt\s*·\s*\*\*Verb\*\*/u.test(entry?.word_order_pattern || "") ? "coordinating" : null;
   // The question and relative words that open a part of their own (closed classes of the grammar; the subordinators come from the
   // conjunction cards: subordinatorOpensAt).
-  const QUESTION_WORDS = new Set(["wie","wo","wohin","woher","warum","weshalb","weswegen","wieso","wann","was","wer","wen","wem","wessen"]);
+  const QUESTION_WORDS = new Set(["wie","wo","wohin","woher","warum","weshalb","weswegen","wieso","inwiefern","wann","was","wer","wen","wem","wessen"]);
   // Is the word a question word, a wo(r)- pronominal adverb too (woran, worüber, womit)?
   const isQuestionWord = w => QUESTION_WORDS.has(w) || /^wor?(?:an|auf|aus|bei|durch|für|gegen|in|mit|nach|über|um|unter|von|vor|zu)$/u.test(w);
   // Is the word a wo-word — wo, wohin, woher, a wo(r)- pronominal adverb (womit, woran)? (the place clause after da, — scanSeparableCandidates)
+  // A question word or welch- (welcher, welche …) — the openers of a question clause (questionWordOpensAt, damitOpensPart).
+  const isQuestionOrWelchWord = w => isQuestionWord(w) || /^welche[rsnm]?$/u.test(w);
   const isWoWord = w => /^wo/u.test(w) && isQuestionWord(w);
   const RELATIVE_WORDS = new Set(["der","die","das","dem","den","deren","dessen","denen","welcher","welche","welches","welchem","welchen"]);
   // denn inside the part — no punctuation mark before it — is the particle, as doch (Was hat er denn gesagt?, Seid Ihr denn nicht
@@ -7671,8 +7673,10 @@ function apostropheText(text) {
     // (a word set read through subordinatorKind: has(w) — the coordinators, doch, als and the pure subordinators; with the place of the
     // word, has(w, sentence, tokens, j), a subordinator of another reading too when its verb-final sign holds — seitdem, soviel, bevor, ob)
     const PART_BOUNDARY_FIXED = new Set([...CLAUSE_COORDINATORS, "doch", "als"]);
+    // (a question word or welch- by its sign too — questionWordOpensAt, advisor 7.12: Er hat gefragt wie es ihr geht)
     const partBoundaryWord = (w, sentence, tokens, j) => PART_BOUNDARY_FIXED.has(w) || isPureSubordinator(w) ||
-      typeof sentence === "string" && tokens?.[j] && subordinatorKind(w) === "sign" && subordinatorOtherReadings.has(w) && subordinatorOpensAt(sentence,tokens,j);
+      typeof sentence === "string" && !!tokens?.[j] && (subordinatorKind(w) === "sign" && subordinatorOtherReadings.has(w) && subordinatorOpensAt(sentence,tokens,j) ||
+        questionWordOpensAt(sentence,tokens,j));
     const PART_BOUNDARY_WORDS = Object.freeze({has: partBoundaryWord});
     // (während and damit end a werden / zu / Futur II group by themselves too; um / ohne / statt / anstatt … zu a zu group)
     const WERDEN_BOUNDARIES = Object.freeze({has: (w, ...at) => PART_BOUNDARY_WORDS.has(w, ...at) || w === "während" || w === "damit"});
@@ -7923,7 +7927,12 @@ function apostropheText(text) {
         // Is token i a lower-case participle or infinitive?
         const chainVerb = i => /^\p{Ll}/u.test(tokens[i][0]) && rowsOf(i).some(r => ["participle","infinitive"].includes(r.kind));
         // Is token i an auxiliary (haben / sein / werden, worden, geworden, gewesen, gehabt)?
-        const auxWord = i => rowsOf(i).some(r => AUXILIARY.has(norm(r.base || "")) ) || AUXILIARY.has(norm(tokens[i][0])) || /^(?:worden|geworden|gewesen|gehabt)$/u.test(norm(tokens[i][0]));
+        // (the participles of haben / sein / werden — full verbs too; worden is the passive auxiliary only)
+        const AUXILIARY_PARTICIPLE = /^(?:geworden|gewesen|gehabt)$/u;
+        const auxWord = i => rowsOf(i).some(r => AUXILIARY.has(norm(r.base || "")) ) || AUXILIARY.has(norm(tokens[i][0])) || norm(tokens[i][0]) === "worden" || AUXILIARY_PARTICIPLE.test(norm(tokens[i][0]));
+        // Is token i the verb of a frame — a participle / infinitive, not an auxiliary; the participle of haben / sein / werden as a full verb
+        // too (Er hat Angst, große Angst, gehabt; advisor 8.12)?
+        const frameVerb = i => chainVerb(i) && (!auxWord(i) || AUXILIARY_PARTICIPLE.test(norm(tokens[i][0])));
         // (3) of a chain: after the second comma behind token b the part closes in a participle / infinitive. Not when that part is a
         // clause of its own — it opens with a relative / conjunction (…, die ich je gesehen habe), a finite form stands before the verb (…,
         // dann wollen wir den Weg schon finden) or follows it (…, von welchen sie essen sollten); not a zu-infinitive, also the joined one
@@ -7939,7 +7948,7 @@ function apostropheText(text) {
           const e = partEndAfter(b);
           if (insertedClauseOpenerAt(sentence,tokens,b+1) && (opener === "any" || tokens.slice(b+2,e+1).some((t,n) => lowFinite(b+2+n) && !chainVerb(b+2+n)))) return false;
           let v = -1;
-          for (let i = b+1; i <= e; i++) { if (chainVerb(i) && !auxWord(i)) { v = i; break; } if (lowFinite(i)) return false; }
+          for (let i = b+1; i <= e; i++) { if (frameVerb(i)) { v = i; break; } if (lowFinite(i)) return false; }
           if (v < 0 || zuInfinitiveAt(v,b)) return false;
           return !tokens.slice(v+1,e+1).some(t => !/^(?:werden|sein|haben|worden|gewesen|geworden|gehabt|können|müssen|dürfen|sollen|wollen|mögen|lassen)$/u.test(norm(t[0])));
         };
@@ -7973,22 +7982,53 @@ function apostropheText(text) {
         // Paul; Bücher, Hefte, Stifte: no determiner), not a group with a case of its own (das Haus, des Vaters Stolz,)
         // (an apposition has at most APPOSITION_WORDS words; the group before it starts at most GROUP_BEFORE_WORDS words before the comma)
         const APPOSITION_WORDS = 8, GROUP_BEFORE_WORDS = 6;
+        // (advisor 7.12, long frame) also: (а) an apposition with no determiner (Herrn Müller, Direktor der Schule,; einen Hund, Pudel,), a
+        // determiner group with a name / number / Roman numeral after it (den Arzt Peter,), a number or Roman numeral at its end (Seite 12,;
+        // Teil II,) or before it (die Charta II, ein Manifest,); (б) a dash pair inside it (den Arzt – einen klugen Mann –,). These are
+        // "strict": the verb of the frame right after the last comma (the caller). {b — the second comma's token, strict} or null.
+        // (a number is no token — tokens are letters: it stands in the gap before a comma, Seite 12, / Teil 2, — a comma with a number before
+        // it; a Roman numeral is a capital token, nounEnd)
+        const ROMAN_NUMERAL = /^[IVXLC]+$/u, DASH_GAP = /^\s*[–—]\s*$/u, DASH_COMMA_GAP = /^\s*[–—]\s*,\s*$/u, NUMBER_COMMA_GAP = /^\s+\d+\s*,\s*$/u;
+        const numberComma = i => i+1 < tokens.length && NUMBER_COMMA_GAP.test(clauseGapAfter(sentence,tokens,i));
+        const closingComma = b => commaOnlyAfter(sentence,tokens,b) || numberComma(b);
+        const nounEnd = i => /^\p{Lu}/u.test(tokens[i][0]);
         const appositionAfter = a => {
-          if (!commaOnlyAfter(sentence,tokens,a) || !DETERMINER_WORD.test(norm(tokens[a+1][0]))) return -1;
-          const group = nominativeAccusativeGroupAt(tokens, a+1, Math.min(tokens.length-1, a+APPOSITION_WORDS));
-          if (!group?.cases.size) return -1;
-          let b = group.last; while (b+1 < tokens.length && b-a <= APPOSITION_WORDS && !commaOnlyAfter(sentence,tokens,b) && !partStopsAfter(sentence,tokens,b)) b++;
-          if (!commaOnlyAfter(sentence,tokens,b) || b+1 >= tokens.length || indexRange(a+1, b).some(i => lowFinite(i) || chainVerb(i))) return -1;
-          if (b > group.last && !prepositions.has(norm(tokens[group.last+1][0]))) return -1;
+          if (!closingComma(a)) return null;
+          // (the second comma; a dash pair inside — the closing dash right before the comma: «– einen klugen Mann –,»)
+          let b = a+1, dashAt = -1;
+          for (; b+1 < tokens.length && b-a <= APPOSITION_WORDS; b++) {
+            const gap = clauseGapAfter(sentence,tokens,b);
+            if (dashAt < 0 && closingComma(b)) break;
+            if (dashAt >= 0 && DASH_COMMA_GAP.test(gap)) break;
+            if (dashAt < 0 && DASH_GAP.test(gap) && b > a+1) { dashAt = b; continue; }
+            if (partStopsAfter(sentence,tokens,b) || commaOnlyAfter(sentence,tokens,b)) return null;
+          }
+          if (b+1 >= tokens.length || !(dashAt < 0 ? closingComma(b) : DASH_COMMA_GAP.test(clauseGapAfter(sentence,tokens,b)))) return null;
+          if (indexRange(a+1, b).some(i => lowFinite(i) || chainVerb(i))) return null;
           // (one noun group: it ends in a noun right before the second comma — not the start of a relative clause, eine Fläche, die Menschen mit
-          // einer …, locker aufgeschichteten Steinmauer umgeben haben; advisor 2.12)
-          if (!/^\p{Lu}/u.test(tokens[b][0])) return -1;
+          // einer …, locker aufgeschichteten Steinmauer umgeben haben; advisor 2.12; a Roman numeral or a number in the gap too)
+          if (!nounEnd(b) || !nounEnd(a)) return null;
+          // (the part before the dash decides the group — den Arzt – einen klugen Mann –)
+          const e = dashAt >= 0 ? dashAt : b;
+          let strict = dashAt >= 0 || numberComma(a) || numberComma(b);
+          // (no determiner: any word opens it — Direktor der Schule, Pudel, Anna, Seite 12, sogenannte Aufnahmen, gestern Abend; strict. Its
+          // case is not seen, so no case check with the group before it: the verb of the frame right after the comma is the sign; advisor 8.12)
+          if (!DETERMINER_WORD.test(norm(tokens[a+1][0]))) return {b, strict:true};
+          const group = nominativeAccusativeGroupAt(tokens, a+1, Math.min(tokens.length-1, e));
+          if (!group?.cases.size || group.last > e) return null;
+          if (e > group.last) {
+            // (a prepositional group after it, as before, or names / numbers after the noun — den Arzt Peter: strict)
+            if (indexRange(group.last+1, e).every(nounEnd)) strict = true;
+            else if (!prepositions.has(norm(tokens[group.last+1][0]))) return null;
+          }
           const before = indexRange(Math.max(0, a-GROUP_BEFORE_WORDS), a).map(j => DETERMINER_WORD.test(norm(tokens[j][0])) ? nominativeAccusativeGroupAt(tokens, j, a) : null).find(g => g?.last === a);
-          if (before) return [...group.cases].some(c => before.cases.has(c)) ? b : -1;
+          if (before) return [...group.cases].some(c => before.cases.has(c)) ? {b, strict} : null;
           // (a name: capital words without a determiner right before the comma, not after a preposition — in Russland, die Weißgardisten: in
           // takes Dativ and Akkusativ, the apposition's case decides nothing; advisor 2.12)
           let n = a; while (n > 0 && /^\p{Lu}/u.test(tokens[n-1][0]) && !commaOnlyAfter(sentence,tokens,n-1)) n--;
-          return /^\p{Lu}/u.test(tokens[a][0]) && !(n > 0 && (DETERMINER_WORD.test(norm(tokens[n-1][0])) || prepositions.has(norm(tokens[n-1][0])))) ? b : -1;
+          if (!(n > 0 && (DETERMINER_WORD.test(norm(tokens[n-1][0])) || prepositions.has(norm(tokens[n-1][0]))))) return {b, strict};
+          // (a number / Roman numeral before the comma — die Charta II, ein Manifest; Teil 2, ein langes Kapitel: strict)
+          return ROMAN_NUMERAL.test(tokens[a][0]) || numberComma(a) ? {b, strict:true} : null;
         };
         // «, wie (bereits …) participle,» inside a part: an insertion for the chains and the reflexive search alike — not after so / ebenso /
         // genauso of the same part (the comparison so … wie)
@@ -8001,17 +8041,27 @@ function apostropheText(text) {
           if (tokens.slice(h,a+1).some(t => /^(?:so|ebenso|genauso|gleich|doppelt)$/u.test(norm(t[0])))) continue;
           out.push([a,b]);
         }
-        for (let a = 0; a+3 < tokens.length; a++) {
+        for (let a = 0; a+2 < tokens.length; a++) {
+          // (a+2: a one-word apposition too — einen Hund, Pudel, gekauft)
           // (also auch / selbst / gerade before the conjunction: auch wenn, selbst als)
           const opener = insertedClauseOpenerAt(sentence,tokens,a+1) || /^(?:auch|selbst|gerade|sogar|noch)$/u.test(norm(tokens[a+1][0])) &&
             a+2 < tokens.length && subordinatorKind(norm(tokens[a+2][0])) !== null;
           // (a d- / welch- word before a capital noun is an article — ihre Aufgabe, die Zerstörung … zu überwachen, abgeschlossen)
           const article = /^(?:der|die|das|dem|den|welcher|welche|welches|welchem|welchen)$/u.test(norm(tokens[a+1][0])) && /^\s+$/u.test(clauseGapAfter(sentence,tokens,a+1)) && /^\p{Lu}/u.test(tokens[a+2]?.[0] ?? "");
-          if (!commaOnlyAfter(sentence,tokens,a)) continue;
+          // (a number before the comma opens an apposition only — Teil 2, ein langes Kapitel,)
+          const comma = commaOnlyAfter(sentence,tokens,a);
+          if (!comma && !numberComma(a)) continue;
           // (a d-word opens a relative clause or an apposition: dem netten Mann — the apposition when no clause is finished there)
-          let b = opener && !article ? finishedClauseAfter(sentence,tokens,a,rowsOf) : -1;
-          if (b < 0) b = appositionAfter(a);
-          if (b < 0) continue;
+          let b = comma && opener && !article ? finishedClauseAfter(sentence,tokens,a,rowsOf) : -1, strict = false;
+          if (b < 0) {
+            const apposition = appositionAfter(a);
+            if (!apposition) continue;
+            ({b, strict} = apposition);
+            // (advisor 7.12) relative clauses after the apposition — ein langes Schreiben, das ihm sein Vater geschickt hatte,: strict
+            for (let c; RELATIVE_WORDS.has(norm(tokens[b+1][0])) && /^\p{Ll}/u.test(tokens[b+1][0]) && (c = finishedClauseAfter(sentence,tokens,b,rowsOf)) >= 0; ) { b = c; strict = true; }
+            // (strict: the verb of the frame right after the last comma — not Er hat Herrn Müller, Direktor der Schule, gestern besucht)
+            if (strict && !frameVerb(b+1)) continue;
+          }
           // (2) a finite auxiliary / modal before the first comma in the same part, with no participle / infinitive after it yet
           let h = a; while (h > 0 && !partStopsAfter(sentence,tokens,h-1)) h--;
           let aux = -1;
@@ -15738,7 +15788,41 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // ich, Er war da, Damit hatte er nicht gerechnet stay one part.
     // (a subordinator of a merged card only — wie — opens a part only at the start of the sentence or right after a mark)
     const mergedSubordinatorOnly = w => { const cards = forms.get(w) || []; return cards.some(subordinatingCard) && !cards.some(e => e.type === "Konjunktion"); };
+    function questionWordOpensAt(sentence, tokens, i) {
+      const word = norm(tokens[i][0]);
+      if (!isQuestionOrWelchWord(word) || i === 0 || i+1 >= tokens.length) return false;
+      // (a form right after it that can be finite only — Er fragte wie geht es; a participle or an infinitive reading keeps it: was passiert
+      // ist, wer angerufen hat; advisor 8.12)
+      if (finiteVerbToken(tokens[i+1]) && !verbRowsAt(tokens,i+1).some(r => r.kind === 'participle' || r.kind === 'infinitive')) return false;
+      // (no comma or other mark before it — after a comma the comma opens the part: erzählte, was er gehört hatte)
+      if (!/^\s+$/u.test(tokenGap(sentence,tokens,i-1,i))) return false;
+      // (its own subject before the finite verb at the end — was / wer may be the subject themselves unless the end is also an infinitive:
+      // wie es ihr geht, warum er ging, was passiert ist; not a comparison, blieb wie angewurzelt stehen; not Wir gehen was trinken,
+      // Er geht welche kaufen)
+      const end = partEnd(sentence,tokens,i);
+      // (before an infinitive at the end a capital word alone is no subject — Wir gehen was Schönes kaufen; reviewer 8.12)
+      const infinitiveEnd = verbRowsAt(tokens,end).some(r => r.kind === 'infinitive');
+      const subject = k => SUBJECT_PRONOUN_WORD.test(norm(tokens[k][0])) || DETERMINER_WORD.test(norm(tokens[k][0])) || !infinitiveEnd && /^\p{Lu}/u.test(tokens[k][0]);
+      const ownSubject = /^(?:was|wer)$/u.test(word) && !infinitiveEnd;
+      if (!ownSubject && !indexRange(i+1, end).some(subject)) return false;
+      // (und / oder … after the finite verb before the word with no verb form between them opens a clause of its own — wo der Rauch sich
+      // zusammenzog und sie sich so nah wie möglich an den Ofen setzten; not Er hat Peter und Anna gefragt wie es geht)
+      const start = partStartAt(sentence,tokens,i,byMarks(GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS));
+      const lastFinite = indexRange(start, i-1).filter(k => finiteVerbToken(tokens[k]) || joinedFiniteToken(tokens[k])).pop();
+      if (lastFinite !== undefined && indexRange(lastFinite+1, i-1).some(k => CLAUSE_COORDINATOR_WORD.test(norm(tokens[k][0])) &&
+        !indexRange(k+1, i-1).some(m => verbRowsAt(tokens,m).length))) return false;
+      // (the second finite verb: a finite verb of the part before the word, no open auxiliary / modal chain the end closes, no relative
+      // word after it — Um wen es sich handelt; Leute, mit denen er was gemacht hat; wird ihn ein Mann wie du nicht aufhalten können;
+      // eine Dame die sich wie eine Königin aufführt). A participle at the end opens it when it closes no chain — Er hat gefragt was passiert;
+      // not Er hat was verkauft, Er hat das Haus wie ein Profi gestrichen (the chain of hat is open: damitOpensPart)
+      return damitOpensPart(sentence,tokens,i,{finiteBefore:true});
+    }
     function subordinatorOpensAt(sentence, tokens, i) {
+      // (advisor 7.12) a question word or welch- without a comma opens a subordinate clause in the same check: not the first word of the
+      // sentence, no finite form right after it, a finite verb at the end of its part — Er hat gefragt wie es ihr geht, Sie hat erzählt
+      // womit er das gemacht hat, Er hat gefragt welche Farbe sie mag; not Er hat was gegessen, Er hat das Haus wie ein Profi gestrichen
+      // (no finite verb at the end), Wie hat er das gemacht? (first). After a comma the comma cuts as before.
+      if (questionWordOpensAt(sentence,tokens,i)) return true;
       const kind = subordinatorKind(norm(tokens[i][0]));
       if (kind && i > 0 && mergedSubordinatorOnly(norm(tokens[i][0])) && !/[,;:()«»„“"‚‘–—]/u.test(tokenGap(sentence,tokens,i-1,i))) return false;
       // (the sign of a word with another reading is a finite verb only — seitdem, soviel, bevor, ob, seit, bis …; als, the word of a
@@ -16173,7 +16257,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // chain is closed by an infinitive / participle / particle before damit (Er ließ sie warten damit sie nervös werden — conjunction).
     // A joined separable form without its own row counts as the finite verb (particle + own finite form: … damit die Luft hereinkommt).
     // A part before it with neither its own finite verb nor a subordinator (– nur damit du … schreibst) — damit opens the part.
-    const DAMIT_CHAIN_FINITE = /^(?:wird|wirst|werden|werdet|wurde|wurden|wurdest|ward|würde|würden|würdest|ist|bist|sind|seid|war|waren|warst|wäre|wären|hat|hast|haben|habt|hatte|hatten|hattest|hätte|hätten|kann|kannst|können|könnt|konnte|konnten|könnte|könnten|muss|muß|musst|mußt|müssen|müsst|musste|mußte|mussten|mußten|müsste|müßte|müssten|müßten|soll|sollst|sollen|sollt|sollte|sollten|will|willst|wollen|wollt|wollte|wollten|darf|darfst|dürfen|durfte|durften|dürfte|dürften|mag|magst|mögen|mochte|mochten|möchte|möchten|lässt|läßt|lasst|laßt|lassen|ließ|ließen|ließe|liess|liessen)$/u;
+    // A finite form of an auxiliary, a modal or lassen — by the verb rows, every person and mood (bin, sei, werde, hättest, hab …): it opens
+    // the chain an infinitive / participle / particle closes (reviewer 8.12 — the hand-written list missed habe, bin, sei …).
+    const CHAIN_LEMMAS = new Set([...AUXILIARY_AND_MODAL_VERBS, "lassen"]);
+    const chainFiniteAt = (tokens, i) => verbRowsAt(tokens,i).some(r => r.kind === 'finite' && CHAIN_LEMMAS.has(r.base));
     // während inside the part is the preposition + genitive only before a genitive word (des, der,
     // eines, dieses …, a noun) and with the closing verb of the part after its phrase — the part ends with an infinitive, a
     // participle or a separable particle (wurde während der Gegenreformation ersetzt). Otherwise it is a boundary as in main: the
@@ -16210,7 +16297,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a subordinator, a question word or welche- of its own part)
       // (any subordinator of the cards ends the part of the word — as main since package 1: a stop is the safe side here, the word only
       // shortens the part whose end is the sign; … nur insofern etwas geändert hat, als …)
-      const stopAt = i => isSubordinator(norm(tokens[i][0])) || isQuestionWord(norm(tokens[i][0])) || /^welche[rsnm]?$/u.test(norm(tokens[i][0]));
+      const stopAt = i => isSubordinator(norm(tokens[i][0])) || isQuestionOrWelchWord(norm(tokens[i][0]));
       for (let i = k+1; i <= end; i++) if (stopAt(i)) { end = i-1; break; }
       if (!(end > k && (finiteVerbToken(tokens[end]) || joinedFiniteToken(tokens[end])))) return false;
       if (finiteOnly && verbRowsAt(tokens,end).some(r => r.kind === 'participle')) return false;
@@ -16230,7 +16317,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         !/^\s+\p{Lu}/u.test(tokenGap(sentence,tokens,i,i+1) + tokens[i+1][0]))) return false;
       // (an auxiliary / modal / lassen chain is still open before damit — no infinitive, participle or detached particle closes it
       // between them: konnte damit … erreicht werden; not ließ sie warten damit …, hat gespart damit …, ließ das Licht an damit …)
-      const chain = finites.filter(i => DAMIT_CHAIN_FINITE.test(norm(tokens[i][0]))).pop();
+      const chain = finites.filter(i => chainFiniteAt(tokens,i)).pop();
       const particles = new Set(SEPARABLE_PARTICIPLE_PARTICLES.split('|'));
       // (finiteBefore: a particle closes the chain only right before the word — wurde nach dem Krieg bis … verlängert: nach is the preposition)
       const closes = i => /^\p{Ll}/u.test(tokens[i][0]) && (particles.has(norm(tokens[i][0])) && (!finiteBefore || i === k-1) ||
