@@ -72710,7 +72710,20 @@
           },
           {
             "form": "mich",
-            "right_after_previous": true
+            "right_after_previous": true,
+            "not_clause_has": [
+              "nicht",
+              "kein",
+              "keine",
+              "keinen",
+              "keinem",
+              "keiner",
+              "nie",
+              "niemals",
+              "niemand",
+              "niemanden",
+              "niemandem"
+            ]
           },
           {
             "form": "am Arsch"
@@ -72725,6 +72738,91 @@
           "bloß",
           "ja"
         ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "kann",
+              "kannst",
+              "können",
+              "könnt"
+            ]
+          },
+          {
+            "form": "mich",
+            "not_clause_has": [
+              "nicht",
+              "kein",
+              "keine",
+              "keinen",
+              "keinem",
+              "keiner",
+              "nie",
+              "niemals",
+              "niemand",
+              "niemanden",
+              "niemandem"
+            ]
+          },
+          {
+            "form": "mal"
+          },
+          {
+            "form": "am Arsch"
+          },
+          {
+            "form": "lecken",
+            "right_after_previous": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "clause_rest": [],
+        "not_question": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "kann",
+              "kannst",
+              "können",
+              "könnt"
+            ]
+          },
+          {
+            "form": "mich",
+            "not_clause_has": [
+              "nicht",
+              "kein",
+              "keine",
+              "keinen",
+              "keinem",
+              "keiner",
+              "nie",
+              "niemals",
+              "niemand",
+              "niemanden",
+              "niemandem",
+              "mal"
+            ]
+          },
+          {
+            "form": "am Arsch"
+          },
+          {
+            "form": "lecken",
+            "right_after_previous": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "clause_rest": [],
+        "not_question": true,
+        "literal_window": true
       }
     ],
     "tests": {
@@ -72732,12 +72830,19 @@
         "Leck mich doch!",
         "Leckt mich!",
         "Leck mich am Arsch!",
-        "Leckt mich doch am Arsch!"
+        "Leckt mich doch am Arsch!",
+        "Er kann mich mal am Arsch lecken."
       ],
       "negative": [
         "Der Hund leckt mich.",
         "Leck mich nicht!",
-        "Der Hund leckt mich am Arsch."
+        "Der Hund leckt mich am Arsch.",
+        "Der Hund kann mir die Hand lecken.",
+        "Kannst du mich mal am Arsch lecken?",
+        "Er konnte mich am Arsch lecken.",
+        "Er kann mich nicht am Arsch lecken.",
+        "Leck mich nicht am Arsch!",
+        "Niemand kann mich mal am Arsch lecken."
       ]
     }
   },

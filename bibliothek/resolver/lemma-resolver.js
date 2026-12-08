@@ -26294,7 +26294,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           for (let k = det; k < start; k++) if (!shown.includes(k)) shown.push(k);
         }
         // (best.choice — the expression or the separable verb of the same words; «preposition-first»)
-        return {entry:best.entry, id:"recorded-construction", spans:shown.sort((a,b) => a-b).map(span), ...(choice ? {choice} : best.choice === true ? {choice:true} : best.choice ? {choice:best.choice} : {})};
+        return {entry:best.entry, id:"recorded-construction", spans:shown.sort((a,b) => a-b).map(span), literalWindow:!!best.m.literal_window, ...(choice ? {choice} : best.choice === true ? {choice:true} : best.choice ? {choice:best.choice} : {})};
       }
       // Komparativ + als in one part of the sentence (kleiner als, einen Kopf kleiner als, mehr Zeit als).
       // denn after a Komparativ the same way (härter denn je, aktueller denn je) — «здесь: чем».
@@ -27036,10 +27036,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         delete candidate.expressionExtraSpans;
       }
       const rest = (resolution.candidates || []).filter(c => c.dictionaryId !== found.entry.id);
-      // `literal_window` of the expression's match (advisor 2.12, 283): the literal twin has the same form and only the sense tells them
+      // `literal_window` of the matched pattern (advisor 2.12, 283): the literal twin has the same form and only the sense tells them
       // apart (Er ließ uns im Regen stehen / Er ließ das Fahrrad im Regen stehen) — every occurrence is the window of the word's own
       // reading and the expression
-      if (found.entry.type === "Ausdruck" && rest.length && [].concat(found.entry.match || []).some(v => v?.literal_window))
+      // (the matched pattern's key: 497 without mal is the window, with mal the expression — reviewer 8.12; another way to the
+      // expression reads the record's patterns)
+      if (found.entry.type === "Ausdruck" && rest.length && (found.literalWindow ?? [].concat(found.entry.match || []).some(v => v?.literal_window)))
         return {...resolution, preferred:rest[0], selected:null, status:"ambiguous", evidence:"expression-or-literal", candidates:[rest[0], candidate]};
       // an expression whose preposition a verb of the part claims as its pair — Er freut sich auf Englisch —: the window
       // of the word's own reading and the expression, the word's reading first (as split_choice); Er schreibt auf Englisch — no such pair,
