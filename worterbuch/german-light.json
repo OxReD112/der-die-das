@@ -7435,8 +7435,8 @@
  {
   "word": "freistehen",
   "pos": "verb",
-  "translation_ru": "(кому-либо) быть вправе, предоставляться на усмотрение (кого-либо); пустовать, быть незанятым (о помещении); стоять отдельно, без опоры",
-  "translation_en": "to be up to (someone), to be free (to do something); to stand empty, to be vacant; to stand free, to be freestanding",
+  "translation_ru": "(кому-либо) быть вправе, предоставляться на усмотрение (кого-либо); стоять отдельно, без опоры; пустовать, быть незанятым (о помещении)",
+  "translation_en": "to be up to (someone), to be free (to do something); to stand free, to be freestanding; to stand empty, to be vacant",
   "auxiliary": [
    "haben",
    "sein"

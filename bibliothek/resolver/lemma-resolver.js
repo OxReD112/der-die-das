@@ -7699,10 +7699,16 @@ function apostropheText(text) {
     // (a word set read through subordinatorKind: has(w) — the coordinators, doch, als and the pure subordinators; with the place of the
     // word, has(w, sentence, tokens, j), a subordinator of another reading too when its verb-final sign holds — seitdem, soviel, bevor, ob)
     const PART_BOUNDARY_FIXED = new Set([...CLAUSE_COORDINATORS, "doch", "als"]);
-    // (a question word or welch- by its sign too — questionWordOpensAt, advisor 7.12: Er hat gefragt wie es ihr geht)
+    // (a question word or welch- by questionWordOpensAt alone — advisor 7.12: Er hat gefragt wie es ihr geht; a subordinator of a pure
+    // conjunction card with another reading — seitdem, bevor, ob — by its sign as before; another sign subordinator by its sign with its
+    // own subject before the end and a finite verb of its part before it, no relative word after that verb (finiteBefore, as a question
+    // word) — Er hatte gewartet bis es dunkel war; not Er bleibt da stehen, Er bleibt bis morgen liegen, Er geht seit Jahren schwimmen,
+    // Situationen mit denen sie während ihrer Reisen konfrontiert werden; reviewer 8.12)
     const partBoundaryWord = (w, sentence, tokens, j) => PART_BOUNDARY_FIXED.has(w) || isPureSubordinator(w) ||
-      typeof sentence === "string" && !!tokens?.[j] && (subordinatorKind(w) === "sign" && subordinatorOtherReadings.has(w) && subordinatorOpensAt(sentence,tokens,j) ||
-        questionWordOpensAt(sentence,tokens,j));
+      typeof sentence === "string" && !!tokens?.[j] && (isQuestionOrWelchWord(w) ? questionWordOpensAt(sentence,tokens,j) :
+        subordinatorKind(w) === "sign" && subordinatorOpensAt(sentence,tokens,j) &&
+        (subordinatorOtherReadings.has(w) || ownSubjectBeforeEnd(sentence,tokens,j) &&
+          damitOpensPart(sentence,tokens,j,{finiteBefore:true,finiteOnly:true})));
     const PART_BOUNDARY_WORDS = Object.freeze({has: partBoundaryWord});
     // (während and damit end a werden / zu / Futur II group by themselves too; um / ohne / statt / anstatt … zu a zu group)
     const WERDEN_BOUNDARIES = Object.freeze({has: (w, ...at) => PART_BOUNDARY_WORDS.has(w, ...at) || w === "während" || w === "damit"});
@@ -9360,6 +9366,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return -1;
     }
     // See above: the participle / infinitive before a Nachfeld, or -1.
+    // The last token of a perfect frame opened by the auxiliary at head and ending at end (externalPerfectGroup): the word before a
+    // comparison tail (so gemacht wie er sagte), before end when the auxiliary is the end itself, or the participle before a prepositional
+    // phrase or a zu-infinitive after it, as in verbGroup — ist losgesaust in den dritten Stock, war angefüllt mit Menschen; advisor 8.12.
+    // matches(i): the verb entries of token i (a participle of a word of its own is no participle of the frame). Returns {tail, cmp}:
+    // cmp — the comparison tail (comparisonTail), -1 without one.
+    function perfectFrameTail(tokens, head, end, matches) {
+      const cmp = head < end ? comparisonTail(tokens, head, end) : -1;
+      const tail = cmp > 0 ? cmp : head === end ? end-1 : end;
+      if (cmp >= 0 || head >= tail) return {tail, cmp};
+      const k = nachfeldTail(tokens, head, tail, i => /^\p{Ll}/u.test(tokens[i][0]) && !matches(i).length && participleLikeWord(tokens[i][0]));
+      return {tail: k > 0 ? k : tail, cmp};
+    }
     function nachfeldTail(tokens, low, tail, verbal, anyZu = false) {
       if (verbal(tail)) return -1;
       for (let k = tail-1; k > low; k--) {
@@ -9390,12 +9408,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (als too — werden … milder geahndet als Unsittlichkeit von Frauen; the same function)
         if ((first === "wie" || first === "als") && !zuEnd) return comparisonWithoutVerb(tokens, from, tail);
         if (!body.every(plainWord)) return false;
-        if (["um","ohne","statt","anstatt"].includes(first)) return zuEnd;
+        // (um / ohne / statt … zu; without zu ohne / um are prepositions of a phrase — weggeputzt ohne dich; advisor 8.12)
+        if (["um","ohne","statt","anstatt"].includes(first) && zuEnd) return true;
         // (a bare zu-infinitive only for a verb whose card takes zu + Infinitiv — hatte geplant … zu werden; not haben + zu after a participle
         // used as an adverb: hat verdammt viel zu tun, hat zugegeben wenig mit … zu tun; with werden any — wurde gebeten Platz zu nehmen)
         if (zuEnd) return anyZu || (verbAnalyses.get(norm(tokens[k][0])) || []).some(a => a.kind === "participle" && a.entry &&
           (a.entry.complements || []).some(c => ZU_INFINITIVE_COMPLEMENT.test(String(c.pattern || ""))));
-        return prepositions.has(first) && rest.some(t => /^\p{Lu}/u.test(t[0]) || DETERMINER_WORD.test(norm(t[0])));
+        // (a prepositional phrase by its preposition at the start; its end may be a personal pronoun — gewartet auf ihn, angerufen bei ihm,
+        // weggeputzt ohne dich; advisor 8.12)
+        return prepositions.has(first) && rest.some(t => /^\p{Lu}/u.test(t[0]) || DETERMINER_WORD.test(norm(t[0])) || PERSONAL_PRONOUN_WORD.test(norm(t[0])));
       }
     }
     // The werden group of the tapped word: the plain part first, then with dashes / ellipses as boundaries, then without als (a passive
@@ -13222,7 +13243,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const heads = indices.flatMap(i => matches(i).filter(e => PERFECT_AUXILIARIES.includes(e.word) && (presentOrPastIn(clause,e,i).length || pastConditional(e,i) || konj1(e,i))).map(e => ({i,e})));
       const groups = [];
       for (const head of heads) {
-        const cmp = head.i < end ? comparisonTail(tokens, head.i, end) : -1, tail = cmp > 0 ? cmp : head.i === end ? end-1 : end;
+        const {tail, cmp} = perfectFrameTail(tokens, head.i, end, matches);
         // (the participle may open its part after und / oder — studiert und promoviert hatte — as in verbGroup)
         const afterAnd = head.i === end && tail === start && start >= 2 && ["und","oder"].includes(norm(tokens[start-1][0]));
         if (tail < start || tail === start && !afterAnd || tail === head.i || ![head.i,tail].includes(selected)) continue;
@@ -13643,7 +13664,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
       }
       for (const head of heads) {
-        const cmp = head.i < end ? comparisonTail(tokens, head.i, end) : -1, tail = cmp > 0 ? cmp : head.i === end ? end-1 : end;
+        const {tail, cmp} = perfectFrameTail(tokens, head.i, end, matches);
         // (the participle may open its part after und / oder — studiert und promoviert hatte — as in verbGroup)
         const afterAnd = head.i === end && tail === start && start >= 2 && ["und","oder"].includes(norm(tokens[start-1][0]));
         if (tail < start || tail === start && !afterAnd || tail === head.i || ![head.i,tail].includes(selected)) continue;
@@ -15827,6 +15848,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // ich, Er war da, Damit hatte er nicht gerechnet stay one part.
     // (a subordinator of a merged card only — wie — opens a part only at the start of the sentence or right after a mark)
     const mergedSubordinatorOnly = w => { const cards = forms.get(w) || []; return cards.some(subordinatingCard) && !cards.some(e => e.type === "Konjunktion"); };
+    // Does the subordinate part opened by the word at token i have its own subject before the verb at its end? A subject pronoun, a
+    // determiner or a capital word; before an infinitive at the end a capital word alone is no subject (Wir gehen was Schönes kaufen,
+    // Er geht seit Jahren schwimmen; reviewer 8.12). selfSubject: the word may be the subject itself unless the end is an infinitive
+    // (was passiert ist, wer angerufen hat).
+    function ownSubjectBeforeEnd(sentence, tokens, i, {selfSubject = false} = {}) {
+      const end = partEnd(sentence,tokens,i);
+      const infinitiveEnd = verbRowsAt(tokens,end).some(r => r.kind === 'infinitive');
+      if (selfSubject && !infinitiveEnd) return true;
+      return indexRange(i+1, end).some(k => SUBJECT_PRONOUN_WORD.test(norm(tokens[k][0])) || DETERMINER_WORD.test(norm(tokens[k][0])) ||
+        !infinitiveEnd && /^\p{Lu}/u.test(tokens[k][0]));
+    }
     function questionWordOpensAt(sentence, tokens, i) {
       const word = norm(tokens[i][0]);
       if (!isQuestionOrWelchWord(word) || i === 0 || i+1 >= tokens.length) return false;
@@ -15838,12 +15870,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (its own subject before the finite verb at the end — was / wer may be the subject themselves unless the end is also an infinitive:
       // wie es ihr geht, warum er ging, was passiert ist; not a comparison, blieb wie angewurzelt stehen; not Wir gehen was trinken,
       // Er geht welche kaufen)
-      const end = partEnd(sentence,tokens,i);
-      // (before an infinitive at the end a capital word alone is no subject — Wir gehen was Schönes kaufen; reviewer 8.12)
-      const infinitiveEnd = verbRowsAt(tokens,end).some(r => r.kind === 'infinitive');
-      const subject = k => SUBJECT_PRONOUN_WORD.test(norm(tokens[k][0])) || DETERMINER_WORD.test(norm(tokens[k][0])) || !infinitiveEnd && /^\p{Lu}/u.test(tokens[k][0]);
-      const ownSubject = /^(?:was|wer)$/u.test(word) && !infinitiveEnd;
-      if (!ownSubject && !indexRange(i+1, end).some(subject)) return false;
+      if (!ownSubjectBeforeEnd(sentence,tokens,i,{selfSubject:/^(?:was|wer)$/u.test(word)})) return false;
       // (und / oder … after the finite verb before the word with no verb form between them opens a clause of its own — wo der Rauch sich
       // zusammenzog und sie sich so nah wie möglich an den Ofen setzten; not Er hat Peter und Anna gefragt wie es geht)
       const start = partStartAt(sentence,tokens,i,byMarks(GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS));
@@ -16339,6 +16366,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const stopAt = i => isSubordinator(norm(tokens[i][0])) || isQuestionOrWelchWord(norm(tokens[i][0]));
       for (let i = k+1; i <= end; i++) if (stopAt(i)) { end = i-1; break; }
       if (!(end > k && (finiteVerbToken(tokens[end]) || joinedFiniteToken(tokens[end])))) return false;
+      // (finiteBefore: a finite verb right after und / oder / aber with no finite verb of the part before it opens a clause of its own, verb
+      // second — no verb-final sign: stieg bis zum General auf und trug seit Jahren den Orden; not wie es ihr ging und geht)
+      if (finiteBefore && CLAUSE_COORDINATOR_WORD.test(norm(tokens[end-1][0])) &&
+        !indexRange(k+1, end-2).some(i => finiteVerbToken(tokens[i]) || joinedFiniteToken(tokens[i]))) return false;
       if (finiteOnly && verbRowsAt(tokens,end).some(r => r.kind === 'participle')) return false;
       if (norm(tokens[end-1]?.[0] ?? '') === 'zu' && end-1 > k) return false;
       // (finiteOnly: quotes stay inside the part — obwohl die Bahn von "EDML" sich seit Jahren dort befindet: obwohl opens it)
