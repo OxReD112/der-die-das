@@ -9668,12 +9668,49 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           lemma,roles:[head.e,...main],spans:linked.map(clause.span)});
       }
       if (result.length) return result.length === 1 ? result[0] : null;
+      // (an infinitive first in its part, finite werden in Präsens right after it, no other verb form after werden — Schlafen wird er nie, Damit fertig werden wird er nie: Futur I with that infinitive, a verb of our cards, the light records or the
+      // external dictionary; a word that is a noun too and no verbal noun — Essen, Leben — keeps both readings, «Futur I / становиться»; advisor 8.12, B)
+      // {rows, open — both readings stay, «Futur I / становиться»} or null.
+      async function frontedInfinitive(head) {
+        const k = head.i-1;
+        if (head.e.word !== "werden" || k < 0 || !/^\s+$/u.test(tokenGap(clause.sentence,tokens,k,head.i))) return null;
+        const t = tenses(head.e,head.i);
+        if (!t.includes("Präsens") || t.includes("Konjunktiv II")) return null;
+        // (the infinitive group stands first in its sentence part: from the first word after a mark — capital — up to the infinitive, no finite
+        // verb and no subordinator of a clause: Schlafen wird er, Damit fertig werden wird er; not dass sie leben wird)
+        let s0 = k; while (s0 > 0 && /^\s+$/u.test(tokenGap(clause.sentence,tokens,s0-1,s0))) s0--;
+        if (!/^\p{Lu}/u.test(tokens[s0][0]) || s0 < k && /^\p{Lu}/u.test(tokens[k][0])) return null;
+        if (indexRange(s0, k-1).some(i => finiteVerbToken(tokens[i]) || isPureSubordinator(norm(tokens[i][0])))) return null;
+        if (indices.some(i => i > head.i && /^\p{Ll}/u.test(tokens[i][0]) && (infinitives(i).length || participles(i).length))) return null;
+        // (a subject of its own after werden: only a subject pronoun proves the Futur by form — not one before a noun, ihr Hobby; a determiner
+        // group or a capital noun may be a predicate or a time phrase (Schwimmen wird Pflicht, jedes Jahr beliebter) — both readings; none — the
+        // fronted infinitive is the subject itself and werden is «become»: Schwimmen wird immer beliebter; reviewer 8.12)
+        const after = indices.filter(i => i > head.i && !prepositions.has(basePreposition(tokens[i-1][0])));
+        const pronounSubject = after.some(i => SUBJECT_PRONOUN_WORD.test(tokens[i][0]) && !/^\p{Lu}/u.test(tokens[i+1]?.[0] ?? ""));
+        const nounGroup = after.some(i => DETERMINER_WORD.test(norm(tokens[i][0])) || /^\p{Lu}/u.test(tokens[i][0]));
+        if (!pronounSubject && !nounGroup) return null;
+        const w = norm(tokens[k][0]);
+        let rows = (forms.get(w) || []).filter(e => e.type === "Verb" && norm(e.word) === w);
+        let facts = [];
+        try { facts = await lexicalLookup(tokens[k][0],'werdenGroup'); } catch (_) { facts = []; }
+        if (!rows.length && facts.some(g => !g.kind && !g.unresolved && canonicalPos(g.pos) === 'Verb' && norm(g.word) === w)) rows = [{word:w,type:"Verb"}];
+        if (!rows.length) return null;
+        const verbalNoun = g => (g.meanings || []).length && (g.meanings || []).every(m => /\b(?:gerund|verbal noun|nominalization|infinitive) of\b/iu.test(String(m)));
+        // (the noun itself, not a form of another one — Arbeiten, the plural of Arbeit, is no noun of its own here)
+        const noun = (forms.get(w) || []).some(e => e.type === "Nomen" && norm(e.word) === w) ||
+          facts.some(g => !g.kind && !g.unresolved && canonicalPos(g.pos) === 'Noun' && norm(g.word) === w && !verbalNoun(g));
+        // (with no subject pronoun both readings stay for any fronted group — a bare infinitive group may be the subject of the copula: Früh
+        // aufstehen wird eine Qual, as Fertig werden wird das Haus nie; with a pronoun only the first word that is a noun of its own keeps them —
+        // Essen wird er nie; advisor 8.12 (а))
+        return {rows, open: !pronounSubject || k === s0 && noun};
+      }
       for (const head of heads) {
         if (head.e.word === "werden" && infinitiveWerden(head.i)) continue;
         if (futurePassiveAux.has(head.i)) continue;
-        let tail = head.i === end ? end-1 : end;
-        if (tail <= start || tail === head.i) continue;
-        if (head.e.word === "werden" && !werdenGroupPair(tokens, head.i, tail)) continue;
+        const front = await frontedInfinitive(head);
+        let tail = front ? head.i-1 : head.i === end ? end-1 : end;
+        if (!front && (tail <= start || tail === head.i)) continue;
+        if (!front && head.e.word === "werden" && !werdenGroupPair(tokens, head.i, tail)) continue;
         // (the participle before a prepositional phrase / zu-infinitive after it; not a participle that is
         // also an own adjective — wurde gereizt wegen der Hitze, wurde ausgelassen vor Freude)
         if (head.e.word === "werden" && head.i < tail) { const k = nachfeldTail(tokens, head.i, tail, i => participles(i).length > 0 && !adjectivalForm(tokens[i][0]) && !becomeAdjectives.has(norm(tokens[i][0])), true); if (k > 0) tail = k;
@@ -9703,11 +9740,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // Futur I / Konjunktiv II with a modal infinitive at the end (ihr werdet schwimmen
         // können, ich würde gern schwimmen können, dass er kommen müssen wird): werden + the lexical infinitive
         // + the modal, as the modal Perfekt (hat … ansehen müssen); not «become».
-        if (head.e.word === "werden" && tail-1 > start && tail-1 !== head.i) {
+        if (head.e.word === "werden" && (front || tail-1 > start && tail-1 !== head.i)) {
           const tense = tenses(head.e,head.i);
           const mood = tense.includes("Konjunktiv II") ? "Konjunktiv II" : tense.includes("Präsens") ? "Futur I" : null;
           const modal = verbs(tail).filter(e=>modalSet.has(e.word) && norm(e.word) === norm(tokens[tail][0]));
-          if (mood && modal.length === 1) {
+          if (front) {
+            main = front.rows; id = "werden-future";
+            note = {en:"Future / inference",ru:"Будущее / предположение"};
+            meaning = {en:"will / probably",ru:"будет / вероятно"};
+          } else if (mood && modal.length === 1) {
             // werden / haben / sein before the modal is a passive or perfect infinitive (wird gebaut werden müssen,
             // wird es gesehen haben können) — the perfect / passive infinitive group, not this one.
             // only with a participle before it — haben alone is lexical (Jeder würde ihn haben wollen).
@@ -9939,7 +9980,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           !indices.some(k => k > head.i && k < i && participles(k).length && !adjectivalForm(tokens[k][0])));
         // (a comma list closed by the infinitive — Er wird Brot, Milch und Käse kaufen: or a part «Er wird Brot» of its own, the becoming;
         // verbalClause listInfinitive — both readings, one card: «Futur I / становиться»; advisor 7.12)
-        if (id === "werden-future" && clause.listInfinitive) {
+        // (the fronted infinitive with both readings open — Essen wird er nie, Schwimmen wird Pflicht — the same card; advisor 8.12, B)
+        if (id === "werden-future" && (clause.listInfinitive || front?.open)) {
           // (no link: in the reading «становиться» werden and the infinitive are not one group — only the tap on werden names both
           // readings, the infinitive keeps its own card; advisor 7.12)
           if (selected !== head.i) continue;
@@ -10371,7 +10413,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // Does the reflexive at token i agree with the subject?
         const agrees=i=>!!agreement&&reflexiveAgreesWithSubject(agreement.facts,agreement.subjectFacts,i);
         const agreeingReflexive=indices.some(i=>reflexivePronouns.has(words(i))&&agrees(i));
-        const twoWordWins=twoWordCards.length&&(part>l||reflexiveHere);
+        // (a pronoun in the part counts only when it agrees with the subject — Er hat mich stehen lassen: mich is the object and the part
+        // goes the way of ihn, the general group; advisor 8.12)
+        const twoWordWins=twoWordCards.length&&(part>l||agreeingReflexive);
         // (uns + infinitive right after lass / lasst / lassen Sie — «давай(те)» — wins over the verb of two words:
         // Lass uns Freunde sein, Lasst uns fröhlich sein are not seinlassen «бросить»; the full check is letUs below. Only with a word
         // between uns and the infinitive that is no adverb and no nicht — with adverbs alone uns may be the object of the two-word verb:
