@@ -25161,10 +25161,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const at = r.kind === "es" ? r.end - 1 : r.start, k = tokens.findIndex(t => t.index === at && t[0] === "s");
         if (k >= 0) asEs.add(k);
       }
-      // Is the key at k the word (es also for its contraction)?
-      const keyIs = (k, w) => keys[k] === w || w === "es" && asEs.has(k);
-      // Is the key at k one of the words (es also for its contraction)?
-      const keyIn = (k, list) => list.includes(keys[k]) || asEs.has(k) && list.includes("es");
+      // Is the key at k the word (es also for its contraction; etwas also for the colloquial was = etwas — the shared indefiniteWasAt,
+      // advisor 8.12: Er macht sich an was Neues; not the question word — Was fällt dir ein?)?
+      const wasEtwas = k => keys[k] === "was" && indefiniteWasAt(sentence, tokens, k);
+      const keyIs = (k, w) => keys[k] === w || w === "es" && asEs.has(k) || w === "etwas" && wasEtwas(k);
+      // Is the key at k one of the words (es also for its contraction, etwas also for was = etwas)?
+      const keyIn = (k, list) => list.includes(keys[k]) || asEs.has(k) && list.includes("es") || list.includes("etwas") && wasEtwas(k);
       // `{lemma}` in a part's form (advisor 2.12, EXPRESSIONS_TODO п. 5) — any form of that verb of ours by the resolver's own verb
       // analyses, no list of forms: finite (Präsens, Präteritum, Konjunktiv), imperative, infinitive (also zu + infinitive written as one
       // word), participle II — `verb_kinds` of the part narrows it (["finite","imperative"]: the verb first, its participle at the end has its
