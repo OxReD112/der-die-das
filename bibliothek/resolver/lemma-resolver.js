@@ -25688,7 +25688,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
                 !/[.!?,;:]/u.test(sentence.slice(tokens[last].index + tokens[last][0].length, tokens[last+1].index)))) continue;
             if (part.next === "comparative" && !(tokens[last+1] && clause[last+1] === clause[last] && await comparativeToken(tokens,last+1,same))) continue;
             if (part.next === "degree" && !(tokens[last+1] && clause[last+1] === clause[last] && await degreeToken(tokens[last+1]))) continue;
-            if (part.not_next && tokens[last+1] && keyIn(last+1, partList(part,"not_next"))) continue;
+            // (`not_next_same_part: true` — the list holds only with no mark between: 360 dazu etwas «вдобавок» against dazu, etwas zu sagen;
+            // advisor 9.12. Without the key the list looks across a comma — 101 dabei, als …, 079 nicht einmal, sondern …)
+            if (part.not_next && tokens[last+1] && !(part.not_next_same_part && /[,;:.!?]/u.test(tokenGap(sentence, tokens, last, last+1))) &&
+                keyIn(last+1, partList(part,"not_next"))) continue;
             // `not_next_phrase: ["w1 w2", …]` (advisor 6.12, 481: zu verstehen und zu lernen — a row of infinitives, no expression) — not
             // right before one of these word sequences in its clause
             if (part.not_next_phrase && [].concat(part.not_next_phrase).some(ph => String(ph).split(/\s+/u).every((w, n) =>

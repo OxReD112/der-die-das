@@ -37293,7 +37293,9 @@
         "Er sagte etwas, was auch immer wieder vorkommt.",
         "Sie erzählt, was auch immer noch stimmt.",
         "Er tut das, was er auch immer tut.",
-        "Was machst du auch immer für Sachen?"
+        "Was machst du auch immer für Sachen?",
+        "Das ist etwas, was auch immer klappt.",
+        "Er tut alles, was auch immer hilft."
       ]
     }
   },
@@ -55251,7 +55253,8 @@
               "auch",
               "Kuchen",
               "Wein"
-            ]
+            ],
+            "not_next_same_part": true
           }
         ],
         "order": "fixed",
@@ -55307,12 +55310,14 @@
       "positive": [
         "Wie hast du ihn dazu gebracht, mitzukommen?",
         "Was bringt dich dazu, so etwas zu sagen?",
-        "Niemand konnte sie dazu bringen."
+        "Niemand konnte sie dazu bringen.",
+        "Ich bringe ihn dazu, etwas zu sagen."
       ],
       "negative": [
         "Er bringt dazu noch einen Kuchen mit.",
         "Dazu bringt er Brot.",
-        "Dazu brachte er einen Kuchen."
+        "Dazu brachte er einen Kuchen.",
+        "Er gab mir dazu etwas Geld."
       ]
     }
   },
