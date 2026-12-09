@@ -3406,7 +3406,8 @@
      "source_kind": "kaikki",
      "note_ru": "составлять какую-либо сумму: Die Kosten belaufen sich auf 500 Euro.",
      "note_en": "to amount to something: Die Kosten belaufen sich auf 500 Euro.",
-     "source_meaning": "Duden (1): der Schaden, die Summe beläuft sich auf etwa 650 Euro"
+     "source_meaning": "Duden (1): der Schaden, die Summe beläuft sich auf etwa 650 Euro",
+     "object_number": true
     }
    ]
   },

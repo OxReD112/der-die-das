@@ -7186,8 +7186,8 @@
   {
     "id": "verb-138",
     "infinitive": "fallen",
-    "translation_ru": "падать",
-    "translation_en": "to fall",
+    "translation_ru": "падать; снижаться, понижаться (о ценах, уровне, температуре)",
+    "translation_en": "to fall; to fall, to drop (of prices, level, temperature)",
     "auxiliary": "sein",
     "example_de": "Im Herbst fallen die Blätter von den Bäumen.",
     "example_cloze": "Im Herbst {{c1::fallen}} die Blätter von den Bäumen.",
@@ -7230,6 +7230,24 @@
         "pattern": "Dativ + leicht / schwer",
         "note_ru": "даваться (кому-либо легко, трудно): Das fällt mir schwer.",
         "note_en": "to come easy / hard (to someone): Das fällt mir schwer."
+      },
+      {
+        "pattern": "um + Akkusativ",
+        "meaning_ru": "снижаться, понижаться (о ценах, уровне, температуре)",
+        "meaning_en": "to fall, to drop (of prices, level, temperature)",
+        "object_number": true,
+        "note_ru": "понизиться на (сколько-либо): Der Wasserstand ist um einen halben Meter gefallen.",
+        "note_en": "to drop by (an amount): Der Wasserstand ist um einen halben Meter gefallen.",
+        "source": "Duden fallen 3 «seine Höhe vermindern; niedriger werden; sinken»; «(im Wert) geringer werden; sinken»"
+      },
+      {
+        "pattern": "auf + Akkusativ",
+        "meaning_ru": "снижаться, понижаться (о ценах, уровне, температуре)",
+        "meaning_en": "to fall, to drop (of prices, level, temperature)",
+        "object_number": true,
+        "note_ru": "понизиться до (стольких-то): Der Kurs fiel auf 1,05 Dollar.",
+        "note_en": "to drop to (an amount): Der Kurs fiel auf 1,05 Dollar.",
+        "source": "Duden fallen 3"
       }
     ],
     "lookup_forms": {
@@ -8754,8 +8772,8 @@
   {
     "id": "verb-161",
     "infinitive": "liegen",
-    "translation_ru": "лежать; находиться; зависеть (от кого-либо), происходить (из-за кого-, чего-либо); быть важным, дорогим (кому-либо)",
-    "translation_en": "to lie; to be (located); to be up to (someone), to be due to (someone, something); to matter (to someone), to be important (to someone)",
+    "translation_ru": "лежать; находиться; зависеть (от кого-либо), происходить (из-за кого-, чего-либо); быть важным, дорогим (кому-либо); находиться на уровне, составлять (о величине)",
+    "translation_en": "to lie; to be (located); to be up to (someone), to be due to (someone, something); to matter (to someone), to be important (to someone); to be (at a level), to stand at (of an amount)",
     "auxiliary": "haben",
     "usage_note_ru": "На юге Германии, в Австрии и Швейцарии Perfekt с sein: ist gelegen. Зависеть, происходить из-за — обычно безлично, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — Удастся ли проект, теперь зависит от вас. Быть важным, дорогим — jemandem liegt viel / nichts an jemandem, etwas: Mir liegt viel an dir. — Ты мне очень дорог.",
     "usage_note_en": "In southern Germany, Austria and Switzerland the perfect takes sein: ist gelegen. To be up to, to be due to — usually impersonal, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — Whether the project succeeds is now up to you. To matter — jemandem liegt viel / nichts an jemandem, etwas: Mir liegt viel an dir. — You mean a lot to me.",
@@ -8817,6 +8835,15 @@
         "note_en": "jemandem liegt viel / nichts an jemandem, etwas — someone or something matters a lot / not at all to someone: Mir liegt viel an dir. Ihm liegt nichts daran.",
         "source": "Duden liegen 10.2: «zu den Menschen, Dingen usw. gehören, auf die jemand Wert legt bzw. die jemand schätzt …»; es lag mir viel an ihrer Mitarbeit",
         "source_kind": "duden"
+      },
+      {
+        "pattern": "bei + Dativ",
+        "meaning_ru": "находиться на уровне, составлять (о величине)",
+        "meaning_en": "to be (at a level), to stand at (of an amount)",
+        "object_number": true,
+        "note_ru": "составлять около (стольких-то): Die Arbeitslosigkeit liegt bei sechs Prozent.",
+        "note_en": "to stand at (an amount): Die Arbeitslosigkeit liegt bei sechs Prozent.",
+        "source": "Duden liegen 6 «seine Lage, Position, Stufe … in einem Zusammenhang haben»: die Preise liegen … bei etwa 5000 Euro; die Temperatur liegt bei 38 Grad"
       }
     ],
     "lookup_forms": {
@@ -19639,6 +19666,17 @@
           "ru": 2,
           "en": 2
         }
+      }
+    ],
+    "complements": [
+      {
+        "pattern": "um + Akkusativ",
+        "meaning_ru": "уменьшаться, убывать",
+        "meaning_en": "to decrease, to wane",
+        "object_number": true,
+        "note_ru": "уменьшиться на (сколько-либо): Die Vorräte haben um die Hälfte abgenommen.",
+        "note_en": "to decrease by (an amount): Die Vorräte haben um die Hälfte abgenommen.",
+        "source": "Duden abnehmen 12 «an Größe, Umfang … verlieren; sich verringern»"
       }
     ]
   },
@@ -32722,7 +32760,27 @@
         "ihr": "sinkt",
         "sie": "sinken"
       }
-    }
+    },
+    "complements": [
+      {
+        "pattern": "um + Akkusativ",
+        "meaning_ru": "снижаться",
+        "meaning_en": "to fall",
+        "object_number": true,
+        "note_ru": "снизиться на (сколько-либо): Der Preis ist um zehn Prozent gesunken.",
+        "note_en": "to fall by (an amount): Der Preis ist um zehn Prozent gesunken.",
+        "source": "Duden sinken 2 «niedriger werden; an Höhe verlieren, abnehmen»; «(im Wert) fallen, geringer werden»"
+      },
+      {
+        "pattern": "auf + Akkusativ",
+        "meaning_ru": "снижаться",
+        "meaning_en": "to fall",
+        "object_number": true,
+        "note_ru": "снизиться до (стольких-то): Die Temperatur sank nachts auf drei Grad.",
+        "note_en": "to fall to (an amount): Die Temperatur sank nachts auf drei Grad.",
+        "source": "Duden sinken 2"
+      }
+    ]
   },
   {
     "id": "verb-637",
@@ -33334,7 +33392,27 @@
         "ihr": "steigt",
         "sie": "steigen"
       }
-    }
+    },
+    "complements": [
+      {
+        "pattern": "um + Akkusativ",
+        "meaning_ru": "расти (о ценах)",
+        "meaning_en": "to rise",
+        "object_number": true,
+        "note_ru": "вырасти на (сколько-либо): Die Miete ist um 50 Euro gestiegen.",
+        "note_en": "to rise by (an amount): Die Miete ist um 50 Euro gestiegen.",
+        "source": "Duden steigen 3a «sich erhöhen, größer werden, zunehmen (an Umfang, Wert)»"
+      },
+      {
+        "pattern": "auf + Akkusativ",
+        "meaning_ru": "расти (о ценах)",
+        "meaning_en": "to rise",
+        "object_number": true,
+        "note_ru": "вырасти до (стольких-то): Die Zahl der Gäste stieg auf 200.",
+        "note_en": "to rise to (an amount): Die Zahl der Gäste stieg auf 200.",
+        "source": "Duden steigen 3a"
+      }
+    ]
   },
   {
     "id": "verb-649",
@@ -39132,7 +39210,18 @@
         "ihr": "nehmt zu",
         "Sie": "nehmen Sie zu"
       }
-    }
+    },
+    "complements": [
+      {
+        "pattern": "um + Akkusativ",
+        "meaning_ru": "увеличиваться",
+        "meaning_en": "to increase",
+        "object_number": true,
+        "note_ru": "увеличиться на (сколько-либо): Der Verkehr hat um ein Drittel zugenommen.",
+        "note_en": "to increase by (an amount): Der Verkehr hat um ein Drittel zugenommen.",
+        "source": "Duden zunehmen 1a «sich vergrößern, sich erhöhen …; wachsen, steigen»"
+      }
+    ]
   },
   {
     "id": "verb-752",
@@ -105014,7 +105103,8 @@
       {
         "pattern": "um + Akkusativ",
         "note_ru": "сократиться на (величину)",
-        "note_en": "to shrink by"
+        "note_en": "to shrink by",
+        "object_number": true
       }
     ],
     "lookup_forms": {
@@ -105489,7 +105579,8 @@
       {
         "pattern": "um + Akkusativ",
         "note_ru": "снизить на (величину)",
-        "note_en": "to lower by"
+        "note_en": "to lower by",
+        "object_number": true
       }
     ],
     "lookup_forms": {

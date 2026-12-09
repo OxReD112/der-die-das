@@ -201,6 +201,10 @@
   // über / unter / bis before a number: a bound of the number («more than», «less than», «up to»), not a preposition of its own group —
   // kam auf über 39 %, kam auf unter 10 %
   const NUMBER_BOUND_WORDS = new Set(["über","unter","bis"]);
+  // Words of nearness after a number of length — nahe, näher, heran, ran (numberObjectAt: auf hundert Schritte nahe kommen is a distance)
+  const PROXIMITY_WORD = /^(?:nahe|näher|nah|heran|ran)$/u;
+  // Words before a number that bound or round it — über / unter / rund / knapp / etwa / fast / gut / ca. (numberObjectAt)
+  const NUMBER_LEAD_WORDS = new Set(["über","unter","rund","knapp","etwa","fast","gut","ca","circa","zirka","nahezu","beinahe","mehr","weniger","bis"]);
   const PERSONAL_PRONOUN_WORD = /^(?:ich|du|er|sie|es|wir|ihr|man|mich|dich|ihn|uns|euch|mir|dir|ihm|ihnen|sich)$/u;
   // The personal pronouns that are only a Dativ by their form.
   const DATIVE_ONLY_PRONOUN_WORD = /^(?:mir|dir|ihm|ihnen)$/u;
@@ -2189,7 +2193,8 @@ function apostropheText(text) {
     }
     // complementFact — the one source of the facts of a pair: an element of `complements` (a card of ours — verb, noun, adjective,
     // expression —, its field reflexive, a light record) read once — its pattern and its conditions (correlative_only, direction,
-    // requires_any, no_object, requires_object, group_forms, impersonal, frame: "regard", prep_required, meaning_ru / meaning_en):
+    // requires_any, no_object, requires_object, group_forms, impersonal, frame: "regard", prep_required, object_number, meaning_ru /
+    // meaning_en; object_number — the pair only with a number as its group, numberObjectAt: steigen auf 200, liegen bei sechs Prozent):
     // no_object «Kasus» — no object of that case in the part, requires_object «Kasus» — the reverse, the pair only with one
     // (objectOfCaseInPart: liegen an «быть важным» — Mir liegt viel an dir); group_forms — the pair only with its group as one of these
     // forms: "da-form" (daran, dran), "wo-form" (woran), "personal-pronoun" (an dir; not sich — an sich) — groupFormOk (liegen an
@@ -2222,7 +2227,7 @@ function apostropheText(text) {
         head:norm(pattern.split(/\s*\+\s*/u)[0]), infinitive:/\+\s*Infinitiv\b/u.test(pattern),
         meaningRu:x.meaning_ru ? String(x.meaning_ru).trim() : "", meaningEn:x.meaning_en ? String(x.meaning_en).trim() : "",
         correlativeOnly:x.correlative_only === true, direction:x.direction === true, regard:x.frame === "regard", prepRequired:x.prep_required === true,
-        noDaForm:x.no_da_form === true,
+        noDaForm:x.no_da_form === true, objectNumber:x.object_number === true,
         requiresAny:x.requires_any, noObject:x.no_object, requiresObject:x.requires_object, groupForms,
         impersonal:typeof x.impersonal === "string" && x.impersonal.trim() ? x.impersonal.trim() : null});
       complementFactCache.set(x, f);
@@ -2281,7 +2286,8 @@ function apostropheText(text) {
         // Tür schweben)
         if (f.direction) return [];
         const cond = {...(f.requiresAny !== undefined ? {requires_any:f.requiresAny} : {}), ...(f.noObject !== undefined ? {no_object:f.noObject} : {}),
-          ...(f.requiresObject !== undefined ? {requires_object:f.requiresObject} : {}), ...(f.groupForms ? {group_forms:f.groupForms} : {})};
+          ...(f.requiresObject !== undefined ? {requires_object:f.requiresObject} : {}), ...(f.groupForms ? {group_forms:f.groupForms} : {}),
+          ...(f.objectNumber ? {object_number:true} : {})};
         const verb = f.impersonal || `${sich ? "sich " : ""}${word}`;
         return [Object.keys(cond).length ? [verb, f.pair.prep, f.pair.case, cond] : [verb, f.pair.prep, f.pair.case]]; });
       const seenRow = new Set();
@@ -6773,6 +6779,12 @@ function apostropheText(text) {
               const groupAlone = plainParticle && last === j+1 && (daPrepositionWord(norm(tokens[j+1][0])) ||
                 prepositions.has(norm(tokens[j+1][0])) && !NUMBER_BOUND_WORDS.has(norm(tokens[j+1][0])) &&
                 /^\s*\d/u.test(sentence.slice(tokens[j+1].index + tokens[j+1][0].length)));
+              // (the particle word as the preposition of a pair of the base verb whose object is a number — object_number, numberObjectAt —
+              // with a number after it: kam auf über 40 Prozent, stieg auf über 100 Meter are kommen / steigen auf; stieg an bis 40 Grad
+              // keeps ansteigen — steigen has no such pair on an; batch 334, advisor 9.12)
+              const numberPair = pair => pair.prefix === norm(tokens[j][0]) &&
+                vpRows(verbPrepositionRows, norm(String(pair.entry?.word ?? "")).slice(pair.prefix.length)).some(r => r[1] === pair.prefix && r[3]?.object_number);
+              if (nounClassSets && possible.some(numberPair) && numberObjectAt(sentence, tokens, j, nounClassSets)) return false;
               if (/^\p{Ll}/u.test(tokens[last][0]) && !groupAlone && !(plainParticle && (PERSONAL_PRONOUN_WORD.test(norm(tokens[last][0])) || numeralToken(tokens[last])))) return false;
               if (!groupAlone && (!prepositions.has(norm(tokens[j+1]?.[0] ?? "")) || !nachfeldRestFits(tokens, j+1, e, j))) return false;
               // (the shape of the attribute frame — a group, a declined form, its noun: mit in der Dunkelheit hüpfender Laterne — makes the
@@ -7574,6 +7586,8 @@ function apostropheText(text) {
     // masked, with the external infinitives after zu looked up.
     async function separableScope(context) {
       await loadNounClasses();
+      // (the list of pairs for a particle before a number — object_number, scanSeparableCandidates)
+      if (verbPrepositionRows === null && fallback.verbPrepositions) { try { verbPrepositionRows = await fallback.verbPrepositions(); } catch (_) { /* no list — no condition */ } }
       if (!context || !Number.isInteger(context.tokenOffset)) return context;
       const original = String(context.sentence || '');
       const ranges = [], nominal = new Set();
@@ -22105,6 +22119,52 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return stems.some(st => (forms.get(st) || []).some(e => e.type === 'Nomen' && (has(e.complements) || fromVerb(e.word, e.usage))) ||
         has(lightByWordPos.get(`${st}|noun`)?.complements) || !!lightByWordPos.get(`${st}|noun`) && fromVerb(st));
     };
+    // Is the group after the preposition at p a number — the group of a pair row with object_number (batch 334, advisor 9.12)? "measure" — a
+    // bare number, digits or a numeral word, after über / unter / rund / mehr als / bis zu … (NUMBER_LEAD_WORDS), with % or a noun of
+    // measure after it or none (stieg auf 200, um zehn Prozent, auf 1,05 Dollar), an article with a count noun alone, also with halb- (um
+    // die Hälfte, auf ein Drittel, um einen halben Meter), das + -fache (um das Doppelte); "noun" — a number with another noun after it, by form
+    // a thing as well as an amount (fiel auf zwei Autos, kam auf 91 Einsätze, ein Stück Holz): the pair rule keeps the plain rows then;
+    // false — no number, a number of time (kam auf drei Tage: timeGroupAt), the preposition first in its sentence part (Auf 100 Frauen kamen
+    // 98 Männer — a rate), um with no % or noun of measure (um 7, um 1850 — a time), a distance (below). Reviewer 9.12.
+    function numberObjectAt(sentence, tokens, p, nounClasses) {
+      const plain = (a, b) => !!tokens[b] && /^\s+$/u.test(tokenGap(sentence,tokens,a,b));
+      let j = p;
+      // (als after mehr / weniger, zu after bis — mehr als 40, bis zu 40 %)
+      while (plain(j, j+1) && (NUMBER_LEAD_WORDS.has(norm(tokens[j+1][0])) ||
+        norm(tokens[j+1][0]) === "als" && /^(?:mehr|weniger)$/u.test(norm(tokens[j][0])) || norm(tokens[j+1][0]) === "zu" && norm(tokens[j][0]) === "bis")) j++;
+      const rest = sentence.slice(tokens[j].index + tokens[j][0].length);
+      const capital = k => !!tokens[k] && /^\p{Lu}/u.test(tokens[k][0]);
+      let after = -1, kind = "";
+      if (/^\s+\d/u.test(rest)) { after = j+1; if (/^\s+[\d.,\s]*%/u.test(rest)) kind = "measure"; }
+      else if (plain(j, j+1) && (CARDINAL_WORD.test(norm(tokens[j+1][0])) || numeralToken(tokens[j+1]))) after = j+2;
+      else if (plain(j, j+1) && norm(tokens[j+1][0]) === "das" && plain(j+1, j+2) && /^(?:Doppelte|\p{Lu}\p{Ll}*fache)n?$/u.test(tokens[j+2][0])) { after = j+3; kind = "measure"; }
+      else if (plain(j, j+1) && /^(?:ein|eine|einen|einem|einer|die|der|den|dem)$/u.test(norm(tokens[j+1][0]))) {
+        let k = j+2; if (plain(k-1, k) && /^halb(?:e|en|er|em|es)?$/u.test(norm(tokens[k][0]))) k++;
+        if (!plain(k-1, k) || !nounClasses.count.has(norm(tokens[k][0])) && !(k > j+2 && nounClasses.measure.has(norm(tokens[k][0])))) return false;
+        after = k+1; kind = plain(k, k+1) && capital(k+1) ? "noun" : "measure"; }
+      else return false;
+      // (the noun right after the number — % above; a noun of time: a time, timeGroupAt; a noun of measure: the amount; another noun: "noun")
+      const nounAfter = !kind && capital(after) && /^[\s\d.,]*$/u.test(tokenGap(sentence,tokens,after-1,after)) ? norm(tokens[after][0]) : "";
+      if (nounAfter && (nounClasses.time.has(nounAfter) || nounClasses.timeUnit.has(nounAfter))) return false;
+      if (!kind) kind = !nounAfter || nounClasses.measure.has(nounAfter) || nounClasses.count.has(nounAfter) ? "measure" : "noun";
+      // (bei + degrees — Grad, °: a condition as often as a level — bei 40 Grad im Schatten, liegt bei 40 Grad —, by form one: as "noun", the
+      // card's order stays; bei + %, a currency is the level; advisor 9.12)
+      if (norm(tokens[p][0]) === "bei" && (nounAfter === "grad" || /^\s+[\d.,\s–-]*°/u.test(rest))) kind = "noun";
+      // (the preposition first in its sentence part — after a mark, und / oder / aber or at the start: a rate, not the pair's number — Auf 100
+      // Frauen kamen 98 Männer und auf 100 Kinder kamen …)
+      // (digits before it are no mark — belief sich 1900 auf 56 Einwohner, sank von 12.679 auf 10.462, von 90,72 % auf 92,34 %)
+      if (p === 0 || !/^\s[\s\d.,%]*$/u.test(tokenGap(sentence,tokens,p-1,p)) || /^(?:und|oder|aber)$/u.test(norm(tokens[p-1][0]))) return false;
+      // (a number with a noun of length or distance (extent) before nahe / näher / heran or a group of direction (an / zu / bis + a word) in
+      // its part measures how near — auf hundert Schritte dem Schloss nahe kommen, auf zwei Schritte nicht an ihn kommen, auf zwei Meter
+      // heran: a distance, not the pair's number)
+      const nearAt = k => PROXIMITY_WORD.test(norm(tokens[k][0])) || /^(?:an|ans|zu|zum|zur|bis)$/u.test(norm(tokens[k][0])) && !!tokens[k+1] &&
+        /^\s+$/u.test(tokenGap(sentence,tokens,k,k+1));
+      if (tokens[after] && nounClasses.extent.has(norm(tokens[after][0])) &&
+          tokens.slice(after+1).some((t, n) => nearAt(after+1+n) && /^[^.!?;:,]*$/u.test(tokenGap(sentence,tokens,after,after+1+n)))) return false;
+      // (um: only % or a noun of measure or count after the number — um 7, um 1850 are a time)
+      if (norm(tokens[p][0]) === "um" && !(kind === "measure" && (/^\s+[\d.,\s]*%/u.test(rest) || after !== j+1 && after !== j+2 || nounAfter))) return false;
+      return kind;
+    }
     // A group of time by the classes of data/noun-classes.json (not a list in the code) after the preposition at p — no pair of a verb: one
     // place for the verb's pair on the preposition (verbPrepositionLink) and for a reflexive verb's own complement (analyseReflexiveSentence,
     // the reviewer 2.12: Er sehnte sich nach dem Ende des Krieges — no pair on either side). clause: {start, end, indices?}.
@@ -22408,9 +22468,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const own = vpRows(list, verbBase).filter(([verb]) => !impersonal(verb)), extra = ix.special.filter(([verb]) => entryBase(verb) === verbBase);
         return extra.length ? [...own, ...extra].sort((a, b) => ix.order.get(a) - ix.order.get(b)) : own; };
       // The pair rows of verbBase with this preposition that may hold in the part (reflexive side, impersonal es, conditions).
-      const pairs = (verbBase, preposition, v = -1) => rowsOf(verbBase).filter(([verb,prep]) => prep === preposition && !plainOff(verb, verbBase) && !sichOff(verb, verbBase) &&
+      // (a row with object_number holds only with a number as its group, numberObjectAt at p — stieg auf 200, liegt bei sechs Prozent —;
+      // with a number as the group such rows are the verb's only pair on it: fiel auf den Boden keeps «падать на», fiel auf 1,05 Dollar
+      // takes «снижаться»; batch 334, advisor 9.12)
+      const numberGroupAt = new Map();
+      const numberGroup = p => { if (p === undefined) return false;
+        if (!numberGroupAt.has(p)) numberGroupAt.set(p, numberObjectAt(clause.sentence, tokens, p, nounClasses)); return numberGroupAt.get(p); };
+      const pairs = (verbBase, preposition, v = -1, p = undefined) => { const rows = rowsOf(verbBase).filter(([verb,prep]) => prep === preposition && !plainOff(verb, verbBase) && !sichOff(verb, verbBase) &&
         (impersonal(verb) ? esInClause && (reflexiveInClause || !/\ssich$/u.test(norm(verb)))
           : (reflexiveInClause || !/^sich\s/u.test(norm(verb)) || sichRowWithoutSich(v)) && multiwordInPart(verb)));
+        const numbered = rows.filter(r => r[3]?.object_number), plainRows = rows.filter(r => !r[3]?.object_number);
+        if (!numbered.length) return rows;
+        // (a number with another noun — fiel auf zwei Autos — keeps the plain rows when there are some: by form a thing as well as an amount)
+        const kind = numberGroup(p);
+        return kind === "measure" || kind === "noun" && !plainRows.length ? numbered : plainRows; };
       const links = [];
       // (zu right before an infinitive is the infinitive particle — darüber zu sprechen — not the preposition of sprechen zu)
       const zuParticle = p => norm(tokens[p][0]) === 'zu' && tokens[p+1] && /^\p{Ll}/u.test(tokens[p+1][0]) &&
@@ -22442,10 +22513,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       for (const v of indices) for (const verbBase of new Set(verbBasesAt(v))) for (const p of indices) {
         // (als only for the «regard as» rows — ansehen als + Akkusativ; arbeiten als stays as it was)
         const alsPair = norm(tokens[p][0]) === 'als' && pairs(verbBase,'als').some(r => r[2] === 'Akkusativ');
-        if (p === v || zuParticle(p) || adverbialForm(p) || partitiveVon(p) || comingParticiple(v, verbBase) || !pairs(verbBase,prepositionAt(p),v).length || !(prepositions.has(norm(tokens[p][0])) || contractionCaseOf(norm(tokens[p][0])) || alsPair)) continue;
+        if (p === v || zuParticle(p) || adverbialForm(p) || partitiveVon(p) || comingParticiple(v, verbBase) || !pairs(verbBase,prepositionAt(p),v,p).length || !(prepositions.has(norm(tokens[p][0])) || contractionCaseOf(norm(tokens[p][0])) || alsPair)) continue;
         // (the detached particle closing the part is the verb's, no preposition — passt auf das Kind auf)
         if (p === clause.end && detachedParticleAt(v) === norm(tokens[p][0]) && verbBasesAt(v).some(b => b.startsWith(norm(tokens[p][0])) && vpRows(list, b).length > 0)) continue;
-        links.push({v,p,verbBase,rows:pairs(verbBase,prepositionAt(p),v)});
+        const rows = pairs(verbBase,prepositionAt(p),v,p);
+        links.push({v,p,verbBase,rows,...(rows.every(r => r[3]?.object_number) ? {numberObject:true} : {})});
       }
       if (nounLink && indices.includes(selected + 1) && !zuParticle(selected + 1) && (prepositions.has(norm(tokens[selected+1][0])) || contractionCaseOf(norm(tokens[selected+1][0])))) {
         const prep = prepositionAt(selected + 1);
@@ -22641,8 +22713,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           const byNoun = want.length === 1 && agrees(p) && !nounOwn(p) && !joined(p) && same.every(q => q === p || nounOwn(q) || joined(q) && q > p || !agrees(q));
           if (!byCase && !byNoun && !ownNounGroup) return null;
         }
-        const object = tokens[p+1];
-        if (!object || !indices.includes(p+1)) return null;
+        // (the number of a row with object_number may be digits, no token — stieg auf 200.: numberObjectAt read it, no object word to check)
+        const object = link.numberObject && !(tokens[p+1] && indices.includes(p+1)) ? ['0'] : tokens[p+1];
+        if (!object || !link.numberObject && !indices.includes(p+1)) return null;
         // Strict variant (a wrong hint is worse than none).
         // (a group opening a main clause before its verb takes the same checks as one after it — Über das Geschenk freute sie sich)
         // (b) The object is a determiner, a pronoun or a noun, not a bare modifier
@@ -22652,7 +22725,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           (forms.get(objectWord) || []).some(e => ['Pronomen','article','num'].includes(e.type)) || ['nichts','etwas','alles','was','wen','wem','dessen','deren','ihn','sie','es','uns','euch'].includes(objectWord) ||
           // (a number word opens its group as a determiner does — für vier Gäste, auf zwei Freunde; a measure or a time after it stays
           // no pair by timeGroupAt — advisor 2.12)
-          CARDINAL_WORD.test(objectWord);
+          CARDINAL_WORD.test(objectWord) || !!link.numberObject;
         // (adjectives before the noun — sah sie für lebendige Kohlen an, als degradierte Mythen angesehen)
         // (only in the «считать» frame: a manner phrase — sprach mit zornigem Blick — and von after a noun stay without a pair)
         const adjectiveNoun = regardFrame(verbBase,prepositionAt(p)) && /^\p{Ll}+(?:e|en|er|es|em)$/u.test(object[0]) && [p+2,p+3].some(k => k <= clause.end && /^\p{Lu}/u.test(tokens[k][0]) &&
@@ -22756,7 +22829,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // Tennessee in a split text)
         if ((clause.sentence.slice(tokens[Math.min(v,p)].index, tokens[Math.max(v,p)].index).match(/[–—]|--/gu) || []).length % 2) return null;
         // (a group of time by the classes of data/noun-classes.json — timeGroupAt)
-        if (timeGroupAt(clause.sentence, tokens, clause, p, nounClasses)) return null;
+        // (not for the number of a row with object_number — numberObjectAt: stieg um 50 Euro, liegt bei 40 Prozent)
+        if (!link.numberObject && timeGroupAt(clause.sentence, tokens, clause, p, nounClasses)) return null;
         // (acceptance step (1к): a Partizip II opening its own group after a comma, right before the preposition — Seine
         // Art, gepaart mit der Kompetenz, rechtfertigt …; ein Haus, umgeben von Wald — takes the group: the participle's, not the verb's)
         if (p > 1 && p-1 !== v && p < v && /^\p{Ll}/u.test(tokens[p-1][0]) && /,\s*$/u.test(tokenGap(clause.sentence,tokens,p-2,p-1)) &&
@@ -26964,6 +27038,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (!prepositions.has(prep)) return false;
       let rows = verbPrepositionRows;
       if (rows === null && fallback.verbPrepositions) { try { rows = verbPrepositionRows = await fallback.verbPrepositions(); } catch (_) { rows = []; } }
+      const nounClasses = await loadNounClasses(), numberHere = numberObjectAt(sentence, tokens, at, nounClasses);
       // The text between token i and token j.
       const gap = (i, j) => String(sentence).slice(tokens[i].index + tokens[i][0].length, tokens[j].index);
       let from = at, to = at;
@@ -26986,9 +27061,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const caseEnd = f => /\+\s*(?:Akkusativ|Dativ|Genitiv)$/u.test(f.trimmed), firstTrimmed = f => norm(f.trimmed.split(/\s+/u)[0]);
       // The pair meanings of verb b with the preposition p (see above).
       const pairSenses = (b, p) => [...(lemmas.get(b) || []), ...(lemmas.get("sich " + plain(b)) || [])].filter(e => e.type === "Verb")
-        .flatMap(e => complementFacts(e.complements || []).filter(f => firstTrimmed(f) === p && caseEnd(f))
+        // (a fact with object_number only with a number after the tapped preposition — numberObjectAt; reviewer 9.12)
+        .flatMap(e => complementFacts(e.complements || []).filter(f => firstTrimmed(f) === p && caseEnd(f) && (!f.objectNumber || !!numberHere))
           .map(f => ({card:e, meaning:f.meaningRu || null})))
-        .concat(complementFacts((lightByWordPos.get(`${plain(b)}|verb`)?.complements) || []).filter(f => firstTrimmed(f) === p)
+        .concat(complementFacts((lightByWordPos.get(`${plain(b)}|verb`)?.complements) || []).filter(f => firstTrimmed(f) === p && (!f.objectNumber || !!numberHere))
           .map(f => ({card:"light", meaning:f.meaningRu || null})));
       // Do two pair rows have the same card and meaning (a row without a meaning fits any)?
       const sameSense = (x, y) => x.card === y.card && (x.meaning === null || y.meaning === null || x.meaning === y.meaning);
@@ -27007,7 +27083,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (!a.detached && last && last !== norm(tokens[i][0]) && (lemmas.get(last + b) || []).some(e => e.type === "Verb")) continue;
           // (a case the group shows against the pair's — auf der Stelle, a pair with the accusative — is no claim)
           const caseOk = c => !shown || !c || c === shown;
-          if ((rows || []).some(r => plain(r[0]) === plain(b) && norm(r[1]) === prep && (!reflexiveRow(r[0]) || sich) && caseOk(r[2]))) return true;
+          // (a row with object_number only with a number as the group — numberObjectAt)
+          if ((rows || []).some(r => plain(r[0]) === plain(b) && norm(r[1]) === prep && (!reflexiveRow(r[0]) || sich) && caseOk(r[2]) &&
+            (!r[3]?.object_number || !!numberHere))) return true;
           if (cards && !a.detached && pairSenses(b, prep).length) return true;
         }
       }
@@ -28886,7 +28964,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // part — verließ das Haus voller Hoffnung auf: no «sich verlassen auf»), or a complement of its card with no single pair — several
       // prepositions (fiel auf / in …, setzt in / auf …) or an impersonal es-pair with es in the part —; not a direction, not «zu +
       // Infinitiv», a correlate only just as an impersonal pair (dass es nach der Wahl zu einer Einigung kommt)?
-      const takes = b => vpRows(list, b).some(r => fits(r[1], r[2]) && requiresMet(r) && (reflexiveInClause || !/^sich\s/u.test(norm(r[0])))) ||
+      // (a row with object_number only with a number as the group — numberObjectAt: kam auf 40 Prozent; Die Hoffnung auf den Frieden kam spät
+      // has no claimant kommen auf)
+      const numberHere = numberObjectAt(sentence, tokens, k, await loadNounClasses());
+      const takes = b => vpRows(list, b).some(r => fits(r[1], r[2]) && requiresMet(r) && (reflexiveInClause || !/^sich\s/u.test(norm(r[0]))) &&
+        (!r[3]?.object_number || !!numberHere)) ||
         (lemmas.get(b) || []).some(e => e.type === 'Verb' && complementFacts(e.complements || []).some(f => f.first === prep && !f.infinitive && !f.direction &&
           (f.impersonal ? esInPart && (!f.pair || fits(f.pair.prep, f.pair.case)) : !f.pair && !f.correlativeOnly)));
       for (const i of clause.indices) {
@@ -29966,7 +30048,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (reflexive — a pair of the field reflexive or of a card «sich X»: its own sich is no object)
       const objectMissing = (f, reflexive) => f.noObject && objectOfCaseInPart(sentence, tokens, at, f.noObject, span, verbOf, false, reflexive) ||
         f.requiresObject && !objectOfCaseInPart(sentence, tokens, at, f.requiresObject, span, verbOf, false, reflexive);
-      const wordMissing = (f, reflexive = /^sich\s/u.test(String(item.word || ""))) => { if (objectMissing(f, reflexive)) return true; if (f.correlativeOnly) return !f.pair || !correlateInPart(sentence, tokens, at, f.pair.prep); if (!f.pair || f.requiresAny === undefined) return false;
+      // (a row with object_number — its preposition in the part with a number as its group, numberObjectAt: liegt bei sechs Prozent, not
+      // liegt beim Fenster, bei uns; batch 334, advisor 9.12)
+      const nounClasses = await loadNounClasses();
+      // (a number with another noun — fiel auf zwei Autos, kam auf 91 Einsätze — raises no meaning: by form a thing as well as an amount,
+      // the card's order stays; the pair rule may still draw the link of a verb with no plain pair there — belief sich auf 56 Einwohner)
+      const numberGroupFor = f => !!f.gov && span.some(p => { const prep = basePreposition(tokens[p][0]);
+        if (!f.gov.preps.includes(prep)) return false;
+        const kind = numberObjectAt(sentence, tokens, p, nounClasses);
+        return kind === "measure"; });
+      const wordMissing = (f, reflexive = /^sich\s/u.test(String(item.word || ""))) => { if (objectMissing(f, reflexive)) return true;
+        if (f.objectNumber && !numberGroupFor(f)) return true; if (f.correlativeOnly) return !f.pair || !correlateInPart(sentence, tokens, at, f.pair.prep); if (!f.pair || f.requiresAny === undefined) return false;
         const verb = norm(String(c.lemma || "")).replace(/^sich\s+/u, "");
         const need = vpRows(listRows, verb).filter(r => r[1] === f.pair.prep && r[2] === f.pair.case && Array.isArray(r[3]?.requires_any));
         return need.length > 0 && !need.some(r => r[3].requires_any.some(w => partWords.has(norm(w)))); };
@@ -29974,12 +30066,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const pick = (text, rows, textEn, reflexive) => {
         const ru = String(text || "").split(";").map(x => x.trim()).filter(Boolean);
         if (ru.length < 2) return -1;
-        const marks = complementFacts(rows || []).filter(f => f.element.meaning_ru && f.gov && !wordMissing(f, reflexive)).map(f => f.element);
+        // (a number as the group of a row with object_number: that row alone of its pattern — fiel auf 1,05 Dollar is «снижаться», no other
+        // meaning of «auf + Akkusativ»; its group is the number, numberGroupFor, no group of tokens)
+        const held = complementFacts(rows || []).filter(f => f.element.meaning_ru && f.gov && !wordMissing(f, reflexive));
+        const marks = held.filter(f => f.objectNumber || !held.some(o => o.objectNumber && o.trimmed === f.trimmed)).map(f => f.element);
         for (const x of marks) {
           const k = ru.indexOf(String(x.meaning_ru).trim());
           // (the pair's meaning first in every language by its own mark — a Russian line with it first already, an
           // English one without: the rule still runs, the Russian order stays)
           const en = markedSenses(textEn, [x], "first", "en")?.first ?? 0;
+          if ((k > 0 || k === 0 && en > 0) && complementFact(x).objectNumber) { row = x; return k; }
           if ((k > 0 || k === 0 && en > 0) && (impersonalComplement(c.lemma, x) ? esInPart(sentence, tokens, at) && governedGroupInPart(sentence, tokens, at, complementFact(x).gov, true, lit) : governedGroupInPart(sentence, tokens, at, complementFact(x).gov, false, lit))) { row = x; return k; }
         }
         return -1;
@@ -30005,7 +30101,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const ruAll = String(item.translation_ru || "").split(";").map(x => x.trim()).filter(Boolean);
       // (not a row whose own conditions fail here — liegen an «зависеть» beside «быть важным»)
       const sameRows = complementFacts(item.complements || []).filter(f => f.element.meaning_ru && f.trimmed === complementFact(row).trimmed && ruAll.includes(f.meaningRu) && !wordMissing(f) &&
-        !(f.gov?.groupForms && !governedGroupInPart(sentence, tokens, at, f.gov, false, lit))).map(f => f.element);
+        !(f.gov?.groupForms && !governedGroupInPart(sentence, tokens, at, f.gov, false, lit)) && (f.objectNumber || !complementFact(row).objectNumber)).map(f => f.element);
       const several = [...new Set(sameRows.map(x => ruAll.indexOf(String(x.meaning_ru).trim())))].sort((a,b) => a-b);
       if (several.length > 1) {
         const enMarked = markedSenses(item.translation_en, sameRows, "all", "en");
