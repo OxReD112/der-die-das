@@ -17250,6 +17250,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         e.grammar?.numeral_kind === "cardinal" && norm(e.word) !== norm(tokens[i][0]));
       if (next && (dativeNumeral(index+1) || dativeNumeral(index+2) && (forms.get(next) || []).some(e => e.type === "Adverb") && !boundary.test(tokenGap(sentence,tokens,index+1,index+2))))
         return {...prep,evidence:'preposition-before-numeral'};
+      // (digits are no tokens: a preposition right before them is the preposition, as before a numeral word — auf 30 Prozent, Auf 100
+      // Frauen kamen …, an 3 Tagen; the figure may close the sentence — stieg auf 219.; a particle before a figure is read as the
+      // preposition, as in the separable code (prepositionalObject) — rare: Er fing an 1990 Medizin zu studieren; not über / unter, «more
+      // than / less than» before a number (NUMBER_BOUND_WORDS), not a word with a conjunction card — seit / bis / während keep their
+      // window, not um / ohne / statt … zu with a zu-infinitive in the part — um 8 Uhr zu kommen; advisor 9.12)
+      if (/^\s+\d/u.test(sentence.slice(tokens[index].index + tokens[index][0].length)) && !NUMBER_BOUND_WORDS.has(norm(word)) &&
+          !conjunctions.length && !(/^(?:um|ohne|statt|anstatt)$/u.test(norm(word)) && zuInPart()))
+        return {...prep,evidence:'preposition-before-number'};
       let group = figureFirst ? {} : await nounGroupAfter(sentence,tokens,index,{determiner:true,consumer:'prepositionChoice',genitiveRelative:true});
       // (dessen / deren with no noun group after it — statt dessen ein …, deren ich gedenke — is read)
       if (/^(?:dessen|deren)$/u.test(next || "") && !(group.readings && group.det !== null &&
