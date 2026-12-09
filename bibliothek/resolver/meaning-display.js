@@ -1096,8 +1096,13 @@
     if (language === 'ru' && candidate.wholeRu?.meanings?.length) { const m = fit(candidate.wholeRu.meanings.join('; ')); lines = [{text:m.text, more:m.rest, helpEntry:null}]; }
     // (05.12.2026, Alena) a pack's own word for the whole (lang/<code>/own-words: Familienkreis «aile çevresi») — instead of its parts, as the
     // whole Russian record; the heading and the grammar stay those of the split
-    if (isPack(language) && candidate.packTranslation?.own && String(candidate.translation?.[language] || '').trim()) {
-      const m = fit(candidate.translation[language]); lines = [{text:m.text, more:m.rest, helpEntry:null, language}];
+    // (advisor 8.12) and the pack dictionary's record of the whole compound (Waldameise «mrówka leśna», not «las · mrówka») — as the
+    // whole Russian record: a compound read by its parts (a name split stays as it is; the resolver splits nouns and adjectives only); the
+    // card's text without the record's labels (labelledText), as a dictionary card shows it
+    const wholePack = f.kind === 'compound' && !f.maybeName && !!candidate.packTranslation;
+    const wholeText = String(candidate.labelledText?.[language] || candidate.translation?.[language] || '').trim();
+    if (isPack(language) && (candidate.packTranslation?.own || wholePack) && wholeText) {
+      const m = fit(wholeText); lines = [{text:m.text, more:m.rest, helpEntry:null, language}];
     }
     // a split with a place-name / surname head and no sign before it: «Name / Nomen · Kompositum» — both readings shown
     const grammar = (f.maybeName ? 'Name / ' : '') + [f.pos, ...marks].join(' · ');
