@@ -2,7 +2,7 @@
  "lang": "pl",
  "name": "Polski",
  "format_version": 1,
- "version": "644c3dc364d0",
+ "version": "a4a33108cada",
  "source_commit": "cb3b6449b2b1c4ba35cd3c7f4e438d956b21943e",
  "exercise_files": {
   "partikeln__sentences": {
@@ -160,7 +160,7 @@
   "example-senses": {
    "source": "deutsch-home/wortschatz/example-senses.json",
    "key": "id",
-   "items": 5442,
+   "items": 5443,
    "done": 5442
   }
  },
@@ -234,7 +234,7 @@
    "done": 129
   },
   "wortschatz/example-senses.json": {
-   "items": 5442,
+   "items": 5443,
    "done": 5442
   },
   "worterbuch/german-adjective-adverbs.json": {
@@ -273,8 +273,8 @@
    "done": 50
   },
   "worterbuch/german-light.json": {
-   "items": 488,
-   "texts": 1004,
+   "items": 489,
+   "texts": 1005,
    "done": 446
   },
   "worterbuch/german-nouns.json": {

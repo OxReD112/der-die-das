@@ -8936,6 +8936,21 @@
    "word": "ü",
    "pos": "character",
    "text": "ü harfi (Alman alfabesi)"
+  },
+  {
+   "word": "pellkartoffel",
+   "pos": "noun",
+   "text": "kabuğuyla haşlanmış patates"
+  },
+  {
+   "word": "fluggerät",
+   "pos": "noun",
+   "text": "hava aracı"
+  },
+  {
+   "word": "goldbraun",
+   "pos": "adj",
+   "text": "altın kahverengisi; (kızartma, fırın için) altın sarısı"
   }
  ]
 }
