@@ -5935,13 +5935,23 @@ function apostropheText(text) {
           let headGender = genders.size === 1 ? [...genders][0] : null;
           if (genders.size > 1) {
             const cards = (lemmas.get(norm(head.lemma)) || []).filter(e => e.type === "Nomen" && e.article && norm(e.word) === norm(head.lemma));
-            const allowed = (ctx.det || ctx.contraction) && !ctx.pluralDet && head.number !== "plural" ? detGenders(ctx.detForm) : null;
+            // (a head form no twin has as its plural is a singular: die Großkunde is no plural — die decides the gender there)
+            const plurals = e => String(e.plural || "").split(/\s*,\s*/u).map(norm);
+            const singularHead = head.number !== "plural" && w.slice(at) === norm(head.lemma) && !cards.some(e => plurals(e).includes(w.slice(at)));
+            const allowed = (ctx.det || ctx.contraction) && (!ctx.pluralDet || singularHead) && head.number !== "plural" ? detGenders(ctx.detForm) : null;
             let fit = allowed ? cards.filter(e => allowed.includes(e.article)) : [];
             // one of the two cards has a rare plural (die Kunde): a plural head is the other (Großkunden, Firmenkunden — der Kunde); a singular head
             // without a determiner that decides is the rare-plural one (Kräuterkunde, Erdkunde — die Kunde)
             const rarePlural = cards.filter(e => TWIN_RARE_PLURAL.test(String(e.plural_note_en || '')));
+            // (advisor 12.12) der as the subject or the predicate nominative before a singular head — the masculine, as for the twin itself
+            // (Der Großkunde zahlt — der Kunde; der Kirchenkunde after a noun stays undecided)
+            if (fit.length !== 1 && singularHead && ctx.detForm === "der" && typeof context?.sentence === "string") {
+              const tokens = sharedTokens(context.sentence,'twinGenderByForm'), i = clickedTokenIndex(tokens,signContext.tokenOffset,hyphenated ? firstPart : spelling);
+              const masc = cards.find(e => e.article === "der");
+              if (masc && i > 0 && await derMasculineAt(context.sentence,tokens,i)) fit = [masc];
+            }
             if (fit.length !== 1 && rarePlural.length === 1 && cards.length === 2) {
-              const pluralHead = head.number === "plural" || w.slice(at) !== norm(head.lemma) || ctx.pluralDet;
+              const pluralHead = head.number === "plural" || w.slice(at) !== norm(head.lemma) || ctx.pluralDet && !singularHead;
               const pick = pluralHead ? cards.find(e => e !== rarePlural[0]) : rarePlural[0];
               if (!allowed || allowed.includes(pick.article) || pluralHead) fit = [pick];
             }
@@ -20531,6 +20541,39 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // with -e (frohe Kunde) — feminine; a bare singular after sein / werden / als (Bin … Kunde, als Kunde) — the counted masculine;
     // der not after a preposition (in erster Linie der Kunde) — masculine nominative. Otherwise the window stays.
     const TWIN_RARE_PLURAL = /^(?:The plural is rare\.|The plural is rarely used\.|Usually singular\.|Usually used in the singular\.)/u;
+    // der before a singular at tokens[at] is the masculine nominative (twin-der-predicate / twin-der-nominative) or nothing decided —
+    // der is the feminine genitive / dative as well. Shared by the twin cards (Der Kunde zahlt) and the compounds with a twin head
+    // (Der Großkunde zahlt).
+    async function derMasculineAt(sentence, tokens, at) {
+      const {start,end} = grammarClauseBounds(sentence,tokens,at);
+      // The verb analyses of token i (also with ß written ss).
+      const rows = i => verbRowsAt(tokens,i);
+      // the finite verb of the subject through the shared function (ownFiniteAt / importedFiniteRow — candidateFinite):
+      // a form of the third person singular of our verb card or of the English dictionary's verb — not the infinitive kommen of wird kommen
+      const finiteThird = async i => {
+        if ((forms.get(norm(tokens[i][0])) || []).some(e => e.type === 'Verb' && ownFiniteAt(e,tokens,i,'er/sie/es'))) return true;
+        const morph = await tokenMorphology(tokens[i],{discoverModifiers:false},'twinGenderByForm').catch(() => null);
+        return !!morph && (morph.analyses || []).some(a => a.kind === 'inflection' && canonicalPos(a.pos) === 'Verb' && importedFiniteRow([a],tokens[i][0],a.lemma,'er/sie/es'));
+      };
+      // the words of the part are looked up together, not one after another
+      const places = [];
+      for (let i = start; i <= end; i++) if (i !== at && i !== at-1 && /^\p{Ll}/u.test(tokens[i][0])) places.push(i);
+      const third = await Promise.all(places.map(finiteThird));
+      const finites = places.filter((_,k) => third[k]);
+      const pronoun = tokens.slice(start,end+1).some(t => /^(?:ich|du|er|wir|ihr|man)$/u.test(norm(t[0])));
+      // (only for the twins) werden + a participle in the part — a passive may have no subject at all (Der Kunde wurde
+      // nicht geglaubt — the feminine dative): der does not decide (Der Kunde wurde sofort bedient — the window, an accepted loss;
+      // werden without a participle keeps it: Der Kunde wird kommen)
+      const passive = finites.some(i => rows(i).some(r => r.kind === 'finite' && r.base === 'werden')) &&
+        tokens.slice(start,end+1).some((t,d) => start+d !== at && /^\p{Ll}/u.test(t[0]) && rows(start+d).some(r => r.kind === 'participle'));
+      // the predicate nominative: right after a finite sein / bleiben and closing the part (Er ist der Kunde, Das bleibt
+      // der Kunde) — a nominative even with another subject; not with a word after it (Er ist der Kunde treu — the dative)
+      if (finites.length === 1 && !passive && at === end && at-1 === finites[0]+1 && rows(finites[0]).some(r => r.kind === 'finite' && ['sein','bleiben'].includes(r.base)))
+        return 'twin-der-predicate';
+      if (finites.length === 1 && !pronoun && !passive &&
+          subjectGroupPlaced(at-1,finites[0],start,end,subordinateOpener(tokens,start))) return 'twin-der-nominative';
+      return null;
+    }
     // Two own noun cards of one word and two genders (der Kunde / die Kunde): the gender the form around it shows (see above); the window
     // otherwise.
     async function twinGenderByForm(word, context, result) {
@@ -20593,33 +20636,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return fem ? choose(fem, 'twin-der-after-preposition') : result;
       }
       if (k1 === 'der') {
-        const {start,end} = grammarClauseBounds(sentence,tokens,at);
-        // The verb analyses of token i (also with ß written ss).
-        const rows = i => verbRowsAt(tokens,i);
-        // the finite verb of the subject through the shared function (ownFiniteAt / importedFiniteRow — candidateFinite):
-        // a form of the third person singular of our verb card or of the English dictionary's verb — not the infinitive kommen of wird kommen
-        const finiteThird = async i => {
-          if ((forms.get(norm(tokens[i][0])) || []).some(e => e.type === 'Verb' && ownFiniteAt(e,tokens,i,'er/sie/es'))) return true;
-          const morph = await tokenMorphology(tokens[i],{discoverModifiers:false},'twinGenderByForm').catch(() => null);
-          return !!morph && (morph.analyses || []).some(a => a.kind === 'inflection' && canonicalPos(a.pos) === 'Verb' && importedFiniteRow([a],tokens[i][0],a.lemma,'er/sie/es'));
-        };
-        // the words of the part are looked up together, not one after another
-        const places = [];
-        for (let i = start; i <= end; i++) if (i !== at && i !== at-1 && /^\p{Ll}/u.test(tokens[i][0])) places.push(i);
-        const third = await Promise.all(places.map(finiteThird));
-        const finites = places.filter((_,k) => third[k]);
-        const pronoun = tokens.slice(start,end+1).some(t => /^(?:ich|du|er|wir|ihr|man)$/u.test(norm(t[0])));
-        // (only for the twins) werden + a participle in the part — a passive may have no subject at all (Der Kunde wurde
-        // nicht geglaubt — the feminine dative): der does not decide (Der Kunde wurde sofort bedient — the window, an accepted loss;
-        // werden without a participle keeps it: Der Kunde wird kommen)
-        const passive = finites.some(i => rows(i).some(r => r.kind === 'finite' && r.base === 'werden')) &&
-          tokens.slice(start,end+1).some((t,d) => start+d !== at && /^\p{Ll}/u.test(t[0]) && rows(start+d).some(r => r.kind === 'participle'));
-        // the predicate nominative: right after a finite sein / bleiben and closing the part (Er ist der Kunde, Das bleibt
-        // der Kunde) — a nominative even with another subject; not with a word after it (Er ist der Kunde treu — the dative)
-        if (finites.length === 1 && !passive && at === end && at-1 === finites[0]+1 && rows(finites[0]).some(r => r.kind === 'finite' && ['sein','bleiben'].includes(r.base)))
-          return choose(masc, 'twin-der-predicate');
-        if (finites.length === 1 && !pronoun && !passive &&
-            subjectGroupPlaced(at-1,finites[0],start,end,subordinateOpener(tokens,start))) return choose(masc, 'twin-der-nominative');
+        const rule = await derMasculineAt(sentence,tokens,at);
+        if (rule) return choose(masc, rule);
       }
       return result;
     }
