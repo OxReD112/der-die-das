@@ -16,8 +16,30 @@
   if (!input || !form || !results || !open || !M) return;
 
   let selected = null;
+  // 12.12.2026 (Alena): «Meine Wörter» — words marked here (the ribbon of a card) and while reading in the Bibliothek, one
+  // list; the rules are in worterbuch/marks-model.js (WorterbuchMarks), this file reads / stores and draws
+  const WM = window.WorterbuchMarks;
+  const MARKS_VIEW_KEY = "deutschWoerterbuchMarksViewV1"; // the chosen sort, on this device only
+  let marks = WM ? WM.read(storageGet(WM.KEY)) : null, reading = null, words = [];
+  // Alena 12.12, variant A: the list stands where the search is empty (nothing to open or close); typing searches the
+  // whole Wörterbuch, × or an empty field brings the list back. Kind = Alle · Wörterbuch · Bücher; in «Bücher» one
+  // book can be chosen (a menu); sort = A–Z / Neueste (a menu)
+  let marksSort = "az", marksKind = "all", marksBook = "all";
+  try { if (JSON.parse(storageGet(MARKS_VIEW_KEY) || "null")?.sort === "new") marksSort = "new"; } catch (_) {}
   // 30.11.2026 (Alena): the cards a link was tapped in, oldest first — { card, scroll }; «‹ Zurück» takes one step back
   let steps = [];
+
+  function storageGet(key) { try { return localStorage.getItem(key); } catch (_) { return null; } }
+  function storageSet(key, value) { try { localStorage.setItem(key, value); return true; } catch (_) { return false; } }
+  // the Bibliothek ribbon, closed at the top (in a book it hangs from the popup's edge; here it stands alone — Alena 12.12)
+  const RIBBON = '<svg viewBox="0 0 16 24" aria-hidden="true"><path d="M2 1.5h12v21l-6-4.3-6 4.3z"/></svg>';
+  function refreshWords() { words = WM && M.loaded() ? WM.collect(marks, reading, M.entries()) : []; }
+  // the words marked in books — read anew when the Wörterbuch opens (a book may have been read meanwhile)
+  function loadReading() {
+    const data = window.BibliothekReadingData;
+    if (!WM || !data?.exportData) return;
+    data.exportData().then(value => { reading = value; refreshWords(); render(); }, () => {});
+  }
 
   function node(tag, className, value) {
     const element = document.createElement(tag);
@@ -40,7 +62,7 @@
     if (M.loaded() || M.loading()) return;
     results.replaceChildren(loadingDots());
     M.load().then(cards => {
-      if (cards) render();
+      if (cards) { refreshWords(); render(); }
       else results.replaceChildren(node("p", "dictionary-hint", M.TEXT.loadError));
     });
   }
@@ -183,6 +205,12 @@
     // of the „‹ Zurück zur Suche“ row; home.css hides that one when this label is there)
     if (data.pos) entry.append(node("p", "dictionary-entry-pos", data.pos));
     entry.append(node("h3", "dictionary-entry-headword", data.headword));
+    if (WM) {
+      entry.classList.add("has-mark");
+      entry.append(makeMark(item));
+      const line = markedLine(item);
+      if (line) entry.append(line);
+    }
     data.blocks.forEach((block, index) => {
       if (index === data.addToWortschatzAt && data.addToWortschatz) entry.append(makeAddToWortschatz(item));
       if (block.kind === "detail") entry.append(node("p", "dictionary-entry-plural dictionary-entry-detail", block.text));
@@ -223,6 +251,7 @@
       button.type = "button";
       button.append(node("span", "dictionary-match-word", row.word));
       button.append(node("span", "dictionary-match-translation", row.translation));
+      markRow(button, row.card);
       button.addEventListener("click", event => {
         event.preventDefault();
         input.blur();
@@ -234,6 +263,108 @@
     });
     results.replaceChildren(list);
     if (data.more) results.append(node("p", "dictionary-hint", data.moreText));
+  }
+
+  // a marked word: a small mint ribbon at the right of its row (12.12)
+  function markRow(button, card) {
+    if (!WM || !WM.markOf(words, card.id).marked) return;
+    button.classList.add("is-marked");
+    const mark = node("span", "dictionary-match-mark");
+    mark.innerHTML = RIBBON;
+    button.append(mark);
+  }
+
+  // the ribbon of a card: the Wörterbuch mark on / off; the «Markiert:» line says where the word is marked
+  function makeMark(item) {
+    const state = WM.markOf(words, item.id);
+    const button = node("button", "dictionary-entry-mark");
+    button.type = "button";
+    button.setAttribute("aria-label", WM.TEXT.mark);
+    button.setAttribute("aria-pressed", String(state.marked));
+    button.innerHTML = RIBBON;
+    button.addEventListener("click", () => {
+      const next = WM.toggle(marks, item.id, Date.now());
+      if (!storageSet(WM.KEY, WM.write(next.state))) return;
+      marks = next.state;
+      refreshWords();
+      const area = scroller(), top = area?.scrollTop || 0;
+      showEntry(item);
+      if (area) { area.scrollTop = top; area.scrollLeft = 0; }
+    });
+    return button;
+  }
+  function markedLine(item) {
+    const w = words.find(x => x.id === String(item.id));
+    return w ? node("p", "dictionary-entry-marked", `${WM.TEXT.marked}: ${WM.sourcesText(w)}`) : null;
+  }
+
+  // a menu that looks like a line of text with ⌄ — the system's own list opens (on the iPhone its picker)
+  function menu(className, options, value, onChange, label) {
+    const wrap = node("label", "dictionary-marks-menu " + className);
+    const select = node("select");
+    select.setAttribute("aria-label", label);
+    options.forEach(o => { const option = node("option", "", o.label); option.value = o.id; option.selected = o.id === value; select.append(option); });
+    select.addEventListener("change", () => onChange(select.value));
+    const shown = node("span", "dictionary-marks-menu-text", (options.find(o => o.id === value) || options[0]).short || (options.find(o => o.id === value) || options[0]).label);
+    const chev = node("span", "ui-chev ui-chev-fold"); chev.setAttribute("aria-hidden", "true");
+    wrap.append(shown, chev, select);
+    return wrap;
+  }
+
+  // «Meine Wörter» where the search is empty: kind tabs (the Notizbuch tabs), a book menu in «Bücher», sort menu,
+  // the rows of the search list
+  function showMarks() {
+    if (entryBackbar) entryBackbar.hidden = true;
+    if (entryType) entryType.textContent = "";
+    const f = WM.filters(words);
+    if (marksKind !== "all" && !f.kinds.some(k => k.id === marksKind)) marksKind = "all";
+    if (marksBook !== "all" && !f.books.some(b => b.id === marksBook)) marksBook = "all";
+    const data = WM.list(words, { sort: marksSort, kind: marksKind, book: marksBook });
+    const box = node("section", "dictionary-marks");
+    box.append(node("p", "dictionary-entry-pos dictionary-marks-title", WM.TEXT.title));
+    box.append(node("p", "dictionary-marks-note", WM.TEXT.note));
+    if (f.kinds.length > 2) {
+      const tabs = node("div", "dictionary-marks-tabs");
+      tabs.setAttribute("role", "tablist");
+      f.kinds.forEach(k => {
+        const tab = node("button", "dictionary-marks-tab", k.label);
+        tab.type = "button";
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-selected", String(marksKind === k.id));
+        tab.addEventListener("click", () => { marksKind = k.id; marksBook = "all"; showMarks(); });
+        tabs.append(tab);
+      });
+      box.append(tabs);
+    }
+    const bar = node("div", "dictionary-marks-bar");
+    if (marksKind === "books" && f.books.length > 1) {
+      bar.append(menu("dictionary-marks-book", [{ id: "all", label: WM.TEXT.allBooks }, ...f.books.map(b => ({ id: b.id, label: `${b.label} · ${b.count}`, short: b.label }))],
+        marksBook, value => { marksBook = value; showMarks(); }, WM.TEXT.books));
+    } else bar.append(node("span", "dictionary-marks-count", data.countText));
+    bar.append(menu("dictionary-marks-sort", [{ id: "az", label: WM.TEXT.sortAz }, { id: "new", label: WM.TEXT.sortNew }], marksSort, value => {
+      marksSort = value;
+      storageSet(MARKS_VIEW_KEY, JSON.stringify({ sort: value }));
+      showMarks();
+    }, WM.TEXT.sort));
+    box.append(bar);
+    const list = node("div", "dictionary-matches");
+    data.rows.forEach(r => {
+      const button = node("button", "dictionary-match");
+      button.type = "button";
+      button.append(node("span", "dictionary-match-word", r.word));
+      button.append(node("span", "dictionary-match-translation", r.translation));
+      if (r.sources) button.append(node("span", "dictionary-match-source", r.sources));
+      button.addEventListener("click", () => {
+        input.blur();
+        steps.push({ marks: true, scroll: scroller()?.scrollTop || 0 });
+        selected = r.card;
+        render();
+        results.scrollIntoView?.({ block: "start" });
+      });
+      list.append(button);
+    });
+    box.append(list);
+    results.replaceChildren(box);
   }
 
   function showEntry(item) {
@@ -256,15 +387,19 @@
     else results.replaceChildren(node("p", "dictionary-hint", M.TEXT.none));
   }
 
+  // the list stands in the empty search, once there is a marked word
+  const marksHere = query => Boolean(WM) && !query.trim() && words.length > 0;
+
   function render() {
     const query = input.value;
     if (clear) clear.hidden = !query;
     if (intro) {
-      intro.hidden = Boolean(query.trim());
+      intro.hidden = Boolean(query.trim()); // stays above «Meine Wörter»: the field searches the whole Wörterbuch (Alena 12.12)
       // centred, a new line after the colon (21.11.2026, Alena)
       intro.replaceChildren(...M.TEXT.introLines().flatMap((line, i) => (i ? [node("br"), line] : [line])));
     }
     if (selected) return showEntry(selected);
+    if (marksHere(query)) return showMarks();
     show(M.decide(query));
   }
 
@@ -282,6 +417,13 @@
   }, true);
   backButton?.addEventListener("click", () => {
     const step = steps.pop();
+    if (step?.marks) { // back to «Meine Wörter», at the same place
+      selected = null;
+      render();
+      const area = scroller();
+      if (area) area.scrollTop = step.scroll;
+      return;
+    }
     if (step) { // back to the card the link was in, at the same place
       selected = step.card;
       render();
@@ -309,6 +451,9 @@
     render();
   });
   document.addEventListener("deutsch:translationlang", render);
-  open.addEventListener("click", loadDatabase);
+  open.addEventListener("click", () => { loadDatabase(); loadReading(); });
+  // the wide Home opens the Wörterbuch from the field itself: the words of the books are read when it gets the focus
+  input.addEventListener("focus", loadReading);
+  loadReading();
   render();
 })();

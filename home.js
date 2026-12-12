@@ -1271,6 +1271,13 @@ const BACKUP_MODULES = {
     storageKey: "deutschWortschatzDemoProgressV1",
     storageVersion: "deutschWortschatzDemoProgressV1"
   },
+  /* 12.12.2026: words marked in the Wörterbuch («Meine Wörter»; worterbuch/marks-model.js) — the ones marked in books are
+     in the Bibliothek module */
+  worterbuchMarks: {
+    label: "Wörterbuch · Meine Wörter",
+    storageKey: "deutschWoerterbuchMarksV1",
+    storageVersion: "deutschWoerterbuchMarksV1"
+  },
   profile: {
     label: "Name",
     storageKey: "deutschProfileV1",

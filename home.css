@@ -2986,3 +2986,72 @@ html:not(.home-wide-layout) .settings-icon-button svg {
   html.home-wide-layout .phrase-week-example { font-size: 16px; }
   html.home-wide-layout .today-number { font-size: 34px; }
 }
+
+/* 12.12.2026 (Alena): Wörterbuch · «Meine Wörter» (worterbuch.js, worterbuch/marks-model.js) — the list stands in the
+   empty search once a word is marked. The ribbon is the Bibliothek bookmark (bibliothek.css .popover-bookmark: 16 × 24,
+   line 1.7, outline --muted, marked — filled mint), closed at the top here (it stands alone). At the top right of a card
+   it marks the word; in a row of the search list a small mint one says the word is marked. Kind = the Notizbuch tabs;
+   book and sort = a line of text with ⌄ over the system's own menu. */
+.dictionary-entry-mark {
+  display: grid;
+  place-items: start center;
+  width: 44px;
+  height: 44px;
+  padding: 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.dictionary-entry-mark svg,
+.dictionary-match-mark svg {
+  display: block;
+  width: 16px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dictionary-entry-mark:active { transform: scale(0.94); }
+.dictionary-entry.has-mark { position: relative; }
+.dictionary-entry.has-mark > .dictionary-entry-pos,
+.dictionary-entry.has-mark > .dictionary-entry-headword,
+.dictionary-entry.has-mark > .dictionary-entry-marked { padding-right: 40px; } /* the ribbon's corner; the rest of the card keeps its width */
+.dictionary-entry-mark { position: absolute; top: -8px; right: 0; }
+.dictionary-entry-mark[aria-pressed="true"] { color: var(--mint); }
+.dictionary-entry-mark[aria-pressed="true"] svg { fill: currentColor; }
+.dictionary-entry-marked { margin: 4px 0 0; color: var(--mint); font-size: 12px; line-height: 1.35; }
+.dictionary-match.is-marked { position: relative; padding-right: 34px; }
+.dictionary-match-mark { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: var(--mint); }
+.dictionary-match-mark svg { width: 11px; height: 16px; fill: currentColor; }
+.dictionary-match-source { margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.3; opacity: 0.8; }
+.dictionary-marks { margin-top: 14px; text-align: left; }
+.dictionary-marks-title { margin-bottom: 2px; text-align: center; }
+.dictionary-marks-tabs { display: flex; justify-content: center; gap: 22px; border-bottom: 1px solid var(--hairline); }
+.dictionary-marks-tab { min-height: 40px; border: 0; border-bottom: 2px solid transparent; padding: 8px 0 9px; background: transparent; color: var(--muted); font: 500 14px/1.2 var(--font); cursor: pointer; }
+.dictionary-marks-tab[aria-selected="true"] { border-bottom-color: var(--mint); color: var(--text); }
+.dictionary-marks-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; border-bottom: 1px solid var(--hairline); }
+.dictionary-marks-count { color: var(--muted); font-size: 12px; }
+.dictionary-marks-menu { position: relative; display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: 44px; color: var(--secondary-text); font: 500 14px/1.25 var(--font); cursor: pointer; }
+.dictionary-marks-book { flex: 1; color: var(--text); font-weight: 600; }
+.dictionary-marks-sort { flex: none; }
+.dictionary-marks-menu-text { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dictionary-marks-menu .ui-chev { flex: none; color: var(--muted); }
+.dictionary-marks-menu select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; appearance: none; -webkit-appearance: none; border: 0; }
+.dictionary-marks .dictionary-matches { margin-top: 2px; }
+.dictionary-marks .dictionary-match { padding-left: 0; padding-right: 0; }
+.dictionary-marks .dictionary-match.is-marked { padding-right: 34px; }
+@media (min-width: 700px) and (min-height: 740px) {
+  html:not(.home-wide-layout) .dictionary-marks-tab { font-size: 16px; min-height: 46px; }
+  html:not(.home-wide-layout) .dictionary-marks-menu { font-size: 16px; min-height: 48px; }
+  html:not(.home-wide-layout) .dictionary-marks-count,
+  html:not(.home-wide-layout) .dictionary-match-source { font-size: 14px; }
+}
+.dictionary-marks-menu .ui-chev-fold { transform: translateY(-35%) rotate(135deg); } /* a menu: the arrow points down (⌄) */
+.dictionary-match-source { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dictionary-marks { border-top: 1px solid var(--hairline); padding-top: 18px; margin-top: 18px; } /* a section under the search hint */
+.dictionary-marks-note { margin: 0 0 6px; color: var(--muted); font-size: 12px; line-height: 1.35; text-align: center; }
+@media (min-width: 700px) and (min-height: 740px) { html:not(.home-wide-layout) .dictionary-marks-note { font-size: 14px; } }
