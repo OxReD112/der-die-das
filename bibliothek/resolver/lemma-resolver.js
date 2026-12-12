@@ -5919,7 +5919,7 @@ function apostropheText(text) {
         // No word to save (as the dictionary's own names): item null.
         return {source:"fallback",lemma:spelling,pos:"name",posLabel:"Name",translation,formation,item:null};
       }
-      let formation, lemma, gender = null, number = null;
+      let formation, lemma, gender = null, number = null, twinOther = null;
       if (found.compound) {
         const parts = found.compound.parts, head = parts.at(-1), at = found.compound.at.at(-1);
         if (noun) {
@@ -5947,9 +5947,13 @@ function apostropheText(text) {
             // (Der Großkunde zahlt — der Kunde; der Kirchenkunde after a noun stays undecided)
             if (fit.length !== 1 && singularHead && ctx.detForm === "der" && typeof context?.sentence === "string") {
               const tokens = sharedTokens(context.sentence,'twinGenderByForm'), i = clickedTokenIndex(tokens,signContext.tokenOffset,hyphenated ? firstPart : spelling);
-              const masc = cards.find(e => e.article === "der");
-              if (masc && i > 0 && await derMasculineAt(context.sentence,tokens,i)) fit = [masc];
+              const masc = cards.find(e => e.article === "der"), rule = masc && i > 0 ? await derMasculineAt(context.sentence,tokens,i) : null;
+              if (rule) fit = [masc];
+              // (advisor 12.12, b: the passive — the masculine first, the feminine as the other meaning, as the twin itself: Der Großkunde
+              // wurde bedient)
+              if (rule === 'twin-der-both' && !options.twinHead) twinOther = "die";
             }
+            if (options.twinHead) fit = cards.filter(e => e.article === options.twinHead);
             if (fit.length !== 1 && rarePlural.length === 1 && cards.length === 2) {
               const pluralHead = head.number === "plural" || w.slice(at) !== norm(head.lemma) || ctx.pluralDet && !singularHead;
               const pick = pluralHead ? cards.find(e => e !== rarePlural[0]) : rarePlural[0];
@@ -6045,9 +6049,15 @@ function apostropheText(text) {
       // dünnbesetzter linearer Gleichungssysteme is the declined positive)
       if (degree && (capital || !found.compound.parts.at(-1).ending &&
           /^[ \t]+\p{Ll}{3,}(?:e|en|em|er|es)[ \t]+\p{Lu}/u.test(around.slice(context.tokenOffset + spelling.length)))) return null;
-      return {source:"fallback",lemma,pos:noun ? "noun" : "adj",posLabel:noun ? "Nomen" : "Adjektiv",translation,formation,
+      const candidate = {source:"fallback",lemma,pos:noun ? "noun" : "adj",posLabel:noun ? "Nomen" : "Adjektiv",translation,formation,
         ...(degree ? {formationDegree:degree,formFeatures:{degree}} : {}),
         item:{...item,translation_en:translation.en,translation_ru:translation.ru}};
+      // (the other twin of the head, for the window: the same word with the feminine head card)
+      if (twinOther) {
+        const other = await wordFormationCandidate(word,context,{...options,twinHead:twinOther}).catch(() => null);
+        if (other?.formation?.gender && other.formation.gender !== formation.gender) candidate.twinOther = other;
+      }
+      return candidate;
     }
     // A compound noun no dictionary has as a whole, as the head of a noun group: the card of the same word formation that shows it
     // (wordFormationCandidate — gender and number of its last part; two living genders or an old meaning give no card, so no head).
@@ -20643,8 +20653,36 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // der Kunde) — a nominative even with another subject; not with a word after it (Er ist der Kunde treu — the dative)
       if (finites.length === 1 && !passive && at === end && at-1 === finites[0]+1 && rows(finites[0]).some(r => r.kind === 'finite' && ['sein','bleiben'].includes(r.base)))
         return 'twin-der-predicate';
-      if (finites.length === 1 && !pronoun && !passive &&
-          subjectGroupPlaced(at-1,finites[0],start,end,subordinateOpener(tokens,start))) return 'twin-der-nominative';
+      // (advisor 12.12) a perfect: haben / sein beside a participle that is also a finite form (hat … bezahlt — er bezahlt): the auxiliary is
+      // the part's one finite verb (Gestern hat der Großkunde bezahlt)
+      const participleLike = i => rows(i).some(r => r.kind === 'participle');
+      const perfectAux = finites.filter(i => !participleLike(i));
+      const verbsOfPart = finites.length > 1 && perfectAux.length === 1 && rows(perfectAux[0]).some(r => r.kind === 'finite' && ['haben','sein'].includes(r.base)) &&
+        finites.every(i => i === perfectAux[0] || participleLike(i)) &&
+        // (not the passive perfect: ist bedient worden — below)
+        !tokens.slice(start,end+1).some(t => norm(t[0]) === 'worden') ? perfectAux : finites;
+      // (advisor 12.12) with haben / sein, a group that can be nominative before der in the part (a determiner with a nominative form: Die
+      // Rechnung hat der Großkunde bezahlt, Ein Brief hat der Großkunde geschrieben, Das Buch hat der Kunde gehört) may be the subject — der
+      // the feminine dative: both (twin-der-both); den / dem there are no nominative (Den Brief hat der Großkunde geschrieben — der)
+      const nominativeBefore = indexRange(start, at - 2).some(i => (determinerFeatures(tokens[i][0]) || []).some(f => f.case === 'nominative'));
+      if (verbsOfPart.length === 1 && !pronoun && !passive &&
+          subjectGroupPlaced(at-1,verbsOfPart[0],start,end,subordinateOpener(tokens,start))) return nominativeBefore && rows(verbsOfPart[0]).some(r => r.kind === 'finite' && ['haben','sein'].includes(r.base)) ? 'twin-der-both' : 'twin-der-nominative';
+      // (advisor 12.12, b) the passive at a subject place — werden + a participle, or a participle + worden (ist bedient worden): der may be
+      // the masculine subject or the feminine dative of a passive without one; undecided, the masculine first (twin-der-passive). The twin
+      // cards keep their window as it is; a compound with a twin head names both, the masculine first (twin-der-both)
+      const perfectPassive = tokens.slice(start,end+1).some((t,d) => start+d !== at && norm(t[0]) === 'worden') &&
+        tokens.slice(start,end+1).some((t,d) => start+d !== at && /^\p{Ll}/u.test(t[0]) && norm(t[0]) !== 'worden' && rows(start+d).some(r => r.kind === 'participle'));
+      // (a pronoun after a preposition is no subject: von ihr bedient)
+      const subjectPronoun = tokens.slice(start,end+1).some((t,d) => /^(?:ich|du|er|wir|ihr|man)$/u.test(norm(t[0])) &&
+        !(start+d > 0 && (lemmas.get(norm(tokens[start+d-1][0])) || []).some(e => e.type === 'preposition')));
+      // (the group at the start of its part, or at a subject place of the part's one finite verb: Gestern wurde der Großkunde bedient, dass der
+      // Großkunde bedient wurde)
+      // (the participle that is also a finite form — bedient, er bedient — is no second finite verb here)
+      const auxiliaries = finites.filter(i => !rows(i).some(r => r.kind === 'participle'));
+      // (not with another nominative group before der in the part — a determiner there: Das Geld wurde der Großkunde gegeben, the dative)
+      const groupBefore = indexRange(start, at - 2).some(i => !!determinerFeatures(tokens[i][0]));
+      if ((passive || perfectPassive) && !subjectPronoun && finites.length >= 1 && (at - 1 === start ||
+          !groupBefore && auxiliaries.length === 1 && subjectGroupPlaced(at-1,auxiliaries[0],start,end,subordinateOpener(tokens,start)))) return 'twin-der-both';
       return null;
     }
     // Two own noun cards of one word and two genders (der Kunde / die Kunde): the gender the form around it shows (see above); the window
@@ -20710,7 +20748,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       if (k1 === 'der') {
         const rule = await derMasculineAt(sentence,tokens,at);
-        if (rule) return choose(masc, rule);
+        if (rule && rule !== 'twin-der-both') return choose(masc, rule);
       }
       return result;
     }
@@ -21853,7 +21891,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       if (!resolution.candidates.length && !unresolvedMeanings.length && !formNotes.length && !error) {
         const formed = await wordFormationCandidate(word,context);
-        if (formed) selection.override(resolution,'word-formation',{selected:formed,candidates:[formed],evidence:'word-formation'});
+        if (formed) selection.override(resolution,'word-formation',{selected:formed,candidates:[formed,...(formed.twinOther ? [formed.twinOther] : [])],evidence:'word-formation'});
+        // (a compound with a twin head in the passive: the window, the masculine first — as the twin itself, Der Kunde wurde bedient)
+        if (formed?.twinOther) resolution.status = 'ambiguous';
         // a word in a name slot (»Nein«, sagte Kaltwasser; Herr …, a given name before it) stays «не нашёл»: the whole
         // Russian record (Kaltwasser «холодная вода») is not asked for it
         else if (/^\p{Lu}/u.test(word) && Number.isInteger(context?.tokenOffset)) {
