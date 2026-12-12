@@ -2,7 +2,7 @@
  "lang": "tr",
  "name": "Türkçe",
  "format_version": 1,
- "version": "d1b868be058c",
+ "version": "28d6811e7aa6",
  "source_commit": "dc73eb0623e4b3efa638752fb2ec583a55f492a2",
  "exercise_files": {
   "partikeln__sentences": {
@@ -160,7 +160,7 @@
   "example-senses": {
    "source": "deutsch-home/wortschatz/example-senses.json",
    "key": "id",
-   "items": 5443,
+   "items": 5444,
    "done": 5442
   }
  },
@@ -234,7 +234,7 @@
    "done": 129
   },
   "wortschatz/example-senses.json": {
-   "items": 5443,
+   "items": 5444,
    "done": 5442
   },
   "worterbuch/german-adjective-adverbs.json": {
@@ -299,7 +299,7 @@
   },
   "worterbuch/german-verbs.json": {
    "items": 2804,
-   "texts": 10714,
+   "texts": 10732,
    "done": 2804
   },
   "ui.json": {
