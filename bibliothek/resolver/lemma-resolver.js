@@ -1677,6 +1677,21 @@ function apostropheText(text) {
     const NOTE_GLOSS = /\b(?:spelling|form|gerund|clipping|equivalent|nominalization|diminutive|plural|synonym|shorthand|short) of\b|\bagent noun\b|\binstance noun\b|^only (?:in|used)\b|\b(?:obsolete|archaic|dated)\b/iu;
     // (it is the last try: createWordFormation asks with ctx.weakSplit only when nothing else read the word — a feminine, a derivation, the
     // ß spelling come first: Kinobetreiberinnen, Strassenrennen)
+    // (advisor 9.12, а) a derived word, not a compound: the suffix of a derivation (its plural too) after a base our cards or the English
+    // dictionary know — Internationalität ← international, Näherung ← nähern, Realismus ← real, Information ← informieren — is no
+    // last-try split (not Inter + Nationalität); [suffix, plural, endings the base takes]
+    const DERIVATION = [['ität', 'itäten', ['']], ['heit', 'heiten', ['', 'e']], ['keit', 'keiten', ['', 'e']], ['ung', 'ungen', ['en', 'n']],
+      ['ismus', 'ismen', ['', 'isch']], ['ation', 'ationen', ['ieren']]];
+    // Whether w is a derivation of a known base (DERIVATION).
+    async function derivedWord(w) {
+      const s = norm(w);
+      for (const [suffix, plural, endings] of DERIVATION) for (const end of [plural, suffix]) {
+        if (!s.endsWith(end) || s.length - end.length < 3) continue;
+        const stem = s.slice(0, -end.length);
+        for (const e of endings) if ((await readings(stem + e, ['Adjektiv', 'Nomen', 'Verb'], true)).length) return true;
+      }
+      return false;
+    }
     // X-burger, -hauser, -heimer, -dorfer, -berger, -felder with an English-only last part (Burger, Hauser): the inhabitant or the
     // adjective of a place (Offenburger, Schaffhauser) — «Name / Nomen», the place and -er, not X + Burger
     const DEMONYM = {burger: 'burg', hauser: 'hausen', heimer: 'heim', dorfer: 'dorf', berger: 'berg', felder: 'feld'};
@@ -1696,11 +1711,34 @@ function apostropheText(text) {
       // a word with an adjective ending (Orthopädische, Halleschen) is no noun split
       // (an adjective has no «Name /» reading: wulstartig, bayernweit stay «не нашёл»)
       if (!ctx.weakSplit || !noun || c.parts.some(p => !p.ru && (!p.en || NOTE_GLOSS.test(p.en))) || /sch(?:e|en|er|es|em)$/u.test(w)) return r;
+      if (await derivedWord(w)) return r;
+      // (advisor 9.12, а+) a word in a Latin suffix (-ial, -iell, -iv, -ion, -ions) whose last part is that suffix with one or two
+      // letters of the base (Memo + Rial, Impe + Rial, Relat + Ion) is a word of its own, not a compound (Bau + Material stays); not a
+      // bare -al: German -tal, -saal are words (Hall + Tal, Thron + Saal)
+      const latin = norm(w).match(/(?:ial|iell|iv|ions?)$/u)?.[0], lastText = norm(c.parts.at(-1).surface || c.parts.at(-1).text || '');
+      if (latin && lastText.endsWith(latin) && lastText.length <= latin.length + 2) return r;
+      // (advisor 9.12, б) two splits, both into known parts (Weih + Wasserbecken / Weihwasser + Becken) — unclear, as found.ambiguous: no
+      // last-try split
+      if (r.ways > 1) return {ambiguous: [c]};
+      // (advisor 9.12, в) a first part that is a noun and also a verb stem (Fließ- / fließen, Hack- / hacken): the form does not choose — the
+      // part keeps both readings (alt), never the noun alone. Not a noun reached by dropping its -e or by a linking letter (Erd- of Erde,
+      // Schul- of Schule: the verb erden, schulen is a chance likeness)
+      const parts = await Promise.all(c.parts.map(async (p, k) => {
+        if (k === c.parts.length - 1 || p.pos !== 'Nomen' || p.stem || p.drop || p.link) return p;
+        // (advisor 9.12: not a verb made of the noun itself — a noun in -el / -er + -n: Zucker / zuckern, Ruder / rudern, Klingel / klingeln;
+        // the noun's card says it)
+        const denominal = m => /(?:el|er)$/u.test(norm(p.lemma)) && norm(m.lemma) === norm(p.lemma) + 'n';
+        const stem = (await modifier(w.slice(k ? c.at[k - 1] : 0, c.at[k]), 3)).filter(m => m.stem && !denominal(m)).sort(ownFirst)[0];
+        return stem ? {...p, alt: stem} : p;
+      }));
       // (its label «Name / Nomen» or «Nomen» is the context's, as for any split — a translation of a part in this or that language
       // decides nothing: advisor 8.12, principle 4; englishOnly keeps the reading where it was the last try — a joined stub, the ss
       // spelling — as before)
-      return {...c, englishOnly: true};
+      return {...c, parts, englishOnly: true};
     }
+    // (advisor 9.12) a first part that is no second way of a word: a linking -s does not follow a full vowel (-a, -i, -o, -u, -y: Pharma +
+    // Sparte, not Pharma(s) + Parte), and a plural in -s is no part of a compound (Autos-)
+    const noFirstWay = m => m.link === 's' && /[aiouy]$/u.test(norm(m.text)) || m.plural && /s$/u.test(norm(m.text));
     // Split w into two parts (three when two fail) with a known last part and a known first part at every cut; returns {parts} for one
     // split, {ambiguous} for several, null for none.
     async function splitCompound(w, noun, ctx) {
@@ -1733,7 +1771,9 @@ function apostropheText(text) {
           const hs = await headOf(w.slice(h0), 3);
           // a cut whose last part is not decided (Becken «таз» / the plural of Becke) with a known first part is a way of its own: Staubecken =
           // Stau + Becken / Staub + Ecke — two last parts, no split
-          if (!hs.length) { if (hs.undecided && noun && !shared && (await modOf(w.slice(0, i), 3)).length) undecided.push(h0); continue; }
+          // (a first part that is no way of its own — a linking -s after a full vowel, a plural in -s — does not make an undecided cut:
+          // Pharma(s) + Parte; advisor 9.12)
+          if (!hs.length) { if (hs.undecided && noun && !shared && (await modOf(w.slice(0, i), 3)).some(m => !noFirstWay(m))) undecided.push(h0); continue; }
           // An adjective with an ending stands before a noun; one without an ending does not (Zwergenreich Moria is a name).
           // When the first head does not fit, a comparative / superlative head may (ward nur noch goldgieriger).
           const head = noun ? hs[0] : adjHead(hs, ctx);
@@ -1763,7 +1803,10 @@ function apostropheText(text) {
         const all = [...splits, ...blocked.filter(b => b.parts.every(p => p.ru) && !splits.some(x => x.at[0] === b.at[0]))];
         const c = await choose(all);
         const shift = c ? null : await linkShift(all);
-        result = c && splits.includes(c) ? (c.parts.every(p => p.ru) ? c : {noRu: c}) : shift && splits.includes(shift) ? shift : {ambiguous: all};
+        // (ways: at how many places the word splits into known parts — the chosen cut, the other cuts, the cuts with an undecided last
+        // part; readings of one cut that differ by a linking letter are one way: Thron + Nachfolge / Thron(n) + Nachfolge)
+        result = c && splits.includes(c) ? (c.parts.every(p => p.ru) ? c : {noRu: c, ways: new Set([...all.filter(x => x === c || !noFirstWay(x.parts[0])).map(x => x.at[0]), ...undecided]).size})
+          : shift && splits.includes(shift) ? shift : {ambiguous: all};
       }
       if (result && !result.noRu) return result;
       // Three parts: only when two fail; every part at least 4 letters; exactly one split; nouns only (sozialpsychologisch is not sozial +
@@ -5857,19 +5900,19 @@ function apostropheText(text) {
         asName = !!found;
       }
       // a split whose part has only an English meaning — the last try
-      // (not for the «состав» line of a word with its own record — Turnschuhe is no Turn + Schuh; not when the Russian dictionary has the whole
-      // word: Hackmesser «косарь», Wolfswurz «аконит» keep their record)
-      const wholeT = typeof window !== "undefined" && window.BibliothekRussianTranslations;
-      let wholeRecord = false;
-      if (!found && !asName && !options.ignoreRecord && wholeT?.hasWhole) { try { wholeRecord = !!(await wholeT.hasWhole(word,'ru')) || /ß/u.test(word) && !!(await wholeT.hasWhole(String(word).replace(/ß/gu,'ss'),'ru')); } catch (_) {} }
-      if (!found && !asName && !options.ignoreRecord && !wholeRecord) {
+      // (not for the «состав» line of a word with its own record — Turnschuhe is no Turn + Schuh. The Russian dictionary of whole words
+      // takes no part in the split — our cards and the English dictionary decide it, the same in every language (principle 4, advisor 8.12);
+      // the Russian interface shows a whole Russian record instead of the parts by russian-translations.js (wholeRu): Fließwasser
+      // «текучая (проточная) вода», Hackmesser «косарь»; the English one — by the parts)
+      if (!found && !asName && !options.ignoreRecord) {
         found = await wordFormationCore.analyse(w,noun,{...ctx,weakSplit:true});
         if (found?.ambiguous || found && !found.compound) found = null;
       }
       if (!found) return null;
       // One part of a split as the card shows it (text, link, lemma, part of speech, source, meanings).
       const part = p => ({text:p.text,link:p.link || "",drop:!!p.drop,plural:!!p.plural,stem:!!p.stem,surface:p.surface || p.text,lemma:p.lemma,pos:p.pos,
-        source:p.source,dictionaryId:p.entry?.id || null,ru:p.ru || "",...(p.ruLabels ? {ruLabels:p.ruLabels} : {}),en:p.en || (p.entry ? String(p.entry.translation_en || "") : "")});
+        source:p.source,dictionaryId:p.entry?.id || null,ru:p.ru || "",...(p.ruLabels ? {ruLabels:p.ruLabels} : {}),en:p.en || (p.entry ? String(p.entry.translation_en || "") : ""),
+        ...(p.alt ? {alt:part(p.alt)} : {})});
       if (asName) {
         const formation = {kind:"name",parts:found.compound.parts.map(part),lemma:spelling,gender:null,number:null,pos:"Name"};
         const translation = {en:window.BibliothekMeaningDisplay?.formationText?.(formation,"en") || "",ru:window.BibliothekMeaningDisplay?.formationText?.(formation,"ru") || ""};

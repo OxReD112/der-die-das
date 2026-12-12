@@ -998,7 +998,8 @@
     if (f.kind === 'compound') {
       const parts = f.half ? f.parts.slice(0, -1) : f.parts;
       // the lines follow the parts of the word, as the heading (eulenfrei = Eule(n) + frei: Eule — …, then -frei)
-      return [...parts.map(p => gloss(p)), ...(f.half ? [fixed(L(language, ...HALF_SUFFIX[f.half]), ...HALF_SUFFIX[f.half])] : [])];
+      // (a part with two readings — a noun and a verb stem, Fließ- / fließen: both lines, the form does not choose)
+      return [...parts.flatMap(p => p.alt ? [gloss(p), gloss(p.alt)] : [gloss(p)]), ...(f.half ? [fixed(L(language, ...HALF_SUFFIX[f.half]), ...HALF_SUFFIX[f.half])] : [])];
     }
     const b = f.base;
     if (f.prefix === 'un') return [fixed(L(language, ...FORMATION_TEXT.un), ...FORMATION_TEXT.un), gloss(b)];
@@ -1073,6 +1074,14 @@
     }
     let heading = `${f.gender ? f.gender + ' ' : ''}${f.lemma}`, marks = [];
     if (f.number === 'plural') marks.push('Plural');
+    // (advisor 8.12) the pack dictionary's record of the whole compound (Waldameise «mrówka leśna», not «las · mrówka») — as the
+    // whole Russian record: a compound read by its parts (a name split stays as it is; the resolver splits nouns and adjectives only); the
+    // card's text without the record's labels (labelledText), as a dictionary card shows it
+    const wholePack = f.kind === 'compound' && !f.maybeName && !!candidate.packTranslation;
+    const wholeText = String(candidate.labelledText?.[language] || candidate.translation?.[language] || '').trim();
+    // a whole-word translation in the interface language: the Russian record (wholeRu), a pack's own word or its record of the whole
+    const wholeRu = language === 'ru' && candidate.wholeRu?.meanings?.length;
+    const wholeOwn = isPack(language) && (candidate.packTranslation?.own || wholePack) && wholeText;
     if (f.kind === 'compound') {
       const noun = f.pos === 'Nomen', last = f.parts.length - 1;
       // The name of a part in the heading: a half-suffix or suffix with its hyphen, a noun with its capital, the linking letters.
@@ -1083,7 +1092,9 @@
           : (noun && k === 0 || p.pos === 'Nomen' ? cap(p.text) : p.text);
         return `${text}${p.link ? `(${p.link})` : ''}`;
       };
-      heading += ` = ${f.parts.map(label).join(' + ')}`;
+      // (advisor 8–9.12) with a whole-word translation shown, the heading is the word alone — no «= A + B», as there is no line of
+      // the parts; the grammar keeps «Kompositum»
+      if (!wholeRu && !wholeOwn) heading += ` = ${f.parts.map(label).join(' + ')}`;
       marks.push('Kompositum');
       // a comparative / superlative last part: the degree of the word (goldgieriger — «Adjektiv · Kompositum · Komparativ»)
       if (!noun && candidate.formFeatures?.degree) marks.push(candidate.formFeatures.degree);
@@ -1093,15 +1104,11 @@
     let lines = formationLines(f, language).map(l => ({text:l.text, more:l.more, helpEntry:l.entryId ? lookup({id:l.entryId}) : null, ...(l.language ? {language:l.language} : {})}));
     // a whole Russian record of the word (Fechtmeister «тренер по фехтованию», not «фехтовать · мастер»):
     // its meanings instead of the parts, in the Russian interface; the heading and the grammar stay those of the split
-    if (language === 'ru' && candidate.wholeRu?.meanings?.length) { const m = fit(candidate.wholeRu.meanings.join('; ')); lines = [{text:m.text, more:m.rest, helpEntry:null}]; }
+    if (wholeRu) { const m = fit(candidate.wholeRu.meanings.join('; ')); lines = [{text:m.text, more:m.rest, helpEntry:null}]; }
     // (05.12.2026, Alena) a pack's own word for the whole (lang/<code>/own-words: Familienkreis «aile çevresi») — instead of its parts, as the
     // whole Russian record; the heading and the grammar stay those of the split
-    // (advisor 8.12) and the pack dictionary's record of the whole compound (Waldameise «mrówka leśna», not «las · mrówka») — as the
-    // whole Russian record: a compound read by its parts (a name split stays as it is; the resolver splits nouns and adjectives only); the
-    // card's text without the record's labels (labelledText), as a dictionary card shows it
-    const wholePack = f.kind === 'compound' && !f.maybeName && !!candidate.packTranslation;
-    const wholeText = String(candidate.labelledText?.[language] || candidate.translation?.[language] || '').trim();
-    if (isPack(language) && (candidate.packTranslation?.own || wholePack) && wholeText) {
+    // and the pack dictionary's record of the whole compound (wholePack above)
+    if (wholeOwn) {
       const m = fit(wholeText); lines = [{text:m.text, more:m.rest, helpEntry:null, language}];
     }
     // a split with a place-name / surname head and no sign before it: «Name / Nomen · Kompositum» — both readings shown

@@ -315,12 +315,17 @@
     }));
     // (advisor + user 10.11) a whole Russian record of a word the English dictionary and our cards do not know — instead of a split
     // or «не нашёл», in the Russian interface only. A split keeps its gender and number (the Russian dictionary has neither) and
-    // shows the record of its base form (Holzhackers — Holzhacker) of the same part of speech; a name split («Name / Nomen …»)
-    // stays as it is. A word without any reading: the record of the part of speech its spelling allows (a capital — a noun
+    // shows the record of its base form (Holzhackers — Holzhacker) of the same part of speech; a name split («Name / Nomen …») too
+    // (advisor 9.12: Wolfswurz «аконит», not «Wolf + Wurz»). A word without any reading: the record of the part of speech its spelling allows (a capital — a noun
     // first; lowercase — not a noun). A record whose meanings are all names (Mölln «Мёльн») is not taken.
     const plainMeanings = r => r && r.meanings.filter(m => !(r.names || []).includes(m)).length ? r : null;
-    await Promise.all(resolution.candidates.filter(c => c.formation?.kind === "compound" && !c.formation.maybeName && !c.wholeRu).map(async candidate => {
-      const f = candidate.formation, word = String(f.lemma || ""), pos = posOf(f.pos);
+    await Promise.all(resolution.candidates.filter(c => c.formation?.kind === "compound" && !c.wholeRu).map(async candidate => {
+      // (advisor 9.12) the record of the dictionary form: a plural split is looked up by its singular — the first parts as written and the
+      // last part's lemma (Großkunden — Großkunde, Fließwässer — Fließwasser), not by the form in the text
+      const f = candidate.formation, last = f.parts?.at(-1), pos = posOf(f.pos);
+      const plain = String(f.lemma || ""), surface = String(last?.surface || "");
+      const word = f.number === "plural" && last?.lemma && surface && plain.toLowerCase().endsWith(surface.toLowerCase())
+        ? plain.slice(0, plain.length - surface.length) + String(last.lemma).toLowerCase() : plain;
       try {
         if (!word || !["noun","adj","verb"].includes(pos) || !(await hasWhole(word,"ru"))) return;
         const result = plainMeanings(await lookup(word,pos));
