@@ -26580,7 +26580,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           for (let k = det; k < start; k++) if (!shown.includes(k)) shown.push(k);
         }
         // (best.choice — the expression or the separable verb of the same words; «preposition-first»)
-        return {entry:best.entry, id:"recorded-construction", spans:shown.sort((a,b) => a-b).map(span), literalWindow:!!best.m.literal_window, ...(choice ? {choice} : best.choice === true ? {choice:true} : best.choice ? {choice:best.choice} : {})};
+        // (a finite werden of the pattern is the auxiliary when the expression's own werden stands later in the clause — Er wird damit fertig
+        // werden, Wirst du damit fertig werden?: the tapped wird shows the auxiliary's card, its chain names the expression; advisor 12.12)
+        const auxAt = /\swerden$/u.test(String(best.entry.word || "")) ? best.tokens.find(k => verbRowsAt(tokens, k).some(r => r.kind === "finite" && r.base === "werden") &&
+          tokens.some((t,j) => j > Math.max(...best.tokens) && clause[j] === clause[k] && keys[j] === "werden")) : undefined;
+        return {entry:best.entry, id:"recorded-construction", spans:shown.sort((a,b) => a-b).map(span), literalWindow:!!best.m.literal_window,
+          ...(auxAt !== undefined ? {auxStart:span(auxAt).start} : {}), ...(choice ? {choice} : best.choice === true ? {choice:true} : best.choice ? {choice:best.choice} : {})};
       }
       // Komparativ + als in one part of the sentence (kleiner als, einen Kopf kleiner als, mehr Zeit als).
       // denn after a Komparativ the same way (härter denn je, aktueller denn je) — «здесь: чем».
@@ -27013,7 +27018,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // is, as before the expression; Er hätte nur Spaß gemacht → «Konjunktiv II mit machen»; advisor 6.12, registry 110)
         // (so is the window of the literal reading — literal_window of the matched pattern: Er hat das Fahrrad im Regen stehen lassen → hat
         // «Perfekt mit lassen»; advisor 8.12, group В)
-        if (!found || found.entry.type !== "Ausdruck" || found.choice || found.literalWindow || found.spans.some(x => x.start === context.tokenOffset)) continue;
+        if (!found || found.entry.type !== "Ausdruck" || found.choice || found.literalWindow || found.auxStart !== context.tokenOffset && found.spans.some(x => x.start === context.tokenOffset)) continue;
         const head = expressionGrammar(found.entry, found.spans, String(context.sentence || "")).expressionHead;
         if (!head || head.start !== span.start || head.verb !== main) continue;
         const selected = {...card, construction:{...k, expressionName:found.entry.word, expressionSpans:found.spans}};
@@ -27162,6 +27167,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (context?.noExpression) return resolution;
       let found = null, contracted = null;
       try { found = await constructionAt(word, context); } catch (_) { return resolution; } 
+      // (only when the auxiliary's own reading is sure — a window of werden keeps the expression: Er würde damit fertig werden)
+      if (found && found.auxStart === context?.tokenOffset && resolution?.status === "resolved") return resolution;
       // a contracted X's / X’s (gibt's, gab’s, Gibt’s; hat's … gegeben) is read as
       // «X es» for the expression search (es gibt) — every contraction of the sentence, whichever word is tapped; the
       // contracted word stays one highlighted word, as other contracted forms.
