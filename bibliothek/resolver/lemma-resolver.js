@@ -25458,6 +25458,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const same = (a,b) => clause[a] === clause[b];
       // Has the word a capital first letter?
       const upper = w => /^\p{Lu}/u.test(w);
+      // A determiner or an object pronoun right after token k in its part — the start of the object of a preposition at k (`next: "determiner"`).
+      const objectStartsAfter = k => !!tokens[k+1] && clause[k+1] === clause[k] &&
+        (DETERMINER_WORD.test(keys[k+1]) || /^(?:ihn|sie|es|mich|dich|uns|euch|sich|das|dies|alles|etwas|nichts|wen|was|jemanden|niemanden)$/u.test(keys[k+1]));
       // Als ob / Als wenn with a capital inside the sentence opens a verse line (… so heimisch dort,
       // Als ob es Wahrheit wär'.) — the capital is no evidence there; the pair is read as at the start of the sentence.
       const verseAsIf = j => keys[j] === "als" && ["ob","wenn"].includes(keys[j+1]) && clause[j+1] === clause[j] && /^\p{Ll}/u.test(tokens[j+1]?.[0] ?? "");
@@ -25860,6 +25863,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // den Hörer auf. is the particle of a separable verb. Marks are not tokens, so the sentence text is read.
             if (part.next === "word" && !(tokens[last+1] &&
                 !/[.!?,;:]/u.test(sentence.slice(tokens[last].index + tokens[last][0].length, tokens[last+1].index)))) continue;
+            // `next: "determiner"` (reviewer 12.12; the auf of 503 / 512 auf etwas Bezug / Einfluss nehmen) — a determiner or an object pronoun
+            // right after the part: auf + a bare noun is mostly an adverbial (auf Anfrage, auf Wunsch) and is not taken
+            if (part.next === "determiner" && !objectStartsAfter(last)) continue;
             if (part.next === "comparative" && !(tokens[last+1] && clause[last+1] === clause[last] && await comparativeToken(tokens,last+1,same))) continue;
             if (part.next === "degree" && !(tokens[last+1] && clause[last+1] === clause[last] && await degreeToken(tokens[last+1]))) continue;
             // (`not_next_same_part: true` — the list holds only with no mark between: 360 dazu etwas «вдобавок» against dazu, etwas zu sagen;
@@ -25879,6 +25885,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // `not_next_capital: true` — no capitalised word (a noun) right after the part in its clause
             // (eine Stunde nach dem anderen Termin — «другой», not «один за другим»; a list of nouns is never complete).
             if (part.not_next_capital && tokens[last+1] && clause[last+1] === clause[last] && upper(tokens[last+1][0])) continue;
+            // `not_coordinated: true` (reviewer 12.12, Funktionsverbgefüge with a bare noun) — the part is not the first of two nouns joined by und
+            // / oder: right after it und / oder and then a capitalised word or a determiner (Er nimmt Bezug und Kissen aus dem Schrank — Bezug
+            // «наволочка»); und + a lower-case word stays (Er nahm Platz und lächelte)
+            if (part.not_coordinated && tokens[last+2] && clause[last+2] === clause[last] && /^(?:und|oder|sowie)$/u.test(keys[last+1]) &&
+                (upper(tokens[last+2][0]) || DETERMINER_WORD.test(keys[last+2]))) continue;
+            // (and the first of a list with a comma: in Kraft, Ausdauer und Technik — a comma right after the part, then a capitalised word
+            // followed by und / oder / sowie or another comma; reviewer 12.12 — not a clause after the comma: Bitte nehmen Sie Platz, der Arzt kommt)
+            if (part.not_coordinated && tokens[last+2] && /^\s*,\s*$/u.test(tokenGap(sentence,tokens,last,last+1)) && upper(tokens[last+1][0]) &&
+                (/^(?:und|oder|sowie)$/u.test(keys[last+2]) || /^\s*,\s*$/u.test(tokenGap(sentence,tokens,last+1,last+2)))) continue;
             // `not_next_determiner: true` — no determiner (the shared DETERMINER_WORD) right after the part in its clause: the part opens a group of
             // its own (485: Er folgte dem Anschein nach dem Weg / nach all dem — nach + its group, not «dem Anschein nach»; reviewer 6.12).
             if (part.not_next_determiner && tokens[last+1] && clause[last+1] === clause[last] && DETERMINER_WORD.test(keys[last+1])) continue;
@@ -26162,6 +26177,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             if (m.dative_subject_choice) { const choice = dativeSubjectChoice(flat); if (choice === "no") return; if (choice === "window") subjectWindow = true; }
             if (m.other_accusative) { const other = otherAccusative(flat); if (other === "no") return; if (other === "window") subjectWindow = true; }
             if (m.nominative_subject) { const subject = nominativeSubject(flat); if (subject === "no") return; if (subject === "window") subjectWindow = true; }
+            // `nearest: [p, q, forms?]` (reviewer 12.12; 503 / 512 auf etwas Bezug / Einfluss nehmen) — part p is the word nearest to part q in
+            // the part of the sentence among the forms of p (or the listed forms — auf and darauf of the other patterns): another such word
+            // closer to q belongs there (im Hinblick auf die Wahl Einfluss auf die Partei — the second auf; auf alle Fälle Bezug darauf — darauf)
+            if (m.nearest) { const [p, q, forms] = m.nearest, at = chosen[p]?.[0], to = chosen[q]?.[0], own = new Set([].concat(forms || m.parts[p].form).map(norm));
+              // (a competitor passes the conditions of a part of its own form in the patterns of the entry: auf + a bare noun or + a dative
+              // determiner — auf Anfrage, auf dem Sofa — is none)
+              const fits = k => { const own = [].concat(matchEntry.get(m)?.match ?? m).flatMap(x => x.parts).filter(pt => [].concat(pt.form).map(norm).includes(keys[k]));
+                return !own.length || own.some(pt => (pt.next !== "determiner" || objectStartsAfter(k)) && !(pt.not_next && keys[k+1] !== undefined && partList(pt,"not_next").includes(keys[k+1]))); };
+              if (at !== undefined && to !== undefined && keys.some((key,k) => k !== at && clause[k] === clause[to] && own.has(key) && fits(k) &&
+                  Math.abs(k - to) < Math.abs(at - to))) return; }
             // `tail_choice` (advisor 5.12, 112 wie geht es): the rest of the part after the pattern decides — tailChoice below
             if (m.tail_choice) { const tail = tailChoice(flat, m, flat.some(k => particleEndAt(k, flat) >= 0)); if (tail === "no") return; if (tail === "window") subjectWindow = true; }
             if (m.subject_choice) {
@@ -27109,7 +27134,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       // No verb in the heading (vor sich hin, im Hinblick auf): no tense.
       const head = expressionHead || (outsideHead ? {text:clauseTokens[outsideHead.i][0], start:clauseTokens[outsideHead.i].index, verb:lastVerb} : null);
-      return {posLabel: fixed ? "Feste Wendung" : "Ausdruck", expressionTense: tense && tense !== "Präsens" ? tense : null, expressionHead:head,
+      // (Alena / advisor 8.12: a record of the group support_verb_construction — Funktionsverbgefüge, a light verb with the noun
+      // that carries the meaning (eine Rolle spielen, in Kraft treten) — names its type; the tense line stays as for «Feste Wendung»)
+      return {posLabel: entry.group === "support_verb_construction" ? "Funktionsverbgefüge" : fixed ? "Feste Wendung" : "Ausdruck", expressionTense: tense && tense !== "Präsens" ? tense : null, expressionHead:head,
         ...(extraSpans.length ? {expressionExtraSpans:extraSpans} : {})};
     }
     // a word of a verb chain outside an expression

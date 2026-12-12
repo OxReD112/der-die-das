@@ -1229,6 +1229,12 @@
       const hint = L(language, 'косвенная речь: так говорят или думают другие', 'reported speech');
       model = {...model, note:model.note ? `${model.note}; ${hint}` : hint};
     }
+    // a Funktionsverbgefüge (the resolver's posLabel of the group support_verb_construction) — the line of the type under the
+    // meaning (advisor 8.12; pl / tr — the languages chat).
+    if (candidate?.posLabel === 'Funktionsverbgefüge') {
+      const line = L(language, 'глагол здесь служебный — смысл несёт существительное', 'Light verb: the noun carries the meaning.');
+      model = {...model, note:model.note ? `${model.note}; ${line}` : line};
+    }
     // a card found through the new spelling names the old one (läßt — old spelling of lässt).
     const ref = resolution?.formReference;
     if (ref?.oldSpelling && candidate && candidate.source === 'main') {

@@ -73136,5 +73136,5686 @@
         "Was hat es damit auf sich?"
       ]
     }
+  },
+  {
+    "id": "expression-500",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "eine Rolle spielen",
+    "translation_ru": "играть (какую-либо) роль; иметь (какое-либо) значение",
+    "translation_en": "to play a (certain) role; to matter",
+    "example_de": "Das Wetter spielt bei der Entscheidung keine Rolle.",
+    "example_ru": "Погода в этом решении не играет никакой роли.",
+    "example_en": "The weather plays no role in the decision.",
+    "notes_ru": [
+      "Часто с отрицанием: Das spielt keine Rolle. — Это не имеет значения.",
+      "Буквально — роль в театре: Sie spielt die Rolle der Mutter."
+    ],
+    "notes_en": [
+      "Often negated: Das spielt keine Rolle. — It doesn't matter.",
+      "Literally — a part in a play: Sie spielt die Rolle der Mutter."
+    ],
+    "related_ids": [
+      "noun-1498",
+      "verb-054"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Rolle",
+    "source": "Duden, Rolle 5.2, Wendungen: «[k]eine Rolle spielen ([nicht] wichtig sein)»; «bei etwas eine Rolle spielen (beteiligt sein)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{spielen}",
+              "zu {spielen}"
+            ]
+          },
+          {
+            "form": [
+              "Rolle",
+              "Rollen"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Rolle",
+              "Rollen"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ]
+          },
+          {
+            "form": [
+              "{spielen}",
+              "zu {spielen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Das Wetter spielt bei der Entscheidung keine Rolle.",
+        "Das spielt keine Rolle.",
+        "Spielt das eine Rolle?",
+        "Geld spielte bei ihm eine große Rolle.",
+        "Sie spielt eine kleine Rolle im Film.",
+        "Das hat nie eine Rolle gespielt.",
+        "Ich weiß, dass das keine Rolle spielt."
+      ],
+      "negative": [
+        "Die Rolle war schwer.",
+        "Er spielt eine CD.",
+        "Die Kinder spielen mit einer Rolle Papier."
+      ]
+    }
+  },
+  {
+    "id": "expression-501",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "jemanden, etwas in Anspruch nehmen",
+    "translation_ru": "использовать, пользоваться (чем-либо), прибегать (к чему-либо); требовать, занимать (время, силы)",
+    "translation_en": "to make use of (something), to take advantage of; to demand, to take up (time, energy)",
+    "example_de": "Die neue Arbeit nimmt ihn sehr in Anspruch.",
+    "example_ru": "Новая работа отнимает у него много сил.",
+    "example_en": "The new job takes up a lot of his energy.",
+    "notes_ru": [
+      "Пользоваться услугой: Sie hat die Hilfe eines Anwalts in Anspruch genommen. — Она прибегла к помощи адвоката."
+    ],
+    "notes_en": [
+      "To use a service: Sie hat die Hilfe eines Anwalts in Anspruch genommen. — She made use of a lawyer's help."
+    ],
+    "related_ids": [
+      "noun-794",
+      "verb-015"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Anspruch",
+    "source": "Duden, Anspruch, Wendungen: «jemanden, etwas in Anspruch nehmen (beanspruchen; Gebrauch von etwas machen; erfordern)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "in Anspruch"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "in Anspruch"
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Die neue Arbeit nimmt ihn sehr in Anspruch.",
+        "Das nimmt viel Zeit in Anspruch.",
+        "Er nahm ihre Hilfe in Anspruch.",
+        "Die Hilfe wird gern in Anspruch genommen."
+      ],
+      "negative": [
+        "Er hat Anspruch auf Urlaub.",
+        "Er nimmt den Anspruch ernst."
+      ]
+    }
+  },
+  {
+    "id": "expression-502",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "in Kraft treten, sein",
+    "translation_ru": "вступать в силу; быть в силе (действовать)",
+    "translation_en": "to come into force; to be in force",
+    "example_de": "Das neue Gesetz tritt am ersten Januar in Kraft.",
+    "example_ru": "Новый закон вступает в силу первого января.",
+    "example_en": "The new law comes into force on the first of January.",
+    "notes_ru": [
+      "О законах, правилах, договорах. Со sein: Die alte Regel ist noch in Kraft. — Старое правило ещё действует.",
+      "Противоположность: außer Kraft treten / setzen — утратить силу / отменить."
+    ],
+    "notes_en": [
+      "Of laws, rules, contracts. With sein: Die alte Regel ist noch in Kraft. — The old rule is still in force.",
+      "Opposite: außer Kraft treten / setzen — to cease to be in force / to repeal."
+    ],
+    "related_ids": [
+      "noun-1251",
+      "verb-661"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Kraft_Energie",
+    "source": "Duden, Kraft 6, Wendungen: «in Kraft treten, sein (wirksam, gültig werden, sein)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{treten}",
+              "zu {treten}"
+            ]
+          },
+          {
+            "form": "in Kraft"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "in Kraft"
+          },
+          {
+            "form": [
+              "{treten}",
+              "zu {treten}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{sein}",
+              "zu {sein}"
+            ],
+            "not_clause_has": [
+              "{treten}"
+            ]
+          },
+          {
+            "form": "in Kraft",
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "in Kraft",
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{sein}",
+              "zu {sein}"
+            ],
+            "not_clause_has": [
+              "{treten}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Das neue Gesetz tritt am ersten Januar in Kraft.",
+        "Das Gesetz tritt in Kraft.",
+        "Wann tritt das Gesetz in Kraft?",
+        "Wir warten, bis das Gesetz in Kraft tritt.",
+        "Die Regeln sind am ersten Januar in Kraft getreten.",
+        "Das Gesetz soll morgen in Kraft treten.",
+        "Das Gesetz ist seit Mai in Kraft."
+      ],
+      "negative": [
+        "Er tritt mit aller Kraft gegen die Tür.",
+        "Die Kraft des Gesetzes ist groß.",
+        "Er ist mit seiner Kraft am Ende."
+      ]
+    }
+  },
+  {
+    "id": "expression-503",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "auf etwas Bezug nehmen",
+    "translation_ru": "(офиц.) ссылаться (на что-либо)",
+    "translation_en": "(officialese) to refer (to something)",
+    "example_de": "Wir nehmen Bezug auf Ihr Schreiben vom 3. März.",
+    "example_ru": "Ссылаемся на ваше письмо от 3 марта.",
+    "example_en": "We refer to your letter of 3 March.",
+    "notes_ru": [
+      "Типично для деловых писем. Ср. in Bezug auf — относительно."
+    ],
+    "notes_en": [
+      "Typical of business letters. Cf. in Bezug auf — regarding."
+    ],
+    "related_ids": [
+      "noun-2586",
+      "verb-015",
+      "expression-156"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Bezug",
+    "source": "Duden, Bezug 4, Wendungen: «auf etwas Bezug nehmen (Amtssprache: sich auf etwas beziehen)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": "auf",
+            "next": "determiner",
+            "not_next": [
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "diesem",
+              "dieser",
+              "jenem",
+              "jener",
+              "meinem",
+              "meiner",
+              "deinem",
+              "deiner",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "unserem",
+              "unserer",
+              "eurem",
+              "eurer",
+              "keinem",
+              "keiner",
+              "welchem",
+              "welcher",
+              "jedem",
+              "jeder",
+              "manchem",
+              "mancher"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "nearest": [
+          2,
+          1,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "auf",
+            "next": "determiner",
+            "not_next": [
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "diesem",
+              "dieser",
+              "jenem",
+              "jener",
+              "meinem",
+              "meiner",
+              "deinem",
+              "deiner",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "unserem",
+              "unserer",
+              "eurem",
+              "eurer",
+              "keinem",
+              "keiner",
+              "welchem",
+              "welcher",
+              "jedem",
+              "jeder",
+              "manchem",
+              "mancher"
+            ]
+          },
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "nearest": [
+          1,
+          2,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "auf",
+            "next": "determiner",
+            "not_next": [
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "diesem",
+              "dieser",
+              "jenem",
+              "jener",
+              "meinem",
+              "meiner",
+              "deinem",
+              "deiner",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "unserem",
+              "unserer",
+              "eurem",
+              "eurer",
+              "keinem",
+              "keiner",
+              "welchem",
+              "welcher",
+              "jedem",
+              "jeder",
+              "manchem",
+              "mancher"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nearest": [
+          2,
+          0,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": "auf",
+            "next": "determiner",
+            "not_next": [
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "diesem",
+              "dieser",
+              "jenem",
+              "jener",
+              "meinem",
+              "meiner",
+              "deinem",
+              "deiner",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "unserem",
+              "unserer",
+              "eurem",
+              "eurer",
+              "keinem",
+              "keiner",
+              "welchem",
+              "welcher",
+              "jedem",
+              "jeder",
+              "manchem",
+              "mancher"
+            ]
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nearest": [
+          1,
+          0,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "auf",
+            "next": "determiner",
+            "not_next": [
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "diesem",
+              "dieser",
+              "jenem",
+              "jener",
+              "meinem",
+              "meiner",
+              "deinem",
+              "deiner",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "unserem",
+              "unserer",
+              "eurem",
+              "eurer",
+              "keinem",
+              "keiner",
+              "welchem",
+              "welcher",
+              "jedem",
+              "jeder",
+              "manchem",
+              "mancher"
+            ]
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "nearest": [
+          0,
+          2,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "auf",
+            "next": "determiner",
+            "not_next": [
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "diesem",
+              "dieser",
+              "jenem",
+              "jener",
+              "meinem",
+              "meiner",
+              "deinem",
+              "deiner",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "unserem",
+              "unserer",
+              "eurem",
+              "eurer",
+              "keinem",
+              "keiner",
+              "welchem",
+              "welcher",
+              "jedem",
+              "jeder",
+              "manchem",
+              "mancher"
+            ]
+          },
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "nearest": [
+          0,
+          1,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "nearest": [
+          2,
+          1,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          },
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "nearest": [
+          1,
+          2,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nearest": [
+          2,
+          0,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nearest": [
+          1,
+          0,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "nearest": [
+          0,
+          2,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          },
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "nearest": [
+          0,
+          1,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Bezug",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Wir nehmen Bezug auf Ihr Schreiben vom 3. März.",
+        "Er nimmt Bezug auf den Brief.",
+        "Wir nehmen Bezug auf Ihr Schreiben.",
+        "Er hat in seiner Rede auf das Buch Bezug genommen.",
+        "Er nimmt auf den Brief Bezug.",
+        "Er nahm darauf Bezug.",
+        "Worauf nimmt er Bezug?"
+      ],
+      "negative": [
+        "In Bezug auf den Brief sagte er nichts.",
+        "Der Bezug der Wohnung ist im Mai.",
+        "Er stellt sich auf den Stuhl."
+      ]
+    }
+  },
+  {
+    "id": "expression-504",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "Platz nehmen",
+    "translation_ru": "(высок.) садиться, занимать место",
+    "translation_en": "(elevated) to take a seat, to sit down",
+    "example_de": "Bitte nehmen Sie Platz, der Arzt kommt gleich.",
+    "example_ru": "Садитесь, пожалуйста, врач сейчас придёт.",
+    "example_en": "Please take a seat, the doctor will be with you shortly.",
+    "notes_ru": [
+      "Вежливее, чем sich setzen. Не путать: Platz machen — уступить место, посторониться."
+    ],
+    "notes_en": [
+      "More polite than sich setzen. Do not confuse: Platz machen — to make room."
+    ],
+    "related_ids": [
+      "noun-240",
+      "verb-015",
+      "verb-320"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Platz",
+    "source": "Duden, Platz 3, Wendungen: «Platz nehmen (gehoben: sich setzen)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "Platz",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_clause_has": [
+              "in Anspruch"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Platz",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_clause_has": [
+              "in Anspruch"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Bitte nehmen Sie Platz, der Arzt kommt gleich.",
+        "Bitte nehmen Sie Platz!",
+        "Sie nehmen Platz.",
+        "Sie nimmt nicht Platz.",
+        "Er bat uns, Platz zu nehmen.",
+        "Er hat am Tisch Platz genommen."
+      ],
+      "negative": [
+        "Er nimmt den Platz am Fenster.",
+        "Er nimmt seinen Platz ein.",
+        "Wir haben hier viel Platz."
+      ]
+    }
+  },
+  {
+    "id": "expression-505",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "jemanden, etwas infrage / in Frage stellen",
+    "translation_ru": "ставить под сомнение (что-либо), сомневаться (в чём-либо); ставить под угрозу",
+    "translation_en": "to call into question, to question; to put at risk",
+    "example_de": "Der Streik stellt den ganzen Zeitplan infrage.",
+    "example_ru": "Забастовка ставит под угрозу весь график.",
+    "example_en": "The strike puts the whole schedule at risk.",
+    "notes_ru": [
+      "Оба написания: infrage und in Frage. Сомнение: Niemand stellt seine Ehrlichkeit infrage. — Никто не сомневается в его честности.",
+      "Ср. infrage kommen — подходить, рассматриваться."
+    ],
+    "notes_en": [
+      "Both spellings: infrage and in Frage. Doubt: Niemand stellt seine Ehrlichkeit infrage. — Nobody questions his honesty.",
+      "Cf. infrage kommen — to be an option."
+    ],
+    "related_ids": [
+      "noun-003",
+      "verb-189",
+      "expression-422"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/infrage",
+    "source": "Duden, Frage, Wendungen → infrage: «etwas infrage stellen (etwas bezweifeln; etwas gefährden, ungewiss machen)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{stellen}",
+              "zu {stellen}"
+            ]
+          },
+          {
+            "form": [
+              "infrage",
+              "in Frage"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "infrage",
+              "in Frage"
+            ]
+          },
+          {
+            "form": [
+              "{stellen}",
+              "zu {stellen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Der Streik stellt den ganzen Zeitplan infrage.",
+        "Er stellt alles infrage.",
+        "Das wurde in Frage gestellt.",
+        "Niemand stellt seine Ehrlichkeit in Frage."
+      ],
+      "negative": [
+        "Das kommt nicht infrage.",
+        "Er stellt eine Frage.",
+        "Die Frage stellt sich nicht."
+      ]
+    }
+  },
+  {
+    "id": "expression-506",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "zu etwas Stellung nehmen",
+    "translation_ru": "высказываться (о чём-либо), выражать (своё) мнение (по поводу чего-либо)",
+    "translation_en": "to comment (on something), to give one's opinion (on something)",
+    "example_de": "Der Minister wollte zu den Vorwürfen keine Stellung nehmen.",
+    "example_ru": "Министр не захотел высказываться по поводу обвинений.",
+    "example_en": "The minister did not want to comment on the accusations.",
+    "notes_ru": [
+      "für / gegen jemanden Stellung nehmen — встать на (чью-либо) сторону / выступить против."
+    ],
+    "notes_en": [
+      "für / gegen jemanden Stellung nehmen — to side with / against someone."
+    ],
+    "related_ids": [
+      "noun-4675",
+      "verb-015"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Stellung",
+    "source": "Duden, Stellung, Wendungen: «zu etwas Stellung nehmen (seine Meinung zu etwas äußern)»; «für, gegen jemanden, etwas Stellung nehmen (Partei ergreifen)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "Stellung",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Stellung",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Der Minister wollte zu den Vorwürfen keine Stellung nehmen.",
+        "Er nahm dazu keine Stellung.",
+        "Ich weiß, dass er dazu Stellung nimmt.",
+        "Er nahm gestern im Ausschuss zu dem Plan Stellung.",
+        "Du musst dazu Stellung nehmen."
+      ],
+      "negative": [
+        "Die Soldaten nahmen die Stellung.",
+        "Seine Stellung in der Firma ist gut."
+      ]
+    }
+  },
+  {
+    "id": "expression-507",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "in Erscheinung treten",
+    "translation_ru": "проявляться, становиться заметным",
+    "translation_en": "to become apparent, to appear",
+    "example_de": "Die Folgen der Krise traten erst Jahre später in Erscheinung.",
+    "example_ru": "Последствия кризиса проявились лишь годы спустя.",
+    "example_en": "The consequences of the crisis only became apparent years later.",
+    "notes_ru": [
+      "О людях: Er tritt in der Öffentlichkeit kaum in Erscheinung. — Он почти не появляется на публике."
+    ],
+    "notes_en": [
+      "Of people: Er tritt in der Öffentlichkeit kaum in Erscheinung. — He hardly appears in public."
+    ],
+    "related_ids": [
+      "noun-2620",
+      "verb-661"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Erscheinung",
+    "source": "Duden, Erscheinung 1, Wendungen: «in Erscheinung treten (sichtbar, erkennbar werden)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{treten}",
+              "zu {treten}"
+            ]
+          },
+          {
+            "form": "in Erscheinung"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "in Erscheinung"
+          },
+          {
+            "form": [
+              "{treten}",
+              "zu {treten}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Die Folgen der Krise traten erst Jahre später in Erscheinung.",
+        "Er tritt kaum in Erscheinung.",
+        "Die Krankheit ist erst spät in Erscheinung getreten."
+      ],
+      "negative": [
+        "Die Erscheinung des Buches war spät.",
+        "Er tritt in den Garten."
+      ]
+    }
+  },
+  {
+    "id": "expression-508",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "einer Sache Folge leisten",
+    "translation_ru": "выполнять, исполнять (требование, приказ), следовать (указанию)",
+    "translation_en": "to comply (with something), to obey, to follow (an instruction)",
+    "example_de": "Die Zeugen leisteten der Vorladung Folge.",
+    "example_ru": "Свидетели явились по вызову.",
+    "example_en": "The witnesses complied with the summons.",
+    "notes_ru": [
+      "Канцелярский стиль. Ср. etwas zur Folge haben — повлечь за собой."
+    ],
+    "notes_en": [
+      "Formal style. Cf. etwas zur Folge haben — to result in."
+    ],
+    "related_ids": [
+      "noun-1065",
+      "verb-587",
+      "expression-397"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Folge",
+    "source": "Duden, Folge, Wendungen: «einer Sache Folge leisten (einer Aufforderung entsprechen, nachkommen)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{leisten}",
+              "zu {leisten}"
+            ]
+          },
+          {
+            "form": "Folge",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Folge",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{leisten}",
+              "zu {leisten}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Die Zeugen leisteten der Vorladung Folge.",
+        "Er leistete der Aufforderung Folge.",
+        "Der Aufforderung wurde Folge geleistet.",
+        "Sie weigerte sich, dem Befehl Folge zu leisten."
+      ],
+      "negative": [
+        "Das hat einen Streit zur Folge.",
+        "In der Folge kam es zu Streit.",
+        "Die Folge war ein Streit."
+      ]
+    }
+  },
+  {
+    "id": "expression-509",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "zur Debatte stehen",
+    "translation_ru": "обсуждаться, стоять на повестке; быть под вопросом",
+    "translation_en": "to be under discussion, to be at issue",
+    "example_de": "Eine Erhöhung der Gebühren steht im Moment nicht zur Debatte.",
+    "example_ru": "Повышение сборов сейчас не обсуждается.",
+    "example_en": "A rise in fees is not under discussion at the moment.",
+    "notes_ru": [
+      "Часто с отрицанием: Das steht nicht zur Debatte. — Об этом не может быть и речи."
+    ],
+    "notes_en": [
+      "Often negated: Das steht nicht zur Debatte. — That is out of the question."
+    ],
+    "related_ids": [
+      "noun-3051",
+      "verb-188"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Debatte",
+    "source": "Duden, Debatte, Wendungen: «zur Debatte stehen (→ zur Diskussion stehen: als Frage anstehen)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{stehen}",
+              "zu {stehen}"
+            ]
+          },
+          {
+            "form": "zur Debatte"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "zur Debatte"
+          },
+          {
+            "form": [
+              "{stehen}",
+              "zu {stehen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Eine Erhöhung der Gebühren steht im Moment nicht zur Debatte.",
+        "Das steht nicht zur Debatte.",
+        "Heute stehen zwei Pläne zur Debatte."
+      ],
+      "negative": [
+        "Die Debatte steht im Mittelpunkt.",
+        "Er stand nach der Debatte auf."
+      ]
+    }
+  },
+  {
+    "id": "expression-510",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "zum Einsatz kommen",
+    "translation_ru": "использоваться, применяться, вводиться в действие",
+    "translation_en": "to be used, to be deployed",
+    "example_de": "Bei dem Brand kamen auch Hubschrauber zum Einsatz.",
+    "example_ru": "При тушении пожара использовались и вертолёты.",
+    "example_en": "Helicopters were also deployed in the fire.",
+    "notes_ru": [
+      "По смыслу — пассив: = eingesetzt werden."
+    ],
+    "notes_en": [
+      "In meaning a passive: = eingesetzt werden."
+    ],
+    "related_ids": [
+      "noun-2614",
+      "verb-005"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/kommen",
+    "source": "Duden, kommen 20: «verblasst in festen Verbindungen mit Verbalabstrakta …»: zum Einsatz kommen (eingesetzt werden)",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{kommen}",
+              "zu {kommen}"
+            ]
+          },
+          {
+            "form": "zum Einsatz",
+            "not_next_determiner": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "zum Einsatz",
+            "not_next_determiner": true
+          },
+          {
+            "form": [
+              "{kommen}",
+              "zu {kommen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Bei dem Brand kamen auch Hubschrauber zum Einsatz.",
+        "Hier kommen Drohnen zum Einsatz.",
+        "Die Technik ist schon zum Einsatz gekommen."
+      ],
+      "negative": [
+        "Der Einsatz kommt spät.",
+        "Er fährt zum Einsatz."
+      ]
+    }
+  },
+  {
+    "id": "expression-511",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "Widerstand leisten",
+    "translation_ru": "оказывать сопротивление, сопротивляться",
+    "translation_en": "to put up resistance, to resist",
+    "example_de": "Der Einbrecher leistete bei der Festnahme keinen Widerstand.",
+    "example_ru": "Взломщик не оказал сопротивления при задержании.",
+    "example_en": "The burglar put up no resistance when he was arrested.",
+    "notes_ru": [
+      "Кому — в Dativ: jemandem, einer Sache Widerstand leisten."
+    ],
+    "notes_en": [
+      "To whom — Dativ: jemandem, einer Sache Widerstand leisten."
+    ],
+    "related_ids": [
+      "noun-3708",
+      "verb-587"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/leisten",
+    "source": "Duden, leisten 1.4: Widerstand leisten (sich widersetzen)",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{leisten}",
+              "zu {leisten}"
+            ]
+          },
+          {
+            "form": "Widerstand",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Widerstand",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{leisten}",
+              "zu {leisten}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Der Einbrecher leistete bei der Festnahme keinen Widerstand.",
+        "Sie leisteten Widerstand.",
+        "Er leistete keinen Widerstand.",
+        "Die Tür hat lange Widerstand geleistet."
+      ],
+      "negative": [
+        "Der Widerstand ist groß.",
+        "Er leistet viel."
+      ]
+    }
+  },
+  {
+    "id": "expression-512",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "auf etwas Einfluss nehmen",
+    "translation_ru": "влиять, оказывать влияние (на что-либо)",
+    "translation_en": "to influence (something), to exert influence (on something)",
+    "example_de": "Die Eltern wollen auf die Schulwahl ihrer Kinder Einfluss nehmen.",
+    "example_ru": "Родители хотят влиять на выбор школы для своих детей.",
+    "example_en": "Parents want to influence the choice of their children's school.",
+    "notes_ru": [
+      "= beeinflussen; также auf jemanden Einfluss nehmen."
+    ],
+    "notes_en": [
+      "= beeinflussen; also auf jemanden Einfluss nehmen."
+    ],
+    "related_ids": [
+      "noun-994",
+      "verb-015"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/nehmen",
+    "source": "Duden, nehmen 24 (in verblasster Bedeutung): auf etwas Einfluss nehmen (beeinflussen)",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": "auf",
+            "next": "determiner",
+            "not_next": [
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "diesem",
+              "dieser",
+              "jenem",
+              "jener",
+              "meinem",
+              "meiner",
+              "deinem",
+              "deiner",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "unserem",
+              "unserer",
+              "eurem",
+              "eurer",
+              "keinem",
+              "keiner",
+              "welchem",
+              "welcher",
+              "jedem",
+              "jeder",
+              "manchem",
+              "mancher"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "nearest": [
+          2,
+          1,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "auf",
+            "next": "determiner",
+            "not_next": [
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "diesem",
+              "dieser",
+              "jenem",
+              "jener",
+              "meinem",
+              "meiner",
+              "deinem",
+              "deiner",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "unserem",
+              "unserer",
+              "eurem",
+              "eurer",
+              "keinem",
+              "keiner",
+              "welchem",
+              "welcher",
+              "jedem",
+              "jeder",
+              "manchem",
+              "mancher"
+            ]
+          },
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "nearest": [
+          1,
+          2,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "auf",
+            "next": "determiner",
+            "not_next": [
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "diesem",
+              "dieser",
+              "jenem",
+              "jener",
+              "meinem",
+              "meiner",
+              "deinem",
+              "deiner",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "unserem",
+              "unserer",
+              "eurem",
+              "eurer",
+              "keinem",
+              "keiner",
+              "welchem",
+              "welcher",
+              "jedem",
+              "jeder",
+              "manchem",
+              "mancher"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nearest": [
+          2,
+          0,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": "auf",
+            "next": "determiner",
+            "not_next": [
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "diesem",
+              "dieser",
+              "jenem",
+              "jener",
+              "meinem",
+              "meiner",
+              "deinem",
+              "deiner",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "unserem",
+              "unserer",
+              "eurem",
+              "eurer",
+              "keinem",
+              "keiner",
+              "welchem",
+              "welcher",
+              "jedem",
+              "jeder",
+              "manchem",
+              "mancher"
+            ]
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nearest": [
+          1,
+          0,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "auf",
+            "next": "determiner",
+            "not_next": [
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "diesem",
+              "dieser",
+              "jenem",
+              "jener",
+              "meinem",
+              "meiner",
+              "deinem",
+              "deiner",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "unserem",
+              "unserer",
+              "eurem",
+              "eurer",
+              "keinem",
+              "keiner",
+              "welchem",
+              "welcher",
+              "jedem",
+              "jeder",
+              "manchem",
+              "mancher"
+            ]
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "nearest": [
+          0,
+          2,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "auf",
+            "next": "determiner",
+            "not_next": [
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "diesem",
+              "dieser",
+              "jenem",
+              "jener",
+              "meinem",
+              "meiner",
+              "deinem",
+              "deiner",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "unserem",
+              "unserer",
+              "eurem",
+              "eurer",
+              "keinem",
+              "keiner",
+              "welchem",
+              "welcher",
+              "jedem",
+              "jeder",
+              "manchem",
+              "mancher"
+            ]
+          },
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "nearest": [
+          0,
+          1,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "nearest": [
+          2,
+          1,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          },
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "nearest": [
+          1,
+          2,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nearest": [
+          2,
+          0,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nearest": [
+          1,
+          0,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "nearest": [
+          0,
+          2,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "darauf",
+              "worauf",
+              "drauf"
+            ]
+          },
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "nearest": [
+          0,
+          1,
+          [
+            "auf",
+            "darauf",
+            "worauf",
+            "drauf"
+          ]
+        ],
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Einfluss",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Die Eltern wollen auf die Schulwahl ihrer Kinder Einfluss nehmen.",
+        "Er versucht, auf die Wahl Einfluss zu nehmen.",
+        "Er nimmt Einfluss auf die Wahl."
+      ],
+      "negative": [
+        "Er hat großen Einfluss.",
+        "Unter dem Einfluss nahm er ein Taxi."
+      ]
+    }
+  },
+  {
+    "id": "expression-513",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "Beachtung finden",
+    "translation_ru": "привлекать внимание, быть замеченным",
+    "translation_en": "to attract attention, to be noticed",
+    "example_de": "Sein erstes Buch fand kaum Beachtung.",
+    "example_ru": "Его первая книга почти не привлекла внимания.",
+    "example_en": "His first book was hardly noticed.",
+    "notes_ru": [
+      "= beachtet werden."
+    ],
+    "notes_en": [
+      "= beachtet werden."
+    ],
+    "related_ids": [
+      "noun-3952",
+      "verb-041"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Beachtung",
+    "source": "Duden, Beachtung: Beachtung finden (beachtet werden)",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{finden}",
+              "zu {finden}"
+            ]
+          },
+          {
+            "form": "Beachtung",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Beachtung",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{finden}",
+              "zu {finden}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Sein erstes Buch fand kaum Beachtung.",
+        "Das Buch fand kaum Beachtung.",
+        "Seine Arbeit hat keine Beachtung gefunden."
+      ],
+      "negative": [
+        "Er findet die Beachtung der Regeln wichtig.",
+        "Die Beachtung der Regeln ist Pflicht."
+      ]
+    }
+  },
+  {
+    "id": "expression-514",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "etwas zur Kenntnis nehmen",
+    "translation_ru": "принимать к сведению, отмечать (что-либо)",
+    "translation_en": "to take note (of something), to acknowledge",
+    "example_de": "Ich habe Ihre Kündigung zur Kenntnis genommen.",
+    "example_ru": "Я принял ваше заявление об увольнении к сведению.",
+    "example_en": "I have taken note of your resignation.",
+    "notes_ru": [
+      "О людях: Er nahm sie gar nicht zur Kenntnis. — Он её вообще не замечал."
+    ],
+    "notes_en": [
+      "Of people: Er nahm sie gar nicht zur Kenntnis. — He took no notice of her at all."
+    ],
+    "related_ids": [
+      "noun-621",
+      "verb-015"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Kenntnis",
+    "source": "Duden, Kenntnis, Wendungen: «etwas zur Kenntnis nehmen (etwas entgegennehmen, registrieren)»; «jemanden zur Kenntnis nehmen (jemanden beachten)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          },
+          {
+            "form": "zur Kenntnis"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "zur Kenntnis"
+          },
+          {
+            "form": [
+              "{nehmen}",
+              "zu {nehmen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Ich habe Ihre Kündigung zur Kenntnis genommen.",
+        "Ich nehme das zur Kenntnis.",
+        "Der Bericht wurde zur Kenntnis genommen."
+      ],
+      "negative": [
+        "Er hat gute Kenntnisse.",
+        "Nach meiner Kenntnis nimmt er den Zug."
+      ]
+    }
+  },
+  {
+    "id": "expression-515",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "etwas zum Abschluss bringen",
+    "translation_ru": "завершать, доводить до конца",
+    "translation_en": "to bring (something) to a close, to complete",
+    "example_de": "Wir wollen das Projekt bis Ende des Jahres zum Abschluss bringen.",
+    "example_ru": "Мы хотим завершить проект до конца года.",
+    "example_en": "We want to complete the project by the end of the year.",
+    "notes_ru": [
+      "= abschließen, beenden. Ср. zum Abschluss kommen — завершаться."
+    ],
+    "notes_en": [
+      "= abschließen, beenden. Cf. zum Abschluss kommen — to come to an end."
+    ],
+    "related_ids": [
+      "noun-772",
+      "verb-038"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Abschluss",
+    "source": "Duden, Abschluss 3.1: etwas zum Abschluss bringen (abschließen, beenden)",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": "zum Abschluss",
+            "clause_start": true,
+            "not_clause_has": [
+              "nach",
+              "heim",
+              "nachhause",
+              "ins",
+              "in die",
+              "in den",
+              "in das",
+              "zur Schule",
+              "zum Bahnhof",
+              "zur Arbeit",
+              "zum Arzt",
+              "zurück",
+              "hinaus",
+              "hinein",
+              "nach Hause"
+            ]
+          },
+          {
+            "form": [
+              "{bringen}",
+              "zu {bringen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "literal_window": true,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{bringen}",
+              "zu {bringen}"
+            ]
+          },
+          {
+            "form": "zum Abschluss",
+            "not_clause_has": [
+              "nach",
+              "heim",
+              "nachhause",
+              "ins",
+              "in die",
+              "in den",
+              "in das",
+              "zur Schule",
+              "zum Bahnhof",
+              "zur Arbeit",
+              "zum Arzt",
+              "zurück",
+              "hinaus",
+              "hinein",
+              "nach Hause"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "zum Abschluss",
+            "not_clause_has": [
+              "nach",
+              "heim",
+              "nachhause",
+              "ins",
+              "in die",
+              "in den",
+              "in das",
+              "zur Schule",
+              "zum Bahnhof",
+              "zur Arbeit",
+              "zum Arzt",
+              "zurück",
+              "hinaus",
+              "hinein",
+              "nach Hause"
+            ]
+          },
+          {
+            "form": [
+              "{bringen}",
+              "zu {bringen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Wir wollen das Projekt bis Ende des Jahres zum Abschluss bringen.",
+        "Wir bringen das Projekt zum Abschluss.",
+        "Sie haben die Gespräche erfolgreich zum Abschluss gebracht."
+      ],
+      "negative": [
+        "Zum Abschluss bringt er uns nach Hause.",
+        "Er bringt uns zum Abschluss in die Stadt.",
+        "Zum Abschluss sang er ein Lied."
+      ]
+    }
+  },
+  {
+    "id": "expression-516",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "Zustimmung finden",
+    "translation_ru": "встречать одобрение, находить поддержку",
+    "translation_en": "to meet with approval, to find support",
+    "example_de": "Der Vorschlag fand bei allen Kollegen Zustimmung.",
+    "example_ru": "Предложение встретило одобрение у всех коллег.",
+    "example_en": "The proposal met with approval from all colleagues.",
+    "notes_ru": [
+      "У кого — bei + Dativ: bei jemandem Zustimmung finden."
+    ],
+    "notes_en": [
+      "From whom — bei + Dativ: bei jemandem Zustimmung finden."
+    ],
+    "related_ids": [
+      "noun-1805",
+      "verb-041"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Zustimmung",
+    "source": "Duden, Zustimmung: Zustimmung finden (Beifall finden, begrüßt werden)",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{finden}",
+              "zu {finden}"
+            ]
+          },
+          {
+            "form": "Zustimmung",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Zustimmung",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{finden}",
+              "zu {finden}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Der Vorschlag fand bei allen Kollegen Zustimmung.",
+        "Der Vorschlag fand breite Zustimmung.",
+        "Der Plan hat allgemeine Zustimmung gefunden."
+      ],
+      "negative": [
+        "Er gibt seine Zustimmung.",
+        "Ohne Zustimmung findet er keinen Job."
+      ]
+    }
+  },
+  {
+    "id": "expression-517",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "einen Antrag stellen",
+    "translation_ru": "подавать заявление, ходатайство (о чём-либо)",
+    "translation_en": "to submit an application, to file a request",
+    "example_de": "Sie hat beim Amt einen Antrag auf Wohngeld gestellt.",
+    "example_ru": "Она подала в ведомство заявление на пособие на жильё.",
+    "example_en": "She applied to the office for housing benefit.",
+    "notes_ru": [
+      "О чём — auf + Akkusativ: einen Antrag auf Asyl stellen. = beantragen."
+    ],
+    "notes_en": [
+      "For what — auf + Akkusativ: einen Antrag auf Asyl stellen. = beantragen."
+    ],
+    "related_ids": [
+      "noun-795",
+      "verb-189"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/stellen",
+    "source": "Duden, stellen 16 (in verblasster Bedeutung in Verbindung mit bestimmten Substantiven): einen Antrag stellen (beantragen)",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{stellen}",
+              "zu {stellen}"
+            ]
+          },
+          {
+            "form": [
+              "Antrag",
+              "Anträge",
+              "Anträgen"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ],
+            "not_clause_has": [
+              "auf den",
+              "auf die",
+              "auf das",
+              "aufs",
+              "in den",
+              "in die",
+              "in das",
+              "ins",
+              "an den",
+              "an die",
+              "an das",
+              "ans",
+              "unter den",
+              "unter die",
+              "neben den",
+              "neben die",
+              "vor den",
+              "vor die",
+              "hinter den",
+              "hinter die"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Antrag",
+              "Anträge",
+              "Anträgen"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ],
+            "not_clause_has": [
+              "auf den",
+              "auf die",
+              "auf das",
+              "aufs",
+              "in den",
+              "in die",
+              "in das",
+              "ins",
+              "an den",
+              "an die",
+              "an das",
+              "ans",
+              "unter den",
+              "unter die",
+              "neben den",
+              "neben die",
+              "vor den",
+              "vor die",
+              "hinter den",
+              "hinter die"
+            ]
+          },
+          {
+            "form": [
+              "{stellen}",
+              "zu {stellen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{stellen}",
+              "zu {stellen}"
+            ]
+          },
+          {
+            "form": [
+              "Antrag auf",
+              "Anträge auf"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ],
+            "not_next_determiner": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Antrag auf",
+              "Anträge auf"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ],
+            "not_next_determiner": true
+          },
+          {
+            "form": [
+              "{stellen}",
+              "zu {stellen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{stellen}",
+              "zu {stellen}"
+            ]
+          },
+          {
+            "form": [
+              "Antrag",
+              "Anträge",
+              "Anträgen"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "literal_window": true,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Antrag",
+              "Anträge",
+              "Anträgen"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ]
+          },
+          {
+            "form": [
+              "{stellen}",
+              "zu {stellen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "literal_window": true,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Sie hat beim Amt einen Antrag auf Wohngeld gestellt.",
+        "Er stellt einen Antrag.",
+        "Er hat den Antrag gestellt.",
+        "Sie stellte einen Antrag auf Asyl.",
+        "Es wurden viele Anträge gestellt."
+      ],
+      "negative": [
+        "Der Antrag liegt auf dem Tisch.",
+        "Sie lehnten den Antrag ab."
+      ]
+    }
+  },
+  {
+    "id": "expression-518",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "von etwas Gebrauch machen",
+    "translation_ru": "пользоваться (чем-либо), использовать (что-либо)",
+    "translation_en": "to make use (of something)",
+    "example_de": "Nur wenige Kunden machen von dem Angebot Gebrauch.",
+    "example_ru": "Лишь немногие клиенты пользуются этим предложением.",
+    "example_en": "Only a few customers make use of the offer.",
+    "notes_ru": [
+      "О правах, возможностях: von seinem Recht Gebrauch machen — воспользоваться своим правом."
+    ],
+    "notes_en": [
+      "Of rights, options: von seinem Recht Gebrauch machen — to exercise one's right."
+    ],
+    "related_ids": [
+      "verb-006"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Gebrauch",
+    "source": "Duden, Gebrauch 1: von etwas Gebrauch machen (sich einer Sache bedienen)",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          },
+          {
+            "form": "Gebrauch",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Gebrauch",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Nur wenige Kunden machen von dem Angebot Gebrauch.",
+        "Er macht von seinem Recht Gebrauch.",
+        "Sie hat von dem Angebot keinen Gebrauch gemacht."
+      ],
+      "negative": [
+        "Er macht den Gebrauch einfacher.",
+        "Nach dem Gebrauch macht er alles sauber."
+      ]
+    }
+  },
+  {
+    "id": "expression-519",
+    "type": "Ausdruck",
+    "group": "support_verb_construction",
+    "word": "die Initiative ergreifen",
+    "translation_ru": "проявлять инициативу, делать первый шаг",
+    "translation_en": "to take the initiative, to make the first move",
+    "example_de": "Niemand wollte anfangen, also ergriff sie die Initiative.",
+    "example_ru": "Никто не хотел начинать, поэтому она проявила инициативу.",
+    "example_en": "Nobody wanted to start, so she took the initiative.",
+    "notes_ru": [
+      "= den ersten Schritt tun."
+    ],
+    "notes_en": [
+      "= den ersten Schritt tun."
+    ],
+    "related_ids": [
+      "noun-2042",
+      "verb-1866"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Initiative",
+    "source": "Duden, Initiative 1: die Initiative ergreifen (den ersten Schritt tun)",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{ergreifen}",
+              "zu {ergreifen}"
+            ]
+          },
+          {
+            "form": "Initiative",
+            "not_after_phrase": [
+              "preposition"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "other_accusative": true,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Initiative",
+            "not_after_phrase": [
+              "preposition"
+            ]
+          },
+          {
+            "form": [
+              "{ergreifen}",
+              "zu {ergreifen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "other_accusative": true,
+        "nominative_subject": true,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Niemand wollte anfangen, also ergriff sie die Initiative.",
+        "Sie ergriff die Initiative.",
+        "Endlich hat er die Initiative ergriffen."
+      ],
+      "negative": [
+        "Die Initiative ergreift den Gegner.",
+        "Er ergreift die Hand."
+      ]
+    }
+  },
+  {
+    "id": "expression-520",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "etwas in Ordnung bringen",
+    "translation_ru": "приводить в порядок, налаживать; (разг.) улаживать (дело, конфликт)",
+    "translation_en": "to put in order, to fix; (colloquial) to sort out, to settle",
+    "example_de": "Am Wochenende bringe ich den Garten wieder in Ordnung.",
+    "example_ru": "На выходных я снова приведу сад в порядок.",
+    "example_en": "At the weekend I'll put the garden in order again.",
+    "notes_ru": [
+      "Улаживать: Das bringen wir schon wieder in Ordnung. — Это мы уладим.",
+      "Ср. in Ordnung sein — быть в порядке."
+    ],
+    "notes_en": [
+      "To settle: Das bringen wir schon wieder in Ordnung. — We'll sort that out.",
+      "Cf. in Ordnung sein — to be all right."
+    ],
+    "related_ids": [
+      "noun-457",
+      "verb-038"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Ordnung",
+    "source": "Duden, Ordnung 1, Wendungen: «etwas in Ordnung bringen (etwas in brauchbaren Zustand bringen; umgangssprachlich: etwas bereinigen)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{bringen}",
+              "zu {bringen}"
+            ]
+          },
+          {
+            "form": "in Ordnung"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "in Ordnung"
+          },
+          {
+            "form": [
+              "{bringen}",
+              "zu {bringen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Am Wochenende bringe ich den Garten wieder in Ordnung.",
+        "Er bringt das Zimmer in Ordnung.",
+        "Wir müssen das wieder in Ordnung bringen."
+      ],
+      "negative": [
+        "Das ist in Ordnung.",
+        "Er bringt Ordnung ins Chaos."
+      ]
+    }
+  },
+  {
+    "id": "expression-521",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "im Gang[e] sein",
+    "translation_ru": "идти, происходить (о процессе); (тайно) готовиться, затеваться",
+    "translation_en": "to be under way, to be going on; to be afoot",
+    "example_de": "Die Bauarbeiten sind schon seit Wochen im Gange.",
+    "example_ru": "Строительные работы идут уже несколько недель.",
+    "example_en": "The construction work has been under way for weeks.",
+    "notes_ru": [
+      "Тайное: Da ist etwas im Gange. — Тут что-то затевается.",
+      "Ср. etwas in Gang bringen, setzen — запускать, приводить в движение."
+    ],
+    "notes_en": [
+      "Secret: Da ist etwas im Gange. — Something is afoot.",
+      "Cf. etwas in Gang bringen, setzen — to get something going."
+    ],
+    "related_ids": [
+      "noun-1089",
+      "verb-001"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Gang_Bewegung_Weg_Speise",
+    "source": "Duden, Gang 4, Wendungen: «im Gang[e] sein (im Ablauf sein; [heimlich] vorbereitet werden)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{sein}",
+              "zu {sein}"
+            ]
+          },
+          {
+            "form": "im Gange"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "im Gange"
+          },
+          {
+            "form": [
+              "{sein}",
+              "zu {sein}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{sein}",
+              "zu {sein}"
+            ]
+          },
+          {
+            "form": "im Gang"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "literal_window": true,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "im Gang"
+          },
+          {
+            "form": [
+              "{sein}",
+              "zu {sein}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "literal_window": true,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Die Bauarbeiten sind schon seit Wochen im Gange.",
+        "Die Arbeiten sind im Gange.",
+        "Die Vorbereitungen waren schon im Gange."
+      ],
+      "negative": [
+        "Er geht durch den Gang.",
+        "Im Gang stand ein Schrank."
+      ]
+    }
   }
 ]
