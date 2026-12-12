@@ -1550,7 +1550,7 @@
   "_src_reader": "b7fce560"
  },
  "verb-138": {
-  "translation_pl": "spadać, upadać",
+  "translation_pl": "spadać, upadać; obniżać się, spadać (o cenach, poziomie, temperaturze)",
   "example_pl": "Jesienią z drzew spadają liście.",
   "complements": [
    {
@@ -1558,10 +1558,18 @@
    },
    {
     "note_pl": "przychodzić (komuś łatwo, z trudem): Das fällt mir schwer."
+   },
+   {
+    "meaning_pl": "obniżać się, spadać (o cenach, poziomie, temperaturze)",
+    "note_pl": "obniżyć się o ileś: Der Wasserstand ist um einen halben Meter gefallen."
+   },
+   {
+    "meaning_pl": "obniżać się, spadać (o cenach, poziomie, temperaturze)",
+    "note_pl": "obniżyć się do (iluś): Der Kurs fiel auf 1,05 Dollar."
    }
   ],
-  "_src": "b34ddd55",
-  "_src_reader": "281586b7"
+  "_src": "e91417ae",
+  "_src_reader": "120c6b9c"
  },
  "verb-139": {
   "translation_pl": "oglądać telewizję",
@@ -1911,7 +1919,7 @@
   "_src_reader": "565ad772"
  },
  "verb-161": {
-  "translation_pl": "leżeć; znajdować się; zależeć (od kogoś), być spowodowanym (przez kogoś, coś); być ważnym, drogim (dla kogoś)",
+  "translation_pl": "leżeć; znajdować się; zależeć (od kogoś), być spowodowanym (przez kogoś, coś); być ważnym, drogim (dla kogoś); wynosić, kształtować się na poziomie (o wielkości)",
   "usage_note_pl": "W południowych Niemczech, w Austrii i Szwajcarii Perfekt z sein: ist gelegen. Zależeć, być spowodowanym — zwykle bezosobowo, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — To, czy projekt się uda, zależy teraz od was. Być ważnym, drogim — jemandem liegt viel / nichts an jemandem, etwas: Mir liegt viel an dir. — Bardzo mi na tobie zależy.",
   "example_pl": "Telefon leży na stole.",
   "complements": [
@@ -1925,10 +1933,14 @@
    {
     "meaning_pl": "być ważnym, drogim (dla kogoś)",
     "note_pl": "jemandem liegt viel / nichts an jemandem, etwas — komuś bardzo zależy / wcale nie zależy na kimś, czymś: Mir liegt viel an dir. Ihm liegt nichts daran."
+   },
+   {
+    "meaning_pl": "wynosić, kształtować się na poziomie (o wielkości)",
+    "note_pl": "wynosić około (iluś): Die Arbeitslosigkeit liegt bei sechs Prozent."
    }
   ],
-  "_src": "9e559d13",
-  "_src_reader": "e2ec5154"
+  "_src": "025909a5",
+  "_src_reader": "992e9838"
  },
  "verb-162": {
   "translation_pl": "wynajmować (od kogoś)",
@@ -4311,8 +4323,14 @@
     "at": 2
    }
   ],
-  "_src": "8eb5cb16",
-  "_src_reader": "eaa9164f"
+  "complements": [
+   {
+    "meaning_pl": "zmniejszać się, maleć",
+    "note_pl": "zmniejszyć się o ileś: Die Vorräte haben um die Hälfte abgenommen."
+   }
+  ],
+  "_src": "93e364fc",
+  "_src_reader": "8b8ed1d5"
  },
  "verb-2596": {
   "translation_pl": "zdejmować (kapelusz, pokrywkę, opatrunek), odbierać (telefon); odbierać, zabierać (komuś); (pot.) uwierzyć",
@@ -7139,8 +7157,18 @@
  "verb-636": {
   "translation_pl": "opadać; spadać; tonąć",
   "example_pl": "Temperatury spadają w nocy poniżej zera.",
-  "_src": "24513bfd",
-  "_src_reader": "9512a334"
+  "complements": [
+   {
+    "meaning_pl": "spadać",
+    "note_pl": "spaść o ileś: Der Preis ist um zehn Prozent gesunken."
+   },
+   {
+    "meaning_pl": "spadać",
+    "note_pl": "spaść do (iluś): Die Temperatur sank nachts auf drei Grad."
+   }
+  ],
+  "_src": "6e41f52b",
+  "_src_reader": "dfbf7632"
  },
  "verb-637": {
   "translation_pl": "troszczyć się, dbać; zapewniać; wywoływać (coś)",
@@ -7284,8 +7312,18 @@
   "translation_pl": "wchodzić, wspinać się; wsiadać; rosnąć (o cenach)",
   "usage_note_pl": "Ceny rosną: Die Preise steigen.",
   "example_pl": "Wchodzimy na górę.",
-  "_src": "8552450b",
-  "_src_reader": "0bcd86df"
+  "complements": [
+   {
+    "meaning_pl": "rosnąć (o cenach)",
+    "note_pl": "wzrosnąć o ileś: Die Miete ist um 50 Euro gestiegen."
+   },
+   {
+    "meaning_pl": "rosnąć (o cenach)",
+    "note_pl": "wzrosnąć do (iluś): Die Zahl der Gäste stieg auf 200."
+   }
+  ],
+  "_src": "60afe1bd",
+  "_src_reader": "cd9370b1"
  },
  "verb-649": {
   "translation_pl": "być prawdą, zgadzać się; głosować",
@@ -8584,8 +8622,14 @@
   "translation_pl": "tyć, przybierać na wadze; zwiększać się",
   "usage_note_pl": "Przeciwieństwo — abnehmen.",
   "example_pl": "Zimą zawsze trochę tyję.",
-  "_src": "9112bd43",
-  "_src_reader": "a314fac2"
+  "complements": [
+   {
+    "meaning_pl": "zwiększać się",
+    "note_pl": "zwiększyć się o ileś: Der Verkehr hat um ein Drittel zugenommen."
+   }
+  ],
+  "_src": "3e4e482d",
+  "_src_reader": "52015e78"
  },
  "verb-752": {
   "translation_pl": "radzić sobie; dogadywać się",

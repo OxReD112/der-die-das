@@ -1550,7 +1550,7 @@
   "_src_reader": "b7fce560"
  },
  "verb-138": {
-  "translation_tr": "düşmek",
+  "translation_tr": "düşmek; inmek, gerilemek (fiyat, seviye, sıcaklık için)",
   "example_tr": "Sonbaharda ağaçlardan yapraklar düşer.",
   "complements": [
    {
@@ -1558,10 +1558,18 @@
    },
    {
     "note_tr": "(birine kolay / zor) gelmek: Das fällt mir schwer."
+   },
+   {
+    "meaning_tr": "inmek, gerilemek (fiyat, seviye, sıcaklık için)",
+    "note_tr": "… miktarında inmek: Der Wasserstand ist um einen halben Meter gefallen."
+   },
+   {
+    "meaning_tr": "inmek, gerilemek (fiyat, seviye, sıcaklık için)",
+    "note_tr": "…'e / …'a inmek: Der Kurs fiel auf 1,05 Dollar."
    }
   ],
-  "_src": "b34ddd55",
-  "_src_reader": "281586b7"
+  "_src": "e91417ae",
+  "_src_reader": "120c6b9c"
  },
  "verb-139": {
   "translation_tr": "televizyon izlemek",
@@ -1911,7 +1919,7 @@
   "_src_reader": "565ad772"
  },
  "verb-161": {
-  "translation_tr": "durmak, yatmak (yatay olarak); bulunmak; (birine) bağlı olmak, (birinden / bir şeyden) kaynaklanmak; (birine) önemli olmak, (birine) değerli olmak",
+  "translation_tr": "durmak, yatmak (yatay olarak); bulunmak; (birine) bağlı olmak, (birinden / bir şeyden) kaynaklanmak; (birine) önemli olmak, (birine) değerli olmak; (bir düzeyde) bulunmak, … düzeyinde olmak (miktar için)",
   "usage_note_tr": "Güney Almanya'da, Avusturya'da ve İsviçre'de Perfekt sein ile: ist gelegen. Bağlı olmak, kaynaklanmak — genellikle kişisiz, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — Projenin başarılı olup olmaması artık size bağlı. Önemli, değerli olmak — jemandem liegt viel / nichts an jemandem, etwas: Mir liegt viel an dir. — Benim için çok değerlisin.",
   "example_tr": "Telefon masanın üstünde duruyor.",
   "complements": [
@@ -1925,10 +1933,14 @@
    {
     "meaning_tr": "(birine) önemli olmak, (birine) değerli olmak",
     "note_tr": "jemandem liegt viel / nichts an jemandem, etwas — biri / bir şey birine çok önemli / hiç önemli değil: Mir liegt viel an dir. Ihm liegt nichts daran."
+   },
+   {
+    "meaning_tr": "(bir düzeyde) bulunmak, … düzeyinde olmak (miktar için)",
+    "note_tr": "yaklaşık … olmak: Die Arbeitslosigkeit liegt bei sechs Prozent."
    }
   ],
-  "_src": "9e559d13",
-  "_src_reader": "e2ec5154"
+  "_src": "025909a5",
+  "_src_reader": "992e9838"
  },
  "verb-162": {
   "translation_tr": "kiralamak; kira ile tutmak",
@@ -4311,8 +4323,14 @@
     "at": 2
    }
   ],
-  "_src": "8eb5cb16",
-  "_src_reader": "eaa9164f"
+  "complements": [
+   {
+    "meaning_tr": "azalmak, düşmek",
+    "note_tr": "… miktarında azalmak: Die Vorräte haben um die Hälfte abgenommen."
+   }
+  ],
+  "_src": "93e364fc",
+  "_src_reader": "8b8ed1d5"
  },
  "verb-2596": {
   "translation_tr": "(şapkayı, kapağı, sargıyı) çıkarmak, (telefonu) açmak; (birinin) elinden almak; (konuş.) inanmak",
@@ -7139,8 +7157,18 @@
  "verb-636": {
   "translation_tr": "düşmek, inmek; azalmak, gerilemek; batmak",
   "example_tr": "Geceleri sıcaklık sıfırın altına düşüyor.",
-  "_src": "24513bfd",
-  "_src_reader": "9512a334"
+  "complements": [
+   {
+    "meaning_tr": "azalmak, gerilemek",
+    "note_tr": "… miktarında azalmak: Der Preis ist um zehn Prozent gesunken."
+   },
+   {
+    "meaning_tr": "azalmak, gerilemek",
+    "note_tr": "…'e / …'a gerilemek: Die Temperatur sank nachts auf drei Grad."
+   }
+  ],
+  "_src": "6e41f52b",
+  "_src_reader": "dfbf7632"
  },
  "verb-637": {
   "translation_tr": "ilgilenmek; sağlamak; (bir şeye) yol açmak",
@@ -7284,8 +7312,18 @@
   "translation_tr": "çıkmak; binmek; artmak (fiyatlar için)",
   "usage_note_tr": "Fiyatlar artıyor: Die Preise steigen.",
   "example_tr": "Dağa çıkıyoruz.",
-  "_src": "8552450b",
-  "_src_reader": "0bcd86df"
+  "complements": [
+   {
+    "meaning_tr": "artmak (fiyatlar için)",
+    "note_tr": "… miktarında artmak: Die Miete ist um 50 Euro gestiegen."
+   },
+   {
+    "meaning_tr": "artmak (fiyatlar için)",
+    "note_tr": "…'e / …'a çıkmak: Die Zahl der Gäste stieg auf 200."
+   }
+  ],
+  "_src": "60afe1bd",
+  "_src_reader": "cd9370b1"
  },
  "verb-649": {
   "translation_tr": "doğru olmak; oy vermek",
@@ -8584,8 +8622,14 @@
   "translation_tr": "kilo almak, şişmanlamak; artmak",
   "usage_note_tr": "Karşıt anlamlısı: abnehmen.",
   "example_tr": "Kışın hep biraz kilo alırım.",
-  "_src": "9112bd43",
-  "_src_reader": "a314fac2"
+  "complements": [
+   {
+    "meaning_tr": "artmak",
+    "note_tr": "… miktarında artmak: Der Verkehr hat um ein Drittel zugenommen."
+   }
+  ],
+  "_src": "3e4e482d",
+  "_src_reader": "52015e78"
  },
  "verb-752": {
   "translation_tr": "başa çıkmak; anlaşmak, geçinmek",

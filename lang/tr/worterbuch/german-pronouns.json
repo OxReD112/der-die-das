@@ -310,11 +310,11 @@
   "_src_reader": "21466ebf"
  },
  "pronoun-042": {
-  "translation_tr": "ne",
+  "translation_tr": "ne; (konuş.) bir şey, herhangi bir şey (= etwas)",
   "example_tr": "Ne yemek istiyorsun?",
-  "usage_note_tr": "Bir şeyi ya da içeriği sorar. Edatla genellikle wo(r)- biçimleri kullanılır: womit, worüber. Wessen — nadir Genitiv; ayrı, olağan bir Dativ biçimi yok.",
-  "_src": "586df596",
-  "_src_reader": "1e9d0f66"
+  "usage_note_tr": "Bir şeyi ya da içeriği sorar. Edatla genellikle wo(r)- biçimleri kullanılır: womit, worüber. Wessen — nadir Genitiv; ayrı, olağan bir Dativ biçimi yok. Konuşma dilinde was = etwas “bir şey”: Haben Sie was zu essen? — Yiyecek bir şeyiniz var mı? Da stimmt was nicht. — Burada bir terslik var.",
+  "_src": "2c165bcc",
+  "_src_reader": "97ca6d1c"
  },
  "pronoun-043": {
   "translation_tr": "ne, ki (ilgi cümlesinde)",

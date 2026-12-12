@@ -310,11 +310,11 @@
   "_src_reader": "21466ebf"
  },
  "pronoun-042": {
-  "translation_pl": "co",
+  "translation_pl": "co; (pot.) coś (= etwas)",
   "example_pl": "Co chcesz zjeść?",
-  "usage_note_pl": "Pytanie o rzecz lub treść. Z przyimkiem zwykle używa się form z wo(r)-: womit, worüber. Wessen — rzadki Genitiv; osobnej zwykłej formy Dativu nie ma.",
-  "_src": "586df596",
-  "_src_reader": "1e9d0f66"
+  "usage_note_pl": "Pytanie o rzecz lub treść. Z przyimkiem zwykle używa się form z wo(r)-: womit, worüber. Wessen — rzadki Genitiv; osobnej zwykłej formy Dativu nie ma. Potoczne was = etwas „coś”: Haben Sie was zu essen? — Ma Pan coś do jedzenia? Da stimmt was nicht. — Coś tu się nie zgadza.",
+  "_src": "2c165bcc",
+  "_src_reader": "97ca6d1c"
  },
  "pronoun-043": {
   "translation_pl": "co (w zdaniu względnym)",
