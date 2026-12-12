@@ -1437,7 +1437,7 @@
   {
     "id": "expression-007",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "Bilanz ziehen",
     "translation_ru": "подводить итог(и)",
     "translation_en": "to take stock, to sum up",
@@ -13870,7 +13870,7 @@
   {
     "id": "expression-074",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "eine Entscheidung treffen",
     "translation_ru": "принять решение",
     "translation_en": "to make a decision, to take a decision",
@@ -15665,7 +15665,7 @@
   {
     "id": "expression-075",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "eine Wahl treffen",
     "translation_ru": "сделать выбор",
     "translation_en": "to make a choice",
@@ -17440,7 +17440,7 @@
   {
     "id": "expression-076",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "Maßnahmen treffen",
     "translation_ru": "принять меры",
     "translation_en": "to take measures, to take action",
@@ -20459,7 +20459,7 @@
   {
     "id": "expression-088",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zur Welt bringen",
     "translation_ru": "родить",
     "translation_en": "to give birth to",
@@ -20559,7 +20559,7 @@
   {
     "id": "expression-089",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zur Welt kommen",
     "translation_ru": "родиться, появиться на свет",
     "translation_en": "to be born",
@@ -21324,7 +21324,7 @@
   {
     "id": "expression-099",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "ums Leben kommen",
     "translation_ru": "погибнуть",
     "translation_en": "to be killed, to lose one's life",
@@ -21457,7 +21457,7 @@
   {
     "id": "expression-100",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "ums Leben bringen",
     "translation_ru": "убить, лишить жизни (кого-либо)",
     "translation_en": "to kill (someone)",
@@ -47301,7 +47301,7 @@
   {
     "id": "expression-276",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "in Augenschein nehmen",
     "translation_ru": "осматривать, разглядывать",
     "translation_en": "to inspect, to take a close look at",
@@ -49500,7 +49500,7 @@
   {
     "id": "expression-299",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "eine Frage stellen",
     "translation_ru": "задать вопрос",
     "translation_en": "to ask a question",
@@ -49811,7 +49811,7 @@
   {
     "id": "expression-302",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "in Empfang nehmen",
     "translation_ru": "принять, получить",
     "translation_en": "to receive, to take delivery of",
@@ -49994,7 +49994,7 @@
   {
     "id": "expression-304",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zur Antwort geben",
     "translation_ru": "ответить, сказать в ответ",
     "translation_en": "to reply, to give as an answer",
@@ -50054,7 +50054,7 @@
   {
     "id": "expression-305",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "in Unordnung bringen",
     "translation_ru": "привести в беспорядок, нарушить",
     "translation_en": "to mess up, to throw into disorder",
@@ -50612,7 +50612,7 @@
   {
     "id": "expression-312",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zu Protokoll nehmen / geben",
     "translation_ru": "занести в протокол; (geben) заявить (для протокола)",
     "translation_en": "to put on record; (geben) to state for the record",
@@ -55558,7 +55558,7 @@
   {
     "id": "expression-364",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "eine Schlussfolgerung / einen Schluss ziehen",
     "translation_ru": "сделать вывод",
     "translation_en": "to draw a conclusion",
@@ -57910,7 +57910,7 @@
   {
     "id": "expression-381",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "sich in Bewegung setzen",
     "translation_ru": "тронуться (с места), прийти в движение",
     "translation_en": "to start moving, to set off",
@@ -61091,7 +61091,7 @@
   {
     "id": "expression-389",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "jdm. zur Verfügung stehen",
     "translation_ru": "быть в (чьём-либо) распоряжении, иметься",
     "translation_en": "to be available (to sb), to be at sb's disposal",
@@ -61189,7 +61189,7 @@
   {
     "id": "expression-390",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "(jdm.) etw. zur Verfügung stellen",
     "translation_ru": "предоставлять (в распоряжение)",
     "translation_en": "to make available, to provide",
@@ -61640,7 +61640,7 @@
   {
     "id": "expression-395",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "Kritik üben (an + D)",
     "translation_ru": "критиковать (кого-либо, что-либо)",
     "translation_en": "to criticize, to voice criticism (of)",
@@ -61837,7 +61837,7 @@
   {
     "id": "expression-397",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "etw. zur Folge haben",
     "translation_ru": "повлечь за собой, иметь следствием",
     "translation_en": "to result in, to lead to",
@@ -62338,7 +62338,7 @@
   {
     "id": "expression-403",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zum Vorschein kommen",
     "translation_ru": "появиться, обнаружиться, показаться",
     "translation_en": "to appear, to come to light, to turn up",
@@ -62419,7 +62419,7 @@
   {
     "id": "expression-404",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "etw. zum Vorschein bringen",
     "translation_ru": "достать, извлечь, показать; выявить",
     "translation_en": "to bring out, to produce; to reveal",
@@ -63271,7 +63271,7 @@
   },
   {
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zu dem Schluss kommen",
     "translation_ru": "прийти к выводу",
     "translation_en": "to come to the conclusion",
@@ -63353,7 +63353,7 @@
   },
   {
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zu Wort kommen",
     "translation_ru": "получить слово, высказаться",
     "translation_en": "to get a chance to speak, to have one's say",
@@ -63832,7 +63832,7 @@
   },
   {
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zur Sprache kommen",
     "translation_ru": "быть затронутым (в разговоре), обсуждаться",
     "translation_en": "to come up (in a discussion)",
@@ -63913,7 +63913,7 @@
   },
   {
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zur Ruhe kommen",
     "translation_ru": "успокоиться, обрести покой",
     "translation_en": "to calm down, to find peace",
@@ -63994,7 +63994,7 @@
   },
   {
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zum Ausdruck kommen",
     "translation_ru": "выразиться, проявиться",
     "translation_en": "to be expressed, to come across",
@@ -64075,7 +64075,7 @@
   },
   {
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zur Geltung kommen",
     "translation_ru": "выигрышно смотреться, проявиться",
     "translation_en": "to show to advantage, to come into its own",
@@ -64156,7 +64156,7 @@
   },
   {
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zum Stehen kommen",
     "translation_ru": "остановиться",
     "translation_en": "to come to a stop",
@@ -64237,7 +64237,7 @@
   },
   {
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zum Erliegen kommen",
     "translation_ru": "замереть, остановиться (полностью)",
     "translation_en": "to come to a standstill",
@@ -64318,7 +64318,7 @@
   },
   {
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "zu Fall kommen",
     "translation_ru": "упасть; потерпеть крах",
     "translation_en": "to fall; to come to grief",
@@ -64399,7 +64399,7 @@
   },
   {
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "infrage / in Frage kommen",
     "translation_ru": "подходить, рассматриваться (как вариант)",
     "translation_en": "to be possible, to come into consideration",
@@ -65373,7 +65373,7 @@
   },
   {
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "an jemandem, etwas Anteil nehmen",
     "translation_ru": "участвовать (в чём-либо); проявлять интерес (к кому-, чему-либо); сочувствовать (кому-, чему-либо)",
     "translation_en": "to take part (in something); to take an interest (in someone, something); to sympathize (with someone, something)",
@@ -68253,7 +68253,7 @@
   {
     "id": "expression-460",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "Wert auf etwas legen",
     "translation_ru": "придавать значение (чему-либо), считать (что-либо) важным",
     "translation_en": "to attach importance to something, to set great store by something",
@@ -69322,7 +69322,7 @@
   {
     "id": "expression-467",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "(jemandem) Bescheid geben",
     "translation_ru": "дать знать, сообщить (кому-либо), известить (кого-либо)",
     "translation_en": "to let (someone) know, to inform (someone)",
@@ -71116,7 +71116,7 @@
   {
     "id": "expression-484",
     "type": "Ausdruck",
-    "group": "verbal_expression",
+    "group": "support_verb_construction",
     "word": "etwas in Kauf nehmen",
     "translation_ru": "мириться (с чем-либо), идти (на что-либо)",
     "translation_en": "to accept (something), to put up with (something)",
