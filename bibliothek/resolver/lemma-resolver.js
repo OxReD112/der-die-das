@@ -2659,6 +2659,10 @@ function apostropheText(text) {
     // open: raten forms it with haben).
     const seinOnlyParticiple = form => { const own = (verbAnalyses.get(norm(form)) || []).filter(a => a.kind === "participle" && a.entry);
       return own.length > 0 && own.every(a => a.entry.auxiliary === "sein"); };
+    // A participle form whose own verbs all form the perfect with haben only (verbinden, öffnen, bauen) — before sein it is a state, no
+    // perfect infinitive: wird verbunden sein is Futur I of sein, not Futur II (gekommen sein, gefahren sein keep Futur II).
+    const habenOnlyParticiple = form => { const own = (verbAnalyses.get(norm(form)) || []).filter(a => a.kind === "participle" && a.entry);
+      return own.length > 0 && own.every(a => a.entry.auxiliary === "haben"); };
     // The first part of an own two-word card written apart (zustande kommen, sich zunutze machen, Rad fahren — its separable_prefix), or
     // null. Its bare forms (gekommen, kommen, kam) are kept apart in phraseForms, not in forms: they are that card only with the first part
     // in place (verbalClause, the tap rule in resolveInternal), never a reading of their own beside the base verb (Gut gemacht!, auf ihn
@@ -3704,6 +3708,11 @@ function apostropheText(text) {
         let d=i-1;while(d>=0&&i-d<=8&&(modifiers.has(words[d])||(forms.get(words[d])||[]).some(e=>['Adjektiv','Adverb'].includes(e.type))))d--;
         if(d>=0&&determiners.test(words[d])&&i-d<=8&&!GAP_SENTENCE.test(sentence.slice(tokens[d].index,tokens[i].index)))for(let j=d+1;j<i;j++)analyses[j]=[];
       }
+      // A capital word inside the sentence (not after a sentence sign, colon, bracket, dash, quote or line break) with an own noun card is the
+      // noun, not a finite verb of the same spelling (harte Wände — not wände of winden; Ruhe — not ruhe of ruhen). Not a word all in capitals.
+      for(let i=1;i<tokens.length;i++){const gap=tokenGap(sentence,tokens,i-1,i);
+        if(tokens[i][0][0]!==words[i][0]&&/\p{Ll}/u.test(tokens[i][0])&&(forms.get(words[i])||[]).some(e=>e.type==='Nomen')&&
+          !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(gap)&&!/\n/u.test(gap))analyses[i]=analyses[i].filter(r=>r.kind!=='finite');}
       // One finite verb per part: a lowercase word with an own non-verb card loses its finite reading when its part (punctuation, coordinator /
       // subordinator) has a clear finite form.
       { const STOP={at: k => CLAUSE_COORDINATOR_WORD.test(words[k]) || opensSubordinatePartAt(sentence,tokens,k)};
@@ -10057,7 +10066,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // chain must not be relabelled as Futur I / würde of haben or sein.
           if (["werden-future","werden-conditional"].includes(id) && main.some(e=>PERFECT_AUXILIARIES.includes(e.word)) &&
               tail-1 > start && tail-1 !== head.i && /^[a-zäöü]/u.test(tokens[tail-1][0]) &&
-              (await tokenAnalyses(tokens[tail-1][0],undefined,'werdenGroup')).some(a=>a.kind === "participle")) continue;
+              (await tokenAnalyses(tokens[tail-1][0],undefined,'werdenGroup')).some(a=>a.kind === "participle") &&
+              !(main.every(e=>e.word === "sein") && habenOnlyParticiple(tokens[tail-1][0]))) continue;
         } else if (!tenses(head.e,head.i).includes("Konjunktiv II") || head.e.word === "sein" && norm(tokens[tail][0]) === "worden") {
           // (wäre … worden — the passive in Konjunktiv II: Die Brücke wäre abgerissen worden)
           const tailWord = norm(tokens[tail][0]);
@@ -12897,6 +12907,23 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const auxiliaries=verbs(helper).filter(e=>PERFECT_AUXILIARIES.includes(e.word) && norm(tokens[helper][0])===e.word && /^[a-zäöü]/u.test(tokens[helper][0]));
         if(auxiliaries.length !== 1) continue;
         const aux=auxiliaries[0];
+        // wird + participle + worden + sein is Futur II of the passive (Die Tür wird geöffnet worden sein): «Futur II · Passiv mit öffnen»,
+        // as ist geöffnet worden is «Perfekt · Passiv mit öffnen» (advisor 12.12). Not after würde (that stays as it is).
+        if(aux.word==="sein" && norm(tokens[part][0])==="worden" && !head.konj2) {
+          const p=part-1, werdenRows=verbs(part).filter(e=>e.word==="werden");
+          // (the participle rows of the form, as habenOnlyParticiple — not the text of perfect_form: gesandt / gesendet)
+          const pRows=p>=start && p!==head.i && /^[a-zäöü]/u.test(tokens[p][0]) ? (verbAnalyses.get(norm(tokens[p][0])) || []).filter(a=>a.kind==="participle") : [];
+          const passive=verbs(p).filter(e=>pRows.some(a=>norm(a.base || a.entry?.word || "")===norm(e.word)));
+          const pBases=new Set(passive.map(e=>norm(e.word).replace(/^sich\s+/u,"")));
+          const pLinked=[head.i,p,part,helper];
+          if(!passive.length || pBases.size!==1 || werdenRows.length!==1 || !pLinked.includes(clicked) ||
+            indices.some(i=>!pLinked.includes(i) && clause.competing(i) && !clause.nounToken(i) && !possessiveBeforeNoun(i))) continue;
+          groups.push({id:"werden-passive-perfect",label:"Futur II",tense:"Futur II",clickedRole:clicked===head.i ? "futurePerfectWill" : null,lemma:[...pBases][0],roles:[head.e,...passive,...werdenRows,aux],
+            note:{ru:"Passiv · Futur II",en:"Passiv · Futur II"},
+            meaning:clicked===head.i ? {ru:"вспомогательный глагол Futur II",en:"Futur II auxiliary"} : clicked===part ? {ru:"вспомогательный глагол пассива",en:"passive auxiliary"} : null,
+            spans:pLinked.sort((a,b)=>a-b).map(clause.span)});
+          continue;
+        }
         const main=verbs(part).filter(e=>auxiliariesOf(e).includes(aux.word) &&
           norm(String(e.perfect_form || "").trim().split(/\s+/u).pop())===norm(tokens[part][0]) && /^[a-zäöü]/u.test(tokens[part][0]));
         const bases=new Set(main.map(e=>norm(e.word).replace(/^sich\s+/u,"")));

@@ -888,7 +888,8 @@
       case 'werden-passive-perfect': {
         const tense = String(k.note?.en || '').split(' · ')[1] || 'Perfekt';
         if (isMain) return {marks:[tense, 'Passiv'], role:null, spans};
-        return {marks:[`${tense} · Passiv mit ${name}`], role:own === 'werden' ? 'passive' : 'auxiliary', spans};
+        // (the finite wird of Futur II · Passiv makes the future — «Вспомогательный глагол Futur II»; worden stays the passive auxiliary)
+        return {marks:[`${tense} · Passiv mit ${name}`], role:k.clickedRole || (own === 'werden' ? 'passive' : 'auxiliary'), spans};
       }
       default: return {marks:/^[A-ZÄÖÜ]/u.test(k.label || '') ? [k.label] : [], role:null, spans};
     }
