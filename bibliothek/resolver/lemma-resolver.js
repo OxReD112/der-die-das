@@ -20664,7 +20664,23 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (advisor 12.12) with haben / sein, a group that can be nominative before der in the part (a determiner with a nominative form: Die
       // Rechnung hat der Großkunde bezahlt, Ein Brief hat der Großkunde geschrieben, Das Buch hat der Kunde gehört) may be the subject — der
       // the feminine dative: both (twin-der-both); den / dem there are no nominative (Den Brief hat der Großkunde geschrieben — der)
-      const nominativeBefore = indexRange(start, at - 2).some(i => (determinerFeatures(tokens[i][0]) || []).some(f => f.case === 'nominative'));
+      // (advisor 12.12) a word that can be the nominative group: a determiner with a nominative form; sie / es (nominative or accusative); a
+      // capitalized word without a determiner or a preposition before it (Den Brief is den's group, Im Mai / Zum Glück a prepositional one)
+      // that is a name — not a word of our dictionary (Ende, Geld, Gestern) and nothing but a noun or a name to the English one (not Morgens,
+      // Zuhause) — and no time noun or time span (Montag, Ende Februar, Anfang Mai — adverbials)
+      const nounClasses = await loadNounClasses();
+      const timeNoun = w => nounClasses.time.has(w) || nounClasses.timeSpan?.has(w);
+      const nominativeWord = async i => {
+        const t = tokens[i][0], w = norm(t);
+        if ((determinerFeatures(t) || []).some(f => f.case === 'nominative') || /^(?:sie|es)$/u.test(w)) return true;
+        if (!/^\p{Lu}/u.test(t) || determinerFeatures(t) || timeNoun(w)) return false;
+        if (i > 0 && (determinerFeatures(tokens[i-1][0]) || contractionArticle(norm(tokens[i-1][0])) || (lemmas.get(norm(tokens[i-1][0])) || []).some(e => e.type === 'preposition'))) return false;
+        // (advisor 12.12: a common noun of our data in the singular without a determiner is no subject — Ende Februar, Geld; a name is)
+        if ((forms.get(w) || []).length) return false;
+        const morph = await tokenMorphology(tokens[i],{discoverModifiers:false},'twinGenderByForm').catch(() => null);
+        return !(morph?.analyses || []).some(a => a.pos && !['Nomen','Name'].includes(canonicalPos(a.pos)));
+      };
+      const nominativeBefore = (await Promise.all(indexRange(start, at - 2).map(nominativeWord))).some(Boolean);
       if (verbsOfPart.length === 1 && !pronoun && !passive &&
           subjectGroupPlaced(at-1,verbsOfPart[0],start,end,subordinateOpener(tokens,start))) return nominativeBefore && rows(verbsOfPart[0]).some(r => r.kind === 'finite' && ['haben','sein'].includes(r.base)) ? 'twin-der-both' : 'twin-der-nominative';
       // (advisor 12.12, b) the passive at a subject place — werden + a participle, or a participle + worden (ist bedient worden): der may be
@@ -20679,10 +20695,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Großkunde bedient wurde)
       // (the participle that is also a finite form — bedient, er bedient — is no second finite verb here)
       const auxiliaries = finites.filter(i => !rows(i).some(r => r.kind === 'participle'));
-      // (not with another nominative group before der in the part — a determiner there: Das Geld wurde der Großkunde gegeben, the dative)
-      const groupBefore = indexRange(start, at - 2).some(i => !!determinerFeatures(tokens[i][0]));
+      // (not with another nominative group before the auxiliary — a determiner with a nominative form there: Das Geld wurde der Großkunde
+      // gegeben, the dative; advisor 12.12: a dative group between the auxiliary and der keeps the subject place — Gestern wurde dem Chef /
+      // ihm / Peter der Großkunde vorgestellt)
+      const aux = auxiliaries.length === 1 ? auxiliaries[0] : -1;
+      const groupBefore = aux >= 0 && indexRange(start, aux - 1).some(i => (determinerFeatures(tokens[i][0]) || []).some(f => f.case === 'nominative'));
+      const DATIVE_PRONOUN = /^(?:mir|dir|ihm|ihr|uns|euch|ihnen|sich)$/u;
+      const datives = aux >= 0 && aux < at - 1 && indexRange(aux + 1, at - 2).every(i => DATIVE_PRONOUN.test(norm(tokens[i][0])) || /^\p{Lu}/u.test(tokens[i][0]) ||
+        (determinerFeatures(tokens[i][0]) || []).length && !(determinerFeatures(tokens[i][0]) || []).some(f => f.case === 'nominative'));
       if ((passive || perfectPassive) && !subjectPronoun && finites.length >= 1 && (at - 1 === start ||
-          !groupBefore && auxiliaries.length === 1 && subjectGroupPlaced(at-1,auxiliaries[0],start,end,subordinateOpener(tokens,start)))) return 'twin-der-both';
+          aux >= 0 && !groupBefore && (subjectGroupPlaced(at-1,aux,start,end,subordinateOpener(tokens,start)) || datives))) return 'twin-der-both';
       return null;
     }
     // Two own noun cards of one word and two genders (der Kunde / die Kunde): the gender the form around it shows (see above); the window
