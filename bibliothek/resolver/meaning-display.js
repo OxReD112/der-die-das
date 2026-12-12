@@ -715,7 +715,9 @@
         return {marks:[isMain ? `Passiv mit ${k.modal}` : `${mood ? mood + ' · ' : ''}Passiv mit ${name}`],
           role:!isMain && own === 'werden' ? 'passive' : null, spans};
       }
-      case 'werden-conditional': return {marks:[isMain ? 'Konjunktiv II' : `Konjunktiv II mit ${name}`], role:isMain ? null : 'conditional', spans};
+      // (würde + the infinitive werden names it as Futur I does — Er würde krank werden «Konjunktiv II mit werden», as Er wird krank werden
+      // «Futur I mit werden»; the expressions chat / advisor 12.12)
+      case 'werden-conditional': return {marks:[isMain && main !== 'werden' ? 'Konjunktiv II' : `Konjunktiv II mit ${name}`], role:isMain ? null : 'conditional', spans};
       // wird's gewesen sein — the clicked sein is the auxiliary «Futur II mit sein», not the participle's lemma.
       // (würde + perfect infinitive — the past Konjunktiv II: würde … gesehen haben)
       case 'werden-conditional-perfect': return {marks:[isMain ? 'Konjunktiv II' : `Konjunktiv II mit ${name}`],

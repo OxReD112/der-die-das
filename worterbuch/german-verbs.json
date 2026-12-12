@@ -33355,8 +33355,8 @@
   {
     "id": "verb-648",
     "infinitive": "steigen",
-    "translation_ru": "подниматься; залезать; расти (о ценах)",
-    "translation_en": "to climb; to get in / on; to rise",
+    "translation_ru": "подниматься; залезать; расти, повышаться, увеличиваться (о ценах, числе, температуре и т. п.)",
+    "translation_en": "to climb; to get in / on; to rise, to increase (of prices, numbers, temperature, etc.)",
     "auxiliary": "sein",
     "usage_note_ru": "Цены растут: Die Preise steigen.",
     "usage_note_en": "Prices are rising: Die Preise steigen.",
@@ -33396,8 +33396,8 @@
     "complements": [
       {
         "pattern": "um + Akkusativ",
-        "meaning_ru": "расти (о ценах)",
-        "meaning_en": "to rise",
+        "meaning_ru": "расти, повышаться, увеличиваться (о ценах, числе, температуре и т. п.)",
+        "meaning_en": "to rise, to increase (of prices, numbers, temperature, etc.)",
         "object_number": true,
         "note_ru": "вырасти на (сколько-либо): Die Miete ist um 50 Euro gestiegen.",
         "note_en": "to rise by (an amount): Die Miete ist um 50 Euro gestiegen.",
@@ -33405,8 +33405,8 @@
       },
       {
         "pattern": "auf + Akkusativ",
-        "meaning_ru": "расти (о ценах)",
-        "meaning_en": "to rise",
+        "meaning_ru": "расти, повышаться, увеличиваться (о ценах, числе, температуре и т. п.)",
+        "meaning_en": "to rise, to increase (of prices, numbers, temperature, etc.)",
         "object_number": true,
         "note_ru": "вырасти до (стольких-то): Die Zahl der Gäste stieg auf 200.",
         "note_en": "to rise to (an amount): Die Zahl der Gäste stieg auf 200.",

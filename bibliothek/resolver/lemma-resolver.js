@@ -8060,7 +8060,10 @@ function apostropheText(text) {
           const e = partEndAfter(b);
           if (insertedClauseOpenerAt(sentence,tokens,b+1) && (opener === "any" || tokens.slice(b+2,e+1).some((t,n) => lowFinite(b+2+n) && !chainVerb(b+2+n)))) return false;
           let v = -1;
-          for (let i = b+1; i <= e; i++) { if (frameVerb(i)) { v = i; break; } if (lowFinite(i)) return false; }
+          for (let i = b+1; i <= e; i++) { if (frameVerb(i)) { v = i; break; } if (lowFinite(i) && !(i === e && i > b+1 && chainVerb(i) && auxWord(i))) return false; }
+          // (an auxiliary infinitive closing the part is the chain's verb too — werden is a finite form as well (wir werden), so the last word — Er wird, glaube ich, damit fertig werden; Es wird, sagt er,
+          // schön sein: Futur I of werden / sein; «Астронавт» C7, the expressions chat 12.12)
+          if (v < 0 && e > b+1 && chainVerb(e) && auxWord(e) && rowsOf(e).some(r => r.kind === "infinitive")) v = e;
           if (v < 0 || zuInfinitiveAt(v,b)) return false;
           return !tokens.slice(v+1,e+1).some(t => !/^(?:werden|sein|haben|worden|gewesen|geworden|gehabt|können|müssen|dürfen|sollen|wollen|mögen|lassen)$/u.test(norm(t[0])));
         };
@@ -8216,6 +8219,41 @@ function apostropheText(text) {
           const finite = inner.filter(i => (lowFinite(i) || rowsOf(i).some(r => r.kind === "imperative")) && !DETERMINER_WORD.test(norm(tokens[i][0])) && norm(tokens[i-1][0]) !== "zu");
           const mainClause = inner.length <= 5 && finite.length === 1 && finite[0] !== b && !inner.some(i => i !== finite[0] && chainVerb(i));
           if ((finite.length === 0 || mainClause) && (head === "reflexive" ? reflexiveClosesAfter(b) : chainClosesAfter(b,"finite"))) out.push([a,b]);
+        }
+        // («Астронавт» C7, advisor 12.12) the same insertion further from the finite auxiliary / modal — words of its part between them, no
+        // verb of the chain yet (Er hat das Buch, wie immer, nicht gelesen; Ich kann mir, ehrlich gesagt, den Luxus nicht leisten), and a
+        // zu-infinitive group with no finite verb, opened by a lowercase word (den Luxus, ein Auto zu kaufen, nicht leisten; den Plan, ein Haus
+        // zu bauen, aufgegeben). Opened by a lowercase word only — a capital one may be a list member (Er hat Bücher, Hefte, Stifte gekauft).
+        for (let a = 1; a+2 < tokens.length; a++) {
+          if (!commaAt(a) || out.some(([x]) => x === a) || !/^\p{Ll}/u.test(tokens[a+1][0])) continue;
+          // (not a relative word or a conjunction opening it — …, die Menschen mit einer …, locker aufgeschichteten Steinmauer umgeben haben is
+          // a relative clause; wie of a comparison stays — …, wie immer,; train-s6856)
+          const opener = norm(tokens[a+1][0]);
+          if (RELATIVE_WORDS.has(opener) || opener !== "wie" && subordinatorKind(opener) !== null) continue;
+          // (not after an adjective / adverb closing the words before it — a list by form: Er ist müde, kaum angekommen, eingeschlafen)
+          if (/^\p{Ll}/u.test(tokens[a][0]) && adjectivalForm(tokens[a][0])) continue;
+          let h = a; while (h > 0 && !commaAt(h-1) && !partStopsAfter(sentence,tokens,h-1)) h--;
+          let aux = -1; for (let i = h; i <= a; i++) if (auxAt(i, i === h && i === 0)) aux = i;
+          if (aux < 0 || aux >= a || tokens.slice(aux+1,a+1).some((t,n) => chainVerb(aux+1+n) || lowFinite(aux+1+n))) continue;
+          if (head === "reflexive" && !tokens.slice(aux+1,a+1).some(t => REFLEXIVE_WORDS.has(norm(t[0])))) continue;
+          let b = a+1; while (b+1 < tokens.length && b-a <= 10 && !commaAt(b) && !partStopsAfter(sentence,tokens,b)) b++;
+          if (!commaAt(b) || b+1 >= tokens.length) continue;
+          const inner = indexRange(a+1, b);
+          const finite = inner.filter(i => (lowFinite(i) || rowsOf(i).some(r => r.kind === "imperative")) && !DETERMINER_WORD.test(norm(tokens[i][0])) && norm(tokens[i-1][0]) !== "zu");
+          // (no finite verb of its own: wie + at most 4 words — wie immer, wie gesagt —, or at most 3 words closed by a participle — ehrlich
+          // gesagt, kurz gesagt, offen gestanden; not a list member or an apposition — Das Haus war alt, klein, verlassen; Er wird krank,
+          // müde, …; Sie hat das Kind, ihr einziges, verloren: as on main)
+          const verbless = finite.length === 0 && !inner.some(i => lowFinite(i)) && (opener === "wie" && inner.length <= 5 ||
+            inner.length <= 3 && rowsOf(b).some(r => r.kind === "participle") && !inner.slice(0,-1).some(i => DETERMINER_WORD.test(norm(tokens[i][0])) || chainVerb(i)));
+          const zuGroup = finite.length === 0 && (norm(tokens[b-1][0]) === "zu" && chainVerb(b) || zuForms.has(norm(tokens[b][0]))) &&
+            !insertedClauseOpenerAt(sentence,tokens,a+1);
+          const mainClause = inner.length <= 5 && finite.length === 1 && finite[0] !== b && !inner.some(i => i !== finite[0] && chainVerb(i));
+          // (the part after it opened by no relative / conjunction — …, in diesem Falle Jungen, die nicht … gehen wollen, … angesprochen keeps
+          // the relative clause out of the chain; train-s2810 —, but a d-word before a capital word is the article — …, ehrlich gesagt, den
+          // Luxus nicht leisten)
+          const articleAfter = RELATIVE_WORDS.has(norm(tokens[b+1][0])) && /^\p{Lu}/u.test(tokens[b+2]?.[0] ?? "");
+          if (insertedClauseOpenerAt(sentence,tokens,b+1) && !articleAfter) continue;
+          if ((verbless || zuGroup || mainClause) && (head === "reflexive" ? reflexiveClosesAfter(b) : chainClosesAfter(b,"finite"))) out.push([a,b]);
         }
       }
       // (advisor 6.12, links/no-object-fix п. 1) An insertion between two commas inside a main clause, for the chains: the part goes on after
@@ -8381,6 +8419,27 @@ function apostropheText(text) {
       // (… and with a contrasting aber / doch / jedoch after the comma, which then opens no part — eine schwache, aber klare Linie)
       const contrastJoin = new Set();
       for (let a = 1; a+3 < tokens.length; a++) if (commaModifierPair(sentence, tokens, a, false, true)) { commaJoin.add(a); contrastJoin.add(a+1); }
+      // (und / oder between two infinitives under one haben of the Ersatzinfinitiv is no boundary: the modal infinitive closing the part
+      // takes both — hätte arbeiten und essen können, hat lesen oder schreiben wollen, hätte mir das Geld sparen und zu Hause essen können;
+      // only with a finite haben before the first infinitive in its part and no finite verb after und; «Астронавт» C2, advisor 12.12)
+      if (consumer === 'verbGroup') {
+        const plainGap = (a, b) => /^\s+$/u.test(tokenGap(sentence,tokens,a,b));
+        const rowsAt = i => verbAnalyses.get(norm(tokens[i][0])) || [];
+        const infinitiveAt = i => /^\p{Ll}/u.test(tokens[i][0]) && rowsAt(i).some(r => r.kind === "infinitive");
+        for (let k = 2; k+2 < tokens.length; k++) {
+          if (!["und","oder"].includes(norm(tokens[k][0])) || !plainGap(k-1,k) || !plainGap(k,k+1) || !infinitiveAt(k-1)) continue;
+          let e = k+1; while (e+1 < tokens.length && plainGap(e,e+1) && !["und","oder"].includes(norm(tokens[e+1][0]))) e++;
+          if (e < k+2 || !MODAL_VERB_SET.has(norm(tokens[e][0])) || !infinitiveAt(e) || !infinitiveAt(e-1)) continue;
+          if (tokens.slice(k+1,e-1).some((t,n) => /^\p{Ll}/u.test(t[0]) && rowsAt(k+1+n).some(r => r.kind === "finite") && !infinitiveAt(k+1+n))) continue;
+          let h = k-2, haben = false;
+          // (nothing between haben and the first infinitive that closes or opens a chain — no participle, other finite verb, subordinator or
+          // question word: Ich habe gehört wie sie singen und tanzen können; reviewer 12.12)
+          for (; h >= 0; h--) { if (rowsAt(h).some(r => r.kind === "finite" && norm(r.base) === "haben")) { haben = true; break; }
+            if (!plainGap(h,h+1) || /^\p{Ll}/u.test(tokens[h][0]) && rowsAt(h).some(r => r.kind === "participle" || r.kind === "finite") ||
+              subordinatorKind(norm(tokens[h][0])) !== null || QUESTION_WORDS.has(norm(tokens[h][0]))) break; }
+          if (haben) listCloserJoin.add(k);
+        }
+      }
       // («nicht nur …, sondern auch …» is one pair too — the comma right before sondern auch is no boundary when nicht nur stands earlier in
       // the same part, with no verb form and no other mark between: wird nicht nur von Charon, sondern auch von Pluto umkreist)
       for (let a = 2; a+2 < tokens.length; a++) {
@@ -8676,7 +8735,10 @@ function apostropheText(text) {
       for (;;) {
         if (end+1 < tokens.length && connected(end,end+1) && (!boundaries.has(norm(tokens[end+1][0]),sentence,tokens,end+1) || contrastJoin.has(end+1) || listCloserJoin.has(end+1) || midClauseDoch(sentence,tokens,end+1) || midClauseAber(sentence,tokens,end+1) && aberParticle(end+1) || joinable(end+1))) { end++; continue; }
         const b = insertionAfter.get(end);
-        if (b !== undefined && (!boundaries.has(norm(tokens[b][0]),sentence,tokens,b) || joinable(b,end))) { skip(end,b); end = b; continue; }
+        // (after the insertion as without it — damit / während / bis with no subject of their own before the verb at the end
+        // (ownSubjectBeforeEnd) stay in the part:
+        // Er wird, glaube ich, damit fertig werden)
+        if (b !== undefined && (!boundaries.has(norm(tokens[b][0]),sentence,tokens,b) || subordinatorKind(norm(tokens[b][0])) === "sign" && norm(tokens[b][0]) !== "als" && !ownSubjectBeforeEnd(sentence,tokens,b) || joinable(b,end))) { skip(end,b); end = b; continue; }
         break;
       }
       // The own cards and old verb forms of token i.
@@ -9636,7 +9698,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // A following «und / oder + verb» starts another
       // predicate (wurde verhaftet und starb) or shares the auxiliary (hat …
       // gerufen und … gesagt); the pair before it is complete either way.
-      const heads = indices.flatMap(i=>verbs(i).filter(e=>["werden","sein"].includes(e.word) && tenses(e,i).length).map(e=>({i,e})));
+      // (werden right before werden — only at the end of a verb-final part, dass sie reich werden werden: the first is the infinitive of the
+      // Futur, the second the finite auxiliary; the plural form equals the infinitive, so the first is no head; advisor 12.12)
+      const infinitiveBeforeWerden = i => norm(tokens[i][0]) === "werden" && i+1 <= end && norm(tokens[i+1][0]) === "werden" &&
+        indices.includes(i+1) && /^\s+$/u.test(tokenGap(String(context.sentence || ""),tokens,i,i+1));
+      const heads = indices.filter(i => !infinitiveBeforeWerden(i)).flatMap(i=>verbs(i).filter(e=>["werden","sein"].includes(e.word) && tenses(e,i).length).map(e=>({i,e})));
       const result = [];
       // An infinitive werden is not the finite head of a
       // Futur / passive group: werden directly before a modal, zu or lassen
@@ -9844,12 +9910,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (head.e.word === "werden") {
           const tense = tenses(head.e,head.i);
           if (tense.includes("Konjunktiv II")) {
-            // (not an own adjective — würde erschöpft / begeistert / enttäuscht «становиться» —, not a reflexive card
-            // alone — würde verliebt (sich verlieben); the passive by form, not only for a haben card — würde gestartet /
-            // gerollt; würde verzweifelt / betrunken stay «become» as adjectives; gestorben würde → passive, a known limitation)
+            // (an own adjective card is no sign of «become» — würde verbunden / geöffnet / enttäuscht is the passive, as wird / wurde /
+            // werde + it (advisor 12.12, variant (б)); «become» stays for a card with passive: none, the named become adjectives and
+            // after a degree word; not a reflexive card alone — würde verliebt (sich verlieben); the passive by form, not only for a
+            // haben card — würde gestartet / gerollt; gestorben würde → passive, a known limitation)
             if (!infinitives(tail).length && participles(tail).length && /^\p{Ll}/u.test(tokens[tail][0]) &&
                 !degreeBecome(tail) && !becomeAdjectives.has(norm(tokens[tail][0])) &&
-                !adjectivalForm(tokens[tail][0]) && participles(tail).some(e => !/^sich\s/u.test(norm(e.word)))) {
+                !passiveNone(tokens[tail][0]) && participles(tail).some(e => !/^sich\s/u.test(norm(e.word)))) {
               // Würde + a participle is the passive in Konjunktiv II (wenn er vom König gefragt würde, damit ihm nicht der Hals
               // mit abgeschnitten würde), not «become».
               // (shown as the Konjunktiv II passive of würde … werden: «Konjunktiv II · Passiv mit fragen»)
@@ -13238,14 +13305,19 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // hätten sorgen können — the conjunction must stand right between the two infinitives); tapped, it names its own verb.
         // (2) a modal joined by und / oder to the head modal right next to it shares the infinitive (könne und müsse …, müssen und
         // können wir uns wehren, müssen und sollen …).
-        if ((id === "modal-group" || id === "perfect-group" && head.i === end) && main.length) {
+        // (3) haben + two infinitives joined by und / oder + the modal infinitive (Ersatzinfinitiv) — the und is joined in verbalClause:
+        // hätte arbeiten und essen können names both, «Konjunktiv II mit arbeiten und essen können» (C2, advisor 12.12).
+        const coordinatedErsatz = id === "modal-perfect" && !passive;
+        if ((id === "modal-group" || id === "perfect-group" && head.i === end || coordinatedErsatz) && main.length) {
           const perfect = id === "perfect-group";
           // (und / oder are clause boundaries here: the first infinitive stands right before the clause — tail === start)
           // (noch only after weder in the part — weder lesen noch schreiben kann; a werden of Futur / Konjunktiv II before the
           // pair makes the closing modal an infinitive of its cluster — wird kommen und helfen können: no shared modal)
           const wederBefore = indices.some(i => i < tail-2 && norm(tokens[i][0]) === "weder") || norm(tokens[start-1]?.[0] ?? "") === "weder" ||
             tokens.slice(0,tail-2).some((t,i) => norm(t[0]) === "weder" && !GAP_SENTENCE.test(String(context.sentence || "").slice(t.index, tokens[tail-2].index)));
-          const firstAt = head.i === end && tail-2 > start && norm(tokens[tail-1]?.[0] ?? "") === "noch" && wederBefore ? tail-2 :
+          const ersatzFirst = coordinatedErsatz ? (() => { for (let j = mainIndex-1; j > head.i+1; j--)
+            if (["und","oder"].includes(norm(tokens[j][0])) && infinitives(j-1).length) return j-1; return null; })() : null;
+          const firstAt = coordinatedErsatz ? ersatzFirst : head.i === end && tail-2 > start && norm(tokens[tail-1]?.[0] ?? "") === "noch" && wederBefore ? tail-2 :
             head.i === end && tail === start && start >= 2 && ["und","oder"].includes(norm(tokens[start-1][0])) &&
             !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(String(context.sentence || "").slice(tokens[start-2].index + tokens[start-2][0].length, tokens[start].index)) ? start-2 : null;
           const werdenClusterBefore = firstAt !== null && !perfect && (() => { const text = String(context.sentence || "");
@@ -15988,8 +16060,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const end = partEnd(sentence,tokens,i);
       const infinitiveEnd = verbRowsAt(tokens,end).some(r => r.kind === 'infinitive');
       if (selfSubject && !infinitiveEnd) return true;
-      return indexRange(i+1, end).some(k => SUBJECT_PRONOUN_WORD.test(norm(tokens[k][0])) || DETERMINER_WORD.test(norm(tokens[k][0])) ||
-        !infinitiveEnd && /^\p{Lu}/u.test(tokens[k][0]));
+      // (the verb at the end is no subject of its own — sein, the infinitive, is also the possessive: damit fertig sein)
+      return indexRange(i+1, end).some(k => k < end && (SUBJECT_PRONOUN_WORD.test(norm(tokens[k][0])) || DETERMINER_WORD.test(norm(tokens[k][0])) ||
+        !infinitiveEnd && /^\p{Lu}/u.test(tokens[k][0])));
     }
     function questionWordOpensAt(sentence, tokens, i) {
       const word = norm(tokens[i][0]);
@@ -26582,10 +26655,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (best.choice — the expression or the separable verb of the same words; «preposition-first»)
         // (a finite werden of the pattern is the auxiliary when the expression's own werden stands later in the clause — Er wird damit fertig
         // werden, Wirst du damit fertig werden?: the tapped wird shows the auxiliary's card, its chain names the expression; advisor 12.12)
-        const auxAt = /\swerden$/u.test(String(best.entry.word || "")) ? best.tokens.find(k => verbRowsAt(tokens, k).some(r => r.kind === "finite" && r.base === "werden") &&
-          tokens.some((t,j) => j > Math.max(...best.tokens) && clause[j] === clause[k] && keys[j] === "werden")) : undefined;
+        // (links chat 12.12: also a finite werden before the expression when the pattern took the expression's own werden at the end — Er
+        // wird, glaube ich, damit fertig werden: the insertion left out, wird stands before damit)
+        const werdenExpression = /\swerden$/u.test(String(best.entry.word || ""));
+        const finiteWerdenAt = k => verbRowsAt(tokens, k).some(r => r.kind === "finite" && r.base === "werden");
+        const lastAt = Math.max(...best.tokens), firstAt = Math.min(...best.tokens);
+        // (one part across a comma insertion too — insertedClauseSpans: the words between of another part all inside an insertion)
+        const insertedWords = !werdenExpression ? new Set() : new Set(insertedClauseSpans(sentence, tokens, "chain").flatMap(([a, b]) => indexRange(a+1, b)));
+        const samePart = (k, j) => clause[k] === clause[j] || indexRange(Math.min(k,j)+1, Math.max(k,j)-1).every(i => clause[i] === clause[k] || insertedWords.has(i));
+        const auxAt = !werdenExpression ? undefined : best.tokens.find(k => finiteWerdenAt(k) && tokens.some((t,j) => j > lastAt && samePart(k, j) && keys[j] === "werden")) ??
+          (keys[lastAt] === "werden" ? tokens.findIndex((t,k) => k < firstAt && samePart(k, lastAt) && finiteWerdenAt(k)) : -1);
         return {entry:best.entry, id:"recorded-construction", spans:shown.sort((a,b) => a-b).map(span), literalWindow:!!best.m.literal_window,
-          ...(auxAt !== undefined ? {auxStart:span(auxAt).start} : {}), ...(choice ? {choice} : best.choice === true ? {choice:true} : best.choice ? {choice:best.choice} : {})};
+          ...(auxAt !== undefined && auxAt >= 0 ? {auxStart:span(auxAt).start} : {}), ...(choice ? {choice} : best.choice === true ? {choice:true} : best.choice ? {choice:best.choice} : {})};
       }
       // Komparativ + als in one part of the sentence (kleiner als, einen Kopf kleiner als, mehr Zeit als).
       // denn after a Komparativ the same way (härter denn je, aktueller denn je) — «здесь: чем».
@@ -27014,13 +27095,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (![...(constructionAnchors.get(norm(span.text)) || []), ...(constructionAnchors.get(`{${main}}`) || [])].some(({entry}) => entry.type === "Ausdruck")) continue;
         let found = null;
         try { found = await constructionAt(span.text, {...context, tokenOffset:span.start}); } catch (_) { found = null; }
+        // (the pattern may have taken the tapped auxiliary as its werden — Sie werden damit schon fertig werden: the plural auxiliary has the
+        // infinitive's spelling, the closing werden stands outside the found words; the expression found from the auxiliary, its auxStart
+        // the tap; links chat 12.12)
+        // (and across a comma insertion — Er wird, glaube ich, damit fertig werden)
+        const tapped = k.spans.find(x => x.start === context.tokenOffset)?.text;
+        if (!found && tapped) { try { const own = await constructionAt(tapped, context) ?? (await constructionAcrossInsertions(tapped, context))?.found;
+          if (own?.auxStart === context.tokenOffset) found = own; } catch (_) { found = null; } }
         // (an expression shown as the window «the word / the expression» on its words — found.choice — is not named by the chain: the verb
         // is, as before the expression; Er hätte nur Spaß gemacht → «Konjunktiv II mit machen»; advisor 6.12, registry 110)
         // (so is the window of the literal reading — literal_window of the matched pattern: Er hat das Fahrrad im Regen stehen lassen → hat
         // «Perfekt mit lassen»; advisor 8.12, group В)
         if (!found || found.entry.type !== "Ausdruck" || found.choice || found.literalWindow || found.auxStart !== context.tokenOffset && found.spans.some(x => x.start === context.tokenOffset)) continue;
         const head = expressionGrammar(found.entry, found.spans, String(context.sentence || "")).expressionHead;
-        if (!head || head.start !== span.start || head.verb !== main) continue;
+        // (the head may be the auxiliary itself when the pattern took it as its werden — Sie werden damit schon fertig werden: the plural
+        // auxiliary has the infinitive's spelling; links chat 12.12)
+        if (!head || head.start !== span.start && head.start !== found.auxStart || head.verb !== main) continue;
         const selected = {...card, construction:{...k, expressionName:found.entry.word, expressionSpans:found.spans}};
         return {...result, selected, preferred:result.preferred === card ? selected : result.preferred,
           candidates:(result.candidates || []).map(c => c === card ? selected : c)};
@@ -27160,6 +27250,36 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       return false;
     }
+    // (a comma insertion — insertedClauseSpans: a subordinate clause, um … zu, words with no verb, an inserted main clause, so + adjective
+    // + subject + verb — does not cut an expression around it: the expression is searched in the sentence without the insertions, its spans
+    // and the place of its auxiliary put back (advisor 6.12, «Астронавт» A12: Dann bekommen Sie, so seltsam es klingen mag, den Direktor nie zu
+    // Gesicht; Er wird, glaube ich, damit fertig werden — links chat 12.12); a word inside an insertion is searched as it stands. The probe
+    // sentence reads the expression's grammar, as the contracted one. {found, contracted} or null — applyConstruction, chainExpression.)
+    async function constructionAcrossInsertions(word, context) {
+      const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence, 'insertionExpression');
+      const at = tokens.findIndex(t => t.index === context.tokenOffset);
+      const spans = at >= 0 ? insertedClauseSpans(sentence, tokens, "chain") : [];
+      if (!spans.length || spans.some(([a, b]) => at > a && at <= b)) return null;
+      // (the cut of each insertion: from the end of the word before its first comma to the word after its second comma, one space left)
+      // (two insertions sharing a comma — …, das Heft, die Mappe, … — are one cut: overlapping cuts merged; reviewer 7.12)
+      const cuts = [];
+      for (const c of spans.map(([a, b]) => ({from:tokens[a].index + tokens[a][0].length, to:tokens[b+1].index})).sort((x, y) => x.from - y.from)) {
+        const prev = cuts.at(-1);
+        if (prev && c.from <= prev.to) prev.to = Math.max(prev.to, c.to); else cuts.push({...c});
+      }
+      let probe = "", last = 0;
+      for (const c of cuts) { probe += sentence.slice(last, c.from) + " "; last = c.to; }
+      probe += sentence.slice(last);
+      // an offset of the sentence → of the probe, and back
+      const toProbe = o => o - cuts.filter(c => o >= c.to).reduce((d, c) => d + c.to - c.from - 1, 0);
+      const fromProbe = o => { let d = 0; for (const c of cuts) if (o >= c.from - d + 1) d += c.to - c.from - 1; return o + d; };
+      let other = null;
+      try { other = await constructionAt(word, {...context, sentence:probe, tokenOffset:toProbe(context.tokenOffset)}); } catch (_) { other = null; }
+      if (!other) return null;
+      return {contracted:{grammarSpans:other.spans, sentence:probe},
+        found:{...other, spans:other.spans.map(x => ({...x, start:fromProbe(x.start), end:fromProbe(x.end)})),
+          ...(other.auxStart !== undefined ? {auxStart:fromProbe(other.auxStart)} : {})}};
+    }
     // Put the expression found by constructionAt into the resolution: its card first, the window «expression / pair» where the pair also
     // holds, the sense of the pair, the highlight.
     async function applyConstruction(word, context, resolution) {
@@ -27167,8 +27287,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (context?.noExpression) return resolution;
       let found = null, contracted = null;
       try { found = await constructionAt(word, context); } catch (_) { return resolution; } 
-      // (only when the auxiliary's own reading is sure — a window of werden keeps the expression: Er würde damit fertig werden)
-      if (found && found.auxStart === context?.tokenOffset && resolution?.status === "resolved") return resolution;
+      // (only when the auxiliary's own reading is sure)
+      // (sure: resolved, or the werden chain itself chosen — Futur I / Konjunktiv II mit werden; a status ambiguous only by a noun twin —
+      // Würde, das Werden — opens no window: Er würde damit fertig werden, Sie werden damit schon fertig werden; links chat 12.12)
+      const auxiliarySure = f => !!f && f.auxStart === context?.tokenOffset && (resolution?.status === "resolved" ||
+        ["werden-future","werden-conditional"].includes(resolution?.preferred?.construction?.id));
+      if (auxiliarySure(found)) return resolution;
       // a contracted X's / X’s (gibt's, gab’s, Gibt’s; hat's … gegeben) is read as
       // «X es» for the expression search (es gibt) — every contraction of the sentence, whichever word is tapped; the
       // contracted word stays one highlighted word, as other contracted forms.
@@ -27204,35 +27328,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           } else found = null;
         }
       }
-      // (a comma insertion — insertedClauseSpans: a subordinate clause, um … zu, words with no verb, an inserted main clause, so + adjective
-      // + subject + verb — does not cut an expression around it: the expression is searched in the sentence without the insertions, its spans
-      // put back (advisor 6.12, «Астронавт» A12: Dann bekommen Sie, so seltsam es klingen mag, den Direktor nie zu Gesicht); a word inside an
-      // insertion is searched as it stands. The probe sentence reads the expression's grammar, as the contracted one above.)
+      // (a comma insertion does not cut an expression around it — constructionAcrossInsertions)
       if (!found && !contracted && Number.isInteger(context?.tokenOffset)) {
-        const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence, 'insertionExpression');
-        const at = tokens.findIndex(t => t.index === context.tokenOffset);
-        const spans = at >= 0 ? insertedClauseSpans(sentence, tokens, "chain") : [];
-        if (spans.length && !spans.some(([a, b]) => at > a && at <= b)) {
-          // (the cut of each insertion: from the end of the word before its first comma to the word after its second comma, one space left)
-          // (two insertions sharing a comma — …, das Heft, die Mappe, … — are one cut: overlapping cuts merged; reviewer 7.12)
-          const cuts = [];
-          for (const c of spans.map(([a, b]) => ({from:tokens[a].index + tokens[a][0].length, to:tokens[b+1].index})).sort((x, y) => x.from - y.from)) {
-            const prev = cuts.at(-1);
-            if (prev && c.from <= prev.to) prev.to = Math.max(prev.to, c.to); else cuts.push({...c});
-          }
-          let probe = "", last = 0;
-          for (const c of cuts) { probe += sentence.slice(last, c.from) + " "; last = c.to; }
-          probe += sentence.slice(last);
-          // an offset of the sentence → of the probe, and back
-          const toProbe = o => o - cuts.filter(c => o >= c.to).reduce((d, c) => d + c.to - c.from - 1, 0);
-          const fromProbe = o => { let d = 0; for (const c of cuts) if (o >= c.from - d + 1) d += c.to - c.from - 1; return o + d; };
-          let other = null;
-          try { other = await constructionAt(word, {...context, sentence:probe, tokenOffset:toProbe(context.tokenOffset)}); } catch (_) { other = null; }
-          if (other) {
-            contracted = {grammarSpans:other.spans, sentence:probe};
-            found = {...other, spans:other.spans.map(x => ({...x, start:fromProbe(x.start), end:fromProbe(x.end)}))};
-          }
-        }
+        const across = await constructionAcrossInsertions(word, context);
+        if (across) { ({found, contracted} = across); if (auxiliarySure(found)) return resolution; }
       }
       // (von … abgesehen right before a finite haben / werden at the start of the sentence — Von wenigen
       // Ausnahmen abgesehen hat er recht — is the expression «кроме» or the perfect of absehen (Von dem Plan abgesehen hat er nicht) by
