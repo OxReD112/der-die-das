@@ -104,7 +104,7 @@
     if (!word || !pos) return null;
     // (05.12.2026, Alena) our own word comes first: it fills a word the dictionary does not know and replaces a dictionary text
     // the language chat found wrong (umherstreifen «hop oturup kalkmak»)
-    const own = await ownWord(word, pos, code);
+    const own = await ownWord(word, pos, code, strict ? gender : null);
     if (own) return own;
     // As the Russian dictionary: only nouns may use an initial capital alias; the part of speech must match.
     const spellings = [...new Set(pos === "noun" ? [word.charAt(0).toUpperCase() + word.slice(1), word] : [word, word.toLowerCase()])];
@@ -186,7 +186,8 @@
           if (data?.format_version !== 1 || !Array.isArray(data.words)) throw new Error("Invalid own words");
           const map = new Map();
           for (const row of data.words) if (row && typeof row.word === "string" && typeof row.pos === "string" && typeof row.text === "string" && row.text.trim())
-            map.set(`${row.word.normalize("NFC").toLowerCase()}\u0000${posOf(row.pos)}`, {word:row.word, text:row.text.trim()});
+            map.set(`${row.word.normalize("NFC").toLowerCase()}\u0000${posOf(row.pos)}`, {word:row.word, text:row.text.trim(),
+              ...(Array.isArray(row.gender) && row.gender.length ? {gender:row.gender} : {})});
           return map;
         })
         .catch(() => { if (ownWordFiles.get(at) === request) { ownWordFiles.delete(at); ownWordFailedAt.set(at, Date.now()); } return new Map(); });
@@ -194,9 +195,11 @@
     }
     return ownWordFiles.get(at);
   }
-  async function ownWord(word, pos, code) {
+  // (advisor 7.12) an own word with a gender (der Pack, gender ["m"]) only for the gender the resolver chose by the determiner
+  // (strict): das Pack and a word with no choice keep the dictionary's records
+  async function ownWord(word, pos, code, gender = null) {
     const row = (await ownWords(code)).get(`${word.toLowerCase()}\u0000${pos}`);
-    return row ? {language:code, source:"", own:true, entries:[{word:row.word, pos, senses:[{glosses:[row.text]}]}], meanings:[row.text]} : null;
+    return row && !(row.gender && !row.gender.includes(gender)) ? {language:code, source:"", own:true, entries:[{word:row.word, pos, senses:[{glosses:[row.text]}]}], meanings:[row.text]} : null;
   }
   // Our own cards in a pack language (Ч2б, 17.11.2026): lang/<code>/worterbuch/german-*.json — {id: {translation_<code>, example_<code>,
   // extra_meanings: [{<code>, …}], reflexive: {translation_<code>, note_<code>, …}, form_translations: [{<code>}], collective: {<code>}, …}}

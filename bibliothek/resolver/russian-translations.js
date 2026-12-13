@@ -127,7 +127,8 @@
         if (data?.format_version !== 1 || !Array.isArray(data.words)) throw new Error("Invalid own words");
         const map = new Map();
         for (const row of data.words) if (row && typeof row.word === "string" && typeof row.pos === "string" && typeof row.text === "string" && row.text.trim())
-          map.set(`${row.word.normalize("NFC").toLowerCase()}\u0000${posOf(row.pos)}`, {word:row.word, text:row.text.trim()});
+          map.set(`${row.word.normalize("NFC").toLowerCase()}\u0000${posOf(row.pos)}`, {word:row.word, text:row.text.trim(),
+            ...(Array.isArray(row.gender) && row.gender.length ? {gender:row.gender} : {})});
         return map;
       })
       .catch(() => { ownWordsFile = null; ownWordsFailedAt = Date.now(); return new Map(); });
@@ -135,9 +136,11 @@
   }
   // The own word as a lookup result: its meanings (split at «;» outside brackets); those naming «sich» are the «sich X» ones
   // (reflexive marks «opt», kept without sich too) — the popup shows them for ich klinke mich aus, as for a dictionary verb
-  async function ownWord(word, pos) {
-    const row = (await ownWords()).get(`${word.toLowerCase()}\u0000${pos}`);
-    if (!row) return null;
+  // (advisor 7.12) an own word with a gender (der Pack «пачка, связка», gender ["m"]) only for the gender the resolver chose by the
+  // determiner (genderChoice): das Pack keeps its records, a word with no choice its dictionary records
+  async function ownWord(word, pos, gender = null) {
+    const row = (await ownWords()).get(`${word.normalize("NFC").toLowerCase()}\u0000${pos}`);
+    if (!row || row.gender && !row.gender.includes(gender)) return null;
     const meanings = [];
     let depth = 0, current = "";
     for (const ch of row.text) {
@@ -250,7 +253,8 @@
       const key = JSON.stringify([candidate.lemma,posOf(candidate.pos)]);
       if (!pending.has(key)) pending.set(key,lookup(candidate.lemma,candidate.pos));
       try {
-        const result = byGender(await pending.get(key), candidate.genderChoice, candidate.genderHomonyms);
+        const ownOfGender = /^[mfn]$/u.test(String(candidate.genderChoice || "")) ? await ownWord(String(candidate.lemma || "").normalize("NFC").trim(), posOf(candidate.pos), candidate.genderChoice) : null;
+        const result = ownOfGender || byGender(await pending.get(key), candidate.genderChoice, candidate.genderHomonyms);
         if (result) {
           candidate.translation = {...candidate.translation,ru:result.meanings.join("; ")};
           candidate.russianTranslation = result;
