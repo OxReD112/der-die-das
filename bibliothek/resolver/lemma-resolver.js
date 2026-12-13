@@ -15355,7 +15355,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // the extended attribute is tried only where the plain group cannot start (the preposition is no modifier); a frame
     // that does not end in a group of its own gives the plain answer back (der in Belgien operierenden Österreichischen Freiheitsfront)
     async function nounGroupAfter(sentence, tokens, anchor, options) {
-      const plain = await nounGroupAfterCore(sentence, tokens, anchor, options, false);
+      const plain = await measuredNounGroup(sentence, tokens, anchor, options, await nounGroupAfterCore(sentence, tokens, anchor, options, false));
       if (options?.determiner || !prepositions.has(norm(tokens[anchor+1]?.[0] ?? ''))) return plain;
       // (a plain group that agrees with the anchor's determiner stays — an den zu kurzen Belichtungszeiten: zu is no preposition there)
       const features = determinerFeatures(tokens[anchor][0]);
@@ -15364,8 +15364,38 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (and the framed group itself agrees with it — einen für sie vorteilhaften Ausgleich mit dem oströmischen Reich: not Reich)
       return framed.frame && !framed.reason && (!features || agreeingFeatures(features,framed,null).length) ? framed : plain;
     }
-    // The noun group after anchor (or its determiner): modifiers, the head, the agreement of the case / gender / number, a framed group.
-    async function nounGroupAfterCore(sentence, tokens, anchor, {determiner, consumer, genitiveRelative = false}, frameSkip = false) {
+    // A measure inside an attribute (C17, advisor 13.12): a noun right after a number — a figure (300 Meter, 1,80 Meter) or a cardinal word
+    // after the determiner (fünf Millimeter, zwei Tage) — with a declined attribute right after it is the measure of that attribute, without an
+    // article of its own (aus einer fünf Millimeter dicken Glasschicht, dem riesigen 20 Meter langen Wal, des zwei Meter breiten Flusses).
+    // Is token i such a noun of the group after anchor?
+    function measureNounAt(sentence, tokens, anchor, i) {
+      if (!tokens[i] || !tokens[i+1] || !/^\p{Lu}/u.test(tokens[i][0]) || !/^\p{Ll}/u.test(tokens[i+1][0]) || !LOWERCASE_DECLINED_WORD.test(tokens[i+1][0]) ||
+        !/^[ \t]+$/u.test(tokenGap(sentence,tokens,i,i+1))) return false;
+      if (/\d\s*$/u.test(tokenGap(sentence,tokens,i-1,i))) return true;
+      const w = norm(tokens[i-1][0]);
+      return i-1 > anchor && (numeralGrammar(w)?.kind === "cardinal" || (forms.get(w) || []).some(e => e.type === "numeral" && e.grammar?.numeral_kind === "cardinal" && norm(e.word) === w));
+    }
+    // The group read over such a measure when the determiner, the attribute's ending and the last noun agree as one group; else the plain
+    // group (einen Liter kalte Milch: einen does not agree with Milch; die zwei Kilo frische Äpfel: -e after die does not fit Äpfel).
+    async function measuredNounGroup(sentence, tokens, anchor, options, plain) {
+      // (a measure is an accusative of measure — zwei Tage alt, fünf Kilo schwer: a noun with no accusative reading is none — den zwei Kindern
+      // neuen Mut)
+      if (!plain?.readings || !measureNounAt(sentence, tokens, anchor, plain.head) ||
+        !plain.readings.some(r => !r.cases?.size || r.cases.has("accusative"))) return plain;
+      const measured = await nounGroupAfterCore(sentence, tokens, anchor, options, false, plain.head);
+      const det = measured?.det ?? anchor, features = tokens[det] && determinerFeatures(tokens[det][0]);
+      // (an attribute that is also a finite verb: only when the first group cannot be its subject — after a preposition or with no nominative
+      // reading of the determiner (über die zehn Meter breiten Straßen, des zwei Meter breiten Flusses) — and before a noun known to a
+      // dictionary; Die zwei Kinder lieben Hunde, Ich glaube die zwei Kinder lieben Hunde, Die vier Häuser heißen Gryffindor keep the first noun)
+      const verbAfter = verbRowsAt(tokens, plain.head + 1).some(r => r.kind === "finite");
+      const noSubject = () => det > 0 && (prepositions.has(norm(tokens[det-1][0])) || !!contractionArticle(tokens[det-1][0])) ||
+        !features.some(f => f.case === "nominative");
+      return measured?.readings && features && (!verbAfter || noSubject() && measured.readings.some(r => !r.unknown)) &&
+        agreeingFeatures(features, measured, null).length ? measured : plain;
+    }
+    // The noun group after anchor (or its determiner): modifiers, the head, the agreement of the case / gender / number, a framed group;
+    // measure — the index of a measure noun the walk passes (measuredNounGroup).
+    async function nounGroupAfterCore(sentence, tokens, anchor, {determiner, consumer, genitiveRelative = false}, frameSkip = false, measure = -1) {
       let i = anchor + 1, det = null;
       const quote = /^\s*(?:``|[„“"«‚‘])\s*$/u;
       // Is token a joined to token b (white space or a quote between them)?
@@ -15406,9 +15436,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // mit Abstand höchste Fuselölwert aller getesteten Pilsener — is the article's own modifier: no frame beyond it)
           if (!prepositions.has(norm(tokens[k-1][0])) && !determinerFeatures(tokens[k-1][0]) && /^\p{Lu}/u.test(tokens[k-1][0])) break;
         }
-      while (tokens[i] && (!/^[A-ZÄÖÜ]/u.test(tokens[i][0]) || unitAt(i))) {
+      while (tokens[i] && (!/^[A-ZÄÖÜ]/u.test(tokens[i][0]) || unitAt(i) || i === measure)) {
         if (modifierRows.length >= 3) return {reason:"window"};
-        if (unitAt(i)) { i++; continue; }
+        if (unitAt(i) || i === measure) { i++; continue; }
         const endings = await modifierEndings(tokens[i],consumer);
         if (!endings) {
           // A lowercase word whose only readings are nouns is the head (kein verständnis).
