@@ -3077,3 +3077,6 @@ html:not(.home-wide-layout) .settings-icon-button svg {
 .dictionary-marks-head { border-top: 1px solid var(--hairline); padding-top: 18px; }
 .dictionary-content.search-away .dictionary-marks-head { border-top-color: transparent; padding-top: 4px; }
 .dictionary-marks-head::after { height: 20px; }
+/* 13.12.2026 (tests chat): on the wide Home the results (their reveal animation makes a layer of their own) lay over the
+   ribbon hanging from the line — the lower half could not be tapped. The row with the line is lifted above them. */
+.dictionary-entry-backbar { z-index: 2; }
