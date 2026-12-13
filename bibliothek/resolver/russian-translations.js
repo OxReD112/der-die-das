@@ -118,7 +118,7 @@
   // (the word with that part of speech is in Kaikki: dev/lang/check-own-words-ru.cjs) the Russian Wiktionary does not know or
   // translates badly. Display only — the resolver never reads it; asked before the Russian dictionary (lookup), so it also
   // replaces a Wiktionary text. No source link. Read once; missing or broken — no own words (as before), asked again a minute later.
-  const ownWordsUrl = new URL("data/own-words-ru.json?v=202612132221-own-ru-3", document.currentScript.src);
+  const ownWordsUrl = new URL("data/own-words-ru.json?v=202612132230-own-ru-4", document.currentScript.src);
   let ownWordsFile = null, ownWordsFailedAt = -Infinity;
   function ownWords() {
     if (!ownWordsFile && Date.now() - ownWordsFailedAt < 60000) return Promise.resolve(new Map());
@@ -136,8 +136,8 @@
   }
   // The own word as a lookup result: its meanings (split at «;» outside brackets); those naming «sich» are the «sich X» ones
   // (reflexive marks «opt», kept without sich too) — the popup shows them for ich klinke mich aus, as for a dictionary verb
-  // (advisor 7.12) an own word with a gender (der Pack «пачка, связка», gender ["m"]) only for the gender the resolver chose by the
-  // determiner (genderChoice): das Pack keeps its records, a word with no choice its dictionary records
+  // An own word with a gender (die Heide «пустошь», gender ["f"]) only for the gender the resolver chose by the determiner
+  // (genderChoice): der Heide keeps its records, a word with no choice (a plural, a part of a compound) its dictionary records
   async function ownWord(word, pos, gender = null) {
     const row = (await ownWords()).get(`${word.normalize("NFC").toLowerCase()}\u0000${pos}`);
     if (!row || row.gender && !row.gender.includes(gender)) return null;

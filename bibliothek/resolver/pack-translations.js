@@ -195,8 +195,8 @@
     }
     return ownWordFiles.get(at);
   }
-  // (advisor 7.12) an own word with a gender (der Pack, gender ["m"]) only for the gender the resolver chose by the determiner
-  // (strict): das Pack and a word with no choice keep the dictionary's records
+  // An own word with a gender (die Heide, gender ["f"]) only for the gender the resolver chose by the determiner (strict): der Heide
+  // and a word with no choice (a plural, a weak hint, a part of a compound) keep the dictionary's records
   async function ownWord(word, pos, code, gender = null) {
     const row = (await ownWords(code)).get(`${word.toLowerCase()}\u0000${pos}`);
     return row && !(row.gender && !row.gender.includes(gender)) ? {language:code, source:"", own:true, entries:[{word:row.word, pos, senses:[{glosses:[row.text]}]}], meanings:[row.text]} : null;
