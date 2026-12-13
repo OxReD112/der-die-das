@@ -305,23 +305,15 @@
     entryBackbar?.querySelector(".dictionary-entry-mark")?.remove();
     if (button) entryBackbar?.append(button);
   }
-  // the word's marks in these books go too (the Bibliothek's own records: its store «vocabulary», by dictionaryId)
+  // the word's marks in these books go too — through the Bibliothek's own storage (BibliothekVocabulary, its one owner;
+  // tests chat 13.12): its words of the book with this dictionaryId, each cleared as the book clears a mark
   async function removeFromBooks(id, books) {
-    const data = window.BibliothekReadingData;
-    if (!data?.open) throw new Error("no reading data");
-    const db = await data.open(), ids = new Set(books);
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction("vocabulary", "readwrite");
-      const request = tx.objectStore("vocabulary").openCursor();
-      request.onsuccess = () => {
-        const cursor = request.result;
-        if (!cursor) return;
-        if (ids.has(cursor.value.bookId) && String(cursor.value.dictionaryId) === String(id)) cursor.delete();
-        cursor.continue();
-      };
-      tx.oncomplete = resolve;
-      tx.onerror = tx.onabort = () => reject(tx.error);
-    });
+    const store = window.BibliothekVocabulary;
+    if (!store?.list || !store?.clear) throw new Error("no Bibliothek storage");
+    for (const bookId of books) {
+      const records = await store.list(bookId);
+      for (const record of records) if (String(record.dictionaryId) === String(id)) await store.clear(bookId, null, record.key);
+    }
   }
   // Home's small window, as «Notiz löschen?»: the main button keeps the word (Abbrechen), the quiet one takes it out
   const askWin = document.getElementById("marksRemoveConfirm");
