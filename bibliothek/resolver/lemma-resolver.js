@@ -2465,7 +2465,17 @@ function apostropheText(text) {
       const pos = String(e.pos), c = {source:"fallback", lemma:e.word, pos, posLabel:canonicalPos(pos) || pos, translation:{}, meanings:[]};
       const gender = Array.isArray(e.gender) ? (e.gender.length === 1 ? e.gender[0] : null) : e.gender;
       if (pos === "noun" && gender) c.nounArticle = {m:"der", f:"die", n:"das"}[gender] || undefined;
-      if (pos === "noun" && e.plural && norm(word) === norm(e.plural) && norm(e.plural) !== norm(e.word)) c.number = "plural";
+      // (the plural of the record, or its dative with -n — von Fließgewässern, plural Fließgewässer: «Plural» as for an external plural;
+      // advisor 13.12)
+      // (not a masculine whose plural is its word + -(e)n — the weak and the adjectival nouns, einem Kontrabassisten, mit 'nem Fremden: the
+      // -(e)n form is their singular too)
+      const plurals = String(e.plural || "").split(/\s*,\s*/u).map(norm).filter(p => p && p !== "—");
+      const masculine = (Array.isArray(e.gender) ? e.gender : [e.gender]).map(String).includes("m");
+      // (the adjectival noun written with its strong ending — Fremder, Dicker: plural Fremden — the same)
+      const weak = masculine && plurals.some(p => [norm(e.word), norm(e.word).replace(/er$/u, "e")].some(w => p === w + "n" || p === w + "en"));
+      if (pos === "noun" && !weak && (plurals.some(p => p === norm(word) && p !== norm(e.word)) || plurals.some(p => !/[ns]$/u.test(p) && p + "n" === norm(word)))) {
+        c.number = "plural"; c.externalPlural = true;
+      }
       return lightOver(c, e);
     };
     // auxiliary as a list: a card may name both auxiliaries — ["sein", "haben"] (zerbrechen: ist zerbrochen / hat … zerbrochen). Read once
@@ -15222,7 +15232,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (!singular && c.item && (s === word + "s" || s === word + "es") && genders.some(g => g !== "feminine")) { singular = true; singularCases = new Set(["genitive"]); }
         // A dictionary plural that can take -n has no dative without it (den Kindern, not den Kinder).
         const noDative = plurals.some(p => p === s && !/[ns]$/u.test(p)) || recordPlural && !/[ns]$/u.test(s);
-        if (plural) readings.push({number:"plural",gender:null,cases:singular || ownPlural ? new Set() : cases,noDative});
+        // (our plural with its dative -n — Tore → Toren, Kinder → Kindern — is the dative plural only: die Toren is no form of das Tor;
+        // advisor 13.12)
+        const dativePlural = !!c.item && !plurals.includes(s) && plurals.some(p => !/[ns]$/u.test(p) && p + "n" === s);
+        if (plural) readings.push({number:"plural",gender:null,cases:dativePlural && !singular ? new Set(["dative"]) : singular || ownPlural ? new Set() : cases,noDative});
         if (singular) for (const gender of genders.length ? genders : [null]) readings.push({number:"singular",gender,cases:plural ? new Set() : singularCases});
       }
       // (a capital word whose only candidates are joined forms of the separable index — Vortrieb = vor + trieb — is an
@@ -17947,7 +17960,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           : nounReadings(word,{...morph,candidates:[{...o.card,nounArticle:article,nounArticles:undefined,meaningGenders:undefined}]})
             .filter(r => r.gender === gender || r.number === "plural" && r.gender == null);
         if (readings.length && agrees(readings))
-          rows.push({...o,pluralOnly:!agrees(readings.filter(r => r.number !== "plural")),ownForm:!!table || norm(o.card.lemma) === s});
+          rows.push({...o,pluralOnly:!agrees(readings.filter(r => r.number !== "plural")),ownForm:!!table || norm(o.card.lemma) === s,tabled:!!table});
       }
       const genders = new Set(rows.map(r => r.gender));
       // (our card and one external noun of another gender both agree — In diesem Moment, am Morgen, der Hut: the form does not decide;
@@ -17980,7 +17993,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (the other gender of our word wins only by its singular — a plural article says nothing of the gender, and a plural
       // may belong to a third word: die Laden — die Lade)
       // (unless our cards of the word have no plural — plural «—»: die Packe is der Pack, das Pack «сброд» has none)
-      if (hidden.includes(chosen[0].card) && chosen.every(r => r.pluralOnly) && !own.every(c => String(c.item.plural || "").trim() === "—")) return null;
+      // (but a plural of the other gender's own declension table that our card cannot have — die Toren: der Tor, Toren; das Tor has
+      // Tore, its Toren only a dative — is that other gender's own form, no third word's: advisor 13.12)
+      if (hidden.includes(chosen[0].card) && chosen.every(r => r.pluralOnly) && !own.every(c => String(c.item.plural || "").trim() === "—") &&
+        !(chosen.every(r => r.tabled) && !rows.some(r => r.card.source === "main"))) return null;
       return {candidate:chosen[0].card,gender:chosen[0].gender,overOwn:own.length > 0};
     }
     // the meanings of the chosen gender: the English meanings of that gender — a pointer («alternative form of Elster») is
@@ -32083,13 +32099,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           p.text = ss(p.text);
           if (p.surface) p.surface = ss(p.surface);
         }
-        // (the word of the compound reading — its lemma, formation, item and article link — all spelled as the text)
-        if (!parts.some(p => /ß/u.test(String(p.text || "")))) {
-          c.lemma = ss(c.lemma);
-          c.formation.lemma = ss(c.formation.lemma);
-          if (c.item?.word) c.item = {...c.item, word:ss(c.item.word)};
-          if (c.nounArticleLink?.noun) c.nounArticleLink = {...c.nounArticleLink, noun:ss(c.nounArticleLink.noun)};
-        }
+        // (the word of the compound reading — its lemma, formation, item and article link — spelled as its parts are: all ss when no part
+        // keeps ß; part by part otherwise — Strassenanschluss = Straße(n) + Anschluss: «Straßenanschluss», not «Straßenanschluß»)
+        const joined = parts.map(p => String(p.text || "") + String(p.link || "")).join("");
+        const spell = w => !parts.some(p => /ß/u.test(String(p.text || ""))) ? ss(w)
+          : ss(norm(w)) === ss(joined) ? String(w).charAt(0) + joined.slice(1) : w;
+        c.lemma = spell(c.lemma);
+        c.formation.lemma = spell(c.formation.lemma);
+        if (c.item?.word) c.item = {...c.item, word:spell(c.item.word)};
+        if (c.nounArticleLink?.noun) c.nounArticleLink = {...c.nounArticleLink, noun:spell(c.nounArticleLink.noun)};
       }
       return read;
     }
@@ -32182,6 +32200,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         try { reference = (await lexicalLookup(word,'swissReference')).some(g => (g.meanings || []).some(m => {
           const t = SWISS_SS_REFERENCE.test(m) ? String(m).replace(SWISS_SS_REFERENCE,"").trim() : "";
           return t && norm(swiss).startsWith(norm(t)); })); } catch (_) { reference = false; }
+        // (or every reading is a form of an external word spelled with the Swiss ss of a card of ours — Füsse, «plural of Fuss»: die Füße of
+        // der Fuß; advisor 13.12)
+        // (a noun among them: a verb form alone keeps its own reading — gestossen, «participle of stossen», is not replaced; Grüsse, a noun
+        // and grüssen, is der Gruß)
+        if (!reference) reference = candidates.some(c => c.pos === "noun") && candidates.every(c => c.source === "fallback" && (s => !!s && lemmas.has(norm(s)))(swissSpelling(c.lemma)));
         if (reference) {
           const read = await readAs(word, context, swiss, candidates, utteranceStart);
           if ((read?.selected || read?.preferred)?.source === "main") return read;
