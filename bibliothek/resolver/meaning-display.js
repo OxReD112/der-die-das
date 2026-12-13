@@ -1436,8 +1436,10 @@
       const synthetic = value => String(value || '').split(/:\s*/u).slice(1).join(': ').trim();
       // An outside noun of this very nominalization with a meaning in this language (der Fremde
       // «незнакомец», die Alte «старуха», das Gute «добро») is shown as the noun itself, without «aus Adjektiv».
-      // (a pack language without the noun's meaning in it: the English one, as an English card — der Gute «something good»)
-      const nounMeaning = (!fromVerb || usage?.kind === 'participle') && compact(usage?.noun?.translation?.[language] || (isPack(language) ? usage?.noun?.translation?.en : '') || '');
+      // (a pack language without the noun's meaning in it: the base's pack text when there is one — viel Neues «Od neu — nowy»,
+      // as Russian — else the English one, as an English card — der Gute «something good»)
+      const packBaseReady = isPack(language) && !!(usage?.baseText?.[language] || usage?.externalBaseText?.[language] || entryFit(baseEntry, language).text);
+      const nounMeaning = (!fromVerb || usage?.kind === 'participle') && compact(usage?.noun?.translation?.[language] || (isPack(language) && !packBaseReady ? usage?.noun?.translation?.en : '') || '');
       // A nominalized superlative (der Schwächste, die Klügste, meine Besten) — «aus Adjektiv X · Superlativ»; Russian
       // «самый» + the card's adjective meanings, not declined by gender (der / die / das alike); English the card's meaning as it is
       if (usage?.superlative && !nounMeaning) marks.push('Superlativ');
@@ -1640,8 +1642,11 @@
       const usage = candidate?.usage, nominalParts = shown === 'en' && usage?.role === 'nominalized' && usage.kind === 'infinitive' &&
         (resolution?.candidates || []).some(c => c !== candidate && c.source === 'fallback' && pos(c) === 'Verb' && norm(c.lemma) === norm(usage.base) &&
           !c.construction && englishPartsLines(c, pack)?.some(l => l.language === pack));
-      // (and a nominalized word of an own card whose pack text is read: der Alte — «Od alt — stary»)
-      const nominalOwn = shown === 'en' && usage?.role === 'nominalized' && (!!usage.baseText?.[pack] || !!usage.externalBaseText?.[pack]) && !usage.noun;
+      // (and a nominalized word of an own card whose pack text is read: der Alte — «Od alt — stary»; one with an outside noun
+      // record: that record's pack text — viel Neues «coś nowego» — or, without it, the base's pack text, as above; the base's
+      // pack text is usage.baseText — pack-translations.js fills it from the base card's own pack text, the same text cardCore reads)
+      const nominalOwn = shown === 'en' && usage?.role === 'nominalized' &&
+        (!!usage.noun?.translation?.[pack] || !!usage.baseText?.[pack] || !!usage.externalBaseText?.[pack]);
       // (a participle of a verb with no own participle card and no pack text — the frame «Od X —» in the pack, the
       // English meaning after it with the mark: «Od fernsteuern — angielski: …», not «angielski: From fernsteuern — …»)
       const participleFrame = shown === 'en' && (usage?.role === 'attributive' || usage?.role === 'adverbial') && !!participleName(usage) &&
