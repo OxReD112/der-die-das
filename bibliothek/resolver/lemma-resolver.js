@@ -9673,6 +9673,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const k = nachfeldTail(tokens, head, tail, i => /^\p{Ll}/u.test(tokens[i][0]) && !matches(i).length && participleLikeWord(tokens[i][0]));
       return {tail: k > 0 ? k : tail, cmp};
     }
+    // The same frame tail with a participle only the external dictionary knows before the group (Ч3-1, advisor 13.12): when perfectFrameTail
+    // found none, the last lowercase word before a group after the head that no own card knows, that externalParticiple names as one verb (the
+    // record of the dictionary, not the shape) and that has no adjective record — Er ist hinaufgestiegen auf das Dach, Er ist gesaust in den
+    // Keller; Er ist bekannt in der Stadt stays as on main.
+    async function externalFrameTail(tokens, head, end, frame) {
+      if (frame.cmp >= 0 || frame.tail !== end || head >= end) return frame.tail;
+      for (let k = end-1; k > head; k--) {
+        const t = tokens[k][0], w = norm(t);
+        if (t !== w || !/(?:t|en)$/u.test(w) || (verbAnalyses.get(w) || []).length || (forms.get(w) || []).length || !nachfeldRestFits(tokens, k+1, end, k)) continue;
+        let facts = [];
+        try { facts = await lexicalLookup(t,'externalFrameTail'); } catch (_) { return frame.tail; }
+        if (facts.some(g => !g.kind && !g.unresolved && canonicalPos(g.pos) === 'Adjektiv' && norm(g.word) === w)) return frame.tail;
+        return (await externalParticiple(t)).length === 1 ? k : frame.tail;
+      }
+      return frame.tail;
+    }
     function nachfeldTail(tokens, low, tail, verbal, anyZu = false) {
       if (verbal(tail)) return -1;
       for (let k = tail-1; k > low; k--) {
@@ -13618,7 +13634,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const heads = indices.flatMap(i => matches(i).filter(e => PERFECT_AUXILIARIES.includes(e.word) && (presentOrPastIn(clause,e,i).length || pastConditional(e,i) || konj1(e,i))).map(e => ({i,e})));
       const groups = [];
       for (const head of heads) {
-        const {tail, cmp} = perfectFrameTail(tokens, head.i, end, matches);
+        const frame = perfectFrameTail(tokens, head.i, end, matches), cmp = frame.cmp;
+        const tail = await externalFrameTail(tokens, head.i, end, frame);
         // (the participle may open its part after und / oder — studiert und promoviert hatte — as in verbGroup)
         const afterAnd = head.i === end && tail === start && start >= 2 && ["und","oder"].includes(norm(tokens[start-1][0]));
         if (tail < start || tail === start && !afterAnd || tail === head.i || ![head.i,tail].includes(selected)) continue;
@@ -14039,7 +14056,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
       }
       for (const head of heads) {
-        const {tail, cmp} = perfectFrameTail(tokens, head.i, end, matches);
+        const frame = perfectFrameTail(tokens, head.i, end, matches), cmp = frame.cmp;
+        const tail = await externalFrameTail(tokens, head.i, end, frame);
         // (the participle may open its part after und / oder — studiert und promoviert hatte — as in verbGroup)
         const afterAnd = head.i === end && tail === start && start >= 2 && ["und","oder"].includes(norm(tokens[start-1][0]));
         if (tail < start || tail === start && !afterAnd || tail === head.i || ![head.i,tail].includes(selected)) continue;

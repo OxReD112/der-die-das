@@ -167,8 +167,8 @@
   {
     "id": "pronoun-005",
     "word": "es",
-    "translation_ru": "оно",
-    "translation_en": "it (for a neuter noun)",
+    "translation_ru": "оно; это, то (как дополнение)",
+    "translation_en": "it (for a neuter noun); it, that (as an object)",
     "example_de": "Das Handy ist neu. Es funktioniert gut.",
     "example_ru": "Телефон новый. Он хорошо работает.",
     "example_en": "The phone is new. It works well.",

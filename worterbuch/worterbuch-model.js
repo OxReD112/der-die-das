@@ -94,11 +94,11 @@
   // The data files; a new batch of cards changes the version here (and this file's ?v= in index.html).
   const FILES = Object.freeze([
     { file: "german-nouns.json", version: "20261207-zzzzzzzzl-z313-verbindung-pairs-3", type: "noun" },
-    { file: "german-verbs.json", version: "202612131740-wn-z335b-verblasst-in-1", type: "verb" },
+    { file: "german-verbs.json", version: "202612132006-wn-z346-setzen-ausser-es-1", type: "verb" },
     { file: "german-adjectives.json", version: "20261206-zzzzzz-z314-ast-cards-1", type: "adjective" },
     { file: "german-adverbs.json", version: "20261206-zzzzzz-z314-ast-cards-1", type: "adverb" },
     { file: "german-conjunctions.json", version: "20261206-zzzzzz-z317b-als-2", type: "conjunction" },
-    { file: "german-pronouns.json", version: "202612082157-wn-z329-was-etwas-1", type: "pronoun" },
+    { file: "german-pronouns.json", version: "202612132006-wn-z346-setzen-ausser-es-1", type: "pronoun" },
     { file: "german-prepositions.json", version: "20261206-zzzzzz-z317b-als-2", type: "preposition" },
     // function words: each card keeps its own type (particle, adverb …); those for the book reader only are worterbuch_hidden
     { file: "german-function-words.json", version: "20261126-wn-x246-function-hidden-2", type: null },

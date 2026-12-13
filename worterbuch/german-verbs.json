@@ -17096,8 +17096,8 @@
   {
     "id": "verb-319",
     "infinitive": "setzen",
-    "translation_ru": "сажать; ставить; класть; делать ставку (на кого-, что-либо); (с существительным без артикля) приводить (в действие, движение), вводить (в оборот)",
-    "translation_en": "to seat; to place; to put; to bet (on someone, something); (with a noun without article) to put, to set (into operation, motion, circulation)",
+    "translation_ru": "сажать; ставить; класть; делать ставку (на кого-, что-либо); (с существительным без артикля) приводить (в действие, движение), вводить (в оборот); (с существительным без артикля) выводить (из действия, эксплуатации), прекращать (действие)",
+    "translation_en": "to seat; to place; to put; to bet (on someone, something); (with a noun without article) to put, to set (into operation, motion, circulation); (with a noun without article) to put out of (operation, action)",
     "auxiliary": "haben",
     "usage_note_ru": "Садиться — sich setzen. Результат: sitzen. Делать ставку — auf + Akkusativ: Der Trainer setzt auf junge Spieler. — Тренер делает ставку на молодых игроков.",
     "usage_note_en": "To sit down is sich setzen. The result: sitzen. To bet on takes auf + Akkusativ: Der Trainer setzt auf junge Spieler. — The coach is betting on young players.",
@@ -17124,11 +17124,11 @@
       },
       {
         "pattern": "außer + Dativ",
-        "meaning_ru": "(с существительным без артикля) приводить (в действие, движение), вводить (в оборот)",
-        "meaning_en": "(with a noun without article) to put, to set (into operation, motion, circulation)",
+        "meaning_ru": "(с существительным без артикля) выводить (из действия, эксплуатации), прекращать (действие)",
+        "meaning_en": "(with a noun without article) to put out of (operation, action)",
         "bare_noun": true,
-        "note_ru": "вывести (из действия): Der Techniker hat den Aufzug außer Betrieb gesetzt.",
-        "note_en": "to put (out of operation): Der Techniker hat den Aufzug außer Betrieb gesetzt.",
+        "note_ru": "вывести (из действия, строя): Der Techniker hat den Aufzug außer Betrieb gesetzt. Er setzte den Gegner außer Gefecht.",
+        "note_en": "to put out of (operation, action): Der Techniker hat den Aufzug außer Betrieb gesetzt. Er setzte den Gegner außer Gefecht.",
         "source": "Duden setzen 2.2 (etwas außer Betrieb setzen)"
       }
     ],
