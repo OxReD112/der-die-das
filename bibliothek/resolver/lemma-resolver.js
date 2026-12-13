@@ -25569,9 +25569,6 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const same = (a,b) => clause[a] === clause[b];
       // Has the word a capital first letter?
       const upper = w => /^\p{Lu}/u.test(w);
-      // A determiner or an object pronoun right after token k in its part — the start of the object of a preposition at k (`next: "determiner"`).
-      const objectStartsAfter = k => !!tokens[k+1] && clause[k+1] === clause[k] &&
-        (DETERMINER_WORD.test(keys[k+1]) || /^(?:ihn|sie|es|mich|dich|uns|euch|sich|das|dies|alles|etwas|nichts|wen|was|jemanden|niemanden)$/u.test(keys[k+1]));
       // Als ob / Als wenn with a capital inside the sentence opens a verse line (… so heimisch dort,
       // Als ob es Wahrheit wär'.) — the capital is no evidence there; the pair is read as at the start of the sentence.
       const verseAsIf = j => keys[j] === "als" && ["ob","wenn"].includes(keys[j+1]) && clause[j+1] === clause[j] && /^\p{Ll}/u.test(tokens[j+1]?.[0] ?? "");
@@ -25974,9 +25971,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // den Hörer auf. is the particle of a separable verb. Marks are not tokens, so the sentence text is read.
             if (part.next === "word" && !(tokens[last+1] &&
                 !/[.!?,;:]/u.test(sentence.slice(tokens[last].index + tokens[last][0].length, tokens[last+1].index)))) continue;
-            // `next: "determiner"` (reviewer 12.12; the auf of 503 / 512 auf etwas Bezug / Einfluss nehmen) — a determiner or an object pronoun
-            // right after the part: auf + a bare noun is mostly an adverbial (auf Anfrage, auf Wunsch) and is not taken
-            if (part.next === "determiner" && !objectStartsAfter(last)) continue;
+            // `not_auxiliary: true` (advisor 12.12; 540 etwas in Aussicht haben) — the verb of the part is not an auxiliary: no participle of
+            // another verb in its part of the sentence (Sie hat ihm eine Stelle in Aussicht gestellt — 539, not 540)
+            if (part.not_auxiliary && tokens.some((t,k) => (k < i || k > last) && clause[k] === clause[i] && verbRowsAt(tokens, k).some(r => r.kind === "participle"))) continue;
             if (part.next === "comparative" && !(tokens[last+1] && clause[last+1] === clause[last] && await comparativeToken(tokens,last+1,same))) continue;
             if (part.next === "degree" && !(tokens[last+1] && clause[last+1] === clause[last] && await degreeToken(tokens[last+1]))) continue;
             // (`not_next_same_part: true` — the list holds only with no mark between: 360 dazu etwas «вдобавок» against dazu, etwas zu sagen;
@@ -26288,16 +26285,6 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             if (m.dative_subject_choice) { const choice = dativeSubjectChoice(flat); if (choice === "no") return; if (choice === "window") subjectWindow = true; }
             if (m.other_accusative) { const other = otherAccusative(flat); if (other === "no") return; if (other === "window") subjectWindow = true; }
             if (m.nominative_subject) { const subject = nominativeSubject(flat); if (subject === "no") return; if (subject === "window") subjectWindow = true; }
-            // `nearest: [p, q, forms?]` (reviewer 12.12; 503 / 512 auf etwas Bezug / Einfluss nehmen) — part p is the word nearest to part q in
-            // the part of the sentence among the forms of p (or the listed forms — auf and darauf of the other patterns): another such word
-            // closer to q belongs there (im Hinblick auf die Wahl Einfluss auf die Partei — the second auf; auf alle Fälle Bezug darauf — darauf)
-            if (m.nearest) { const [p, q, forms] = m.nearest, at = chosen[p]?.[0], to = chosen[q]?.[0], own = new Set([].concat(forms || m.parts[p].form).map(norm));
-              // (a competitor passes the conditions of a part of its own form in the patterns of the entry: auf + a bare noun or + a dative
-              // determiner — auf Anfrage, auf dem Sofa — is none)
-              const fits = k => { const own = [].concat(matchEntry.get(m)?.match ?? m).flatMap(x => x.parts).filter(pt => [].concat(pt.form).map(norm).includes(keys[k]));
-                return !own.length || own.some(pt => (pt.next !== "determiner" || objectStartsAfter(k)) && !(pt.not_next && keys[k+1] !== undefined && partList(pt,"not_next").includes(keys[k+1]))); };
-              if (at !== undefined && to !== undefined && keys.some((key,k) => k !== at && clause[k] === clause[to] && own.has(key) && fits(k) &&
-                  Math.abs(k - to) < Math.abs(at - to))) return; }
             // `tail_choice` (advisor 5.12, 112 wie geht es): the rest of the part after the pattern decides — tailChoice below
             if (m.tail_choice) { const tail = tailChoice(flat, m, flat.some(k => particleEndAt(k, flat) >= 0)); if (tail === "no") return; if (tail === "window") subjectWindow = true; }
             if (m.subject_choice) {
@@ -26532,6 +26519,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               return last > flat.at(-1) && listed.has(keys[last]) && !upper(tokens[last][0]);
             };
             if (m.not_particle_at_end && particleAtEnd(m.not_particle_at_end)) return;
+            // `not_adjective_at_end: true` (advisor 12.12; 556 einen Vorschlag machen) — the part of the sentence does not end, after the
+            // expression, with a bare adjective: machen + an object + an adjective is «make it so» (Er macht den Vorschlag lächerlich)
+            if (m.not_adjective_at_end) {
+              let end = flat.at(-1);
+              while (end + 1 < tokens.length && clause[end+1] === clause[flat[0]] && !CLAUSE_COORDINATORS.includes(keys[end+1])) end++;
+              if (end > flat.at(-1) && !upper(tokens[end][0]) && !verbRowsAt(tokens, end).length &&
+                  (forms.get(keys[end]) || []).some(e => e.type === "Adjektiv")) return;
+            }
             // `choice_particle_at_end` — a particle at the end that may be either reading
             // (Morgen gibt es frei «выходной» / Die Polizei gibt es frei — freigeben; Das Bild gibt es gut wieder — wiedergeben):
             // the expression is found but shown as a choice with the separable verb, not as the card.
@@ -29371,7 +29366,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const k = tokens.findIndex(t => t.index === context.tokenOffset);
       if (k < 1 || !/^\p{Lu}/u.test(tokens[k-1][0])) return result;
       let at = null;
-      try { at = await pipeline(tokens[k-1][0], {...context, tokenOffset:tokens[k-1].index}); } catch (_) { return result; }
+      // (the noun read without expressions: an expression of the noun and its verb — Bezug nehmen, Einfluss nehmen — keeps its noun's pair
+      // on the preposition, as before the expression; advisor 13.12, the stop rule)
+      try { at = await pipeline(tokens[k-1][0], {...context, tokenOffset:tokens[k-1].index, noExpression:true}); } catch (_) { return result; }
       const noun = at?.selected, link = noun?.prepositionLink;
       if (canonicalPos(noun?.pos) !== 'Nomen' || !link?.spans?.some(x => x.start === context.tokenOffset)) return result;
       if (await pairClaimantInPart(context, k, link.preposition, link.pattern.includes('+') ? link.case : '')) return result;
