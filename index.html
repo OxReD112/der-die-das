@@ -136,8 +136,8 @@
    // the page has drawn (an empty page = a grey flash). Home stays covered until "load", which waits for it.
    // Cache number: when home.css changes, raise the ?v= in BOTH lines below.
    document.write(document.documentElement.classList.contains("is-launching")
-     ? '<link href="home.css?v=91" rel="stylesheet" media="print" onload="this.media=\'all\'"/>'
-     : '<link href="home.css?v=91" rel="stylesheet"/>');
+     ? '<link href="home.css?v=92" rel="stylesheet" media="print" onload="this.media=\'all\'"/>'
+     : '<link href="home.css?v=92" rel="stylesheet"/>');
   </script>
   <link href="icon.webp" rel="icon" type="image/webp"/>
   <link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
@@ -391,7 +391,7 @@
      <div class="settings-gap" aria-hidden="true"></div>
      <button class="settings-action" id="aboutOpen" type="button"><span class="settings-action-content"><span>Über Deutsch.</span></span></button>
     </div>
-    <button class="settings-version" id="versionsOpen" type="button" aria-label="Deutsch. Version 5.247 — Versionen aller Seiten anzeigen">Deutsch. Version 5.247 <span aria-hidden="true" class="ui-chev"></span></button>
+    <button class="settings-version" id="versionsOpen" type="button" aria-label="Deutsch. Version 5.248 — Versionen aller Seiten anzeigen">Deutsch. Version 5.248 <span aria-hidden="true" class="ui-chev"></span></button>
    </div>
    </section>
   </div>
@@ -460,6 +460,15 @@
    </div>
   </div>
 
+  <!-- Wörterbuch · Meine Wörter (13.12.2026, Alena: variant B): a word marked in a book too — asked before the mark goes
+       everywhere (worterbuch.js askRemove) -->
+  <div aria-hidden="true" class="settings-confirm ui-window" id="marksRemoveConfirm">
+   <div class="settings-confirm-card ui-window-card ui-window-small ui-window-ask" role="dialog" aria-modal="true" aria-labelledby="marksRemoveTitle">
+    <div class="settings-confirm-title ui-window-title" id="marksRemoveTitle"></div>
+    <div class="settings-confirm-text ui-window-ask-text" id="marksRemoveText"></div>
+    <div class="settings-confirm-actions ui-window-ask-actions"><button class="settings-confirm-button is-main" id="marksRemoveNo" type="button"></button><button class="settings-confirm-button is-quiet" id="marksRemoveYes" type="button"></button></div>
+   </div>
+  </div>
   <!-- Notizbuch "Notiz löschen?" (Home 5.94): shown by Home, not inside the notebook frame, so it covers the "Deutsch."
        header too and dims the strips like every other window — see features/notizbuch/home-notebook.js -->
   <div aria-hidden="true" class="settings-confirm ui-window" id="notebookDeleteConfirm">
@@ -498,7 +507,7 @@
  <script src="components/deutsch-progress-screen-model-v1.js?v=1"></script>
  <script src="progress-screen.js?v=31"></script>
  <script src="worterbuch/worterbuch-model.js?v=202612122136-expr-fvg-old"></script>
- <script src="worterbuch/marks-model.js?v=1"></script>
- <script src="worterbuch.js?v=20261212-marks-1"></script>
+ <script src="worterbuch/marks-model.js?v=2"></script>
+ <script src="worterbuch.js?v=20261213-marks-2"></script>
 </body>
 </html>

@@ -9,13 +9,18 @@
    Where it stands (Alena 12.12, variant A): in the empty search of the Wörterbuch, once a word is marked — typing
    searches the whole Wörterbuch, an empty field shows the list again.
    Only words that have a Wörterbuch card are listed (Alena 12.12: a word only Wiktionary knows stays in its book).
-   Taking the mark off in the Wörterbuch takes off only the Wörterbuch mark: a word marked in a book stays marked there
-   (and the ribbon stays mint) — in a book a mark belongs to a place in the text.
+   One list for the person (Alena 13.12, variant B): a mint ribbon = the word is in «Meine Wörter»; tapping it takes the
+   word out everywhere. A word marked in a book too is asked first (ask(), the Home's small window) — then its marks in
+   those books go as well (the page deletes their records in deutschReadingDataV1). Tapping an empty ribbon marks the
+   word in the Wörterbuch.
 
    WorterbuchMarks API (all data in → data out):
      KEY, TEXT
      read(text) → state · write(state) → text
-     toggle(state, id, now) → { state, marked }          the ribbon of a card (only the Wörterbuch mark)
+     tap(state, words, id, now) → { state, marked } | { ask: { title, text, confirm, cancel, books: [bookId] },
+                                                            state }   the ribbon of a card: mark / take out; a word
+                                                            marked in a book → ask, then remove books[] there too
+     toggle(state, id, now) → { state, marked }          only the Wörterbuch mark
      collect(state, reading, cards) → words              reading = BibliothekReadingData.exportData() (or null);
                                                           cards = WorterbuchModel.entries()
        words: [{ id, card, inWorterbuch, books: [{ id, title, at }], at }]   at = the newest mark
@@ -41,7 +46,13 @@
     books: "Bücher",
     allBooks: "Alle Bücher",
     marked: "Markiert",
-    count: n => n === 1 ? "1 Wort" : `${n} Wörter`
+    count: n => n === 1 ? "1 Wort" : `${n} Wörter`,
+    removeTitle: "Aus Meine Wörter entfernen?",
+    removeText: titles => titles.length === 1
+      ? `Das Wort ist auch in „${titles[0]}“ markiert. Dort wird die Markierung auch entfernt.`
+      : `Das Wort ist auch in ${titles.length} Büchern markiert. Dort wird die Markierung auch entfernt.`,
+    remove: "Entfernen",
+    cancel: "Abbrechen"
   });
   const empty = () => ({ version: 1, marks: [] });
 
@@ -64,6 +75,16 @@
     const has = state.marks.some(m => m.id === id);
     const marks = has ? state.marks.filter(m => m.id !== id) : [{ id, at: now }, ...state.marks];
     return { state: { version: 1, marks }, marked: !has };
+  }
+
+  function tap(state, words, id, now) {
+    id = String(id);
+    const w = words.find(x => x.id === id);
+    if (!w) return toggle(state, id, now);                                   // empty ribbon → mark
+    const without = { version: 1, marks: state.marks.filter(m => m.id !== id) };
+    if (!w.books.length) return { state: without, marked: false };          // only here → out at once
+    return { state: without, ask: { title: TEXT.removeTitle, text: TEXT.removeText(w.books.map(b => b.title)),
+      confirm: TEXT.remove, cancel: TEXT.cancel, books: w.books.map(b => b.id) } };
   }
 
   function collect(state, reading, cards) {
@@ -127,5 +148,5 @@
     return { rows, countText: TEXT.count(rows.length) };
   }
 
-  root.WorterbuchMarks = Object.freeze({ KEY, TEXT, empty, read, write, toggle, collect, markOf, sourcesText, filters, list });
+  root.WorterbuchMarks = Object.freeze({ KEY, TEXT, empty, read, write, toggle, tap, collect, markOf, sourcesText, filters, list });
 })(typeof window !== "undefined" ? window : globalThis);

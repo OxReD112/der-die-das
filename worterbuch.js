@@ -33,6 +33,8 @@
   function storageSet(key, value) { try { localStorage.setItem(key, value); return true; } catch (_) { return false; } }
   // the Bibliothek ribbon, closed at the top (in a book it hangs from the popup's edge; here it stands alone — Alena 12.12)
   const RIBBON = '<svg viewBox="0 0 16 24" aria-hidden="true"><path d="M2 1.5h12v21l-6-4.3-6 4.3z"/></svg>';
+  // on a card it hangs from the line (13.12) — open at the top, the line is its top, as the Bibliothek bookmark
+  const RIBBON_HANGING = '<svg viewBox="0 0 16 24" aria-hidden="true"><path d="M1.5 0v22.5l6.5-4.6 6.5 4.6V0"/></svg>';
   function refreshWords() { words = WM && M.loaded() ? WM.collect(marks, reading, M.entries()) : []; }
   // the words marked in books — read anew when the Wörterbuch opens (a book may have been read meanwhile)
   function loadReading() {
@@ -207,7 +209,7 @@
     entry.append(node("h3", "dictionary-entry-headword", data.headword));
     if (WM) {
       entry.classList.add("has-mark");
-      entry.append(makeMark(item));
+      placeMark(makeMark(item));
       const line = markedLine(item);
       if (line) entry.append(line);
     }
@@ -281,18 +283,70 @@
     button.type = "button";
     button.setAttribute("aria-label", WM.TEXT.mark);
     button.setAttribute("aria-pressed", String(state.marked));
-    button.innerHTML = RIBBON;
+    button.innerHTML = RIBBON_HANGING;
     button.addEventListener("click", () => {
-      const next = WM.toggle(marks, item.id, Date.now());
-      if (!storageSet(WM.KEY, WM.write(next.state))) return;
-      marks = next.state;
-      refreshWords();
-      const area = scroller(), top = area?.scrollTop || 0;
-      showEntry(item);
-      if (area) { area.scrollTop = top; area.scrollLeft = 0; }
+      const next = WM.tap(marks, words, item.id, Date.now());
+      const apply = () => {
+        if (!storageSet(WM.KEY, WM.write(next.state))) return;
+        marks = next.state;
+        refreshWords();
+        const area = scroller(), top = area?.scrollTop || 0;
+        showEntry(item);
+        if (area) { area.scrollTop = top; area.scrollLeft = 0; }
+      };
+      if (!next.ask) return apply();
+      askRemove(next.ask, () => removeFromBooks(item.id, next.ask.books).then(() => { reading = null; apply(); loadReading(); }, () => {}));
     });
     return button;
   }
+  // 13.12.2026 (Alena): the ribbon hangs from the line above the word (the line under «‹ Zurück»), as in a book it hangs
+  // from the popup's edge — it lives in that row, so it is not cut by the scrolling card; nothing else moves
+  function placeMark(button) {
+    entryBackbar?.querySelector(".dictionary-entry-mark")?.remove();
+    if (button) entryBackbar?.append(button);
+  }
+  // the word's marks in these books go too (the Bibliothek's own records: its store «vocabulary», by dictionaryId)
+  async function removeFromBooks(id, books) {
+    const data = window.BibliothekReadingData;
+    if (!data?.open) throw new Error("no reading data");
+    const db = await data.open(), ids = new Set(books);
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction("vocabulary", "readwrite");
+      const request = tx.objectStore("vocabulary").openCursor();
+      request.onsuccess = () => {
+        const cursor = request.result;
+        if (!cursor) return;
+        if (ids.has(cursor.value.bookId) && String(cursor.value.dictionaryId) === String(id)) cursor.delete();
+        cursor.continue();
+      };
+      tx.oncomplete = resolve;
+      tx.onerror = tx.onabort = () => reject(tx.error);
+    });
+  }
+  // Home's small window, as «Notiz löschen?»: the main button keeps the word (Abbrechen), the quiet one takes it out
+  const askWin = document.getElementById("marksRemoveConfirm");
+  let askDone = null;
+  function askRemove(ask, yes) {
+    if (!askWin || !window.DeutschWindow) return;
+    document.getElementById("marksRemoveTitle").textContent = ask.title;
+    document.getElementById("marksRemoveText").textContent = ask.text;
+    document.getElementById("marksRemoveYes").textContent = ask.confirm;
+    document.getElementById("marksRemoveNo").textContent = ask.cancel;
+    askDone = yes;
+    window.DeutschWindow.open(askWin);
+    document.getElementById("marksRemoveNo")?.focus({ preventScroll: true });
+  }
+  function answerRemove(confirmed) {
+    if (!askDone) return;
+    const yes = askDone;
+    askDone = null;
+    window.DeutschWindow.close(askWin);
+    if (confirmed) yes();
+  }
+  document.getElementById("marksRemoveNo")?.addEventListener("click", () => answerRemove(false));
+  document.getElementById("marksRemoveYes")?.addEventListener("click", () => answerRemove(true));
+  askWin?.addEventListener("windowclose", () => answerRemove(false));
+
   function markedLine(item) {
     const w = words.find(x => x.id === String(item.id));
     return w ? node("p", "dictionary-entry-marked", `${WM.TEXT.marked}: ${WM.sourcesText(w)}`) : null;
@@ -321,8 +375,11 @@
     if (marksBook !== "all" && !f.books.some(b => b.id === marksBook)) marksBook = "all";
     const data = WM.list(words, { sort: marksSort, kind: marksKind, book: marksBook });
     const box = node("section", "dictionary-marks");
-    box.append(node("p", "dictionary-entry-pos dictionary-marks-title", WM.TEXT.title));
-    box.append(node("p", "dictionary-marks-note", WM.TEXT.note));
+    // 13.12.2026 (Alena): the head (title, tabs, menus) stays on top while the words scroll; the field slides away
+    // (searchAway) and comes back at the first scroll up
+    const head = node("div", "dictionary-marks-head");
+    head.append(node("p", "dictionary-entry-pos dictionary-marks-title", WM.TEXT.title));
+    head.append(node("p", "dictionary-marks-note", WM.TEXT.note));
     if (f.kinds.length > 2) {
       const tabs = node("div", "dictionary-marks-tabs");
       tabs.setAttribute("role", "tablist");
@@ -334,7 +391,7 @@
         tab.addEventListener("click", () => { marksKind = k.id; marksBook = "all"; showMarks(); });
         tabs.append(tab);
       });
-      box.append(tabs);
+      head.append(tabs);
     }
     const bar = node("div", "dictionary-marks-bar");
     if (marksKind === "books" && f.books.length > 1) {
@@ -346,7 +403,8 @@
       storageSet(MARKS_VIEW_KEY, JSON.stringify({ sort: value }));
       showMarks();
     }, WM.TEXT.sort));
-    box.append(bar);
+    head.append(bar);
+    box.append(head);
     const list = node("div", "dictionary-matches");
     data.rows.forEach(r => {
       const button = node("button", "dictionary-match");
@@ -364,6 +422,7 @@
       list.append(button);
     });
     box.append(list);
+    results.classList.add("is-marks");
     results.replaceChildren(box);
   }
 
@@ -398,10 +457,33 @@
       // centred, a new line after the colon (21.11.2026, Alena)
       intro.replaceChildren(...M.TEXT.introLines().flatMap((line, i) => (i ? [node("br"), line] : [line])));
     }
+    results.classList.remove("is-marks");
+    placeMark(null);
+    if (!selected && marksHere(query)) return showMarks();
+    searchAway(false);
     if (selected) return showEntry(selected);
-    if (marksHere(query)) return showMarks();
     show(M.decide(query));
   }
+
+  // 13.12.2026 (Alena): over «Meine Wörter» the field (and the hint) slide away while the words scroll down and come
+  // back at the first scroll up — more room, the head with the tabs stays
+  const content = results.closest(".dictionary-content");
+  let lastTop = 0;
+  function searchAway(on) {
+    if (!content || content.classList.contains("search-away") === on) return;
+    // not on the wide Home: there the column has room, and the field keeps the Wörterbuch open. On the phone the field
+    // is focused when the Wörterbuch opens — scrolling the words puts the keyboard away with it
+    if (on && document.documentElement.classList.contains("home-wide-layout")) return;
+    if (on && document.activeElement === input) input.blur();
+    content.classList.toggle("search-away", on);
+  }
+  results.addEventListener("scroll", () => {
+    const top = results.scrollTop, step = top - lastTop;
+    lastTop = top;
+    if (!results.classList.contains("is-marks")) return;
+    if (top <= 0 || step < -2) searchAway(false);
+    else if (top > 24 && step > 2) searchAway(true);
+  }, { passive: true });
 
   input.addEventListener("input", () => {
     selected = null;
@@ -453,7 +535,7 @@
   document.addEventListener("deutsch:translationlang", render);
   open.addEventListener("click", () => { loadDatabase(); loadReading(); });
   // the wide Home opens the Wörterbuch from the field itself: the words of the books are read when it gets the focus
-  input.addEventListener("focus", loadReading);
+  input.addEventListener("focus", () => { loadDatabase(); loadReading(); }); // 13.12: and the cards — else the list waits for typing
   loadReading();
   render();
 })();

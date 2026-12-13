@@ -3055,3 +3055,25 @@ html:not(.home-wide-layout) .settings-icon-button svg {
 .dictionary-marks { border-top: 1px solid var(--hairline); padding-top: 18px; margin-top: 18px; } /* a section under the search hint */
 .dictionary-marks-note { margin: 0 0 6px; color: var(--muted); font-size: 12px; line-height: 1.35; text-align: center; }
 @media (min-width: 700px) and (min-height: 740px) { html:not(.home-wide-layout) .dictionary-marks-note { font-size: 14px; } }
+
+/* 13.12.2026 (Alena): «Meine Wörter» — the head (title, tabs, menus) stays on top while the words scroll (the results'
+   top fade would hide it, so the fade moves under the head); the field and the hint slide away on a scroll down and
+   come back at the first scroll up (worterbuch.js searchAway). The card's ribbon hangs from the line under «‹ Zurück»
+   (open at the top, as the Bibliothek bookmark); it sits in that row, nothing else moves. */
+.dictionary-results.is-marks { -webkit-mask-image: none; mask-image: none; }
+.dictionary-results.is-marks::before { display: none; }
+.dictionary-marks-head { position: sticky; top: 0; z-index: 2; background: var(--bg); }
+.dictionary-marks-head::after { position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: linear-gradient(to bottom, var(--bg), transparent); content: ""; pointer-events: none; }
+.dictionary-search,
+.dictionary-intro { max-height: 160px; transition: max-height 0.26s ease, margin 0.26s ease, opacity 0.2s ease; }
+.dictionary-content.search-away .dictionary-search,
+.dictionary-content.search-away .dictionary-intro { max-height: 0; margin-top: 0; margin-bottom: 0; opacity: 0; overflow: hidden; pointer-events: none; }
+.dictionary-content.search-away .dictionary-results { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .dictionary-search, .dictionary-intro { transition: none; } }
+.dictionary-entry-backbar > .dictionary-entry-mark { position: absolute; top: calc(100% - 1px); right: 0; z-index: 3; padding: 0; }
+.dictionary-entry-backbar > .dictionary-entry-mark svg { stroke-linecap: butt; }
+/* the line above «MEINE WÖRTER» belongs to the head, so it stays between the hint and the head when they meet */
+.dictionary-marks { border-top: 0; padding-top: 0; margin-top: 18px; }
+.dictionary-marks-head { border-top: 1px solid var(--hairline); padding-top: 18px; }
+.dictionary-content.search-away .dictionary-marks-head { border-top-color: transparent; padding-top: 4px; }
+.dictionary-marks-head::after { height: 20px; }
