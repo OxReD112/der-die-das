@@ -6976,6 +6976,21 @@ function apostropheText(text) {
               const numberPair = pair => pair.prefix === norm(tokens[j][0]) &&
                 vpRows(verbPrepositionRows, norm(String(pair.entry?.word ?? "")).slice(pair.prefix.length)).some(r => r[1] === pair.prefix && r[3]?.object_number);
               if (nounClassSets && possible.some(numberPair) && numberObjectAt(sentence, tokens, j, nounClassSets)) return false;
+              // (any verb: auf right before über / unter / bis (zu) + a number. Of the prepositions that are also particles only auf forms one
+              // group with «über / unter / bis zu + a number» as the target of a change — steigen / kommen / bringen auf über X: the number is its
+              // object, «more than / less than / up to» (kam auf über 40 Prozent, brachte es auf über 40 Punkte, nahm auf über 20 Seiten Notizen
+              // are kommen / bringen / nehmen). an / ab + über X is no such group but the particle and a number put after it — stiegen an über 2
+              // Millionen is ansteigen, sank ab unter 10 Prozent absinken; um goes by its pair (fiel um über 40 Prozent). Not a number that is the measure of an attribute with its own noun (C17 — ging auf über 3000
+              // Meter hohen Bergen); über den Bergen, unter großem Applaus have no number; advisor 13.12)
+              // (the C17 shape is a measure noun, a declined attribute — no determiner — and its noun: über 3000 Meter hohen Bergen, not über 40
+              // Prozent der Stimmen; a particle verb with its own pair on the bound word keeps the particle — regte sich auf über 40 Euro Strafe:
+              // aufregen über; reviewer 13.12)
+              const measureAttribute = k => measureNounAt(sentence, tokens, j+1, k) && !determinerFeatures(tokens[k+1][0]) &&
+                !!tokens[k+2] && /^\p{Lu}/u.test(tokens[k+2][0]);
+              const ownBoundPair = possible.some(pair => pair.prefix === "auf" &&
+                vpRows(verbPrepositionRows, norm(String(pair.entry?.word ?? "")).replace(/^sich\s+/u, "")).some(r => r[1] === norm(tokens[j+1][0])));
+              if (nounClassSets && norm(tokens[j][0]) === "auf" && NUMBER_BOUND_WORDS.has(norm(tokens[j+1][0])) && !ownBoundPair &&
+                numberObjectAt(sentence, tokens, j, nounClassSets) && !tokens.slice(j+2, j+6).some((t, n) => measureAttribute(j+2+n))) return false;
               if (/^\p{Ll}/u.test(tokens[last][0]) && !groupAlone && !(plainParticle && (PERSONAL_PRONOUN_WORD.test(norm(tokens[last][0])) || numeralToken(tokens[last])))) return false;
               if (!groupAlone && (!prepositions.has(norm(tokens[j+1]?.[0] ?? "")) || !nachfeldRestFits(tokens, j+1, e, j))) return false;
               // (the shape of the attribute frame — a group, a declined form, its noun: mit in der Dunkelheit hüpfender Laterne — makes the
