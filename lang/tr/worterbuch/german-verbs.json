@@ -154,10 +154,16 @@
   "_src_reader": "0ad904fc"
  },
  "verb-015": {
-  "translation_tr": "almak",
+  "translation_tr": "almak; (artikelsiz isimle) (işleme, işletmeye) almak, açmak",
   "example_tr": "Saat sekiz trenine biniyor.",
-  "_src": "b31fbad3",
-  "_src_reader": "9ed5d8af"
+  "complements": [
+   {
+    "meaning_tr": "(artikelsiz isimle) (işleme, işletmeye) almak, açmak",
+    "note_tr": "(işletmeye, işleme) almak: Die neue Brücke wird nächste Woche in Betrieb genommen."
+   }
+  ],
+  "_src": "65c93311",
+  "_src_reader": "815b5919"
  },
  "verb-016": {
   "translation_tr": "vermek",
@@ -3747,28 +3753,40 @@
   "_src_reader": "86f979e9"
  },
  "verb-319": {
-  "translation_tr": "oturtmak; yerleştirmek; koymak; (birine / bir şeye) bel bağlamak",
+  "translation_tr": "oturtmak; yerleştirmek; koymak; (birine / bir şeye) bel bağlamak; (artikelsiz isimle) (işletmeye) almak, (harekete) geçirmek, (dolaşıma) sokmak",
   "usage_note_tr": "Oturmak — sich setzen. Sonuç: sitzen. Bel bağlamak — auf + Akkusativ: Der Trainer setzt auf junge Spieler. — Antrenör genç oyunculara bel bağlıyor.",
   "example_tr": "Bebeği bebek arabasına oturtuyor.",
   "complements": [
    {
     "note_tr": "nereye? — yön: Wechselpräposition, Akkusativ ile"
+   },
+   {
+    "meaning_tr": "(artikelsiz isimle) (işletmeye) almak, (harekete) geçirmek, (dolaşıma) sokmak",
+    "note_tr": "(işletmeye) almak, (dolaşıma) sokmak: Die Firma setzt die neue Anlage im Mai in Betrieb."
+   },
+   {
+    "meaning_tr": "(artikelsiz isimle) (işletmeye) almak, (harekete) geçirmek, (dolaşıma) sokmak",
+    "note_tr": "(hizmet dışı) bırakmak: Der Techniker hat den Aufzug außer Betrieb gesetzt."
    }
   ],
-  "_src": "a5fb56ac",
-  "_src_reader": "0b35369a"
+  "_src": "47c4438d",
+  "_src_reader": "5606abe7"
  },
  "verb-320": {
-  "translation_tr": "oturmak",
+  "translation_tr": "oturmak; (artikelsiz isimle) (bir duruma) geçmek, (bağlantıya, temasa) geçmek",
   "usage_note_tr": "Oturmak bir harekettir (nereye? Akkusativ); sonuç — sitzen (nerede? Dativ): Ich setze mich auf das Sofa → Ich sitze auf dem Sofa.",
   "example_tr": "Lütfen oturun!",
   "complements": [
    {
     "note_tr": "nereye? — yön: Wechselpräposition, Akkusativ ile"
+   },
+   {
+    "meaning_tr": "(artikelsiz isimle) (bir duruma) geçmek, (bağlantıya, temasa) geçmek",
+    "note_tr": "(bağlantıya) geçmek, (harekete) geçmek: Sie setzte sich mit dem Vermieter in Verbindung. Der Zug setzte sich langsam in Bewegung."
    }
   ],
-  "_src": "129b6581",
-  "_src_reader": "c72eddc6"
+  "_src": "e56e8579",
+  "_src_reader": "e50619ec"
  },
  "verb-321": {
   "translation_tr": "birine “siz” diye hitap etmek",
@@ -7309,21 +7327,21 @@
   "_src_reader": "8c375841"
  },
  "verb-648": {
-  "translation_tr": "çıkmak; binmek; artmak (fiyatlar için)",
+  "translation_tr": "çıkmak; binmek; artmak, yükselmek, çoğalmak (fiyat, sayı, sıcaklık vb. için)",
   "usage_note_tr": "Fiyatlar artıyor: Die Preise steigen.",
   "example_tr": "Dağa çıkıyoruz.",
   "complements": [
    {
-    "meaning_tr": "artmak (fiyatlar için)",
+    "meaning_tr": "artmak, yükselmek, çoğalmak (fiyat, sayı, sıcaklık vb. için)",
     "note_tr": "… miktarında artmak: Die Miete ist um 50 Euro gestiegen."
    },
    {
-    "meaning_tr": "artmak (fiyatlar için)",
+    "meaning_tr": "artmak, yükselmek, çoğalmak (fiyat, sayı, sıcaklık vb. için)",
     "note_tr": "…'e / …'a çıkmak: Die Zahl der Gäste stieg auf 200."
    }
   ],
-  "_src": "60afe1bd",
-  "_src_reader": "cd9370b1"
+  "_src": "98168682",
+  "_src_reader": "0c7f1146"
  },
  "verb-649": {
   "translation_tr": "doğru olmak; oy vermek",
@@ -7542,11 +7560,17 @@
   "_src_reader": "c6b41788"
  },
  "verb-661": {
-  "translation_tr": "adım atmak, basmak; yaklaşmak",
+  "translation_tr": "adım atmak, basmak; yaklaşmak; (artikelsiz isimle) (temasa, müzakereye) geçmek",
   "usage_note_tr": "Treten Sie näher! — Lütfen yaklaşın! Tekmelemek, basmak (bilerek) — Perfekt haben ile.",
   "example_tr": "Pencereye yaklaştı.",
-  "_src": "e6deba0e",
-  "_src_reader": "b61883c6"
+  "complements": [
+   {
+    "meaning_tr": "(artikelsiz isimle) (temasa, müzakereye) geçmek",
+    "note_tr": "(temasa, irtibata) geçmek: Wir sind mit der Schule in Kontakt getreten."
+   }
+  ],
+  "_src": "2642350b",
+  "_src_reader": "5145feab"
  },
  "verb-662": {
   "translation_tr": "tekmelemek; (bir şeyin) üstüne basmak; (pedala, frene) basmak, bastırmak; (spor) (korner, serbest vuruş, penaltı) kullanmak, atmak",
@@ -9916,10 +9940,14 @@
    {
     "note_tr": "bir şeye (trafik sıkışıklığına, belaya) girmek, düşmek",
     "meaning_tr": "(bir yere, bir duruma) düşmek, girmek"
+   },
+   {
+    "meaning_tr": "(bir yere, bir duruma) düşmek, girmek",
+    "note_tr": "(bir duruma) düşmek, girmek: Das Projekt ist in Verzug geraten. Er geriet in Wut."
    }
   ],
-  "_src": "0a3b298a",
-  "_src_reader": "68458f34"
+  "_src": "cdb0a939",
+  "_src_reader": "37a2ba79"
  },
  "verb-872": {
   "translation_tr": "kendine izin vermek, kendini (bir şeyle) şımartmak; (birine bir şeyi) çok görmemek, layık görmek",
