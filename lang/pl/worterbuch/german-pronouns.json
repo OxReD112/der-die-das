@@ -29,11 +29,11 @@
   "_src_reader": "3a043af1"
  },
  "pronoun-005": {
-  "translation_pl": "ono",
+  "translation_pl": "ono; to (jako dopełnienie)",
   "example_pl": "Telefon jest nowy. Działa dobrze.",
   "forms_note_pl": "Genitiv jest używany rzadko; w mowie codziennej zwykle potrzebne są Nominativ, Akkusativ i Dativ.",
-  "_src": "b9772c4f",
-  "_src_reader": "34a50c48"
+  "_src": "2ec20435",
+  "_src_reader": "b5619640"
  },
  "pronoun-006": {
   "translation_pl": "my",

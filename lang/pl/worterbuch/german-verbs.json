@@ -3753,7 +3753,7 @@
   "_src_reader": "86f979e9"
  },
  "verb-319": {
-  "translation_pl": "sadzać; stawiać; kłaść; stawiać (na kogoś, coś); (z rzeczownikiem bez rodzajnika) wprawiać (w działanie, ruch), wprowadzać (do obiegu)",
+  "translation_pl": "sadzać; stawiać; kłaść; stawiać (na kogoś, coś); (z rzeczownikiem bez rodzajnika) wprawiać (w działanie, ruch), wprowadzać (do obiegu); (z rzeczownikiem bez rodzajnika) wyłączać (z użytku, eksploatacji), pozbawiać (mocy)",
   "usage_note_pl": "Siadać — sich setzen. Rezultat: sitzen. Stawiać na kogoś, coś — auf + Akkusativ: Der Trainer setzt auf junge Spieler. — Trener stawia na młodych zawodników.",
   "example_pl": "Sadza dziecko w wózku.",
   "complements": [
@@ -3765,12 +3765,12 @@
     "note_pl": "wprawić (w działanie), wprowadzić (do obiegu): Die Firma setzt die neue Anlage im Mai in Betrieb."
    },
    {
-    "meaning_pl": "(z rzeczownikiem bez rodzajnika) wprawiać (w działanie, ruch), wprowadzać (do obiegu)",
-    "note_pl": "wyłączyć (z eksploatacji): Der Techniker hat den Aufzug außer Betrieb gesetzt."
+    "meaning_pl": "(z rzeczownikiem bez rodzajnika) wyłączać (z użytku, eksploatacji), pozbawiać (mocy)",
+    "note_pl": "wyłączyć (z użytku, z walki): Der Techniker hat den Aufzug außer Betrieb gesetzt. Er setzte den Gegner außer Gefecht."
    }
   ],
-  "_src": "47c4438d",
-  "_src_reader": "5606abe7"
+  "_src": "50920437",
+  "_src_reader": "a6ac8631"
  },
  "verb-320": {
   "translation_pl": "siadać; (z rzeczownikiem bez rodzajnika) przechodzić (w jakiś stan), nawiązywać (kontakt, łączność)",
