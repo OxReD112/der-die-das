@@ -273,7 +273,7 @@
   // Senses the reader never shows (coarse slang standing in for a name:
   // Johannes «penis», Petrus «large key»). A row applies only while its gloss still matches;
   // without the list every sense is shown.
-  const hiddenSensesUrl = new URL("data/fallback-hidden-senses.json?v=20261022-nm-1", document.currentScript.src);
+  const hiddenSensesUrl = new URL("data/fallback-hidden-senses.json?v=20261212-bille-1", document.currentScript.src);
   let hiddenSensesPromise = null;
   // The hidden-sense list (senses the reader never shows), loaded once as a Map spelling → rows.
   function hiddenSenses() {

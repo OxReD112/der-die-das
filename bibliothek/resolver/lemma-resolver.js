@@ -1275,6 +1275,9 @@ function apostropheText(text) {
   //   dict.ru(lemma, pos) -> Promise<string | {text, labels}>  the Russian meanings ('' when there is none); an external word
   //        with usage labels gives them too: labels {shown meaning: [codes]} (rude meanings of a part)
   //   dict.gender(lemma) -> Promise<'der'|'die'|'das'|null>  one singular gender of an external noun
+  //   dict.prefix(spelling) -> Promise<{meanings, rudeLabel?, ownText?, ru?} | null>  a light record «spelling-» (own texts, ownText), else
+  //                                the English dictionary's prefix record (inter-, homo-): its meanings without a rude one, all of them with
+  //                                rudeLabel when every one is rude
   //   ctx: {det, defDirect, otherDet, adj, contraction, prep, title, nextNoun, pluralDet, singularDet} (resolver: wordFormationContext)
   function createWordFormation(dict) {
     const LINKS = ['', 's', 'es', 'n', 'en', 'e', 'ens', 'ns'];
@@ -1696,8 +1699,30 @@ function apostropheText(text) {
     // adjective of a place (Offenburger, Schaffhauser) — «Name / Nomen», the place and -er, not X + Burger
     const DEMONYM = {burger: 'burg', hauser: 'hausen', heimer: 'heim', dorfer: 'dorf', berger: 'berg', felder: 'feld'};
     // A compound reading of w: splitCompound, plus the demonym and English-only parts; null when the word does not split.
+    // (advisor / user 12.12) a first part spelled as a prefix record of the English dictionary (inter-, trans-, homo-, haupt-, einzel-,
+    // kontra-) is that prefix, never the noun of the same spelling: Interliga — inter- + Liga, not Inter «intersex»; Homopolymere — homo-
+    // «same; of or pertaining to homosexuality», not Homo «homosexual, gay» (derogatory). Only a first part written exactly as the prefix
+    // (no linking letter, no dropped -e): Interesse(n)-, Transport- stay; and only for a word of the English dictionary — an own card of
+    // the same spelling is that card (Stein «камень» in Steinbett, not stein- «very»; Grund-, Hoch-, Mittel-, Post-). A meaning «homo- (same)» shows its bracket alone: «same»
+    // (kontra- «counter- (in opposition to)» stays).
+    async function prefixFirst(parts) {
+      const p = parts[0];
+      if (!p || p.source !== 'fallback' || p.link || p.drop || p.stem || !dict.prefix || norm(p.text || '') !== norm(p.lemma || '')) return parts;
+      const record = await dict.prefix(norm(p.lemma)), meanings = record?.meanings;
+      if (!meanings?.length) return parts;
+      const own = `${norm(p.lemma)}- (`, en = record.ownText ? meanings.join('; ')
+        : meanings.map(String).map(m => norm(m).startsWith(own) && m.endsWith(')') ? m.slice(own.length, -1) : m).join('; ');
+      return [{pos: 'Präfix', lemma: norm(p.lemma), source: 'bound', form: false, text: p.text, link: '', bound: true, ru: record.ru || '', en,
+        ...(record.ownText ? {ownText: true} : {}), ...(record.rudeLabel ? {rudeLabel: record.rudeLabel} : {}), ...(p.surface ? {surface: p.surface} : {})}, ...parts.slice(1)];
+    }
+    // The split with its first part read as a prefix record where there is one (prefixFirst).
+    async function withPrefixFirst(r) {
+      if (r?.parts) return {...r, parts: await prefixFirst(r.parts)};
+      if (r?.noRu?.parts) return {...r, noRu: {...r.noRu, parts: await prefixFirst(r.noRu.parts)}};
+      return r;
+    }
     async function compound(w, noun, ctx) {
-      const r = await splitCompound(w, noun, ctx);
+      const r = await withPrefixFirst(await splitCompound(w, noun, ctx));
       // a numeral split that may be a name (Siebengebirge, Vierbach) is not read: the name stays
       if (r?.parts && r.maybeName && r.parts[0].numeral) return null;
       if (!r?.noRu) return r;
@@ -1711,25 +1736,34 @@ function apostropheText(text) {
       // a word with an adjective ending (Orthopädische, Halleschen) is no noun split
       // (an adjective has no «Name /» reading: wulstartig, bayernweit stay «не нашёл»)
       if (!ctx.weakSplit || !noun || c.parts.some(p => !p.ru && (!p.en || NOTE_GLOSS.test(p.en))) || /sch(?:e|en|er|es|em)$/u.test(w)) return r;
+      // (advisor 12.12) an outside part shows only its guessEn meanings here; none left — no last try (Riesentrampel, Billeder)
+      const guessed = p => p && 'guessEn' in p ? {...p, en: p.guessEn} : p;
+      if (c.parts.some(p => 'guessEn' in p && !p.guessEn)) return r;
       if (await derivedWord(w)) return r;
       // (advisor 9.12, а+) a word in a Latin suffix (-ial, -iell, -iv, -ion, -ions) whose last part is that suffix with one or two
       // letters of the base (Memo + Rial, Impe + Rial, Relat + Ion) is a word of its own, not a compound (Bau + Material stays); not a
       // bare -al: German -tal, -saal are words (Hall + Tal, Thron + Saal)
       const latin = norm(w).match(/(?:ial|iell|iv|ions?)$/u)?.[0], lastText = norm(c.parts.at(-1).surface || c.parts.at(-1).text || '');
       if (latin && lastText.endsWith(latin) && lastText.length <= latin.length + 2) return r;
+      // (advisor 12.12) an English spelling — -ction(s) (German -ktion) or a plural -ions (German -ionen) — is no German compound
+      // (Interaction, Transactions)
+      if (/(?:ctions?|ions)$/u.test(norm(w))) return r;
+      // (advisor 12.12) a first part that is a plural form of an outside word (Roma «plural of Rom»: Romarad, Romatisch) gives no last try —
+      // unless the plural has a German plural ending, -e, -er, -en, -n, -s (Gänse- of Gans, reviewer 12.12; Loggien- of Loggia)
+      if (c.parts.slice(0, -1).some(p => p.source === 'fallback' && p.number === 'plural' && !/(?:e|er|en|n|s)$/u.test(norm(p.text || '')))) return r;
       // (advisor 9.12, б) two splits, both into known parts (Weih + Wasserbecken / Weihwasser + Becken) — unclear, as found.ambiguous: no
       // last-try split
       if (r.ways > 1) return {ambiguous: [c]};
       // (advisor 9.12, в) a first part that is a noun and also a verb stem (Fließ- / fließen, Hack- / hacken): the form does not choose — the
       // part keeps both readings (alt), never the noun alone. Not a noun reached by dropping its -e or by a linking letter (Erd- of Erde,
       // Schul- of Schule: the verb erden, schulen is a chance likeness)
-      const parts = await Promise.all(c.parts.map(async (p, k) => {
+      const parts = await Promise.all(c.parts.map(guessed).map(async (p, k) => {
         if (k === c.parts.length - 1 || p.pos !== 'Nomen' || p.stem || p.drop || p.link) return p;
         // (advisor 9.12: not a verb made of the noun itself — a noun in -el / -er + -n: Zucker / zuckern, Ruder / rudern, Klingel / klingeln;
         // the noun's card says it)
         const denominal = m => /(?:el|er)$/u.test(norm(p.lemma)) && norm(m.lemma) === norm(p.lemma) + 'n';
         const stem = (await modifier(w.slice(k ? c.at[k - 1] : 0, c.at[k]), 3)).filter(m => m.stem && !denominal(m)).sort(ownFirst)[0];
-        return stem ? {...p, alt: stem} : p;
+        return stem ? {...p, alt: guessed(stem)} : p;
       }));
       // (its label «Name / Nomen» or «Nomen» is the context's, as for any split — a translation of a part in this or that language
       // decides nothing: advisor 8.12, principle 4; englishOnly keeps the reading where it was the last try — a joined stub, the ss
@@ -2299,6 +2333,9 @@ function apostropheText(text) {
     const lightRecords = (Array.isArray(light) ? light : []).filter(e => e && typeof e === "object" && e.id != null && e.word && e.pos);
     const lightByWordPos = new Map(lightRecords.map(e => [`${norm(e.word)}|${e.pos}`, e]));
     const lightByForm = new Map();
+    // The own texts of a light record of a word and part of speech for a part of a split ({en, guessEn, ru, ownText}), or null.
+    const lightText = (word, pos) => { const e = lightByWordPos.get(`${norm(word)}|${pos}`);
+      return e?.translation_en ? {en:String(e.translation_en), guessEn:String(e.translation_en), ...(e.translation_ru ? {ru:String(e.translation_ru)} : {}), ownText:true} : null; };
     // (a separable verb with no forms of its own: its joined participle is the particle + a participle of its base by the verb rows —
     // freigestanden: frei + gestanden of stehen; every card of the base; read at the tap, when the rows are built; advisor 8.12, batch 332)
     const lightSeparableNoForms = lightRecords.filter(e => e.pos === "verb" && e.separable_prefix && !(Array.isArray(e.forms) && e.forms.length) &&
@@ -5541,6 +5578,15 @@ function apostropheText(text) {
     // A part whose outside record is only «agent noun of V» (Putzer: «agent noun of putzen») and has no Russian meaning takes the Russian of
     // our own verb V: «тот, кто …: от putzen «чистить»» (Bartputzer). The sign is the record's own gloss.
     // The English of such a part in the same shape: «one who …: from putzen “to clean”», then its other senses.
+    // (advisor 12.12) an outside part meaning labelled rude (derogatory, offensive, vulgar — also «~in the end derogatory»): a split shows
+    // the part's other meanings (Gans «goose», not «silly goose»; Wichse «polish»); a part whose every meaning is rude shows them with the
+    // label (rudeLabel: «(неодобр.) цыган», Zigeuner); a last-try split (a guess) shows none (guessEn: Homo «homosexual, gay»), and a part
+    // left without a meaning gives no last try («не нашёл»: Riesentrampel)
+    const RUDE_LABEL = /\b(?:derogatory|offensive|vulgar|obscene|slur)\b/u;
+    // The label code of a rude meaning for the card's label table (offensive / slur — «оскорб.», the strongest; vulgar / obscene — «вульг.»;
+    // the others — «неодобр.»), or null.
+    const rudeLabel = labels => labels.some(l => /\b(?:offensive|slur)\b/u.test(l)) ? "offensive" : labels.some(l => /\b(?:vulgar|obscene)\b/u.test(l)) ? "vulgar"
+      : labels.some(l => RUDE_LABEL.test(l)) ? "derogatory" : null;
     function agentNounEn(meanings) {
       const m = /^agent noun of ([\p{L}]+)(?:\s*\(.*\))?$/u.exec(String(meanings[0] || "").trim());
       const verb = m && (lemmas.get(norm(m[1])) || []).find(x => x.type === "Verb" && String(x.translation_en || "").trim());
@@ -5598,8 +5644,14 @@ function apostropheText(text) {
             // does not take it: Odenwaldbahn is no Ode + Wald + Bahn)
             const plural = g.pos === "noun" && norm(g.word) !== s && g.noun?.article === "die" && (g.noun?.plural || []).includes(s) &&
               !(g.noun?.singular || []).includes(s);
+            // en: the meanings without a rude one, all of them (rudeLabel) when every one is rude; guessEn: never a rude one (RUDE_LABEL)
+            const polite = g.meanings.filter(m => !rudeLabel(g.labels?.[m] || [])), en = list => (g.pos === "noun" ? agentNounEn(list) : list).join("; ");
+            // (advisor 13.12, batch 338) a light record of the word and part of speech gives the part its own texts (ownText — kept as
+            // written, labels in brackets included: Kram «(разг., неодобр.) хлам, барахло, вещи; (разг.) дела, мелочи»)
+            const light = lightText(g.word, g.pos);
             rows.push({pos:P[g.pos],lemma:g.word,source:"fallback",form:norm(g.word) !== s,...(plural ? {number:"plural",declPlural:true} : {}),
-              en:(g.pos === "noun" ? agentNounEn(g.meanings) : g.meanings).join("; "),gerund:g.meanings.every(m => /^gerund of /u.test(m))});
+              ...(light || {en:en(polite.length ? polite : g.meanings),guessEn:en(polite),...(polite.length ? {} : {rudeLabel:rudeLabel(g.labels?.[g.meanings[0]] || [])})}),
+              gerund:g.meanings.every(m => /^gerund of /u.test(m))});
           }
         }
         // fasern: the record linked to faser and the form note «plural of Faser» are one reading — plural.
@@ -5634,6 +5686,16 @@ function apostropheText(text) {
         blocked:s => WORD_FORMATION_PARTICLES.has(s) || closed(s),
         // the external dictionary has a name of this spelling (Schwarzwald, Goldstein)
         name:async s => { try { return ((await fallback.lookupFacts(s)).groups || []).some(g => g.pos === "name"); } catch (_) { return false; } },
+        // (advisor 13.12) a rude prefix meaning as a rude part meaning (RUDE_LABEL): scheiß- «(вульг.) Intensifies nouns and adjectives.»
+        prefix:async s => { try {
+          // (advisor 13.12, batch 338) a light record «spelling-» of the part of speech prefix comes before the English dictionary's record
+          const light = lightText(s + "-", "prefix");
+          if (light) return {meanings:[light.en], ownText:true, ru:light.ru};
+          const g = ((await fallback.lookupFacts(s + "-")).groups || []).find(g => g.pos === "prefix");
+          if (!g?.meanings?.length) return null;
+          const polite = g.meanings.filter(m => !rudeLabel(g.labels?.[m] || []));
+          return polite.length ? {meanings:polite} : {meanings:g.meanings, rudeLabel:rudeLabel(g.labels?.[g.meanings[0]] || [])};
+        } catch (_) { return null; } },
         gender:lemma => fallback.nounGender ? fallback.nounGender(lemma).catch(() => null) : Promise.resolve(null),
         ru:async (lemma, pos) => {
           const own = (lemmas.get(norm(lemma)) || []).find(e => e.type === pos);
@@ -5921,7 +5983,7 @@ function apostropheText(text) {
       // One part of a split as the card shows it (text, link, lemma, part of speech, source, meanings).
       const part = p => ({text:p.text,link:p.link || "",drop:!!p.drop,plural:!!p.plural,stem:!!p.stem,surface:p.surface || p.text,lemma:p.lemma,pos:p.pos,
         source:p.source,dictionaryId:p.entry?.id || null,ru:p.ru || "",...(p.ruLabels ? {ruLabels:p.ruLabels} : {}),en:p.en || (p.entry ? String(p.entry.translation_en || "") : ""),
-        ...(p.alt ? {alt:part(p.alt)} : {})});
+        ...(p.rudeLabel ? {rudeLabel:p.rudeLabel} : {}),...(p.ownText ? {ownText:true} : {}),...(p.alt ? {alt:part(p.alt)} : {})});
       if (asName) {
         const formation = {kind:"name",parts:found.compound.parts.map(part),lemma:spelling,gender:null,number:null,pos:"Name"};
         const translation = {en:window.BibliothekMeaningDisplay?.formationText?.(formation,"en") || "",ru:window.BibliothekMeaningDisplay?.formationText?.(formation,"ru") || ""};

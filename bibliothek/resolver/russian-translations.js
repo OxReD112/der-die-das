@@ -68,7 +68,7 @@
   }
   // G45 (22.10.2026, user): parts of a Russian translation never shown (Dirne «проститутка» — Grimm's Dirne is «девушка»);
   // the same data file as the external hidden senses. Without the list every translation is shown as before.
-  const hiddenUrl = new URL("data/fallback-hidden-senses.json?v=20261022-nm-1", document.currentScript.src);
+  const hiddenUrl = new URL("data/fallback-hidden-senses.json?v=20261212-bille-1", document.currentScript.src);
   let hiddenPromise = null;
   function hiddenParts() {
     if (!hiddenPromise) hiddenPromise = dataFetch(hiddenUrl).then(r => { if (!r.ok) throw new Error("Hidden sense list unavailable"); return r.json(); })

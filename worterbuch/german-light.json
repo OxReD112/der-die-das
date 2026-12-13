@@ -7465,5 +7465,133 @@
   "translation_ru": "проточный водоём, водоток (река, ручей)",
   "translation_en": "flowing water, watercourse (river, stream)",
   "id": "light-0491"
+ },
+ {
+  "word": "haupt-",
+  "pos": "prefix",
+  "translation_ru": "главный, основной",
+  "translation_en": "main, chief, principal",
+  "id": "light-0492"
+ },
+ {
+  "word": "einzel-",
+  "pos": "prefix",
+  "translation_ru": "одиночный, отдельный, единичный",
+  "translation_en": "single, individual",
+  "id": "light-0493"
+ },
+ {
+  "word": "doppel-",
+  "pos": "prefix",
+  "translation_ru": "двойной, сдвоенный",
+  "translation_en": "double, twin",
+  "id": "light-0494"
+ },
+ {
+  "word": "vorder-",
+  "pos": "prefix",
+  "translation_ru": "передний",
+  "translation_en": "front, fore-",
+  "id": "light-0495"
+ },
+ {
+  "word": "inter-",
+  "pos": "prefix",
+  "translation_ru": "меж-, интер- (между, взаимно)",
+  "translation_en": "inter- (between, mutual)",
+  "id": "light-0496"
+ },
+ {
+  "word": "trans-",
+  "pos": "prefix",
+  "translation_ru": "транс-, сквозь, через, за пределы (чего-либо)",
+  "translation_en": "trans- (across, through, beyond)",
+  "id": "light-0497"
+ },
+ {
+  "word": "homo-",
+  "pos": "prefix",
+  "translation_ru": "одно-, гомо- (одинаковый, однородный); гомо-, однополый (о гомосексуальности)",
+  "translation_en": "homo- (same, alike); homo-, same-sex (relating to homosexuality)",
+  "id": "light-0498"
+ },
+ {
+  "word": "kontra-",
+  "pos": "prefix",
+  "translation_ru": "противо-, контр- (против); контра- (о муз. инструменте — на октаву ниже)",
+  "translation_en": "counter- (against); contra-, double (of an instrument — an octave lower)",
+  "id": "light-0499"
+ },
+ {
+  "word": "scheiß-",
+  "pos": "prefix",
+  "translation_ru": "(фам., неодобр.) паршивый, дерьмовый, проклятый (с существительными); (фам.) жутко, очень (с прилагательными); (фам., неодобр.) чересчур, показно (с прилагательными)",
+  "translation_en": "(slang, derogatory) lousy, damn, shitty (with nouns); (slang) damn, extremely (with adjectives); (slang, derogatory) excessively, affectedly (with adjectives)",
+  "id": "light-0500"
+ },
+ {
+  "word": "Kram",
+  "pos": "noun",
+  "gender": "m",
+  "forms": [
+   "Krams",
+   "Krames"
+  ],
+  "translation_ru": "(разг., неодобр.) хлам, барахло, вещи; (разг.) дела, мелочи (которые надо сделать)",
+  "translation_en": "(colloquial, derogatory) stuff, junk; (colloquial) stuff, things (to deal with)",
+  "id": "light-0501"
+ },
+ {
+  "word": "Kontrabass",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Kontrabässe",
+  "forms": [
+   "Kontrabasses",
+   "Kontrabässen"
+  ],
+  "translation_ru": "контрабас",
+  "translation_en": "double bass",
+  "id": "light-0502"
+ },
+ {
+  "word": "Kontrabassist",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Kontrabassisten",
+  "forms": [
+   "Kontrabassisten"
+  ],
+  "translation_ru": "контрабасист",
+  "translation_en": "double bass player",
+  "id": "light-0503"
+ },
+ {
+  "word": "arsch-",
+  "pos": "prefix",
+  "translation_ru": "(груб.) очень, страшно, жутко (усилитель, с прилагательными)",
+  "translation_en": "(vulgar) damn, extremely (intensifier, with adjectives)",
+  "id": "light-0504"
+ },
+ {
+  "word": "mega-",
+  "pos": "prefix",
+  "translation_ru": "мега- (миллион, в единицах измерения); (разг.) очень, супер- (с прилагательными); мега-, сверх- (огромный, выдающийся, с существительными)",
+  "translation_en": "mega- (a million, in units of measure); (colloquial) mega, super (with adjectives); mega-, super- (huge, outstanding, with nouns)",
+  "id": "light-0505"
+ },
+ {
+  "word": "Arschtritt",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Arschtritte",
+  "forms": [
+   "Arschtritts",
+   "Arschtrittes",
+   "Arschtritten"
+  ],
+  "translation_ru": "(груб.) пинок под зад (тж. перен.)",
+  "translation_en": "(vulgar) kick up the backside (also figurative)",
+  "id": "light-0506"
  }
 ]

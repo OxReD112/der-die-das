@@ -203,8 +203,10 @@
   const LABEL_SET = [
     ['colloquial', 'разг.', 'разговорное', 'colloq.', 'colloquial', ['colloquial','familiar','vernacular','informal']],
     ['slang', 'жарг.', 'жаргонное', 'slang', 'slang', ['slang']],
+    // (Alena 13.12) оскорб. / offensive — stronger than вульг. and неодобр.: a meaning labelled offensive shows it alone (shownLabels)
+    ['offensive', 'оскорб.', 'оскорбительное', 'offensive', 'offensive', ['offensive','slur','ethnic']],
     ['vulgar', 'вульг.', 'вульгарное', 'vulgar', 'vulgar', ['vulgar','obscene']],
-    ['derogatory', 'неодобр.', 'неодобрительное', 'derogatory', 'derogatory', ['offensive','derogatory','disapproving','impolite','slur','ethnic']],
+    ['derogatory', 'неодобр.', 'неодобрительное', 'derogatory', 'derogatory', ['derogatory','disapproving','impolite']],
     // (WN 262: dated — устаревающее, archaic / obsolete — устаревшее)
     ['dated', 'устарев.', 'устаревающее', 'dated', 'dated', ['dated']],
     ['archaic', 'устар.', 'устаревшее', 'archaic', 'archaic', ['archaic','obsolete']],
@@ -227,7 +229,10 @@
     ['austrian', 'австр.', 'австрийское', 'Austrian', 'Austrian', ['Austria','Austrian']],
     ['swiss', 'швейц.', 'швейцарское', 'Swiss', 'Swiss', ['Switzerland','Liechtenstein','Swiss']]];
   const LABEL_BY_CODE = new Map(LABEL_SET.flatMap(([id,ru,ruFull,en,enFull,codes], order) => codes.map(code => [code,{id,ru,ruFull,en,enFull,order}])));
-  const RUDE_LABELS = new Set(['vulgar','derogatory','slang']);
+  const RUDE_LABELS = new Set(['offensive','vulgar','derogatory','slang']);
+  // (Alena 13.12) the labels an offensive one stands for: оскорб. alone, not «оскорб. вульг.» or «оскорб. неодобр.»
+  const WEAKER_THAN_OFFENSIVE = new Set(['vulgar','derogatory']);
+  const strongest = items => items.some(i => i.id === 'offensive') ? items.filter(i => !WEAKER_THAN_OFFENSIVE.has(i.id)) : items;
   // Russian domain abbreviations (manifest labels.codes.domain); natural-kind domains are not shown on a first meaning.
   const DOMAIN = {technology:'техн.',medicine:'мед.',chemistry:'хим.',military:'воен.',botany:'бот.',law:'юр.',history:'ист.',sports:'спорт.',
     physics:'физ.',linguistics:'лингв.',zoology:'зоол.',anatomy:'анат.',mathematics:'матем.',geology:'геол.',nautical:'морск.',music:'муз.',
@@ -325,13 +330,13 @@
       if (items.some(i => i.short === short)) continue;
       items.push({short, full:String(entry.full || short), id:RUDE_LABELS.has(entry.rude) ? entry.rude : LABEL_BY_CODE.get(code)?.id || `${entry.kind}:${code}`});
     }
-    return items.slice(0, 2);
+    return strongest(items).slice(0, 2);
   }
   // The labels shown for codes in a popup language: {short, full} sorted by the label set; domains by FIRST_MEANING_DOMAINS.
   function shownLabels(codes, display, first, domains = {}, table = null) {
     if (isPack(display) && table) return packLabels(codes, first, table);
     const style = [...new Map(codes.map(code => LABEL_BY_CODE.get(code)).filter(Boolean).map(l => [l.id,l])).values()].sort((a,b) => a.order - b.order);
-    const items = style.map(l => display === 'ru' ? {short:l.ru, full:l.ruFull, id:l.id} : {short:l.en, full:l.enFull, id:l.id});
+    const items = strongest(style).map(l => display === 'ru' ? {short:l.ru, full:l.ruFull, id:l.id} : {short:l.en, full:l.enFull, id:l.id});
     if (display === 'ru') for (const code of codes) {
       const abbr = DOMAIN[code] || domains[code];
       if (abbr && (!first || FIRST_MEANING_DOMAINS.has(code)) && !items.some(i => i.short === abbr)) items.push({short:abbr, full:abbr, id:`domain:${code}`});
@@ -344,7 +349,9 @@
     const rows = labelledParts(candidate, language).slice(0, shownCount(Infinity));
     // (the pack's labels on the pack's own text only — an English text keeps English labels)
     const table = isPack(display) && language === display ? candidate.labelTables?.[display] : null;
-    const segments = rows.map((row, i) => ({labels:shownLabels(row.codes, display, i === 0, language === 'ru' ? candidate.labelDomains : {}, table), text:row.text}));
+    // (Alena 13.12) a Russian text that says «бран.» itself takes no оскорб. over it
+    const said = (labels, text) => labels.filter(l => !(l.id === 'offensive' && /(?:^|[\s(])бран\./u.test(text || '')));
+    const segments = rows.map((row, i) => ({labels:said(shownLabels(row.codes, display, i === 0, language === 'ru' ? candidate.labelDomains : {}, table), row.text), text:row.text}));
     // One label shared by every shown meaning stands once at the start.
     // (id and label: two labels of one id — Polish pot. / posp. — are not one shared label)
     const ids = s => s.labels.map(l => `${l.id}\u0000${l.short}`).join('|');
@@ -928,9 +935,19 @@
   // (abbreviations only — «вульг.»: a domain word written out in full, «радио», is a meaning: Funk — радио)
   const onlyLabels = m => { const w = String(m).split(/[\s,]+/u).filter(Boolean); return w.length > 0 && w.every(x => /\.$/u.test(x) && LABEL_WORDS.has(x)); };
   const RUDE_OWN = /^\([^()]*(?:груб|вульг|бран|неодобр|пренебр|презр|жарг|обсц|непристойн|оскорб)[^()]*\)/u;
-  // The meaning of a word-formation part in a language: its first meanings (no rude one first) and the rest count.
+  // (advisor 12.12) an outside part whose every meaning is rude (rudeLabel, lemma-resolver) shows its label from the label table first:
+  // «(неодобр.) поп, священник», «(derogatory) cleric, clergyman»; a pack language — the English label
   function formationMeaning(p, language) {
-    const list = text => p.source === 'main' ? meaningParts(text) : meaningParts(dropBrackets(text));
+    const m = partMeaning(p, language), label = p.rudeLabel && LABEL_BY_CODE.get(p.rudeLabel);
+    if (!label || !m.text) return m;
+    const short = language === 'ru' ? label.ru : label.en;
+    return m.text.includes(short) ? m : {...m, text:`(${short}) ${m.text}`};
+  }
+  // The meaning of a word-formation part in a language: its first meanings (no rude one first) and the rest count.
+  function partMeaning(p, language) {
+    // (an own text — our card, or a light record of the part, ownText — keeps its brackets and its order: the cards chat wrote its labels
+    // into it, Kram «(разг., неодобр.) хлам …; (разг.) дела, мелочи», scheiß- «(фам., неодобр.) паршивый …»; advisor 13.12)
+    const list = text => p.source === 'main' || p.ownText ? meaningParts(text) : meaningParts(dropBrackets(text));
     // A wiki template left in an external Russian meaning («:Шаблон:Дрозд») is no meaning.
     // (a «meaning» that is only a label — Arsch «вульг.» — is no meaning)
     const own = list(language === 'ru' ? p.ru : p.en).filter(m => !/Шаблон:|^:/u.test(m) && !onlyLabels(m)), en = list(p.en);
@@ -951,7 +968,7 @@
       // The rude label codes of an external part meaning (Russian).
       const rudeCodes = m => (codes?.get(labelKey(m)) || []).filter(c => RUDE_LABELS.has(LABEL_BY_CODE.get(c)?.id));
       // Is a part meaning rude (own: by its leading bracket; external: by its Russian codes)?
-      const rude = m => language === 'ru' && (p.source === 'main' ? RUDE_OWN.test(m) : rudeCodes(m).length > 0);
+      const rude = m => language === 'ru' && !p.ownText && (p.source === 'main' ? RUDE_OWN.test(m) : rudeCodes(m).length > 0);
       // An external part meaning with its rude label written before it.
       const marked = m => { const c = p.source === 'main' ? [] : rudeCodes(m);
         return c.length ? `${shownLabels(c, 'ru', false).map(l => l.short).join(' ')} ${m}` : m; };
