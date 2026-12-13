@@ -722,8 +722,8 @@
   {
     "id": "verb-015",
     "infinitive": "nehmen",
-    "translation_ru": "брать",
-    "translation_en": "to take",
+    "translation_ru": "брать; (с существительным без артикля) принимать, вводить (в работу, эксплуатацию)",
+    "translation_en": "to take; (with a noun without article) to take, to put (into work, service)",
     "auxiliary": "haben",
     "example_de": "Er nimmt den Zug um acht.",
     "example_cloze": "Er {{c1::nimmt}} den Zug um acht.",
@@ -760,7 +760,18 @@
         "ihr": "Nehmt!",
         "Sie": "Nehmen Sie!"
       }
-    }
+    },
+    "complements": [
+      {
+        "pattern": "in + Akkusativ",
+        "meaning_ru": "(с существительным без артикля) принимать, вводить (в работу, эксплуатацию)",
+        "meaning_en": "(with a noun without article) to take, to put (into work, service)",
+        "bare_noun": true,
+        "note_ru": "ввести (в эксплуатацию), взять (в работу): Die neue Brücke wird nächste Woche in Betrieb genommen.",
+        "note_en": "to put (into service), to take (in hand): Die neue Brücke wird nächste Woche in Betrieb genommen.",
+        "source": "Duden nehmen 24 «in verblasster Bedeutung»: etwas in Arbeit, in Betrieb, in Dienst nehmen"
+      }
+    ]
   },
   {
     "id": "verb-016",
@@ -17085,8 +17096,8 @@
   {
     "id": "verb-319",
     "infinitive": "setzen",
-    "translation_ru": "сажать; ставить; класть; делать ставку (на кого-, что-либо)",
-    "translation_en": "to seat; to place; to put; to bet (on someone, something)",
+    "translation_ru": "сажать; ставить; класть; делать ставку (на кого-, что-либо); (с существительным без артикля) приводить (в действие, движение), вводить (в оборот)",
+    "translation_en": "to seat; to place; to put; to bet (on someone, something); (with a noun without article) to put, to set (into operation, motion, circulation)",
     "auxiliary": "haben",
     "usage_note_ru": "Садиться — sich setzen. Результат: sitzen. Делать ставку — auf + Akkusativ: Der Trainer setzt auf junge Spieler. — Тренер делает ставку на молодых игроков.",
     "usage_note_en": "To sit down is sich setzen. The result: sitzen. To bet on takes auf + Akkusativ: Der Trainer setzt auf junge Spieler. — The coach is betting on young players.",
@@ -17101,6 +17112,24 @@
         "pattern": "in / auf / an … + Akkusativ",
         "note_ru": "куда? — направление: Wechselpräposition с Akkusativ",
         "note_en": "where to? — direction: two-way preposition + Akkusativ"
+      },
+      {
+        "pattern": "in + Akkusativ",
+        "meaning_ru": "(с существительным без артикля) приводить (в действие, движение), вводить (в оборот)",
+        "meaning_en": "(with a noun without article) to put, to set (into operation, motion, circulation)",
+        "bare_noun": true,
+        "note_ru": "привести (в действие), ввести (в оборот): Die Firma setzt die neue Anlage im Mai in Betrieb.",
+        "note_en": "to put (into operation, circulation): Die Firma setzt die neue Anlage im Mai in Betrieb.",
+        "source": "Duden setzen 2.2 «verblasst in präpositionalen Wendungen; drückt aus, dass bestimmte Verhältnisse für jemanden, etwas hergestellt werden»"
+      },
+      {
+        "pattern": "außer + Dativ",
+        "meaning_ru": "(с существительным без артикля) приводить (в действие, движение), вводить (в оборот)",
+        "meaning_en": "(with a noun without article) to put, to set (into operation, motion, circulation)",
+        "bare_noun": true,
+        "note_ru": "вывести (из действия): Der Techniker hat den Aufzug außer Betrieb gesetzt.",
+        "note_en": "to put (out of operation): Der Techniker hat den Aufzug außer Betrieb gesetzt.",
+        "source": "Duden setzen 2.2 (etwas außer Betrieb setzen)"
       }
     ],
     "lookup_forms": {
@@ -17139,8 +17168,8 @@
   {
     "id": "verb-320",
     "infinitive": "sich setzen",
-    "translation_ru": "садиться",
-    "translation_en": "to sit down",
+    "translation_ru": "садиться; (с существительным без артикля) приходить (в какое-либо состояние), вступать (в связь, контакт)",
+    "translation_en": "to sit down; (with a noun without article) to get (into a state), to get (in touch)",
     "auxiliary": "haben",
     "usage_note_ru": "Садиться — движение (куда? Akkusativ); результат — sitzen (где? Dativ): Ich setze mich auf das Sofa → Ich sitze auf dem Sofa.",
     "usage_note_en": "Sitting down is movement (where to? Akkusativ); the result is sitzen (where? Dativ): Ich setze mich auf das Sofa → Ich sitze auf dem Sofa.",
@@ -17155,6 +17184,15 @@
         "pattern": "in / auf / an … + Akkusativ",
         "note_ru": "куда? — направление: Wechselpräposition с Akkusativ",
         "note_en": "where to? — direction: two-way preposition + Akkusativ"
+      },
+      {
+        "pattern": "in + Akkusativ",
+        "meaning_ru": "(с существительным без артикля) приходить (в какое-либо состояние), вступать (в связь, контакт)",
+        "meaning_en": "(with a noun without article) to get (into a state), to get (in touch)",
+        "bare_noun": true,
+        "note_ru": "вступить (в связь), прийти (в движение): Sie setzte sich mit dem Vermieter in Verbindung. Der Zug setzte sich langsam in Bewegung.",
+        "note_en": "to get (in touch), to start (moving): Sie setzte sich mit dem Vermieter in Verbindung. Der Zug setzte sich langsam in Bewegung.",
+        "source": "Duden setzen 1.2 «verblasst in präpositionalen Verbindungen; drückt aus, dass jemand bestimmte Verhältnisse für sich herstellt» (sich setzen; hat)"
       }
     ],
     "lookup_forms": {
@@ -34314,8 +34352,8 @@
   {
     "id": "verb-661",
     "infinitive": "treten",
-    "translation_ru": "ступать, шагать; подходить",
-    "translation_en": "to step; to approach",
+    "translation_ru": "ступать, шагать; подходить; (с существительным без артикля) вступать (в контакт, переговоры)",
+    "translation_en": "to step; to approach; (with a noun without article) to enter (into contact, negotiations)",
     "auxiliary": "sein",
     "usage_note_ru": "Treten Sie näher! — Подходите ближе! Пинать, наступать (намеренно) — Perfekt с haben.",
     "usage_note_en": "Treten Sie näher! — Come closer! To kick or step on something on purpose takes haben.",
@@ -34358,6 +34396,17 @@
     "see_also": [
       {
         "id": "verb-662"
+      }
+    ],
+    "complements": [
+      {
+        "pattern": "in + Akkusativ",
+        "meaning_ru": "(с существительным без артикля) вступать (в контакт, переговоры)",
+        "meaning_en": "(with a noun without article) to enter (into contact, negotiations)",
+        "bare_noun": true,
+        "note_ru": "вступить (в контакт, связь): Wir sind mit der Schule in Kontakt getreten.",
+        "note_en": "to get (in contact, in touch): Wir sind mit der Schule in Kontakt getreten.",
+        "source": "Duden treten 8 «verblasst in Verbindung mit Substantiven; drückt den Beginn einer Handlung o. Ä. aus» (ist)"
       }
     ]
   },
@@ -45133,6 +45182,15 @@
         "meaning_ru": "попадать (куда-либо, в какое-либо положение)",
         "meaning_en": "to get (into), to end up (somewhere, in a situation)",
         "correlative_only": true
+      },
+      {
+        "pattern": "in + Akkusativ",
+        "meaning_ru": "попадать (куда-либо, в какое-либо положение)",
+        "meaning_en": "to get (into), to end up (somewhere, in a situation)",
+        "bare_noun": true,
+        "note_ru": "попасть (в какое-либо положение): Das Projekt ist in Verzug geraten. Er geriet in Wut.",
+        "note_en": "to get (into a state): Das Projekt ist in Verzug geraten. Er geriet in Wut.",
+        "source": "Duden geraten 2 «in einen bestimmten Zustand, eine bestimmte Lage kommen» (häufig verblasst)"
       }
     ],
     "lookup_forms": {

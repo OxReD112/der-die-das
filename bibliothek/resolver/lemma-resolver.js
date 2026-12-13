@@ -215,6 +215,8 @@
   const CALL_WORD = /^(?:jetzt|bitte|sofort|endlich)$/u;
   // A modal particle that never opens an utterance (Das ist halt so — not Halt!, which is der Halt or halten).
   const UTTERANCE_INNER_PARTICLE = /^(?:halt)$/u;
+  // An object pronoun after a group in / außer + a bare noun (bareNounGroupAt: nahm in Eile ihn mit).
+  const OBJECT_PRONOUN_AFTER = /^(?:mich|dich|ihn|es|uns|euch|sie|mir|dir|ihm|ihr|ihnen)$/u;
   // The pronouns and quantity words that stand for a group alone and are no determiner (DETERMINER_WORD has alle, jeder, keiner, einer,
   // dieser, welcher, mancher, solcher …): Er verbrannte vieles / mehr / genug.
   const PRONOUN_GROUP_WORD = /^(?:niemand|jemand|niemanden|jemanden|wer|wen|was|einander|derlei|dergleichen|(?:dutzend|hundert|tausend)\p{Ll}*|zuviel|soviel|wieviel|bisschen|reichlich|ausreichend|massenhaft|\p{Ll}+weise|nichts|etwas|viel|viele|vieles|wenig|wenige|weniges|weniger|mehr|genug|einige|einiges|eins|etlich\p{Ll}*|sämtlich\p{Ll}*)$/u;
@@ -2333,7 +2335,7 @@ function apostropheText(text) {
         head:norm(pattern.split(/\s*\+\s*/u)[0]), infinitive:/\+\s*Infinitiv\b/u.test(pattern),
         meaningRu:x.meaning_ru ? String(x.meaning_ru).trim() : "", meaningEn:x.meaning_en ? String(x.meaning_en).trim() : "",
         correlativeOnly:x.correlative_only === true, direction:x.direction === true, regard:x.frame === "regard", prepRequired:x.prep_required === true,
-        noDaForm:x.no_da_form === true, objectNumber:x.object_number === true,
+        noDaForm:x.no_da_form === true, objectNumber:x.object_number === true, bareNoun:x.bare_noun === true,
         requiresAny:x.requires_any, noObject:x.no_object, requiresObject:x.requires_object, groupForms,
         impersonal:typeof x.impersonal === "string" && x.impersonal.trim() ? x.impersonal.trim() : null});
       complementFactCache.set(x, f);
@@ -2342,7 +2344,9 @@ function apostropheText(text) {
     // The complement facts of a card's elements (complementFact of each, nulls dropped).
     const complementFacts = list => Array.isArray(list) ? list.map(complementFact).filter(Boolean) : [];
     // the patterns of a card's own complements (the choice of a card reads the card's whole frame: bare cases, zu, several prepositions)
-    const cardPatterns = c => complementFacts(c.item.complements || []).map(f => f.pattern);
+    // (a bare_noun element marks one meaning with in / außer + a bare noun — batch 335b —, not a government of the whole card: the rules
+    // choosing a card do not count it, as a marked dative below; Die Kinder treten in das Zimmer stays a choice of the treten cards)
+    const cardPatterns = c => complementFacts(c.item.complements || []).filter(f => !f.bareNoun).map(f => f.pattern);
     // Does the card govern a dative — a plain «Dativ» element without meaning_ru? An element with meaning_ru marks one meaning of the card
     // (stehen «Dativ» → «идти, быть к лицу»), not the government of the whole card: the rules choosing a card do not count it (advisor 5.12:
     // Er hat ihr seine Liebe gestanden — gestehen, not stehen).
@@ -2396,7 +2400,7 @@ function apostropheText(text) {
         if (f.direction) return [];
         const cond = {...(f.requiresAny !== undefined ? {requires_any:f.requiresAny} : {}), ...(f.noObject !== undefined ? {no_object:f.noObject} : {}),
           ...(f.requiresObject !== undefined ? {requires_object:f.requiresObject} : {}), ...(f.groupForms ? {group_forms:f.groupForms} : {}),
-          ...(f.objectNumber ? {object_number:true} : {})};
+          ...(f.objectNumber ? {object_number:true} : {}), ...(f.bareNoun ? {bare_noun:true} : {})};
         const verb = f.impersonal || `${sich ? "sich " : ""}${word}`;
         return [Object.keys(cond).length ? [verb, f.pair.prep, f.pair.case, cond] : [verb, f.pair.prep, f.pair.case]]; });
       const seenRow = new Set();
@@ -4761,6 +4765,9 @@ function apostropheText(text) {
               const ownSich=reflexiveEntries.has(a.entry)||/^sich\s/u.test(norm(a.entry?.word??''));
               const f=complementFacts(a.entry?.complements).find(f=>(f.pair?.prep===words[i]||f.infinitive&&f.first===words[i])&&!f.correlativeOnly&&!f.direction&&
                 !(f.noObject==='Akkusativ'&&!ownSich)&&
+                // (a bare_noun element only with in / außer + a bare singular noun and no sign against it — bareNounGroupAt "yes": sich in Eile ins
+                // Auto setzen, sich in großer Eile setzen keep no complement; batch 335b, advisor 13.12)
+                !(f.bareNoun&&bareNounGroupAt({sentence,start:clause.start,end:clause.end},tokens,i)!=='yes')&&
                 (f.requiresAny===undefined||(need=>!!need&&words.slice(clause.start,clause.end+1).some(w=>need.has(w)))(requiredWords(f))));
               const c=f?f.element:undefined;
               // (a group of time after the preposition is no complement — sehnte sich nach dem Ende des Krieges: timeGroupAt, one answer with the
@@ -22514,6 +22521,83 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // a thing as well as an amount (fiel auf zwei Autos, kam auf 91 Einsätze, ein Stück Holz): the pair rule keeps the plain rows then;
     // false — no number, a number of time (kam auf drei Tage: timeGroupAt), the preposition first in its sentence part (Auf 100 Frauen kamen
     // 98 Männer — a rate), um with no % or noun of measure (um 7, um 1850 — a time), a distance (below). Reviewer 9.12.
+    // Is the group after the preposition at p (in / außer) the group of a pair row with bare_noun — the verb's meaning «verblasst» (batch 335b,
+    // advisor 13.12)? "yes" — a singular noun of ours without article right after it (in Betrieb, außer Kontrolle), and no sign of form
+    // against the meaning: an adjective before the noun (in großer Eile) or a genitive after it (in Erwartung des Briefes); a prepositional
+    // expression of ours it opens (in Bezug auf, in Form von); the verb's detached particle closing the part (setzte sich in Ruhe hin); another
+    // group of direction in the part (kam in Eile nach Hause, setzte sich in Eile ins Auto); after the finite verb v, an object without
+    // preposition after the group (nahm in Ruhe Abschied, nahm in Eile den Zug — adverbs do not count: setzte die Maschine sofort in Betrieb);
+    // "first" — the group opens its part with none of these signs (In Kraft trat das Gesetz erst 2027 / In Ruhe nahm er Abschied: a choice);
+    // "direction" — another group of direction in the part: that group is the verb's, not this one (setzte sich in Eile ins Auto); false — no
+    // such group or another sign against it.
+    function bareNounGroupAt(clause, tokens, p) {
+      const sentence = clause.sentence, plain = (a, b) => !!tokens[b] && /^\s+$/u.test(tokenGap(sentence,tokens,a,b));
+      if (p === undefined || !/^(?:in|außer)$/u.test(norm(tokens[p][0])) || !plain(p, p+1)) return false;
+      const k = p + 1, noun = tokens[k][0];
+      if (!/^\p{Lu}\p{Ll}/u.test(noun) || !(forms.get(norm(noun)) || []).some(e => e.type === "Nomen" && norm(e.word) === norm(noun))) return false;
+      if (plain(k, k+1) && /^(?:des|der|eines|einer|dieses|dieser|jenes|jener)$/u.test(norm(tokens[k+1][0]))) return false;
+      const end = clause.end;
+      // (the verb of the part for every caller: its first finite verb — reviewer 13.12)
+      const finite = firstFiniteIn(tokens, clause.start, end);
+      // (not when the group stands after the finite verb with only sich and adverbs between them — trat in Verbindung mit ihm, setzte sich
+      // in Verbindung mit ihm, hat sich in Verbindung mit ihm gesetzt: the verb's meaning; an object between them leaves the expression —
+      // setzte Maßstäbe in Bezug auf Design; advisor 13.12)
+      const verbNear = finite >= 0 && p > finite && tokens.slice(finite + 1, p).every(t => reflexivePronouns.has(norm(t[0])) ||
+        /^\p{Ll}/u.test(t[0]) && !OBJECT_DETERMINER.test(norm(t[0])) && !OBJECT_PRONOUN_AFTER.test(norm(t[0])));
+      if (plain(k, k+1) && !verbNear && prepositionalExpressionStarts().has(`${norm(tokens[p][0])} ${norm(noun)}`)) return false;
+      // (the last word of the part closing a verb chain is the verb, not its particle or an object — wird … in Betrieb genommen sein: the
+      // finite verb an auxiliary or modal, the last word an infinitive or participle; kam in Eile los keeps los a particle; advisor / reviewer
+      // 13.12)
+      const closingVerb = end !== finite && finite >= 0 && chainFiniteAt(tokens, finite) && /^\p{Ll}/u.test(tokens[end][0]) &&
+        (verbAnalyses.get(norm(tokens[end][0])) || []).some(a => a.kind === "infinitive" || a.kind === "participle");
+      if (end > k && /^\p{Ll}/u.test(tokens[end][0]) && separableParticleSet?.has(norm(tokens[end][0])) && end !== finite && !closingVerb) return false;
+      for (let i = clause.start; i < end; i++) if (i !== p && directionGroupAt(sentence, tokens, i, p)) return "direction";
+      // (an object without preposition after the group, wherever the finite verb stands — nahm in Eile den Zug, weil er in Eile den Zug nahm;
+      // a prepositional group is skipped with its noun, and a noun joined to it by und / oder continues it — auf Design und Funktionalität,
+      // mit Verlagen und Autoren; adverbs and verb forms do not count; advisor / reviewer 13.12)
+      for (let i = k + 1; i <= end; i++) {
+        const w = norm(tokens[i][0]);
+        if (prepositions.has(w) || contractionCaseOf(w)) { const toNoun = () => { while (i < end && !/^\p{Lu}/u.test(tokens[i+1][0])) i++; i++; };
+          toNoun(); while (i < end && /^(?:und|oder)$/u.test(norm(tokens[i+1][0]))) { i++; toNoun(); } continue; }
+        if (i === end && closingVerb) continue;
+        if (OBJECT_DETERMINER.test(w) || OBJECT_PRONOUN_AFTER.test(w) || /^\p{Lu}/u.test(tokens[i][0])) return false;
+      }
+      return p === clause.start || /^(?:und|oder|aber)$/u.test(norm(tokens[p-1]?.[0] ?? "")) && p - 1 === clause.start ? "first" : "yes";
+    }
+    // Does a group of direction open at token i — another «where to» beside the group in / außer + a bare noun at p (bareNounGroupAt)? By
+    // form (advisor 13.12): (a) a two-way preposition with an accusative — den (before a singular noun), einen, das, die, an accusative pronoun,
+    // or its contraction (neben ihn, hinter das Steuer, vor die Tür, ins Auto); der / dem — a dative, a place (in der Halle, in Hamburg); (b) zu /
+    // zum / zur, not zu right after the group's noun when the noun has its own pair zu (in Kontakt zu ihm; in Ruhe zu ihm is a direction) and not
+    // a group of our expressions (zum Glück, zu Hause); (c) nach +
+    // a capital word without article and without a genitive determiner after it (nach Hause, nach Berlin; nach dem Essen is a time, nach Angaben der
+    // Firma no direction).
+    function directionGroupAt(sentence, tokens, i, p) {
+      const w = norm(tokens[i][0]), next = tokens[i+1];
+      if (!next || !/^\s+$/u.test(tokenGap(sentence,tokens,i,i+1))) return false;
+      if (/^(?:ins|ans|aufs|übers|unters|vors|hinters)$/u.test(w)) return true;
+      const d = norm(next[0]);
+      // (not with a genitive determiner right after the noun, by the determiner table — nach Angaben der Firma, nach Angaben einer Studie,
+      // nach Ansicht seines Arztes; advisor 13.12)
+      if (w === "nach") return /^\p{Lu}/u.test(next[0]) && !(tokens[i+3] && /^\s+$/u.test(tokenGap(sentence,tokens,i+1,i+2)) &&
+        (determinerFeatures(tokens[i+2][0]) || []).some(f => f.case === "genitive"));
+      if (/^(?:zu|zum|zur)$/u.test(w)) return !(i === p + 2 && nounOwnPairOn(tokens[p+1][0], "zu")) && !(w === "zu" && /^\p{Ll}/u.test(next[0]) && (verbAnalyses.get(d) || []).some(a => a.kind === "infinitive")) &&
+        !ourExpressionAt(tokens, i);
+      if (!TWO_WAY_PREPOSITION.test(w)) return false;
+      if (/^(?:einen|das|die|ihn|mich|dich|uns|euch|sie|es)$/u.test(d)) return true;
+      const after = tokens[i+2];
+      return d === "den" && !!after && (forms.get(norm(after[0])) || []).some(e => e.type === "Nomen" && norm(e.word) === norm(after[0]));
+    }
+    // Does one of our fixed expressions start at token i with its words (zum Glück, zu Hause, auf jeden Fall)?
+    let fixedExpressionWordSet = null;
+    const ourExpressionAt = (tokens, i) => { fixedExpressionWordSet ??= new Set(entries.filter(e => e.group === "fixed_expression").map(e => norm(e.word)));
+      return [2, 3].some(n => tokens[i+n-1] && fixedExpressionWordSet.has(tokens.slice(i, i+n).map(t => norm(t[0])).join(" "))); };
+    // The first token with a finite reading between from and to, or -1 (the verb of a part for bareNounGroupAt).
+    const firstFiniteIn = (tokens, from, to) => { for (let i = from; i <= to; i++) if (/^\p{Ll}/u.test(tokens[i][0]) &&
+      (verbAnalyses.get(norm(tokens[i][0])) || []).some(a => a.kind === "finite")) return i; return -1; };
+    // The «in / außer + noun» starts of our prepositional expressions (in Bezug auf, in Form von): no verb meaning «verblasst» there.
+    let prepositionalExpressionStartSet = null;
+    const prepositionalExpressionStarts = () => prepositionalExpressionStartSet ??= new Set(entries
+      .filter(e => e.group === "fixed_expression").map(e => /^((?:in|außer) [^\s(]+) [\p{Ll}(]/u.exec(norm(e.word))?.[1]).filter(Boolean));
     function numberObjectAt(sentence, tokens, p, nounClasses) {
       const plain = (a, b) => !!tokens[b] && /^\s+$/u.test(tokenGap(sentence,tokens,a,b));
       let j = p;
@@ -22865,6 +22949,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const pairs = (verbBase, preposition, v = -1, p = undefined) => { const rows = rowsOf(verbBase).filter(([verb,prep]) => prep === preposition && !plainOff(verb, verbBase) && !sichOff(verb, verbBase) &&
         (impersonal(verb) ? esInClause && (reflexiveInClause || !/\ssich$/u.test(norm(verb)))
           : (reflexiveInClause || !/^sich\s/u.test(norm(verb)) || sichRowWithoutSich(v)) && multiwordInPart(verb)));
+        // (a row with bare_noun — the verb's meaning «verblasst» with in / außer + a singular noun without article: in Betrieb nehmen, sich in
+        // Bewegung setzen — holds only where bareNounGroupAt says "yes"; "first" — the group opens the part with no sign against it — draws no
+        // pair: the card keeps its order with both meanings in its line, as before (In Kauf nahm er … / In Ruhe nahm er …); batch 335b,
+        // advisor 13.12)
+        const bare = rows.filter(r => r[3]?.bare_noun);
+        // ("direction": the other group of direction takes the verb's plain pair — setzte sich in Eile ins Auto: «in + Akkusativ» on ins Auto)
+        if (bare.length) { const kind = bareNounGroupAt(clause, tokens, p); return kind === "yes" ? bare : kind === "direction" ? [] : rows.filter(r => !r[3]?.bare_noun); }
         const numbered = rows.filter(r => r[3]?.object_number), plainRows = rows.filter(r => !r[3]?.object_number);
         if (!numbered.length) return rows;
         // (a number with another noun — fiel auf zwei Autos — keeps the plain rows when there are some: by form a thing as well as an amount)
@@ -27485,6 +27576,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       while (from > 0 && !clauseGaps.plain.test(gap(from-1, from))) from--;
       while (to < tokens.length - 1 && !clauseGaps.plain.test(gap(to, to+1))) to++;
       const words = tokens.slice(from, to+1).map(t => norm(t[0]));
+      // (a row with bare_noun only with a bare singular noun as the group — bareNounGroupAt, with the part's first finite verb)
+      const bareHere = bareNounGroupAt({sentence, start:from, end:to}, tokens, at) === "yes";
       const sich = words.some(w => reflexivePronouns.has(w));
       // (the same preposition again in the part outside the expression takes the pair — wirkt auf einen Betrachter auf keinen Fall …)
       if (tokens.some((t, i) => i >= from && i <= to && i !== at && !skip.has(i) && (contractionPrepositionOf(t[0]) || norm(t[0])) === prep)) return false;
@@ -27502,9 +27595,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // The pair meanings of verb b with the preposition p (see above).
       const pairSenses = (b, p) => [...(lemmas.get(b) || []), ...(lemmas.get("sich " + plain(b)) || [])].filter(e => e.type === "Verb")
         // (a fact with object_number only with a number after the tapped preposition — numberObjectAt; reviewer 9.12)
-        .flatMap(e => complementFacts(e.complements || []).filter(f => firstTrimmed(f) === p && caseEnd(f) && (!f.objectNumber || !!numberHere))
+        .flatMap(e => complementFacts(e.complements || []).filter(f => firstTrimmed(f) === p && caseEnd(f) && (!f.objectNumber || !!numberHere) && (!f.bareNoun || bareHere))
           .map(f => ({card:e, meaning:f.meaningRu || null})))
-        .concat(complementFacts((lightByWordPos.get(`${plain(b)}|verb`)?.complements) || []).filter(f => firstTrimmed(f) === p && (!f.objectNumber || !!numberHere))
+        .concat(complementFacts((lightByWordPos.get(`${plain(b)}|verb`)?.complements) || []).filter(f => firstTrimmed(f) === p && (!f.objectNumber || !!numberHere) && (!f.bareNoun || bareHere))
           .map(f => ({card:"light", meaning:f.meaningRu || null})));
       // Do two pair rows have the same card and meaning (a row without a meaning fits any)?
       const sameSense = (x, y) => x.card === y.card && (x.meaning === null || y.meaning === null || x.meaning === y.meaning);
@@ -27525,7 +27618,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           const caseOk = c => !shown || !c || c === shown;
           // (a row with object_number only with a number as the group — numberObjectAt)
           if ((rows || []).some(r => plain(r[0]) === plain(b) && norm(r[1]) === prep && (!reflexiveRow(r[0]) || sich) && caseOk(r[2]) &&
-            (!r[3]?.object_number || !!numberHere))) return true;
+            (!r[3]?.object_number || !!numberHere) && (!r[3]?.bare_noun || bareHere))) return true;
           if (cards && !a.detached && pairSenses(b, prep).length) return true;
         }
       }
@@ -29418,8 +29511,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a row with object_number only with a number as the group — numberObjectAt: kam auf 40 Prozent; Die Hoffnung auf den Frieden kam spät
       // has no claimant kommen auf)
       const numberHere = numberObjectAt(sentence, tokens, k, await loadNounClasses());
+      // (a row with bare_noun only with a bare singular noun as the group — bareNounGroupAt "yes", with the part's first finite verb)
+      const bareHere = bareNounGroupAt(clause, tokens, k) === "yes";
       const takes = b => vpRows(list, b).some(r => fits(r[1], r[2]) && requiresMet(r) && (reflexiveInClause || !/^sich\s/u.test(norm(r[0]))) &&
-        (!r[3]?.object_number || !!numberHere)) ||
+        (!r[3]?.object_number || !!numberHere) && (!r[3]?.bare_noun || bareHere)) ||
         (lemmas.get(b) || []).some(e => e.type === 'Verb' && complementFacts(e.complements || []).some(f => f.first === prep && !f.infinitive && !f.direction &&
           (f.impersonal ? esInPart && (!f.pair || fits(f.pair.prep, f.pair.case)) : !f.pair && !f.correlativeOnly)));
       for (const i of clause.indices) {
@@ -30511,8 +30606,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (!f.gov.preps.includes(prep)) return false;
         const kind = numberObjectAt(sentence, tokens, p, nounClasses);
         return kind === "measure"; });
+      // (a row with bare_noun — its preposition in the part with a bare singular noun as its group, bareNounGroupAt "yes": setzte die
+      // Maschine in Betrieb, not setzte sich ins Auto / in Ruhe hin; batch 335b, advisor 13.12)
+      const bareGroupFor = f => !!f.gov && span.some(p => f.gov.preps.includes(basePreposition(tokens[p][0])) &&
+        bareNounGroupAt({sentence, start:span[0], end:span[span.length-1]}, tokens, p) === "yes");
       const wordMissing = (f, reflexive = /^sich\s/u.test(String(item.word || ""))) => { if (objectMissing(f, reflexive)) return true;
-        if (f.objectNumber && !numberGroupFor(f)) return true; if (f.correlativeOnly) return !f.pair || !correlateInPart(sentence, tokens, at, f.pair.prep); if (!f.pair || f.requiresAny === undefined) return false;
+        if (f.objectNumber && !numberGroupFor(f)) return true; if (f.bareNoun && !bareGroupFor(f)) return true; if (f.correlativeOnly) return !f.pair || !correlateInPart(sentence, tokens, at, f.pair.prep); if (!f.pair || f.requiresAny === undefined) return false;
         const verb = norm(String(c.lemma || "")).replace(/^sich\s+/u, "");
         const need = vpRows(listRows, verb).filter(r => r[1] === f.pair.prep && r[2] === f.pair.case && Array.isArray(r[3]?.requires_any));
         return need.length > 0 && !need.some(r => r[3].requires_any.some(w => partWords.has(norm(w)))); };
@@ -30529,7 +30628,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // (the pair's meaning first in every language by its own mark — a Russian line with it first already, an
           // English one without: the rule still runs, the Russian order stays)
           const en = markedSenses(textEn, [x], "first", "en")?.first ?? 0;
-          if ((k > 0 || k === 0 && en > 0) && complementFact(x).objectNumber) { row = x; return k; }
+          // (a row with bare_noun: its group is there by bareGroupFor — wordMissing —, a bare noun shows no case: in / außer Betrieb)
+          if ((k > 0 || k === 0 && en > 0) && (complementFact(x).objectNumber || complementFact(x).bareNoun)) { row = x; return k; }
           if ((k > 0 || k === 0 && en > 0) && (impersonalComplement(c.lemma, x) ? esInPart(sentence, tokens, at) && governedGroupInPart(sentence, tokens, at, complementFact(x).gov, true, lit) : governedGroupInPart(sentence, tokens, at, complementFact(x).gov, false, lit))) { row = x; return k; }
         }
         return -1;
