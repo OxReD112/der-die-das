@@ -7593,5 +7593,374 @@
   "translation_ru": "(груб.) пинок под зад (тж. перен.)",
   "translation_en": "(vulgar) kick up the backside (also figurative)",
   "id": "light-0506"
+ },
+ {
+  "word": "schwurbeln",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "schwurbelt",
+   "schwurbelte",
+   "geschwurbelt",
+   "schwurble",
+   "schwurbele"
+  ],
+  "translation_ru": "(разг., неодобр.) нести чушь, говорить путано, заумно; (рег.) кружиться (о голове)",
+  "translation_en": "(colloquial, derogatory) to talk nonsense, to waffle; (regional) to feel dizzy, to spin",
+  "id": "light-0507"
+ },
+ {
+  "word": "schwurbelig",
+  "pos": "adj",
+  "forms": [
+   "schwurblig"
+  ],
+  "translation_ru": "(разг.) с кружащейся головой, одурманенный, сбитый с толку",
+  "translation_en": "(colloquial) dizzy, woozy, confused",
+  "id": "light-0508"
+ },
+ {
+  "word": "vize-",
+  "pos": "prefix",
+  "translation_ru": "вице-, заместитель (чего-либо)",
+  "translation_en": "vice-, deputy",
+  "id": "light-0509"
+ },
+ {
+  "word": "porno-",
+  "pos": "prefix",
+  "translation_ru": "(разг.) порно-, порнографический",
+  "translation_en": "(colloquial) porn-, pornographic",
+  "id": "light-0510"
+ },
+ {
+  "word": "mikro-",
+  "pos": "prefix",
+  "translation_ru": "микро-, малый, мелкий; микро- (миллионная доля, в единицах измерения)",
+  "translation_en": "micro-, small, minute; micro- (a millionth, in units of measure)",
+  "id": "light-0511"
+ },
+ {
+  "word": "schwieger-",
+  "pos": "prefix",
+  "translation_ru": "родственник по браку (тесть, свекровь, зять и т. п.)",
+  "translation_en": "-in-law (relative by marriage)",
+  "id": "light-0512"
+ },
+ {
+  "word": "achter-",
+  "pos": "prefix",
+  "translation_ru": "восьми-, из восьми (как der Achter: Achterpackung, Achterreihe); (мор.) кормовой, задний",
+  "translation_en": "eight-, of eight (as der Achter: Achterpackung, Achterreihe); (nautical) aft, after-, back",
+  "id": "light-0513"
+ },
+ {
+  "word": "photo-",
+  "pos": "prefix",
+  "translation_ru": "фото-, свето-",
+  "translation_en": "photo-, light-",
+  "id": "light-0514"
+ },
+ {
+  "word": "foto-",
+  "pos": "prefix",
+  "translation_ru": "фото-, свето-",
+  "translation_en": "photo-, light-",
+  "id": "light-0515"
+ },
+ {
+  "word": "Liga",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Ligen",
+  "translation_ru": "лига",
+  "translation_en": "league",
+  "id": "light-0516"
+ },
+ {
+  "word": "Weltcup",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Weltcups",
+  "translation_ru": "кубок мира",
+  "translation_en": "world cup",
+  "id": "light-0517"
+ },
+ {
+  "word": "Brut",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Bruten",
+  "translation_ru": "высиживание (яиц); выводок, молодь; (фам., неодобр.) сброд, отродье",
+  "translation_en": "brooding, incubation; brood, young; (slang, derogatory) rabble, scum",
+  "id": "light-0518"
+ },
+ {
+  "word": "Deck",
+  "pos": "noun",
+  "gender": "n",
+  "plural": "Decks",
+  "translation_ru": "палуба",
+  "translation_en": "deck (of a ship)",
+  "id": "light-0519"
+ },
+ {
+  "word": "Eishockey",
+  "pos": "noun",
+  "gender": "n",
+  "translation_ru": "хоккей (с шайбой)",
+  "translation_en": "ice hockey",
+  "id": "light-0520"
+ },
+ {
+  "word": "kriminal",
+  "pos": "adj",
+  "translation_ru": "уголовный, криминальный",
+  "translation_en": "criminal",
+  "id": "light-0521"
+ },
+ {
+  "word": "Vogt",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Vögte",
+  "translation_ru": "(ист.) фогт, наместник, управляющий (от имени государя)",
+  "translation_en": "(historical) reeve, bailiff, governor",
+  "id": "light-0522"
+ },
+ {
+  "word": "Sowjet",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Sowjets",
+  "translation_ru": "(ист.) совет (орган власти); (ист., мн.) Советский Союз, советские",
+  "translation_en": "(historical) soviet (council); (historical, plural) the Soviets, the Soviet Union",
+  "id": "light-0523"
+ },
+ {
+  "word": "Rute",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Ruten",
+  "translation_ru": "прут, розга; удочка; лоза (лозоходца); (охот.) хвост (хищника, собаки)",
+  "translation_en": "rod, switch; fishing rod; divining rod; (hunting) tail (of a predator, dog)",
+  "id": "light-0524"
+ },
+ {
+  "word": "Flotte",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Flotten",
+  "translation_ru": "флот, флотилия",
+  "translation_en": "fleet",
+  "id": "light-0525"
+ },
+ {
+  "word": "Fang",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Fänge",
+  "translation_ru": "ловля, лов; улов, добыча; (охот.) пасть, клыки, когти (хищника)",
+  "translation_en": "catching, capture; catch, haul; (hunting) jaws, fangs, talons",
+  "id": "light-0526"
+ },
+ {
+  "word": "Schiffer",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Schiffer",
+  "translation_ru": "шкипер, судоводитель (речного судна)",
+  "translation_en": "skipper, boatman",
+  "id": "light-0527"
+ },
+ {
+  "word": "mindest",
+  "pos": "adj",
+  "translation_ru": "наименьший, минимальный",
+  "translation_en": "least, minimum",
+  "id": "light-0528"
+ },
+ {
+  "word": "Panorama",
+  "pos": "noun",
+  "gender": "n",
+  "plural": "Panoramen",
+  "translation_ru": "панорама",
+  "translation_en": "panorama",
+  "id": "light-0529"
+ },
+ {
+  "word": "Pfarre",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Pfarren",
+  "translation_ru": "приход (церковный)",
+  "translation_en": "parish",
+  "id": "light-0530"
+ },
+ {
+  "word": "sexual",
+  "pos": "adj",
+  "translation_ru": "половой, сексуальный",
+  "translation_en": "sexual",
+  "id": "light-0531"
+ },
+ {
+  "word": "Cover",
+  "pos": "noun",
+  "gender": "n",
+  "plural": "Cover",
+  "translation_ru": "обложка (журнала, диска); кавер-версия",
+  "translation_en": "cover (of a magazine, CD); cover version",
+  "id": "light-0532"
+ },
+ {
+  "word": "Arkade",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Arkaden",
+  "translation_ru": "арка; аркада, галерея",
+  "translation_en": "arch; arcade",
+  "id": "light-0533"
+ },
+ {
+  "word": "Ruhr",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "дизентерия",
+  "translation_en": "dysentery",
+  "id": "light-0534"
+ },
+ {
+  "word": "Wall",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Wälle",
+  "translation_ru": "вал, насыпь",
+  "translation_en": "rampart, embankment",
+  "id": "light-0535"
+ },
+ {
+  "word": "Container",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Container",
+  "translation_ru": "контейнер",
+  "translation_en": "container",
+  "id": "light-0536"
+ },
+ {
+  "word": "Shop",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Shops",
+  "translation_ru": "магазин, лавка",
+  "translation_en": "shop, store",
+  "id": "light-0537"
+ },
+ {
+  "word": "Flanke",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Flanken",
+  "translation_ru": "бок (тела); фланг (поля, войска); (спорт.) прострел, навес (передача с фланга)",
+  "translation_en": "flank, side; flank (of a field, army); (sports) cross",
+  "id": "light-0538"
+ },
+ {
+  "word": "Professur",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Professuren",
+  "translation_ru": "профессура, кафедра (должность профессора)",
+  "translation_en": "professorship, chair",
+  "id": "light-0539"
+ },
+ {
+  "word": "Reiniger",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Reiniger",
+  "translation_ru": "чистящее средство, очиститель; уборщик",
+  "translation_en": "cleaner, cleaning agent; cleaner (person)",
+  "id": "light-0540"
+ },
+ {
+  "word": "Trakt",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Trakte",
+  "translation_ru": "корпус, крыло (здания); (анат.) тракт",
+  "translation_en": "wing, block (of a building); (anatomy) tract",
+  "id": "light-0541"
+ },
+ {
+  "word": "Hörspiel",
+  "pos": "noun",
+  "gender": "n",
+  "plural": "Hörspiele",
+  "translation_ru": "радиопостановка, радиоспектакль",
+  "translation_en": "radio play",
+  "id": "light-0542"
+ },
+ {
+  "word": "Kondensation",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Kondensationen",
+  "translation_ru": "конденсация",
+  "translation_en": "condensation",
+  "id": "light-0543"
+ },
+ {
+  "word": "Lamelle",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Lamellen",
+  "translation_ru": "пластинка, ламель; пластинка (гриба)",
+  "translation_en": "lamella, slat; gill (of a mushroom)",
+  "id": "light-0544"
+ },
+ {
+  "word": "Finale",
+  "pos": "noun",
+  "gender": "n",
+  "plural": "Finale",
+  "forms": [
+   "Finals"
+  ],
+  "translation_ru": "финал",
+  "translation_en": "final, finale",
+  "id": "light-0545"
+ },
+ {
+  "word": "Schlichtung",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Schlichtungen",
+  "translation_ru": "урегулирование (спора), посредничество, арбитраж",
+  "translation_en": "mediation, arbitration",
+  "id": "light-0546"
+ },
+ {
+  "word": "Schwabe",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Schwaben",
+  "forms": [
+   "Schwaben"
+  ],
+  "translation_ru": "шваб (житель Швабии)",
+  "translation_en": "Swabian",
+  "id": "light-0547"
+ },
+ {
+  "word": "Zitation",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Zitationen",
+  "translation_ru": "цитирование, цитата (ссылка на источник)",
+  "translation_en": "citation, quotation (reference to a source)",
+  "id": "light-0548"
  }
 ]

@@ -1466,7 +1466,7 @@ function apostropheText(text) {
     }
     // The readings of a last part s: a noun (also a genitive -s / -es of our noun) or an adjective head with its ending, a half-suffix,
     // a comparative / superlative of our adjective.
-    async function head(s, noun, min, neuter = false) {
+    async function head(s, noun, min, neuter = false, dative = false) {
       if (s.length < min || BAD_HEADS.has(s)) return [];
       await warm(headSpellings(s, noun, min));
       if (noun) {
@@ -1479,6 +1479,12 @@ function apostropheText(text) {
           for (const r of await readings(b, ['Nomen'], true)) if (r.source === 'main' && /^(?:der|das)$/u.test(String(r.entry?.article || '')) && !rs.some(x => x.source === 'main' && norm(x.lemma) === norm(r.lemma)))
             rs.push({...r, form: true, number: null, genitive: true});
         }
+        // (advisor 13.12, (г)) after a dative singular determiner (dem, einem, am, im, vom …) the old dative in -e of our masculine or
+        // neuter noun is our card (am Südostrande — Rand, in dem Papierkleide — Kleid, dem Wendenzuge — Zug), not an outside word of that
+        // spelling (Rande «beetroot»)
+        if (dative && !rs.some(r => r.source === 'main') && /e$/u.test(s))
+          for (const r of await readings(s.slice(0, -1), ['Nomen'], true)) if (r.source === 'main' && /^(?:der|das)$/u.test(String(r.entry?.article || '')) && !rs.some(x => x.source === 'main' && norm(x.lemma) === norm(r.lemma)))
+            rs.push({...r, form: true, number: null, dative: true});
         // Schuppen «shed» or the plural of Schuppe «scale», Rappen «coin» or of Rappe «black horse»: not decided here.
         const exact = rs.filter(r => !r.form), plural = rs.filter(r => r.form && r.number === 'plural');
         // an own card of the head wins over a plural of an external noun only — Uhrkasten: der Kasten (own, plural Kästen) / Kasten as the
@@ -1721,10 +1727,29 @@ function apostropheText(text) {
       if (r?.noRu?.parts) return {...r, noRu: {...r.noRu, parts: await prefixFirst(r.noRu.parts)}};
       return r;
     }
+    // (advisor 9.12, в) the parts of split c of w with the verb-stem reading (alt) of a first part that is a noun and also a verb stem, for the
+    // parts that take it (which): not the last part, not a stem, a dropped -e or a linking letter (Erd- of Erde, Schul- of Schule), not a
+    // verb made of the noun itself — a noun in -el / -er + -n (Zucker / zuckern, Ruder / rudern: advisor 9.12)
+    async function stemAlts(c, w, which, shown = p => p) {
+      return Promise.all(c.parts.map(async (p, k) => {
+        if (k === c.parts.length - 1 || p.pos !== 'Nomen' || p.stem || p.drop || p.link || !which(p)) return p;
+        const denominal = m => /(?:el|er)$/u.test(norm(p.lemma)) && norm(m.lemma) === norm(p.lemma) + 'n';
+        const stem = (await modifier(w.slice(k ? c.at[k - 1] : 0, c.at[k]), 3)).filter(m => m.stem && !denominal(m)).sort(ownFirst)[0];
+        return stem ? {...p, alt: shown(stem)} : p;
+      }));
+    }
     async function compound(w, noun, ctx) {
-      const r = await withPrefixFirst(await splitCompound(w, noun, ctx));
+      const found = await withPrefixFirst(await splitCompound(w, noun, ctx));
+      // (reviewer 13.12) a split found because an outside noun part has a light record (its own text) keeps the verb-stem reading the
+      // last try gave it before (Deckzeug: Deck «палуба» · decken; Fangmaske: Fang · fangen): the form does not choose, and a light record
+      // must not take a reading away
+      const r = found?.parts && found.at ? {...found, parts: await stemAlts(found, found.w || w, p => p.source === 'fallback' && p.ownText)} : found;
       // a numeral split that may be a name (Siebengebirge, Vierbach) is not read: the name stays
       if (r?.parts && r.maybeName && r.parts[0].numeral) return null;
+      // (advisor 13.12, (г)) Ion after a part ending in s or x is the Latin suffix -sion / -xion (Divisions, Kommis(s)ionen), never the noun
+      // Ion: no split (Calciumionen, Natriumionen stay); after t it may be a salt and Ion (Sulfat + Ion, Nitrit + Ion) — kept (variant (б))
+      const latinIon = parts => parts?.length > 1 && norm(parts.at(-1).lemma || '') === 'ion' && /[sx]$/u.test(norm(parts.at(-2).text || ''));
+      if (latinIon(r?.parts) || latinIon(r?.noRu?.parts)) return null;
       if (!r?.noRu) return r;
       const c = r.noRu, last = c.parts.at(-1), place = DEMONYM[norm(last.lemma)];
       if (ctx.weakSplit && noun && place && !last.ru && c.parts.length === 2) {
@@ -1757,14 +1782,7 @@ function apostropheText(text) {
       // (advisor 9.12, в) a first part that is a noun and also a verb stem (Fließ- / fließen, Hack- / hacken): the form does not choose — the
       // part keeps both readings (alt), never the noun alone. Not a noun reached by dropping its -e or by a linking letter (Erd- of Erde,
       // Schul- of Schule: the verb erden, schulen is a chance likeness)
-      const parts = await Promise.all(c.parts.map(guessed).map(async (p, k) => {
-        if (k === c.parts.length - 1 || p.pos !== 'Nomen' || p.stem || p.drop || p.link) return p;
-        // (advisor 9.12: not a verb made of the noun itself — a noun in -el / -er + -n: Zucker / zuckern, Ruder / rudern, Klingel / klingeln;
-        // the noun's card says it)
-        const denominal = m => /(?:el|er)$/u.test(norm(p.lemma)) && norm(m.lemma) === norm(p.lemma) + 'n';
-        const stem = (await modifier(w.slice(k ? c.at[k - 1] : 0, c.at[k]), 3)).filter(m => m.stem && !denominal(m)).sort(ownFirst)[0];
-        return stem ? {...p, alt: guessed(stem)} : p;
-      }));
+      const parts = await stemAlts({...c, parts: c.parts.map(guessed)}, w, () => true, guessed);
       // (its label «Name / Nomen» or «Nomen» is the context's, as for any split — a translation of a part in this or that language
       // decides nothing: advisor 8.12, principle 4; englishOnly keeps the reading where it was the last try — a joined stub, the ss
       // spelling — as before)
@@ -1779,9 +1797,9 @@ function apostropheText(text) {
       const splits = [], blocked = [], undecided = [];
       // Every head and first part the loops below ask is computed once (memo) and the independent ones together, in waves of exactly the
       // calls the loops make: all heads, then the first parts of the cuts that have a head; the loops then read the answers in order.
-      const neuter = NEUTER_DET.test(ctx.detForm || ''), heads = new Map(), mods = new Map();
+      const neuter = NEUTER_DET.test(ctx.detForm || ''), dative = /em$/u.test(ctx.detForm || ''), heads = new Map(), mods = new Map();
       // The head readings of a spelling, cached per spelling and minimum length.
-      const headOf = (s, min) => { const k = s + '|' + min; if (!heads.has(k)) heads.set(k, head(s, noun, min, neuter)); return heads.get(k); };
+      const headOf = (s, min) => { const k = s + '|' + min; if (!heads.has(k)) heads.set(k, head(s, noun, min, neuter, dative)); return heads.get(k); };
       // The modifier readings of a spelling, cached per spelling and minimum length.
       const modOf = (s, min) => { const k = s + '|' + min; if (!mods.has(k)) mods.set(k, modifier(s, min)); return mods.get(k); };
       const cuts = [];
@@ -1866,7 +1884,12 @@ function apostropheText(text) {
         const ok = linkOk(parts) && await nounOk(parts[2], parts, ctx);
         if (ok) three.push({w, at: [i, j], parts, ...(ok === 'maybe' ? {maybeName: true} : {})});
       }
-      if (three.length === 1) return three[0].parts.every(p => p.ru) ? three[0] : result || {noRu: three[0]};
+      // (advisor 13.12) a two-part split whose parts are all known words — our cards, light records, whole words of the English dictionary —
+      // stays before a three-part one, even when only the three parts all have a Russian text (Spitzbogen + Arkaden, not spitz + Bogen +
+      // Arkaden): a new light record of a part must not break a known compound of the English dictionary
+      // (a first part read with the linking -e of an outside word is no known word: Braunkohl(e) «borecole» is not Braunkohle)
+      const knownTwo = !!result?.noRu && result.noRu.parts.every(p => (p.ru || p.en && !NOTE_GLOSS.test(p.en)) && !(p.source === 'fallback' && p.link === 'e'));
+      if (three.length === 1) return three[0].parts.every(p => p.ru) && !knownTwo ? three[0] : result || {noRu: three[0]};
       // of several three-part splits, the only one whose parts all have a Russian meaning (Sechs + Tag(e) + Krieg, not Sech + Stage + Krieg)
       if (three.length > 1 && !result) { const full = three.filter(x => x.parts.every(p => p.ru)); if (full.length === 1) return full[0]; }
       if (three.length > 1) { const shift = result ? null : await linkShift(three); return result || shift || {ambiguous: three}; }
@@ -5654,6 +5677,17 @@ function apostropheText(text) {
               gerund:g.meanings.every(m => /^gerund of /u.test(m))});
           }
         }
+        // (advisor 13.12, batch 342) a light record of a word no dictionary reads is a reading of its own — a part as any other (Zitation(s)-,
+        // Kontrabassist(en)-, Arschtritt-): its word, plural and forms, its own texts (lightText)
+        {
+          const P = {noun:"Nomen",adj:"Adjektiv",verb:"Verb"};
+          for (const e of lightByForm.get(s) || []) {
+            // (a record with no text of its own — Weisung, only its complements — is no part: reviewer 13.12)
+            if (!P[e.pos] || !lightText(e.word, e.pos) || rows.some(r => r.pos === P[e.pos] && norm(r.lemma) === norm(e.word))) continue;
+            const plural = e.pos === "noun" && norm(e.word) !== s && String(e.plural || "").split(/\s*,\s*/u).map(norm).includes(s);
+            rows.push({pos:P[e.pos],lemma:e.word,source:"fallback",form:norm(e.word) !== s,...(plural ? {number:"plural"} : {}),...lightText(e.word, e.pos)});
+          }
+        }
         // fasern: the record linked to faser and the form note «plural of Faser» are one reading — plural.
         for (const r of rows) if (r.form && !r.number && rows.some(o => o.number === "plural" && o.pos === r.pos && norm(o.lemma) === norm(r.lemma))) r.number = "plural";
         // (a plural the record lists as a form — Loggien «plural of Loggia» — is an ordinary plural, a first part too)
@@ -5667,7 +5701,7 @@ function apostropheText(text) {
       const closed = s => (lemmas.get(s) || []).some(e => !WORD_FORMATION_POS.has(e.type)) && !(lemmas.get(s) || []).some(e => e.type === "Nomen" || e.type === "Adjektiv");
       return {
         readings,
-        mayBe:s => lemmas.has(s) || forms.has(s) || !!wordFormationParts?.has(s),
+        mayBe:s => lemmas.has(s) || forms.has(s) || !!wordFormationParts?.has(s) || lightByForm.has(s),
         // (5б) a noun of two letters written as an ordinary word: our card (Öl, Ei; not CD, PC) or an outside noun whose record is no
         // abbreviation, initialism or form of another word, and no function word of ours (er, du, an, so)
         twoLetterNoun:async s => {
@@ -21946,11 +21980,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const choice = await externalGenderAgreement(word,context,resolution.candidates).catch(() => null);
         // The other gender's record, with only that gender's meanings; a light record of the word is laid over it only when its gender is
         // that one (lightOver skips light: false).
+        // (a light record is ours for the word only when the word is one of its own forms — the word, its genitive, its plural as the record
+        // writes it: Deck «палуба», plural Decks, is not «die Decke» — Kaikki's other plural Decke stays outside; 13.12)
+        const ownForm = rec => { const w = norm(word), l = norm(rec.word || ""), pl = String(rec.plural || "").split(/\s*,\s*/u).map(norm).filter(Boolean);
+          const fs = (Array.isArray(rec.forms) ? rec.forms : []).map(f => norm(typeof f === "string" ? f : f?.form || "")).filter(Boolean);
+          return [l, l + "s", l + "es", ...pl, ...pl.map(p => /n$/u.test(p) ? p : p + "n"), ...fs].includes(w); };
         const otherGender = c => {
           const rec = lightByWordPos.get(`${norm(c.candidate.lemma)}|${c.candidate.pos}`);
           const recGenders = rec ? (Array.isArray(rec.gender) ? rec.gender : rec.gender != null ? [rec.gender] : []).map(String) : [];
           return {record:applyGenderChoice({...c.candidate,otherGenders:undefined,...(rec && !recGenders.includes(c.gender) ? {light:false} : {})}, c.gender),
-            ours:recGenders.includes(c.gender)};
+            ours:recGenders.includes(c.gender) && ownForm(rec)};
         };
         if (choice?.both) {
           // both genders agree (advisor 7.12): both in our data — our card and a light record of the other gender (ein Pack Milch, zwei Pack
@@ -31984,6 +32023,28 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       drunter:["darunter"], dran:["daran"]});
     const COLLOQUIAL_PARTICLE = new RegExp(`^(${Object.keys(COLLOQUIAL_JOINED).sort((x,y) => y.length - x.length).join("|")})(\\p{Ll}{3,})$`,"iu");
     // The resolution of a reference record read as its target (see above), with the spans moved by the length difference.
+    // (reviewer / advisor 13.12) a split read through the ß spelling keeps the written ss in a part whose card is spelled with ss (the
+    // reform spelling: Abschluss, Fluss, Kuss): Jahresabschlussfest = Jahr(es) + Abschluss + Fest, not «Jahresabschlußfest … Abschluß»; a
+    // part whose card has ß keeps it (Strassenhof = Straße(n) + Hof). The heading follows: written ss when no part keeps ß.
+    function writtenSs(read) {
+      for (const c of read.candidates || []) {
+        const parts = c.formation?.kind === "compound" ? c.formation.parts : null;
+        if (!parts) continue;
+        const ss = t => String(t).replace(/ß/gu, "ss");
+        for (const p of parts) if (/ß/u.test(String(p.text || "")) && !/ß/u.test(String(p.lemma || ""))) {
+          p.text = ss(p.text);
+          if (p.surface) p.surface = ss(p.surface);
+        }
+        // (the word of the compound reading — its lemma, formation, item and article link — all spelled as the text)
+        if (!parts.some(p => /ß/u.test(String(p.text || "")))) {
+          c.lemma = ss(c.lemma);
+          c.formation.lemma = ss(c.formation.lemma);
+          if (c.item?.word) c.item = {...c.item, word:ss(c.item.word)};
+          if (c.nounArticleLink?.noun) c.nounArticleLink = {...c.nounArticleLink, noun:ss(c.nounArticleLink.noun)};
+        }
+      }
+      return read;
+    }
     async function resolveFollowingReference(word, context) {
       const result = await nameGenitive(word, context, await resolveFollowingReferenceOnce(word, context));
       // Swiss ss (swissSpelling): no record of the ss spelling at all — the ß spelling, when it has one.
@@ -31993,7 +32054,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const read = await resolveFollowingReferenceOnce(word, context, swissSpelling(word));
         // (the ß spelling replaces an English-only split only with a reading of its own, not with another split: Schnitzmesser)
         if (weakOnly && (read?.candidates || []).some(c => c.formation?.kind === "compound" && c.formation.parts.some(p => !p.ru))) return result;
-        return (read?.candidates || []).length ? read : result;
+        return (read?.candidates || []).length ? writtenSs(read) : result;
       }
       // The colloquial short particle (reingeschaut,
       // rausgesucht, rumgestöbert, drinsteckt) of a word no dictionary has is read as the full one (hereingeschaut, herausgesucht,
