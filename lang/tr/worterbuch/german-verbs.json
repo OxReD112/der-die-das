@@ -3753,7 +3753,7 @@
   "_src_reader": "86f979e9"
  },
  "verb-319": {
-  "translation_tr": "oturtmak; yerleştirmek; koymak; (birine / bir şeye) bel bağlamak; (artikelsiz isimle) (işletmeye) almak, (harekete) geçirmek, (dolaşıma) sokmak",
+  "translation_tr": "oturtmak; yerleştirmek; koymak; (birine / bir şeye) bel bağlamak; (artikelsiz isimle) (işletmeye) almak, (harekete) geçirmek, (dolaşıma) sokmak; (artikelsiz isimle) (işletmeden, hizmetten) çıkarmak, (işleyişini) durdurmak",
   "usage_note_tr": "Oturmak — sich setzen. Sonuç: sitzen. Bel bağlamak — auf + Akkusativ: Der Trainer setzt auf junge Spieler. — Antrenör genç oyunculara bel bağlıyor.",
   "example_tr": "Bebeği bebek arabasına oturtuyor.",
   "complements": [
@@ -3765,12 +3765,12 @@
     "note_tr": "(işletmeye) almak, (dolaşıma) sokmak: Die Firma setzt die neue Anlage im Mai in Betrieb."
    },
    {
-    "meaning_tr": "(artikelsiz isimle) (işletmeye) almak, (harekete) geçirmek, (dolaşıma) sokmak",
-    "note_tr": "(hizmet dışı) bırakmak: Der Techniker hat den Aufzug außer Betrieb gesetzt."
+    "meaning_tr": "(artikelsiz isimle) (işletmeden, hizmetten) çıkarmak, (işleyişini) durdurmak",
+    "note_tr": "(hizmet dışı) bırakmak, (etkisiz hâle) getirmek: Der Techniker hat den Aufzug außer Betrieb gesetzt. Er setzte den Gegner außer Gefecht."
    }
   ],
-  "_src": "47c4438d",
-  "_src_reader": "5606abe7"
+  "_src": "50920437",
+  "_src_reader": "a6ac8631"
  },
  "verb-320": {
   "translation_tr": "oturmak; (artikelsiz isimle) (bir duruma) geçmek, (bağlantıya, temasa) geçmek",
