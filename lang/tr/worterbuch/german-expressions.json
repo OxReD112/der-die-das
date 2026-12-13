@@ -4687,5 +4687,541 @@
   ],
   "_src": "dcf8b973",
   "_src_reader": "a75ceef8"
+ },
+ "expression-500": {
+  "translation_tr": "(bir) rol oynamak; (bir) önem taşımak, önemli olmak",
+  "example_tr": "Hava durumu bu kararda hiçbir rol oynamıyor.",
+  "notes_tr": [
+   "Genellikle olumsuz cümlede: Das spielt keine Rolle. — Bunun hiçbir önemi yok.",
+   "Gerçek anlamıyla — tiyatroda rol: Sie spielt die Rolle der Mutter."
+  ],
+  "_src": "0d76fcc4",
+  "_src_reader": "2609cdb7"
+ },
+ "expression-501": {
+  "translation_tr": "kullanmak, yararlanmak (bir şeyden), başvurmak (bir şeye); gerektirmek, almak (zamanı, enerjiyi)",
+  "example_tr": "Yeni iş onu çok meşgul ediyor.",
+  "notes_tr": [
+   "Bir hizmetten yararlanmak: Sie hat die Hilfe eines Anwalts in Anspruch genommen. — Bir avukatın yardımına başvurdu."
+  ],
+  "_src": "1d340efc",
+  "_src_reader": "c4597f27"
+ },
+ "expression-502": {
+  "translation_tr": "yürürlüğe girmek; yürürlükte olmak (geçerli olmak)",
+  "example_tr": "Yeni yasa ocak ayının birinde yürürlüğe giriyor.",
+  "notes_tr": [
+   "Yasalar, kurallar, sözleşmeler için. sein ile: Die alte Regel ist noch in Kraft. — Eski kural hâlâ geçerli.",
+   "Karşıtı: außer Kraft treten / setzen — geçerliliğini yitirmek / yürürlükten kaldırmak."
+  ],
+  "_src": "1709bb4e",
+  "_src_reader": "b3523512"
+ },
+ "expression-503": {
+  "translation_tr": "(resmî) atıfta bulunmak (bir şeye)",
+  "example_tr": "3 Mart tarihli yazınıza atıfta bulunuyoruz.",
+  "notes_tr": [
+   "İş yazışmalarına özgüdür. Krş. in Bezug auf — ile ilgili olarak, hakkında."
+  ],
+  "_src": "5d227f65",
+  "_src_reader": "522ddec5"
+ },
+ "expression-504": {
+  "translation_tr": "(edebî) oturmak, yerine oturmak",
+  "example_tr": "Lütfen oturun, doktor birazdan gelecek.",
+  "notes_tr": [
+   "sich setzen ifadesinden daha kibar. Karıştırılmamalı: Platz machen — yer açmak, kenara çekilmek."
+  ],
+  "_src": "b6564b09",
+  "_src_reader": "dd67e34b"
+ },
+ "expression-505": {
+  "translation_tr": "sorgulamak (bir şeyi), kuşku duymak (bir şeyden); tehlikeye atmak",
+  "example_tr": "Grev, tüm zaman planını tehlikeye atıyor.",
+  "notes_tr": [
+   "İki yazım da kullanılır: infrage und in Frage. Kuşku: Niemand stellt seine Ehrlichkeit infrage. — Kimse onun dürüstlüğünden kuşku duymuyor.",
+   "Krş. infrage kommen — uygun olmak, söz konusu olmak."
+  ],
+  "_src": "70535eae",
+  "_src_reader": "7cac6bd8"
+ },
+ "expression-506": {
+  "translation_tr": "görüş bildirmek (bir konuda), fikrini açıklamak (bir şey hakkında)",
+  "example_tr": "Bakan, suçlamalar hakkında görüş bildirmek istemedi.",
+  "notes_tr": [
+   "für / gegen jemanden Stellung nehmen — (birinin) tarafını tutmak / (birine) karşı çıkmak."
+  ],
+  "_src": "3daf153d",
+  "_src_reader": "ddb01b95"
+ },
+ "expression-507": {
+  "translation_tr": "ortaya çıkmak, belirginleşmek",
+  "example_tr": "Krizin sonuçları ancak yıllar sonra ortaya çıktı.",
+  "notes_tr": [
+   "İnsanlar için: Er tritt in der Öffentlichkeit kaum in Erscheinung. — Kamuoyu önüne neredeyse hiç çıkmıyor."
+  ],
+  "_src": "605b24be",
+  "_src_reader": "d591257e"
+ },
+ "expression-508": {
+  "translation_tr": "yerine getirmek (talep, emir), uymak (talimata)",
+  "example_tr": "Tanıklar mahkeme çağrısına uydu.",
+  "notes_tr": [
+   "Resmî yazışma üslubu. Krş. etwas zur Folge haben — (bir şeye) yol açmak, beraberinde getirmek."
+  ],
+  "_src": "59721c2e",
+  "_src_reader": "d4aa1f69"
+ },
+ "expression-509": {
+  "translation_tr": "tartışılmak, gündemde olmak; tartışmaya açık olmak",
+  "example_tr": "Ücretlerin artırılması şu anda gündemde değil.",
+  "notes_tr": [
+   "Genellikle olumsuz cümlede: Das steht nicht zur Debatte. — Bu söz konusu bile olamaz."
+  ],
+  "_src": "b3812c86",
+  "_src_reader": "136900c9"
+ },
+ "expression-510": {
+  "translation_tr": "kullanılmak, uygulanmak, devreye girmek",
+  "example_tr": "Yangında helikopterler de kullanıldı.",
+  "notes_tr": [
+   "Anlamca edilgen: = eingesetzt werden."
+  ],
+  "_src": "44d4b04b",
+  "_src_reader": "111fd6c8"
+ },
+ "expression-511": {
+  "translation_tr": "direniş göstermek, direnmek",
+  "example_tr": "Hırsız yakalanırken hiç direniş göstermedi.",
+  "notes_tr": [
+   "Kime — Dativ ile: jemandem, einer Sache Widerstand leisten."
+  ],
+  "_src": "03146994",
+  "_src_reader": "d6481396"
+ },
+ "expression-512": {
+  "translation_tr": "etkilemek, etkide bulunmak (bir şeye)",
+  "example_tr": "Ebeveynler, çocuklarının okul seçimini etkilemek istiyor.",
+  "notes_tr": [
+   "= beeinflussen; ayrıca auf jemanden Einfluss nehmen."
+  ],
+  "_src": "f734c17e",
+  "_src_reader": "021d676a"
+ },
+ "expression-513": {
+  "translation_tr": "dikkat çekmek, fark edilmek",
+  "example_tr": "İlk kitabı neredeyse hiç ilgi görmedi.",
+  "notes_tr": [
+   "= beachtet werden."
+  ],
+  "_src": "1afee85c",
+  "_src_reader": "54c80e8b"
+ },
+ "expression-514": {
+  "translation_tr": "bilgi edinmek, not etmek (bir şeyi)",
+  "example_tr": "İstifa bildiriminizi not aldım.",
+  "notes_tr": [
+   "İnsanlar için: Er nahm sie gar nicht zur Kenntnis. — Onu fark etmedi bile."
+  ],
+  "_src": "fedbd6b2",
+  "_src_reader": "52867290"
+ },
+ "expression-515": {
+  "translation_tr": "tamamlamak, sonuçlandırmak",
+  "example_tr": "Projeyi yıl sonuna kadar tamamlamak istiyoruz.",
+  "notes_tr": [
+   "= abschließen, beenden. Krş. zum Abschluss kommen — tamamlanmak, sonuçlanmak."
+  ],
+  "_src": "618afa03",
+  "_src_reader": "dd47790d"
+ },
+ "expression-516": {
+  "translation_tr": "onay görmek, destek bulmak",
+  "example_tr": "Öneri tüm meslektaşlardan onay gördü.",
+  "notes_tr": [
+   "Kimden — bei + Dativ ile: bei jemandem Zustimmung finden."
+  ],
+  "_src": "d3585bb1",
+  "_src_reader": "9a0f8dc7"
+ },
+ "expression-517": {
+  "translation_tr": "başvuruda bulunmak, dilekçe vermek (bir şey için)",
+  "example_tr": "Resmî daireye konut yardımı için başvuruda bulundu.",
+  "notes_tr": [
+   "Ne için — auf + Akkusativ ile: einen Antrag auf Asyl stellen. = beantragen."
+  ],
+  "_src": "c37ebc02",
+  "_src_reader": "3490e286"
+ },
+ "expression-518": {
+  "translation_tr": "yararlanmak (bir şeyden), kullanmak (bir şeyi)",
+  "example_tr": "Bu tekliften yalnızca az sayıda müşteri yararlanıyor.",
+  "notes_tr": [
+   "Haklar, olanaklar için: von seinem Recht Gebrauch machen — hakkını kullanmak."
+  ],
+  "_src": "5afb5d47",
+  "_src_reader": "3bd7691f"
+ },
+ "expression-519": {
+  "translation_tr": "inisiyatif almak, ilk adımı atmak",
+  "example_tr": "Kimse başlamak istemiyordu, bu yüzden inisiyatifi o aldı.",
+  "notes_tr": [
+   "= den ersten Schritt tun."
+  ],
+  "_src": "751479a2",
+  "_src_reader": "2c85bf9b"
+ },
+ "expression-520": {
+  "translation_tr": "düzene sokmak, yoluna koymak; (konuş.) halletmek (bir işi, anlaşmazlığı)",
+  "example_tr": "Hafta sonu bahçeyi yine düzene sokacağım.",
+  "notes_tr": [
+   "Halletmek: Das bringen wir schon wieder in Ordnung. — Bunu hallederiz.",
+   "Krş. in Ordnung sein — yolunda olmak, düzgün olmak."
+  ],
+  "_src": "a5182c47",
+  "_src_reader": "833a6424"
+ },
+ "expression-521": {
+  "translation_tr": "sürmek, devam etmek (süreç için); (gizlice) hazırlanmak, (bir şeyler) dönmek",
+  "example_tr": "İnşaat çalışmaları haftalardır sürüyor.",
+  "notes_tr": [
+   "Gizli: Da ist etwas im Gange. — Burada bir şeyler dönüyor.",
+   "Krş. etwas in Gang bringen, setzen — çalıştırmak, harekete geçirmek."
+  ],
+  "_src": "8030ca36",
+  "_src_reader": "8a7db103"
+ },
+ "expression-522": {
+  "translation_tr": "yürürlüğe koymak (yasa, kural)",
+  "example_tr": "Hükümet yeni yönetmeliği hemen yürürlüğe koydu.",
+  "notes_tr": [
+   "Krş. in Kraft treten — yürürlüğe girmek."
+  ],
+  "_src": "11c88454",
+  "_src_reader": "7d526376"
+ },
+ "expression-523": {
+  "translation_tr": "yürürlükten kaldırmak, geçersiz kılmak (yasa, kural)",
+  "example_tr": "Fırtına nedeniyle sefer tarifesi geçici olarak askıya alındı.",
+  "notes_tr": [
+   "Karşıtı: in Kraft setzen."
+  ],
+  "_src": "13645196",
+  "_src_reader": "a2c144f9"
+ },
+ "expression-524": {
+  "translation_tr": "geçerliliğini yitirmek, yürürlükten kalkmak",
+  "example_tr": "Eski apartman kuralları ay sonunda geçerliliğini yitiriyor.",
+  "notes_tr": [
+   "Karşıtı: in Kraft treten."
+  ],
+  "_src": "28286df2",
+  "_src_reader": "c01a9487"
+ },
+ "expression-525": {
+  "translation_tr": "tartışmaya açmak",
+  "example_tr": "Yönetim kurulu yeni planı gelecek hafta tartışmaya açacak.",
+  "notes_tr": [
+   "= zur Diskussion stellen. Krş. zur Debatte stehen — tartışılmak, gündemde olmak."
+  ],
+  "_src": "cd8847f8",
+  "_src_reader": "1be0e1eb"
+ },
+ "expression-526": {
+  "translation_tr": "tartışılmak, tartışma konusu olmak",
+  "example_tr": "Okulun kapatılıp kapatılmayacağı hâlâ tartışılıyor.",
+  "notes_tr": [
+   "Genellikle olumsuz cümlede: Das steht nicht zur Diskussion. — Bu tartışma konusu değil."
+  ],
+  "_src": "d515966d",
+  "_src_reader": "b4979a0d"
+ },
+ "expression-527": {
+  "translation_tr": "tartışmaya açmak, tartışmaya sunmak",
+  "example_tr": "Taslağını toplantıda tartışmaya açtı.",
+  "notes_tr": [
+   "Krş. zur Diskussion stehen — tartışılmak."
+  ],
+  "_src": "a2fd6936",
+  "_src_reader": "0f38535c"
+ },
+ "expression-528": {
+  "translation_tr": "çalıştırmak, harekete geçirmek, yoluna koymak (iş, süreç)",
+  "example_tr": "Tamirci eski motoru yeniden çalıştırdı.",
+  "notes_tr": [
+   "Mecazî anlamda: Verhandlungen in Gang bringen — müzakereleri başlatmak, harekete geçirmek."
+  ],
+  "_src": "6881ef6a",
+  "_src_reader": "1c98dc38"
+ },
+ "expression-529": {
+  "translation_tr": "başlamak, harekete geçmek, yoluna girmek",
+  "example_tr": "Sohbet ancak yavaş yavaş açıldı.",
+  "notes_tr": [
+   "Krş. im Gang[e] sein — sürmek, devam etmek."
+  ],
+  "_src": "2ca3be4a",
+  "_src_reader": "526f8ad3"
+ },
+ "expression-530": {
+  "translation_tr": "(işleyişi, hareketi) sürdürmek, durmasına izin vermemek",
+  "example_tr": "Bir acil durum jeneratörü pompaları çalışır hâlde tutuyor.",
+  "notes_tr": [
+   "Mecazî anlamda: das Gespräch in Gang halten — sohbeti sürdürmek."
+  ],
+  "_src": "f32e2211",
+  "_src_reader": "87f0af9e"
+ },
+ "expression-531": {
+  "translation_tr": "(bir sorunu, konuyu) gündeme getirmek, (bir şeyden) söz açmak",
+  "example_tr": "Toplantıda gürültü sorununu gündeme getirdi.",
+  "notes_tr": [
+   "Krş. zur Sprache kommen — konuşulmak, gündeme gelmek."
+  ],
+  "_src": "7460df73",
+  "_src_reader": "ccf0aa1b"
+ },
+ "expression-532": {
+  "translation_tr": "göz önünde bulundurmak, hesaba katmak, (bir olasılık olarak) düşünmek",
+  "example_tr": "Daha sonraki bir tarihi de düşünmeliyiz.",
+  "notes_tr": [
+   "= berücksichtigen, in Erwägung ziehen."
+  ],
+  "_src": "965aec09",
+  "_src_reader": "e0c28c11"
+ },
+ "expression-533": {
+  "translation_tr": "(bir seçenek olarak) uygun ol(ma)mak, söz konusu ol(ma)mak",
+  "example_tr": "Bu pozisyon için yalnızca deneyimli biri söz konusu olabilir.",
+  "notes_tr": [
+   "= [nicht] infrage kommen."
+  ],
+  "_src": "86a719b0",
+  "_src_reader": "b674cc1c"
+ },
+ "expression-534": {
+  "translation_tr": "hesaba katmamak, göz ardı etmek",
+  "example_tr": "Hesaplarken küçük harcamaları hesaba katmıyoruz.",
+  "notes_tr": [
+   "Krş. außer Betracht bleiben — göz ardı edilmek."
+  ],
+  "_src": "909f6916",
+  "_src_reader": "7d58d83c"
+ },
+ "expression-535": {
+  "translation_tr": "göz ardı edilmek, hesaba katılmamak",
+  "example_tr": "Bu konu bugün ele alınmayacak.",
+  "notes_tr": [
+   "Krş. außer Betracht lassen — hesaba katmamak."
+  ],
+  "_src": "17ec4f7c",
+  "_src_reader": "87d33a51"
+ },
+ "expression-536": {
+  "translation_tr": "(bir işe) girişmek, (bir şeye) başlamak",
+  "example_tr": "Tatilden sonra tadilata girişiyoruz.",
+  "notes_tr": [
+   "= mit etwas beginnen, etwas entschlossen anpacken."
+  ],
+  "_src": "593bed29",
+  "_src_reader": "926680e1"
+ },
+ "expression-537": {
+  "translation_tr": "(edebî) (bir şeyden, bir niyetten) vazgeçmek",
+  "example_tr": "Görüşmeden sonra davasından vazgeçti.",
+  "notes_tr": [
+   "Karıştırılmamalı: Abstand halten — mesafeyi korumak."
+  ],
+  "_src": "e1fe4321",
+  "_src_reader": "cef3e384"
+ },
+ "expression-538": {
+  "translation_tr": "sonucu belirlemek, belirleyici olmak",
+  "example_tr": "Sonunda düşük fiyat belirleyici oldu.",
+  "notes_tr": [
+   "= entscheidend sein."
+  ],
+  "_src": "d2829b20",
+  "_src_reader": "baa6133d"
+ },
+ "expression-539": {
+  "translation_tr": "(birine bir şey) vaat etmek, umut vermek",
+  "example_tr": "Şef ona maaş zammı vaat etti.",
+  "notes_tr": [
+   "= versprechen."
+  ],
+  "_src": "4afbb876",
+  "_src_reader": "1d45015c"
+ },
+ "expression-540": {
+  "translation_tr": "(bir şeyi) beklemek, (bir şey) ufukta olmak",
+  "example_tr": "Onun için ufukta yeni bir iş var.",
+  "notes_tr": [
+   "= mit etwas rechnen können. Krş. in Aussicht stellen — vaat etmek."
+  ],
+  "_src": "762bb5f4",
+  "_src_reader": "f5dc0d86"
+ },
+ "expression-541": {
+  "translation_tr": "(resmî) (birini bir şey için) öngörmek, düşünmek",
+  "example_tr": "Proje yöneticiliği için Bayan Berg düşünülüyor.",
+  "notes_tr": [
+   "= jemanden für etwas vorsehen."
+  ],
+  "_src": "77156a21",
+  "_src_reader": "1ba589a8"
+ },
+ "expression-542": {
+  "translation_tr": "gerçekleşmek, yerine gelmek",
+  "example_tr": "En büyük dileği sonunda gerçekleşti.",
+  "notes_tr": [
+   "Dilekler, hayaller, kehanetler için."
+  ],
+  "_src": "4cae9a1e",
+  "_src_reader": "6e116f1d"
+ },
+ "expression-543": {
+  "translation_tr": "uygulanmak, kullanılmak",
+  "example_tr": "Denetimde yeni bir yöntem uygulanıyor.",
+  "notes_tr": [
+   "Anlamca edilgen: = angewendet werden. Krş. zum Einsatz kommen."
+  ],
+  "_src": "14f02c31",
+  "_src_reader": "f998c1cb"
+ },
+ "expression-544": {
+  "translation_tr": "yardım etmek, yardımda bulunmak",
+  "example_tr": "Yoldan geçenler yaralıya ilk yardım uyguladı.",
+  "notes_tr": [
+   "Kime — Dativ ile: jemandem Hilfe leisten. = helfen."
+  ],
+  "_src": "5351f118",
+  "_src_reader": "0be9cfaa"
+ },
+ "expression-545": {
+  "translation_tr": "katkıda bulunmak, (bir şeye) katkı sağlamak",
+  "example_tr": "Herkes çevre korumaya katkıda bulunabilir.",
+  "notes_tr": [
+   "Neye — zu + Dativ ile. = beitragen."
+  ],
+  "_src": "baedd4f5",
+  "_src_reader": "71c5ceb7"
+ },
+ "expression-546": {
+  "translation_tr": "(bir şeyi) not etmek, (bir şeye) dikkat etmek",
+  "example_tr": "Kurum şikâyetimizi dikkate aldı.",
+  "notes_tr": [
+   "Krş. etwas zur Kenntnis nehmen — aynı anlamda."
+  ],
+  "_src": "a44ba9ed",
+  "_src_reader": "7c32ddd9"
+ },
+ "expression-547": {
+  "translation_tr": "(birini) haberdar etmek, (bir şey hakkında) bilgilendirmek",
+  "example_tr": "Lütfen bizi her değişiklikten haberdar edin.",
+  "notes_tr": [
+   "Ayrıca: über etwas in Kenntnis setzen. = unterrichten."
+  ],
+  "_src": "9083f5b4",
+  "_src_reader": "48260e67"
+ },
+ "expression-548": {
+  "translation_tr": "sonuçlanmak, bitmek",
+  "example_tr": "Müzakereler ancak aylar sonra sonuçlandı.",
+  "notes_tr": [
+   "Krş. etwas zum Abschluss bringen — sonuçlandırmak."
+  ],
+  "_src": "3be86cdd",
+  "_src_reader": "51e19550"
+ },
+ "expression-549": {
+  "translation_tr": "talepte bulunmak",
+  "example_tr": "Sendika yüksek taleplerde bulunuyor.",
+  "notes_tr": [
+   "= fordern; Forderungen an jemanden stellen — birinden talepte bulunmak."
+  ],
+  "_src": "79711c49",
+  "_src_reader": "dafd5be6"
+ },
+ "expression-550": {
+  "translation_tr": "(bir beceriyi, niteliği) kanıtlamak, göstermek, ortaya koymak",
+  "example_tr": "Finalde yeteneğini kanıtladı.",
+  "notes_tr": [
+   "= beweisen."
+  ],
+  "_src": "5f20301c",
+  "_src_reader": "f8a553ed"
+ },
+ "expression-551": {
+  "translation_tr": "(bir şeyi) kullanmaya başlamak, kullanıma almak",
+  "example_tr": "Yeni mutfağı dün kullanmaya başladık.",
+  "notes_tr": [
+   "Krş. von etwas Gebrauch machen — kullanmak, yararlanmak."
+  ],
+  "_src": "5296280a",
+  "_src_reader": "d5125769"
+ },
+ "expression-552": {
+  "translation_tr": "sonuna kadar götürmek, bitirmek",
+  "example_tr": "Her şeye rağmen üniversite öğrenimini bitirmek istiyor.",
+  "notes_tr": [
+   "= beenden. Krş. zu Ende sein / gehen — bitmek."
+  ],
+  "_src": "d9cdce6c",
+  "_src_reader": "500dfa08"
+ },
+ "expression-553": {
+  "translation_tr": "(birine) baskı yapmak, baskı uygulamak",
+  "example_tr": "Şirket çalışanlarına teslim tarihleriyle baskı yapıyor.",
+  "notes_tr": [
+   "= bedrängen. Ayrıca: unter Druck stehen — baskı altında olmak."
+  ],
+  "_src": "310659e6",
+  "_src_reader": "4d5c9335"
+ },
+ "expression-554": {
+  "translation_tr": "harekete geçirmek, çalıştırmak",
+  "example_tr": "Rüzgâr değirmenin kanatlarını harekete geçirdi.",
+  "notes_tr": [
+   "= in Gang bringen. Krş. sich in Bewegung setzen — (yerinden) hareket etmek, kımıldamak."
+  ],
+  "_src": "f5601f99",
+  "_src_reader": "14b2bd2a"
+ },
+ "expression-555": {
+  "translation_tr": "elinden gelen her şeyi yapmak, her yolu denemek",
+  "example_tr": "Köpeğini yeniden bulmak için elinden gelen her şeyi yaptı.",
+  "notes_tr": [
+   "= alles unternehmen. Karıştırılmamalı: etwas in Bewegung setzen — harekete geçirmek."
+  ],
+  "_src": "7098bd34",
+  "_src_reader": "31e93b45"
+ },
+ "expression-556": {
+  "translation_tr": "öneride bulunmak, önermek",
+  "example_tr": "Bir öneride bulunabilir miyim? Yarın sabah buluşalım.",
+  "notes_tr": [
+   "Kime — Dativ ile: jemandem einen Vorschlag machen. = vorschlagen."
+  ],
+  "_src": "a85d72ba",
+  "_src_reader": "9edac982"
+ },
+ "expression-557": {
+  "translation_tr": "kendini savunmak, direnmek, karşı koymak",
+  "example_tr": "Bölge sakinleri yolun yapımına karşı direniyor.",
+  "notes_tr": [
+   "Neye karşı — gegen + Akkusativ ile. = sich wehren, sich verteidigen."
+  ],
+  "_src": "3f15ea65",
+  "_src_reader": "c2605c22"
+ },
+ "expression-558": {
+  "translation_tr": "(birini, kendini) haksız duruma düşürmek, haksız duruma düşmek",
+  "example_tr": "Hakaretiyle kendini haksız duruma düşürdü.",
+  "notes_tr": [
+   "Krş. im Unrecht sein — haksız olmak."
+  ],
+  "_src": "5e299d2e",
+  "_src_reader": "65884c57"
  }
 }

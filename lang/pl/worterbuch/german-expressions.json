@@ -4687,5 +4687,541 @@
   ],
   "_src": "dcf8b973",
   "_src_reader": "a75ceef8"
+ },
+ "expression-500": {
+  "translation_pl": "odgrywać (jakąś) rolę; mieć (jakieś) znaczenie",
+  "example_pl": "Pogoda nie odgrywa żadnej roli w tej decyzji.",
+  "notes_pl": [
+   "Często z przeczeniem: Das spielt keine Rolle. — To nie ma znaczenia.",
+   "Dosłownie — rola w teatrze: Sie spielt die Rolle der Mutter."
+  ],
+  "_src": "0d76fcc4",
+  "_src_reader": "2609cdb7"
+ },
+ "expression-501": {
+  "translation_pl": "korzystać (z czegoś), uciekać się (do czegoś); absorbować, pochłaniać (czas, siły)",
+  "example_pl": "Nowa praca bardzo go absorbuje.",
+  "notes_pl": [
+   "Korzystać z usługi: Sie hat die Hilfe eines Anwalts in Anspruch genommen. — Skorzystała z pomocy adwokata."
+  ],
+  "_src": "1d340efc",
+  "_src_reader": "c4597f27"
+ },
+ "expression-502": {
+  "translation_pl": "wchodzić w życie; być w mocy (obowiązywać)",
+  "example_pl": "Nowa ustawa wchodzi w życie pierwszego stycznia.",
+  "notes_pl": [
+   "O ustawach, przepisach, umowach. Z sein: Die alte Regel ist noch in Kraft. — Stary przepis nadal obowiązuje.",
+   "Przeciwieństwo: außer Kraft treten / setzen — stracić moc / uchylić."
+  ],
+  "_src": "1709bb4e",
+  "_src_reader": "b3523512"
+ },
+ "expression-503": {
+  "translation_pl": "(urz.) powoływać się (na coś)",
+  "example_pl": "Powołujemy się na Pana pismo z 3 marca.",
+  "notes_pl": [
+   "Typowe dla korespondencji służbowej. Por. in Bezug auf — w odniesieniu do."
+  ],
+  "_src": "5d227f65",
+  "_src_reader": "522ddec5"
+ },
+ "expression-504": {
+  "translation_pl": "(podn.) siadać, zajmować miejsce",
+  "example_pl": "Proszę usiąść, lekarz zaraz przyjdzie.",
+  "notes_pl": [
+   "Grzeczniej niż sich setzen. Nie mylić: Platz machen — ustąpić miejsca, odsunąć się."
+  ],
+  "_src": "b6564b09",
+  "_src_reader": "dd67e34b"
+ },
+ "expression-505": {
+  "translation_pl": "podawać w wątpliwość (coś), wątpić (w coś); zagrażać (czemuś), stawiać pod znakiem zapytania",
+  "example_pl": "Strajk stawia pod znakiem zapytania cały harmonogram.",
+  "notes_pl": [
+   "Obie pisownie: infrage i in Frage. Wątpliwość: Niemand stellt seine Ehrlichkeit infrage. — Nikt nie wątpi w jego uczciwość.",
+   "Por. infrage kommen — nadawać się, wchodzić w grę."
+  ],
+  "_src": "70535eae",
+  "_src_reader": "7cac6bd8"
+ },
+ "expression-506": {
+  "translation_pl": "wypowiadać się (na temat czegoś), zajmować stanowisko (w sprawie czegoś)",
+  "example_pl": "Minister nie chciał się wypowiadać na temat zarzutów.",
+  "notes_pl": [
+   "für / gegen jemanden Stellung nehmen — stanąć po (czyjejś) stronie / wystąpić przeciw (komuś)."
+  ],
+  "_src": "3daf153d",
+  "_src_reader": "ddb01b95"
+ },
+ "expression-507": {
+  "translation_pl": "ujawniać się, stawać się widocznym",
+  "example_pl": "Skutki kryzysu ujawniły się dopiero po latach.",
+  "notes_pl": [
+   "O ludziach: Er tritt in der Öffentlichkeit kaum in Erscheinung. — Prawie nie pokazuje się publicznie."
+  ],
+  "_src": "605b24be",
+  "_src_reader": "d591257e"
+ },
+ "expression-508": {
+  "translation_pl": "wykonywać, spełniać (żądanie, polecenie), stosować się (do wskazówki)",
+  "example_pl": "Świadkowie stawili się na wezwanie.",
+  "notes_pl": [
+   "Styl urzędowy. Por. etwas zur Folge haben — pociągnąć za sobą."
+  ],
+  "_src": "59721c2e",
+  "_src_reader": "d4aa1f69"
+ },
+ "expression-509": {
+  "translation_pl": "być omawianym, być na porządku obrad; stać pod znakiem zapytania",
+  "example_pl": "Podwyżka opłat nie jest w tej chwili przedmiotem dyskusji.",
+  "notes_pl": [
+   "Często z przeczeniem: Das steht nicht zur Debatte. — Nie ma o tym mowy."
+  ],
+  "_src": "b3812c86",
+  "_src_reader": "136900c9"
+ },
+ "expression-510": {
+  "translation_pl": "być używanym, być stosowanym, być wprowadzanym do akcji",
+  "example_pl": "Przy gaszeniu pożaru użyto także śmigłowców.",
+  "notes_pl": [
+   "Znaczeniowo to strona bierna: = eingesetzt werden."
+  ],
+  "_src": "44d4b04b",
+  "_src_reader": "111fd6c8"
+ },
+ "expression-511": {
+  "translation_pl": "stawiać opór, opierać się",
+  "example_pl": "Włamywacz nie stawiał oporu podczas zatrzymania.",
+  "notes_pl": [
+   "Komu — w Dativie: jemandem, einer Sache Widerstand leisten."
+  ],
+  "_src": "03146994",
+  "_src_reader": "d6481396"
+ },
+ "expression-512": {
+  "translation_pl": "wpływać, wywierać wpływ (na coś)",
+  "example_pl": "Rodzice chcą wpływać na wybór szkoły dla swoich dzieci.",
+  "notes_pl": [
+   "= beeinflussen; także auf jemanden Einfluss nehmen."
+  ],
+  "_src": "f734c17e",
+  "_src_reader": "021d676a"
+ },
+ "expression-513": {
+  "translation_pl": "przyciągać uwagę, być zauważonym",
+  "example_pl": "Jego pierwsza książka prawie nie została zauważona.",
+  "notes_pl": [
+   "= beachtet werden."
+  ],
+  "_src": "1afee85c",
+  "_src_reader": "54c80e8b"
+ },
+ "expression-514": {
+  "translation_pl": "przyjmować do wiadomości, odnotowywać (coś)",
+  "example_pl": "Przyjąłem Pana wypowiedzenie do wiadomości.",
+  "notes_pl": [
+   "O ludziach: Er nahm sie gar nicht zur Kenntnis. — W ogóle jej nie zauważał."
+  ],
+  "_src": "fedbd6b2",
+  "_src_reader": "52867290"
+ },
+ "expression-515": {
+  "translation_pl": "kończyć, doprowadzać do końca",
+  "example_pl": "Chcemy zakończyć projekt do końca roku.",
+  "notes_pl": [
+   "= abschließen, beenden. Por. zum Abschluss kommen — kończyć się."
+  ],
+  "_src": "618afa03",
+  "_src_reader": "dd47790d"
+ },
+ "expression-516": {
+  "translation_pl": "spotykać się z aprobatą, znajdować poparcie",
+  "example_pl": "Propozycja spotkała się z aprobatą wszystkich kolegów.",
+  "notes_pl": [
+   "U kogo — bei + Dativ: bei jemandem Zustimmung finden."
+  ],
+  "_src": "d3585bb1",
+  "_src_reader": "9a0f8dc7"
+ },
+ "expression-517": {
+  "translation_pl": "składać wniosek (o coś)",
+  "example_pl": "Złożyła w urzędzie wniosek o dodatek mieszkaniowy.",
+  "notes_pl": [
+   "O co — auf + Akkusativ: einen Antrag auf Asyl stellen. = beantragen."
+  ],
+  "_src": "c37ebc02",
+  "_src_reader": "3490e286"
+ },
+ "expression-518": {
+  "translation_pl": "korzystać (z czegoś), używać (czegoś)",
+  "example_pl": "Tylko nieliczni klienci korzystają z tej oferty.",
+  "notes_pl": [
+   "O prawach, możliwościach: von seinem Recht Gebrauch machen — skorzystać ze swojego prawa."
+  ],
+  "_src": "5afb5d47",
+  "_src_reader": "3bd7691f"
+ },
+ "expression-519": {
+  "translation_pl": "przejmować inicjatywę, robić pierwszy krok",
+  "example_pl": "Nikt nie chciał zacząć, więc to ona przejęła inicjatywę.",
+  "notes_pl": [
+   "= den ersten Schritt tun."
+  ],
+  "_src": "751479a2",
+  "_src_reader": "2c85bf9b"
+ },
+ "expression-520": {
+  "translation_pl": "doprowadzać do porządku, naprawiać; (pot.) załatwiać, rozwiązywać (sprawę, konflikt)",
+  "example_pl": "W weekend znowu doprowadzę ogród do porządku.",
+  "notes_pl": [
+   "Załatwiać: Das bringen wir schon wieder in Ordnung. — Jakoś to załatwimy.",
+   "Por. in Ordnung sein — być w porządku."
+  ],
+  "_src": "a5182c47",
+  "_src_reader": "833a6424"
+ },
+ "expression-521": {
+  "translation_pl": "trwać, toczyć się (o procesie); (potajemnie) szykować się, święcić się",
+  "example_pl": "Prace budowlane trwają już od kilku tygodni.",
+  "notes_pl": [
+   "O czymś potajemnym: Da ist etwas im Gange. — Coś się tu święci.",
+   "Por. etwas in Gang bringen, setzen — uruchamiać, wprawiać w ruch."
+  ],
+  "_src": "8030ca36",
+  "_src_reader": "8a7db103"
+ },
+ "expression-522": {
+  "translation_pl": "wprowadzać w życie (ustawę, przepis)",
+  "example_pl": "Rząd natychmiast wprowadził w życie nowe rozporządzenie.",
+  "notes_pl": [
+   "Por. in Kraft treten — wchodzić w życie."
+  ],
+  "_src": "11c88454",
+  "_src_reader": "7d526376"
+ },
+ "expression-523": {
+  "translation_pl": "uchylać, pozbawiać mocy (ustawę, przepis)",
+  "example_pl": "Z powodu wichury tymczasowo zawieszono rozkład jazdy.",
+  "notes_pl": [
+   "Przeciwieństwo: in Kraft setzen."
+  ],
+  "_src": "13645196",
+  "_src_reader": "a2c144f9"
+ },
+ "expression-524": {
+  "translation_pl": "tracić moc, przestawać obowiązywać",
+  "example_pl": "Stary regulamin domu traci moc z końcem miesiąca.",
+  "notes_pl": [
+   "Przeciwieństwo: in Kraft treten."
+  ],
+  "_src": "28286df2",
+  "_src_reader": "c01a9487"
+ },
+ "expression-525": {
+  "translation_pl": "poddawać pod dyskusję",
+  "example_pl": "Zarząd podda nowy plan pod dyskusję w przyszłym tygodniu.",
+  "notes_pl": [
+   "= zur Diskussion stellen. Por. zur Debatte stehen — być omawianym."
+  ],
+  "_src": "cd8847f8",
+  "_src_reader": "1be0e1eb"
+ },
+ "expression-526": {
+  "translation_pl": "być omawianym, być przedmiotem dyskusji",
+  "example_pl": "Wciąż jeszcze dyskutuje się, czy szkoła zostanie zamknięta.",
+  "notes_pl": [
+   "Często z przeczeniem: Das steht nicht zur Diskussion. — To nie podlega dyskusji."
+  ],
+  "_src": "d515966d",
+  "_src_reader": "b4979a0d"
+ },
+ "expression-527": {
+  "translation_pl": "poddawać pod dyskusję, przedstawiać do dyskusji",
+  "example_pl": "Na posiedzeniu poddała swój projekt pod dyskusję.",
+  "notes_pl": [
+   "Por. zur Diskussion stehen — być omawianym."
+  ],
+  "_src": "a2fd6936",
+  "_src_reader": "0f38535c"
+ },
+ "expression-528": {
+  "translation_pl": "uruchamiać, wprawiać w ruch, rozkręcać (pracę, proces)",
+  "example_pl": "Mechanik znowu uruchomił stary silnik.",
+  "notes_pl": [
+   "W przenośni: Verhandlungen in Gang bringen — rozpocząć negocjacje, ruszyć je z martwego punktu."
+  ],
+  "_src": "6881ef6a",
+  "_src_reader": "1c98dc38"
+ },
+ "expression-529": {
+  "translation_pl": "zaczynać się, ruszać (z miejsca), rozkręcać się",
+  "example_pl": "Rozmowa tylko powoli nabierała rozpędu.",
+  "notes_pl": [
+   "Por. im Gang[e] sein — trwać, toczyć się."
+  ],
+  "_src": "2ca3be4a",
+  "_src_reader": "526f8ad3"
+ },
+ "expression-530": {
+  "translation_pl": "utrzymywać w ruchu, w działaniu, nie pozwalać (czemuś) stanąć",
+  "example_pl": "Awaryjny agregat prądotwórczy utrzymuje pompy w ruchu.",
+  "notes_pl": [
+   "W przenośni: das Gespräch in Gang halten — podtrzymywać rozmowę."
+  ],
+  "_src": "f32e2211",
+  "_src_reader": "87f0af9e"
+ },
+ "expression-531": {
+  "translation_pl": "poruszać (kwestię, temat), zaczynać mówić (o czymś)",
+  "example_pl": "Na zebraniu poruszyła problem hałasu.",
+  "notes_pl": [
+   "Por. zur Sprache kommen — być omawianym, być wspominanym."
+  ],
+  "_src": "7460df73",
+  "_src_reader": "ccf0aa1b"
+ },
+ "expression-532": {
+  "translation_pl": "brać pod uwagę, uwzględniać, rozważać (jako możliwość)",
+  "example_pl": "Powinniśmy rozważyć także późniejszy termin.",
+  "notes_pl": [
+   "= berücksichtigen, in Erwägung ziehen."
+  ],
+  "_src": "965aec09",
+  "_src_reader": "e0c28c11"
+ },
+ "expression-533": {
+  "translation_pl": "(nie) nadawać się, (nie) wchodzić w grę",
+  "example_pl": "Na to stanowisko wchodzi w grę tylko ktoś z doświadczeniem.",
+  "notes_pl": [
+   "= [nicht] infrage kommen."
+  ],
+  "_src": "86a719b0",
+  "_src_reader": "b674cc1c"
+ },
+ "expression-534": {
+  "translation_pl": "nie uwzględniać, pomijać",
+  "example_pl": "Drobnych wydatków nie uwzględniamy w obliczeniach.",
+  "notes_pl": [
+   "Por. außer Betracht bleiben — być pomijanym."
+  ],
+  "_src": "909f6916",
+  "_src_reader": "7d58d83c"
+ },
+ "expression-535": {
+  "translation_pl": "być pomijanym, nie być uwzględnianym",
+  "example_pl": "Ta kwestia zostanie dziś pominięta.",
+  "notes_pl": [
+   "Por. außer Betracht lassen — nie uwzględniać."
+  ],
+  "_src": "17ec4f7c",
+  "_src_reader": "87d33a51"
+ },
+ "expression-536": {
+  "translation_pl": "zabierać się (do czegoś), przystępować (do czegoś)",
+  "example_pl": "Po urlopie zabierzemy się do remontu.",
+  "notes_pl": [
+   "= mit etwas beginnen, etwas entschlossen anpacken."
+  ],
+  "_src": "593bed29",
+  "_src_reader": "926680e1"
+ },
+ "expression-537": {
+  "translation_pl": "(podn.) odstępować (od czegoś, od zamiaru)",
+  "example_pl": "Po rozmowie wycofał swój pozew.",
+  "notes_pl": [
+   "Nie mylić: Abstand halten — zachowywać dystans."
+  ],
+  "_src": "e1fe4321",
+  "_src_reader": "cef3e384"
+ },
+ "expression-538": {
+  "translation_pl": "przesądzać sprawę, mieć decydujące znaczenie",
+  "example_pl": "Ostatecznie o wszystkim przesądziła niska cena.",
+  "notes_pl": [
+   "= entscheidend sein."
+  ],
+  "_src": "d2829b20",
+  "_src_reader": "baa6133d"
+ },
+ "expression-539": {
+  "translation_pl": "obiecywać (komuś coś), dawać nadzieję",
+  "example_pl": "Szef obiecał jej podwyżkę.",
+  "notes_pl": [
+   "= versprechen."
+  ],
+  "_src": "4afbb876",
+  "_src_reader": "1d45015c"
+ },
+ "expression-540": {
+  "translation_pl": "liczyć (na coś), mieć w perspektywie",
+  "example_pl": "Ma widoki na nową pracę.",
+  "notes_pl": [
+   "= mit etwas rechnen können. Por. in Aussicht stellen — obiecywać."
+  ],
+  "_src": "762bb5f4",
+  "_src_reader": "f5dc0d86"
+ },
+ "expression-541": {
+  "translation_pl": "(urz.) typować, przewidywać (kogoś na coś)",
+  "example_pl": "Pani Berg jest przewidziana na kierowniczkę projektu.",
+  "notes_pl": [
+   "= jemanden für etwas vorsehen."
+  ],
+  "_src": "77156a21",
+  "_src_reader": "1ba589a8"
+ },
+ "expression-542": {
+  "translation_pl": "spełniać się, ziszczać się",
+  "example_pl": "Jej największe marzenie wreszcie się spełniło.",
+  "notes_pl": [
+   "O życzeniach, marzeniach, przepowiedniach."
+  ],
+  "_src": "4cae9a1e",
+  "_src_reader": "6e116f1d"
+ },
+ "expression-543": {
+  "translation_pl": "być stosowanym, być używanym",
+  "example_pl": "Przy badaniu stosowana jest nowa metoda.",
+  "notes_pl": [
+   "Znaczeniowo to strona bierna: = angewendet werden. Por. zum Einsatz kommen."
+  ],
+  "_src": "14f02c31",
+  "_src_reader": "f998c1cb"
+ },
+ "expression-544": {
+  "translation_pl": "udzielać pomocy, pomagać",
+  "example_pl": "Przechodnie udzielili rannemu pierwszej pomocy.",
+  "notes_pl": [
+   "Komu — Dativ: jemandem Hilfe leisten. = helfen."
+  ],
+  "_src": "5351f118",
+  "_src_reader": "0be9cfaa"
+ },
+ "expression-545": {
+  "translation_pl": "wnosić wkład, przyczyniać się (do czegoś)",
+  "example_pl": "Każdy może wnieść wkład w ochronę środowiska.",
+  "notes_pl": [
+   "W co — zu + Dativ. = beitragen."
+  ],
+  "_src": "baedd4f5",
+  "_src_reader": "71c5ceb7"
+ },
+ "expression-546": {
+  "translation_pl": "przyjmować (coś) do wiadomości, zwracać uwagę (na coś)",
+  "example_pl": "Urząd przyjął naszą skargę do wiadomości.",
+  "notes_pl": [
+   "Por. etwas zur Kenntnis nehmen — to samo."
+  ],
+  "_src": "a44ba9ed",
+  "_src_reader": "7c32ddd9"
+ },
+ "expression-547": {
+  "translation_pl": "informować (kogoś), powiadamiać (o czymś)",
+  "example_pl": "Proszę informować nas o każdej zmianie.",
+  "notes_pl": [
+   "Także: über etwas in Kenntnis setzen. = unterrichten."
+  ],
+  "_src": "9083f5b4",
+  "_src_reader": "48260e67"
+ },
+ "expression-548": {
+  "translation_pl": "kończyć się, dobiegać końca",
+  "example_pl": "Negocjacje zakończyły się dopiero po kilku miesiącach.",
+  "notes_pl": [
+   "Por. etwas zum Abschluss bringen — kończyć."
+  ],
+  "_src": "3be86cdd",
+  "_src_reader": "51e19550"
+ },
+ "expression-549": {
+  "translation_pl": "wysuwać żądanie",
+  "example_pl": "Związek zawodowy wysuwa wysokie żądania.",
+  "notes_pl": [
+   "= fordern; Forderungen an jemanden stellen — wysuwać żądania wobec kogoś."
+  ],
+  "_src": "79711c49",
+  "_src_reader": "dafd5be6"
+ },
+ "expression-550": {
+  "translation_pl": "udowadniać, demonstrować, wykazywać (umiejętność, cechę)",
+  "example_pl": "W finale dała dowód swojego talentu.",
+  "notes_pl": [
+   "= beweisen."
+  ],
+  "_src": "5f20301c",
+  "_src_reader": "f8a553ed"
+ },
+ "expression-551": {
+  "translation_pl": "zaczynać korzystać (z czegoś), wprowadzać do użytku",
+  "example_pl": "Z nowej kuchni zaczęliśmy korzystać wczoraj.",
+  "notes_pl": [
+   "Por. von etwas Gebrauch machen — korzystać."
+  ],
+  "_src": "5296280a",
+  "_src_reader": "d5125769"
+ },
+ "expression-552": {
+  "translation_pl": "doprowadzać do końca, kończyć",
+  "example_pl": "Mimo wszystko chce ukończyć studia.",
+  "notes_pl": [
+   "= beenden. Por. zu Ende sein / gehen — kończyć się."
+  ],
+  "_src": "d9cdce6c",
+  "_src_reader": "500dfa08"
+ },
+ "expression-553": {
+  "translation_pl": "wywierać presję (na kogoś), naciskać",
+  "example_pl": "Firma wywiera na swoich pracowników presję terminami.",
+  "notes_pl": [
+   "= bedrängen. Także: unter Druck stehen — być pod presją."
+  ],
+  "_src": "310659e6",
+  "_src_reader": "4d5c9335"
+ },
+ "expression-554": {
+  "translation_pl": "wprawiać w ruch, uruchamiać",
+  "example_pl": "Wiatr wprawił w ruch skrzydła wiatraka.",
+  "notes_pl": [
+   "= in Gang bringen. Por. sich in Bewegung setzen — ruszać (z miejsca)."
+  ],
+  "_src": "f5601f99",
+  "_src_reader": "14b2bd2a"
+ },
+ "expression-555": {
+  "translation_pl": "poruszać niebo i ziemię, uruchamiać wszystkie środki",
+  "example_pl": "Poruszyła niebo i ziemię, żeby odnaleźć swojego psa.",
+  "notes_pl": [
+   "= alles unternehmen. Nie mylić: etwas in Bewegung setzen — wprawiać w ruch."
+  ],
+  "_src": "7098bd34",
+  "_src_reader": "31e93b45"
+ },
+ "expression-556": {
+  "translation_pl": "składać propozycję, proponować",
+  "example_pl": "Czy mogę coś zaproponować? Spotkajmy się jutro rano.",
+  "notes_pl": [
+   "Komu — Dativ: jemandem einen Vorschlag machen. = vorschlagen."
+  ],
+  "_src": "a85d72ba",
+  "_src_reader": "9edac982"
+ },
+ "expression-557": {
+  "translation_pl": "bronić się, dawać odpór",
+  "example_pl": "Mieszkańcy stawiają opór budowie drogi.",
+  "notes_pl": [
+   "Przeciw czemu — gegen + Akkusativ. = sich wehren, sich verteidigen."
+  ],
+  "_src": "3f15ea65",
+  "_src_reader": "c2605c22"
+ },
+ "expression-558": {
+  "translation_pl": "stawiać (kogoś, siebie) w pozycji winnego, okazywać się winnym",
+  "example_pl": "Swoją zniewagą sam postawił się w pozycji winnego.",
+  "notes_pl": [
+   "Por. im Unrecht sein — nie mieć racji."
+  ],
+  "_src": "5e299d2e",
+  "_src_reader": "65884c57"
  }
 }

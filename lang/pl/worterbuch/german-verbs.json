@@ -154,10 +154,16 @@
   "_src_reader": "0ad904fc"
  },
  "verb-015": {
-  "translation_pl": "brać",
+  "translation_pl": "brać; (z rzeczownikiem bez rodzajnika) przyjmować, oddawać (do realizacji, do użytku)",
   "example_pl": "Jedzie pociągiem o ósmej.",
-  "_src": "b31fbad3",
-  "_src_reader": "9ed5d8af"
+  "complements": [
+   {
+    "meaning_pl": "(z rzeczownikiem bez rodzajnika) przyjmować, oddawać (do realizacji, do użytku)",
+    "note_pl": "oddać (do użytku), przyjąć (do realizacji): Die neue Brücke wird nächste Woche in Betrieb genommen."
+   }
+  ],
+  "_src": "65c93311",
+  "_src_reader": "815b5919"
  },
  "verb-016": {
   "translation_pl": "dawać",
@@ -3747,28 +3753,40 @@
   "_src_reader": "86f979e9"
  },
  "verb-319": {
-  "translation_pl": "sadzać; stawiać; kłaść; stawiać (na kogoś, coś)",
+  "translation_pl": "sadzać; stawiać; kłaść; stawiać (na kogoś, coś); (z rzeczownikiem bez rodzajnika) wprawiać (w działanie, ruch), wprowadzać (do obiegu)",
   "usage_note_pl": "Siadać — sich setzen. Rezultat: sitzen. Stawiać na kogoś, coś — auf + Akkusativ: Der Trainer setzt auf junge Spieler. — Trener stawia na młodych zawodników.",
   "example_pl": "Sadza dziecko w wózku.",
   "complements": [
    {
     "note_pl": "dokąd? — kierunek: Wechselpräposition z Akkusativem"
+   },
+   {
+    "meaning_pl": "(z rzeczownikiem bez rodzajnika) wprawiać (w działanie, ruch), wprowadzać (do obiegu)",
+    "note_pl": "wprawić (w działanie), wprowadzić (do obiegu): Die Firma setzt die neue Anlage im Mai in Betrieb."
+   },
+   {
+    "meaning_pl": "(z rzeczownikiem bez rodzajnika) wprawiać (w działanie, ruch), wprowadzać (do obiegu)",
+    "note_pl": "wyłączyć (z eksploatacji): Der Techniker hat den Aufzug außer Betrieb gesetzt."
    }
   ],
-  "_src": "a5fb56ac",
-  "_src_reader": "0b35369a"
+  "_src": "47c4438d",
+  "_src_reader": "5606abe7"
  },
  "verb-320": {
-  "translation_pl": "siadać",
+  "translation_pl": "siadać; (z rzeczownikiem bez rodzajnika) przechodzić (w jakiś stan), nawiązywać (kontakt, łączność)",
   "usage_note_pl": "Siadanie to ruch (dokąd? Akkusativ); rezultat — sitzen (gdzie? Dativ): Ich setze mich auf das Sofa → Ich sitze auf dem Sofa.",
   "example_pl": "Proszę usiąść!",
   "complements": [
    {
     "note_pl": "dokąd? — kierunek: Wechselpräposition z Akkusativem"
+   },
+   {
+    "meaning_pl": "(z rzeczownikiem bez rodzajnika) przechodzić (w jakiś stan), nawiązywać (kontakt, łączność)",
+    "note_pl": "nawiązać (kontakt), ruszyć (z miejsca): Sie setzte sich mit dem Vermieter in Verbindung. Der Zug setzte sich langsam in Bewegung."
    }
   ],
-  "_src": "129b6581",
-  "_src_reader": "c72eddc6"
+  "_src": "e56e8579",
+  "_src_reader": "e50619ec"
  },
  "verb-321": {
   "translation_pl": "zwracać się (do kogoś) per pan / pani",
@@ -7309,21 +7327,21 @@
   "_src_reader": "8c375841"
  },
  "verb-648": {
-  "translation_pl": "wchodzić, wspinać się; wsiadać; rosnąć (o cenach)",
+  "translation_pl": "wchodzić, wspinać się; wsiadać; rosnąć, wzrastać, zwiększać się (o cenach, liczbie, temperaturze itp.)",
   "usage_note_pl": "Ceny rosną: Die Preise steigen.",
   "example_pl": "Wchodzimy na górę.",
   "complements": [
    {
-    "meaning_pl": "rosnąć (o cenach)",
+    "meaning_pl": "rosnąć, wzrastać, zwiększać się (o cenach, liczbie, temperaturze itp.)",
     "note_pl": "wzrosnąć o ileś: Die Miete ist um 50 Euro gestiegen."
    },
    {
-    "meaning_pl": "rosnąć (o cenach)",
+    "meaning_pl": "rosnąć, wzrastać, zwiększać się (o cenach, liczbie, temperaturze itp.)",
     "note_pl": "wzrosnąć do (iluś): Die Zahl der Gäste stieg auf 200."
    }
   ],
-  "_src": "60afe1bd",
-  "_src_reader": "cd9370b1"
+  "_src": "98168682",
+  "_src_reader": "0c7f1146"
  },
  "verb-649": {
   "translation_pl": "być prawdą, zgadzać się; głosować",
@@ -7542,11 +7560,17 @@
   "_src_reader": "c6b41788"
  },
  "verb-661": {
-  "translation_pl": "stąpać, stawiać kroki; podchodzić",
+  "translation_pl": "stąpać, stawiać kroki; podchodzić; (z rzeczownikiem bez rodzajnika) wchodzić (w kontakt, negocjacje)",
   "usage_note_pl": "Treten Sie näher! — Proszę podejść bliżej! Kopać, nadeptywać (celowo) — Perfekt z haben.",
   "example_pl": "Podeszła do okna.",
-  "_src": "e6deba0e",
-  "_src_reader": "b61883c6"
+  "complements": [
+   {
+    "meaning_pl": "(z rzeczownikiem bez rodzajnika) wchodzić (w kontakt, negocjacje)",
+    "note_pl": "nawiązać (kontakt, łączność): Wir sind mit der Schule in Kontakt getreten."
+   }
+  ],
+  "_src": "2642350b",
+  "_src_reader": "5145feab"
  },
  "verb-662": {
   "translation_pl": "kopać (nogą); nadeptywać (na coś); naciskać (pedał, hamulec); (sport.) wykonywać (rzut rożny, wolny, karny)",
@@ -9922,10 +9946,14 @@
    {
     "note_pl": "wpadać w coś (w korek, w kłopoty)",
     "meaning_pl": "wpadać (dokądś, w jakąś sytuację)"
+   },
+   {
+    "meaning_pl": "wpadać (dokądś, w jakąś sytuację)",
+    "note_pl": "wpaść (w jakiś stan): Das Projekt ist in Verzug geraten. Er geriet in Wut."
    }
   ],
-  "_src": "0a3b298a",
-  "_src_reader": "68458f34"
+  "_src": "cdb0a939",
+  "_src_reader": "37a2ba79"
  },
  "verb-872": {
   "translation_pl": "pozwalać (sobie); szczerze życzyć (komuś czegoś)",

@@ -4132,5 +4132,290 @@
   "translation_tr": "akarsu, akan su kütlesi (ırmak, dere)",
   "_src": "14196ee3",
   "_src_reader": "14196ee3"
+ },
+ "light-0492": {
+  "translation_tr": "ana, temel, baş",
+  "_src": "a68e63d9",
+  "_src_reader": "a68e63d9"
+ },
+ "light-0493": {
+  "translation_tr": "tek, ayrı, tekil",
+  "_src": "049a5a7c",
+  "_src_reader": "049a5a7c"
+ },
+ "light-0494": {
+  "translation_tr": "çift, ikili",
+  "_src": "b2b2f45c",
+  "_src_reader": "b2b2f45c"
+ },
+ "light-0495": {
+  "translation_tr": "ön",
+  "_src": "9ce6d82d",
+  "_src_reader": "9ce6d82d"
+ },
+ "light-0496": {
+  "translation_tr": "-arası, inter- (arasında, karşılıklı)",
+  "_src": "f6c261af",
+  "_src_reader": "f6c261af"
+ },
+ "light-0497": {
+  "translation_tr": "trans-, -ötesi, içinden, üzerinden, (bir şeyin sınırlarının) ötesine",
+  "_src": "7fdaca62",
+  "_src_reader": "7fdaca62"
+ },
+ "light-0498": {
+  "translation_tr": "eş-, homo- (aynı, türdeş); homo-, eşcinsel (eşcinsellikle ilgili)",
+  "_src": "fd412005",
+  "_src_reader": "fd412005"
+ },
+ "light-0499": {
+  "translation_tr": "karşı-, kontr- (karşı); kontr- (müzik aletleri için — bir oktav daha pes)",
+  "_src": "13e1e406",
+  "_src_reader": "13e1e406"
+ },
+ "light-0500": {
+  "translation_tr": "(teklifsiz, olumsuz) berbat, boktan, lanet (isimlerle); (teklifsiz) çok, müthiş (sıfatlarla); (teklifsiz, olumsuz) fazlasıyla, gösterişçi biçimde (sıfatlarla)",
+  "_src": "60ad2696",
+  "_src_reader": "60ad2696"
+ },
+ "light-0501": {
+  "translation_tr": "(konuş., olumsuz) ıvır zıvır, döküntü, eşya; (konuş.) işler, ufak tefek şeyler (yapılması gereken)",
+  "_src": "31572879",
+  "_src_reader": "31572879"
+ },
+ "light-0502": {
+  "translation_tr": "kontrbas",
+  "_src": "429a6123",
+  "_src_reader": "429a6123"
+ },
+ "light-0503": {
+  "translation_tr": "kontrbasçı",
+  "_src": "4840a8e2",
+  "_src_reader": "4840a8e2"
+ },
+ "light-0504": {
+  "translation_tr": "(kaba) çok, müthiş, korkunç derecede (pekiştirici, sıfatlarla)",
+  "_src": "49e9bdab",
+  "_src_reader": "49e9bdab"
+ },
+ "light-0505": {
+  "translation_tr": "mega- (milyon, ölçü birimlerinde); (konuş.) çok, süper (sıfatlarla); mega-, süper- (devasa, olağanüstü, isimlerle)",
+  "_src": "7b3f1d29",
+  "_src_reader": "7b3f1d29"
+ },
+ "light-0506": {
+  "translation_tr": "(kaba) kıça tekme (mec. de)",
+  "_src": "001e952b",
+  "_src_reader": "001e952b"
+ },
+ "light-0507": {
+  "translation_tr": "(konuş., olumsuz) saçmalamak, karışık ve anlaşılmaz konuşmak; (yöresel) dönmek (baş için)",
+  "_src": "de8d7ef8",
+  "_src_reader": "de8d7ef8"
+ },
+ "light-0508": {
+  "translation_tr": "(konuş.) başı dönen, sersemlemiş, kafası karışmış",
+  "_src": "7138bbd6",
+  "_src_reader": "7138bbd6"
+ },
+ "light-0509": {
+  "translation_tr": "vis-, yardımcı, vekil (bir makamın)",
+  "_src": "400ae59a",
+  "_src_reader": "400ae59a"
+ },
+ "light-0510": {
+  "translation_tr": "(konuş.) porno-, pornografik",
+  "_src": "16f12d8f",
+  "_src_reader": "16f12d8f"
+ },
+ "light-0511": {
+  "translation_tr": "mikro-, küçük, ufak; mikro- (milyonda bir, ölçü birimlerinde)",
+  "_src": "997e2382",
+  "_src_reader": "997e2382"
+ },
+ "light-0512": {
+  "translation_tr": "evlilik yoluyla akraba (kayınpeder, kayınvalide, damat, gelin vb.)",
+  "_src": "bfe73322",
+  "_src_reader": "bfe73322"
+ },
+ "light-0513": {
+  "translation_tr": "sekizli, sekizden oluşan (der Achter gibi: Achterpackung, Achterreihe); (denizcilik) kıç tarafındaki, arka",
+  "_src": "3d2cb718",
+  "_src_reader": "3d2cb718"
+ },
+ "light-0514": {
+  "translation_tr": "foto-, ışık-",
+  "_src": "f36aab1d",
+  "_src_reader": "f36aab1d"
+ },
+ "light-0515": {
+  "translation_tr": "foto-, ışık-",
+  "_src": "f36aab1d",
+  "_src_reader": "f36aab1d"
+ },
+ "light-0516": {
+  "translation_tr": "lig",
+  "_src": "a75216de",
+  "_src_reader": "a75216de"
+ },
+ "light-0517": {
+  "translation_tr": "dünya kupası",
+  "_src": "46d98d4b",
+  "_src_reader": "46d98d4b"
+ },
+ "light-0518": {
+  "translation_tr": "kuluçka (yumurtaların); yavrular, kuluçkadan çıkan yavrular; (teklifsiz, olumsuz) ayaktakımı, soysuzlar",
+  "_src": "25190e2b",
+  "_src_reader": "25190e2b"
+ },
+ "light-0519": {
+  "translation_tr": "güverte",
+  "_src": "4320114b",
+  "_src_reader": "4320114b"
+ },
+ "light-0520": {
+  "translation_tr": "buz hokeyi",
+  "_src": "8ae1bd79",
+  "_src_reader": "8ae1bd79"
+ },
+ "light-0521": {
+  "translation_tr": "cezai, kriminal",
+  "_src": "06e660e6",
+  "_src_reader": "06e660e6"
+ },
+ "light-0522": {
+  "translation_tr": "(tar.) Vogt, vali, yönetici (hükümdar adına)",
+  "_src": "7840651a",
+  "_src_reader": "7840651a"
+ },
+ "light-0523": {
+  "translation_tr": "(tar.) sovyet (yönetim organı); (tar., çoğ.) Sovyetler Birliği, Sovyetler",
+  "_src": "8415772a",
+  "_src_reader": "8415772a"
+ },
+ "light-0524": {
+  "translation_tr": "değnek, çubuk; olta kamışı; çatal değnek (su arayıcısının); (avcılık) kuyruk (yırtıcı hayvanın, köpeğin)",
+  "_src": "c7b81613",
+  "_src_reader": "c7b81613"
+ },
+ "light-0525": {
+  "translation_tr": "filo, donanma",
+  "_src": "2e6a7aef",
+  "_src_reader": "2e6a7aef"
+ },
+ "light-0526": {
+  "translation_tr": "avlama, av; tutulan av, ganimet; (avcılık) ağız, köpek dişleri, pençeler (yırtıcı hayvanın)",
+  "_src": "4ee776b4",
+  "_src_reader": "4ee776b4"
+ },
+ "light-0527": {
+  "translation_tr": "kaptan, tekneci (nehir teknesinin)",
+  "_src": "114383bd",
+  "_src_reader": "114383bd"
+ },
+ "light-0528": {
+  "translation_tr": "en küçük, asgari",
+  "_src": "5f3341ac",
+  "_src_reader": "5f3341ac"
+ },
+ "light-0529": {
+  "translation_tr": "panorama",
+  "_src": "40b6fab8",
+  "_src_reader": "40b6fab8"
+ },
+ "light-0530": {
+  "translation_tr": "kilise bölgesi, cemaat (kiliseye bağlı)",
+  "_src": "d6be7a86",
+  "_src_reader": "d6be7a86"
+ },
+ "light-0531": {
+  "translation_tr": "cinsel, seksüel",
+  "_src": "6f662f93",
+  "_src_reader": "6f662f93"
+ },
+ "light-0532": {
+  "translation_tr": "kapak (dergi, albüm); cover (yeniden yorumlanmış şarkı)",
+  "_src": "60fb52be",
+  "_src_reader": "60fb52be"
+ },
+ "light-0533": {
+  "translation_tr": "kemer; kemer dizisi, revak",
+  "_src": "c7aee988",
+  "_src_reader": "c7aee988"
+ },
+ "light-0534": {
+  "translation_tr": "dizanteri",
+  "_src": "bf4d9f5c",
+  "_src_reader": "bf4d9f5c"
+ },
+ "light-0535": {
+  "translation_tr": "sur, toprak set",
+  "_src": "433b89c4",
+  "_src_reader": "433b89c4"
+ },
+ "light-0536": {
+  "translation_tr": "konteyner",
+  "_src": "0f0ba976",
+  "_src_reader": "0f0ba976"
+ },
+ "light-0537": {
+  "translation_tr": "mağaza, dükkân",
+  "_src": "bfe811c4",
+  "_src_reader": "bfe811c4"
+ },
+ "light-0538": {
+  "translation_tr": "böğür (vücudun); kanat (sahanın, ordunun); (spor) orta (kanattan pas)",
+  "_src": "3f222c0a",
+  "_src_reader": "3f222c0a"
+ },
+ "light-0539": {
+  "translation_tr": "profesörlük, kürsü (profesör kadrosu)",
+  "_src": "de63a151",
+  "_src_reader": "de63a151"
+ },
+ "light-0540": {
+  "translation_tr": "temizlik maddesi, temizleyici; temizlikçi",
+  "_src": "4a408110",
+  "_src_reader": "4a408110"
+ },
+ "light-0541": {
+  "translation_tr": "bölüm, kanat (binanın); (anat.) yol, kanal",
+  "_src": "650ae65d",
+  "_src_reader": "650ae65d"
+ },
+ "light-0542": {
+  "translation_tr": "radyo oyunu, radyo tiyatrosu",
+  "_src": "0ed11724",
+  "_src_reader": "0ed11724"
+ },
+ "light-0543": {
+  "translation_tr": "yoğuşma, kondensasyon",
+  "_src": "80831656",
+  "_src_reader": "80831656"
+ },
+ "light-0544": {
+  "translation_tr": "ince levha, lamel; lamel (mantar şapkasının altındaki)",
+  "_src": "b3928111",
+  "_src_reader": "b3928111"
+ },
+ "light-0545": {
+  "translation_tr": "final",
+  "_src": "57f48eba",
+  "_src_reader": "57f48eba"
+ },
+ "light-0546": {
+  "translation_tr": "uzlaştırma (anlaşmazlığın), arabuluculuk, tahkim",
+  "_src": "2fc49ac0",
+  "_src_reader": "2fc49ac0"
+ },
+ "light-0547": {
+  "translation_tr": "Şvabyalı (Şvabya'da yaşayan)",
+  "_src": "5725a0d6",
+  "_src_reader": "5725a0d6"
+ },
+ "light-0548": {
+  "translation_tr": "alıntılama, alıntı (kaynak gösterme)",
+  "_src": "5137da1b",
+  "_src_reader": "5137da1b"
  }
 }
