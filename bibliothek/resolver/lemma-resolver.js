@@ -27016,7 +27016,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       // alle right before a number or paar and its noun — alle zehn Meter, alle paar Meter, alle 355,66 Sekunden:
       // «все / каждые», the honest slash (alle zehn Kinder «все десять детей» has the same form); the pronoun line the reader shows for
-      // this place (id modal-particle)
+      // this place (id pronoun-line)
       if (keys[index] === "alle" && index + 1 < tokens.length && same(index, index+1)) {
         const NUMBER = /^(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{L}+zehn|\p{L}*zig|\p{L}*hundert|\p{L}*tausend|paar|anderthalb|eineinhalb)$/u;
         // (a number in digits is no token here — it stays in the gap: alle 355,66 Sekunden)
@@ -27026,7 +27026,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const record = (lemmas.get("alle") || []).find(e => !["Adjektiv","Adverb"].includes(e.type));
         // (any number, no list of units — alle drei Köpfe has its «все» in the slash)
         if (record && k >= 0 && upper(tokens[k+1][0]))
-          return {entry:record, id:"modal-particle", posLabel:"Indefinitpronomen", spans:[span(index)],
+          return {entry:record, id:"pronoun-line", posLabel:"Indefinitpronomen", spans:[span(index)],
             translation:{ru:"здесь: все / каждые (alle zehn Minuten — каждые десять минут)", en:"here: all / every (alle zehn Minuten — every ten minutes)"}};
       }
       // als with a person form right after it in
@@ -29884,8 +29884,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (erst mal «сначала», noch mal «ещё раз» — their own line, not the card that opens with «-ка»)
       const asParticle = shown => { const particle = {...own, posLabel:"Partikel", translation:{...shown}, construction:{id:"modal-particle", label:f, spans:[{text:tokens[at][0], start:tokens[at].index, end:tokens[at].index + tokens[at][0].length}]}};
         return {...result, candidates:[particle, ...candidates.filter(x => x !== own)], selected:particle, preferred:particle, status:"resolved"}; };
-      // (the time word keeps «Adverb»: erst mal, noch mal, es war mal)
-      const asTime = shown => { const x = asParticle(shown), sel = {...x.selected, posLabel:"Adverb"}; return {...x, candidates:[sel, ...x.candidates.slice(1)], selected:sel, preferred:sel}; };
+      // (the time word keeps «Adverb»: erst mal, noch mal, es war mal — an adverb line, id pronoun-line)
+      const asTime = shown => { const x = asParticle(shown), sel = {...x.selected, posLabel:"Adverb", construction:{...x.selected.construction, id:"pronoun-line"}}; return {...x, candidates:[sel, ...x.candidates.slice(1)], selected:sel, preferred:sel}; };
       if (f === "mal" && /^(?:erst|noch)$/u.test(norm(tokens[at-1][0]))) return asTime(MAL_TIME_LINES[norm(tokens[at-1][0])]);
       // (zum alone of the contractions: zum ersten Mal, zum x-ten mal)
       if (f === "mal" && /^(?:ein|zum|auf|wieder|jedes|nächstes|letztes|dieses)$/u.test(norm(tokens[at-1][0]))) return result;
@@ -29978,7 +29978,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       let start = at; while (!partOpensAt(sentence,tokens,start)) start--;
       const after = sentence.slice(tokens[at].index + tokens[at][0].length);
       // Select c with its particle line and label.
-      const pick = (c, line, label) => { const x = line ? {...c, posLabel:label || c.posLabel, translation:{...line}, construction:{id:"modal-particle", label:f, spans:[{text:tokens[at][0], start:tokens[at].index, end:tokens[at].index + tokens[at][0].length}]}} : c;
+      // (a line labelled «Partikel» is a particle — modal-particle; one that keeps «Adverb» is an adverb line — pronoun-line: sehr wohl)
+      const pick = (c, line, label) => { const x = line ? {...c, posLabel:label || c.posLabel, translation:{...line}, construction:{id:(label || c.posLabel) === "Partikel" ? "modal-particle" : "pronoun-line", label:f, spans:[{text:tokens[at][0], start:tokens[at].index, end:tokens[at].index + tokens[at][0].length}]}} : c;
         return {...result, candidates:[x, ...candidates.filter(y => y !== c)], selected:x, preferred:x, status:"resolved"}; };
       if (f === "eben") {
         if (result.selected) return result;
@@ -30030,7 +30031,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (ok && i >= 2 && norm(tokens[i][0]) === "stunde" && /^(?:diese|dieser)$/u.test(norm(tokens[i-1][0])) && norm(tokens[i-2][0]) === "auf") ok = false;
       }
       if (!ok) return result;
-      const x = {...adverb, translation:{...WO_WHEN_LINE}, construction:{id:"modal-particle", label:"wo", spans:[{text:tokens[at][0], start:tokens[at].index, end:tokens[at].index + tokens[at][0].length}]}};
+      const x = {...adverb, translation:{...WO_WHEN_LINE}, construction:{id:"pronoun-line", label:"wo", spans:[{text:tokens[at][0], start:tokens[at].index, end:tokens[at].index + tokens[at][0].length}]}};
       return {...result, candidates:[x, ...candidates.filter(y => y !== adverb)], selected:x, preferred:x, status:"resolved"};
     }
     // wer opening the sentence (or a quote / a part after : ; – —) whose part ends with a comma and a
@@ -30060,7 +30061,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const finite = i => /^\p{Ll}/u.test(tokens[i][0]) && rows(i).some(a => a.kind === "finite");
       if (finite(at + 1)) return result;
       if (!finite(end) || !rows(end).some(a => a.kind === "finite" && a.person === "er/sie/es")) return result;
-      const x = {...card, posLabel:"Relativ- / Interrogativpronomen", translation:{...WER_RELATIVE_LINE}, construction:{id:"modal-particle", label:"wer", spans:[{text:tokens[at][0], start:tokens[at].index, end:tokens[at].index + tokens[at][0].length}]}};
+      const x = {...card, posLabel:"Relativ- / Interrogativpronomen", translation:{...WER_RELATIVE_LINE}, construction:{id:"pronoun-line", label:"wer", spans:[{text:tokens[at][0], start:tokens[at].index, end:tokens[at].index + tokens[at][0].length}]}};
       return {...result, candidates:[x, ...candidates.filter(y => y !== card)], selected:x, preferred:x, status:"resolved"};
     }
     // was as the colloquial «etwas» (indefiniteWasAt): the card of was whose meaning has more than one piece shows its later pieces
@@ -30079,7 +30080,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (at < 0 || !indefiniteWasAt(sentence,tokens,at)) return result;
       const card = cards[0], later = t => { const p = pieces(t); return [...p.slice(1), p[0]].join("; "); };
       const x = {...card, posLabel:"Pronomen", translation:{ru:later(card.item.translation_ru), en:later(card.item.translation_en)},
-        construction:{id:"modal-particle", label:"was", spans:[{text:tokens[at][0], start:tokens[at].index, end:tokens[at].index + tokens[at][0].length}]}};
+        construction:{id:"pronoun-line", label:"was", spans:[{text:tokens[at][0], start:tokens[at].index, end:tokens[at].index + tokens[at][0].length}]}};
       return {...result, candidates:[x, ...candidates.filter(y => y.item?.id !== card.item?.id)], selected:x, preferred:x, status:"resolved"};
     }
     // lauter as the uninflected «nothing but» — «Partikel · здесь: одни, сплошь» — when (a) vor lauter

@@ -876,8 +876,10 @@
       case 'immer-comparative': return {marks:['immer + Komparativ'], role:null, spans};
       case 'viel-comparative': return {marks:[spans.length > 2 ? 'viel zu + Adjektiv' : 'viel + Komparativ'], role:null, spans};
       case 'as-if-als': return {marks:['als + Verb = als ob'], role:null, spans};
-      // a modal particle — the line «Partikel» comes from the card's posLabel, no marks of its own.
-      case 'modal-particle': return {marks:[], role:null, spans};
+      // a modal particle (ja, doch, mal …) or a pronoun / adverb line (was = etwas, wer, wo «когда», alle «каждые») — the line
+      // «Partikel» / «Pronomen» comes from the card's posLabel, no marks of its own.
+      case 'modal-particle':
+      case 'pronoun-line': return {marks:[], role:null, spans};
       case 'zu-conjunction': return {marks:[], role:own === 'zu' ? 'infinitiveParticle' : null, spans};
       // schien «Präteritum · mit fürchten» + «здесь: кажется, по-видимому»; fürchten «mit scheinen»;
       // zu Infinitivpartikel. With a chain inside (schien … gekommen zu sein) the chain words keep the chain's

@@ -1336,7 +1336,7 @@
         // the address card's own translation without its note: «вы (к нескольким людям на «ты»)» → «вы» (the form ihr is «вы / ей» across cards)
         // Grimm rest (4) (advisor 14.11): a pronoun line the resolver set for this place («здесь: (тот,) кто» — the free relative wer)
         // is that card alone with its line and label.
-        const pronounLine = resolverChosePronoun && resolution.selected === candidate && candidate?.construction?.id === "modal-particle" && pick(candidate.translation)[0] ? candidate : null;
+        const pronounLine = resolverChosePronoun && resolution.selected === candidate && ["modal-particle","pronoun-line"].includes(candidate?.construction?.id) && pick(candidate.translation)[0] ? candidate : null;
         const packOwn = shownLanguage !== locale() && candidate?.packItem?.[shownLanguage]?.[`translation_${shownLanguage}`];
         const ownText = packOwn ? [packOwn, shownLanguage] : [candidate?.item?.[`translation_${locale()}`], locale()];
         // (the summary of meanings — reference.summary: in a pack language all its texts or the English line, « + это» included)
