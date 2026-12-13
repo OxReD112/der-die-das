@@ -10728,7 +10728,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // Is token i nicht or an adverb only?
         const adverbWord=i=>{const e=forms.get(words(i))||[];return words(i)==='nicht'||e.length>0&&e.every(x=>x.type==='Adverb');};
         const letUsShape=usAt!==null&&part>usAt&&Array.from({length:part-usAt-1},(_,k)=>usAt+1+k).some(i=>!adverbWord(i));
-        if(twoWordWins&&!(agreeingReflexive&&lassenSelfInfinitive([...bases][0]))&&!letUsShape)continue;
+        // (not in the Perfekt with the Ersatzinfinitiv — haben … stehen lassen closing the part — when the card of two words is no reflexive
+        // one: the general group names the Perfekt, as with ihn / das Auto — Er hat sich stehen lassen, Er hat sich einen Bart stehen lassen;
+        // a reflexive card keeps its own Perfekt — Er hat sich alles gefallen lassen: sich gefallen lassen; advisor 13.12, Ч3-2)
+        const perfectErsatz=outer!==null&&l===end&&headRows.some(a=>a.base==='haben')&&!twoWordCards.some(e=>/^sich\s/u.test(e.word));
+        if(twoWordWins&&!perfectErsatz&&!(agreeingReflexive&&lassenSelfInfinitive([...bases][0]))&&!letUsShape)continue;
         // The own möchten card and the Konjunktiv II of mögen describe
         // the same finite paradigm. Share structural proof, retaining both
         // dictionary identities and the formal Konjunktiv II analysis.
@@ -10831,7 +10835,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           rows(i).length>0&&rows(i).every(a=>a.kind==='participle')&&i>start&&i+1<=end&&/^\p{Lu}/u.test(tokens[i-1][0])&&(forms.get(words(i+1))||[]).some(e=>e.type==='preposition')||
           // (a participle after the comparison wie is a manner word — ließ ihn wie angefroren / wie erstarrt innehalten)
           rows(i).length>0&&rows(i).every(a=>a.kind==='participle')&&i>start&&words(i-1)==='wie';
-        for(const i of indices)if(!linked.includes(i)&&verbalKinds(i).length&&!attributeBeforeNoun(i)&&!participleModifier(i)&&
+        // (a lowercase word right after ein paar with a noun card of ours of the same form in capitals is that noun — ein paar mal: Mal, not
+        // malen; advisor 13.12, Ч3-2)
+        const nounAfterEinPaar=i=>i-2>=start&&words(i-1)==='paar'&&words(i-2)==='ein'&&/^\p{Ll}/u.test(tokens[i][0])&&
+          (forms.get(words(i))||[]).some(e=>e.type==='Nomen'&&e.word===tokens[i][0].charAt(0).toUpperCase()+tokens[i][0].slice(1));
+        for(const i of indices)if(!linked.includes(i)&&verbalKinds(i).length&&!attributeBeforeNoun(i)&&!participleModifier(i)&&!nounAfterEinPaar(i)&&
           !ownNoun(i)&&!possessive(i)&&!modalParticle(i)&&!notVerbal(i)&&!ellipsisSecondPart(sentence,tokens,i)&&!await attributive(i)){competing=true;break;}
         if(competing)continue;
         let second=null;
@@ -11052,7 +11060,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           }
         }
         // (the two-word card wins unless the group proved «сам (упал)» — Hans ließ sich das Glas fallen: fallenlassen «уронить»)
-        if(twoWordWins&&sense!=='self'&&!(sense==='letUs'&&letUsShape))continue;
+        if(twoWordWins&&!perfectErsatz&&sense!=='self'&&!(sense==='letUs'&&letUsShape))continue;
         if(sense&&sense!=='letUs')linked.push(reflexiveIndex);
         // (the reading of sich follows the verb's — «можно» and the double «можно / позволить (себя)»)
         if(sichTap&&!(['canBeDone','canOrAllow'].includes(sense)&&reflexiveIndex===clicked))continue;
