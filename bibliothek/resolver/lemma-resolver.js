@@ -25571,6 +25571,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'constructionAt');
       const index = clickedTokenIndex(tokens,context.tokenOffset,word);
       if (index < 0) return null;
+      // (the shared classes of nouns — `not_after_class`)
+      const nounClasses = await loadNounClasses();
       // The text before token i.
       const gap = i => i > 0 ? tokenGap(sentence,tokens,i-1,i) : "";
       // und / oder right before a finite verb starts another clause
@@ -25929,6 +25931,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
                   // (a verb-final part keeps the conjunction: Warte, bis dahin alles fertig ist)
                   !partEndsWithFiniteVerb(sentence, tokens, i, {alone:true}))) continue;
             if (part.not_after && i > 0 && keyIn(i-1, partList(part,"not_after"))) continue;
+            // `not_after_class` (advisor 13.12; 460 Wert darauf legen) — not right after a noun of the shared class of data/noun-classes.json
+            // («time»: Sekunden / Jahrzehnte / am Montag darauf — the adverb «потом», not the object of the expression)
+            if (part.not_after_class && i > 0 && nounClasses?.[part.not_after_class]?.has(keys[i-1])) continue;
             // `case` (advisor 4.12, п. 9а; 393 einen Blick werfen — "accusative") — the noun of the part is not in another case shown by its
             // determiner (determinerCasesAt): Ein Blick auf die Karte wirft Licht auf das Problem, Der Blick auf die Zahlen wirft Fragen auf —
             // the subject, not the expression; no determiner or one of several cases (Blicke, die Blicke) — as before

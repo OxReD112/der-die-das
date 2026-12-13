@@ -68291,15 +68291,13 @@
             ]
           },
           {
-            "form": "Wert",
+            "form": "Wert auf",
             "not_after_phrase": [
               "preposition",
               "determiner"
             ],
-            "phrase_case": "accusative"
-          },
-          {
-            "form": "auf",
+            "phrase_case": "accusative",
+            "not_coordinated": true,
             "next": "word"
           }
         ],
@@ -68310,83 +68308,13 @@
       {
         "parts": [
           {
-            "form": [
-              "lege",
-              "legst",
-              "legt",
-              "legen",
-              "legte",
-              "legtest",
-              "legten",
-              "legtet",
-              "leg",
-              "gelegt",
-              "zu legen"
-            ]
-          },
-          {
-            "form": "auf",
-            "next": "word"
-          },
-          {
-            "form": "Wert",
+            "form": "Wert auf",
             "not_after_phrase": [
               "preposition",
               "determiner"
             ],
-            "phrase_case": "accusative"
-          }
-        ],
-        "order": "fixed",
-        "scope": "clause",
-        "anchor": 2
-      },
-      {
-        "parts": [
-          {
-            "form": "Wert",
-            "not_after_phrase": [
-              "preposition",
-              "determiner"
-            ],
-            "phrase_case": "accusative"
-          },
-          {
-            "form": [
-              "lege",
-              "legst",
-              "legt",
-              "legen",
-              "legte",
-              "legtest",
-              "legten",
-              "legtet",
-              "leg",
-              "gelegt",
-              "zu legen"
-            ]
-          },
-          {
-            "form": "auf",
-            "next": "word"
-          }
-        ],
-        "order": "fixed",
-        "scope": "clause",
-        "anchor": 0
-      },
-      {
-        "parts": [
-          {
-            "form": "Wert",
-            "not_after_phrase": [
-              "preposition",
-              "determiner"
-            ],
-            "phrase_case": "accusative"
-          },
-          {
-            "form": "auf",
+            "phrase_case": "accusative",
+            "not_coordinated": true,
             "next": "word"
           },
           {
@@ -68412,10 +68340,6 @@
       {
         "parts": [
           {
-            "form": "auf",
-            "next": "word"
-          },
-          {
             "form": [
               "lege",
               "legst",
@@ -68436,78 +68360,27 @@
               "preposition",
               "determiner"
             ],
-            "phrase_case": "accusative"
-          }
-        ],
-        "order": "fixed",
-        "scope": "clause",
-        "anchor": 2
-      },
-      {
-        "parts": [
-          {
-            "form": "auf",
-            "next": "word"
-          },
-          {
-            "form": "Wert",
-            "not_after_phrase": [
-              "preposition",
-              "determiner"
-            ],
-            "phrase_case": "accusative"
-          },
-          {
-            "form": [
-              "lege",
-              "legst",
-              "legt",
-              "legen",
-              "legte",
-              "legtest",
-              "legten",
-              "legtet",
-              "leg",
-              "gelegt",
-              "zu legen"
+            "phrase_case": "accusative",
+            "not_coordinated": true,
+            "not_clause_has": [
+              "Wert auf"
             ]
-          }
-        ],
-        "order": "fixed",
-        "scope": "clause",
-        "anchor": 1
-      },
-      {
-        "parts": [
-          {
-            "form": [
-              "lege",
-              "legst",
-              "legt",
-              "legen",
-              "legte",
-              "legtest",
-              "legten",
-              "legtet",
-              "leg",
-              "gelegt",
-              "zu legen"
-            ]
-          },
-          {
-            "form": "Wert",
-            "not_after_phrase": [
-              "preposition",
-              "determiner"
-            ],
-            "phrase_case": "accusative"
           },
           {
             "form": [
               "darauf",
               "worauf",
               "drauf"
-            ]
+            ],
+            "not_after": [
+              "kurz",
+              "bald",
+              "gleich",
+              "sogleich",
+              "unmittelbar",
+              "tags"
+            ],
+            "not_after_class": "time"
           }
         ],
         "order": "fixed",
@@ -68536,7 +68409,16 @@
               "darauf",
               "worauf",
               "drauf"
-            ]
+            ],
+            "not_after": [
+              "kurz",
+              "bald",
+              "gleich",
+              "sogleich",
+              "unmittelbar",
+              "tags"
+            ],
+            "not_after_class": "time"
           },
           {
             "form": "Wert",
@@ -68544,7 +68426,11 @@
               "preposition",
               "determiner"
             ],
-            "phrase_case": "accusative"
+            "phrase_case": "accusative",
+            "not_coordinated": true,
+            "not_clause_has": [
+              "Wert auf"
+            ]
           }
         ],
         "order": "fixed",
@@ -68559,7 +68445,11 @@
               "preposition",
               "determiner"
             ],
-            "phrase_case": "accusative"
+            "phrase_case": "accusative",
+            "not_coordinated": true,
+            "not_clause_has": [
+              "Wert auf"
+            ]
           },
           {
             "form": [
@@ -68581,7 +68471,16 @@
               "darauf",
               "worauf",
               "drauf"
-            ]
+            ],
+            "not_after": [
+              "kurz",
+              "bald",
+              "gleich",
+              "sogleich",
+              "unmittelbar",
+              "tags"
+            ],
+            "not_after_class": "time"
           }
         ],
         "order": "fixed",
@@ -68596,14 +68495,27 @@
               "preposition",
               "determiner"
             ],
-            "phrase_case": "accusative"
+            "phrase_case": "accusative",
+            "not_coordinated": true,
+            "not_clause_has": [
+              "Wert auf"
+            ]
           },
           {
             "form": [
               "darauf",
               "worauf",
               "drauf"
-            ]
+            ],
+            "not_after": [
+              "kurz",
+              "bald",
+              "gleich",
+              "sogleich",
+              "unmittelbar",
+              "tags"
+            ],
+            "not_after_class": "time"
           },
           {
             "form": [
@@ -68632,7 +68544,16 @@
               "darauf",
               "worauf",
               "drauf"
-            ]
+            ],
+            "not_after": [
+              "kurz",
+              "bald",
+              "gleich",
+              "sogleich",
+              "unmittelbar",
+              "tags"
+            ],
+            "not_after_class": "time"
           },
           {
             "form": [
@@ -68655,7 +68576,11 @@
               "preposition",
               "determiner"
             ],
-            "phrase_case": "accusative"
+            "phrase_case": "accusative",
+            "not_coordinated": true,
+            "not_clause_has": [
+              "Wert auf"
+            ]
           }
         ],
         "order": "fixed",
@@ -68669,7 +68594,16 @@
               "darauf",
               "worauf",
               "drauf"
-            ]
+            ],
+            "not_after": [
+              "kurz",
+              "bald",
+              "gleich",
+              "sogleich",
+              "unmittelbar",
+              "tags"
+            ],
+            "not_after_class": "time"
           },
           {
             "form": "Wert",
@@ -68677,7 +68611,11 @@
               "preposition",
               "determiner"
             ],
-            "phrase_case": "accusative"
+            "phrase_case": "accusative",
+            "not_coordinated": true,
+            "not_clause_has": [
+              "Wert auf"
+            ]
           },
           {
             "form": [
@@ -68698,6 +68636,132 @@
         "order": "fixed",
         "scope": "clause",
         "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          },
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative",
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "Wert",
+            "not_after_phrase": [
+              "preposition",
+              "determiner"
+            ],
+            "phrase_case": "accusative",
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "lege",
+              "legst",
+              "legt",
+              "legen",
+              "legte",
+              "legtest",
+              "legten",
+              "legtet",
+              "leg",
+              "gelegt",
+              "zu legen"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
       }
     ],
     "tests": {
@@ -68722,7 +68786,9 @@
         "Ich hoffe, dass einer Wert darauf legt.",
         "Dann legt jeder Wert darauf.",
         "Er weiß, dass einer Wert darauf legt.",
-        "Heute legt jeder Wert auf Stil."
+        "Heute legt jeder Wert auf Stil.",
+        "Wer Wert legt, wartet auf ihn.",
+        "Er legt Wert, und sie wartet darauf."
       ],
       "negative": [
         "Er legt das Buch auf den Tisch.",
@@ -68734,12 +68800,10 @@
         "Sie legt den Hörer auf.",
         "Er legt die Werte auf eine Liste.",
         "Er legte Wert und Würde ab.",
-        "Wer Wert legt, wartet auf ihn.",
         "Er legt den Wert auf null.",
         "Sie legten diesen Wert auf die Waage.",
         "Er legt seinen Wert auf den Tisch.",
         "Der Wert, den er auf Ordnung legt, ist groß.",
-        "Er legt Wert, und sie wartet darauf.",
         "Er legt den Stellenwert auf den Tisch.",
         "Er legt den größten Wert auf Ordnung.",
         "Er legt Wert auf, und sie geht.",
