@@ -210,6 +210,11 @@
   const DATIVE_ONLY_PRONOUN_WORD = /^(?:mir|dir|ihm|ihnen)$/u;
   // The pronouns of an accusative object: only an Akkusativ by their form (mich, dich, ihn, wen) and uns / euch (an Akkusativ or a Dativ).
   const ACCUSATIVE_OBJECT_PRONOUN_WORD = /^(?:mich|dich|ihn|wen|uns|euch)$/u;
+  // The words a call may have after it (Ruhe jetzt!, Ruhe bitte!, Hilfe sofort!) — they prove no verb before them. Not mal / doch: they are
+  // particles of the imperative (Schau mal!, Komm doch!; advisor 13.12).
+  const CALL_WORD = /^(?:jetzt|bitte|sofort|endlich)$/u;
+  // A modal particle that never opens an utterance (Das ist halt so — not Halt!, which is der Halt or halten).
+  const UTTERANCE_INNER_PARTICLE = /^(?:halt)$/u;
   // The pronouns and quantity words that stand for a group alone and are no determiner (DETERMINER_WORD has alle, jeder, keiner, einer,
   // dieser, welcher, mancher, solcher …): Er verbrannte vieles / mehr / genug.
   const PRONOUN_GROUP_WORD = /^(?:niemand|jemand|niemanden|jemanden|wer|wen|was|einander|derlei|dergleichen|(?:dutzend|hundert|tausend)\p{Ll}*|zuviel|soviel|wieviel|bisschen|reichlich|ausreichend|massenhaft|\p{Ll}+weise|nichts|etwas|viel|viele|vieles|wenig|wenige|weniges|weniger|mehr|genug|einige|einiges|eins|etlich\p{Ll}*|sämtlich\p{Ll}*)$/u;
@@ -1076,6 +1081,7 @@ function apostropheText(text) {
     {id:'separate-senses',stage:'initial',kind:'preference',group:'grammar'},
     {id:'derived-weak-attributive',stage:'initial',kind:'preference',group:'grammar'},
     {id:'internal-capital-noun',stage:'initial',kind:'preference',group:'grammar'},
+    {id:'address-adjective-before-name',stage:'initial',kind:'preference',group:'grammar'},
     {id:'sentence-initial-noun-in-clause',stage:'initial',kind:'preference',group:'grammar'},
     {id:'sentence-initial-finite-verb',stage:'initial',kind:'preference',group:'grammar'},
     {id:'object-predicative-adjective',stage:'initial',kind:'preference',group:'grammar'},
@@ -17113,7 +17119,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // A one-word utterance (Danke! – Bitte!) has no clause to prove another
       // reading; an own closed-class card of this very spelling is the reading.
       if (!grammatical.evidence && grammatical.oneWordUtterance) {
-        const own = candidates.filter(c => c.source === "main" && closedWordClasses.has(canonicalPos(c.pos)) &&
+        // (the modal particle halt cannot open an utterance — Halt! is der Halt or the imperative of halten; advisor 12.12)
+        const own = candidates.filter(c => c.source === "main" && closedWordClasses.has(canonicalPos(c.pos)) && !UTTERANCE_INNER_PARTICLE.test(norm(c.lemma)) &&
           [c.item?.word,...(c.item?.search_forms || [])].some(form => norm(form) === norm(word)));
         const unique = new Set(own.map(c => window.BibliothekVocabulary.identity(c))).size === 1;
         return unique && candidates.length > 1 ? {candidate:own[0],evidence:"one-word-utterance"} : null;
@@ -18825,6 +18832,19 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return {...f.choose(f.nouns,"internal-capital-noun"),blocked:new Set(f.nouns.map(c => norm(c.lemma))).size > 1 ||
           f.nouns.length > 1 && f.nouns.filter(c => c.source === "main").length !== 1};
       },
+      // A declined adjective opening the utterance right before a capital word — a name or a noun — closed by a comma or the end is the
+      // adjective of an address: Liebe Anna, …, Lieber Wolf, …, Dumme Gans, … (advisor 12.12–13.12). Not when the opening word is also a
+      // finite verb of the third person in the indicative and the capital word its subject: Weiß Gott, … is wissen (er liebe of Konjunktiv I
+      // is no such sign: Liebe Anna, …).
+      'address-adjective-before-name'(f) {
+        const adjectives = f.candidates.filter(c => canonicalPos(c.pos) === "Adjektiv" && c.source === "main");
+        const {tokens,index} = f, next = tokens[index+1];
+        if (!f.startsUtterance || !adjectives.length || !next || !/^\p{Lu}\p{Ll}/u.test(next[0]) || !/^\s+$/u.test(tokenGap(f.sentence,tokens,index,index+1)) ||
+          f.verbs.some(c => c.item && ["Präsens","Präteritum"].some(tense => formIn(formsOf(c.item)[tense] || {},"er/sie/es").some(x => x && norm(x) === norm(f.word))))) return undefined;
+        // (a comma after it, or the end of an exclamation / question — not a title closed by a point: Treue Johannes.)
+        const closes = /^[\s«»“”"'‘’)]*[,!?]/u.test(f.sentence.slice(next.index+next[0].length));
+        return closes ? f.choose(adjectives,"address-adjective-before-name") : undefined;
+      },
       // At the start of an utterance a capital is no evidence; the clause decides.
       // Another finite verb later in the clause or a following genitive article
       // makes the word a noun (Macht korrumpiert; Aussage des Verkäufers).
@@ -18836,8 +18856,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (OBJECT_DETERMINER.test(norm(f.tokens[f.index+1]?.[0] ?? "")) &&
           f.candidates.some(c => c.source === "main" && c.item?.type === "preposition" && norm(c.lemma) === norm(f.word))) return undefined;
         const {tokens,index,end} = f;
+        // (bitte after the opening word is no later verb — Ruhe bitte! —, unless a subject pronoun follows it: Kommen Sie bitte wieder! stays
+        // with the later steps)
+        const callWordsCount = !SUBJECT_PRONOUN_WORD.test(norm(tokens[index+1]?.[0] ?? ""));
         const laterFinite = Array.from({length:end-index},(_,k)=>index+1+k).some(i =>
-          /^[a-zäöüß]/u.test(tokens[i][0]) && f.matches(i).some(e => e.type === "Verb" && f.finite(e,i) && norm(e.word) !== norm(tokens[i][0])));
+          /^[a-zäöüß]/u.test(tokens[i][0]) && !(callWordsCount && CALL_WORD.test(norm(tokens[i][0]))) && f.matches(i).some(e => e.type === "Verb" && f.finite(e,i) && norm(e.word) !== norm(tokens[i][0])));
         const next = norm(tokens[index+1]?.[0]);
         return laterFinite || index < end && ["des","eines"].includes(next) ? f.choose(f.nouns,"sentence-initial-noun-in-clause") : undefined;
       },
@@ -18854,8 +18877,29 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // Is the word an imperative of the candidate?
         const imperative = c => (verbAnalyses.get(norm(word)) || []).some(a => a.kind === "imperative" && a.entry?.id === c.dictionaryId);
         const finiteVerbs = f.verbs.filter(c => f.candidateFinite(c) || imperative(c));
+        // (a word with a noun card followed only by jetzt / bitte / sofort / endlich — Ruhe jetzt!, Ruhe bitte! — may be
+        // the noun as a call or the imperative: the choice stays; any other word after it — an object, an adverb — keeps the verb (Reise
+        // gut!, Folge mir!); advisor 12.12)
+        // (a prepositional group after it, with nothing of the verb before it, keeps the choice too — Ruhe im Saal! / Ruhe in Frieden!; not
+        // Folge mir in den Wald! — mir is the verb's object; advisor 12.12)
+        const prepositionAt = Array.from({length:end-index},(_,k)=>index+1+k).find(i => prepositions.has(norm(tokens[i][0])) || contractionPrepositionOf(norm(tokens[i][0])));
+        // (the group only in an exclamation — closed by ! —, where the imperative and a noun call coincide; „Mangel an …“, Haus am
+        // Nonnengraben, Ruhe im Saal. stay as before; advisor 13.12)
+        const callOnly = !pronounNext && (prepositionAt === undefined || closing?.[1] === "!") &&
+          Array.from({length:(prepositionAt ?? end+1)-index-1},(_,k)=>index+1+k).every(i => CALL_WORD.test(norm(tokens[i][0]))) &&
+          // (the last word a detached particle of the verb — Schau in meinen Taschen nach!, Ruf bei mir an! — keeps the verb)
+          !(prepositionAt !== undefined && finiteVerbs.some(c => { const whole = norm(tokens[end][0]) + norm(c.lemma).replace(/^sich\s+/u,"");
+            return (lemmas.get(whole) || []).some(e => e.type === "Verb") || f.candidates.some(x => canonicalPos(x.pos) === "Verb" && norm(x.lemma).replace(/^sich\s+/u,"") === whole); }));
         // A one-word utterance (Bitte!) has no clause to prove the verb.
-        return finiteVerbs.length && (closing && index < end || pronounNext) ? f.choose(finiteVerbs,"sentence-initial-finite-verb") : undefined;
+        // (the choice is kept explicitly: no later default may take the capital noun — Tanz mit mir! is no der Tanz; advisor 13.12)
+        // (only with something after it in its part — a word alone before a comma or the end, Warte, warte! / Herz, was …, stays as before)
+        if (finiteVerbs.length && callOnly && index < end && f.nouns.length) return {...f.unchanged,blocked:true,evidence:"sentence-initial-call-or-imperative"};
+        if (!(finiteVerbs.length && (closing && index < end || pronounNext) && !callOnly)) return undefined;
+        // (several own cards of one verb — halten: держать / останавливаться / считать — leave a choice among its meanings only: the noun and
+        // the particle of the same spelling leave the window — Halt mal das Buch!; advisor 13.12)
+        const chosen = f.choose(finiteVerbs,"sentence-initial-finite-verb");
+        const oneVerb = !chosen.preferred && finiteVerbs.length > 1 && new Set(finiteVerbs.map(c => `${norm(c.lemma)}:${canonicalPos(c.pos)}`)).size === 1;
+        return oneVerb ? {...chosen,candidates:chosen.candidates.filter(c => !f.nouns.includes(c) && !["Adverb","Partikel"].includes(canonicalPos(c.pos)))} : chosen;
       },
       // In findet das schön, das is the object pronoun, not an article
       // introducing a noun or surname. Resolve the adjective before noun clues.
@@ -21725,6 +21769,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const interjections = new Set(candidates.filter(c => c.source === 'fallback' && c.pos === 'intj').map(c => norm(c.lemma)));
         // an exclamation opening the utterance with our interjection card of the spelling (»Ei, was für …!«,
         // »Danke!«) is the interjection — our noun of the same spelling (das Ei, der Dank) leaves too
+        // (the modal particle halt opening an exclamation is no particle: Halt! keeps der Halt / halten, the particle card leaves —
+        // advisor 12.12)
+        if (exclamation && UTTERANCE_INNER_PARTICLE.test(norm(word)) && candidates.some(c => !UTTERANCE_INNER_PARTICLE.test(norm(c.lemma))))
+          candidates = candidates.filter(c => !(c.source === 'main' && UTTERANCE_INNER_PARTICLE.test(norm(c.lemma)) && canonicalPos(c.pos) === 'Adverb'));
         const ownInterjection = exclamation && candidates.some(c => c.source === 'main' && ['Interjektion','Partikel','Adverb'].includes(canonicalPos(c.pos)) &&
           /^\p{Ll}/u.test(String(c.lemma || '')) && norm(c.lemma) === norm(word));
         // (a lowercase word inside its part — Die Arbeiter laden die Kisten, Sie ochsen für die Prüfung —
