@@ -1764,7 +1764,7 @@
     "id": "verb-036",
     "infinitive": "bestellen",
     "translation_ru": "заказывать",
-    "translation_en": "to order",
+    "translation_en": "to order, to book, to reserve (a table, a room)",
     "auxiliary": "haben",
     "example_de": "Wir möchten jetzt bestellen.",
     "example_cloze": "Wir möchten jetzt {{c1::bestellen}}.",

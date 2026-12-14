@@ -300,7 +300,9 @@
         "example_usage": "Adverbial"
       }
     ],
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "verscheiden",
+    "meaning_differs": true
   },
   {
     "id": "adjective-005",
@@ -10066,7 +10068,9 @@
         "example_usage": "Adjektiv"
       }
     ],
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "anmessen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-adverb-269",
@@ -15134,7 +15138,10 @@
         "example_cloze": "Wir besuchen ein {{c1::entferntes}} Dorf.",
         "example_usage": "Adjektiv"
       }
-    ]
+    ],
+    "participle_of": "entfernen",
+    "meaning_differs": true,
+    "von_agent_ok": true
   },
   {
     "id": "adjective-adverb-404",
@@ -16662,7 +16669,9 @@
         "example_cloze": "Sie antwortet {{c1::verhalten}}.",
         "example_usage": "Adverbial"
       }
-    ]
+    ],
+    "participle_of": "verhalten",
+    "meaning_differs": true
   },
   {
     "id": "adjective-018",
@@ -22074,7 +22083,9 @@
     ],
     "usage_note_ru": "Устойчиво: in Gedanken versunken — погружённый в мысли. В значении «затонувший» — форма глагола versinken.",
     "usage_note_en": "Set phrase: in Gedanken versunken — lost in thought. In the sense 'sunken' it is a form of the verb versinken.",
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "versinken",
+    "meaning_differs": true
   },
   {
     "id": "adjective-adverb-533",
@@ -22462,7 +22473,9 @@
       }
     ],
     "usage_note_ru": "О положении, отношениях, нервах: Die Lage ist angespannt. — Положение напряжённое. Наречие — напряжённо, сосредоточенно: angespannt zuhören. От anspannen — напрягать (силы, мышцы). Не путать с gespannt — с интересом, в ожидании: gespannt zuhören — слушать затаив дыхание.",
-    "usage_note_en": "Of a situation, relations, nerves: Die Lage ist angespannt. — The situation is tense. As an adverb — intently: angespannt zuhören. From anspannen — to tense, to strain (muscles, forces). Do not confuse with gespannt — eagerly, in suspense: gespannt zuhören."
+    "usage_note_en": "Of a situation, relations, nerves: Die Lage ist angespannt. — The situation is tense. As an adverb — intently: angespannt zuhören. From anspannen — to tense, to strain (muscles, forces). Do not confuse with gespannt — eagerly, in suspense: gespannt zuhören.",
+    "participle_of": "anspannen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-adverb-544",

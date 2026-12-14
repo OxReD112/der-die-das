@@ -7962,5 +7962,36 @@
   "translation_ru": "цитирование, цитата (ссылка на источник)",
   "translation_en": "citation, quotation (reference to a source)",
   "id": "light-0548"
+ },
+ {
+  "word": "einschwenken",
+  "pos": "verb",
+  "translation_ru": "сворачивать, поворачивать (куда-либо, в сторону); поворачивать, заводить внутрь (что-либо)",
+  "translation_en": "to turn, to swing (into somewhere); to swing (something) in",
+  "auxiliary": [
+   "haben",
+   "sein"
+  ],
+  "separable_prefix": "ein",
+  "sense_marks": [
+   {
+    "rule": "aux-sein",
+    "meaning_ru": "сворачивать, поворачивать (куда-либо, в сторону)",
+    "meaning_en": "to turn, to swing (into somewhere)"
+   }
+  ],
+  "id": "light-0549"
+ },
+ {
+  "word": "quetschen",
+  "pos": "verb",
+  "translation_ru": "прижимать, придавливать (к чему-либо); втискивать, запихивать (туда, где мало места); прищемить, ушибить (защемив); (разг.) крепко сжимать (руку); (рег.) выдавливать, выжимать",
+  "translation_en": "to press, to squash (against something); to squeeze, to cram (into a tight space); to crush, to pinch (a body part); (colloquial) to squeeze (someone's hand) hard; (regional) to squeeze out, to press out",
+  "auxiliary": "haben",
+  "reflexive": {
+   "translation_ru": "протискиваться, втискиваться",
+   "translation_en": "to squeeze (oneself) in, to squeeze through"
+  },
+  "id": "light-0550"
  }
 ]

@@ -1614,7 +1614,8 @@
       const extra = words.filter(x => !(k.spans || []).some(y => y.start === x.start));
       if (extra.length && k.spans) exprSpans = [...k.spans, ...extra].sort((a, b) => a.start - b.start);
     }
-    const grammar = [type, ...marks].filter(Boolean).join(' · ');
+    // (a participle shown as its own type — «Partizip II · От …» — does not repeat the tense of its form: sagte Ron erschüttert; Mac run 13.12)
+    const grammar = [type, ...marks.filter(m => !(m === type && /^Partizip I{1,2}$/u.test(m)))].filter(Boolean).join(' · ');
     // A reflexive verb with an interpretation keeps its note under the meaning.
     const kn = candidate.construction;
     const note = kn && (confirmed || kn.confidence !== 'tentative') && kn.id === 'reflexive-verb' && kn.interpretation

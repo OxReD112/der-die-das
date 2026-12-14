@@ -438,7 +438,9 @@
     "example_ru": "Парк очень популярен среди семей.",
     "example_en": "The park is very popular with families.",
     "example_cloze": "Der Park ist bei Familien sehr {{c1::beliebt}}.",
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "belieben",
+    "meaning_differs": true
   },
   {
     "id": "adjective-083",
@@ -701,7 +703,9 @@
       "ausgesprochenen",
       "ausgesprochener",
       "ausgesprochenes"
-    ]
+    ],
+    "participle_of": "aussprechen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-109",
@@ -1468,7 +1472,9 @@
       "bestimmtes"
     ],
     "usage_note_ru": "bestimmt sein für — быть предназначенным для: Das Paket ist für dich bestimmt. «Твёрдо»: Er sagte freundlich, aber bestimmt: Nein. — Он сказал вежливо, но твёрдо: нет. Также причастие глагола bestimmen — определять.",
-    "usage_note_en": "bestimmt sein für — to be meant for: Das Paket ist für dich bestimmt. “Firmly”: Er sagte freundlich, aber bestimmt: Nein. — He said politely but firmly: no. Also the participle of the verb bestimmen — to determine."
+    "usage_note_en": "bestimmt sein für — to be meant for: Das Paket ist für dich bestimmt. “Firmly”: Er sagte freundlich, aber bestimmt: Nein. — He said politely but firmly: no. Also the participle of the verb bestimmen — to determine.",
+    "participle_of": "bestimmen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-187",
@@ -1591,7 +1597,9 @@
     "example_ru": "Она твёрдо решила стать врачом.",
     "example_en": "She is determined to become a doctor.",
     "example_cloze": "Sie ist fest {{c1::entschlossen}}, Ärztin zu werden.",
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "sich entschließen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-197",
@@ -1836,7 +1844,9 @@
       "gespanntesten",
       "gespanntester",
       "gespanntestes"
-    ]
+    ],
+    "participle_of": "spannen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-216",
@@ -1849,7 +1859,9 @@
     "example_ru": "Встречаемся в обычное время.",
     "example_en": "We'll meet at the usual time.",
     "example_cloze": "Wir treffen uns zur {{c1::gewohnten}} Zeit.",
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "wohnen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-218",
@@ -2627,7 +2639,9 @@
       {
         "id": "noun-512"
       }
-    ]
+    ],
+    "participle_of": "verwenden",
+    "meaning_differs": true
   },
   {
     "id": "adjective-291",
@@ -3917,7 +3931,9 @@
     "example_cloze": "In diesem Restaurant gibt es {{c1::ausgefallene}} Gerichte aus aller Welt.",
     "usage_note_ru": "Также форма глагола ausfallen: Der Unterricht ist ausgefallen. — Урок отменили.",
     "usage_note_en": "Also a form of the verb ausfallen: Der Unterricht ist ausgefallen. — The lesson was cancelled.",
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "ausfallen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-415",
@@ -4236,7 +4252,9 @@
     "example_en": "There was a strained atmosphere at dinner; hardly anyone spoke.",
     "example_cloze": "Beim Abendessen herrschte eine {{c1::gezwungene}} Stimmung, kaum jemand sprach.",
     "usage_note_ru": "Также форма глагола zwingen: Ich wurde gezwungen zu warten. — Меня заставили ждать. sich gezwungen sehen, etwas zu tun — быть вынужденным что-либо сделать.",
-    "usage_note_en": "Also a form of the verb zwingen: Ich wurde gezwungen zu warten. — I was made to wait. sich gezwungen sehen, etwas zu tun — to feel compelled to do something."
+    "usage_note_en": "Also a form of the verb zwingen: Ich wurde gezwungen zu warten. — I was made to wait. sich gezwungen sehen, etwas zu tun — to feel compelled to do something.",
+    "participle_of": "zwingen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-442",
@@ -4794,7 +4812,9 @@
       {
         "pattern": "von + Dativ"
       }
-    ]
+    ],
+    "participle_of": "überzeugen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-489",
@@ -5310,7 +5330,9 @@
       {
         "pattern": "für + Akkusativ"
       }
-    ]
+    ],
+    "participle_of": "aufschließen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-534",
@@ -5341,7 +5363,9 @@
     "example_ru": "Отчёт даёт взвешенное представление о плюсах и минусах.",
     "example_en": "The report gives a balanced picture of the pros and cons.",
     "example_cloze": "Der Bericht gibt ein {{c1::ausgewogenes}} Bild von den Vor- und Nachteilen.",
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "auswiegen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-537",
@@ -5586,7 +5610,9 @@
     "example_cloze": "Nach der Narkose war ich noch stundenlang {{c1::benommen}}.",
     "usage_note_ru": "Не путать с формой глагола sich benehmen — вести себя: Er hat sich gut benommen.",
     "usage_note_en": "Not to be confused with the form of the verb sich benehmen — to behave: Er hat sich gut benommen.",
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "benehmen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-558",
@@ -5643,7 +5669,9 @@
     "example_cloze": "Unser Nachbar ist ein ziemlich {{c1::ausgeflippter}} Typ mit lila Haaren und drei Papageien.",
     "usage_note_ru": "Разговорное. Также форма глагола ausflippen: Als er das hörte, ist er völlig ausgeflippt. — Услышав это, он совсем вышел из себя.",
     "usage_note_en": "Colloquial. Also a form of the verb ausflippen: Als er das hörte, ist er völlig ausgeflippt. — When he heard that, he completely lost it.",
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "ausflippen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-561",
@@ -5723,7 +5751,9 @@
     "example_en": "After the sad news everyone sat at the table, shaken.",
     "example_cloze": "Nach der traurigen Nachricht saßen alle {{c1::betroffen}} am Tisch.",
     "usage_note_ru": "В значении «затронутый» — форма глагола betreffen: die vom Hochwasser betroffenen Dörfer — пострадавшие от наводнения деревни.",
-    "usage_note_en": "In the meaning 'affected' it is a form of the verb betreffen: die vom Hochwasser betroffenen Dörfer — the villages affected by the flood."
+    "usage_note_en": "In the meaning 'affected' it is a form of the verb betreffen: die vom Hochwasser betroffenen Dörfer — the villages affected by the flood.",
+    "participle_of": "betreffen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-567",
@@ -6302,7 +6332,9 @@
     "example_en": "The committed parents renovated the playground on the estate themselves.",
     "example_cloze": "Die {{c1::engagierten}} Eltern haben den Spielplatz in der Siedlung selbst renoviert.",
     "usage_note_ru": "Также форма глагола sich engagieren; engagieren — нанимать (артиста): Wir haben einen Zauberer engagiert.",
-    "usage_note_en": "Also a form of the verb sich engagieren; engagieren — to hire (a performer): Wir haben einen Zauberer engagiert."
+    "usage_note_en": "Also a form of the verb sich engagieren; engagieren — to hire (a performer): Wir haben einen Zauberer engagiert.",
+    "participle_of": "engagieren",
+    "meaning_differs": true
   },
   {
     "id": "adjective-618",
@@ -6946,7 +6978,9 @@
     "example_en": "She spoke in an affected voice that didn't suit her at all.",
     "example_cloze": "Sie sprach mit einer {{c1::gezierten}} Stimme, die gar nicht zu ihr passte.",
     "usage_note_ru": "Неодобрительное.",
-    "usage_note_en": "Derogatory."
+    "usage_note_en": "Derogatory.",
+    "participle_of": "sich zieren",
+    "meaning_differs": true
   },
   {
     "id": "adjective-672",
@@ -9883,7 +9917,9 @@
     "example_en": "With dogged ambition she spent a whole year preparing for the marathon.",
     "example_cloze": "Mit {{c1::verbissenem}} Ehrgeiz bereitete sie sich ein ganzes Jahr auf den Marathon vor.",
     "usage_note_ru": "В значении «педантичный, слишком серьёзный» — разговорное.",
-    "usage_note_en": "Colloquial in the sense “pedantic, too serious”."
+    "usage_note_en": "Colloquial in the sense “pedantic, too serious”.",
+    "participle_of": "verbeißen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-936",
@@ -10040,7 +10076,9 @@
         "example_cloze": "Unser neuer Mitbewohner ist ziemlich {{c1::verschlossen}} und bleibt meistens in seinem Zimmer.",
         "example_usage": "Adjektiv"
       }
-    ]
+    ],
+    "participle_of": "verschließen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-948",
@@ -10102,7 +10140,9 @@
       "vertrautesten",
       "vertrautester",
       "vertrautestes"
-    ]
+    ],
+    "participle_of": "vertrauen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-952",
@@ -10593,7 +10633,9 @@
     "example_en": "For her age, my niece is a remarkably thoughtful young woman.",
     "example_cloze": "Für ihr Alter ist meine Nichte eine erstaunlich {{c1::reflektierte}} junge Frau.",
     "usage_note_ru": "eine reflektierte Haltung — обдуманная позиция. Также форма глагола reflektieren «размышлять; отражать»: Die Glasfassade reflektiert das Abendlicht. — Стеклянный фасад отражает вечерний свет.",
-    "usage_note_en": "eine reflektierte Haltung — a considered stance. Also a form of the verb reflektieren 'to reflect (on); to reflect (light)': Die Glasfassade reflektiert das Abendlicht. — The glass facade reflects the evening light."
+    "usage_note_en": "eine reflektierte Haltung — a considered stance. Also a form of the verb reflektieren 'to reflect (on); to reflect (light)': Die Glasfassade reflektiert das Abendlicht. — The glass facade reflects the evening light.",
+    "participle_of": "reflektieren",
+    "meaning_differs": true
   },
   {
     "id": "adjective-993",
@@ -10626,7 +10668,9 @@
     "example_ru": "Отпуск мы провели в уединённом крестьянском доме в горах.",
     "example_en": "We spent our holiday in a remote farmhouse in the mountains.",
     "example_cloze": "Unseren Urlaub haben wir in einem {{c1::abgelegenen}} Bauernhaus in den Bergen verbracht.",
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "abliegen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-996",
@@ -10769,7 +10813,9 @@
     "example_en": "A little more politeness would be entirely appropriate in this situation.",
     "example_cloze": "Ein bisschen mehr Höflichkeit wäre in dieser Situation durchaus {{c1::angebracht}}.",
     "usage_note_ru": "Также форма глагола anbringen — прикреплять: Das Schild ist neu angebracht — Табличку недавно повесили.",
-    "usage_note_en": "Also a form of anbringen — to fix, attach: Das Schild ist neu angebracht — The sign has just been put up."
+    "usage_note_en": "Also a form of anbringen — to fix, attach: Das Schild ist neu angebracht — The sign has just been put up.",
+    "participle_of": "anbringen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-1008",
@@ -12100,7 +12146,9 @@
     "example_en": "The crafty dealer sold us a hugely overpriced car.",
     "example_cloze": "Der {{c1::gerissene}} Händler hat uns ein völlig überteuertes Auto verkauft.",
     "usage_note_ru": "Не путать с формой глагола reißen: Das Seil ist gerissen — Верёвка порвалась.",
-    "usage_note_en": "Not to be confused with the verb form of reißen: Das Seil ist gerissen — The rope has snapped."
+    "usage_note_en": "Not to be confused with the verb form of reißen: Das Seil ist gerissen — The rope has snapped.",
+    "participle_of": "reißen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-1127",
@@ -12166,7 +12214,9 @@
     "example_en": "At the end the orchestra played a slow, solemn piece by Bach.",
     "example_cloze": "Zum Schluss spielte das Orchester ein langsames, {{c1::getragenes}} Stück von Bach.",
     "usage_note_ru": "«Ношеный» — форма глагола tragen: getragene Kleidung — ношеная одежда.",
-    "usage_note_en": "“Worn” is a form of the verb tragen: getragene Kleidung — worn, second-hand clothes."
+    "usage_note_en": "“Worn” is a form of the verb tragen: getragene Kleidung — worn, second-hand clothes.",
+    "participle_of": "tragen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-1133",
@@ -14464,7 +14514,9 @@
     "example_en": "The company is still working with completely outdated software.",
     "example_cloze": "Die Firma arbeitet immer noch mit einer völlig {{c1::überholten}} Software.",
     "usage_note_ru": "Также Partizip II от überholen — обогнать; отремонтировать (машину, двигатель).",
-    "usage_note_en": "Also the past participle of überholen — to overtake; to overhaul (a car, engine)."
+    "usage_note_en": "Also the past participle of überholen — to overtake; to overhaul (a car, engine).",
+    "participle_of": "überholen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-1339",
@@ -15590,7 +15642,9 @@
         "pattern": "auf + Akkusativ"
       }
     ],
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "versitzen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-1444",
@@ -16114,7 +16168,9 @@
     "example_cloze": "Früher nannte man solche Kinder einfach {{c1::zurückgeblieben}}.",
     "usage_note_ru": "Часто неодобрительное (может звучать оскорбительно). В значении «оставшийся, отставший» — форма глагола zurückbleiben.",
     "usage_note_en": "Often derogatory (can sound offensive). In the sense 'left behind' it is a form of the verb zurückbleiben.",
-    "passive": "none"
+    "passive": "none",
+    "participle_of": "zurückbleiben",
+    "meaning_differs": true
   },
   {
     "id": "adjective-1492",
@@ -17003,7 +17059,9 @@
       }
     ],
     "usage_note_ru": "Также форма глагола verlassen — покидать (Partizip II совпадает с инфинитивом). sich verlassen fühlen — чувствовать себя покинутым (не путать с sich verlassen auf — полагаться на).",
-    "usage_note_en": "Also a form of the verb verlassen — to leave (the Partizip II is the same as the infinitive). sich verlassen fühlen — to feel abandoned (not to be confused with sich verlassen auf — to rely on)."
+    "usage_note_en": "Also a form of the verb verlassen — to leave (the Partizip II is the same as the infinitive). sich verlassen fühlen — to feel abandoned (not to be confused with sich verlassen auf — to rely on).",
+    "participle_of": "verlassen",
+    "meaning_differs": true
   },
   {
     "id": "adjective-1570",

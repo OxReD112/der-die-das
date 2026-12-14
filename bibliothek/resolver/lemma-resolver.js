@@ -3583,7 +3583,12 @@ function apostropheText(text) {
       const lexical = groups.filter(g => !g.kind && !g.unresolved && g.meanings?.length);
       // The candidate of an external group: our noun card replaces the external noun of its word (see above).
       const candidateFor = group => {
-        const own = (lemmas.get(norm(group.word)) || []).filter(e => e.type === canonicalPos(group.pos));
+        // (our noun card takes a form only when the form is in its own declension — ownNounForm; when our cards of this noun have none of
+        // them the form, the outside noun of the same word does not bring it either: our card decides the word's declension — Englischen is
+        // no form of das Englisch, den Posten no plural of die Post (plural «—»); advisor 14.12)
+        const ownOfPos = (lemmas.get(norm(group.word)) || []).filter(e => e.type === canonicalPos(group.pos));
+        const own = ownOfPos.filter(e => e.type !== 'Nomen' || norm(group.word) === key || ownNounForm(e, key, outsidePlural(groups, key, group.word)));
+        if (!own.length && ownOfPos.some(e => e.type === 'Nomen')) return [];
         // our noun card replaces the external noun of its word; the external meanings of a gender none of our cards has (der Tor «fool» beside
         // our das Tor) ride on our card as otherGenderNoun — no candidate of its own, so no window; externalGenderAgreement chooses it only when
         // the form rules our card's gender out (Der Tor lachte)
@@ -5615,8 +5620,15 @@ function apostropheText(text) {
     // One substantivation producer: nominal readings and their proposals for the
     // selection core (nominalized-person, nominalized-noun).
     function nominalizedReadings(word, context, candidates) {
-      const noun = infinitiveNoun(word,context) || adjectiveNoun(word,context) || generalInfinitiveNoun(word,context,candidates) ||
+      let noun = infinitiveNoun(word,context) || adjectiveNoun(word,context) || generalInfinitiveNoun(word,context,candidates) ||
         (personNouns(word,context) ? null : generalAdjectiveNoun(word,context,candidates));
+      // (one reading after every word of quantity: after etwas the outside noun of this very nominalization is its meaning too, as after
+      // viel / nichts — etwas Neues «something new» in English, the reading by its parts where a language has no such word; rule 8.12,
+      // advisor 13.12)
+      if (noun?.usage?.kind === "adjective" && noun.usage.marker && !noun.usage.noun) {
+        const general = generalAdjectiveNoun(word,context,candidates);
+        if (general?.usage?.noun && general.usage.base === noun.usage.base) noun = {...noun, usage:{...noun.usage, noun:general.usage.noun}};
+      }
       let people = personNouns(word,context);
       // both genders fit (die Reisenden, den Reisenden): one der / die card of the pair, as an own card declined like an adjective shows it
       // (der/die Angestellte) — not the window of the two
@@ -13278,7 +13290,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // Does the hätte / wäre group stay without a link (a degree word or a request adverb before the participle, an object clause after)?
     function conditionalGuard(tokens,tail,start,end,indices,head = null) {
       const before = norm(tokens[tail-1]?.[0] ?? "");
-      if (adjectivalForm(tokens[tail][0]) && !participleAdjectiveCard(tokens[tail][0]) &&
+      // (a reflexive sich in the part keeps the reflexive group — hätten sich … verhalten: sich in the link — also for our card of its own
+      // meaning; advisor 13.12)
+      const sich = indexRange(start, end).some(i => wordAt(tokens,i) === "sich");
+      if (adjectivalForm(tokens[tail][0]) && (!participleAdjectiveCard(tokens[tail][0]) || sich) &&
         !(head && head.e.word === "haben" && conditionalObject(tokens,head.i,tail,start,end))) return true;
       if (tail-1 > start && ["so","sehr","ganz","völlig","total","ziemlich","zu","äußerst","extrem","gänzlich","vollkommen","vollständig","stark","längst","recht"].includes(before)) return true;
       return indices.some(i => REQUEST_ADVERBS.includes(norm(tokens[i][0]))) && tail-1 > start && adjectivalForm(tokens[tail-1][0]) &&
@@ -13764,7 +13779,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // sein + a form that is an own adjective (Als er erwachsen war — «взрослый») is not the
         // Perfekt of a verb only the external dictionary knows (erwachsen «происходить»).
         // Not with a source (Daraus ist ein großer Schaden erwachsen, Aus der Freundschaft ist eine Liebe erwachsen).
-        if (head.e.word === "sein" && adjectivalForm(form) && !participleAdjectiveCard(form) && !indices.some(i => /^(?:aus|daraus|woraus|hieraus|draus)$/u.test(norm(tokens[i][0])))) continue;
+        // (also for our card of its own meaning — participle_of + meaning_differs: Das ist verschieden, not verscheiden; advisor 13.12)
+        if (head.e.word === "sein" && adjectivalForm(form) && !indices.some(i => /^(?:aus|daraus|woraus|hieraus|draus)$/u.test(norm(tokens[i][0])))) continue;
         // sein + a degree word + participle of an external
         // verb that the export also forms with haben is a state, not Perfekt
         // (völlig verdreckt, stark verwittert, stark abgetreten).
@@ -18268,6 +18284,28 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (!(modifiers.get(key) || []).some(r => r.kind === 'adjective' && r.entry.type === 'Adjektiv')) return false;
       return own.every(e => { const w = norm(e.word); return !['','s','es','n','en','e','ns'].some(t => w + t === key); });
     }
+    // The declension of our noun card by its own fields: the word, its genitive / old dative (-s, -es, -ses, -e, -ns, -ens), its plurals and their
+    // dative (-n); a masculine card also its weak singular (-n, -en: den Herrn, dem Jungen). A neuter or feminine card has no singular in
+    // -n / -en: das Englisch is not declined, Englischen is das Englische (advisor 14.12).
+    // (a record without its own article and plural — a light record — and a card declined like an adjective — das Ganze, des Ganzen;
+    // das Deutsche; ein Beamter by its declension_forms — keep every form the outside dictionary gives them. A card with a plural takes also
+    // a form the outside dictionary tags as a plural of this word — outsidePlural: a variant plural, die Jungs, die Taxen; a card without
+    // one does not: das Englisch)
+    function ownNounForm(entry, form, outsidePlural = false) {
+      if (!entry.article || typeof entry.plural !== "string" || /^(?:Adjektiv|Partizip)/u.test(String(entry.derived_from?.type || "")) ||
+        declinedAsAdjective(entry)) return true;
+      const word = norm(entry.word), key = norm(form), plurals = String(entry.plural || "").split(/\s*,\s*/u).map(norm).filter(p => p && p !== "—");
+      return ["", "s", "es", "ses", "e", "ns", "ens", ...(entry.article === "der" ? ["n", "en"] : [])].some(t => word + t === key) ||
+        plurals.some(p => p === key || p + "n" === key) || outsidePlural && plurals.length > 0;
+    }
+    // Does the outside dictionary give the form as a plural of the noun `lemma` — in the plural of the noun's own table (ding: dinger,
+    // dingern) or in a form note tagged plural?
+    function outsidePlural(groups, form, lemma) {
+      return (groups || []).some(g => !g.kind && norm(g.word) === norm(lemma) && canonicalPos(g.pos) === 'Nomen' &&
+          (g.noun?.plural || []).some(f => norm(f) === norm(form)) ||
+        g.kind === 'form-note' && (g.inflections || []).some(r => norm(r.form) === norm(form) &&
+          norm(r.lemma) === norm(lemma) && canonicalPos(r.pos) === 'Nomen' && (r.tags || []).includes('plural')));
+    }
     // Is the word an adjective as a noun in -e, in any degree (Neue, Bessere, Beste, Kranke)? After der it is a nominative masculine only — the dative /
     // genitive feminine is der Besten (advisor 4.12, п. 19г). A noun in -e (Katze, Ost-Grenze) is not: its der is the dative too. Our noun
     // cards decide first — any card of ours that is not declined like an adjective itself (declinedAsAdjective: die Katze, die Weise
@@ -19306,8 +19344,24 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
            // nach + a place name (not an own noun: nach dem Krieg, nach Argentinien verschlagen).
            wordAt(tokens,k) === "nach" && k+2 === index && /^\p{Lu}/u.test(tokens[k+1][0]) && !ownNoun(k+1) ||
            /^(?:in|an|auf)$/u.test(wordAt(tokens,k)) && /^(?:die|das)$/u.test(wordAt(tokens,(k+1))) && k+3 === index && /^\p{Lu}/u.test(tokens[k+2][0])));
-        if (!agent && !goal) return undefined;
+        // (a group of place in the part — a two-way preposition with the dative: am See, in der Stadt, über der Tür — is a sign of both:
+        // the window «adjective / verb», as for an adjective of Kaikki; not a preposition the adjective card governs with the dative;
+        // advisor 13.12, «Астронавт» D5)
+        const governed = new Set(own.flatMap(a => (a.item?.complements || []).map(x => String(x.pattern || "").match(/^(\p{L}+) \+ Dativ$/u)?.[1]).filter(Boolean)));
+        // (a group of time — am Abend, im Winter, in der Nacht: the time words of noun-classes.json — or of a noun made of an adjective —
+        // im Allgemeinen — is no place; reviewer 13.12)
+        const timeOrAdjectiveGroup = k => { for (let j = k + 1; j < index && j <= k + 4; j++) if (/^\p{Lu}/u.test(tokens[j][0])) { const n = wordAt(tokens,j);
+          return (nounClassSets || EMPTY_NOUN_CLASSES).time.has(n) || PERIOD_NOUN.test(n) || !!ownAdjectiveStemForm(n); } return false; };
+        // (in the part before the participle back to und / oder — not ich bin hier im Wald und bin verlassen —; am + a superlative is no
+        // place: am meisten gespannt)
+        let from = index - 1; while (from > left && !/^(?:und|oder)$/u.test(wordAt(tokens,from - 1))) from--;
+        const placeRange = Array.from({length:index-from},(_,d) => from+d);
+        const place = own.length > 0 && placeRange.some(k => SEIN.test(wordAt(tokens,k))) && placeRange.some(k =>
+          !governed.has(contractionPrepositionOf(wordAt(tokens,k)) ?? wordAt(tokens,k)) && prepositionPhraseCase(tokens,k,index-1) === "Dativ" &&
+          !(isContraction(wordAt(tokens,k)) && /sten$/u.test(wordAt(tokens,k+1))) && !timeOrAdjectiveGroup(k));
+        if (!agent && !goal && !place) return undefined;
         if (adjectiveSign(sentence,tokens,index,f.start,f.end)) return undefined;
+        if (!agent && !goal) return {candidates:[...own,...verbs,...f.candidates.filter(c => !own.includes(c) && !verbs.includes(c))],preferred:null,evidence:"participle-place-window"};
         return f.choose(verbs,"participle-verb-sign");
       },
       // sein + a participle with its own adjective card and an explicit sign -> the adjective.
@@ -20037,8 +20091,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (a dative plural noun ends in -n or -s: den Lärm is no dative, den Kindern is)
         const pluralDative = r => r.case === "dative" && r.number === "plural" && !/[ns]$/u.test(tokens[n][0]);
         const cases = new Set((withNoun ? rows.filter(r => r.use === "noun" && !pluralDative(r)) : alone).filter(agrees).map(r => r.case));
-        // (an accusative of time is no object: einige Jahre, die ganze Woche)
-        if (withNoun && timeNoun(n)) continue;
+        // (an accusative of time is no object: einige Jahre, die ganze Woche; nor one of measure: eine Handbreit / einen Schritt / drei Meter
+        // vom Tod entfernt — noun-classes.json; tests chat 13.12)
+        if (withNoun && (timeNoun(n) || (nounClassSets || EMPTY_NOUN_CLASSES).measure.has(norm(tokens[n][0])) || (nounClassSets || EMPTY_NOUN_CLASSES).extent.has(norm(tokens[n][0])))) continue;
         const end = withNoun ? n : i;
         if (noun(i-1) || groups.some(g => g.end === i-1 && g.withNoun) || end+1 < index && /^\p{Lu}/u.test(tokens[end+1][0])) cases.delete("genitive");
         if (cases.size) groups.push({start:i,end,withNoun,cases});
@@ -20073,7 +20128,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // as evidence for an accusative verb. This clue is deliberately narrow.
           // (an accusative of time is no object: einen Monat, den ganzen Tag — noun-classes.json)
           return nounIndex < index && /^[A-ZÄÖÜ]/u.test(tokens[nounIndex][0]) && !/[ns]$/iu.test(tokens[nounIndex][0]) &&
-            !(nounClassSets || EMPTY_NOUN_CLASSES).time.has(norm(tokens[nounIndex][0]));
+            !(nounClassSets || EMPTY_NOUN_CLASSES).time.has(norm(tokens[nounIndex][0])) && !(nounClassSets || EMPTY_NOUN_CLASSES).measure.has(norm(tokens[nounIndex][0])) &&
+            !(nounClassSets || EMPTY_NOUN_CLASSES).extent.has(norm(tokens[nounIndex][0]));
         })()));
       // (Habt ihr das gehört?, ich hab von ihm gehört, sie hat uns gehört — not gehören: ihr / uns / euch are
       // also nominative / accusative, and a pronoun after a preposition is that preposition's)
@@ -21457,12 +21513,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // only those listing the clicked form are its cards — ihm is dative of es «оно», never of impersonal es.
             const listsForm = item => (item.search_forms || []).some(f => norm(f) === norm(word));
             const siblings = lemmas.get(norm(group.word)) || [];
+            // (our noun card only for a form of its own declension — ownNounForm: Englischen is no form of das Englisch)
             const main = siblings.filter(item => partOfSpeech && item.type === partOfSpeech &&
+              !(item.type === "Nomen" && norm(group.word) !== norm(word) && !ownNounForm(item, word, outsidePlural(morphology.groups, word, group.word))) &&
               !(verbalNoun(item) && !norm(word).startsWith(norm(item.word))) &&
               !(item.type === "Pronomen" && !listsForm(item) && siblings.some(other => other !== item && other.type === "Pronomen" && listsForm(other))) &&
               !(item.inflected_only && (afterAm || norm(word) === norm(item.word))));
             // the bare word of a card met only inflected (meist — die meisten): neither that card nor its external group
             if (!main.length && siblings.some(item => item.type === partOfSpeech && item.inflected_only && norm(word) === norm(item.word))) continue;
+            // (none of our cards of this noun has the form: the outside noun of the same word does not bring it either — den Posten, die Post)
+            if (!main.length && partOfSpeech === "Nomen" && norm(group.word) !== norm(word) &&
+              siblings.some(item => item.type === "Nomen") && siblings.filter(item => item.type === "Nomen").every(item =>
+                !ownNounForm(item, word, outsidePlural(morphology.groups, word, group.word)))) continue;
             for (const item of main) dictionaryForms.add(item.id);
             candidates.push(...main.map(mainCandidate));
             // A verb of the Russian dictionary alone (überbaut — überbauen, abgeformt — abformen) is a candidate without English text.
@@ -28988,7 +29050,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (c && norm(c.lemma).replace(/^sich\s+/u, "").startsWith(w) && norm(c.lemma) !== w) return result;
       const adjective = cands.find(x => isAdj(x) && norm(x.lemma) === w && x.source === "main") || cands.find(x => isAdj(x) && norm(x.lemma) === w);
       const adverb = cands.find(x => isAdv(x) && norm(x.lemma) === w && x.source === "main") || cands.find(x => isAdv(x) && norm(x.lemma) === w);
-      if (!adjective && !adverb) return result;
+      // (no adjective or adverb of the form: the verb's own participle, «Partizip II · От …» — er schüttelt verwundert den Kopf; one part,
+      // one finite verb: advisor 13.12, «Астронавт» D4)
+      // (a Partizip I — schreiend, herabhängend — keeps its own usage)
+      // (a Partizip II never ends in -d: a Partizip I keeps its own usage — schreiend, and lächelnd, zitternd of -eln / -ern; Mac run 13.12)
+      const participleVerb = !adjective && !adverb && !/d$/u.test(w) ? cands.find(x => canonicalPos(x.pos) === "Verb" && !x.construction) : null;
+      if (!adjective && !adverb && !participleVerb) return result;
       // (two own cards of the spelling — adjective and adverb with separate meanings, ausgehend — are a meaning choice of their own)
       if (cands.filter(x => (isAdj(x) || isAdv(x)) && x.source === "main" && norm(x.lemma) === w).length > 1) return result;
       let rows = [];
@@ -28998,9 +29065,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const participle = verbRows.some(x => x.kind === "participle") || /end$/u.test(w) && verbRows.length === 0;
       // (a finite reading of the same spelling is no obstacle — er verdutzt, wir entschieden: the full finite verb of another lemma
       // in the part, or the modifier after it, shows the participle; an infinitive / imperative reading is: eine Komposition ergeben)
-      if (!participle || verbRows.some(x => ["infinitive","imperative"].includes(x.kind))) return result;
+      if (!participle) return result;
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence, "participleModifier"), at = clickedTokenIndex(tokens, context.tokenOffset, word);
       if (at < 0) return result;
+      // (an infinitive reading stays, except for a part that opens with the participle and von, with no finite verb in it — Ein Haus,
+      // umgeben von Bäumen; an imperative reading stays only on the first place of its clause — the imperative opens it: Betont es!;
+      // in the middle of a part with another finite verb it is the participle: Sie spricht betont ruhig; advisor 13.12, D4)
+      const imperativeToo = verbRows.some(x => x.kind === "imperative");
+      if (verbRows.some(x => x.kind === "infinitive") && !participleOpensVonPart(sentence, tokens, at)) return result;
       // (a capital only at the start of the sentence: Strahlend hell und kalt zog der Morgen herauf)
       if (/^\p{Lu}/u.test(word) && !(at === 0 || /[.!?:„“”"«»]\s*$/u.test(tokenGap(sentence,tokens,(at - 1),at)))) return result;
       const EDGE = GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL;
@@ -29010,6 +29082,26 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const low = k => norm(tokens[k][0]);
       const AUX = /^(?:habe|hab|hast|hat|haben|habt|hatte|hattest|hatten|hattet|hätte|hätten|hättest|hättet|bin|bist|ist|sind|seid|sein|war|warst|waren|wart|wäre|wären|wärst|sei|seien|gewesen|werde|wirst|wird|werden|werdet|wurde|wurden|würde|würden|worden|geworden|ward)$/u;
       const part = []; for (let k = begin; k <= end; k++) part.push(k);
+      // (the verb's participle when the form has no adjective or adverb card)
+      const verbParticiple = participleVerb && {...participleVerb, usage:{kind:"participle-II", role:"adverbial", form:word, base:participleVerb.lemma}};
+      // (the candidates with the verb's participle in place of the verb)
+      const withParticiple = pick => pick === verbParticiple ? cands.map(x => x === participleVerb ? verbParticiple : x) : cands;
+      // (only without an adjective or adverb card: with one — geliebt von allen, begleitet von ihrem Mann — the verb's own rules decide, as before)
+      // (shown as the participle phrase shows it — «Verb · Partizip II»: begleitet von ihrem Mann)
+      if (verbParticiple && participleOpensVonPart(sentence, tokens, at)) { const pick = {...participleVerb, formFeatures:{...(participleVerb.formFeatures || {}), tense:"Partizip II"}};
+        return {...result, candidates:cands.map(x => x === participleVerb ? pick : x), selected:pick, preferred:pick, status:"resolved", evidence:"participle-von-part"}; }
+      // (a spelling that is also an imperative — or, for ihr, a finite form: Ihr benutzt wohl eure Augen nicht — is the participle only inside
+      // a group (ein verdammt guter …) or beside another finite verb of its clause (sprach er ganz verwundert): one part, one finite verb)
+      if (imperativeToo) {
+        let first = at; while (first > begin && !/^(?:und|oder|aber|sondern|denn|doch)$/u.test(low(first - 1))) first--;
+        let last = at; while (last < end && !/^(?:und|oder|aber|sondern|denn|doch)$/u.test(low(last + 1))) last++;
+        // (not after a personal pronoun — ihr / sie as a determiner and as the subject are one spelling)
+        const inGroup = at > first && !PERSONAL_PRONOUN_WORD.test(low(at - 1)) && (ARTICLE_WORD.test(low(at - 1)) || DETERMINER_WORD.test(low(at - 1)) || prepositions.has(low(at - 1)));
+        let otherFinite = false;
+        for (let k = first; k <= last && !otherFinite; k++) if (k !== at && (/^\p{Ll}/u.test(tokens[k][0]) || k === 0) && finiteVerbToken(tokens[k]) &&
+          !(forms.get(low(k)) || []).some(e => ["article","Pronomen","preposition","Konjunktion"].includes(e.type))) otherFinite = true;
+        if (first === at || !inGroup && !otherFinite) return result;
+      }
       // (the span for auxiliaries goes past quotes and brackets — wurde die … von "steueroptimierten Anlagestrategien" spezialisierte
       // Bankhaus … gegründet; bekommen / kriegen / erhalten + participle is the bekommen-passive: Er bekam ihn geschickt)
       let ab = partStartAt(sentence,tokens,at,byMarks(GAP_SENTENCE_DASHES_ELLIPSIS,true));
@@ -29090,7 +29182,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
         // (the adverb card when it is ours; else our adjective card — a German adjective is its adverb too —; else the external adverb,
         // else the adjective: no translation decides, the same in every language — Ihm war allmählich entschieden übel)
-        if (mod) { const pick = adverb && adverb.source === "main" ? adverb : adjective?.source === "main" ? adjective : adverb || adjective; return {...result, selected:pick, preferred:pick, status:"resolved", evidence:"participle-before-modifier"}; }
+        if (mod) { const pick = adverb && adverb.source === "main" ? adverb : adjective?.source === "main" ? adjective : adverb || adjective || verbParticiple; return {...result, candidates:withParticiple(pick), selected:pick, preferred:pick, status:"resolved", evidence:"participle-before-modifier"}; }
       }
       if (wide.some(k => AUX.test(low(k)))) return result;
       // (the participle + a verb of its part is a dictionary verb — verloren ging (verlorengehen), gefangen zu nehmen (gefangennehmen))
@@ -29118,7 +29210,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (k > begin && (ARTICLE_WORD.test(low(k - 1)) || prepositions.has(low(k - 1)) || /^(?:mein|dein|sein|ihr|unser|euer|eur|kein|dies|jen|jed|manch|welch|solch)\p{L}*$/u.test(low(k - 1)))) return false;
         const fin = (verbAnalyses.get(low(k)) || []).filter(a => a.kind === "finite");
         return fin.length > 0 && !fin.some(a => FULL_NOT.has(a.base) || ownBases.has(a.base)); });
-      if (!finiteFull || !adjective) return result;
+      if (!finiteFull || !(adjective || verbParticiple)) return result;
       // (the participle has no own dependent before it in its part — only the verb, the subject / an object pronoun, a name, or a degree
       // word of the existing lists stand right before it: Ron sah ihn verdutzt an, sagte Dumbledore strahlend, ganz verdutzt; not
       // an die Wand gedrückt, den Rücken gebeugt, äußerst wohlwollend aufgenommen — a form sign, not the meaning of the card)
@@ -29131,7 +29223,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       let p = at - 1;
       if (p >= begin && (ATTRIBUTE_DEGREE_WORDS.has(low(p)) || STATE_DEGREE_WORDS.includes(low(p)) || HOW_MUCH_DEGREE_WORDS.includes(low(p)))) p--;
       if (p >= begin && !finiteAt(p) && !PRON.test(low(p)) && !nameAt(p)) return result;
-      return {...result, selected:adjective, preferred:adjective, status:"resolved", evidence:"participle-manner-middle"};
+      const manner = adjective || verbParticiple;
+      return {...result, candidates:withParticiple(manner), selected:manner, preferred:manner, status:"resolved", evidence:"participle-manner-middle"};
+    }
+    // A part that opens with a participle right after a comma, von after it and no finite verb or personal pronoun in the part: the
+    // participle describes the noun before (Ein Haus, umgeben von Bäumen; not …, umgeben wir das Beet; advisor 13.12, «Астронавт» D4).
+    function participleOpensVonPart(sentence, tokens, at) {
+      if (at < 1 || !/,\s*$/u.test(tokenGap(sentence,tokens,at - 1,at)) || norm(tokens[at + 1]?.[0] ?? "") !== "von" || !/^\s+$/u.test(tokenGap(sentence,tokens,at,at + 1))) return false;
+      const end = partEndAt(sentence,tokens,at,byMarks(GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL,true));
+      for (let k = at + 2; k <= end; k++) if (finiteVerbToken(tokens[k]) || PERSONAL_PRONOUN_WORD.test(norm(tokens[k][0]))) return false;
+      // (two capital words in a row after von — von Beruf Lehrer — are a group and an object of their own: no phrase of the participle)
+      for (let k = at + 2; k < end; k++) if (/^\p{Lu}/u.test(tokens[k][0]) && /^\p{Lu}/u.test(tokens[k + 1][0]) && /^\s+$/u.test(tokenGap(sentence,tokens,k,k + 1))) return false;
+      return true;
     }
     // The participle of a verb with sein only right before a form of werden is no passive (a sein verb has
     // none): when the form has an own adjective card, it is the adjective and werden «become» — Man muss erwachsen werden (not erwachsen
