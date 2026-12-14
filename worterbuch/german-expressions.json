@@ -3321,40 +3321,6 @@
         "order": "fixed",
         "scope": "adjacent",
         "anchor": 0
-      },
-      {
-        "parts": [
-          {
-            "form": "ab"
-          },
-          {
-            "form": "und"
-          },
-          {
-            "form": "an",
-            "not_next": [
-              "Hause",
-              "Ende",
-              "Bett",
-              "Fuß",
-              "Boden",
-              "Tisch",
-              "dem",
-              "der",
-              "einem",
-              "einer",
-              "seinem",
-              "seiner",
-              "ihrem",
-              "ihrer",
-              "meinem",
-              "meiner"
-            ]
-          }
-        ],
-        "order": "fixed",
-        "scope": "adjacent",
-        "anchor": 0
       }
     ],
     "tests": {
@@ -3362,8 +3328,6 @@
         "Ab und zu gehen wir am Wochenende ins Theater.",
         "Wir selbst gehen dort ab und zu Essen, obwohl wir ganz in der Nähe wohnen.",
         "Er ruft mich ab und zu an.",
-        "Ab und an trinke ich einen Kaffee.",
-        "Ich sehe ab und an den Nachbarn im Garten.",
         "Er kommt ab und zu spät nach Hause.",
         "Sie hört ab und zu ihr Lieblingslied."
       ],
@@ -4080,8 +4044,8 @@
     "type": "Ausdruck",
     "group": "fixed_expression",
     "word": "auf und davon",
-    "translation_ru": "прочь, (и) был таков; смыться, удрать (sich auf und davon machen)",
-    "translation_en": "off and away, gone; to make off, to run off (sich auf und davon machen)",
+    "translation_ru": "(разг.) прочь, (и) был таков; (разг.) смыться, удрать (sich auf und davon machen)",
+    "translation_en": "(colloquial) off and away, gone; (colloquial) to make off, to run off (sich auf und davon machen)",
     "example_de": "Als wir zurückkamen, war die Katze längst auf und davon.",
     "example_ru": "Когда мы вернулись, кошки давно и след простыл.",
     "example_en": "When we came back, the cat was long gone.",
@@ -36185,6 +36149,62 @@
         ],
         "order": "fixed",
         "scope": "adjacent",
+        "anchor": 0
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "den Mund"
+            ],
+            "not_after": [
+              "vor",
+              "an",
+              "in",
+              "über",
+              "auf",
+              "unter",
+              "hinter",
+              "zwischen",
+              "um",
+              "durch",
+              "für",
+              "gegen",
+              "aus",
+              "mit",
+              "von",
+              "zu",
+              "bei"
+            ],
+            "next_mark": [
+              "nicht ",
+              "nie "
+            ]
+          },
+          {
+            "form": [
+              "{halten}"
+            ],
+            "not_after": [
+              "zu",
+              "geschlossen",
+              "offen",
+              "auf",
+              "fest",
+              "an",
+              "ans",
+              "dicht",
+              "nahe",
+              "nah",
+              "ganz",
+              "zum",
+              "zur",
+              "hin"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
         "anchor": 0
       },
       {
@@ -77186,17 +77206,19 @@
     "id": "expression-524",
     "type": "Ausdruck",
     "group": "support_verb_construction",
-    "word": "außer Kraft treten",
-    "translation_ru": "утрачивать силу, переставать действовать",
-    "translation_en": "to cease to be in force, to lapse",
+    "word": "außer Kraft treten, sein",
+    "translation_ru": "утрачивать силу, переставать действовать; быть недействительным (не действовать)",
+    "translation_en": "to cease to be in force, to lapse; to be no longer in force",
     "example_de": "Die alte Hausordnung tritt Ende des Monats außer Kraft.",
     "example_ru": "Старые правила дома утрачивают силу в конце месяца.",
     "example_en": "The old house rules cease to apply at the end of the month.",
     "notes_ru": [
-      "Противоположность: in Kraft treten."
+      "О законах, правилах, договорах. Со sein: Die Sonderregel ist seit Januar außer Kraft. — Особое правило с января не действует.",
+      "Противоположность: in Kraft treten, sein."
     ],
     "notes_en": [
-      "Opposite: in Kraft treten."
+      "Of laws, rules, contracts. With sein: Die Sonderregel ist seit Januar außer Kraft. — The special rule has not applied since January.",
+      "Opposite: in Kraft treten, sein."
     ],
     "related_ids": [
       "noun-1251",
@@ -77204,7 +77226,7 @@
       "expression-502"
     ],
     "source_url": "https://www.duden.de/rechtschreibung/Kraft_Energie",
-    "source": "Duden, Kraft 6, Wendungen: «außer Kraft treten (seine Wirkung, Gültigkeit verlieren)»",
+    "source": "Duden, Kraft 6, Wendungen: «außer Kraft treten, sein (seine Wirkung, Gültigkeit verlieren: der Befehl ist außer Kraft)»",
     "wortschatz_excluded": true,
     "match": [
       {
@@ -77302,6 +77324,116 @@
           "hinzu",
           "entgegen"
         ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{sein}",
+              "zu {sein}"
+            ],
+            "not_clause_has": [
+              "{treten}",
+              "{setzen}"
+            ]
+          },
+          {
+            "form": [
+              "außer Kraft"
+            ],
+            "not_coordinated": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "außer Kraft"
+            ],
+            "not_coordinated": true
+          },
+          {
+            "form": [
+              "{sein}",
+              "zu {sein}"
+            ],
+            "not_clause_has": [
+              "{treten}",
+              "{setzen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
       }
     ],
     "tests": {
@@ -77309,11 +77441,15 @@
         "Die alte Hausordnung tritt Ende des Monats außer Kraft.",
         "Die Regel tritt im Mai außer Kraft.",
         "Wann tritt das Gesetz außer Kraft?",
-        "Die Regel ist außer Kraft getreten."
+        "Die Regel ist außer Kraft getreten.",
+        "Das Gesetz ist außer Kraft.",
+        "Die Regel war seit Jahren außer Kraft."
       ],
       "negative": [
         "Das Gesetz tritt in Kraft.",
-        "Er tritt mit Kraft gegen die Tür."
+        "Er tritt mit Kraft gegen die Tür.",
+        "Er ist außer sich.",
+        "Das steht außer Frage."
       ]
     }
   },
@@ -79986,12 +80122,8 @@
             "form": [
               "mir",
               "dir",
-              "ihm",
-              "ihr",
               "uns",
-              "euch",
-              "ihnen",
-              "Ihnen"
+              "euch"
             ]
           }
         ],
@@ -80044,12 +80176,8 @@
             "form": [
               "mir",
               "dir",
-              "ihm",
-              "ihr",
               "uns",
-              "euch",
-              "ihnen",
-              "Ihnen"
+              "euch"
             ]
           },
           {
@@ -80118,12 +80246,8 @@
             "form": [
               "mir",
               "dir",
-              "ihm",
-              "ihr",
               "uns",
-              "euch",
-              "ihnen",
-              "Ihnen"
+              "euch"
             ]
           }
         ],
@@ -80178,12 +80302,8 @@
             "form": [
               "mir",
               "dir",
-              "ihm",
-              "ihr",
               "uns",
-              "euch",
-              "ihnen",
-              "Ihnen"
+              "euch"
             ]
           },
           {
@@ -80236,12 +80356,8 @@
             "form": [
               "mir",
               "dir",
-              "ihm",
-              "ihr",
               "uns",
-              "euch",
-              "ihnen",
-              "Ihnen"
+              "euch"
             ]
           },
           {
@@ -80302,12 +80418,8 @@
             "form": [
               "mir",
               "dir",
-              "ihm",
-              "ihr",
               "uns",
-              "euch",
-              "ihnen",
-              "Ihnen"
+              "euch"
             ]
           },
           {
@@ -80533,12 +80645,8 @@
             "form": [
               "mir",
               "dir",
-              "ihm",
-              "ihr",
               "uns",
-              "euch",
-              "ihnen",
-              "Ihnen"
+              "euch"
             ]
           }
         ],
@@ -80591,12 +80699,8 @@
             "form": [
               "mir",
               "dir",
-              "ihm",
-              "ihr",
               "uns",
-              "euch",
-              "ihnen",
-              "Ihnen"
+              "euch"
             ]
           },
           {
@@ -80669,12 +80773,8 @@
             "form": [
               "mir",
               "dir",
-              "ihm",
-              "ihr",
               "uns",
-              "euch",
-              "ihnen",
-              "Ihnen"
+              "euch"
             ]
           }
         ],
@@ -80731,12 +80831,8 @@
             "form": [
               "mir",
               "dir",
-              "ihm",
-              "ihr",
               "uns",
-              "euch",
-              "ihnen",
-              "Ihnen"
+              "euch"
             ]
           },
           {
@@ -80789,12 +80885,8 @@
             "form": [
               "mir",
               "dir",
-              "ihm",
-              "ihr",
               "uns",
-              "euch",
-              "ihnen",
-              "Ihnen"
+              "euch"
             ]
           },
           {
@@ -80857,12 +80949,8 @@
             "form": [
               "mir",
               "dir",
-              "ihm",
-              "ihr",
               "uns",
-              "euch",
-              "ihnen",
-              "Ihnen"
+              "euch"
             ]
           },
           {
@@ -84807,6 +84895,938 @@
       ],
       "negative": [
         "Er ist im Unrecht."
+      ]
+    }
+  },
+  {
+    "id": "expression-559",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "sich aus dem Staub machen",
+    "translation_ru": "(разг.) смыться, удрать, улизнуть",
+    "translation_en": "(colloquial) to make off, to clear off, to slip away",
+    "example_de": "Als die Polizei kam, hatten sich die Diebe längst aus dem Staub gemacht.",
+    "example_ru": "Когда приехала полиция, воры давно смылись.",
+    "example_en": "When the police arrived, the thieves had long since made off.",
+    "notes_ru": [
+      "Быстро и незаметно уйти. Возвратное местоимение — Akkusativ: Er macht sich aus dem Staub. Ich mache mich aus dem Staub.",
+      "Встречается и старая форма: aus dem Staube.",
+      "Не путать: den Staub vom Tisch wischen — вытирать пыль со стола (буквально)."
+    ],
+    "notes_en": [
+      "To leave quickly and unnoticed. The reflexive pronoun is Akkusativ: Er macht sich aus dem Staub. Ich mache mich aus dem Staub.",
+      "The old form aus dem Staube also occurs.",
+      "Do not confuse: den Staub vom Tisch wischen — to wipe the dust off the table (literal)."
+    ],
+    "related_ids": [
+      "noun-1588",
+      "verb-006"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Staub",
+    "source": "Duden, Staub, Wendungen: «sich aus dem Staub[e] machen (umgangssprachlich: sich [rasch und unbemerkt] entfernen)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          },
+          {
+            "reflexive": true
+          },
+          {
+            "form": [
+              "aus dem Staub",
+              "aus dem Staube"
+            ],
+            "not_next_determiner": true,
+            "not_clause_has": [
+              "nichts"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ],
+        "other_accusative": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          },
+          {
+            "form": [
+              "aus dem Staub",
+              "aus dem Staube"
+            ],
+            "not_next_determiner": true,
+            "not_clause_has": [
+              "nichts"
+            ]
+          },
+          {
+            "reflexive": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ],
+        "other_accusative": true
+      },
+      {
+        "parts": [
+          {
+            "reflexive": true
+          },
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          },
+          {
+            "form": [
+              "aus dem Staub",
+              "aus dem Staube"
+            ],
+            "not_next_determiner": true,
+            "not_clause_has": [
+              "nichts"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ],
+        "other_accusative": true
+      },
+      {
+        "parts": [
+          {
+            "reflexive": true
+          },
+          {
+            "form": [
+              "aus dem Staub",
+              "aus dem Staube"
+            ],
+            "not_next_determiner": true,
+            "not_clause_has": [
+              "nichts"
+            ]
+          },
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ],
+        "other_accusative": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "aus dem Staub",
+              "aus dem Staube"
+            ],
+            "not_next_determiner": true,
+            "not_clause_has": [
+              "nichts"
+            ]
+          },
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          },
+          {
+            "reflexive": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ],
+        "other_accusative": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "aus dem Staub",
+              "aus dem Staube"
+            ],
+            "not_next_determiner": true,
+            "not_clause_has": [
+              "nichts"
+            ]
+          },
+          {
+            "reflexive": true
+          },
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ],
+        "other_accusative": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er macht sich aus dem Staub.",
+        "Sie hat sich aus dem Staube gemacht."
+      ],
+      "negative": [
+        "Er wischt den Staub vom Tisch.",
+        "Er macht den Staub weg."
+      ]
+    }
+  },
+  {
+    "id": "expression-560",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "sich (Dativ) einen Kopf machen",
+    "translation_ru": "(разг.) ломать голову, беспокоиться, заморачиваться (из-за чего-либо)",
+    "translation_en": "(colloquial) to worry, to rack one's brains (about something)",
+    "example_de": "Mach dir keinen Kopf, das kriegen wir schon hin!",
+    "example_ru": "Не заморачивайся, мы с этим справимся!",
+    "example_en": "Don't worry about it, we'll manage!",
+    "notes_ru": [
+      "Чаще с отрицанием: Mach dir keinen Kopf! — Не переживай, не заморачивайся!",
+      "Возвратное местоимение — Dativ: Ich mache mir einen Kopf um die Prüfung. Из-за чего — um, über + Akkusativ или darum, darüber.",
+      "Не путать: sich den Kopf stoßen — удариться головой (буквально)."
+    ],
+    "notes_en": [
+      "Usually negated: Mach dir keinen Kopf! — Don't worry, don't stress about it!",
+      "The reflexive pronoun is Dativ: Ich mache mir einen Kopf um die Prüfung. About what — um, über + Akkusativ or darum, darüber.",
+      "Do not confuse: sich den Kopf stoßen — to bump one's head (literal)."
+    ],
+    "related_ids": [
+      "noun-077",
+      "verb-006"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Kopf",
+    "source": "Duden, Kopf, Wendungen: «sich <Dativ> einen Kopf machen (umgangssprachlich: sich Gedanken machen, über etwas nachdenken: darum/darüber mache ich mir doch keinen Kopf)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          },
+          {
+            "reflexive": "dative"
+          },
+          {
+            "form": [
+              "einen Kopf",
+              "keinen Kopf"
+            ],
+            "not_next": [
+              "aus",
+              "größer",
+              "kleiner",
+              "kürzer",
+              "länger",
+              "höher"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          },
+          {
+            "form": [
+              "einen Kopf",
+              "keinen Kopf"
+            ],
+            "not_next": [
+              "aus",
+              "größer",
+              "kleiner",
+              "kürzer",
+              "länger",
+              "höher"
+            ]
+          },
+          {
+            "reflexive": "dative"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "reflexive": "dative"
+          },
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          },
+          {
+            "form": [
+              "einen Kopf",
+              "keinen Kopf"
+            ],
+            "not_next": [
+              "aus",
+              "größer",
+              "kleiner",
+              "kürzer",
+              "länger",
+              "höher"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "reflexive": "dative"
+          },
+          {
+            "form": [
+              "einen Kopf",
+              "keinen Kopf"
+            ],
+            "not_next": [
+              "aus",
+              "größer",
+              "kleiner",
+              "kürzer",
+              "länger",
+              "höher"
+            ]
+          },
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "einen Kopf",
+              "keinen Kopf"
+            ],
+            "not_next": [
+              "aus",
+              "größer",
+              "kleiner",
+              "kürzer",
+              "länger",
+              "höher"
+            ]
+          },
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          },
+          {
+            "reflexive": "dative"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "einen Kopf",
+              "keinen Kopf"
+            ],
+            "not_next": [
+              "aus",
+              "größer",
+              "kleiner",
+              "kürzer",
+              "länger",
+              "höher"
+            ]
+          },
+          {
+            "reflexive": "dative"
+          },
+          {
+            "form": [
+              "{machen}",
+              "zu {machen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ]
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Mach dir keinen Kopf!",
+        "Ich mache mir einen Kopf darüber."
+      ],
+      "negative": [
+        "Er macht einen Kopf aus Ton.",
+        "Er stößt sich den Kopf."
+      ]
+    }
+  },
+  {
+    "id": "expression-561",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "ab und an",
+    "translation_ru": "иногда, время от времени",
+    "translation_en": "now and then, from time to time",
+    "example_de": "Ab und an treffe ich meinen alten Lehrer im Park.",
+    "example_ru": "Время от времени я встречаю своего старого учителя в парке.",
+    "example_en": "Now and then I meet my old teacher in the park.",
+    "notes_ru": [
+      "Чаще на севере Германии; то же — ab und zu, dann und wann.",
+      "Не путать: Er stieg ab und an der Ecke wartete ein Taxi. — Он сошёл, и на углу ждало такси (ab — частица absteigen, an — предлог)."
+    ],
+    "notes_en": [
+      "More common in northern Germany; the same as ab und zu, dann und wann.",
+      "Do not confuse: Er stieg ab und an der Ecke wartete ein Taxi. — He got off, and a taxi was waiting at the corner (ab — particle of absteigen, an — preposition)."
+    ],
+    "related_ids": [
+      "expression-016",
+      "preposition-008",
+      "preposition-017"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/ab_Adverb",
+    "source": "Duden, ab (Adverb), Wendungen: «ab und an (besonders norddeutsch: gelegentlich; von Zeit zu Zeit: er kommt ab und an mal vorbei)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": "ab"
+          },
+          {
+            "form": "und"
+          },
+          {
+            "form": "an",
+            "not_next": [
+              "Hause",
+              "Ende",
+              "Bett",
+              "Fuß",
+              "Boden",
+              "Tisch",
+              "dem",
+              "der",
+              "einem",
+              "einer",
+              "seinem",
+              "seiner",
+              "ihrem",
+              "ihrer",
+              "meinem",
+              "meiner"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Ab und an trinke ich einen Kaffee.",
+        "Ich sehe ab und an den Nachbarn im Garten."
+      ],
+      "negative": [
+        "Er stieg ab und an der Ecke wartete ein Taxi."
+      ]
+    }
+  },
+  {
+    "id": "expression-562",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "dann und wann",
+    "translation_ru": "иногда, время от времени, порой",
+    "translation_en": "now and then, from time to time, occasionally",
+    "example_de": "Dann und wann schreibt mir meine Cousine eine Postkarte.",
+    "example_ru": "Время от времени двоюродная сестра пишет мне открытку.",
+    "example_en": "Now and then my cousin writes me a postcard.",
+    "notes_ru": [
+      "То же: ab und zu, ab und an, hin und wieder.",
+      "Не путать: dann und dann — тогда-то (в определённое время): Er sagte, er komme dann und dann."
+    ],
+    "notes_en": [
+      "The same: ab und zu, ab und an, hin und wieder.",
+      "Do not confuse: dann und dann — at such-and-such a time: Er sagte, er komme dann und dann."
+    ],
+    "related_ids": [
+      "adverb-056",
+      "adverb-075",
+      "expression-016"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/dann_und_wann",
+    "source": "Duden, dann und wann (eigene Seite): «gelegentlich, hin und wieder»; dann, Wendungen: «dann und wann (gelegentlich, zuweilen, hin und wieder)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": "dann"
+          },
+          {
+            "form": "und"
+          },
+          {
+            "form": "wann"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Dann und wann besucht er uns.",
+        "Er kommt dann und wann vorbei."
+      ],
+      "negative": [
+        "Er sagte, dann und dann komme er."
       ]
     }
   }

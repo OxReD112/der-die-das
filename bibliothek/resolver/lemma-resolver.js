@@ -26113,6 +26113,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (… getroffen ihn zu entlassen) — makes the noun of the pattern the subject (Mich hat die Entscheidung getroffen «задело»): a pronoun of
       // an accusative object (ACCUSATIVE_OBJECT_PRONOUN_WORD) → "no"; a noun whose determiner shows only the accusative (determinerCasesAt,
       // the shared enDeterminerCase for den / meinen …) → "window" — by the form also an accusative of time (den ganzen Tag, jeden Tag).
+      // (an accusative of time is no object — a noun of the shared class «time» without «point» after jed- / manch- / all- / dies- or with
+      // ganz- / nächst- / vorig- / letzt- / kommend- — the shared TIME_DETERMINER, THIS_DETERMINER, TIME_ADJECTIVE: Er traf jeden Tag eine
+      // Entscheidung, Den ganzen Tag traf er Entscheidungen; den Tag alone stays an object — Er traf den Tag genau; advisor 14.12, EXPR_OPEN 9)
+      const accusativeOfTime = k => {
+        if (!nounClasses.time.has(keys[k]) || nounClasses.timePoint.has(keys[k])) return false;
+        let j = k - 1;
+        while (j >= 0 && clause[j] === clause[k] && /^\p{Ll}/u.test(tokens[j][0]) && !determinerFeatures(tokens[j][0])) { if (TIME_ADJECTIVE.test(keys[j])) return true; j--; }
+        return j >= 0 && clause[j] === clause[k] && (TIME_DETERMINER.test(keys[j]) || THIS_DETERMINER.test(keys[j]));
+      };
       const otherAccusative = flat => {
         const first = Math.min(...flat), last = Math.max(...flat), c = clause[first];
         let from = first, to = last;
@@ -26148,7 +26157,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             continue;
           }
           if (ACCUSATIVE_OBJECT_PRONOUN_WORD.test(keys[k])) return "no";
-          if (/^\p{Lu}/u.test(tokens[k][0]) && k > from && ((cs => cs.size > 0 && cs.has("accusative") && cs.size === 1)(determinerCasesAt(k)) ||
+          if (/^\p{Lu}/u.test(tokens[k][0]) && k > from && !accusativeOfTime(k) && ((cs => cs.size > 0 && cs.has("accusative") && cs.size === 1)(determinerCasesAt(k)) ||
               (j => j >= from && PHRASE_EN_DET.test(keys[j]) && enDeterminerCase(tokens, k) === "Akkusativ")(
                 (j => { while (j >= from && /^\p{Ll}/u.test(tokens[j][0]) && !determinerFeatures(tokens[j][0]) && !PHRASE_EN_DET.test(keys[j])) j--; return j; })(k - 1))))
             result = "window";

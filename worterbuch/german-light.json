@@ -8002,5 +8002,14 @@
   "translation_ru": "гайка",
   "translation_en": "nut (for a bolt)",
   "id": "light-0551"
+ },
+ {
+  "word": "vorbeischauen",
+  "pos": "verb",
+  "translation_ru": "заглянуть, зайти ненадолго (к кому-либо); смотреть мимо (кого-, чего-либо)",
+  "translation_en": "to drop by, to pop in (briefly); to look past (someone, something)",
+  "auxiliary": "haben",
+  "separable_prefix": "vorbei",
+  "id": "light-0552"
  }
 ]
