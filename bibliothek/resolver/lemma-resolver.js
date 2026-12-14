@@ -7195,15 +7195,32 @@ function apostropheText(text) {
           if(candidates.shortImperativeConflict)discovered.shortImperativeConflict=true;
           return discovered;
         }
-        await Promise.all([...pending].map(async form => {
-          const version = sourceVersion();
-          const groups = await lexicalLookup(form,'resolveSeparableCandidates');
-          if (separableNounEvidence.size >= 512) separableNounEvidence.delete(separableNounEvidence.keys().next().value);
-          const isNoun = groups.some(g => canonicalPos(g.pos) === "Nomen" && g.kind !== "form-note" && !g.unresolved);
-          nounEvidence.set(norm(form),isNoun);
-          if (version === sourceVersion() && !incompleteGroups.has(groups)) separableNounEvidence.set(norm(form),isNoun);
-        }));
+        await Promise.all([...pending].map(async form => nounEvidence.set(norm(form),await readSeparableNoun(form,'resolveSeparableCandidates'))));
       }
+    }
+    // Is the capital word a noun for the separable scan (a reading of the dictionaries that is no form note)? Remembered per word — a pure
+    // function of the word (not after a failed or partial lookup).
+    async function readSeparableNoun(form, consumer) {
+      const version = sourceVersion();
+      const groups = await lexicalLookup(form,consumer);
+      const isNoun = groups.some(g => canonicalPos(g.pos) === "Nomen" && g.kind !== "form-note" && !g.unresolved);
+      if (version === sourceVersion() && !incompleteGroups.has(groups)) separableNounEvidence.set(norm(form),isNoun);
+      return isNoun;
+    }
+    // (advisor 14.12) The noun evidence of every capital word of the sentence the tentative pass may ask about (a capital possible verb:
+    // competingVerb), read before the tap: the sync scans (separableCandidates — not_separable of an expression, detachedHere) read it
+    // from separableNounEvidence and so answer the same whatever was tapped before. The set holds only such words (capital forms of our
+    // verbs), so it is not trimmed.
+    async function readSeparableNounEvidence(sentence) {
+      const words = new Map();
+      for (const t of sharedTokens(shoutedSentence(String(sentence || "")),'readSeparableNounEvidence')) {
+        const key = norm(t[0]), entries = forms.get(key) || [], verb = entries.some(e => e.type === "Verb");
+        if (!/^[A-ZÄÖÜ]/u.test(t[0]) || separableNounEvidence.has(key) || words.has(key) || entries.some(e => e.type === "Nomen")) continue;
+        if (!(verb || (separatedForms.get(key) || []).some(pair => !pair.entry.derivedSeparable)) ||
+          !verb && entries.some(e => ["Adjektiv","Adverb"].includes(e.type))) continue;
+        words.set(key,t[0]);
+      }
+      await Promise.all([...words.values()].map(form => readSeparableNoun(form,'readSeparableNounEvidence').catch(() => {})));
     }
     // A separable verb whose every meaning needs an object (our complements «required», or the external English senses: all «[with
     // dative]») is not built by a particle that is also an adverb when its part has no such object: Ich komme gleich — kommen + gleich
@@ -8207,7 +8224,8 @@ function apostropheText(text) {
     // (pauses: for the reflexive search, an array that receives the tokens after which an ellipsis is a pause of the part)
     // (memoized within one resolve — every clause producer of a tap asks for the same spans — per token list, sentence and head, when no own
     // analyses / pauses are passed. The spans read data that grows while reading, so each change starts a new generation: every resolve,
-    // every new external noun reading (warmExternalNounReadings — appositionAfter → nounNumberGender reads it), the end of
+    // every new external noun reading (warmExternalNounReadings — appositionAfter → nounNumberGender reads it; those of every capital word of
+    // the sentence are read before its taps: readSentenceNounFacts), the end of
     // prepareSeparable (forms, zuForms); the outside subordinator readings, which only grow, are part of the key)
     const insertedSpansCache = new WeakMap();
     let insertedSpansGeneration = 0;
@@ -11790,26 +11808,41 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (k < 0 || k >= tokens.length) continue;
         const n = norm(tokens[k][0]);
         if (!enDet) {
-          if (phraseBareDative.has(n) || (forms.get(n) || []).some(e => e.type === "Nomen")) continue;
-          let facts = null;
-          try { facts = await lexicalLookup(tokens[k][0],'warmPhraseNouns'); } catch (_) { continue; }
-          const nouns = (facts || []).filter(g => !g.kind && g.pos === "noun" && g.noun);
-          if (phraseBareDative.size >= 2048) phraseBareDative.delete(phraseBareDative.keys().next().value);
-          phraseBareDative.set(n, bareDativePluralOf(n, nouns.map(g => ({word:g.word, plural:g.noun.plural || []}))));
+          await readBareDative(tokens[k][0]);
           continue;
         }
-        if (!/[ns]$/u.test(n) || phraseNounNumber.has(n) || (forms.get(n) || []).some(e => e.type === "Nomen")) continue;
-        let facts = null;
-        try { facts = await lexicalLookup(tokens[k][0],'warmPhraseNouns'); } catch (_) { continue; }
-        const nouns = (facts || []).filter(g => !g.kind && g.pos === "noun" && g.noun);
-        // (a weak masculine has only -(e)n plurals — Mensch / Menschen; Nordwind lists Nordwinde and the dative
-        // Nordwinden: no weak noun, Nordwinden is the dative plural)
-        const weak = g => g.noun.article === "der" && [norm(g.word) + "n", norm(g.word) + "en"].includes(n) && (g.noun.plural || []).map(norm).includes(n) &&
-          (g.noun.plural || []).every(x => /n$/u.test(norm(x)));
-        const number = nouns.some(g => g.noun.article === "der" && norm(g.word) === n || weak(g)) ? "singular" : nouns.some(g => (g.noun.plural || []).map(norm).includes(n)) ? "plural" : null;
-        if (phraseNounNumber.size >= 2048) phraseNounNumber.delete(phraseNounNumber.keys().next().value);
-        phraseNounNumber.set(n,number);
+        await readPhraseNounNumber(tokens[k][0]);
       }
+    }
+    // The external noun records of a word that our cards do not know as a noun (null — no lookup needed, or it failed).
+    async function externalNounsOf(form) {
+      if ((forms.get(norm(form)) || []).some(e => e.type === "Nomen")) return null;
+      let facts = null;
+      try { facts = await lexicalLookup(form,'warmPhraseNouns'); } catch (_) { return null; }
+      return (facts || []).filter(g => !g.kind && g.pos === "noun" && g.noun);
+    }
+    // phraseBareDative of a word (bareDativePlural), once per word.
+    async function readBareDative(form) {
+      const n = norm(form);
+      if (phraseBareDative.has(n)) return;
+      const nouns = await externalNounsOf(form);
+      if (!nouns) return;
+      if (phraseBareDative.size >= 2048) phraseBareDative.delete(phraseBareDative.keys().next().value);
+      phraseBareDative.set(n, bareDativePluralOf(n, nouns.map(g => ({word:g.word, plural:g.noun.plural || []}))));
+    }
+    // phraseNounNumber of a word in -n / -s (enDeterminerCase), once per word.
+    async function readPhraseNounNumber(form) {
+      const n = norm(form);
+      if (!/[ns]$/u.test(n) || phraseNounNumber.has(n)) return;
+      const nouns = await externalNounsOf(form);
+      if (!nouns) return;
+      // (a weak masculine has only -(e)n plurals — Mensch / Menschen; Nordwind lists Nordwinde and the dative
+      // Nordwinden: no weak noun, Nordwinden is the dative plural)
+      const weak = g => g.noun.article === "der" && [norm(g.word) + "n", norm(g.word) + "en"].includes(n) && (g.noun.plural || []).map(norm).includes(n) &&
+        (g.noun.plural || []).every(x => /n$/u.test(norm(x)));
+      const number = nouns.some(g => g.noun.article === "der" && norm(g.word) === n || weak(g)) ? "singular" : nouns.some(g => (g.noun.plural || []).map(norm).includes(n)) ? "plural" : null;
+      if (phraseNounNumber.size >= 2048) phraseNounNumber.delete(phraseNounNumber.keys().next().value);
+      phraseNounNumber.set(n,number);
     }
     // (the case a phrase shows must not contradict the pair) -en determiners — den, meinen, seinen, keinen,
     // diesen, welchen … — are an accusative singular or a dative plural: the noun's number decides (enDeterminerCase), after any
@@ -12029,7 +12062,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (the adjectives before the noun; paar after a determiner as one: die paar Taschen)
       let k = i + (einPaar ? 2 : bare ? 0 : 1), measure = false;
       // (a form that is also a finite verb is an adjective here when it is one of our adjectives before a bare plural: bessere Bilder)
-      while (k <= end && /^\p{Ll}/u.test(tokens[k][0]) && (!finiteVerbToken(tokens[k]) || bare && ownAdjectiveForm(norm(tokens[k][0]))) && (tokens[k][0] === "paar" || /(?:e|en|er|es|em)$/u.test(norm(tokens[k][0])))) { if (/^(?:ganz|halb)/u.test(norm(tokens[k][0]))) measure = true; k++; }
+      // (an article after a possessive opens a group of its own, it is no adjective of the possessive's — ihr die Puste: the pronoun ihr and
+      // die Puste; seiner die Hand. Not after other determiners: jeder der Schüler, alle die Kinder stay as on main)
+      while (k <= end && /^\p{Ll}/u.test(tokens[k][0]) && !(k > i && POSSESSIVE_WORD.test(w) && ARTICLE_WORD.test(norm(tokens[k][0]))) && (!finiteVerbToken(tokens[k]) || bare && ownAdjectiveForm(norm(tokens[k][0]))) && (tokens[k][0] === "paar" || /(?:e|en|er|es|em)$/u.test(norm(tokens[k][0])))) { if (/^(?:ganz|halb)/u.test(norm(tokens[k][0]))) measure = true; k++; }
       if (k > end || !/^\p{Lu}/u.test(tokens[k][0])) return null;
       // (advisor 2.12) Without a determiner the adjectives decline strong — in a Nom / Akk plural with the ending of the shared table
       // (strongEndings: reife Früchte; not reifer / voller Früchte, a Genitiv); and no group starts right after a form of an adjective of our
@@ -21310,6 +21345,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     //
     // The resolution of the tapped word in its context: {candidates, selected, preferred, status, evidence, construction …} before the
     // steps of the pipeline (resolveText).
+    // (advisor 14.12) The word facts that sync steps read from sets filled while reading, read for the whole sentence before its steps, so an
+    // answer never depends on the taps before it: the noun evidence of the separable scan, the number of a noun after den / a bare dative
+    // plural (enDeterminerCase / bareDativePlural in constructionAt) and the external noun readings of every capital word (nounNumberGender,
+    // nameGroupAt — read across the sentence by insertedClauseSpans). The lookups of the capital words start together (one wave of
+    // requests); the sets are then filled in the order of the sentence.
+    async function readSentenceNounFacts(sentence) {
+      const text = String(sentence || ""), tokens = sharedTokens(text,'readSentenceNounFacts');
+      for (const t of tokens) if (/^\p{Lu}/u.test(t[0]) && !(forms.get(norm(t[0])) || []).some(e => e.type === "Nomen"))
+        lexicalLookup(t[0],'readSentenceNounFacts').catch(() => {});
+      await readSeparableNounEvidence(text);
+      await warmPhraseNouns(text);
+      // (every capital word, not only a group's head as warmPhraseNouns finds it: the readers take the first capital after den — den
+      // Vereinten Nationen — and constructionAt any capital after an -en determiner)
+      for (const t of tokens) if (/^\p{Lu}/u.test(t[0])) { await readPhraseNounNumber(t[0]); await readBareDative(t[0]); }
+      await warmExternalNounReadings(tokens, 0, tokens.length - 1);
+    }
     async function resolveInternal(word, context) {
       insertedSpansGeneration++;
       syncSourceVersion();
@@ -21318,7 +21369,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if(!ownOnlyVerbs.has(norm(word))&&!(forms.get(norm(word))||[]).some(e=>e.type==='Verb'&&ownOnlyVerbs.has(norm(e.word))))lexicalLookup(word,'resolve').catch(()=>{});
       }
       let preparationError = null;
-      if (context) try { await prepareSeparable(); await readSubordinatorReadings(context.sentence); } catch (e) { preparationError = e; }
+      if (context) try { await prepareSeparable(); await readSubordinatorReadings(context.sentence); await readSentenceNounFacts(context.sentence); } catch (e) { preparationError = e; }
       // an own verb card of several words only with its first part in place in the tapped word's comma part
       // (phraseInPlace) — Gut gemacht! is machen, with no choice of rückgängig machen / ernst machen.
       const tapPart = (() => {
