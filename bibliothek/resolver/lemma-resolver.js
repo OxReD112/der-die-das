@@ -25188,6 +25188,23 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // record of that written form stands before it; a form of the initialism itself (UFOs beside UFO) is not another form
         const otherForm = c => initialismOfOtherSpelling(c, word);
         const guessed = resolution.candidates.length && resolution.candidates.every(c => c.formation || c.compound || c.composition && c.source !== "fallback" || otherForm(c));
+        // A light record is grammatically a card (Alena 6.12): a noun record of the same word and gender as our noun card takes the form that is in its
+        // own declension and in none of our cards' (die Muttern — the record die Mutter «гайка», plural Muttern; our card die Mutter «мать»,
+        // plural Mütter); a form of both (Mutter) stays our card's, the record beside it under «Другие значения», not a window (rule 8.12;
+        // advisor 14.12)
+        if (!guessed) for (const e of (lightByForm.get(norm(word)) || []).filter(r => r.pos === "noun")) {
+          // (a record of another gender than our cards — der Pack beside das Pack — goes the way of the other gender: the determiner decides,
+          // gender-other-meanings, advisor 8.12)
+          const article = {m:"der", f:"die", n:"das"}[Array.isArray(e.gender) ? (e.gender.length === 1 ? e.gender[0] : "") : e.gender];
+          const cards = resolution.candidates.filter(c => c.source === "main" && c.item && canonicalPos(c.pos) === "Nomen" && norm(c.lemma) === norm(e.word) &&
+            !!article && c.item.article === article);
+          if (!cards.length || resolution.candidates.some(c => c.light === e.id)) continue;
+          const record = lightCandidate(e, word);
+          if (cards.some(c => ownNounForm(c.item, word))) { resolution.candidates = [...resolution.candidates, record]; continue; }
+          resolution.candidates = resolution.candidates.map(c => cards.includes(c) ? record : c).filter((c, i, all) => all.indexOf(c) === i);
+          if (cards.includes(resolution.selected)) { resolution.selected = record; resolution.preferred = record; }
+          else if (cards.includes(resolution.preferred)) resolution.preferred = record;
+        }
         const records = !resolution.candidates.length || guessed ? lightByForm.get(norm(word)) || joinedLightParticiple(norm(word)) : [];
         if (records.length) {
           const list = records.map(e => lightCandidate(e, word));

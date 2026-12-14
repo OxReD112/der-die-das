@@ -7993,5 +7993,14 @@
    "translation_en": "to squeeze (oneself) in, to squeeze through"
   },
   "id": "light-0550"
+ },
+ {
+  "word": "Mutter",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Muttern",
+  "translation_ru": "гайка",
+  "translation_en": "nut (for a bolt)",
+  "id": "light-0551"
  }
 ]
