@@ -66,7 +66,7 @@
   // versioned file for good — a changed data file needs a new version here (dev/bibliothek/tools/data-versions.json).
   const verbFormsVersion = "1024-3";   // membership filter format bloom-fnv1a-v2 (high-bit step): a page that hashes another way rejects the
   // file and answers «maybe», as without a filter.
-  const separableUrl = new URL("data/separable-index.json?v=20261108-own-nouns-1", document.currentScript.src);
+  const separableUrl = new URL("data/separable-index.json?v=20261213-cleanup-3", document.currentScript.src);
   let separablePromise = null, verbMembershipPromise = null;
   // The separable index (data/separable-index.json), loaded once: particle + verb rows.
   function separableEntries() {
