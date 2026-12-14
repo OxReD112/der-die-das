@@ -1071,5 +1071,16 @@
     for (const hypothesis of weakHypotheses(word)) if (await mayBeVerb(hypothesis.lemma)) return true;
     return false;
   }
-  window.DeutschFallbackDictionary = {nounClasses,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,diminutiveBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
+  // (speed 14.12) The small data files the first taps of a book ask for — the noun classes, the hidden senses, the auxiliary rows —
+  // fetched together when the reader opens a book, not each in its own wait on the tap that first needs it (a few KB; the same results).
+  function warmData() {
+    nounClasses().catch(() => {}); hiddenSenses().catch(() => {}); auxiliaryInflections("").catch(() => {});
+  }
+  // (speed 14.12, Alena: after the book page is shown, not with data saving on) the two large filters almost every reading asks for — the
+  // word-formation parts (first compound) and the verb-form membership (first verb) —, in the background, not in a wait of their own on the
+  // first tap that needs them (≈ 400 KB; the same results: a filter that fails stays as before — no word formation / the full lookup path).
+  function warmLargeData() {
+    wordParts().catch(() => {}); mayBeVerb("");
+  }
+  window.DeutschFallbackDictionary = {warmData,warmLargeData,nounClasses,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,diminutiveBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
 })();

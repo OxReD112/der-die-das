@@ -376,5 +376,11 @@
       return true;
     }, () => true);   // (the filter missing: «maybe» — the caller asks the record itself, as without the filter)
   }
-  window.BibliothekRussianTranslations = Object.freeze({lookup,enrich,hasWhole});
+  // (speed 14.12: our own Russian words, read once — fetched when a book opens in Russian, not on the first tap that needs them; a failure
+  // of this early fetch starts no one-minute pause — the first tap asks again, as before)
+  const warm = () => {
+    if (ownWordsFile || ownWordsFailedAt !== -Infinity) return;
+    ownWords().then(() => { if (!ownWordsFile) ownWordsFailedAt = -Infinity; });
+  };
+  window.BibliothekRussianTranslations = Object.freeze({lookup,enrich,hasWhole,warm});
 })();

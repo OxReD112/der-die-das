@@ -1018,7 +1018,10 @@
   function warmUpLookup() {
     if (separableWarmup || navigator.connection?.saveData) return;
     separableWarmup = true;
+    // (speed 14.12, Alena) then the two large filters of the first compound / verb — after the page, the dictionary and the separable
+    // verbs, so they never compete with the opening; not with data saving (above)
     const start = () => loadDictionary().then(() => lemmaResolver?.prepareSeparable?.())
+      .then(() => { try { window.DeutschFallbackDictionary?.warmLargeData?.(); } catch (_) {} })
       .catch(() => { separableWarmup = false; });
     const idle = window.requestIdleCallback ? fn => window.requestIdleCallback(fn, {timeout:2000}) : fn => setTimeout(fn, 200);
     setTimeout(() => idle(start), 600);
@@ -1030,6 +1033,8 @@
     try { localStorage.setItem("deutschLibraryLastOpenedV1",book.id); } catch (_) {}
     document.title = `${book.title} · Bibliothek`;
     warmUpLookup();
+    // (speed 14.12) the small data files of the first taps — together when a book opens, not one wait each on the first tap that needs them
+    try { window.DeutschFallbackDictionary?.warmData?.(); if (popupLanguage() === "ru") window.BibliothekRussianTranslations?.warm?.(); } catch (_) {}
   }
   let lemmaResolver = null, selectedResolution = null;
   const usageNote = candidate => candidate?.usage?.role === "nominalized"
