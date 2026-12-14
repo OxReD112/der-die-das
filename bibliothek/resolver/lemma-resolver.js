@@ -4563,15 +4563,24 @@ function apostropheText(text) {
             words.slice(clause.start,clause.end+1).some(w=>HABEN_FINITE_WORD.test(w))&&
             !analyses.slice(v+1,clause.end+1).some((rows,k)=>!HABEN_FINITE_WORD.test(words[v+1+k])&&rows.some(r=>['finite','infinitive','participle'].includes(r.kind)));
           if(ownOther.length&&!(forms.get(words[v])||[]).some(e=>e.type==='Verb')&&!(v===clause.start&&analyses[v].some(r=>r.kind==='imperative'))&&!perfectWithSich())continue;
-          let rows=[...analyses[v]];
+          // (the particle closing the part is a word of an expression of adjacent words of ours around und / oder — Wir sehen uns ab und zu, nach
+          // und nach, auf und ab —, the shared adjacentExpressionAt, as in the separable scan. Also where und opens a new part inside the pair —
+          // nach und nach: the part then closes on the pair's first word. Both links stay, marked — the particle verb's (expressionParticle)
+          // and the plain verb's (expressionBase); expressionPairChoice keeps the particle verb only when it has a reflexive reading of its own —
+          // sich davonmachen, sich anhören, sich wiedersehen as on main —, else the plain verb: not «zusehen (без sich)»; advisor 14.12)
+          const closingInExpression=clause.end>v&&(COORDINATORS_WITHOUT_COMMA.includes(words[clause.end-1])||COORDINATORS_WITHOUT_COMMA.includes(words[clause.end+1]))&&
+            adjacentExpressionAt(tokens,clause.end,(x,y)=>tokenGap(sentence,tokens,x,y),()=>false);
+          const expressionOnly=prefix=>closingInExpression&&words[clause.end]===prefix;
+          const verbRows=analyses[v].map(a=>a.detached&&a.prefix&&expressionOnly(a.prefix)?{...a,expressionParticle:true}:a);
+          let rows=[...verbRows];
           // (an own card of several words — sich zunutze machen — with its first part in place, see phraseInPlace)
           {const raw=tokens.slice(clause.start,clause.end+1).map(t=>t[0]);
            for(const a of phraseAnalyses.get(words[v])||[])if(phraseInPlace(a.entry,raw,v-clause.start,k=>phraseRows(norm(raw[k]))))rows.push(a);}
-          for(const a of analyses[v])for(const entry of reflexiveLemmas.get(a.base)||[])
+          for(const a of verbRows)for(const entry of reflexiveLemmas.get(a.base)||[])
             rows.push({...a,entry,candidate:null});
-          for(const a of analyses[v])for(const pair of separableBases.get(a.base)||[]) {
-            const own=reflexiveLemmas.get(norm(pair.entry.word))||[];
-            for(const entry of own.length?own:[pair.entry])rows.push({...a,entry,candidate:null,base:norm(pair.entry.word),prefix:pair.prefix,detached:true,compound:[]});
+          for(const a of verbRows)for(const pair of separableBases.get(a.base)||[]) {
+            const own=reflexiveLemmas.get(norm(pair.entry.word))||[],marked=expressionOnly(pair.prefix)?{expressionParticle:true}:{};
+            for(const entry of own.length?own:[pair.entry])rows.push({...a,entry,candidate:null,base:norm(pair.entry.word),prefix:pair.prefix,detached:true,compound:[],...marked});
           }
           // Prefer the perfect reading of a homographic finite form when a
           // matching auxiliary is present; competing predicates still block it.
@@ -4600,7 +4609,7 @@ function apostropheText(text) {
             if(a.detached) {
               const p=Array.from({length:clause.end-clause.start+1},(_,k)=>clause.start+k).filter(i=>i>v&&words[i]===a.prefix&&(i===clause.end||i===a.nachfeldAt)&&/^\p{Ll}/u.test(tokens[i][0]));
               if(p.length!==1)continue;componentIndices.push(p[0]);
-            } else if(clause.end>v&&/^\p{Ll}/u.test(tokens[clause.end][0])&&
+            } else if(clause.end>v&&/^\p{Ll}/u.test(tokens[clause.end][0])&&!expressionOnly(words[clause.end])&&
               (lemmas.get(words[clause.end]+norm(a.base).replace(/^sich\s+/u,''))||[]).some(e=>e.type==='Verb'&&e.separable_prefix)||
               // (or the particle stands before its prepositional Nachfeld — setzte sich hin im Sonnenschein)
               rows.some(r=>r.detached&&r.nachfeldAt!=null&&r.base===r.prefix+norm(a.base).replace(/^sich\s+/u,''))) {
@@ -4876,7 +4885,9 @@ function apostropheText(text) {
               if(words.slice(pronoun+1,i).some(w=>prepositions.has(w)||(forms.get(w)||[]).some(e=>e.type==='preposition')||DETERMINER_WORD.test(w)||COMPARISON_PARTICLES.includes(w)))return false;
               const before=words[i-1]||'';
               return i-1===pronoun||!/^(?:und|oder|sowie|sondern|aber)$/u.test(before)&&!/^[a-zäöüß]+(?:e|en|er|es|em)$/u.test(tokens[i-1][0])&&!GAP_SENTENCE.test(tokenGap(sentence,tokens,i-1,i));};
-            const objectGroupWith=(ACC,timeObject=false)=>!freeDative&&caseName!=='Akkusativ'&&(()=>{
+            // (asObject: a group read as the time only by its determiner or adjective of time — dies- / jed- / ganz- / letzten … + a word of time —
+            // counts as the object; for the window below)
+            const objectGroupWith=(ACC,timeObject=false,asObject=false)=>!freeDative&&caseName!=='Akkusativ'&&(()=>{
               for(let i=pronoun+1;i<=clause.end;i++){
                 // (the group stays before a comma — sich … erinnern sollen, aber die Schönheit …)
                 if(GAP_SENTENCE.test(tokenGap(sentence,tokens,i-1,i)))break;
@@ -4894,7 +4905,7 @@ function apostropheText(text) {
                 // object; not a member of a list with the subject (Freunde und Kollegen), not a word of time; advisor 7.12, «Астронавт» B46)
                 // (an Imperativ has no subject word: Seht euch Fotos an!)
                 if(ACC===ACCUSATIVE_CAPABLE_DETERMINER&&i!==subjectAt&&(subjectAt!==null||a.kind==='imperative')&&bareObjectNoun(i))return true;
-                if(i===subjectAt||!ACC.test(words[i])&&!quantity||/^\p{Lu}/u.test(tokens[i][0])&&!clauseInitial(sentence,tokens[i].index))continue;
+                if(i===subjectAt||!ACC.test(words[i])&&!quantity&&!(asObject&&(TIME_DETERMINER.test(words[i])||TIME_ADJECTIVE.test(words[i])&&i+1<=clause.end&&timeWord(words[i+1])))||/^\p{Lu}/u.test(tokens[i][0])&&!clauseInitial(sentence,tokens[i].index))continue;
                 // (a preposition may stand before all / beide: durch all die Hausaufgaben)
                 const before=/^(?:all|alle|beide)$/u.test(words[i-1])&&i-2>pronoun?words[i-2]:words[i-1];
                 if((forms.get(before)||[]).some(e=>e.type==='preposition')||prepositions.has(before)||COMPARISON_PARTICLES.includes(before))continue;
@@ -4923,6 +4934,7 @@ function apostropheText(text) {
                 const nounRightAfter=j=>j+1<=clause.end&&/^\p{Lu}/u.test(tokens[j+1][0])&&/^\s+$/u.test(tokenGap(sentence,tokens,j,j+1));
                 const definite=/^(?:der|die|das|den|dem|des|(?:mein|dein|sein|ihr|unser|eur|euer)(?:e|en|em|er|es)?)$/u.test(words[i]);
                 const timeGroup=j=>{const w=words[j],ofTime=TIME_DETERMINER.test(words[i])||timeAdjective(j);
+                  if(asObject&&(ofTime||THIS_DETERMINER.test(words[i])||TIME_ADJECTIVE.test(words[i]))&&timeWord(w))return false;
                   if(TIME_DETERMINER.test(words[i]))return true;
                   if(timeWord(w,ofTime)){
                     if(nounRightAfter(j))return false;
@@ -5048,6 +5060,16 @@ function apostropheText(text) {
               if(words[s0]==='den'&&!(forms.get(words[j])||[]).some(e=>e.type==='Nomen'&&e.article==='der'&&norm(e.word)===words[j]))return false;
               return true;
             })();
+            // By form the time may be the object — sich / uns / euch (dative or accusative) and a group of time read as the time only by dies- /
+            // jed- / ganz- … (Wir haben uns diesen Urlaub anders vorgestellt «представлять себе», Sie stellt sich jeden Morgen vor «представиться»):
+            // when the verb has two cards of its own — «sich X» with a dative sich and «X» with the field `reflexive` (a card or the light record) —
+            // both are kept, a window of the two (advisor 14.12, Alena: variant (а)). mir / dir, mich / dich, den + a word of time — as before; another
+            // sign of a dative sich — a pronoun object, an object clause, a relative object, the object first — decides it as before (reviewer 14.12).
+            const timeMayBeObject=caseName==='Akkusativ/Dativ'&&!objectGroup&&!pronounObject&&!clauseAfter&&!relativeObject&&!objectBeforeSich&&!objectFirst&&
+              (lemmas.get('sich '+norm(a.base))||[]).some(e=>e.type==='Verb'&&e.reflexive_case==='Dativ')&&
+              ((lemmas.get(norm(a.base))||[]).some(e=>e.type==='Verb'&&!reflexiveEntries.has(e)&&e.reflexive&&e.reflexive.case!=='Dativ')||
+                (reflexiveFieldOf(null,a.base)?.case??'Akkusativ')!=='Dativ'&&!!reflexiveFieldOf(null,a.base))&&
+              objectGroupWith(ACCUSATIVE_CAPABLE_DETERMINER,false,true);
             const ownReflexiveCard=!!a.entry&&reflexiveEntries.has(a.entry);
             const reciprocalOwnCard=ownReflexiveCard&&(a.entry.complements||[]).some(c=>/^mit\b/u.test(norm(c.pattern||''))&&/с кем/u.test(c.note_ru||''));
             const partnerInClause=words.slice(clause.start,clause.end+1).includes('mit');
@@ -5077,7 +5099,7 @@ function apostropheText(text) {
             // «понимать»; only mit names the partner)
             if(selfMarker!==null&&reciprocalOwnCard&&!partnerInClause)continue;
             if(a.entry&&reflexiveEntries.has(a.entry)&&(a.entry.reflexive_case==='Dativ'
-              ?caseName==='Akkusativ'||caseName!=='Dativ'&&!freeDative&&!objectGroup&&!clauseAfter&&!relativeObject&&!objectBeforeSich&&!pronounObject&&!objectInfinitive&&!onlyDativeReflexive&&!objectFirst
+              ?caseName==='Akkusativ'||caseName!=='Dativ'&&!freeDative&&!objectGroup&&!timeMayBeObject&&!clauseAfter&&!relativeObject&&!objectBeforeSich&&!pronounObject&&!objectInfinitive&&!onlyDativeReflexive&&!objectFirst
               :caseName==='Dativ'||objectGroupStrict||objectAfterSubject||freeDative||objectFirst))continue;
             // The separable scanner proves a detached particle of this very verb outside the clause seen here (stellte sich das Urteil als falsch
             // heraus --, lehnt sich an die Epen (…) an): the base verb is not the lexical verb, so its reflexive reading must not outrank the
@@ -5109,7 +5131,8 @@ function apostropheText(text) {
             if(reflexiveSubjectIn(words[pronoun],words.slice(clause.start,clause.end+1))==='other')continue;
             relations.push({...candidate,reflexiveUnconfirmed:false,construction:{id:'reflexive-verb',lemma:candidate.lemma,label:unresolvedLassen?'Mögliche Reflexivgruppe':'Reflexiv',...(tentative?{confidence:'tentative'}:{}),...(unresolvedLassen?{attachmentOnly:true}:{}),...(reflexiveAmbiguity?{interpretation:'reciprocal'}:{}),
               note:reflexiveAmbiguity?{ru:'здесь: друг друга',en:'here: each other'}:unresolvedLassen?{ru:'Возможная возвратная группа с lassen; требуется выбор',en:'Possible reflexive lassen group; selection required'}:{ru:'Возвратная конструкция',en:'Reflexive construction'},spans:zuHeadGroup?[...spans,tokenSpan(tokens,controller)].sort((x,y)=>x.start-y.start):spans,tense,...(controller!==v&&modalLemmas.has(control.base)&&tense!=='zu-Infinitiv'?{modal:control.base}:{}),...(chain.sharedInfinitives?.length?{sharedInfinitives:chain.sharedInfinitives}:{}),
-              ...(zuHeadGroup?{zuGroup:{id:zuHeadGroup.id,...(zuHeadGroup.tense?{tense:zuHeadGroup.tense}:{})}}:{}),reflexiveCase:caseName,...(dativeReading?{freeDative:true}:{}),...(objectGroup&&!dativeReading?{objectGroup:true}:{}),
+              ...(zuHeadGroup?{zuGroup:{id:zuHeadGroup.id,...(zuHeadGroup.tense?{tense:zuHeadGroup.tense}:{})}}:{}),reflexiveCase:caseName,...(timeMayBeObject?{timeMayBeObject:true}:{}),
+              ...(a.expressionParticle?{expressionParticle:true}:!a.detached&&closingInExpression?{expressionBase:true}:{}),...(dativeReading?{freeDative:true}:{}),...(objectGroup&&!dativeReading?{objectGroup:true}:{}),
               verb:tokenSpan(tokens,v),pronoun:tokenSpan(tokens,pronoun),
               ...(a.detached?{prefix:tokenSpan(tokens,(componentIndices.find(i=>i!==v&&words[i]===a.prefix)))}:{}),
               subject:subject.index===null?null:{text:tokens[subject.index][0],start:tokens[subject.index].index,end:tokens[subject.index].index+tokens[subject.index][0].length},
@@ -5121,7 +5144,11 @@ function apostropheText(text) {
       }
       // Multiple morphological analyses can describe the same attachment.
       const unique=relations.filter((r,i,all)=>all.findIndex(x=>window.BibliothekVocabulary.identity(x)===window.BibliothekVocabulary.identity(r)&&JSON.stringify(x.construction.spans)===JSON.stringify(r.construction.spans))===i);
+      // (the two cards of a time group that may be the object — sich X with a dative sich and X with the field reflexive — both stay: a window)
       return unique.filter(r=>!unique.some(x=>x!==r&&x._pronounIndex===r._pronounIndex&&x._lexicalIndices.some(i=>r._lexicalIndices.includes(i))&&
+        !(x.construction.timeMayBeObject&&r.construction.timeMayBeObject)&&
+        // (and the two links of an expression's particle — the particle verb's and the plain verb's: expressionPairChoice decides)
+        !(x.construction.expressionParticle&&r.construction.expressionBase||x.construction.expressionBase&&r.construction.expressionParticle)&&
         (x.construction.spans.length>r.construction.spans.length && r.construction.spans.every(s=>x.construction.spans.some(t=>t.start===s.start)) ||
           // (an own «sich X» card does not set aside a link that covers its words and a proven particle too — Leg dich hin! is hinlegen, not sich
           // legen)
@@ -11637,6 +11664,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // dative), a quantifier in -e (an einige Freunde), a plural our noun card gives without -n (auf Bilder — the dative is Bildern)
     function twoWayCaseVisible(tokens, i, end = tokens.length - 1) {
       if (prepositionPhraseCase(tokens, i, end)) return true;
+      // (den / seinen … + a weak masculine's -(e)n form allows both cases — the pair's own case is written: fliehen vor den Studenten
+      // «vor + Dativ», denken an den Menschen «an + Akkusativ»; advisor 14.12)
+      if (tokens[i+1] && PHRASE_EN_DET_ANY.test(norm(tokens[i+1][0])) && !pronounDenAt(tokens,i+1)) {
+        const k = phraseHead(tokens, i+2);
+        if (k >= 0 && k <= end && weakEnForm(tokens,k)) return true;
+      }
       const d = norm(tokens[i+1]?.[0] ?? "");
       if (/^(?:kein|mein|dein|sein|unser|euer|sie|es|ihn|mich|dich|ihm|mir|dir|ihnen|einige|viele|manche|mehrere|beide|wenige|solche|welche|andere)$/u.test(d)) return true;
       if (/^\p{Lu}/u.test(tokens[i+1]?.[0] ?? "") && !/[ns]$/u.test(d) && (forms.get(d) || []).some(e => e.type === "Nomen" && e.plural && norm(String(e.plural)) === d && norm(String(e.word || "")) !== d)) return true;
@@ -11695,7 +11728,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (PHRASE_EN_DET.test(d)) {
         let k = i+2;
         for (; k <= end && /^\p{Ll}/u.test(tokens[k][0]) && numberEndingAt(tokens,k) !== "ern"; k++) if (groupEndsAtWord(tokens[k])) return null;
-        return k <= end ? enDeterminerCase(tokens,k) : null;
+        // (a weak masculine's -(e)n form — vor den Studenten, an den Menschen — is the accusative singular and the dative plural at once: after
+        // a two-way preposition it shows no case, a pair of either case keeps it; advisor 14.12, train s9552)
+        return k <= end && !weakEnForm(tokens,k) ? enDeterminerCase(tokens,k) : null;
       }
       const k = /^(?:nichts|etwas|viel|wenig|mehr)$/u.test(d) && /^\p{Ll}/u.test(tokens[i+1][0]) ? i+2 : i+1;
       const strong = k <= end ? [...new Set((modifiers.get(norm(tokens[k][0])) || []).map(r => r.ending))] : [];
@@ -11726,6 +11761,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       const external = phraseNounNumber.get(n);
       return external === "singular" ? "Akkusativ" : external === "plural" ? "Dativ" : null;
+    }
+    // Is the noun at token k a weak masculine's -(e)n form (den Studenten, den Nationalsozialisten): our card (der, plural = word + -(e)n) or
+    // the external dictionary's (phraseWeakForm, read with phraseNounNumber)? It is the accusative singular and the dative plural at once.
+    const phraseWeakForm = new Set();
+    function weakEnForm(tokens, k) {
+      const n = norm(tokens[k][0]);
+      if (!/n$/u.test(n)) return false;
+      const cards = (forms.get(n) || []).filter(e => e.type === "Nomen");
+      if (cards.some(e => /^der\b/u.test(String(e.article || "")) && norm(e.word) === n)) return false;
+      return cards.some(e => /^der\b/u.test(String(e.article || "")) && [norm(e.word) + "n", norm(e.word) + "en"].includes(n) && norm(String(e.plural || "")) === n) ||
+        !cards.length && phraseWeakForm.has(n);
     }
     // The nouns after den / meinen … of a two-way preposition that only the external dictionary knows: their number, once per word.
     // the list of pairs, read before the choice of two own cards of one infinitive (sameInfinitiveSense is
@@ -11853,6 +11899,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const weak = g => g.noun.article === "der" && [norm(g.word) + "n", norm(g.word) + "en"].includes(n) && (g.noun.plural || []).map(norm).includes(n) &&
         (g.noun.plural || []).every(x => /n$/u.test(norm(x)));
       const number = nouns.some(g => g.noun.article === "der" && norm(g.word) === n || weak(g)) ? "singular" : nouns.some(g => (g.noun.plural || []).map(norm).includes(n)) ? "plural" : null;
+      if (!nouns.some(g => g.noun.article === "der" && norm(g.word) === n) && nouns.some(weak)) phraseWeakForm.add(n);
       if (phraseNounNumber.size >= 2048) phraseNounNumber.delete(phraseNounNumber.keys().next().value);
       phraseNounNumber.set(n,number);
     }
@@ -23374,7 +23421,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a case shown right after the preposition — an article, a pronoun, a contraction)
       // (den / meinen … + a noun by the shared prepositionPhraseCase: auf den Zug Akkusativ, in den Autos / den Hotels Dativ)
       // (an -en determiner — den, seinen, keinen … — by its noun's number, after any preposition)
-      const enNounAt = d => enGroupCase(tokens,d);
+      // (a weak masculine's -(e)n form after the pair's preposition — vor den Studenten — shows no case: weakEnForm)
+      const enNounAt = d => { const k = pronounDenAt(tokens,d) ? -1 : phraseHead(tokens,d+1); return k >= 0 && weakEnForm(tokens,k) ? null : enGroupCase(tokens,d); };
       // The case the group after the preposition at q shows by its form (a contraction, a determiner, the noun's number), or null.
       const shownCase = q => contractionCaseOf(norm(tokens[q][0])) || (tokens[q+1] && (PHRASE_EN_DET_ANY.test(norm(tokens[q+1][0])) ? enNounAt(q+1) :
         objectCase[norm(tokens[q+1][0])] || determinedCase[norm(tokens[q+1][0])])) || prepositionPhraseCase(tokens,q,clause.end) || null;
@@ -29375,6 +29423,36 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (withField.length !== 1) return result;
       return {...result, selected:withField[0], preferred:withField[0], status:"resolved", evidence:"reflexive-field-choice"};
     }
+    // A time group that may be the object (the reflexive link's timeMayBeObject: sich / uns / euch + dies- / jed- / ganz- + a word of time) —
+    // a window of the verb's two cards: «sich X» with a dative sich and «X» with the field `reflexive` (our card, else the light record's
+    // reading): Wir haben uns diesen Urlaub anders vorgestellt, Sie stellt sich jeden Morgen vor (advisor 14.12, Alena: variant (а)).
+    function timeObjectWindow(word, context, result) {
+      const linked = (result?.candidates || []).filter(c => c.construction?.id === "reflexive-verb" && c.construction.timeMayBeObject);
+      if (!linked.length) return result;
+      const base = c => norm(c.lemma || "").replace(/^sich\s+/u, "");
+      // (the card's own word: sich X / X — the link makes both reflexive readings)
+      const sichCard = c => /^sich\s/u.test(norm(c.item?.word || ""));
+      const dative = linked.filter(c => c.source === "main" && sichCard(c) && c.item.reflexive_case === "Dativ");
+      if (dative.length !== 1) return result;
+      const plain = linked.filter(c => !sichCard(c) && base(c) === base(dative[0]) && candidateReflexive(c));
+      const own = plain.filter(c => c.source === "main");
+      const field = own.length ? own : plain;
+      if (field.length !== 1) return result;
+      return {...result, selected:null, preferred:null, status:"ambiguous", evidence:"time-may-be-object", candidates:[dative[0], field[0]]};
+    }
+    // The two links of a particle that is a word of our expression «W und P» (expressionParticle / expressionBase — Wir sehen uns ab und zu):
+    // the particle verb's only when it has a reflexive reading of its own — our «sich X» card or the field reflexive (reflexiveReadings), or
+    // the external dictionary's English marks (reflexiveMarks.en) — sich davonmachen, sich anhören, sich wiedersehen as on main; else the
+    // plain verb's — sich sehen, not «zusehen (без sich)» (advisor 14.12, class 1, Ч1, narrowed).
+    function expressionPairChoice(word, context, result) {
+      const all = result?.candidates || [], linked = c => c?.construction?.id === "reflexive-verb";
+      const particle = all.filter(c => linked(c) && c.construction.expressionParticle), plain = all.filter(c => linked(c) && c.construction.expressionBase);
+      if (!particle.length || !plain.length) return result;
+      const reading = c => reflexiveReadings(norm(c.lemma || "").replace(/^sich\s+/u, "")).size > 0 || Object.keys(c.reflexiveMarks?.en || {}).length > 0;
+      const keep = particle.filter(reading), drop = new Set(keep.length ? plain : particle);
+      const selected = drop.has(result.selected) ? (keep.length ? keep[0] : plain[0]) : result.selected;
+      return {...result, candidates:all.filter(c => !drop.has(c)), selected, preferred:drop.has(result.preferred) ? selected : result.preferred};
+    }
     // a choice window whose clause has a reflexive pronoun shows the reflexive readings first
     // (Er traute sich zu waschen: sich trauen before trauen) — only the order of the window, nothing is chosen.
     function reflexiveFirst(word, context, result) {
@@ -29925,7 +30003,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Release the sentence's shared context (and the partial sources when none is left).
       const release=()=>{if(--active.references===0)activeContexts.delete(sentence);if(!activeContexts.size)clearPartialSources();};
       // The pipeline of one tap: the resolution and every step after the card choice, in order (see above).
-      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
+      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
       // the first variant of a hyphen stub whose whole word is known; else «part of a word» for a function word, else.
       const known=r=>r&&r.status!=='unresolved'&&r.selected;
       // (E-Mail- und Telefonkontakt → E-Mail-Kontakt) a whole word with a hyphen that no dictionary lists is
