@@ -19451,8 +19451,8 @@
     "translation_ru": "снимать (деньги); взлетать",
     "translation_en": "to withdraw (money); to take off",
     "auxiliary": "haben",
-    "usage_note_ru": "Самолёт тоже с haben: Das Flugzeug hat abgehoben. Устаревающее: hub ab.",
-    "usage_note_en": "A plane also takes haben: Das Flugzeug hat abgehoben. Dated: hub ab.",
+    "usage_note_ru": "Самолёт — с haben и sein: Das Flugzeug hat / ist abgehoben. Устаревающее: hub ab.",
+    "usage_note_en": "A plane takes haben and sein: Das Flugzeug hat / ist abgehoben. Dated: hub ab.",
     "example_de": "Ich muss noch Geld am Automaten abheben.",
     "example_cloze": "Ich muss noch Geld am Automaten {{c1::abheben}}.",
     "example_ru": "Мне ещё нужно снять деньги в банкомате.",
@@ -19495,7 +19495,14 @@
       "example_en": "The white houses stand out against the blue sky.",
       "note_ru": "на фоне чего — von + Dativ.",
       "note_en": "against what — von + Dativ."
-    }
+    },
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "взлетать",
+        "meaning_en": "to take off"
+      }
+    ]
   },
   {
     "id": "verb-365",
@@ -24689,11 +24696,11 @@
   {
     "id": "verb-471",
     "infinitive": "einfallen",
-    "translation_ru": "приходить в голову; вспоминаться; перебивать, вмешиваться (в разговор)",
-    "translation_en": "to occur to; to come to mind; to interrupt, to cut in",
+    "translation_ru": "приходить в голову; вспоминаться; перебивать, вмешиваться (в разговор); обрушиваться, рушиться (о здании, крыше); впадать, вваливаться (о щеках, глазах); проникать, падать (о свете); вторгаться (в страну, область); вступать, подхватывать (о голосе, хоре, инструменте)",
+    "translation_en": "to occur to; to come to mind; to interrupt, to cut in; to collapse, to cave in (of a building, roof); to become hollow, to sink in (of cheeks, eyes); to come in, to fall (of light); to invade (a country, region); to join in, to come in (of a voice, choir, instrument)",
     "auxiliary": "sein",
-    "usage_note_ru": "Тот, кому приходит в голову, — в Dativ: Mir ist etwas eingefallen. Вмешаться в разговор (часто после прямой речи): „Stimmt nicht!“, fiel er ein. — «Неправда!» — перебил он. Также вступать, подхватывать (о пении): Der Chor fiel ein. — Хор подхватил.",
-    "usage_note_en": "The person is in the Dativ: Mir ist etwas eingefallen. To cut in (often after direct speech): „Stimmt nicht!“, fiel er ein. — “Not true!” he cut in. Also to join in (singing): Der Chor fiel ein. — The choir joined in.",
+    "usage_note_ru": "Тот, кому приходит в голову, — в Dativ: Mir ist etwas eingefallen. Вмешаться в разговор (часто после прямой речи): „Stimmt nicht!“, fiel er ein. — «Неправда!» — перебил он. Также вступать, подхватывать (о пении): Der Chor fiel ein. — Хор подхватил. О здании, лице: Das Dach ist eingefallen. — Крыша обрушилась. Seine Wangen waren eingefallen. — Щёки у него ввалились.",
+    "usage_note_en": "The person is in the Dativ: Mir ist etwas eingefallen. To cut in (often after direct speech): „Stimmt nicht!“, fiel er ein. — “Not true!” he cut in. Also to join in (singing): Der Chor fiel ein. — The choir joined in. Of a building, face: Das Dach ist eingefallen. — The roof caved in. Seine Wangen waren eingefallen. — His cheeks were hollow.",
     "example_de": "Mir fällt sein Name nicht ein.",
     "example_cloze": "Mir {{c1::fällt}} sein Name nicht {{c1::ein}}.",
     "example_ru": "Не могу вспомнить его имя.",
@@ -24728,8 +24735,17 @@
     "complements": [
       {
         "pattern": "Dativ",
-        "note_ru": "кому-либо приходит в голову",
-        "note_en": "something occurs to someone"
+        "meaning_ru": "приходить в голову",
+        "meaning_en": "to occur to",
+        "note_ru": "кому-либо приходит в голову: Mir ist etwas eingefallen.",
+        "note_en": "something occurs to someone: Mir ist etwas eingefallen."
+      },
+      {
+        "pattern": "Dativ",
+        "meaning_ru": "вспоминаться",
+        "meaning_en": "to come to mind",
+        "note_ru": "кому-либо вспоминается: Mir fällt sein Name nicht ein.",
+        "note_en": "something comes to someone's mind: Mir fällt sein Name nicht ein."
       }
     ],
     "separable_prefix": "ein",

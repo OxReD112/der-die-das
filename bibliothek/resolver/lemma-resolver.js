@@ -13248,6 +13248,21 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     const dativeWords = new Set(["dem","einem","ihm","ihnen","mir","dir","uns","euch","diesem","jenem","keinem","meinem","deinem","seinem","ihrem","unserem","eurem"]);
     // Does the clause show the own adjective card of the participle at p (a degree word, an adjective joined through a comma or «und», a
     // dative for a card marked «+ Dativ»)? Then the adjective card is chosen instead of the verb group. true / false.
+    // etwas right before the participle at p is its subject, not a degree word (advisor 13.12): (a) a dative stands in the part, (b) the
+    // participle's verb has our «Dativ» row, (c) no other subject in the Nominativ — no subject pronoun but the placeholder es (Er / Sie
+    // at the start too), no determiner + noun group in the
+    // Nominativ, the finite sein singular: Mir ist eben etwas eingefallen (einfallen «приходить в голову»), not Seine Wangen sind etwas
+    // eingefallen / Ihm sind die Wangen etwas eingefallen («впалый»).
+    function etwasSubject(tokens, p, start, end) {
+      if (wordAt(tokens,p-1) !== "etwas") return false;
+      const part = indexRange(start, end).filter(i => i !== p && i !== p-1);
+      if (!part.some(i => dativeWords.has(wordAt(tokens,i)) && /^(?:mir|dir|ihm|uns|euch|ihnen)$/u.test(wordAt(tokens,i)))) return false;
+      if (!(verbAnalyses.get(norm(tokens[p][0])) || []).some(a => a.kind === "participle" && a.entry &&
+        (a.entry.complements || []).some(c => /^Dativ$/u.test(String(c.pattern || "").trim())))) return false;
+      if (part.some(i => SUBJECT_PRONOUNS.has(wordAt(tokens,i)) && wordAt(tokens,i) !== "es" || /^(?:sind|waren|wären|seien)$/u.test(wordAt(tokens,i)))) return false;
+      return !part.some(i => /^(?:der|die|das|ein|eine|kein|keine|mein|meine|dein|deine|sein|seine|ihr|ihre|unser|unsere|euer|eure|dieser|diese|dieses)$/u.test(wordAt(tokens,i)) &&
+        /^\p{Lu}/u.test(tokens[i+1]?.[0] ?? ""));
+    }
     function adjectiveSign(sentence, tokens, p, start, end) {
       const form = norm(tokens[p][0]);
       const cards = (forms.get(form) || []).filter(e => e.type === "Adjektiv" && norm(e.word) === form);
@@ -13255,7 +13270,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // A card that needs a dative (gewachsen, unterlegen) is proved only by its dative: Das Kind ist sehr gewachsen
       // is the verb «вырос».
       const needsDative = cards.some(e => /\(\+\s*Dativ\)/u.test(String(e.translation_ru || "")));
-      if (!needsDative && (adjectiveDegreeWords.has(wordAt(tokens,(p-1))) || ["wenig","bisschen","bißchen"].includes(wordAt(tokens,(p-1))) && wordAt(tokens,(p-2)) === "ein")) return true;
+      if (!needsDative && !etwasSubject(tokens, p, start, end) && (adjectiveDegreeWords.has(wordAt(tokens,(p-1))) || ["wenig","bisschen","bißchen"].includes(wordAt(tokens,(p-1))) && wordAt(tokens,(p-2)) === "ein")) return true;
       // Is the word at i a plain own adjective form with no verb reading?
       const plainAdjective = i => i >= start && i <= end && i !== p && /^\p{Ll}/u.test(tokens[i][0]) &&
         (forms.get(wordAt(tokens,i)) || []).some(e => e.type === "Adjektiv" && norm(e.word) === wordAt(tokens,i)) && !(verbAnalyses.get(wordAt(tokens,i)) || []).length;
