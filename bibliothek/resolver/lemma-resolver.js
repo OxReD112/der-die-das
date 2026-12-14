@@ -26468,6 +26468,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const freeParticle = (m, p) => {
         if (!listedParticles.has(m)) listedParticles.set(m, new Set([].concat(matchEntry.get(m)?.match || m).flatMap(x => [
           ...x.parts.flatMap(part => part.not_clause_has ? partList(part,"not_clause_has").map(norm) : []),
+          // (and the particles its patterns forbid at the end of the part — 393 zu: zuwarf is zuwerfen, not a free particle; EXPR_OPEN 7)
+          ...[].concat(x.not_particle_at_end || []).map(norm),
           ...[].concat(x.not_separable_verb || []).flatMap(v => [...(separableParticleSet || [])].filter(q => norm(v).startsWith(q) && norm(v).length > q.length))])));
         return !!separableParticleSet?.has(p) && !listedParticles.get(m).has(p); };
       const freeParticleRecord = m => ownParticles(m) && slotLemmas(m).size > 0;
@@ -26817,11 +26819,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               let last = flat.at(-1);
               while (last + 1 < tokens.length && clause[last+1] === clause[flat[0]]) {
                 const k = last + 1;
-                if (CLAUSE_COORDINATORS.includes(keys[k]) || !upper(tokens[k][0]) && finiteHere(k))
-                  // nothing after
-                  // the pattern up to und / oder … and its own last word is one of the particles — that word is the particle
-                  // (Es ging ein Gespenst um und alle …). Not before another word read as finite: Es geht um meine Familie.
-                  return last === flat.at(-1) && CLAUSE_COORDINATORS.includes(keys[k]) && ownParticle();
+                // (not before another word read as finite: Es geht um meine Familie)
+                if (!CLAUSE_COORDINATORS.includes(keys[k]) && !upper(tokens[k][0]) && finiteHere(k)) return false;
+                // und / oder … closes the stretch: the word before it is checked as at the end of the clause — the pattern's own last word
+                // (Es ging ein Gespenst um und alle …) or a word after it (advisor 13.12, the lesson of run200: Sie warf ihm einen Blick zu und
+                // lachte — zuwerfen; Wir sehen uns die Fotos an und lachen — sich ansehen)
+                if (CLAUSE_COORDINATORS.includes(keys[k])) break;
                 last = k;
               }
               // (the same at the end of the clause: Es ging ein Gerücht um. In der alten Mühle ging es um. — umgehen; not
@@ -26830,6 +26833,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               // (an indefinite or negative noun phrase in between is what there is — Es gibt keinen Weg zurück,
               // Gibt es hier einen Weg heraus?; in the separable reading es is that object already)
               if (tokens.slice(flat.at(-1) + 1, last).some(t => /^k?ein(?:e|en|em|er|es)?$/u.test(norm(t[0])))) return false;
+              // (a word of an expression of adjacent words is no particle — the shared adjacentExpressionAt: Er nimmt Platz ab und zu, nach und
+              // nach, hin und wieder; reviewer 13.12)
+              if (adjacentExpressionAt(tokens, last, (a,b) => tokenGap(sentence,tokens,a,b), (a,b) => clause[a] !== clause[b])) return false;
               return last > flat.at(-1) && listed.has(keys[last]) && !upper(tokens[last][0]);
             };
             if (m.not_particle_at_end && particleAtEnd(m.not_particle_at_end)) return;
@@ -26927,7 +26933,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             const groupClause = c => { while (c >= 2 && RELATIVE_WORDS.has(keys[startOf(c-1)]) && /^\p{Ll}/u.test(tokens[startOf(c-1)][0])) c -= 2; return c; };
             if (m.part_clauses && first && clause[o[0]] !== clause[first[0]] + m.part_clauses[p] &&
                 groupClause(clause[o[0]]) !== clause[first[0]] + m.part_clauses[p]) continue;
-            if (part.right_after_previous && !(prev && o[0] === prev.at(-1) + 1)) continue;
+            // (`right_after_previous: "genitive"` — or after one genitive attribute of the previous part's noun: a genitive determiner, adjectives,
+            // a noun — Die Entscheidung des (neuen) Chefs hat er getroffen; advisor 13.12, EXPR_OPEN 6)
+            const afterGenitive = k => { if (!GENITIVE_DETERMINER.test(keys[k] ?? '')) return -1;
+              let j = k + 1; while (j < tokens.length && clause[j] === clause[k] && /^\p{Ll}/u.test(tokens[j][0]) && /(?:e|en|er|es)$/u.test(keys[j]) &&
+                !GENITIVE_DETERMINER.test(keys[j])) j++;
+              return j < tokens.length && clause[j] === clause[k] && /^\p{Lu}/u.test(tokens[j][0]) && !opening[j] ? j : -1; };
+            if (part.right_after_previous && !(prev && (o[0] === prev.at(-1) + 1 ||
+                part.right_after_previous === "genitive" && afterGenitive(prev.at(-1) + 1) === o[0] - 1))) continue;
             // `first_verb: true` (advisor 2.12; 101 dabei sein, … zu) — the part is the first verb of its part of the sentence: a main clause
             // after the subordinate one opens with its finite verb or imperative (Wenn du schon dabei bist, mach bitte das Fenster zu; Wo wir
             // dabei sind, gibt es noch etwas zu sagen) — not the part. Only the word opening the part counts: lower-case, a finite / imperative

@@ -15181,7 +15181,7 @@
               "hätten",
               "hättet"
             ],
-            "right_after_previous": true
+            "right_after_previous": "genitive"
           },
           {
             "form": "getroffen",
@@ -15423,7 +15423,7 @@
               "magst",
               "mögen"
             ],
-            "right_after_previous": true
+            "right_after_previous": "genitive"
           },
           {
             "form": "treffen",
@@ -61454,7 +61454,6 @@
               "werf"
             ],
             "not_clause_has": [
-              "zu",
               "hinüber",
               "herüber",
               "hin",
@@ -61480,6 +61479,9 @@
         ],
         "order": "fixed",
         "scope": "clause",
+        "not_particle_at_end": [
+          "zu"
+        ],
         "anchor": 1
       },
       {
@@ -61507,7 +61509,6 @@
               "werf"
             ],
             "not_clause_has": [
-              "zu",
               "hinüber",
               "herüber",
               "hin",
@@ -61517,6 +61518,9 @@
         ],
         "order": "fixed",
         "scope": "clause",
+        "not_particle_at_end": [
+          "zu"
+        ],
         "anchor": 0
       }
     ],
@@ -74046,7 +74050,7 @@
     "example_ru": "Забастовка ставит под угрозу весь график.",
     "example_en": "The strike puts the whole schedule at risk.",
     "notes_ru": [
-      "Оба написания: infrage und in Frage. Сомнение: Niemand stellt seine Ehrlichkeit infrage. — Никто не сомневается в его честности.",
+      "Оба написания: infrage и in Frage. Сомнение: Niemand stellt seine Ehrlichkeit infrage. — Никто не сомневается в его честности.",
       "Ср. infrage kommen — подходить, рассматриваться."
     ],
     "notes_en": [
