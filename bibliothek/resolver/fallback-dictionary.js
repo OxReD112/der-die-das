@@ -229,8 +229,12 @@
   // The verb-form rows of a word read from its own record: [form, lemma, tags] of each finite / infinite form.
   // The spellings whose verb-form rows carried no mood (read as indicative above): the export's row of such a spelling is often its only
   // one — elektrifiziert «present,singular,third-person» with no participle row, habilitierte «past» with no person —, so the
-  // weak-form readings (withWeakVerb) are kept beside it.
-  const untypedForms = new Set();
+  // weak-form readings (withWeakVerb) are kept beside it — for a word whose groups come from its verb-form rows alone (derivedVerbGroups);
+  // a word with groups of its own record keeps them (advisor 14.12: read from the word itself at each call, not from a set filled while
+  // reading — lookup('flatterte') no longer depends on whether hereinflatterte was looked up before).
+  const untypedRow = tags => tags.some(t => t === "present" || t === "past") && !tags.some(t => VERB_FORM_KINDS.includes(t));
+  // The group lists that derivedVerbGroups built from the verb-form rows of an untyped spelling.
+  const untypedDerived = new WeakSet();
   async function verbFormLinks(word) {
     const spelling = String(word).normalize("NFC").toLowerCase();
     const data = await record(spelling), rows = [];
@@ -239,7 +243,7 @@
       const tags = String(rawTags || "").split(",").filter(Boolean);
       // (advisor 6.12, C1 Р6) a row with a tense and no mood or other kind is an indicative one — the export marks the subjunctive and
       // the imperative always: zerreibt «present,singular,third-person», zerrieb «past» (the builder reads it the same way)
-      if (tags.some(t => t === "present" || t === "past") && !tags.some(t => VERB_FORM_KINDS.includes(t))) { tags.push("indicative"); untypedForms.add(spelling); }
+      if (untypedRow(tags)) { tags.push("indicative"); rows.untyped = true; }
       // (a form of fewer than three letters is no verb form: the external table of amtshandeln has the stray
       // pieces st, et, en (St. Gallen, et cum spiritu → «amtshandeln · Präteritum»)
       if (form.length < 3 || form !== spelling || !/^[\p{L}\p{M}]+$/u.test(form) || !/^[\p{L}\p{M}]+$/u.test(lemma) ||
@@ -268,6 +272,7 @@
       groups.push({kind:"form-note",word,pos:"verb",meanings:[`inflection of ${lemma}:`],lemmas:[lemma],
         inflections:inflectionEvidence(word,data.inflections,groupsFor(word,data))});
     }
+    if (links.untyped) untypedDerived.add(groups);
     return groups;
   }
   // Senses the reader never shows (coarse slang standing in for a name:
@@ -668,7 +673,7 @@
   }
   // The groups, plus weak-verb groups when none of them is a verb.
   async function withWeakVerb(word, groups) {
-    if (groups.some(g => g.pos === "verb") && !untypedForms.has(String(word).normalize("NFC").toLowerCase())) return groups;
+    if (groups.some(g => g.pos === "verb") && !untypedDerived.has(groups)) return groups;
     try { return [...groups,...await weakVerbGroups(word,!groups.length)]; } catch (_) { return groups; }
   }
   // A word the dictionaries do not know that is a particle + a recorded participle of a simple verb, where
