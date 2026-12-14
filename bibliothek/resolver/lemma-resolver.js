@@ -12,7 +12,14 @@
   "use strict";
   // toLowerCase() / toUpperCase() instead of toLocale…Case("de-DE"): German has no tailored casing, so the result is the same for
   // every string, and the plain call is many times faster in browsers.
-  const norm = value => String(value || "").normalize("NFC").trim().toLowerCase();
+  // (memoized for words: the same short strings are normalized many times per tap; longer texts are not kept; the cache is cleared when
+  // it grows large)
+  const NORM_CACHE = new Map();
+  const norm = value => { const s = String(value || "");
+    if (s.length > 48) return s.normalize("NFC").trim().toLowerCase();
+    let r = NORM_CACHE.get(s);
+    if (r === undefined) { r = s.normalize("NFC").trim().toLowerCase(); if (NORM_CACHE.size >= 20000) NORM_CACHE.clear(); NORM_CACHE.set(s, r); }
+    return r; };
   // Sense marks. A pair of complements tied to a meaning marks that meaning in every language by its own text — meaning_ru in
   // translation_ru, meaning_en in translation_en, meaning_<code> in the pack's translation_<code>; no number is carried from one
   // language to another. A line is cut into meanings at «;» outside brackets. The rule that proved the meaning keeps the rows it used
@@ -806,7 +813,16 @@
   // The text between token a and token b as a part boundary reads it — one function for every part scanner: clauseGapText without the
   // punctuation inside a number or a list of numbers (13,5; 26.600; 6:4, 5:7, 6:3), the point inside u. a. / d. h. (two short letter
   // groups, one a single letter) and the point of an ordinal after its word (am 3. Mai, zum 100. Mal).
+  // (memoized per token list and sentence: the part scanners ask for the same gaps many times per tap)
+  const PART_GAP_CACHE = new WeakMap();
   function partGapText(sentence, tokens, a, b) {
+    let c = PART_GAP_CACHE.get(tokens);
+    if (!c || c.sentence !== sentence) { c = {sentence, map:new Map()}; PART_GAP_CACHE.set(tokens, c); }
+    const k = a * 65536 + b; let v = c.map.get(k);
+    if (v === undefined) { v = partGapTextOf(sentence, tokens, a, b); c.map.set(k, v); }
+    return v;
+  }
+  function partGapTextOf(sentence, tokens, a, b) {
     const gap = tokenGap(sentence,tokens,a,b);
     if (b === a+1 && gap === "." && /^\p{L}{1,3}$/u.test(tokens[a][0]) && /^\p{L}{1,3}$/u.test(tokens[b][0]) &&
         (/^\p{L}$/u.test(tokens[a][0]) || /^\p{L}$/u.test(tokens[b][0]))) return "";
@@ -2701,6 +2717,12 @@ function apostropheText(text) {
     // a detached particle of a verb card — trug sich … zu, stell dir … vor — may close a reflexive link; its tap asks for it
     const verbParticles = new Set();
     const verbAnalyses = new Map(), phraseAnalyses = new Map(), separableBases = new Map();
+    // The age suffix card (-jährig) and the words it reads (vierzehnjährig, 14-jährige) — see resolveInternal.
+    let ageEntryCache;
+    const AGE_WORD = (() => { const unit = "(?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)";
+      const tens = "(?:zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)";
+      const number = `(?:${unit}(?:hundert|tausend))?(?:${unit}und${tens}|${unit}|zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|achtzehn|neunzehn|${tens})`;
+      return new RegExp(`^(?:[1-9][0-9]*-|${number})jährig(?:e|en|em|er|es)?$`,"u"); })();
     // the external meanings of another gender of our noun's word, by «spelling|our card id» (candidateFor)
     const otherGenderNouns = new Map();
     const modalLemmas = new Set(MODAL_VERBS);
@@ -6466,6 +6488,7 @@ function apostropheText(text) {
           });
         }
         morphologyEpoch++; morphologyFacts.clear(); verbFacts.clear(); nounFrames.clear(); subjectFactsCache.clear();
+        insertedSpansGeneration++;
       }).catch(error => { preparation = null; throw error; });
       return preparation;
     }
@@ -8182,7 +8205,23 @@ function apostropheText(text) {
     // The finished subordinate clauses between two commas that a chain (head "chain") or the reflexive search (head "reflexive") skips (see
     // above): [[a, b]].
     // (pauses: for the reflexive search, an array that receives the tokens after which an ellipsis is a pause of the part)
+    // (memoized within one resolve — every clause producer of a tap asks for the same spans — per token list, sentence and head, when no own
+    // analyses / pauses are passed. The spans read data that grows while reading, so each change starts a new generation: every resolve,
+    // every new external noun reading (warmExternalNounReadings — appositionAfter → nounNumberGender reads it), the end of
+    // prepareSeparable (forms, zuForms); the outside subordinator readings, which only grow, are part of the key)
+    const insertedSpansCache = new WeakMap();
+    let insertedSpansGeneration = 0;
     function insertedClauseSpans(sentence, tokens, head = "chain", analyses = null, pauses = null) {
+      if (analyses !== null || pauses !== null || !tokens || typeof tokens !== "object") return insertedClauseSpansOf(sentence, tokens, head, analyses, pauses);
+      let c = insertedSpansCache.get(tokens);
+      // (the outside readings of the subordinators grow while reading — subordinatorKind reads them: a new reading starts a new cache)
+      if (!c || c.sentence !== sentence || c.generation !== insertedSpansGeneration || c.readings !== subordinatorOtherReadings.size) {
+        c = {sentence, generation:insertedSpansGeneration, readings:subordinatorOtherReadings.size, map:new Map()}; insertedSpansCache.set(tokens, c); }
+      let v = c.map.get(head);
+      if (v === undefined) { v = insertedClauseSpansOf(sentence, tokens, head, null, null); c.map.set(head, v); }
+      return v.map(span => [...span]);
+    }
+    function insertedClauseSpansOf(sentence, tokens, head = "chain", analyses = null, pauses = null) {
       const out = [], REFLEXIVE_WORDS = new Set(ACCUSATIVE_REFLEXIVE_PRONOUNS);
         const AUXILIARY = new Set(AUXILIARY_AND_MODAL_VERBS);
         // (the reflexive search passes the sentence's own analyses — external verbs too: aufhäufen)
@@ -12060,6 +12099,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         try { facts = await lexicalLookup(tokens[j][0],'warmExternalNounReadings'); } catch (_) { continue; }
         if (externalNounReadings.size >= 2048) { const old = externalNounReadings.keys().next().value; externalNounReadings.delete(old); externalNotNoun.delete(old); }
         externalNounReadings.set(n, (facts || []).filter(g => !g.kind && g.pos === "noun" && g.noun).map(g => ({word:g.word, article:g.noun.article, plural:g.noun.plural || []})));
+        insertedSpansGeneration++;   // (the inserted spans read these readings — appositionAfter → nounNumberGender: computed afresh)
         // (a word the external dictionary knows as another part of speech too — Hierzulande, Neuerdings: an adverb — is no name: nameGroupAt)
         if ((facts || []).some(g => !g.kind && g.pos && g.pos !== "noun" && g.pos !== "name")) externalNotNoun.add(n);
       }
@@ -21271,6 +21311,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // The resolution of the tapped word in its context: {candidates, selected, preferred, status, evidence, construction …} before the
     // steps of the pipeline (resolveText).
     async function resolveInternal(word, context) {
+      insertedSpansGeneration++;
       syncSourceVersion();
       if(context){
         if(fallback.mayBeVerb && hasReflexivePronoun(context.sentence))fallback.mayBeVerb(word);
@@ -21313,11 +21354,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       // The age entry is a bound suffix, never the archaic standalone jährig.
       // Accept numeric and common spelled-out number compounds, including endings.
-      const ageEntry = entries.find(e => e.word === "-jährig");
-      const unit = "(?:ein|zwei|drei|vier|fünf|sechs|sieben|acht|neun)";
-      const tens = "(?:zwanzig|dreißig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig)";
-      const number = `(?:${unit}(?:hundert|tausend))?(?:${unit}und${tens}|${unit}|zehn|elf|zwölf|dreizehn|vierzehn|fünfzehn|sechzehn|siebzehn|achtzehn|neunzehn|${tens})`;
-      if (ageEntry && new RegExp(`^(?:[1-9][0-9]*-|${number})jährig(?:e|en|em|er|es)?$`,"u").test(norm(word)) && !exact.some(e=>e.id===ageEntry.id)) exact.push(ageEntry);
+      // (the card and the pattern are looked up once per resolver, not on every tap)
+      if (ageEntryCache === undefined) ageEntryCache = entries.find(e => e.word === "-jährig") || null;
+      const ageEntry = ageEntryCache;
+      if (ageEntry && AGE_WORD.test(norm(word)) && !exact.some(e=>e.id===ageEntry.id)) exact.push(ageEntry);
       const derived = (modifiers.get(norm(word)) || []).map(row => row.entry);
       const dictionaryForms = new Set(exact.map(e => e.id));
       // a capital inside the sentence may be a noun the own verb does not cover
@@ -25742,6 +25782,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const finiteHere = i => /^\p{Ll}/u.test(tokens[i][0]) && verbRowsAt(tokens,i).some(a => a.kind === "finite");
       const {clause, opening} = expressionClauses(tokens, sentence, await clauseParticiples(tokens, sentence));
       const keys = tokens.map(t => norm(t[0]));
+      // (the words of the sentence: an alternative with a plain word the sentence lacks is never found — skipped before the scan)
+      const keySet = new Set(keys);
       // (п. 9: the particle verbs the reader itself reads here — for each lower-case / opening finite verb, the token of the detached
       // particle its own separable search takes (scanSeparableCandidates, as on a tap of the verb: Er zog die Bilanz heran — heranziehen;
       // es gibt keinen Weg zurück, es gibt nichts weiter — none), with its source: our dictionary or the outer one. Only where some part
@@ -25823,15 +25865,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return true; };
       // (п. 9а: with the record m that decides its particles itself, also the particle verb of a particle not in its lists, written as one
       // word — hineinwarf for {werfen} in 393; freeJoined below)
-      const verbFormOf = (k, lemma, kinds, m = null) => [...verbRowsAt(tokens, k), ...(imperativeAnalyses.get(keys[k]) || []),
-        ...(m && freeParticleRecord(m) ? joinedRows.get(k) || [] : [])].some(r =>
+      // (whether m is a free-particle record is asked once per call, not once per row)
+      const verbFormOf = (k, lemma, kinds, m = null) => { const free = !!m && freeParticleRecord(m); return [...verbRowsAt(tokens, k), ...(imperativeAnalyses.get(keys[k]) || []),
+        ...(free ? joinedRows.get(k) || [] : [])].some(r =>
         (r.kind !== "imperative" || imperativeHere(k) || verbRowsAt(tokens, k).some(x => x.kind !== "imperative" && x.base === r.base)) &&
-        (r.base === lemma || lemma === "*" || m && lemma !== "*" && freeParticleRecord(m) && freeJoined(m, r.base, lemma)) &&
+        (r.base === lemma || lemma === "*" || m && lemma !== "*" && free && freeJoined(m, r.base, lemma)) &&
         !r.detached && !(r.compound || []).length && (!kinds || [].concat(kinds).includes(r.kind))) ||
         // ({*} after zu: zu + a lower-case word is the zu-infinitive by the shared zuInfinitiveTokenAt — a verb only another dictionary
         // knows (zu schmelzen) — unless the word has an own card of another kind: zu müde)
         lemma === "*" && (!kinds || [].concat(kinds).includes("infinitive")) && zuInfinitiveTokenAt(tokens, k) &&
-          !(forms.get(keys[k]) || []).some(e => e.type && e.type !== "Verb");
+          !(forms.get(keys[k]) || []).some(e => e.type && e.type !== "Verb"); };
       // Are tokens a and b in the same part?
       const same = (a,b) => clause[a] === clause[b];
       // Has the word a capital first letter?
@@ -26048,6 +26091,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (part.ordinal) for (let i = 0; i < tokens.length; i++)
           if (/^\p{Ll}+en$/u.test(tokens[i][0]) && numeralGrammar(tokens[i][0])?.kind === "ordinal" && !partList(part,"form").includes(keys[i])) out.push([i]);
         for (const {raw, words} of partList(part,"alternatives")) {
+          if (words.some(w => !VERB_SLOT.test(w) && w !== "es" && w !== "etwas" && !keySet.has(w))) continue;
           for (let i = 0; i + words.length <= tokens.length; i++) {
             if (!words.every((w,k) => (VERB_SLOT.test(w) ? verbFormOf(i+k, VERB_SLOT.exec(w)[1], part.verb_kinds, m) : keyIs(i+k, w)) && clause[i+k] === clause[i] &&
               (upper(raw[k]) === upper(tokens[i+k][0]) || !upper(raw[k]) && (opening[i+k] || verseAsIf(i+k))))) continue;
