@@ -41425,13 +41425,13 @@
               "die",
               "das"
             ],
-            "clause_has": [
-              "ich",
-              "du",
-              "er",
-              "sie",
-              "wir",
-              "ihr"
+            "determiner_case": "accusative",
+            "not_next": [
+              "ganzen",
+              "ganze",
+              "lieben",
+              "gesamten",
+              "langen"
             ]
           },
           {
@@ -41461,7 +41461,8 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 1
+        "anchor": 1,
+        "nominative_subject": true
       },
       {
         "parts": [
@@ -41489,13 +41490,13 @@
               "die",
               "das"
             ],
-            "clause_has": [
-              "ich",
-              "du",
-              "er",
-              "sie",
-              "wir",
-              "ihr"
+            "determiner_case": "accusative",
+            "not_next": [
+              "ganzen",
+              "ganze",
+              "lieben",
+              "gesamten",
+              "langen"
             ]
           },
           {
@@ -41504,7 +41505,52 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 2
+        "anchor": 2,
+        "nominative_subject": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "die",
+              "das"
+            ],
+            "determiner_case": "accusative",
+            "not_next": [
+              "ganzen",
+              "ganze",
+              "lieben",
+              "gesamten",
+              "langen"
+            ]
+          },
+          {
+            "form": [
+              "bin",
+              "bist",
+              "ist",
+              "sind",
+              "seid",
+              "war",
+              "warst",
+              "waren",
+              "wart",
+              "wäre",
+              "wärst",
+              "wären",
+              "wärt",
+              "sei",
+              "seien"
+            ]
+          },
+          {
+            "form": "los"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "nominative_subject": true
       },
       {
         "parts": [

@@ -213,8 +213,8 @@
   // Words before a number that bound or round it — über / unter / rund / knapp / etwa / fast / gut / ca. (numberObjectAt)
   const NUMBER_LEAD_WORDS = new Set(["über","unter","rund","knapp","etwa","fast","gut","ca","circa","zirka","nahezu","beinahe","mehr","weniger","bis"]);
   const PERSONAL_PRONOUN_WORD = /^(?:ich|du|er|sie|es|wir|ihr|man|mich|dich|ihn|uns|euch|mir|dir|ihm|ihnen|sich)$/u;
-  // The personal pronouns that are only a Dativ by their form.
-  const DATIVE_ONLY_PRONOUN_WORD = /^(?:mir|dir|ihm|ihnen)$/u;
+  // The pronouns that are only a Dativ by their form: the personal ones and denen (the demonstrative / relative plural; advisor 15.12).
+  const DATIVE_ONLY_PRONOUN_WORD = /^(?:mir|dir|ihm|ihnen|denen)$/u;
   // The pronouns of an accusative object: only an Akkusativ by their form (mich, dich, ihn, wen) and uns / euch (an Akkusativ or a Dativ).
   const ACCUSATIVE_OBJECT_PRONOUN_WORD = /^(?:mich|dich|ihn|wen|uns|euch)$/u;
   // The words a call may have after it (Ruhe jetzt!, Ruhe bitte!, Hilfe sofort!) — they prove no verb before them. Not mal / doch: they are
@@ -26338,10 +26338,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           let k = last + 1; while (k < to && !/^\p{Lu}/u.test(tokens[k][0]) && !ACCUSATIVE_OBJECT_PRONOUN_WORD.test(keys[k]) && !determinerFeatures(tokens[k][0])) k++;
           to = k - 1;
         }
+        // (the pattern's own group is not counted: the words after a determiner of the pattern up to its noun — seine Sorgen in Der Mann ist
+        // seine Sorgen los; advisor 15.12)
+        const ownGroup = new Set();
+        for (const f of flat) if ((/^\p{Ll}/u.test(tokens[f][0]) || opening[f]) && determinerFeatures(tokens[f][0])) {
+          // (only a determiner before its noun, no other determiner between: the relative die of die er getroffen hat / die der Staat
+          // trifft takes no words — er, der Staat stay the subject)
+          let j = f + 1; while (j <= to && !flat.includes(j) && /^\p{Ll}/u.test(tokens[j][0]) && !determinerFeatures(tokens[j][0])) j++;
+          if (j <= to && !flat.includes(j) && /^\p{Lu}/u.test(tokens[j][0])) for (let g = f + 1; g <= j; g++) ownGroup.add(g);
+        }
         let yes = false, window = false;
         for (let k = from; k <= to; k++) {
-          if (flat.includes(k)) continue;
-          if (prepositions.has(basePreposition(tokens[k][0])) && /^\p{Ll}/u.test(tokens[k][0])) {
+          if (flat.includes(k) || ownGroup.has(k)) continue;
+          // (a prepositional group, also one opening the sentence — Bei ihr ist die Hölle los)
+          if (prepositions.has(basePreposition(tokens[k][0])) && (/^\p{Ll}/u.test(tokens[k][0]) || opening[k])) {
             while (k + 1 <= to && !flat.includes(k+1) && !(k > from && /^\p{Lu}/u.test(tokens[k][0]) && !prepositions.has(basePreposition(tokens[k][0])))) k++;
             continue;
           }
@@ -26350,6 +26360,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (ACCUSATIVE_OBJECT_PRONOUN_WORD.test(keys[k])) return "no";
           if (NOMINATIVE_PRONOUNS.includes(keys[k]) || keys[k] === "man") { yes = true; continue; }
           if (/^(?:sie|es)$/u.test(keys[k])) { window = true; continue; }
+          // (a name opening the sentence — a capital word with no own card of any kind: the nominative or the accusative by its form —
+          // Peter ist seine Sorgen los; advisor 15.12)
+          if (opening[k] && /^\p{Lu}/u.test(tokens[k][0]) && !(forms.get(keys[k]) || []).length) { window = true; continue; }
           if (/^\p{Lu}/u.test(tokens[k][0]) && k > from && !opening[k]) {
             const cs = determinerCasesAt(k);
             const en = (j => j >= from && PHRASE_EN_DET.test(keys[j]) ? enDeterminerCase(tokens, k) : null)(
@@ -26425,9 +26438,23 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // the dative / plural -en by the shared numeralGrammar (no list of numerals); words that are no numerals (letzten, x-ten) stay forms
         if (part.ordinal) for (let i = 0; i < tokens.length; i++)
           if (/^\p{Ll}+en$/u.test(tokens[i][0]) && numeralGrammar(tokens[i][0])?.kind === "ordinal" && !partList(part,"form").includes(keys[i])) out.push([i]);
-        for (const {raw, words} of partList(part,"alternatives")) {
+        // `determiner_case` (advisor 15.12, EXPR_OPEN 16; 217 etw. los sein) — besides its forms, the part is any lower-case determiner of the
+        // sentence whose shared determinerFeatures show this case (die, seine, meine, keine, diese … before an accusative group): no list of
+        // words in the record
+        // (a determiner only before its noun — a capital word after at most two lower-case words of its part, no finite verb or other
+        // determiner between: not bei ihr ist der Job …, where ihr is the pronoun)
+        const determinerPositions = new Set(part.determiner_case ? tokens.map((t,k) => k).filter(k => (/^\p{Ll}/u.test(tokens[k][0]) || opening[k]) &&
+          (determinerFeatures(tokens[k][0]) || []).some(f => f.case === part.determiner_case) && (() => {
+            let j = k + 1; while (j < tokens.length && j - k <= 2 && clause[j] === clause[k] && /^\p{Ll}/u.test(tokens[j][0]) &&
+              !determinerFeatures(tokens[j][0]) && !verbRowsAt(tokens, j).some(r => r.kind === "finite")) j++;
+            return j < tokens.length && clause[j] === clause[k] && /^\p{Lu}/u.test(tokens[j][0]);
+          })()) : []);
+        const determinerAlternatives = [...new Set([...determinerPositions].map(k => keys[k]))]
+          .filter(w => !partList(part,"form").includes(w)).map(w => ({raw:[w], words:[w], determiner:true}));
+        for (const {raw, words, determiner} of [...partList(part,"alternatives"), ...determinerAlternatives]) {
           if (words.some(w => !VERB_SLOT.test(w) && w !== "es" && w !== "etwas" && !keySet.has(w))) continue;
           for (let i = 0; i + words.length <= tokens.length; i++) {
+            if (determiner && !determinerPositions.has(i)) continue;
             if (!words.every((w,k) => (VERB_SLOT.test(w) ? verbFormOf(i+k, VERB_SLOT.exec(w)[1], part.verb_kinds, m) : keyIs(i+k, w)) && clause[i+k] === clause[i] &&
               (upper(raw[k]) === upper(tokens[i+k][0]) || !upper(raw[k]) && (opening[i+k] || verseAsIf(i+k))))) continue;
             const last = i + words.length - 1;
