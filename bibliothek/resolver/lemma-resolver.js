@@ -28387,8 +28387,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // состояние», as a verb with sein without an independent sign: das an seinem Ohr vorbeigezischt war, waren … hereingeschwebt.
       if (construction.stateOnly) { const {stateOnly, ...rest} = construction; construction = {...rest, state:true}; }
       const delta = to.length - from.length;
-      return {...construction, spans:construction.spans.map(span => span.start === at ? {...span, text:to, end:at + to.length}
-        : span.start > at ? {...span, start:span.start + delta, end:span.end + delta} : span)};
+      const moved = span => span.start === at ? {...span, text:to, end:at + to.length} : span.start > at ? {...span, start:span.start + delta, end:span.end + delta} : span;
+      // (a reflexive link names its verb and pronoun apart — the pronoun's tap lights them: sich … hindurchschlängeln, advisor 15.12)
+      const named = Object.fromEntries(["verb","pronoun","subject"].filter(key => Number.isInteger(construction[key]?.start)).map(key => [key, moved(construction[key])]));
+      return {...construction, ...named, spans:construction.spans.map(moved)};
     }
     // the line of a particle that has its own adverb card is that card's meaning, not the table's —
     // fort «прочь; дальше (продолжая)» (redete … fort, weinte fort, sprach fort: «дальше» as often as «прочь»)
@@ -28904,28 +28906,51 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // Two cards of one verb (treten «ступать» / «пинать») are both shown below; two different verbs are not guessed.
           chosen = generalPick();
         }
-        // A participle used as an adjective (emporhastend) is not taken (its card is the participle's own).
-        if (!chosen || chosen.usage) { if (zuFound) return result; continue; }
-        // weg sein, zurück sein, herum sein «кончиться» are two words (no verb *wegsein); zurückmusste — a modal: no card.
-        if (AUXILIARY_AND_MODAL_WORD.test(plain(chosen))) return result;
-        // Another construction of the rest (sich hinabbeugen: reflexive, wollte hinausrennen: modal) is not carried over: no card —
-        // unless the whole verb of each such reading is in a dictionary as a verb of its own, not built of its parts (sich weiterbewegen:
+        // Another construction of the rest (wollte hinausrennen: modal) is not carried over: no card. A reflexive one is carried over
+        // when the whole verb of each such reading is in a dictionary as a verb of its own, not built of its parts (sich weiterbewegen:
         // weiterbewegen; advisor 7.12): its chain reading goes on below, the full verb's card is the answer. (A word of another kind — the
         // adjective bewegt — is no such reading.)
         // (only the reflexive reading; any other construction — a modal passive: hinzugezählt werden soll — no card here, as before; run c1hf)
         const reflexive = c => /^reflexive/u.test(String(c.construction?.id || "")) && canonicalPos(c.pos) === "Verb";
         const otherBases = [...new Set((inner?.candidates || []).filter(c => !chain(c) && reflexive(c)).map(plain))];
-        if ((inner?.candidates || []).some(c => !chain(c) && !reflexive(c))) return result;
-        if (otherBases.length) {
-          let whole = true;
+        let ownWhole = true;
+        if (otherBases.length && !(inner?.candidates || []).some(c => !chain(c) && !reflexive(c))) {
           for (const b of otherBases) {
             let r = null; try { r = await resolveWithDiagnostics(particle + b, {sentence:particle + b, tokenOffset:0}); } catch (_) { r = null; }
             // (a record of its own — not a verb built of its parts: no formation; a Kaikki record with no English gloss counts too —
             // weiterbewegen —, as a meaning of another language decides nothing and the choice is the same in every interface language)
-            if (!(r?.candidates || []).some(c => plain(c) === particle + b && canonicalPos(c.pos) === "Verb" && !c.formation)) { whole = false; break; }
+            if (!(r?.candidates || []).some(c => plain(c) === particle + b && canonicalPos(c.pos) === "Verb" && !c.formation)) { ownWhole = false; break; }
           }
-          if (!whole) return result;
         }
+        // sich + a verb known only by its parts (sich hindurchschlängeln, sich herumwälzen; advisor 15.12, class 1): the parts with the
+        // reflexive card of the rest, when the rest has a reflexive reading of its own — our «sich X» card or the field reflexive
+        // (reflexiveReadings), or the external dictionary's English marks (reflexiveMarks.en), as in expressionPairChoice: sich wälzen
+        // «валяться», not wälzen «катить». The rest without one (zwängen, kämpfen) — no card, as before. Two different such cards of the
+        // rest — a choice of both.
+        // (the external marks read as reflexiveSenseMarks reads them — that step runs after this one)
+        const ownReading = async c => { const base = plain(c);
+          if (reflexiveReadings(base).size > 0 || Object.keys(c.reflexiveMarks?.en || {}).length > 0) return true;
+          let groups = []; try { groups = await fallback.lookup(base) || []; } catch (_) { groups = []; }
+          const g = groups.find(x => x.pos === "verb" && norm(x.word) === base && Object.keys(x.reflexive || {}).length > 0);
+          if (g) c.reflexiveMarks = {...(c.reflexiveMarks || {}), en:g.reflexive};
+          return !!g; };
+        const reflexiveParts = [];
+        if (!ownWhole) for (const c of inner?.candidates || []) if (!chain(c) && reflexive(c)) { const v = {...c}; if (await ownReading(v)) reflexiveParts.push(v); }
+        if (reflexiveParts.length) {
+          const kinds = new Set(reflexiveParts.map(c => window.BibliothekVocabulary.identity(c)));
+          if (Number.isInteger(force?.reflexive)) chosen = reflexiveParts[force.reflexive];
+          else if (kinds.size > 1) {
+            const both = [];
+            for (let i = 0; i < reflexiveParts.length; i++) { const r = await directionalParticle(word, context, result, {reflexive:i}); if (r?.selected) both.push(r.selected); }
+            return both.length > 1 ? {...result, candidates:both, preferred:null, selected:null, status:"ambiguous", unresolvedMeanings:[], evidence:"directional-particle-choice"} : result;
+          } else chosen = reflexiveParts[0];
+        }
+        // A participle used as an adjective (emporhastend) is not taken (its card is the participle's own).
+        if (!chosen || chosen.usage) { if (zuFound) return result; continue; }
+        // weg sein, zurück sein, herum sein «кончиться» are two words (no verb *wegsein); zurückmusste — a modal: no card.
+        if (AUXILIARY_AND_MODAL_WORD.test(plain(chosen))) return result;
+        if ((inner?.candidates || []).some(c => !chain(c) && !reflexive(c))) return result;
+        if (!ownWhole && !reflexiveParts.length) return result;
         // The own cards of the verb that list this form (an own card names its forms: geschleift is weak schleifen «тащить»,
         // not the card's strong schleifen «шлифовать», schliff / geschliffen — no card). Two cards of the verb (ziehen
         // «тянуть» / «переезжать», treten, stoßen) are both shown as parts, a line each: nothing is chosen.
@@ -28957,7 +28982,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (new Set(fulls.map(c => window.BibliothekVocabulary.identity(c))).size > 1) return result;
         const construction = directionalSpans(chosen.construction, context.tokenOffset, rest, w);
         // A copy of the card without construction and form features.
-        const bare = c => { const v = {...c}; delete v.construction; delete v.formFeatures; return v; };
+        // (the reflexive card of the rest keeps its link — the line of the parts is «sich X — …», the meaning of sich X; meaning-display)
+        const bare = c => { const v = {...c}; if (!reflexiveParts.length || !reflexive(c)) delete v.construction; delete v.formFeatures; return v; };
         const verbList = cards.map(bare), verb = verbList[0];
         const formation = {kind:"particle-verb", particle:{form:particle, ru, en}, verb, verbs:verbList, lemma:whole, pos:"Verb"};
         // The meaning stored with a saved word (Wortschatz): the parts with their meanings, as on the card.
@@ -29843,6 +29869,31 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       return result;
     }
+    // One link is seen from any of its words: a reflexive pronoun with no link of its own shows the link of a verb of its sentence read by
+    // its parts with the reflexive card of the rest (sich … hindurchschlängeln, hatte sich hinabgebeugt — directionalParticle, advisor 15.12).
+    // Only a word no verb row knows (the reflexive path reads the others) whose link names the tapped pronoun; the nearest first.
+    // (only a word of the shape directionalParticle reads — a particle of its table and a rest of three letters or more: the pipeline of
+    // the part's other words is not run; reviewer 15.12)
+    const joinedParticleShape = w => DIRECTIONAL.some(([p]) => w.startsWith(p) && w.length >= p.length + 3);
+    async function mirrorReflexiveParts(word, context, result, pipeline) {
+      const at = context?.tokenOffset, sentence = String(context?.sentence || "");
+      if (!result || !Number.isInteger(at) || !reflexivePronouns.has(norm(word))) return result;
+      if ((result.candidates || []).some(c => c.construction?.id === "reflexive-verb")) return result;
+      const tokens = sharedTokens(sentence, "mirrorReflexiveParts"), k0 = clickedTokenIndex(tokens, at, word);
+      if (k0 < 0) return result;
+      // (the whole sentence, nearest first: the link itself must name the tapped pronoun — an enumeration with commas between sich and the
+      // verb, dich durch die Jäger, Treiber … hindurchschlängeln, is one link, s2908)
+      const a = 0, b = tokens.length - 1;
+      const order = []; for (let d = 1; k0-d >= a || k0+d <= b; d++) for (const k of [k0-d,k0+d])
+        if (k >= a && k <= b && /^\p{Ll}/u.test(tokens[k][0]) && !(verbAnalyses.get(norm(tokens[k][0])) || []).length && joinedParticleShape(norm(tokens[k][0]))) order.push(k);
+      for (const k of order) {
+        let other; try { other = await pipeline(tokens[k][0], {...context, tokenOffset:tokens[k].index, noMirror:true}); } catch (_) { continue; }
+        const verb = other?.selected, con = verb?.construction;
+        if (verb?.formation?.kind !== "particle-verb" || con?.id !== "reflexive-verb" || !(con.spans || []).some(span => span.start === at)) continue;
+        return {...result, candidates:[...(result.candidates || []), {...verb, mirrored:true}], status:"ambiguous", selected:result.selected, preferred:result.preferred};
+      }
+      return result;
+    }
     // one link is seen from any of its words. A verb right before or after und / oder (no mark
     // between) whose own group is narrower than its partner's, when the partner's group holds it, shows the union — no new link is built:
     // muss man das Kopfballduell angehen und gewinnen (on angehen), Die USA kann und soll besorgt sein (on kann), lasst uns gehn und treten
@@ -30141,7 +30192,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Release the sentence's shared context (and the partial sources when none is left).
       const release=()=>{if(--active.references===0)activeContexts.delete(sentence);if(!activeContexts.size)clearPartialSources();};
       // The pipeline of one tap: the resolution and every step after the card choice, in order (see above).
-      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>requiredDativeJoined(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
+      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>c?.noMirror?result:mirrorReflexiveParts(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>requiredDativeJoined(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
       // the first variant of a hyphen stub whose whole word is known; else «part of a word» for a function word, else.
       const known=r=>r&&r.status!=='unresolved'&&r.selected;
       // (E-Mail- und Telefonkontakt → E-Mail-Kontakt) a whole word with a hyphen that no dictionary lists is

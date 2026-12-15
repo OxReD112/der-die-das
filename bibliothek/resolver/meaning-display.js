@@ -1036,6 +1036,10 @@
   function particleVerbLines(f, language) {
     // The lines of a particle verb read by its parts: the particle line, then one line per verb card.
     const line = v => {
+      // (the reflexive card of the rest — sich hindurchschlängeln, sich hinabbeugen, advisor 15.12: the line is that card as the reader
+      // shows it alone — «sich beugen — наклониться», «sich schlängeln — to move in a snakelike manner»)
+      if (v.construction?.id === 'reflexive-verb') { const c = cardBase({candidates:[v]}, v, {language});
+        if (c.text && !c.missing) return {text:/ — /u.test(c.text) ? c.text : `${c.heading} — ${c.text}`, more:c.more || 0, entryId:ownCard(v) ? v.dictionaryId || null : null, shown:c.textLanguage || language}; }
       let parts = meaningParts(brief(v, language)), shown = language, prefix = '';
       if (!parts.length && language !== 'en') { parts = meaningParts(brief(v, 'en')); shown = 'en'; prefix = englishPrefix(language); }
       const own = ownCard(v), rest = own ? Math.max(0, meaningParts(v.translation?.[shown] || '').length - 2) : 0;
@@ -1074,7 +1078,9 @@
     if (split && typeof rest.grammar === 'string') rest.grammar = rest.grammar.replace(/^Verb\b/u, 'Trennbares Verb');
     // (a pack language: the lines are English unless a verb line has the pack's text — the popup's lang attribute)
     const linesLanguage = isPack(language) && !particleVerbLines(f, language).some(l => l.shown === language) ? 'en' : language;
-    return {...rest, heading:split ? `${f.particle.form}- + ${f.verb.lemma}` : `${f.lemma} = ${f.particle.form} + ${f.verb.lemma}`, text:lines.map(l => l.text).join(' · '), lines,
+    // (the reflexive card of the rest names its sich: hindurchschlängeln = hindurch + sich schlängeln, advisor 15.12)
+    const verbName = f.verb.construction?.id === 'reflexive-verb' && !/^sich\s/u.test(String(f.verb.lemma || '')) ? `sich ${f.verb.lemma}` : f.verb.lemma;
+    return {...rest, heading:split ? `${f.particle.form}- + ${verbName}` : `${f.lemma} = ${f.particle.form} + ${verbName}`, text:lines.map(l => l.text).join(' · '), lines,
       textLanguage:linesLanguage, missing:false, derived:true, note:'', more:0, helpEntry:null};
   }
   // One line of text (Wortschatz, alternatives, tools): the lines joined with « · ».
