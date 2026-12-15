@@ -387,8 +387,8 @@
  "verb-036": {
   "translation_tr": "sipariş vermek",
   "example_tr": "Şimdi sipariş vermek istiyoruz.",
-  "_src": "5fa1217c",
-  "_src_reader": "0f8a19ea"
+  "_src": "21a5aafd",
+  "_src_reader": "0c9419ff"
  },
  "verb-037": {
   "translation_tr": "kalmak",
@@ -4282,15 +4282,20 @@
  },
  "verb-364": {
   "translation_tr": "para çekmek; havalanmak",
-  "usage_note_tr": "Uçak için de haben ile: Das Flugzeug hat abgehoben. Artık pek kullanılmayan biçim: hub ab.",
+  "usage_note_tr": "Uçak için haben ve sein ile: Das Flugzeug hat / ist abgehoben. Artık pek kullanılmayan biçim: hub ab.",
   "example_tr": "Daha bankamatikten para çekmem gerekiyor.",
   "reflexive": {
    "translation_tr": "(bir şeyin fonunda) göze çarpmak, belirgin olmak",
    "example_tr": "Beyaz evler mavi gökyüzü fonunda göze çarpıyor.",
    "note_tr": "Neyin fonunda — von + Dativ."
   },
-  "_src": "2b395fc9",
-  "_src_reader": "81f489d3"
+  "sense_marks": [
+   {
+    "meaning_tr": "havalanmak"
+   }
+  ],
+  "_src": "fda077c3",
+  "_src_reader": "ca86db5b"
  },
  "verb-365": {
   "translation_tr": "reddetmek, geri çevirmek; kabul etmemek, yapmayı reddetmek",
@@ -5394,16 +5399,21 @@
   "_src_reader": "3eb31078"
  },
  "verb-471": {
-  "translation_tr": "aklına gelmek; hatırlamak; (konuşmada) sözünü kesmek, araya girmek",
-  "usage_note_tr": "Aklına gelen kişi — Dativ hâlinde: Mir ist etwas eingefallen. Konuşmaya karışmak (sıklıkla doğrudan anlatımdan sonra): „Stimmt nicht!“, fiel er ein. — “Doğru değil!” diye araya girdi. Ayrıca şarkıya katılmak, eşlik etmek: Der Chor fiel ein. — Koro şarkıya katıldı.",
+  "translation_tr": "aklına gelmek; hatırına gelmek, hatırlanmak; (konuşmada) sözünü kesmek, araya girmek; (bina, çatı için) çökmek, yıkılmak; (yanak, göz için) çökmek, içine göçmek; (ışık için) girmek, düşmek; (bir ülkeye, bölgeye) girmek, istila etmek; (ses, koro, çalgı için) katılmak, girmek",
+  "usage_note_tr": "Kimin aklına geldiği — Dativ hâlinde: Mir ist etwas eingefallen. Konuşmaya karışmak (sıklıkla doğrudan anlatımdan sonra): „Stimmt nicht!“, fiel er ein. — “Doğru değil!” diye araya girdi. Ayrıca şarkıya katılmak: Der Chor fiel ein. — Koro şarkıya katıldı. Bina, yüz için: Das Dach ist eingefallen. — Çatı çöktü. Seine Wangen waren eingefallen. — Yanakları çökmüştü.",
   "example_tr": "Adını hatırlayamıyorum.",
   "complements": [
    {
-    "note_tr": "birinin aklına gelmek"
+    "meaning_tr": "aklına gelmek",
+    "note_tr": "birinin aklına gelmek: Mir ist etwas eingefallen."
+   },
+   {
+    "meaning_tr": "hatırına gelmek, hatırlanmak",
+    "note_tr": "birinin hatırına gelmek: Mir fällt sein Name nicht ein."
    }
   ],
-  "_src": "dd3af89c",
-  "_src_reader": "7d2bdb67"
+  "_src": "c86c57b5",
+  "_src_reader": "9a82b620"
  },
  "verb-472": {
   "translation_tr": "eklemek, yapıştırmak",
@@ -26335,7 +26345,7 @@
   "_src_reader": "dd36f88f"
  },
  "verb-2449": {
-  "translation_tr": "(kapıyı, kitabı) çarparak kapatmak; vurmak, darbe indirmek; (konuş.) fırsatı kaçırmamak, fırsata atlamak",
+  "translation_tr": "(kapıyı, kitabı) çarparak kapatmak; vurmak, darbe indirmek; (konuş.) fırsatı kaçırmamak, fırsata atlamak; (kapı, pencere için) çarparak kapanmak",
   "usage_note_tr": "ist ile — çarparak kapanmak (kapı için). Ayrıca vurmak; (konuş.) yemeğe saldırmak; uygun teklifi kaçırmamak. Ayrılabilen, güçlü fiil: schlägt zu, schlug zu, hat zugeschlagen. der Zuschlag — ek ücret; (açık artırmada) çekiç darbesi.",
   "example_tr": "Öfkeyle arabanın kapısını çarparak kapattı ve tek kelime etmeden uzaklaştı.",
   "complements": [
@@ -26344,8 +26354,13 @@
     "note_tr": "bir şeyi (kapıyı, kitabı)"
    }
   ],
-  "_src": "cb81e171",
-  "_src_reader": "b6f06aca"
+  "sense_marks": [
+   {
+    "meaning_tr": "(kapı, pencere için) çarparak kapanmak"
+   }
+  ],
+  "_src": "d1b36129",
+  "_src_reader": "58012e1a"
  },
  "verb-2450": {
   "translation_tr": "(birine) ağır gelmek, (birini) yıpratmak; (birinin) başının etini yemek, (birini) rahat bırakmamak; (bir maddeye) eklemek, katmak",

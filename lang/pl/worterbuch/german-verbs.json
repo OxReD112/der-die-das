@@ -387,8 +387,8 @@
  "verb-036": {
   "translation_pl": "zamawiać",
   "example_pl": "Chcielibyśmy teraz zamówić.",
-  "_src": "5fa1217c",
-  "_src_reader": "0f8a19ea"
+  "_src": "21a5aafd",
+  "_src_reader": "0c9419ff"
  },
  "verb-037": {
   "translation_pl": "zostawać",
@@ -4282,15 +4282,20 @@
  },
  "verb-364": {
   "translation_pl": "wypłacać (pieniądze); startować (o samolocie)",
-  "usage_note_pl": "Samolot też z haben: Das Flugzeug hat abgehoben. Forma wychodząca z użycia: hub ab.",
+  "usage_note_pl": "Samolot — z haben i sein: Das Flugzeug hat / ist abgehoben. Forma wychodząca z użycia: hub ab.",
   "example_pl": "Muszę jeszcze wypłacić pieniądze z bankomatu.",
   "reflexive": {
    "translation_pl": "odcinać się (na tle czegoś)",
    "example_pl": "Białe domy odcinają się na tle błękitnego nieba.",
    "note_pl": "na tle czego — von + Dativ."
   },
-  "_src": "2b395fc9",
-  "_src_reader": "81f489d3"
+  "sense_marks": [
+   {
+    "meaning_pl": "startować (o samolocie)"
+   }
+  ],
+  "_src": "fda077c3",
+  "_src_reader": "ca86db5b"
  },
  "verb-365": {
   "translation_pl": "odrzucać; odmawiać",
@@ -5394,16 +5399,21 @@
   "_src_reader": "3eb31078"
  },
  "verb-471": {
-  "translation_pl": "przychodzić do głowy; przypominać się; przerywać, wtrącać się (do rozmowy)",
-  "usage_note_pl": "Ten, komu coś przychodzi do głowy — w Dativie: Mir ist etwas eingefallen. Wtrącić się do rozmowy (często po mowie niezależnej): „Stimmt nicht!“, fiel er ein. — „Nieprawda!” — przerwał. Także włączać się, podchwytywać (o śpiewie): Der Chor fiel ein. — Chór podchwycił.",
+  "translation_pl": "przychodzić do głowy; przypominać się; przerywać, wtrącać się (do rozmowy); zawalać się, walić się (o budynku, dachu); zapadać się (o policzkach, oczach); wpadać, padać (o świetle); wkraczać, wdzierać się (do kraju, regionu); włączać się, podchwytywać (o głosie, chórze, instrumencie)",
+  "usage_note_pl": "Ten, komu coś przychodzi do głowy — w Dativie: Mir ist etwas eingefallen. Wtrącić się do rozmowy (często po mowie niezależnej): „Stimmt nicht!“, fiel er ein. — „Nieprawda!” — przerwał. Także włączać się, podchwytywać (o śpiewie): Der Chor fiel ein. — Chór podchwycił. O budynku, twarzy: Das Dach ist eingefallen. — Dach się zawalił. Seine Wangen waren eingefallen. — Policzki mu się zapadły.",
   "example_pl": "Nie mogę sobie przypomnieć jego imienia.",
   "complements": [
    {
-    "note_pl": "komuś przychodzi do głowy"
+    "meaning_pl": "przychodzić do głowy",
+    "note_pl": "komuś przychodzi do głowy: Mir ist etwas eingefallen."
+   },
+   {
+    "meaning_pl": "przypominać się",
+    "note_pl": "komuś przypomina się: Mir fällt sein Name nicht ein."
    }
   ],
-  "_src": "dd3af89c",
-  "_src_reader": "7d2bdb67"
+  "_src": "c86c57b5",
+  "_src_reader": "9a82b620"
  },
  "verb-472": {
   "translation_pl": "wstawiać, wklejać",
@@ -26341,7 +26351,7 @@
   "_src_reader": "dd36f88f"
  },
  "verb-2449": {
-  "translation_pl": "zatrzaskiwać (drzwi, książkę); uderzyć, zadać cios; (pot.) nie przegapić okazji, skwapliwie skorzystać",
+  "translation_pl": "zatrzaskiwać (drzwi, książkę); uderzyć, zadać cios; (pot.) nie przegapić okazji, skwapliwie skorzystać; zatrzaskiwać się (o drzwiach, oknie)",
   "usage_note_pl": "Z ist — zatrzasnąć się (o drzwiach). Także uderzyć; (pot.) rzucić się na jedzenie; nie przegapić korzystnej oferty. Rozdzielny, mocny: schlägt zu, schlug zu, hat zugeschlagen. der Zuschlag — dopłata; (na aukcji) uderzenie młotka.",
   "example_pl": "Wściekła zatrzasnęła drzwi samochodu i bez słowa odjechała.",
   "complements": [
@@ -26350,8 +26360,13 @@
     "note_pl": "coś (drzwi, książkę)"
    }
   ],
-  "_src": "cb81e171",
-  "_src_reader": "b6f06aca"
+  "sense_marks": [
+   {
+    "meaning_pl": "zatrzaskiwać się (o drzwiach, oknie)"
+   }
+  ],
+  "_src": "d1b36129",
+  "_src_reader": "58012e1a"
  },
  "verb-2450": {
   "translation_pl": "dawać się we znaki (komuś), wyczerpywać; dokuczać, naprzykrzać się (komuś); dodawać (do substancji)",

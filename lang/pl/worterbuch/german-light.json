@@ -4262,5 +4262,38 @@
   "translation_pl": "cytowanie, cytat (powołanie się na źródło)",
   "_src": "5137da1b",
   "_src_reader": "5137da1b"
+ },
+ "light-0549": {
+  "translation_pl": "skręcać, zakręcać (dokądś, w bok); obracać, wprowadzać do środka (coś)",
+  "sense_marks": [
+   {
+    "meaning_pl": "skręcać, zakręcać (dokądś, w bok)"
+   }
+  ],
+  "_src": "9b3ed6e0",
+  "_src_reader": "9b3ed6e0"
+ },
+ "light-0550": {
+  "translation_pl": "przyciskać, przygniatać (do czegoś); wciskać, upychać (tam, gdzie jest mało miejsca); przytrzasnąć, przyciąć (część ciała); (pot.) mocno ściskać (rękę); (reg.) wyciskać",
+  "reflexive": {
+   "translation_pl": "przeciskać się, wciskać się"
+  },
+  "_src": "680db70a",
+  "_src_reader": "680db70a"
+ },
+ "light-0551": {
+  "translation_pl": "nakrętka",
+  "_src": "6e700c30",
+  "_src_reader": "6e700c30"
+ },
+ "light-0552": {
+  "translation_pl": "zajrzeć, wpaść na chwilę (do kogoś); patrzeć obok (kogoś, czegoś)",
+  "_src": "920edc35",
+  "_src_reader": "920edc35"
+ },
+ "light-0553": {
+  "translation_pl": "(pot.) trzymać język za zębami, nie zdradzać tajemnicy",
+  "_src": "663b06ef",
+  "_src_reader": "663b06ef"
  }
 }

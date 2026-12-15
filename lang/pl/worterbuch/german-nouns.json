@@ -36237,5 +36237,82 @@
   "usage_note_pl": "Często z von i miarą: eine Dicke von 2 mm. Nie mylić z der / die Dicke — grubas, grubaska (odmienia się jak przymiotnik: ein Dicker, eine Dicke).",
   "_src": "f975a93d",
   "_src_reader": "4dcd9ebb"
+ },
+ "noun-5390": {
+  "translation_pl": "język angielski",
+  "example_pl": "Mówi płynnie po angielsku.",
+  "usage_note_pl": "Zwykle bez rodzajnika: Englisch lernen, gut Englisch sprechen, auf Englisch — po angielsku. Z określeniem — z rodzajnikiem: das Englisch der Kinder. Przymiotnik — englisch „angielski”.",
+  "_src": "b8282025",
+  "_src_reader": "7a1d3b72"
+ },
+ "noun-5391": {
+  "translation_pl": "język francuski",
+  "example_pl": "Od dwóch lat uczymy się francuskiego.",
+  "usage_note_pl": "Zwykle bez rodzajnika: Französisch lernen, gut Französisch sprechen, auf Französisch — po francusku. Z określeniem — z rodzajnikiem: das Französisch der Kinder. Przymiotnik — französisch „francuski”.",
+  "_src": "00ed8942",
+  "_src_reader": "19d64c0c"
+ },
+ "noun-5392": {
+  "translation_pl": "język rosyjski",
+  "example_pl": "Moja babcia mówi tylko po rosyjsku.",
+  "usage_note_pl": "Zwykle bez rodzajnika: Russisch lernen, gut Russisch sprechen, auf Russisch — po rosyjsku. Z określeniem — z rodzajnikiem: das Russisch der Kinder. Przymiotnik — russisch „rosyjski”.",
+  "_src": "ec807280",
+  "_src_reader": "51315300"
+ },
+ "noun-5393": {
+  "translation_pl": "język hiszpański",
+  "example_pl": "Na urlopie nauczyłem się trochę hiszpańskiego.",
+  "usage_note_pl": "Zwykle bez rodzajnika: Spanisch lernen, gut Spanisch sprechen, auf Spanisch — po hiszpańsku. Z określeniem — z rodzajnikiem: das Spanisch der Kinder. Przymiotnik — spanisch „hiszpański”.",
+  "_src": "7d62a745",
+  "_src_reader": "125d2b8a"
+ },
+ "noun-5394": {
+  "translation_pl": "język chiński",
+  "example_pl": "Chiński jest dla mnie bardzo trudny.",
+  "usage_note_pl": "Zwykle bez rodzajnika: Chinesisch lernen, gut Chinesisch sprechen, auf Chinesisch — po chińsku. Z określeniem — z rodzajnikiem: das Chinesisch der Kinder. Przymiotnik — chinesisch „chiński”.",
+  "_src": "5d068c57",
+  "_src_reader": "ca7864f3"
+ },
+ "noun-5395": {
+  "translation_pl": "język łaciński, łacina",
+  "example_pl": "W szkole przez pięć lat mieliśmy łacinę.",
+  "usage_note_pl": "Zwykle bez rodzajnika: Latein lernen, gut Latein sprechen, auf Latein — po łacinie. Z określeniem — z rodzajnikiem: das Latein der Kinder. Przymiotnik — lateinisch „łaciński”.",
+  "_src": "0b56ea55",
+  "_src_reader": "d4e3a2df"
+ },
+ "noun-5396": {
+  "translation_pl": "język grecki",
+  "example_pl": "Rozumie trochę po grecku.",
+  "usage_note_pl": "Zwykle bez rodzajnika: Griechisch lernen, gut Griechisch sprechen, auf Griechisch — po grecku. Z określeniem — z rodzajnikiem: das Griechisch der Kinder. Przymiotnik — griechisch „grecki”.",
+  "_src": "6c45d780",
+  "_src_reader": "ee511d86"
+ },
+ "noun-5397": {
+  "translation_pl": "język turecki",
+  "example_pl": "W domu mówimy po turecku.",
+  "usage_note_pl": "Zwykle bez rodzajnika: Türkisch lernen, gut Türkisch sprechen, auf Türkisch — po turecku. Z określeniem — z rodzajnikiem: das Türkisch der Kinder. Przymiotnik — türkisch „turecki”.",
+  "_src": "f4b8e780",
+  "_src_reader": "87ed80cf"
+ },
+ "noun-5398": {
+  "translation_pl": "język ukraiński",
+  "example_pl": "Formularz jest też po ukraińsku.",
+  "usage_note_pl": "Zwykle bez rodzajnika: Ukrainisch lernen, gut Ukrainisch sprechen, auf Ukrainisch — po ukraińsku. Z określeniem — z rodzajnikiem: das Ukrainisch der Kinder. Przymiotnik — ukrainisch „ukraiński”.",
+  "_src": "e9e7f98b",
+  "_src_reader": "8260c806"
+ },
+ "noun-5399": {
+  "translation_pl": "język portugalski",
+  "example_pl": "Uczy portugalskiego w ośrodku kształcenia dorosłych.",
+  "usage_note_pl": "Zwykle bez rodzajnika: Portugiesisch lernen, gut Portugiesisch sprechen, auf Portugiesisch — po portugalsku. Z określeniem — z rodzajnikiem: das Portugiesisch der Kinder. Przymiotnik — portugiesisch „portugalski”.",
+  "_src": "1c648eb5",
+  "_src_reader": "15dd7645"
+ },
+ "noun-5400": {
+  "translation_pl": "język polski",
+  "example_pl": "Mój kolega dobrze zna polski.",
+  "usage_note_pl": "Zwykle bez rodzajnika: Polnisch lernen, gut Polnisch sprechen, auf Polnisch — po polsku. Z określeniem — z rodzajnikiem: das Polnisch der Kinder. Przymiotnik — polnisch „polski”.",
+  "_src": "1ca273e9",
+  "_src_reader": "db90d92c"
  }
 }

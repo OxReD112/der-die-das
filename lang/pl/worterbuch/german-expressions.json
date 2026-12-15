@@ -227,13 +227,13 @@
   "_src_reader": "2975cf04"
  },
  "expression-021": {
-  "translation_pl": "precz, (i) tyle go widzieli; zwiać, uciec (sich auf und davon machen)",
+  "translation_pl": "(pot.) precz, (i) tyle go widzieli; (pot.) zwiać, uciec (sich auf und davon machen)",
   "example_pl": "Kiedy wróciliśmy, po kocie dawno nie było śladu.",
   "notes_pl": [
    "auf und davon sein — zniknąć, ulotnić się; sich auf und davon machen — zwiać, uciec."
   ],
-  "_src": "44acbdbe",
-  "_src_reader": "8f4a1ff5"
+  "_src": "d119a1ee",
+  "_src_reader": "e23aa665"
  },
  "expression-022": {
   "translation_pl": "w górę i w dół; tam i z powrotem",
@@ -4910,13 +4910,14 @@
   "_src_reader": "a2c144f9"
  },
  "expression-524": {
-  "translation_pl": "tracić moc, przestawać obowiązywać",
+  "translation_pl": "tracić moc, przestawać obowiązywać; być nieważnym (nie obowiązywać)",
   "example_pl": "Stary regulamin domu traci moc z końcem miesiąca.",
   "notes_pl": [
-   "Przeciwieństwo: in Kraft treten."
+   "O ustawach, przepisach, umowach. Z sein: Die Sonderregel ist seit Januar außer Kraft. — Przepis szczególny od stycznia nie obowiązuje.",
+   "Przeciwieństwo: in Kraft treten, sein."
   ],
-  "_src": "28286df2",
-  "_src_reader": "c01a9487"
+  "_src": "4a2f4e0f",
+  "_src_reader": "428e0a30"
  },
  "expression-525": {
   "translation_pl": "poddawać pod dyskusję",
@@ -5223,5 +5224,47 @@
   ],
   "_src": "5e299d2e",
   "_src_reader": "65884c57"
+ },
+ "expression-559": {
+  "translation_pl": "(pot.) zmyć się, zwiać, ulotnić się",
+  "example_pl": "Kiedy przyjechała policja, złodzieje dawno się ulotnili.",
+  "notes_pl": [
+   "Szybko i niepostrzeżenie odejść. Zaimek zwrotny w Akkusativie: Er macht sich aus dem Staub. Ich mache mich aus dem Staub.",
+   "Występuje też dawna forma: aus dem Staube.",
+   "Nie mylić: den Staub vom Tisch wischen — ścierać kurz ze stołu (dosłownie)."
+  ],
+  "_src": "50e32be6",
+  "_src_reader": "51446fb9"
+ },
+ "expression-560": {
+  "translation_pl": "(pot.) łamać sobie głowę, martwić się, przejmować się (czymś)",
+  "example_pl": "Nie przejmuj się, damy sobie z tym radę!",
+  "notes_pl": [
+   "Częściej z przeczeniem: Mach dir keinen Kopf! — Nie martw się, nie przejmuj się!",
+   "Zaimek zwrotny w Dativie: Ich mache mir einen Kopf um die Prüfung. Czym — um, über + Akkusativ albo darum, darüber.",
+   "Nie mylić: sich den Kopf stoßen — uderzyć się w głowę (dosłownie)."
+  ],
+  "_src": "f58a86f2",
+  "_src_reader": "729c69ba"
+ },
+ "expression-561": {
+  "translation_pl": "czasem, od czasu do czasu",
+  "example_pl": "Od czasu do czasu spotykam w parku swojego dawnego nauczyciela.",
+  "notes_pl": [
+   "Częściej w północnych Niemczech; to samo co ab und zu, dann und wann.",
+   "Nie mylić: Er stieg ab und an der Ecke wartete ein Taxi. — Zsiadł, a na rogu czekała taksówka (ab — partykuła czasownika absteigen, an — przyimek)."
+  ],
+  "_src": "c5f7c7ac",
+  "_src_reader": "00e871de"
+ },
+ "expression-562": {
+  "translation_pl": "czasem, od czasu do czasu, niekiedy",
+  "example_pl": "Od czasu do czasu kuzynka pisze do mnie kartkę.",
+  "notes_pl": [
+   "To samo: ab und zu, ab und an, hin und wieder.",
+   "Nie mylić: dann und dann — wtedy a wtedy (w określonym czasie): Er sagte, er komme dann und dann."
+  ],
+  "_src": "33b7bfcf",
+  "_src_reader": "bacddde1"
  }
 }

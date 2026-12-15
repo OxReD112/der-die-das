@@ -227,13 +227,13 @@
   "_src_reader": "2975cf04"
  },
  "expression-021": {
-  "translation_tr": "çekip gitmiş, toz olmuş; tüymek, sıvışmak (sich auf und davon machen)",
+  "translation_tr": "(konuş.) çekip gitmiş, toz olmuş; (konuş.) tüymek, sıvışmak (sich auf und davon machen)",
   "example_tr": "Döndüğümüzde kedi çoktan toz olmuştu.",
   "notes_tr": [
    "auf und davon sein — ortadan kaybolmak, gözden kaybolmak; sich auf und davon machen — tüymek, sıvışmak."
   ],
-  "_src": "44acbdbe",
-  "_src_reader": "8f4a1ff5"
+  "_src": "d119a1ee",
+  "_src_reader": "e23aa665"
  },
  "expression-022": {
   "translation_tr": "bir aşağı bir yukarı; ileri geri",
@@ -4739,7 +4739,7 @@
   "translation_tr": "sorgulamak (bir şeyi), kuşku duymak (bir şeyden); tehlikeye atmak",
   "example_tr": "Grev, tüm zaman planını tehlikeye atıyor.",
   "notes_tr": [
-   "İki yazım da kullanılır: infrage und in Frage. Kuşku: Niemand stellt seine Ehrlichkeit infrage. — Kimse onun dürüstlüğünden kuşku duymuyor.",
+   "İki yazım da kullanılır: infrage ve in Frage. Kuşku: Niemand stellt seine Ehrlichkeit infrage. — Kimse onun dürüstlüğünden kuşku duymuyor.",
    "Krş. infrage kommen — uygun olmak, söz konusu olmak."
   ],
   "_src": "70535eae",
@@ -4910,13 +4910,14 @@
   "_src_reader": "a2c144f9"
  },
  "expression-524": {
-  "translation_tr": "geçerliliğini yitirmek, yürürlükten kalkmak",
+  "translation_tr": "geçerliliğini yitirmek, yürürlükten kalkmak; geçersiz olmak (yürürlükte olmamak)",
   "example_tr": "Eski apartman kuralları ay sonunda geçerliliğini yitiriyor.",
   "notes_tr": [
-   "Karşıtı: in Kraft treten."
+   "Yasalar, kurallar, sözleşmeler için. sein ile: Die Sonderregel ist seit Januar außer Kraft. — Özel kural ocaktan beri yürürlükte değil.",
+   "Karşıtı: in Kraft treten, sein."
   ],
-  "_src": "28286df2",
-  "_src_reader": "c01a9487"
+  "_src": "4a2f4e0f",
+  "_src_reader": "428e0a30"
  },
  "expression-525": {
   "translation_tr": "tartışmaya açmak",

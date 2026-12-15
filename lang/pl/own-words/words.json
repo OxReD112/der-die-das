@@ -4951,6 +4951,62 @@
    "word": "junges",
    "pos": "noun",
    "text": "młode (zwierzęcia)"
+  },
+  {
+   "word": "böse",
+   "pos": "noun",
+   "gender": [
+    "n"
+   ],
+   "text": "zło"
+  },
+  {
+   "word": "böse",
+   "pos": "noun",
+   "gender": [
+    "m"
+   ],
+   "text": "zły człowiek, czarny charakter; (książk.) diabeł, Zły"
+  },
+  {
+   "word": "demo",
+   "pos": "noun",
+   "gender": [
+    "f"
+   ],
+   "text": "(pot.) demonstracja, manifestacja"
+  },
+  {
+   "word": "demo",
+   "pos": "noun",
+   "gender": [
+    "n"
+   ],
+   "text": "(muz.) demo, nagranie demonstracyjne; (inform.) wersja demonstracyjna (programu, gry)"
+  },
+  {
+   "word": "fraktionsvorsitzender",
+   "pos": "noun",
+   "gender": [
+    "f"
+   ],
+   "text": "przewodnicząca klubu parlamentarnego, przewodnicząca frakcji"
+  },
+  {
+   "word": "korn",
+   "pos": "noun",
+   "gender": [
+    "n"
+   ],
+   "text": "ziarno, ziarnko; zboże; muszka (celownika)"
+  },
+  {
+   "word": "korn",
+   "pos": "noun",
+   "gender": [
+    "m"
+   ],
+   "text": "(pot.) wódka zbożowa"
   }
  ]
 }

@@ -9071,6 +9071,152 @@
    "word": "junges",
    "pos": "noun",
    "text": "yavru (hayvan)"
+  },
+  {
+   "word": "böse",
+   "pos": "noun",
+   "gender": [
+    "n"
+   ],
+   "text": "kötülük"
+  },
+  {
+   "word": "böse",
+   "pos": "noun",
+   "gender": [
+    "m",
+    "f"
+   ],
+   "text": "kötü adam, kötü kadın, kötü kişi; şeytan (der Böse)"
+  },
+  {
+   "word": "heide",
+   "pos": "noun",
+   "gender": [
+    "f"
+   ],
+   "text": "fundalık; funda (bitki)"
+  },
+  {
+   "word": "heide",
+   "pos": "noun",
+   "gender": [
+    "m"
+   ],
+   "text": "putperest, pagan"
+  },
+  {
+   "word": "gefallen",
+   "pos": "noun",
+   "gender": [
+    "m"
+   ],
+   "text": "iyilik"
+  },
+  {
+   "word": "gefallen",
+   "pos": "noun",
+   "gender": [
+    "n"
+   ],
+   "text": "hoşlanma, beğeni (Gefallen an etwas finden); (jemandem zu Gefallen) (birinin) hatırı için"
+  },
+  {
+   "word": "korn",
+   "pos": "noun",
+   "gender": [
+    "n"
+   ],
+   "text": "tane, tahıl tanesi; tahıl; (silahta) arpacık"
+  },
+  {
+   "word": "korn",
+   "pos": "noun",
+   "gender": [
+    "m"
+   ],
+   "text": "(konuş.) Korn, tahıl içkisi"
+  },
+  {
+   "word": "mark",
+   "pos": "noun",
+   "gender": [
+    "f"
+   ],
+   "text": "mark (eski Alman parası); (tar.) uç bölge, sınır eyaleti"
+  },
+  {
+   "word": "mark",
+   "pos": "noun",
+   "gender": [
+    "n"
+   ],
+   "text": "ilik; öz; (meyve, sebze) püresi"
+  },
+  {
+   "word": "wende",
+   "pos": "noun",
+   "gender": [
+    "f"
+   ],
+   "text": "dönüm noktası, köklü değişim, dönüş; (yıl, yüzyıl) dönümü; (die Wende) 1989'da Doğu Almanya'daki siyasi dönüşüm"
+  },
+  {
+   "word": "wende",
+   "pos": "noun",
+   "gender": [
+    "m"
+   ],
+   "text": "Vend, Sorb (Lusatya Slavı)"
+  },
+  {
+   "word": "bord",
+   "pos": "noun",
+   "gender": [
+    "m"
+   ],
+   "text": "güverte; (an Bord) gemide, uçakta, araçta"
+  },
+  {
+   "word": "bord",
+   "pos": "noun",
+   "gender": [
+    "n"
+   ],
+   "text": "duvar rafı"
+  },
+  {
+   "word": "alt",
+   "pos": "noun",
+   "gender": [
+    "m"
+   ],
+   "text": "(müz.) alto"
+  },
+  {
+   "word": "alt",
+   "pos": "noun",
+   "gender": [
+    "n"
+   ],
+   "text": "koyu renkli bira (Altbier)"
+  },
+  {
+   "word": "terz",
+   "pos": "noun",
+   "gender": [
+    "f"
+   ],
+   "text": "(müz.) üçlü aralık"
+  },
+  {
+   "word": "terz",
+   "pos": "noun",
+   "gender": [
+    "m",
+    "n"
+   ],
+   "text": "(konuş.) yaygara, kavga"
   }
  ]
 }
