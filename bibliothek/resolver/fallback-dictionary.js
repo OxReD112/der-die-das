@@ -275,6 +275,15 @@
     if (links.untyped) untypedDerived.add(groups);
     return groups;
   }
+  // (advisor 15.12, «Астронавт» D7) The verb groups of a lower-case spelling that is only a form — its record has no meanings of its own and
+  // names no verb, while its verb-form rows link it to a verb (pralle: «inflection of prall», [pralle, prallen, first-person … present]):
+  // the groups of that verb with the form rows, marked inflectionOnly; [] otherwise. Asked by the resolver only for the tapped word when its
+  // sentence shows a subject pronoun (lemma-resolver.js inflectionOnlyVerbFits); lookups do not return them.
+  async function inflectionOnlyVerbGroups(word) {
+    const spelling = String(word).normalize("NFC").trim().toLowerCase(), data = await record(spelling);
+    if (!data || groupsFor(spelling,data).some(group => group.meanings.length) || (await lookupGroups(spelling)).some(group => group.pos === "verb")) return [];
+    return (await derivedVerbGroups(spelling)).map(group => ({...group,inflectionOnly:true}));
+  }
   // Senses the reader never shows (coarse slang standing in for a name:
   // Johannes «penis», Petrus «large key»). A row applies only while its gloss still matches;
   // without the list every sense is shown.
@@ -1087,5 +1096,5 @@
   function warmLargeData() {
     wordParts().catch(() => {}); mayBeVerb("");
   }
-  window.DeutschFallbackDictionary = {warmData,warmLargeData,nounClasses,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,diminutiveBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
+  window.DeutschFallbackDictionary = {inflectionOnlyVerbGroups,warmData,warmLargeData,nounClasses,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,diminutiveBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
 })();

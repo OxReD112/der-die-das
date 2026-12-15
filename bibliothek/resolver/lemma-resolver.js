@@ -15428,6 +15428,40 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (feature.case === "accusative" && feature.gender !== "masculine") return "e";
       return "en";
     }
+    // (advisor 15.12, «Астронавт» D7) A verb form the outside dictionary knows only by its inflection rows (fallback inflectionOnly: pralle —
+    // prallen, 1st person singular) is read only by its form in the sentence: a subject pronoun of one of its persons in its part (ich …
+    // pralle, Gegen die Tür pralle ich, wir … prallen), no determiner right before it (die pralle, du die schlaffe — an adjective whose noun
+    // is left out) and no noun right after it (pralle Äpfel). Else the adjective of the record stays, as before.
+    const PRONOUN_INFLECTION_PERSONS = {ich:[["first-person","singular"]], du:[["second-person","singular"]], er:[["third-person","singular"]], es:[["third-person","singular"]],
+      man:[["third-person","singular"]], wir:[["first-person","plural"]], ihr:[["second-person","plural"]], sie:[["third-person","singular"],["third-person","plural"]]};
+    const INFLECTION_SUBJECT_PART = Object.freeze({marks:GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL});
+    // The persons of the subject pronouns in the part of the tapped lower-case word, when nothing around it makes it an attribute; [] otherwise.
+    // Not an attribute: no determiner right before it; after it no noun, also not past a row of adjectives (pralle und schlaffe Bälle, faule,
+    // rote Äpfel, lieber pralle als schlaffe Bälle) — a row of adjectives after it is itself the sign of an adjective (blasse und müde); no
+    // separable particle closing the part (Ich blasse aus — the particle verb, not this one). (The part between marks and subordinators — und
+    // keeps the subject of verbs joined by it: Ich stolpere und pralle …)
+    function inflectionOnlySubjects(word, context) {
+      if (!/^\p{Ll}/u.test(String(word)) || !context || !Number.isInteger(context.tokenOffset)) return [];
+      const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'inflectionOnlyVerb');
+      const at = clickedTokenIndex(tokens,context.tokenOffset,word);
+      if (at < 0) return [];
+      if (at > 0 && joinedTokens(sentence,tokens,at-1,at) && determinerFeatures(tokens[at-1][0])) return [];
+      const {start, end} = partSpanAt(sentence,tokens,at,INFLECTION_SUBJECT_PART);
+      const adjectiveShape = k => !!tokens[k] && /^\p{Ll}+(?:e|en|em|er|es)$/u.test(tokens[k][0]);
+      const linked = k => /^(?:und|oder|sowie|als)$/u.test(norm(tokens[k]?.[0] ?? "")) ? k + 1 : /^\s*,\s*$/u.test(tokens[k] ? tokenGap(sentence,tokens,k-1,k) : "") ? k : -1;
+      const next = at + 1, row = linked(next);
+      if (row > at && adjectiveShape(row)) return [];
+      if (tokens[next] && joinedTokens(sentence,tokens,at,next) && /^\p{Lu}/u.test(tokens[next][0]) && tokens[next][0] !== "Sie") return [];
+      if (end > at && WORD_FORMATION_PARTICLES.has(norm(tokens[end][0]))) return [];
+      return indexRange(start, end).filter(k => k !== at).flatMap(k => PRONOUN_INFLECTION_PERSONS[norm(tokens[k][0])] || (tokens[k][0] === "Sie" ? [["third-person","plural"]] : []));
+    }
+    // (only a word with no verb reading of ours — no verb row of our cards, no verb light record: weißt (wissen), rasten keep theirs)
+    const ownVerbReading = word => (verbAnalyses.get(norm(word)) || []).length > 0 || (lightByForm.get(norm(word)) || []).some(e => e.pos === "verb");
+    // Does a subject pronoun of the part (subjects: inflectionOnlySubjects) have a person of the verb's inflection rows?
+    function inflectionOnlyVerbFits(subjects, groups) {
+      const rows = groups.filter(g => g.kind === "form-note").flatMap(g => g.inflections || []);
+      return subjects.some(([person, number]) => rows.some(r => r.person === person && r.number === number));
+    }
     // Determiner features: own article cards; possessives decline like ein,
     // dies-/jen-/jed-/welch-/manch- like der. Card tables, never a copied table.
     function determinerFeatures(form, {genitiveRelative = false} = {}) {
@@ -21698,7 +21732,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           await directLookup;
           const morphology = await collectMorphology(word, undefined, 'resolveInternal');
           if (morphology.errors.length) throw new Error(morphology.errors.map(e=>e.message).join('; '));
-          for (const group of morphology.groups) {
+          // (D7: the verb of a form the outside dictionary knows only by its inflection rows, when the sentence shows its subject)
+          // (asked only for a word no card of ours knows that the verb-form filter lets through — one lookup more is the cost: speed 15.12)
+          const subjects = !exact.length && !(forms.get(norm(word)) || []).length && !ownVerbReading(word) ? inflectionOnlySubjects(word, context) : [];
+          const inflectionVerb = subjects.length && fallback.inflectionOnlyVerbGroups && (!fallback.mayBeVerb || await fallback.mayBeVerb(norm(word)).catch(() => false)) ?
+            await fallback.inflectionOnlyVerbGroups(word).catch(() => []) : [];
+          const readings = inflectionVerb.length && inflectionOnlyVerbFits(subjects, inflectionVerb) ? [...morphology.groups, ...inflectionVerb] : morphology.groups;
+          for (const group of readings) {
             if (abbreviationDot && group.pos === "verb") continue;
             // (inventory №2: a capitalised word inside the sentence keeps the external noun of haben / sein —
             // Kategorien Werden, Nicht-Sein und Sein → das Sein «бытие»; Er ist …, Sein Haus at the start stay)
