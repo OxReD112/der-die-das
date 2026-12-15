@@ -8488,7 +8488,13 @@ function apostropheText(text) {
         for (let a = 0; a+2 < tokens.length; a++) {
           // (a+2: a one-word apposition too — einen Hund, Pudel, gekauft)
           // (also auch / selbst / gerade before the conjunction: auch wenn, selbst als)
-          const opener = insertedClauseOpenerAt(sentence,tokens,a+1) || /^(?:auch|selbst|gerade|sogar|noch)$/u.test(norm(tokens[a+1][0])) &&
+          // (a preposition + a relative word opens a relative clause too — in der er lebt, mit dem er spielt, von dem er träumte; advisor 15.12,
+          // class 1). der / dem … before a capital is an article (in der Nacht); dessen / deren take their noun (mit dessen Hilfe er arbeitet).
+          // An article before an adjective (in der schönen Stadt) finishes no clause: finishedClauseAfter below.
+          const prepositionRelative = a+3 < tokens.length && /^\p{Ll}/u.test(tokens[a+1][0]) && prepositions.has(norm(tokens[a+1][0])) &&
+            RELATIVE_WORDS.has(norm(tokens[a+2][0])) && /^\p{Ll}/u.test(tokens[a+2][0]) &&
+            (/^(?:dessen|deren)$/u.test(norm(tokens[a+2][0])) || !/^\p{Lu}/u.test(tokens[a+3][0]));
+          const opener = insertedClauseOpenerAt(sentence,tokens,a+1) || prepositionRelative || /^(?:auch|selbst|gerade|sogar|noch)$/u.test(norm(tokens[a+1][0])) &&
             a+2 < tokens.length && subordinatorKind(norm(tokens[a+2][0])) !== null;
           // (a d- / welch- word before a capital noun is an article — ihre Aufgabe, die Zerstörung … zu überwachen, abgeschlossen)
           const article = /^(?:der|die|das|dem|den|welcher|welche|welches|welchem|welchen)$/u.test(norm(tokens[a+1][0])) && /^\s+$/u.test(clauseGapAfter(sentence,tokens,a+1)) && /^\p{Lu}/u.test(tokens[a+2]?.[0] ?? "");
