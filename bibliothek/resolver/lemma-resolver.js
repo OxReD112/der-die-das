@@ -23122,20 +23122,27 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // feminine singular determiner (die, diese, eine, keine, jede …) or an adjective in -e / -er, or with no determiner; not der Weise «мудрец»
     // (den / dem / des Weisen, die Weisen — other forms). A group that goes on — , wie … / , dass … / a genitive after it (zur Art und Weise,
     // wie sie arbeitet; auf die Weise des Lehrers) — may be the object: as on main.
-    function mannerGroupAt(sentence, tokens, clause, p, nounClasses) {
+    // (only after auf + Akkusativ and in + Dativ — the shape of a manner adverbial: auf diese Art, in dieser Weise; after another preposition —
+    // zu dieser Art, für diese Art «вид» — no group of manner; advisor 15.12, the whole class)
+    // goesOn: false — the group of manner whether it goes on or not (the expressions chat: a check of direction, advisor 15.12)
+    function mannerGroupAt(sentence, tokens, clause, p, nounClasses, {goesOn = true} = {}) {
+      const kase = {auf:"accusative", in:"dative"}[norm(tokens[p]?.[0] ?? "")];
+      if (!kase) return false;
       const h = phraseHead(tokens, p+1); if (h <= p || h > clause.end) return false;
       // (Art und Weise: the group's last noun is Weise)
       const last = norm(tokens[h][0]) === "art" && norm(tokens[h+1]?.[0] ?? "") === "und" ? h+2 : h;
       if (!nounClasses.manner?.has(norm(tokens[last]?.[0] ?? "")) || !/^\p{Lu}/u.test(tokens[last][0])) return false;
       const between = tokens.slice(p+1, h).map(t => norm(t[0]));
-      // (a determiner: a feminine singular reading by the article tables — determinerFeatures; reviewer 15.12)
-      const feminineSingular = w => (determinerFeatures(w) || []).some(f => f.gender === "feminine" && f.number === "singular");
+      // (a determiner: a feminine singular reading of the preposition's case by the article tables — determinerFeatures; reviewer 15.12)
+      const feminineSingular = w => (determinerFeatures(w) || []).some(f => f.gender === "feminine" && f.number === "singular" && (!f.case || f.case === kase));
       if (between.some(w => DETERMINER_WORD.test(w) ? !feminineSingular(w) : !/(?:e|er)$/u.test(w))) return false;
+      if (!goesOn) return true;
       // (the group goes on: a comma + wie / dass / ob, or a genitive determiner right after it)
       const after = norm(tokens[last+1]?.[0] ?? "");
       // (a relative clause after it — , die ihm hilft — goes on too; advisor 15.12)
+      // (von right after it goes on too — Art von «вид»: auf diese Art von Problemen; reviewer 15.12)
       if (last+1 < tokens.length && (/,/u.test(tokenGap(sentence,tokens,last,last+1)) && (/^(?:wie|dass|daß|ob)$/u.test(after) || RELATIVE_WORDS.has(after)) ||
-          GENITIVE_DETERMINER.test(after) && last+1 <= clause.end)) return false;
+          (GENITIVE_DETERMINER.test(after) || after === "von") && last+1 <= clause.end)) return false;
       return true;
     }
     function timeGroupAt(sentence, tokens, clause, p, nounClasses) {

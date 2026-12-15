@@ -183,7 +183,7 @@
       .then(d=>Object.freeze({placeOrder:new Set((d.place_order||[]).map(s=>String(s).toLowerCase()))})).catch(e=>{superlativeClassesPromise=null;throw e;});
     return superlativeClassesPromise;
   }
-  const nounClassesUrl=new URL('data/noun-classes.json?v=20261215-links-manner',document.currentScript.src);
+  const nounClassesUrl=new URL('data/noun-classes.json?v=20261215-links-manner-art',document.currentScript.src);
   let nounClassesPromise=null;
   // The noun classes (time, measure), loaded once; empty sets when the file is missing.
   function nounClasses() {
