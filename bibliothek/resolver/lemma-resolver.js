@@ -29122,6 +29122,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         try { inner = await resolveWithDiagnostics(rest, {...context, sentence:shifted, directionalParticle:particle}); } catch (_) { inner = null; }
         // The lemma without sich.
         const plain = (c) => cardLemmaBase(c);
+        // (after zu inside the word the rest is an infinitive: a verb this form is only a finite form of is not taken — hindurchzuzwängen
+        // is zwängen, not the Konjunktiv II zwängen of zwingen; advisor 15.12, class 1)
+        if (rest !== after && inner?.candidates?.length) {
+          const rows = verbAnalyses.get(rest) || [];
+          const finiteOnly = c => canonicalPos(c.pos) === "Verb" && rows.some(a => a.base === plain(c)) && !rows.some(a => a.base === plain(c) && a.kind === "infinitive");
+          if (inner.candidates.some(finiteOnly)) {
+            const candidates = inner.candidates.filter(c => !finiteOnly(c)), keep = c => c && candidates.includes(c) ? c : null;
+            inner = {...inner, candidates, selected:keep(inner.selected), preferred:keep(inner.preferred)};
+          }
+        }
         // The verb chains of the simple verb carry over with their spans (könnte hineingucken «Modal mit hineingucken», ließ sie
         // hineinschauen, wurde hereingetragen, wird herausträufeln); a reflexive one does not (sich hinabbeugen: no card).
         const chain = c => !c.construction || DIRECTIONAL_CHAINS.has(c.construction.id);
@@ -29188,7 +29198,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // sich + a verb known only by its parts (sich hindurchschlängeln, sich herumwälzen; advisor 15.12, class 1): the parts with the
         // reflexive card of the rest, when the rest has a reflexive reading of its own — our «sich X» card or the field reflexive
         // (reflexiveReadings), or the external dictionary's English marks (reflexiveMarks.en), as in expressionPairChoice: sich wälzen
-        // «валяться», not wälzen «катить». The rest without one (zwängen, kämpfen) — no card, as before. Two different such cards of the
+        // «валяться», not wälzen «катить». The rest without one (zwängen, kämpfen) — below. Two different such cards of the
         // rest — a choice of both.
         // (the external marks read as reflexiveSenseMarks reads them — that step runs after this one)
         const ownReading = async c => { const base = plain(c);
@@ -29198,7 +29208,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (g) c.reflexiveMarks = {...(c.reflexiveMarks || {}), en:g.reflexive};
           return !!g; };
         const reflexiveParts = [];
-        if (!ownWhole) for (const c of inner?.candidates || []) if (!chain(c) && reflexive(c)) { const v = {...c}; if (await ownReading(v)) reflexiveParts.push(v); }
+        // (a rest without a reflexive reading of its own — zwängen, kämpfen, schauen: the card of the separated form, Er zwängte sich
+        // hindurch — «sich hindurchzwängen = hindurch + zwängen», sich linked, the line «zwängen (без sich) — …»: no reflexive meaning is
+        // made up; not an empty card. Advisor 15.12, class 1, Alena)
+        const plainRest = [];
+        if (!ownWhole) for (const c of inner?.candidates || []) if (!chain(c) && reflexive(c)) { const v = {...c}; (await ownReading(v) ? reflexiveParts : plainRest).push(v); }
+        const restWithoutSich = !reflexiveParts.length && plainRest.length > 0;
+        if (restWithoutSich) reflexiveParts.push(...plainRest);
         if (reflexiveParts.length) {
           const kinds = new Set(reflexiveParts.map(c => window.BibliothekVocabulary.identity(c)));
           if (Number.isInteger(force?.reflexive)) chosen = reflexiveParts[force.reflexive];
@@ -29253,7 +29269,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (the reflexive card of the rest keeps its link — the line of the parts is «sich X — …», the meaning of sich X; meaning-display)
         const bare = c => { const v = {...c}; if (!reflexiveParts.length || !reflexive(c)) delete v.construction; delete v.formFeatures; return v; };
         const verbList = cards.map(bare), verb = verbList[0];
-        const formation = {kind:"particle-verb", particle:{form:particle, ru, en}, verb, verbs:verbList, lemma:whole, pos:"Verb"};
+        const formation = {kind:"particle-verb", particle:{form:particle, ru, en}, verb, verbs:verbList, lemma:whole, pos:"Verb", ...(restWithoutSich ? {restWithoutSich:true} : {})};
         // The meaning stored with a saved word (Wortschatz): the parts with their meanings, as on the card.
         const translation = {en:window.BibliothekMeaningDisplay?.formationText?.(formation,"en") || "", ru:window.BibliothekMeaningDisplay?.formationText?.(formation,"ru") || ""};
         const simple = {source:"fallback", lemma:whole, pos:"verb", posLabel:"Verb", translation, formation,

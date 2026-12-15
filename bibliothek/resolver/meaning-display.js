@@ -1080,7 +1080,11 @@
     const linesLanguage = isPack(language) && !particleVerbLines(f, language).some(l => l.shown === language) ? 'en' : language;
     // (the reflexive card of the rest names its sich: hindurchschlängeln = hindurch + sich schlängeln, advisor 15.12)
     const verbName = f.verb.construction?.id === 'reflexive-verb' && !/^sich\s/u.test(String(f.verb.lemma || '')) ? `sich ${f.verb.lemma}` : f.verb.lemma;
-    return {...rest, heading:split ? `${f.particle.form}- + ${verbName}` : `${f.lemma} = ${f.particle.form} + ${verbName}`, text:lines.map(l => l.text).join(' · '), lines,
+    // (a rest without a reflexive reading of its own: the whole verb names its sich, the rest is the plain verb — sich hindurchzwängen =
+    // hindurch + zwängen; a free dative sich with an object names none, as the reflexive card of the rest — durchkämpfen = durch + kämpfen)
+    const heading = !f.restWithoutSich ? `${f.lemma} = ${f.particle.form} + ${verbName}`
+      : `${f.verb.construction?.freeDative ? '' : 'sich '}${f.lemma} = ${f.particle.form} + ${f.verb.lemma}`;
+    return {...rest, heading:split ? `${f.particle.form}- + ${verbName}` : heading, text:lines.map(l => l.text).join(' · '), lines,
       textLanguage:linesLanguage, missing:false, derived:true, note:'', more:0, helpEntry:null};
   }
   // One line of text (Wortschatz, alternatives, tools): the lines joined with « · ».
