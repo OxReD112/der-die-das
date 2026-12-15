@@ -169,7 +169,7 @@
     return wordPartsPromise;
   }
   // Two grammatical classes of nouns — time and measure — complete by grammar, not by corpus
-  // (data/noun-classes.json, dev/bibliothek/scripts/build-noun-classes.py): {time: Set, timeUnit: Set, timePoint: Set, period: Set, measure: Set}
+  // (data/noun-classes.json, dev/bibliothek/scripts/build-noun-classes.py): {time: Set, timeUnit: Set, timePoint: Set, period: Set, measure: Set, manner: Set}
   // of lowercase spellings (+ timeCompoundHead: the last parts of a time compound; timeSpan: unit, part_of_day, season, period — a span of
   // duration; extent: measure.length + measure.distance; count: measure.count; calendar: unit, part_of_day, day, month, holiday, season —
   // a time on the clock or the calendar). Missing or invalid
@@ -183,7 +183,7 @@
       .then(d=>Object.freeze({placeOrder:new Set((d.place_order||[]).map(s=>String(s).toLowerCase()))})).catch(e=>{superlativeClassesPromise=null;throw e;});
     return superlativeClassesPromise;
   }
-  const nounClassesUrl=new URL('data/noun-classes.json?v=20261202-links-time-era',document.currentScript.src);
+  const nounClassesUrl=new URL('data/noun-classes.json?v=20261215-links-manner',document.currentScript.src);
   let nounClassesPromise=null;
   // The noun classes (time, measure), loaded once; empty sets when the file is missing.
   function nounClasses() {
@@ -198,7 +198,9 @@
       const heads=new Set(Object.entries(d.time).filter(([k])=>k!=='point').flatMap(([,g])=>(g||[]).filter(e=>!notHeads.has(e.word)).flatMap(e=>e.forms||[])));
       return Object.freeze({time:set(Object.values(d.time)),timeUnit:set([d.time.unit]),partOfDay:set([d.time.part_of_day]),timePoint:set([d.time.point]),period:set([d.time.period]),measure:set(Object.values(d.measure)),money:set([d.measure.money]),
         timeCompoundHead:heads,timeSpan:set([d.time.unit,d.time.part_of_day,d.time.season,d.time.period]),extent:set([d.measure.length,d.measure.distance]),
-        count:set([d.measure.count]),calendar:set([d.time.unit,d.time.part_of_day,d.time.day,d.time.month,d.time.holiday,d.time.season])});
+        count:set([d.measure.count]),calendar:set([d.time.unit,d.time.part_of_day,d.time.day,d.time.month,d.time.holiday,d.time.season]),
+        // (a noun of manner — Weise, feminine singular: its group is an adverbial, no pair; advisor 15.12)
+        manner:set(Object.values(d.manner||{}))});
     }).catch(e=>{nounClassesPromise=null;throw e;});
     return nounClassesPromise;
   }

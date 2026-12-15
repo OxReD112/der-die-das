@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "note": "Links chat 24.11 (advisor): two grammatical classes of nouns — time and measure — complete by grammar, not by corpus. Read by the measure-after-definite-article rule and the vor/mit + time-word sign; the old MEASURE / OBJ_TIME / TIME_NOUN lists move here in a later step (expect 0 changes). Classes: time.unit — a stretch of time; time.point — a point of a stretch (Anfang, Ende …); time.era — an era named as a whole (Epoche, Ära, Saison); time.part_of_day / day / month / season / holiday; measure.* — units of length, area, volume, weight, money, physical units, counts, portions, distance. forms: lowercase spellings (singular, genitive -s / -es, plural, dative plural -n).",
+ "note": "Links chat 24.11 (advisor): two grammatical classes of nouns — time and measure — complete by grammar, not by corpus. Read by the measure-after-definite-article rule and the vor/mit + time-word sign; the old MEASURE / OBJ_TIME / TIME_NOUN lists move here in a later step (expect 0 changes). Classes: time.unit — a stretch of time; time.point — a point of a stretch (Anfang, Ende …); time.era — an era named as a whole (Epoche, Ära, Saison); time.part_of_day / day / month / season / holiday; measure.* — units of length, area, volume, weight, money, physical units, counts, portions, distance. forms: lowercase spellings (singular, genitive -s / -es, plural, dative plural -n). manner.manner — a noun of manner (Weise, feminine singular only): a group of it is an adverbial, no pair (advisor 15.12).",
  "time": {
   "unit": [
    {
@@ -1670,6 +1670,16 @@
     "forms": [
      "runde",
      "runden"
+    ]
+   }
+  ]
+ },
+ "manner": {
+  "manner": [
+   {
+    "word": "Weise",
+    "forms": [
+     "weise"
     ]
    }
   ]

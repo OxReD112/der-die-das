@@ -4872,7 +4872,7 @@ function apostropheText(text) {
               const c=f?f.element:undefined;
               // (a group of time after the preposition is no complement — sehnte sich nach dem Ende des Krieges: timeGroupAt, one answer with the
               // preposition; the scan goes on past it — beschäftigte sich mit 18 Jahren mit Physik)
-              if(c&&timeGroupAt(sentence,tokens,clause,i,nounClasses))continue;
+              if(c&&(timeGroupAt(sentence,tokens,clause,i,nounClasses)||mannerGroupAt(sentence,tokens,clause,i,nounClasses)))continue;
               // a two-way preposition with no case shown — an Hagrid — keeps the pair, its case not written
               if(c){complement=TWO_WAY_PREPOSITION.test(words[i])&&!twoWayCaseVisible(tokens,i,clause.end)
                 ?{...c,pattern:String(c.pattern).replace(/\s*\+\s*(?:Akkusativ|Dativ|Genitiv)\b/u,'').trim()}:c;indices.push(i);break;}
@@ -23106,6 +23106,27 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // A group of time by the classes of data/noun-classes.json (not a list in the code) after the preposition at p — no pair of a verb: one
     // place for the verb's pair on the preposition (verbPrepositionLink) and for a reflexive verb's own complement (analyseReflexiveSentence,
     // the reviewer 2.12: Er sehnte sich nach dem Ende des Krieges — no pair on either side). clause: {start, end, indices?}.
+    // A group of manner by the class of data/noun-classes.json (manner: Weise) — auf diese Weise, in gewisser Weise, auf andere Art und Weise —
+    // is an adverbial, no object of a verb's pair, as a group of time (advisor 15.12, class 1). Only the feminine singular form after a
+    // feminine singular determiner (die, diese, eine, keine, jede …) or an adjective in -e / -er, or with no determiner; not der Weise «мудрец»
+    // (den / dem / des Weisen, die Weisen — other forms). A group that goes on — , wie … / , dass … / a genitive after it (zur Art und Weise,
+    // wie sie arbeitet; auf die Weise des Lehrers) — may be the object: as on main.
+    function mannerGroupAt(sentence, tokens, clause, p, nounClasses) {
+      const h = phraseHead(tokens, p+1); if (h <= p || h > clause.end) return false;
+      // (Art und Weise: the group's last noun is Weise)
+      const last = norm(tokens[h][0]) === "art" && norm(tokens[h+1]?.[0] ?? "") === "und" ? h+2 : h;
+      if (!nounClasses.manner?.has(norm(tokens[last]?.[0] ?? "")) || !/^\p{Lu}/u.test(tokens[last][0])) return false;
+      const between = tokens.slice(p+1, h).map(t => norm(t[0]));
+      // (a determiner: a feminine singular reading by the article tables — determinerFeatures; reviewer 15.12)
+      const feminineSingular = w => (determinerFeatures(w) || []).some(f => f.gender === "feminine" && f.number === "singular");
+      if (between.some(w => DETERMINER_WORD.test(w) ? !feminineSingular(w) : !/(?:e|er)$/u.test(w))) return false;
+      // (the group goes on: a comma + wie / dass / ob, or a genitive determiner right after it)
+      const after = norm(tokens[last+1]?.[0] ?? "");
+      // (a relative clause after it — , die ihm hilft — goes on too; advisor 15.12)
+      if (last+1 < tokens.length && (/,/u.test(tokenGap(sentence,tokens,last,last+1)) && (/^(?:wie|dass|daß|ob)$/u.test(after) || RELATIVE_WORDS.has(after)) ||
+          GENITIVE_DETERMINER.test(after) && last+1 <= clause.end)) return false;
+      return true;
+    }
     function timeGroupAt(sentence, tokens, clause, p, nounClasses) {
       // (vor + a unit of time without a definite, demonstrative or possessive determiner — vor Jahren, vor drei Tagen, vor einer Woche,
       // vor langer Zeit —; any other preposition +
@@ -23644,7 +23665,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (the preposition twice in the part — the link goes to the one whose shown case agrees with the pair, when every other one
         // shows another case: Er wartete auf dem Bahnsteig auf den Zug / auf dich; mit dem Mann mit dem Hut — no link)
         // (the verb's own infinitive particle zu right before it is no preposition — sich zum Marktführer zu entwickeln, advisor 2.12)
-        const same = indices.filter(i => prepositionAt(i) === prepositionAt(p) && (i === p || !adverbialForm(i)) && !(i === v - 1 && i !== p && norm(tokens[i][0]) === 'zu') && !(i === clause.end && i !== p && detachedParticleAt(v) === norm(tokens[i][0]) && verbBase.startsWith(norm(tokens[i][0]))));
+        const same = indices.filter(i => prepositionAt(i) === prepositionAt(p) && (i === p || !adverbialForm(i) && !mannerGroupAt(clause.sentence, tokens, clause, i, nounClasses)) && !(i === v - 1 && i !== p && norm(tokens[i][0]) === 'zu') && !(i === clause.end && i !== p && detachedParticleAt(v) === norm(tokens[i][0]) && verbBase.startsWith(norm(tokens[i][0]))));
         // (advisor 6.12, п. 5: one group to each owner — when the case does not decide, the group right after a noun with its own pair on the
         // preposition is the noun's, the other the verb's: Er dachte an die Erinnerung an seine Mutter — denken an, Erinnerung an; the noun's
         // own group right after it stays its own; a group after und / oder with the same case is one with the group before it: Er hielt an dem
@@ -23777,6 +23798,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (a group of time by the classes of data/noun-classes.json — timeGroupAt)
         // (not for the number of a row with object_number — numberObjectAt: stieg um 50 Euro, liegt bei 40 Prozent)
         if (!link.numberObject && timeGroupAt(clause.sentence, tokens, clause, p, nounClasses)) return null;
+        // (a group of manner — mannerGroupAt: auf diese Weise)
+        if (mannerGroupAt(clause.sentence, tokens, clause, p, nounClasses)) return null;
         // (acceptance step (1к): a Partizip II opening its own group after a comma, right before the preposition — Seine
         // Art, gepaart mit der Kompetenz, rechtfertigt …; ein Haus, umgeben von Wald — takes the group: the participle's, not the verb's)
         if (p > 1 && p-1 !== v && p < v && /^\p{Ll}/u.test(tokens[p-1][0]) && /,\s*$/u.test(tokenGap(clause.sentence,tokens,p-2,p-1)) &&
@@ -31391,7 +31414,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // the grammatical classes «time» and «measure» of nouns — data/noun-classes.json (fallback.nounClasses);
     // without the file the classes are empty
     let nounClassSets = null;
-    const EMPTY_NOUN_CLASSES = Object.freeze({time:new Set(), timeUnit:new Set(), partOfDay:new Set(), timePoint:new Set(), measure:new Set(), money:new Set(), timeCompoundHead:new Set(), timeSpan:new Set(), extent:new Set(), count:new Set(), calendar:new Set(), period:new Set()});
+    const EMPTY_NOUN_CLASSES = Object.freeze({time:new Set(), timeUnit:new Set(), partOfDay:new Set(), timePoint:new Set(), measure:new Set(), money:new Set(), timeCompoundHead:new Set(), timeSpan:new Set(), extent:new Set(), count:new Set(), calendar:new Set(), period:new Set(), manner:new Set()});
     // Read data/noun-classes.json (time, measure …) once; a failed load is not kept.
     async function loadNounClasses() {
       if (nounClassSets) return nounClassSets;
