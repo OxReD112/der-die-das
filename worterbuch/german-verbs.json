@@ -7311,7 +7311,8 @@
         "Sie": "Sehen Sie fern!"
       }
     },
-    "separable_prefix": "fern"
+    "separable_prefix": "fern",
+    "no_direction": true
   },
   {
     "id": "verb-140",
@@ -15195,7 +15196,8 @@
         "ihr": "geht kaputt",
         "sie": "gehen kaputt"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-277",
@@ -15245,7 +15247,8 @@
         "note_ru": "ломать, портить что-либо",
         "note_en": "to break / ruin something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-278",
@@ -15406,7 +15409,8 @@
         "sie": "meldeten sich krank"
       }
     },
-    "separable_prefix": "krank"
+    "separable_prefix": "krank",
+    "no_direction": true
   },
   {
     "id": "verb-282",
@@ -15455,7 +15459,8 @@
         "note_ru": "выписывать больничный кому-либо (кого-либо — Akkusativ): Der Arzt hat sie für eine Woche krankgeschrieben.",
         "note_en": "to put someone on sick leave: Der Arzt hat sie für eine Woche krankgeschrieben."
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-283",
@@ -16912,7 +16917,8 @@
       }
     },
     "separable_prefix": "schief",
-    "imperative": "none"
+    "imperative": "none",
+    "no_direction": true
   },
   {
     "id": "verb-316",
@@ -27162,7 +27168,8 @@
         "source": "Duden (festhalten 2.2): feststellen, konstatieren — halten wir fest, der Vorfall ereignete sich um Mitternacht",
         "source_kind": "duden"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-522",
@@ -27269,7 +27276,8 @@
         "note_ru": "задерживать кого-либо",
         "note_en": "to arrest someone"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-524",
@@ -27357,7 +27365,8 @@
       }
     },
     "separable_prefix": "fest",
-    "imperative": "none"
+    "imperative": "none",
+    "no_direction": true
   },
   {
     "id": "verb-526",
@@ -27404,7 +27413,8 @@
         "note_ru": "обнаруживать, устанавливать что-либо",
         "note_en": "to find / establish something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-527",
@@ -44831,7 +44841,8 @@
           "source_kind": "duden"
         }
       ]
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-864",
@@ -44880,7 +44891,8 @@
         "note_ru": "изматывать, отчитывать кого-либо",
         "note_en": "to wear someone out / tell someone off"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-865",
@@ -45316,7 +45328,8 @@
         "note_ru": "загладить, исправить что-либо",
         "note_en": "to make up for something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-874",
@@ -47016,7 +47029,8 @@
         "ihr": "kommt klar",
         "sie": "kommen klar"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-908",
@@ -47077,7 +47091,8 @@
       "note_ru": "sich (Dativ) etwas klarmachen",
       "note_en": "sich (Dativ) etwas klarmachen",
       "case": "Dativ"
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-909",
@@ -50011,7 +50026,8 @@
         "sie": "gingen schief"
       }
     },
-    "imperative": "none"
+    "imperative": "none",
+    "no_direction": true
   },
   {
     "id": "verb-968",
@@ -62746,7 +62762,8 @@
         "note_ru": "освобождать, выпускать кого-либо",
         "note_en": "to release someone"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-1232",
@@ -66634,7 +66651,8 @@
         "ihr": "legtet nahe",
         "sie": "legten nahe"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-1318",
@@ -66821,7 +66839,8 @@
         "note_ru": "раскрывать что-либо",
         "note_en": "to disclose something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-1322",
@@ -68873,7 +68892,8 @@
         "note_ru": "обеспечивать что-либо; изымать что-либо",
         "note_en": "to ensure something; to seize something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-1366",
@@ -69368,7 +69388,8 @@
         "ihr": "haltet still",
         "Sie": "halten Sie still"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-1378",
@@ -73067,7 +73088,8 @@
           "source_kind": "dwds"
         }
       ]
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-1457",
@@ -73722,7 +73744,8 @@
         "note_ru": "воспринимать, замечать что-либо; использовать что-либо (возможность)",
         "note_en": "to perceive, to notice something; to take (an opportunity)"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-1470",
@@ -85384,7 +85407,8 @@
     "reflexive": {
       "translation_ru": "быть наготове",
       "translation_en": "to be on standby"
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-1715",
@@ -85437,7 +85461,8 @@
     "search_forms": [
       "sich bereit machen",
       "bereit machen"
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-1716",
@@ -94502,7 +94527,8 @@
         "ihr": "bleibt fern",
         "sie": "bleiben fern"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-1908",
@@ -94552,7 +94578,8 @@
         "note_ru": "завершать что-либо",
         "note_en": "to complete something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-1909",
@@ -94678,7 +94705,8 @@
         "ihr": "machtet fest",
         "sie": "machten fest"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-1911",
@@ -94861,7 +94889,8 @@
         "ihr": "legtet euch flach",
         "sie": "legten sich flach"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-1915",
@@ -95428,7 +95457,8 @@
         "note_ru": "угощать кого-либо, платить за кого-либо",
         "note_en": "to pay for someone, to treat someone"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-1926",
@@ -95474,7 +95504,8 @@
     "reflexive": {
       "translation_ru": "освободиться (на время)",
       "translation_en": "to get away (for a while)"
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-1927",
@@ -95524,7 +95555,8 @@
         "note_ru": "выделять что-либо; увольнять кого-либо",
         "note_en": "to release something; to lay someone off"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-1928",
@@ -95585,7 +95617,8 @@
         "ihr": "sprecht frei",
         "Sie": "sprechen Sie frei"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-1929",
@@ -96216,7 +96249,8 @@
         "note_ru": "что-либо",
         "note_en": "something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-1943",
@@ -96584,7 +96618,8 @@
         "note_ru": "что-либо",
         "note_en": "something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-1951",
@@ -96680,7 +96715,8 @@
         "ihr": "steht gleich",
         "sie": "stehen gleich"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-2786",
@@ -96731,7 +96767,8 @@
         "ihr": "seht gleich",
         "sie": "sehen gleich"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-2785",
@@ -96782,7 +96819,8 @@
         "ihr": "macht gleich",
         "sie": "machen gleich"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-2784",
@@ -96833,7 +96871,8 @@
         "ihr": "kommt gleich",
         "sie": "kommen gleich"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-1953",
@@ -97150,7 +97189,8 @@
         "note_ru": "что-либо",
         "note_en": "something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-1960",
@@ -97523,7 +97563,8 @@
     "perfect_form": "haben hellgesehen",
     "forms": null,
     "separable_prefix": "hell",
-    "imperative": "none"
+    "imperative": "none",
+    "no_direction": true
   },
   {
     "id": "verb-1968",
@@ -99408,7 +99449,8 @@
         "note_ru": "что-либо",
         "note_en": "something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-2007",
@@ -100327,7 +100369,8 @@
         "note_ru": "что-либо",
         "note_en": "something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-2026",
@@ -105388,7 +105431,8 @@
         "ihr": "brennt schwarz",
         "sie": "brennen schwarz"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-2134",
@@ -105773,7 +105817,8 @@
         "ihr": "geht sicher",
         "sie": "gehen sicher"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-2143",
@@ -107241,7 +107286,8 @@
         "note_ru": "кого-либо",
         "note_en": "someone"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-2174",
@@ -116603,7 +116649,8 @@
         "note_ru": "кого-либо, что-либо",
         "note_en": "someone, something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-2367",
@@ -118399,7 +118446,8 @@
       "note_ru": "sich (Dativ) etwas wundreiben",
       "note_en": "sich (Dativ) etwas wundreiben",
       "case": "Dativ"
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-2404",
@@ -119379,7 +119427,8 @@
         "ihr": "stelltet zufrieden",
         "sie": "stellten zufrieden"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-2425",
@@ -123426,7 +123475,8 @@
         "id": "adjective-715",
         "text": "irreführend"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-2505",
@@ -127017,7 +127067,8 @@
         "note_ru": "кого-либо, что-либо",
         "note_en": "someone, something"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-2606",
@@ -128156,7 +128207,8 @@
         "note_ru": "довольствоваться чем-либо: Sie gibt sich mit der Antwort zufrieden.",
         "note_en": "to be content with something: Sie gibt sich mit der Antwort zufrieden."
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-2634",
@@ -128401,7 +128453,8 @@
         "ihr": "nehmt euch frei",
         "Sie": "nehmen Sie sich frei"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-2639",
@@ -131787,7 +131840,8 @@
         "id": "expression-112",
         "text": "wie geht es (dir)?"
       }
-    ]
+    ],
+    "no_direction": true
   },
   {
     "id": "verb-2714",
@@ -134422,7 +134476,8 @@
         "ihr": "kämet frei",
         "sie": "kämen frei"
       }
-    }
+    },
+    "no_direction": true
   },
   {
     "id": "verb-2798",
@@ -134710,7 +134765,8 @@
         "Sie": "lassen Sie locker"
       }
     },
-    "source_url": "https://www.duden.de/rechtschreibung/lockerlassen"
+    "source_url": "https://www.duden.de/rechtschreibung/lockerlassen",
+    "no_direction": true
   },
   {
     "id": "verb-2804",

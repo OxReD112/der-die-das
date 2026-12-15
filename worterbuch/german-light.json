@@ -4747,7 +4747,8 @@
     "note_en": "to stand up for someone/something: Sie macht sich für den Plan stark.",
     "source_meaning": "Duden: sich (für jemanden, etwas) einsetzen; sie hat sich für den Plan, für ihre Kollegin starkgemacht"
    }
-  ]
+  ],
+  "no_direction": true
  },
  {
   "id": "light-0372",
@@ -6192,7 +6193,8 @@
     "note_en": "to cope with someone or something: Sie ist mit dem Verlust nie fertiggeworden.",
     "source_meaning": "Duden (1): mit dir werde ich allemal fertig!; (2) er ist mit diesem Erlebnis noch nicht fertiggeworden"
    }
-  ]
+  ],
+  "no_direction": true
  },
  {
   "id": "light-0426",
@@ -6215,7 +6217,8 @@
     "meaning_en": "to get stuck on something, to become absorbed in",
     "correlative_only": true
    }
-  ]
+  ],
+  "no_direction": true
  },
  {
   "id": "light-0427",
@@ -6275,7 +6278,8 @@
     "note_en": "to answer for something: Du musst für deinen Fehler geradestehen.",
     "source_meaning": "Duden (1): für das, was du angestellt hast, musst du geradestehen"
    }
-  ]
+  ],
+  "no_direction": true
  },
  {
   "id": "light-0430",
@@ -6294,7 +6298,8 @@
     "note_en": "to draw level with someone: Die Mannschaft hat mit dem Tabellenführer gleichgezogen.",
     "source_meaning": "Duden (1): schon nach kurzer Zeit hat er mit dem Gegner gleichgezogen"
    }
-  ]
+  ],
+  "no_direction": true
  },
  {
   "id": "light-0431",
@@ -6802,7 +6807,8 @@
     "note_en": "to struggle with something: Er tut sich mit der Grammatik schwer.",
     "source_meaning": "Duden (1): anfangs habe ich mich/mir mit der neuen Aufgabe schwergetan"
    }
-  ]
+  ],
+  "no_direction": true
  },
  {
   "id": "light-0452",
@@ -6944,7 +6950,8 @@
     "note_en": "to pump something full of something: Er pumpt den Tank mit Wasser voll.",
     "source_meaning": "Duden (1): etwas mit Wasser vollpumpen"
    }
-  ]
+  ],
+  "no_direction": true
  },
  {
   "id": "light-0459",
@@ -7451,7 +7458,8 @@
     "meaning_en": "to be up to (someone), to be free (to do something)",
     "required": true
    }
-  ]
+  ],
+  "no_direction": true
  },
  {
   "word": "Fließgewässer",
@@ -8011,5 +8019,15 @@
   "auxiliary": "haben",
   "separable_prefix": "vorbei",
   "id": "light-0552"
+ },
+ {
+  "word": "dichthalten",
+  "pos": "verb",
+  "translation_ru": "(разг.) держать язык за зубами, не выдавать тайну",
+  "translation_en": "(colloquial) to keep one's mouth shut, to keep a secret",
+  "auxiliary": "haben",
+  "separable_prefix": "dicht",
+  "no_direction": true,
+  "id": "light-0553"
  }
 ]

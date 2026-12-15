@@ -94,7 +94,7 @@
   // The data files; a new batch of cards changes the version here (and this file's ?v= in index.html).
   const FILES = Object.freeze([
     { file: "german-nouns.json", version: "202612132053-wn-z345-languages-bestellen-1", type: "noun" },
-    { file: "german-verbs.json", version: "202612150725-wn-z357-abziehen-required-1", type: "verb" },
+    { file: "german-verbs.json", version: "202612151757-wn-z358-no-direction-2", type: "verb" },
     { file: "german-adjectives.json", version: "202612132053-wn-z344-participle-of-3", type: "adjective" },
     { file: "german-adverbs.json", version: "20261206-zzzzzz-z314-ast-cards-1", type: "adverb" },
     { file: "german-conjunctions.json", version: "20261206-zzzzzz-z317b-als-2", type: "conjunction" },

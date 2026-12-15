@@ -2394,6 +2394,11 @@ function apostropheText(text) {
     for (const e of lightRecords) for (const f of new Set([e.word, ...(e.plural ? [e.plural] : []), ...(Array.isArray(e.forms) ? e.forms : [])].map(x => norm(String(x || ""))).filter(Boolean)))
       lightByForm.set(f, [...(lightByForm.get(f) || []), e]);
     const LIGHT_FIELDS = ["auxiliary", "complements", "reflexive", "separable_prefix"];
+    // The particle verbs with our record marked no_direction — no two-way preposition + Akkusativ group (batch 358 v2): our cards and light
+    // records, one set (reviewer 15.12).
+    const NO_DIRECTION_VERBS = new Set([...entries.filter(e => e.type === "Verb" && e.no_direction === true), ...lightRecords.filter(e => e.pos === "verb" && e.no_direction === true)]
+      .map(e => norm(String(e.word || "")).replace(/^sich\s+/u, "")));
+    const noDirectionVerb = word => NO_DIRECTION_VERBS.has(norm(String(word || "")).replace(/^sich\s+/u, ""));
     // The fields of a record for an external verb go the way of the external dictionary's own data, so the rules read them with no logic of
     // their own: auxiliary → perfectAuxiliaries (as the auxiliary rows of the export: Perfekt / state), complements «X + Kasus» →
     // verbPrepositions (the verb + preposition list), separable_prefix → separableEntries (the separable index: [verb, particle, the base's
@@ -7083,7 +7088,13 @@ function apostropheText(text) {
           // (the shared Nachfeld of the chains, nachfeldRestFits — a prepositional group after the particle up to the end of its part: setzte sich
           // die Bevölkerung zusammen aus 77,1 Prozent Weißen …, kam zurück aus Berlin. Not zusammen / mit / weiter / vorbei + mit — «вместе с»:
           // ging zusammen mit ihm ins Kino, arbeitete zusammen mit Kollegen)
-          const nachfeldParticle = !closes && !trailingOther && !extraposed && !prepositionalObject && !secondary && !crossed &&
+          // (an adjective particle — one with our adjective card: dicht, fest, bereit — before a group of direction whose Akkusativ its form
+          // shows — dicht an das Mikrofon, dicht vor die Kamera — belongs to that group when every particle verb it may make has our record with
+          // no_direction (batch 358 v2: no two-way preposition + Akkusativ group by Duden): hält den Mund dicht an das Mikrofon is halten. A case
+          // not seen (in Stein, auf Abruf), a verb with no such record of ours — as on main; Alena 15.12, option (б); advisor 15.12, class 1)
+          const noDirectionGroup = !closes && j+1 < tokens.length && (forms.get(norm(tokens[j][0])) || []).some(e => e.type === "Adjektiv") && prepositionPhraseCase(tokens, j+1) === "Akkusativ" &&
+            possible.some(pair => pair.prefix === norm(tokens[j][0])) && possible.filter(pair => pair.prefix === norm(tokens[j][0])).every(pair => noDirectionVerb(pair.entry?.word));
+          const nachfeldParticle = !closes && !trailingOther && !extraposed && !prepositionalObject && !secondary && !crossed && !noDirectionGroup &&
             possible.some(pair => pair.prefix === norm(tokens[j][0])) && /^\s+$/u.test(gap(j,j+1)) && !(j > 0 && GAP_MARKS_COMMA_SEMICOLON_COLON_DASHES.test(gap(j-1,j))) &&
             !(["zusammen","mit","weiter","vorbei"].includes(norm(tokens[j][0])) && norm(tokens[j+1]?.[0] ?? "") === "mit") &&
             // (an own adverb particle — an Adverb card of ours, the same in-memory forms as particleCards, no lookup — only when the card governs this
