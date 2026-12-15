@@ -184,10 +184,14 @@
         .then(r => { if (!r.ok) throw new Error("Own words unavailable"); return r.json(); })
         .then(data => {
           if (data?.format_version !== 1 || !Array.isArray(data.words)) throw new Error("Invalid own words");
+          // word + pos -> {plain: the row without a gender, byGender: {m|f|n: the row of that gender}}
           const map = new Map();
-          for (const row of data.words) if (row && typeof row.word === "string" && typeof row.pos === "string" && typeof row.text === "string" && row.text.trim())
-            map.set(`${row.word.normalize("NFC").toLowerCase()}\u0000${posOf(row.pos)}`, {word:row.word, text:row.text.trim(),
-              ...(Array.isArray(row.gender) && row.gender.length ? {gender:row.gender} : {})});
+          for (const row of data.words) if (row && typeof row.word === "string" && typeof row.pos === "string" && typeof row.text === "string" && row.text.trim()) {
+            const key = `${row.word.normalize("NFC").toLowerCase()}\u0000${posOf(row.pos)}`, own = {word:row.word, text:row.text.trim()};
+            const slot = map.get(key) || {plain:null, byGender:{}};
+            if (Array.isArray(row.gender) && row.gender.length) for (const g of row.gender) slot.byGender[g] = own; else slot.plain = own;
+            map.set(key, slot);
+          }
           return map;
         })
         .catch(() => { if (ownWordFiles.get(at) === request) { ownWordFiles.delete(at); ownWordFailedAt.set(at, Date.now()); } return new Map(); });
@@ -195,11 +199,13 @@
     }
     return ownWordFiles.get(at);
   }
-  // An own word with a gender (die Heide, gender ["f"]) only for the gender the resolver chose by the determiner (strict): der Heide
-  // and a word with no choice (a plural, a weak hint, a part of a compound) keep the dictionary's records
+  // A word may have a row per gender (der Golf, das Golf) and one without a gender: the row of the gender the resolver chose by the
+  // determiner (strict), else the row without a gender (also with no choice: a plural, a weak hint, a part of a compound), else none —
+  // the dictionary's records
   async function ownWord(word, pos, code, gender = null) {
-    const row = (await ownWords(code)).get(`${word.toLowerCase()}\u0000${pos}`);
-    return row && !(row.gender && !row.gender.includes(gender)) ? {language:code, source:"", own:true, entries:[{word:row.word, pos, senses:[{glosses:[row.text]}]}], meanings:[row.text]} : null;
+    const slot = (await ownWords(code)).get(`${word.normalize("NFC").toLowerCase()}\u0000${pos}`);
+    const row = slot && (gender && slot.byGender[gender] || slot.plain);
+    return row ? {language:code, source:"", own:true, entries:[{word:row.word, pos, senses:[{glosses:[row.text]}]}], meanings:[row.text]} : null;
   }
   // Our own cards in a pack language (Ч2б, 17.11.2026): lang/<code>/worterbuch/german-*.json — {id: {translation_<code>, example_<code>,
   // extra_meanings: [{<code>, …}], reflexive: {translation_<code>, note_<code>, …}, form_translations: [{<code>}], collective: {<code>}, …}}

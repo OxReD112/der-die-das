@@ -125,10 +125,14 @@
     if (!ownWordsFile) ownWordsFile = dataFetch(ownWordsUrl).then(r => { if (!r.ok) throw new Error("Own words unavailable"); return r.json(); })
       .then(data => {
         if (data?.format_version !== 1 || !Array.isArray(data.words)) throw new Error("Invalid own words");
+        // word + pos -> {plain: the row without a gender, byGender: {m|f|n: the row of that gender}}
         const map = new Map();
-        for (const row of data.words) if (row && typeof row.word === "string" && typeof row.pos === "string" && typeof row.text === "string" && row.text.trim())
-          map.set(`${row.word.normalize("NFC").toLowerCase()}\u0000${posOf(row.pos)}`, {word:row.word, text:row.text.trim(),
-            ...(Array.isArray(row.gender) && row.gender.length ? {gender:row.gender} : {})});
+        for (const row of data.words) if (row && typeof row.word === "string" && typeof row.pos === "string" && typeof row.text === "string" && row.text.trim()) {
+          const key = `${row.word.normalize("NFC").toLowerCase()}\u0000${posOf(row.pos)}`, own = {word:row.word, text:row.text.trim()};
+          const slot = map.get(key) || {plain:null, byGender:{}};
+          if (Array.isArray(row.gender) && row.gender.length) for (const g of row.gender) slot.byGender[g] = own; else slot.plain = own;
+          map.set(key, slot);
+        }
         return map;
       })
       .catch(() => { ownWordsFile = null; ownWordsFailedAt = Date.now(); return new Map(); });
@@ -136,11 +140,13 @@
   }
   // The own word as a lookup result: its meanings (split at «;» outside brackets); those naming «sich» are the «sich X» ones
   // (reflexive marks «opt», kept without sich too) — the popup shows them for ich klinke mich aus, as for a dictionary verb
-  // An own word with a gender (die Heide «пустошь», gender ["f"]) only for the gender the resolver chose by the determiner
-  // (genderChoice): der Heide keeps its records, a word with no choice (a plural, a part of a compound) its dictionary records
+  // A word may have a row per gender (der Golf «залив», das Golf «гольф») and one without a gender: the row of the gender the
+  // resolver chose by the determiner (genderChoice), else the row without a gender (also for a word with no choice: a plural, a
+  // part of a compound), else none — the dictionary's records
   async function ownWord(word, pos, gender = null) {
-    const row = (await ownWords()).get(`${word.normalize("NFC").toLowerCase()}\u0000${pos}`);
-    if (!row || row.gender && !row.gender.includes(gender)) return null;
+    const slot = (await ownWords()).get(`${word.normalize("NFC").toLowerCase()}\u0000${pos}`);
+    const row = slot && (gender && slot.byGender[gender] || slot.plain);
+    if (!row) return null;
     const meanings = [];
     let depth = 0, current = "";
     for (const ch of row.text) {
