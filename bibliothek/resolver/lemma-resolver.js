@@ -26235,27 +26235,48 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (prepositionPhraseCase: an die Flasche, ans Mikrofon, unter den Wasserhahn); a dative group, another preposition or a group whose
       // case is not shown (vor Angst, in Ruhe) ends the look with no. A participle II is predicative unless it is the verb form of the
       // clause — an auxiliary (haben / sein / werden) in the clause and no other participle / infinitive after it (Er hat den Mund nicht
-      // gehalten); an adjective only with no adverb reading (lieber, lange, besser, gern are adverbs). A comma or a mark ends the look.
+      // gehalten). true — not the part; "window" — an adjective after it, the window with the word (see below); false — the part. A comma
+      // or a mark ends the look.
       const FRAME_AUXILIARIES = [...PERFECT_AUXILIARIES, "werden"];
       const verbKindsAt = k => /^\p{Ll}/u.test(tokens[k][0]) ? verbAnalyses.get(keys[k]) || [] : [];
       const directionOrPredicateAfter = async (last, keeps = []) => {
         const c = clause[last];
         await warmPhraseNouns(sentence);
+        // (an adjective seen — the look goes on: a participle or a group of direction after it still decides (schön geschlossen, ganz fest
+        // an die Flasche); else the window; reviewer 15.12)
+        let adjective = false;
+        const end = () => adjective ? "window" : false;
         for (let k = last + 1; k < tokens.length && clause[k] === c; k++) {
-          if (!/^\s+$/u.test(tokenGap(sentence, tokens, k-1, k))) return false;
-          if (keeps.includes(keys[k]) || keeps.includes(contractionPrepositionOf(keys[k]))) return false;
+          if (!/^\s+$/u.test(tokenGap(sentence, tokens, k-1, k))) return end();
+          if (keeps.includes(keys[k]) || keeps.includes(contractionPrepositionOf(keys[k]))) return end();
           const caseHere = prepositionPhraseCase(tokens, k);
           if (caseHere === "Akkusativ") return true;
-          if (caseHere || TWO_WAY_PREPOSITION.test(keys[k]) || ANY_PREPOSITION.test(keys[k]) || contractionPrepositionOf(keys[k]) || !/^\p{Ll}/u.test(tokens[k][0])) return false;
-          const facts = ((await lexicalLookup(tokens[k][0], 'constructionAt').catch(() => [])) || []).filter(g => !g.unresolved);
-          const posIs = (own, external) => (forms.get(keys[k]) || []).some(e => own.includes(e.type)) || facts.some(g => external.includes(g.pos) || own.includes(canonicalPos(g.pos)));
-          if (posIs(["Adverb", "Partikel"], ["adv", "particle"])) continue;
+          if (caseHere || TWO_WAY_PREPOSITION.test(keys[k]) || ANY_PREPOSITION.test(keys[k]) || contractionPrepositionOf(keys[k]) || !/^\p{Ll}/u.test(tokens[k][0])) return end();
+          // (a dative object before the group — a pronoun (the shared DATIVE_ONLY_PRONOUN_WORD / CONSTRUCTION_REFLEXIVE_DATIVE) or a group whose
+          // determiner may be a Dativ (also a Genitiv: seiner / der Mutter an die Stirn — either way a group of direction follows, and 164 has
+          // none): Er hält den Mund ihr an das Ohr, dem Kind ans Ohr; not the possessive ihr before its noun — ihr ganzes Leben lang; advisor
+          // 15.12, EXPR_OPEN 45)
+          const groupEnd = j => { let g = j + 1; while (g < tokens.length && clause[g] === c && /^\p{Ll}/u.test(tokens[g][0]) && g - j <= 2 &&
+              !prepositions.has(basePreposition(tokens[g][0])) && !determinerFeatures(tokens[g][0])) g++;
+            return g < tokens.length && clause[g] === c && /^\p{Lu}/u.test(tokens[g][0]) ? g : -1; };
+          // (ihr with no noun of its group after it is the pronoun — ihr an das Ohr)
+          if ((DATIVE_ONLY_PRONOUN_WORD.test(keys[k]) || CONSTRUCTION_REFLEXIVE_DATIVE.includes(keys[k]) || keys[k] === "ihr") && groupEnd(k) < 0) continue;
+          const features = determinerFeatures(tokens[k][0]);
+          if (features?.some(f => f.case === "dative") && groupEnd(k) >= 0) { k = groupEnd(k); continue; }
+          // (our cards decide when the word has one — a card of an adverb (gern, lieber, lange, besser) or a particle is skipped; Kaikki only
+          // for a word we do not have; advisor 15.12, EXPR_OPEN 44)
+          const own = forms.get(keys[k]) || [];
+          const facts = own.length ? [] : ((await lexicalLookup(tokens[k][0], 'constructionAt').catch(() => [])) || []).filter(g => !g.unresolved);
+          const ownAdverb = own.some(e => e.type === "Partikel" || e.type === "Adverb" && !(e.parts_of_speech || []).includes("Adjektiv"));
+          if (ownAdverb || facts.some(g => ["adv","particle"].includes(g.pos) || ["Adverb","Partikel"].includes(canonicalPos(g.pos)))) continue;
           if (verbKindsAt(k).some(a => a.kind === "participle"))
             return !tokens.some((t,j) => clause[j] === c && verbKindsAt(j).some(a => FRAME_AUXILIARIES.includes(a.base) && a.kind !== "participle")) ||
-              tokens.some((t,j) => j > k && clause[j] === c && verbKindsAt(j).some(a => ["participle","infinitive"].includes(a.kind) && !FRAME_AUXILIARIES.includes(a.base)));
-          return posIs(["Adjektiv"], ["adj"]);
+              tokens.some((t,j) => j > k && clause[j] === c && verbKindsAt(j).some(a => ["participle","infinitive"].includes(a.kind) && !FRAME_AUXILIARIES.includes(a.base))) || end();
+          // (an adjective — a predicate (den Mund offen halten) or the manner (den Mund eisern halten «молчать») by the same form: the window)
+          if (own.some(e => e.type === "Adjektiv" || (e.parts_of_speech || []).includes("Adjektiv")) || facts.some(g => g.pos === "adj" || canonicalPos(g.pos) === "Adjektiv")) { adjective = true; continue; }
+          return end();
         }
-        return false;
+        return end();
       };
       // Has the word a capital first letter?
       const upper = w => /^\p{Lu}/u.test(w);
@@ -26741,7 +26762,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // halten «держать», not the expression.
             // `then_keeps` — the prepositions whose group is the expression's own (164: über + Akkusativ «молчать о …» — Er hält den Mund
             // über die Sache); data of the record, not a list in the code (advisor 15.12).
-            if (part.not_then && await directionOrPredicateAfter(last, part.then_keeps ? partList(part, "then_keeps") : [])) continue;
+            const thenAfter = part.not_then ? await directionOrPredicateAfter(last, part.then_keeps ? partList(part, "then_keeps") : []) : false;
+            if (thenAfter === true) continue;
             // `not_after_in_clause` — not when one of these pieces of adjacent words stands before the part in its clause (von einem Tag
             // zum andern, vom einen zum anderen — «от одного к другому», not zum einen … zum anderen; advisor 1.12). The order counts:
             // Zum anderen sprach er von einem Problem stays.
@@ -26806,7 +26828,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               const shared = await sentenceSubjectFacts(sentence,'constructionAt');
               if (!reflexiveAgreesWithSubject(shared.facts,shared.subjectFacts,i)) continue;
             }
-            out.push(words.map((_,k) => i+k));
+            out.push(Object.assign(words.map((_,k) => i+k), thenAfter === "window" ? {thenWindow:true} : {}));
             // `adjectives_before: true` (advisor 2.12; im krassen Gegensatz zu, im direkten Anschluss an, in enger Verbindung mit): a
             // declined adjective — an uninflected adverb or adjective before it too (im völlig krassen Gegensatz) — between the previous part and this one; its
             // ending the dative singular of the noun's gender by the shared table: weak after im, strong after a bare in
@@ -27003,6 +27025,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // the expression» (Der Plan ist dabei, die Kosten zu senken — «план в том, чтобы…», the same form as Die Regierung ist dabei, …);
             // no subject at all — not the expression (Wichtig ist dabei, … zu …).
             let subjectWindow = particleVerb === "window";
+            // (`not_then`: an adjective after the part — the window with the word, advisor 15.12)
+            if (chosen.some(o => o?.thenWindow)) subjectWindow = true;
             // `other_accusative` (advisor 6.12, п. 3, 074–076): another accusative in the part — otherAccusative below
             // `last_clause: true` (A13; 362 Und ob ich Hunger habe!) — the pattern stands in the last part of its sentence: no part follows it
             // (Und ob er kommt, weiß ich nicht — an indirect question before its main clause, no expression).
