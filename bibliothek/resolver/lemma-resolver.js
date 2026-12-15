@@ -4000,7 +4000,16 @@ function apostropheText(text) {
         const verbForm=k=>(/^\p{Ll}/u.test(tokens[k][0])||(k===0||GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(tokenGap(sentence,tokens,k-1,k))&&!/,/u.test(tokenGap(sentence,tokens,k-1,k)))&&!otherCard(k))&&
           analyses[k].some(a=>['finite','infinitive','participle','imperative'].includes(a.kind))&&!attribute(k);
         const inside=(c,k)=>(c.insertions||[]).some(r=>k>=r.start&&k<=r.end);
-        const helperOnly=k=>analyses[k].every(a=>a.kind==='finite'&&(TENSE_AUXILIARIES.includes(a.base)||modalLemmas.has(a.base)));
+        // (a particle verb of an auxiliary — hat as a form of anhaben, vorhaben — only with its particle closing its part: a mark or the end
+        // after it — Er hat heute viel vor, sagt sie; an, vor, über before a noun are prepositions: Er hat sich mit dem Freund, mit dem Bruder
+        // … gestritten, an den Lehrer, an die Eltern … gewandt is haben; class 1, advisor 15.12)
+        const helperBase=b=>TENSE_AUXILIARIES.includes(b)||modalLemmas.has(b);
+        // (the particle after the finite form at k, before the next finite verb — the part of another clause is not read: …, und morgen hat er
+        // nichts vor; reviewer 15.12)
+        const particleClosesPart=(p,from)=>{for(let k=from+1;k<tokens.length;k++){if(analyses[k].some(a=>a.kind==='finite')&&/^\p{Ll}/u.test(tokens[k][0])&&words[k]!==p)return false;
+          if(words[k]===p&&(k===tokens.length-1||/[.,;:!?–—]/u.test(tokenGap(sentence,tokens,k,k+1))))return true;}return false;};
+        const helperOnly=k=>analyses[k].every(a=>a.kind==='finite'&&(helperBase(a.base)||
+          [...TENSE_AUXILIARIES,...modalLemmas].some(h=>a.base.length>h.length&&a.base.endsWith(h)&&!particleClosesPart(a.base.slice(0,-h.length),k))));
         const sichIn=c=>words.slice(c.start,c.end+1).some((w,k)=>reflexivePronouns.has(w)&&!inside(c,c.start+k)&&!(c.start+k>0&&prepositions.has(words[c.start+k-1])));
         // (a lowercase word that no dictionary knows may be the part's verb — sich vor Sorgen herumwälzte: as unknownSmall above)
         const unknownWord=k=>/^\p{Ll}+$/u.test(tokens[k][0])&&!forms.has(words[k])&&!lemmas.has(words[k])&&!analyses[k].length;
