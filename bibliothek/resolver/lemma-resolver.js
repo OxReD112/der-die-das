@@ -26983,9 +26983,27 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               // ausgehen wird, …; Was davon ausgegangen ist, … — the part after it is the main clause going on, no zu-correlate: …, lernen
               // Kinder zu fürchten; a main part ends in the particle, an infinitive or a participle — Er geht davon aus, Er ist davon
               // ausgegangen; reviewer 15.12)
-              let partEnd = last; while (partEnd + 1 < tokens.length && clause[partEnd+1] === c) partEnd++;
-              const subordinatePart = /^\p{Ll}/u.test(tokens[partEnd][0]) && verbRowsAt(tokens, partEnd).some(r => r.kind === "finite");
+              // A finite modal / werden / haben / sein earlier in the part makes the verb at its end an infinitive: the part is a main one (Die
+              // Polizei kann davon ausgehen, …; hat davon ausgehen müssen; EXPR_OPEN 47). A part opened by dass / ob may take the correlate too
+              // (Ich weiß, dass die Polizei davon ausgehen kann, ihm zu helfen); one opened by a relative / question word or another
+              // subordinator may not (Was davon ausgehen kann, …; Weil die Gefahr davon ausgehen kann, versuchen alle, …; advisor 15.12).
               let next = last + 1; while (next < tokens.length && clause[next] === c) next++;
+              let partEnd = last; while (partEnd + 1 < tokens.length && clause[partEnd+1] === c) partEnd++;
+              let partStart = flat[0]; while (partStart > 0 && clause[partStart-1] === clause[flat[0]]) partStart--;
+              const finiteFrameBefore = [...tokens.keys()].some(k => k >= partStart && k < partEnd && clause[k] === c &&
+                verbRowsAt(tokens, k).some(r => r.kind === "finite" && (MODAL_VERB_SET.has(r.base) || FRAME_AUXILIARIES.includes(r.base))));
+              // (dass / ob opening the sentence: the main clause follows the part — the zu-part is the correlate only when no word before its
+              // zu-infinitive may be a finite verb: Ob die Polizei davon ausgehen kann, ihm zu helfen, ist unklar; Dass die Firma davon ausgeht,
+              // den Vertrag zu bekommen, wissen alle; not Dass eine Gefahr davon ausgeht, lernen Kinder früh zu verstehen(, und …) — lernen
+              // may be finite; reviewer 15.12)
+              const dassOb = /^(?:dass|daß|ob)$/u.test(keys[partStart]);
+              const zuPartWithoutFinite = () => {
+                const part = [...tokens.keys()].filter(k => k >= next && clause[k] === clause[next]), zuAt = part.find(zuInfinitiveAt);
+                return zuAt !== undefined && !part.some(k => k < zuAt && /^\p{Ll}/u.test(tokens[k][0]) && verbRowsAt(tokens, k).some(r => r.kind === "finite"));
+              };
+              const correlateOpener = dassOb && (partStart > 0 || zuPartWithoutFinite());
+              const subordinatePart = /^\p{Ll}/u.test(tokens[partEnd][0]) && verbRowsAt(tokens, partEnd).some(r => r.kind === "finite") &&
+                !finiteFrameBefore && !correlateOpener;
               const nextClause = next < tokens.length ? [...tokens.keys()].filter(k => k >= next && clause[k] === clause[next]) : [];
               const correlate = nextClause.length > 0 && (/^(?:dass|daß|ob)$/u.test(keys[nextClause[0]]) ||
                 !/^(?:um|ohne|statt|anstatt|damit|weil|wenn|als|da|während|bevor|nachdem|obwohl|bis)$/u.test(keys[nextClause[0]]) &&
