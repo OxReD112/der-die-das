@@ -283,7 +283,13 @@
         const outside = window.DeutschFallbackDictionary?.lookup ? await window.DeutschFallbackDictionary.lookup(candidate.lemma).catch(() => []) : [];
         if ((outside || []).some(g => !g.kind && /^noun$/iu.test(String(g.pos || "")) && String(g.word || "").toLowerCase() === String(candidate.lemma).toLowerCase() && g.noun?.article)) return;
         const result = await pending.get(key);
-        const ru = result ? [...new Set(result.entries.map(e => e.senses?.[0]?.glosses?.[0]).filter(Boolean))].join("; ") : "";
+        // (advisor 15.12, «Астронавт» D16) a neuter nominalization — the strong -es (Altes, etwas Altes) or the gender the determiner names
+        // (das Alte) — takes only the neuter records (das Gute «добро»): a record of a person (der / die Alte «старик; старуха») is another
+        // word; without a neuter record the card stays «Nomen · aus Adjektiv alt» — «От alt — старый». A record with no gender stays (Böse
+        // «зло», as on main): only a record that names another gender is left out (die Weiße «белизна»).
+        const neuter = candidate.usage.gender === "neuter" || /es$/u.test(String(candidate.usage.form || "").normalize("NFC").toLowerCase());
+        const entries = result ? result.entries.filter(e => !neuter || !Array.isArray(e.gender) || !e.gender.length || e.gender.includes("n")) : [];
+        const ru = [...new Set(entries.map(e => e.senses?.[0]?.glosses?.[0]).filter(Boolean))].join("; ");
         if (ru) candidate.usage = {...candidate.usage,noun:{...(candidate.usage.noun || {lemma:candidate.lemma}),
           translation:{...(candidate.usage.noun?.translation || {}),ru}}};
       } catch (_) { /* optional */ }
