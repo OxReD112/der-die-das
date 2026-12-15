@@ -7624,6 +7624,8 @@ function apostropheText(text) {
         // imperative — has its subject outside: gab drei Alben heraus, Führt ihn herunter, Ging ihm gut)
         // (also after a quotation: »…«, fasst die AG zusammen — the subject follows the verb)
         const subjects = before.length || subjectAfter || strict && (v > a || a > 0 && GAP_ONLY_QUOTES_ALL.test(tokenGap(sentence,tokens,a-1,a))) ? 1 : 0;
+        // (a dative-only pronoun is never the subject: Mir fällt gerade ein, dass … — the dative is there; Mount run count, 14.12)
+        if (need === "Dativ" && [...before, ...after].some(k => DATIVE_ONLY_PRONOUN_WORD.test(norm(tokens[k][0])))) return true;
         if (before.length + after.length - subjects > 0) return true;
         if (strict) return false;
         // the accusative as a clause or speech: quotes, a colon, a comma right after the particle, a dass / ob / w- clause
@@ -7647,6 +7649,9 @@ function apostropheText(text) {
       const of = (x, m) => !x.meaning_ru || String(x.meaning_ru).trim() === m;
       // Is the complement a dative one (not an accusative)?
       const isDat = x => /Dativ/u.test(x.pattern) && !/Akkusativ/u.test(x.pattern);
+      // (the required rows of a case the part lacks — requiredMissing: the meanings they need stay back with the auxiliary's order too,
+      // auxSenseOrder; advisor 15.12)
+      const recordMissing = rows => { const needed = rows.filter(x => x.required === true); if (needed.length) c.requiredMissing = [...(c.requiredMissing || []), ...needed]; };
       let at = -1, mark = null;
       for (const need of ["Dativ","Akkusativ"]) {
         const ofCase = marks.filter(x => need === "Dativ" ? isDat(x) : !isDat(x));
@@ -7662,7 +7667,7 @@ function apostropheText(text) {
         // (nominative), ein wenig, a number, als, the subject after the verb — lief der rosarot an, lief ein wenig rosa an; the dative keeps the
         // strict count)
         if (objectInPart) { const present = objectInPart(need); if (present === null) return;
-          if (present === false) { const k = ru.findIndex(m => !needs(m)), m = {field:"item", rows:ofCase.filter(x => x.required === true), mode:"free"};
+          if (present === false) { recordMissing(ofCase); const k = ru.findIndex(m => !needs(m)), m = {field:"item", rows:ofCase.filter(x => x.required === true), mode:"free"};
             if (k > 0 && ru.slice(0, k).every(needs)) { at = k; mark = m; break; } }
           continue; }
         const strictCount = separatedObjectInPart(c, sentence, tokens, need, true);
@@ -7679,6 +7684,7 @@ function apostropheText(text) {
           if (k > 0 && !ru.slice(0, k).some(takes)) { at = k; mark = m; break; }
           if (k === 0 && enMoves(m)) { at = 0; mark = m; break; }
         } else if (present === false) {
+          recordMissing(ofCase);
           const k = ru.findIndex(m => !needs(m)), m = {field:"item", rows:ofCase.filter(x => x.required === true), mode:"free"};
           if (k > 0 && ru.slice(0, k).every(needs)) { at = k; mark = m; break; }
           if (k === 0 && m.rows.length && enMoves(m)) { at = 0; mark = m; break; }
@@ -7689,6 +7695,20 @@ function apostropheText(text) {
       // (the English place by the rows' own marks — meaning_en; a row without one keeps the English order)
       c.senseFirstEn = markedSenses(c.item?.translation_en, mark.rows, mark.mode, "en")?.first ?? 0;
       c.senseMark = senseMarkOf(c.item, mark);
+      // (without the dative every meaning that needs none comes first, in the card's order, the meanings that need it after them — not
+      // the first free meaning alone: Das Dach fiel ein — «перебивать…; обрушиваться…; …», then «приходить в голову»; advisor 14.12)
+      // (only for the dative: an object's rows keep one meaning first, as on main — Die Tür schlug zu «ударить; захлопывать»; advisor 15.12)
+      if (mark.mode === "free" && mark.rows.length && mark.rows.every(x => String(x?.pattern || "").trim() === "Dativ")) {
+        // (free: a meaning no row of the card needs — not the object's rows, nor a preposition's required one: kleben «(разг., перен.)
+        // цепляться» needs its an)
+        const free = language => { const key = `meaning_${language}`, needed = new Set([...mark.rows, ...(c.item?.complements || []).filter(x => x?.required === true || x?.prep_required === true)]
+          .map(x => String(x?.[key] || "").trim()).filter(Boolean));
+          return needed.size ? meaningPartsOf(c.item?.[`translation_${language}`]).map((m, i) => needed.has(m) ? -1 : i).filter(i => i >= 0) : []; };
+        const ru = free("ru"), en = free("en");
+        // (the first of them is the one meaning first too — senseFirst agrees with what shows)
+        if (ru.length > 1) { c.sensesFirst = ru; c.senseFirst = ru[0]; }
+        if (en.length > 1) { c.sensesFirstEn = en; c.senseFirstEn = en[0]; }
+      }
     }
     // externalTransitiveFirst: an external separated verb with an object in its part — in the English line a meaning that the external
     // dictionary tags «transitive» («may take an accusative») comes before the meanings tagged «intransitive» in front of it. The Russian line
@@ -30121,7 +30141,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Release the sentence's shared context (and the partial sources when none is left).
       const release=()=>{if(--active.references===0)activeContexts.delete(sentence);if(!activeContexts.size)clearPartialSources();};
       // The pipeline of one tap: the resolution and every step after the card choice, in order (see above).
-      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
+      const pipeline=(w,c)=>resolveWithDiagnostics(w,c).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>requiredDativeJoined(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
       // the first variant of a hyphen stub whose whole word is known; else «part of a word» for a function word, else.
       const known=r=>r&&r.status!=='unresolved'&&r.selected;
       // (E-Mail- und Telefonkontakt → E-Mail-Kontakt) a whole word with a hyphen that no dictionary lists is
@@ -30832,8 +30852,55 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       };
       const next = {...c};
       requiredMeaningFirst(next, sentence, tokens, objectInPart);
-      if (!Number.isInteger(next.senseFirst)) return result;
+      if (!Number.isInteger(next.senseFirst)) return next.requiredMissing ? {...result, selected:next} : result;
       return {...result, selected:{...next, senseEvidence:"no-accusative-object"}};
+    }
+    // requiredDativeJoined: a verb card with a required «Dativ» row tied to a meaning (einfallen «приходить в голову», nachkommen
+    // «выполнить»), in its joined form — a Partizip II, a verb at the end of a subordinate clause, an infinitive (the separated form has
+    // its step in the separable frame): no dative in the part and no word that may be one (uns, euch, ihr, a word in -en / -em / -er that
+    // is no verb, adverb, particle, conjunction or preposition — der, den, allen, beiden, vielen …, a bare noun) — the meanings that need
+    // none come first (requiredMeaningFirst); a sure dative (mir, dir, ihm, ihnen, dem / einem …, wem, denen, outside a preposition's
+    // group) changes nothing. Das Dach ist eingefallen, weil das Dach einfiel; Mir ist nichts eingefallen (advisor 14.12).
+    // nichts / etwas / viel / wenig / allerlei before a capital word: the nominalized adjective after it (nichts Besseres) is that group's.
+    const nichtsEtwas = w => /^(?:nichts|etwas|viel|wenig|allerlei|mehr)$/u.test(w);
+    async function requiredDativeJoined(word, context, result) {
+      const c = result?.selected;
+      if (!c || c.source !== "main" || !c.item || canonicalPos(c.pos) !== "Verb" || Number.isInteger(c.senseFirst) || c.construction && !ACTIVE_GROUP_CONSTRUCTIONS.has(c.construction.id) || !context || !Number.isInteger(context.tokenOffset)) return result;
+      if (!(c.item.complements || []).some(x => x?.required === true && String(x.pattern || "").trim() === "Dativ" && x.meaning_ru)) return result;
+      const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'requiredDativeJoined'), index = clickedTokenIndex(tokens,context.tokenOffset,word);
+      if (index < 0) return result;
+      const {start, end} = partSpanAt(sentence,tokens,index,FINITE_ALONE_PART);
+      // (bis / seit / während opening the part is the subordinator, not a preposition: bis mir einfiel, dass …)
+      const opener = k => k - 1 === start && /^(?:bis|seit|während)$/u.test(norm(tokens[start][0]));
+      // (a part after a comma or a dash that opens no clause of its own — no subordinator, relative word, bis / seit / während — goes on a
+      // clause cut by an insertion: its first field is before it, the dative may be there — Mir, ehrlich gesagt, ist nichts eingefallen; Dem
+      // Mann, der neben mir saß, ist nichts eingefallen (reviewer 15.12))
+      let first = start; while (first < index && CLAUSE_COORDINATOR_WORD.test(norm(tokens[first][0]))) first++;
+      if (start > 0 && /[,–—-]/u.test(tokenGap(sentence,tokens,start-1,start)) && !opensSubordinatePartAt(sentence,tokens,first) && !opener(first + 1)) return result;
+      const inPrep = prepositionGroupWords(tokens, start, end);
+      const free = indexRange(start, end).filter(k => k !== index && (!inPrep.has(k) || opener(k)));
+      const words = free.map(k => norm(tokens[k][0]));
+      // (and the words that are only dative: wem, denen, jemandem, niemandem — reviewer 14.12)
+      const sure = words.some(w => DATIVE_ONLY_PRONOUN_WORD.test(w) || DATIVE_SINGULAR_DETERMINERS.includes(w) || /^(?:wem|denen|jemandem|niemandem)$/u.test(w));
+      // (a bare noun — no determiner or inflected attribute before it — shows no case: it may be the dative, Onkel und Tante war nichts
+      // Besseres eingefallen; a name too)
+      const bareNoun = free.some(k => /^\p{Lu}/u.test(tokens[k][0]) && !(k > start && (DETERMINER_WORD.test(norm(tokens[k-1][0])) || /^\p{Ll}.*(?:e|en|em|er|es)$/u.test(tokens[k-1][0]))) &&
+        !(nichtsEtwas(norm(tokens[k-1]?.[0] ?? ""))) && !((forms.get(norm(tokens[k][0])) || []).length && (forms.get(norm(tokens[k][0])) || []).every(e => e.type !== "Nomen")));
+      // (a word that may be a dative by its ending: an inflected determiner, pronoun, quantifier or adjective — der, den, einer, allen, beiden,
+      // vielen, anderen …; not a verb, nor a word whose cards are all adverbs, particles, conjunctions or prepositions: leider, oben, aber —
+      // reviewer 15.12)
+      const notNominal = w => { const cards = forms.get(w) || []; return cards.length > 0 && cards.every(e => ["Adverb","adverb","particle","Konjunktion","Präposition"].includes(e.type)); };
+      const mayBeDative = k => { const w = norm(tokens[k][0]);
+        // (a capital word with a noun card is a noun — its case shows by its determiner, the bare one above: die Truppen)
+        const noun = /^\p{Lu}/u.test(tokens[k][0]) && (forms.get(w) || []).some(e => e.type === "Nomen");
+        return /^(?:uns|euch|ihr)$/u.test(w) || /(?:en|em|er)$/u.test(w) && !noun && !verbRowsAt(tokens,k).length && !notNominal(w) && !prepositions.has(w); };
+      // (the joined form only sends the meanings that need the dative back when there is none; a dative present raises nothing — it may
+      // be another meaning's: Das ist mir nie vorgekommen «случаться», as on main; tests chat 5.12)
+      if (sure || bareNoun || free.some(mayBeDative)) return result;
+      const next = {...c};
+      requiredMeaningFirst(next, sentence, tokens, need => need === "Dativ" ? false : null);
+      if (!Number.isInteger(next.senseFirst)) return next.requiredMissing ? {...result, selected:next} : result;
+      return {...result, selected:{...next, senseEvidence:"required-dative-missing"}};
     }
     // A meaning of the chosen card that takes a dative object first, when the part shows the dative (ihm, dem Vater …).
     async function dativeSenseFirst(word, context, result) {
@@ -32366,7 +32433,25 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return mode === "free" ? at.findIndex(x => !m.includes(x)) : at.findIndex(x => m.includes(x)); };
       const k = place("ru"), kEn = place("en");
       if (k < 0 || ru === null) return null;
-      return {...c, senseFirst:k, ...(kEn >= 0 && en !== null ? {senseFirstEn:kEn} : {}), senseEvidence:AUX_RULES[want], senseMark:{field:"sense", rows, mode}};
+      // (the auxiliary and a missing required object cut together, not one instead of the other: the meanings either sends back stay back,
+      // the others come first in the card's order — Er hat sofort zugeschlagen «ударить», Er hat die Tür zugeschlagen «захлопывать»; when
+      // nothing is left the auxiliary's order stays; advisor 15.12)
+      const missing = Array.isArray(c.requiredMissing) ? c.requiredMissing : [];
+      if (missing.length) {
+        const forward = lang => { const key = `meaning_${lang}`, m = marks.map(x => String(x?.[key] || "").trim());
+          // (a row tied to no meaning needs every meaning; a row with no meaning in this language leaves this language's line to the
+          // auxiliary's order, as in requiredMeaningFirst)
+          if (missing.some(x => !String(x?.meaning_ru || "").trim() || !String(x?.[key] || "").trim())) return [];
+          const back = new Set(missing.map(x => String(x?.[key] || "").trim()).filter(Boolean));
+          return meaningPartsOf(r[`translation_${lang}`]).map((x, i) => (mode === "free" ? !m.includes(x) : m.includes(x)) && !back.has(String(x).trim()) ? i : -1).filter(i => i >= 0); };
+        // (several first only for a missing dative, as in requiredMeaningFirst; an object's rows keep one meaning first — advisor 15.12 (б))
+        const several = missing.every(x => String(x?.pattern || "").trim() === "Dativ"), list = x => several && x.length > 1 ? x : undefined;
+        const both = forward("ru"), bothEn = forward("en");
+        if (both.length) return {...c, senseFirst:both[0], sensesFirst:list(both),
+          ...(bothEn.length ? {senseFirstEn:bothEn[0], sensesFirstEn:list(bothEn)} : {sensesFirstEn:undefined, ...(kEn >= 0 && en !== null ? {senseFirstEn:kEn} : {})}),
+          senseEvidence:AUX_RULES[want], senseMark:{field:"sense", rows, mode}};
+      }
+      return {...c, senseFirst:k, sensesFirst:undefined, sensesFirstEn:undefined, ...(kEn >= 0 && en !== null ? {senseFirstEn:kEn} : {}), senseEvidence:AUX_RULES[want], senseMark:{field:"sense", rows, mode}};
     }
     // The group of the candidate without its state («Perfekt mit …»).
     const withoutState = c => { const k = c.construction; const {state, stateOnly, ...rest} = k; return {...c, construction:{...rest}}; };
@@ -32402,7 +32487,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (k < 0) return result;
         const kEn = meaningPartsOf(r.translation_en).indexOf(String(rows[0].meaning_en || "").trim());
         const choose = x => ({...result, candidates:[x, ...(result.candidates || []).filter(y => y.dictionaryId !== x.dictionaryId)], selected:x, preferred:x, status:"resolved"});
-        return choose({...c, senseFirst:k, senseEvidence:AUX_RULES.haben, senseMark:{...senseMarkOf(r, {field:"item", rows, mode:"first"}), ...(c.source !== "main" ? {field:"light"} : {})},
+        // (the auxiliary's meaning first wins over the free meanings without an object — sensesFirst: Er hat abgezogen «вычитать»)
+        return choose({...c, senseFirst:k, sensesFirst:undefined, sensesFirstEn:undefined, senseEvidence:AUX_RULES.haben, senseMark:{...senseMarkOf(r, {field:"item", rows, mode:"first"}), ...(c.source !== "main" ? {field:"light"} : {})},
           ...(kEn >= 0 ? {senseFirstEn:kEn} : {})});
       }
       if (!cards.some(c => auxMarked(recordOf(c)))) return result;
@@ -32429,11 +32515,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (paired.length === 1) {
         // (two rows of the pair with two meanings — the pair names no one of them: the card's meanings of the auxiliary first)
         const [c, rows] = paired[0], row = new Set(rows.map(x => String(x.meaning_ru || ""))).size === 1 ? rows[0] : null;
-        if (!row) return choose(withoutState(auxSenseOrder(c, aux) || c));
+        // (the missing rows are recorded on the chosen card — requiredMissing)
+        const withMissing = result.selected?.dictionaryId === c.dictionaryId && result.selected.requiredMissing ? {...c, requiredMissing:result.selected.requiredMissing} : c;
+        if (!row) return choose(withoutState(auxSenseOrder(withMissing, aux) || c));
         const r = recordOf(c);
         const ru = markedSenses(r.translation_ru, [row], "first", "ru"), en = markedSenses(r.translation_en, [row], "first", "en");
         const k = meaningPartsOf(r.translation_ru).indexOf(String(row.meaning_ru || "").trim()), kEn = meaningPartsOf(r.translation_en).indexOf(String(row.meaning_en || "").trim());
-        return choose(withoutState({...c, ...(k >= 0 && ru !== null ? {senseFirst:k, senseEvidence:AUX_RULES[aux], senseMark:{...senseMarkOf(r, {field:"item", rows:[row], mode:"first"}), ...(c.source !== "main" ? {field:"light"} : {})}} : {}),
+        return choose(withoutState({...c, ...(k >= 0 && ru !== null ? {senseFirst:k, sensesFirst:undefined, sensesFirstEn:undefined, senseEvidence:AUX_RULES[aux], senseMark:{...senseMarkOf(r, {field:"item", rows:[row], mode:"first"}), ...(c.source !== "main" ? {field:"light"} : {})}} : {}),
           ...(kEn >= 0 && en !== null ? {senseFirstEn:kEn} : {})}));
       }
       // (below: one card of the group, marked; twin cards keep what the group decided)

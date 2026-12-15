@@ -24738,14 +24738,16 @@
         "meaning_ru": "приходить в голову",
         "meaning_en": "to occur to",
         "note_ru": "кому-либо приходит в голову: Mir ist etwas eingefallen.",
-        "note_en": "something occurs to someone: Mir ist etwas eingefallen."
+        "note_en": "something occurs to someone: Mir ist etwas eingefallen.",
+        "required": true
       },
       {
         "pattern": "Dativ",
         "meaning_ru": "вспоминаться",
         "meaning_en": "to come to mind",
         "note_ru": "кому-либо вспоминается: Mir fällt sein Name nicht ein.",
-        "note_en": "something comes to someone's mind: Mir fällt sein Name nicht ein."
+        "note_en": "something comes to someone's mind: Mir fällt sein Name nicht ein.",
+        "required": true
       }
     ],
     "separable_prefix": "ein",
@@ -39752,6 +39754,7 @@
       },
       {
         "pattern": "Akkusativ",
+        "required": true,
         "meaning_ru": "отводить (войска)",
         "meaning_en": "to pull back (troops)",
         "note_ru": "отводить войска: Die Regierung hat ihre Soldaten aus dem Grenzgebiet abgezogen.",
@@ -120617,8 +120620,8 @@
   {
     "id": "verb-2449",
     "infinitive": "zuschlagen",
-    "translation_ru": "захлопывать (дверь, книгу); ударить, нанести удар; (разг.) не упустить случая, ухватиться",
-    "translation_en": "to slam (shut); to strike, to hit out; (colloquial) to seize the opportunity, to snap up",
+    "translation_ru": "захлопывать (дверь, книгу); ударить, нанести удар; (разг.) не упустить случая, ухватиться; захлопываться (о двери, окне)",
+    "translation_en": "to slam (shut); to strike, to hit out; (colloquial) to seize the opportunity, to snap up; to slam shut, to bang shut (of a door, window)",
     "auxiliary": [
       "haben",
       "sein"
@@ -120672,6 +120675,13 @@
         "meaning_en": "to slam (shut)",
         "note_ru": "что-либо (дверь, книгу)",
         "note_en": "something (a door, a book)"
+      }
+    ],
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "захлопываться (о двери, окне)",
+        "meaning_en": "to slam shut, to bang shut (of a door, window)"
       }
     ]
   },
