@@ -26130,6 +26130,33 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           !(forms.get(keys[k]) || []).some(e => e.type && e.type !== "Verb"); };
       // Are tokens a and b in the same part?
       const same = (a,b) => clause[a] === clause[b];
+      // `not_then` (see the part keys below): does a group of direction or a predicative participle II / adjective follow the word `last` in
+      // its clause, past adverbs and particles? A group of direction — a two-way preposition with the accusative shown by its form
+      // (prepositionPhraseCase: an die Flasche, ans Mikrofon, unter den Wasserhahn); a dative group, another preposition or a group whose
+      // case is not shown (vor Angst, in Ruhe) ends the look with no. A participle II is predicative unless it is the verb form of the
+      // clause — an auxiliary (haben / sein / werden) in the clause and no other participle / infinitive after it (Er hat den Mund nicht
+      // gehalten); an adjective only with no adverb reading (lieber, lange, besser, gern are adverbs). A comma or a mark ends the look.
+      const FRAME_AUXILIARIES = [...PERFECT_AUXILIARIES, "werden"];
+      const verbKindsAt = k => /^\p{Ll}/u.test(tokens[k][0]) ? verbAnalyses.get(keys[k]) || [] : [];
+      const directionOrPredicateAfter = async (last, keeps = []) => {
+        const c = clause[last];
+        await warmPhraseNouns(sentence);
+        for (let k = last + 1; k < tokens.length && clause[k] === c; k++) {
+          if (!/^\s+$/u.test(tokenGap(sentence, tokens, k-1, k))) return false;
+          if (keeps.includes(keys[k]) || keeps.includes(contractionPrepositionOf(keys[k]))) return false;
+          const caseHere = prepositionPhraseCase(tokens, k);
+          if (caseHere === "Akkusativ") return true;
+          if (caseHere || TWO_WAY_PREPOSITION.test(keys[k]) || ANY_PREPOSITION.test(keys[k]) || contractionPrepositionOf(keys[k]) || !/^\p{Ll}/u.test(tokens[k][0])) return false;
+          const facts = ((await lexicalLookup(tokens[k][0], 'constructionAt').catch(() => [])) || []).filter(g => !g.unresolved);
+          const posIs = (own, external) => (forms.get(keys[k]) || []).some(e => own.includes(e.type)) || facts.some(g => external.includes(g.pos) || own.includes(canonicalPos(g.pos)));
+          if (posIs(["Adverb", "Partikel"], ["adv", "particle"])) continue;
+          if (verbKindsAt(k).some(a => a.kind === "participle"))
+            return !tokens.some((t,j) => clause[j] === c && verbKindsAt(j).some(a => FRAME_AUXILIARIES.includes(a.base) && a.kind !== "participle")) ||
+              tokens.some((t,j) => j > k && clause[j] === c && verbKindsAt(j).some(a => ["participle","infinitive"].includes(a.kind) && !FRAME_AUXILIARIES.includes(a.base)));
+          return posIs(["Adjektiv"], ["adj"]);
+        }
+        return false;
+      };
       // Has the word a capital first letter?
       const upper = w => /^\p{Lu}/u.test(w);
       // Als ob / Als wenn with a capital inside the sentence opens a verse line (… so heimisch dort,
@@ -26581,6 +26608,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // `not_next_determiner: true` — no determiner (the shared DETERMINER_WORD) right after the part in its clause: the part opens a group of
             // its own (485: Er folgte dem Anschein nach dem Weg / nach all dem — nach + its group, not «dem Anschein nach»; reviewer 6.12).
             if (part.not_next_determiner && tokens[last+1] && clause[last+1] === clause[last] && DETERMINER_WORD.test(keys[last+1])) continue;
+            // `not_then: true` (advisor 14.12 / 15.12; 164 den Mund halten) — the part is not followed in its clause, past adverbs and
+            // particles (nicht, nie, weit — an adverb reading in our data or the external one), by a group of direction or by a predicative
+            // participle II / adjective (directionOrPredicateAfter): Er hält den Mund an die Flasche, Er hält den Mund nicht geschlossen —
+            // halten «держать», not the expression.
+            // `then_keeps` — the prepositions whose group is the expression's own (164: über + Akkusativ «молчать о …» — Er hält den Mund
+            // über die Sache); data of the record, not a list in the code (advisor 15.12).
+            if (part.not_then && await directionOrPredicateAfter(last, part.then_keeps ? partList(part, "then_keeps") : [])) continue;
             // `not_after_in_clause` — not when one of these pieces of adjacent words stands before the part in its clause (von einem Tag
             // zum andern, vom einen zum anderen — «от одного к другому», not zum einen … zum anderen; advisor 1.12). The order counts:
             // Zum anderen sprach er von einem Problem stays.

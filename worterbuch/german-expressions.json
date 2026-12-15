@@ -36110,6 +36110,10 @@
               "zum",
               "zur",
               "hin"
+            ],
+            "not_then": true,
+            "then_keeps": [
+              "über"
             ]
           }
         ],
@@ -36179,6 +36183,10 @@
             "next_mark": [
               "nicht ",
               "nie "
+            ],
+            "not_then": true,
+            "then_keeps": [
+              "über"
             ]
           },
           {
