@@ -26150,6 +26150,26 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           !(forms.get(keys[k]) || []).some(e => e.type && e.type !== "Verb"); };
       // Are tokens a and b in the same part?
       const same = (a,b) => clause[a] === clause[b];
+      // The subject of the part of the first part of a match `flat`, by form (subject_choice, correlate_subject): "person" — a personal
+      // pronoun (SUBJECT_PRONOUNS but es) or a name (a capital word without an own card of a noun / adjective / adverb, no determiner before
+      // it); "group" — a noun group, es or das; "none" — no subject found.
+      const subjectKindOf = flat => {
+        const own = k => (forms.get(keys[k]) || []).map(e => e.type);
+        let kind = "none";
+        for (let k = 0; k < tokens.length; k++) {
+          if (clause[k] !== clause[flat[0]] || flat.includes(k)) continue;
+          const w = tokens[k][0], key = keys[k];
+          if (SUBJECT_PRONOUNS.has(key) && key !== "es" && (/^\p{Ll}/u.test(w) || opening[k] || key === "sie")) { kind = "person"; break; }
+          if (key === "es" || key === "das" || DETERMINER_WORD.test(key) && !SUBJECT_PRONOUNS.has(key)) { kind = "group"; continue; }
+          if (/^\p{Lu}/u.test(w)) {
+            const types = own(k);
+            if (types.includes("Nomen")) { kind = "group"; continue; }
+            const before = k > 0 && clause[k-1] === clause[k] && DETERMINER_WORD.test(keys[k-1]);
+            if (!before && !types.some(t => ["Adjektiv","Adverb","Partikel","Konjunktion","Präposition","Pronomen","Verb"].includes(t))) { kind = "person"; break; }
+          }
+        }
+        return kind;
+      };
       // `not_then` (see the part keys below): does a group of direction or a predicative participle II / adjective follow the word `last` in
       // its clause, past adverbs and particles? A group of direction — a two-way preposition with the accusative shown by its form
       // (prepositionPhraseCase: an die Flasche, ans Mikrofon, unter den Wasserhahn); a dative group, another preposition or a group whose
@@ -26920,20 +26940,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // `tail_choice` (advisor 5.12, 112 wie geht es): the rest of the part after the pattern decides — tailChoice below
             if (m.tail_choice) { const tail = tailChoice(flat, m, flat.some(k => particleEndAt(k, flat) >= 0)); if (tail === "no") return; if (tail === "window") subjectWindow = true; }
             if (m.subject_choice) {
-              const own = k => (forms.get(keys[k]) || []).map(e => e.type);
-              let kind = "none";
-              for (let k = 0; k < tokens.length; k++) {
-                if (clause[k] !== clause[flat[0]] || flat.includes(k)) continue;
-                const w = tokens[k][0], key = keys[k];
-                if (SUBJECT_PRONOUNS.has(key) && key !== "es" && (/^\p{Ll}/u.test(w) || opening[k] || key === "sie")) { kind = "person"; break; }
-                if (key === "es" || key === "das" || DETERMINER_WORD.test(key) && !SUBJECT_PRONOUNS.has(key)) { kind = "group"; continue; }
-                if (/^\p{Lu}/u.test(w)) {
-                  const types = own(k);
-                  if (types.includes("Nomen")) { kind = "group"; continue; }
-                  const before = k > 0 && clause[k-1] === clause[k] && DETERMINER_WORD.test(keys[k-1]);
-                  if (!before && !types.some(t => ["Adjektiv","Adverb","Partikel","Konjunktion","Präposition","Pronomen","Verb"].includes(t))) { kind = "person"; break; }
-                }
-              }
+              let kind = subjectKindOf(flat);
               // (no subject by form — the expression, as before (the reviewer 2.12): the pattern's verb is a zu-infinitive
               // (zuInfinitiveTokenAt: Damit fertig zu werden ist schwer), or the pattern opens its part with a word that has no own card of
               // another kind than a verb — a verb first with no subject in its part is the imperative (Werd damit fertig!, Werde endlich
@@ -26943,6 +26950,52 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               if (kind === "none" && (opensWithVerb || flat.some(k => zuInfinitiveTokenAt(tokens, k) && verbRowsAt(tokens, k).some(r => r.kind === "infinitive")))) kind = "person";
               if (kind === "none") return;
               subjectWindow = subjectWindow || kind === "group";
+            }
+            // `correlate_subject: true` (advisor 15.12, EXPR_OPEN 1; 336 davon ausgehen «предполагать») — the expression when (a) a dass / ob
+            // clause or a zu-infinitive part (not um / ohne / statt … zu; no finite verb of its own — …, ist schwer zu sehen is the main
+            // clause going on: reviewer 15.12) follows the last part (Ich gehe davon aus, dass …; Er ging davon
+            // aus, der Beste zu sein); (b) the subject is a personal pronoun, man or a name (subjectKindOf; er / sie for a thing — the cost);
+            // (c) the pattern's verb has no subject of its own: a zu-infinitive (Es ist davon auszugehen), a participle with werden (davon
+            // ausgegangen werden) or sich lassen in the part. Any other subject — a noun group, was, a d- / welch- word (Die Gefahr, die
+            // davon ausgeht; Was geht davon aus?) — the window with the literal verb «исходить (от)».
+            if (m.correlate_subject) {
+              const last = flat.at(-1), c = clause[last];
+              // (a zu-infinitive: zu + an infinitive, or one with zu inside — auszugehen)
+              const zuInfinitiveAt = k => verbRowsAt(tokens, k).some(r => r.kind === "infinitive" && (r.zu || zuInfinitiveTokenAt(tokens, k)));
+              // (a zu-infinitive part with no subject of its own (advisor 15.12): before its zu-infinitive only objects and infinitives — no word
+              // that is only a finite verb (…, ist schwer zu sehen), no nominative pronoun (ich, du, er, wir, man), no quantity pronoun standing
+              // alone (…, scheinen viele zu unterschätzen), no noun showing only the nominative unless the infinitive is sein / werden /
+              // bleiben (…, der Beste zu sein); ihm helfen zu können, das Spiel gewinnen zu können, den Vertrag zu bekommen are the correlate)
+              const zuPartWithoutSubject = part => {
+                const zuAt = part.find(zuInfinitiveAt);
+                if (zuAt === undefined) return false;
+                const copula = verbRowsAt(tokens, zuAt).some(r => ["sein","werden","bleiben"].includes(r.base));
+                return part.filter(k => k < zuAt).every(k => {
+                  const verbs = verbRowsAt(tokens, k);
+                  if (verbs.length && verbs.every(r => r.kind === "finite")) return false;
+                  if (["ich","du","er","wir","man"].includes(keys[k])) return false;
+                  if (LASSEN_QUANTITY_WORDS.has(keys[k]) && !(tokens[k+1] && clause[k+1] === clause[k] && upper(tokens[k+1][0]))) return false;
+                  if (!copula && upper(tokens[k][0])) { const cs = determinerCasesAt(k); if (cs.size && [...cs].every(c => c === "nominative")) return false; }
+                  return true;
+                });
+              };
+              // (the part of the match is itself a subordinate one — a finite verb closes it: Was davon ausgeht, …; Die Gefahr, die davon
+              // ausgehen wird, …; Was davon ausgegangen ist, … — the part after it is the main clause going on, no zu-correlate: …, lernen
+              // Kinder zu fürchten; a main part ends in the particle, an infinitive or a participle — Er geht davon aus, Er ist davon
+              // ausgegangen; reviewer 15.12)
+              let partEnd = last; while (partEnd + 1 < tokens.length && clause[partEnd+1] === c) partEnd++;
+              const subordinatePart = /^\p{Ll}/u.test(tokens[partEnd][0]) && verbRowsAt(tokens, partEnd).some(r => r.kind === "finite");
+              let next = last + 1; while (next < tokens.length && clause[next] === c) next++;
+              const nextClause = next < tokens.length ? [...tokens.keys()].filter(k => k >= next && clause[k] === clause[next]) : [];
+              const correlate = nextClause.length > 0 && (/^(?:dass|daß|ob)$/u.test(keys[nextClause[0]]) ||
+                !/^(?:um|ohne|statt|anstatt|damit|weil|wenn|als|da|während|bevor|nachdem|obwohl|bis)$/u.test(keys[nextClause[0]]) &&
+                !subordinatePart && zuPartWithoutSubject(nextClause));
+              const ownPart = [...tokens.keys()].filter(k => clause[k] === clause[flat[0]]);
+              const noSubject = flat.some(zuInfinitiveAt) ||
+                flat.some(k => verbRowsAt(tokens, k).some(r => r.kind === "participle")) && ownPart.some(k => verbRowsAt(tokens, k).some(r => r.base === "werden")) ||
+                ownPart.some(k => keys[k] === "sich") && ownPart.some(k => verbRowsAt(tokens, k).some(r => r.base === "lassen"));
+              const kind = correlate || noSubject ? "person" : subjectKindOf(flat);
+              if (kind !== "person") subjectWindow = true;
             }
             // `noun_before_choice: true` on a part (the reviewer 2.12; 481 zu verstehen geben) — a capital word right before the part inside
             // the sentence (not opening it) may take the part itself (Er gab sich Mühe / Zeit / Gelegenheit zu verstehen) and the expression has

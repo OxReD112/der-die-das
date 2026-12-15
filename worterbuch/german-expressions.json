@@ -52451,12 +52451,14 @@
               "einer",
               "allen",
               "aller"
-            ]
+            ],
+            "not_next_same_part": true
           }
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 1
+        "anchor": 1,
+        "correlate_subject": true
       },
       {
         "parts": [
@@ -52482,7 +52484,8 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 0
+        "anchor": 0,
+        "correlate_subject": true
       },
       {
         "parts": [
@@ -52520,7 +52523,8 @@
         "order": "fixed",
         "scope": "clause",
         "anchor": 0,
-        "clause_rest": []
+        "clause_rest": [],
+        "correlate_subject": true
       }
     ],
     "tests": {
