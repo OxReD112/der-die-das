@@ -3986,6 +3986,61 @@ function apostropheText(text) {
           prior.insertions=[...(prior.insertions||[]),{start:aside.start,end:aside.end}];prior.end=next.end;clauses.splice(i,2);i--;
         }
       }
+      // A part between commas / dashes with no verb form of its own between sich and its verb — an insertion (sich in Berlin, der Hauptstadt,
+      // aufhält; sich, wie immer, in Berlin befindet; sich in einer Stadt, im Norden, befindet) or a noun enumeration (sich auf Brot, Butter
+      // und Käse beschränkt) — does not cut the reflexive pronoun from its verb: the part with sich has no verb form but a finite haben / sein
+      // / werden / modal, the part after it holds one (advisor 14.12, train s2908). A part with a verb of its own before the comma — Weil er
+      // sich schämt, Peter aber nicht, lacht er; Sie wäscht sich, kämmt sich — keeps its parts.
+      // (a verb form opening the sentence may be a capital — Setz dich, Bewegt euch, Lösen sich …, also after a colon, dash or quote; an
+      // imperative counts; a capital after a comma is a noun — Butter, not buttern)
+      // (not a word with an own card of another kind — Da, Wie, Als; a participle with an adjective ending before a capital noun is an
+      // attribute — dem mit Würfeln gespielten Rennspiel)
+      { const otherCard=k=>(forms.get(words[k])||[]).some(e=>!['Verb','Nomen'].includes(e.type))||subordinatorKind(words[k])!==null;
+        const attribute=k=>analyses[k].every(a=>a.kind==='participle')&&/(?:e|en|er|es|em)$/u.test(words[k])&&/^\p{Lu}/u.test(tokens[k+1]?.[0]??'');
+        const verbForm=k=>(/^\p{Ll}/u.test(tokens[k][0])||(k===0||GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(tokenGap(sentence,tokens,k-1,k))&&!/,/u.test(tokenGap(sentence,tokens,k-1,k)))&&!otherCard(k))&&
+          analyses[k].some(a=>['finite','infinitive','participle','imperative'].includes(a.kind))&&!attribute(k);
+        const inside=(c,k)=>(c.insertions||[]).some(r=>k>=r.start&&k<=r.end);
+        const helperOnly=k=>analyses[k].every(a=>a.kind==='finite'&&(TENSE_AUXILIARIES.includes(a.base)||modalLemmas.has(a.base)));
+        const sichIn=c=>words.slice(c.start,c.end+1).some((w,k)=>reflexivePronouns.has(w)&&!inside(c,c.start+k)&&!(c.start+k>0&&prepositions.has(words[c.start+k-1])));
+        // (a lowercase word that no dictionary knows may be the part's verb — sich vor Sorgen herumwälzte: as unknownSmall above)
+        const unknownWord=k=>/^\p{Ll}+$/u.test(tokens[k][0])&&!forms.has(words[k])&&!lemmas.has(words[k])&&!analyses[k].length;
+        const noOwnVerb=c=>{for(let k=c.start;k<=c.end;k++)if(!inside(c,k)&&(verbForm(k)&&!helperOnly(k)||unknownWord(k)))return false;return true;};
+        // (only before a noun of ours — before a name the d-word opens a relative clause: der Peter vertraut; reviewer 14.12)
+        const articleAt=k=>/^(?:der|die|das|dem|den|des|welcher|welche|welches|welchem|welchen)$/u.test(words[k])&&/^\p{Lu}/u.test(tokens[k+1]?.[0]??'')&&
+          (forms.get(words[k+1])||[]).some(e=>e.type==='Nomen');
+        // (a part opening with a finite verb after the comma is a main clause of its own — Wie er sich …, seufzte er; a zu-infinitive part
+        // — um besser sehen zu können — is a part of its own)
+        // (the finite verb that closes a subordinate part stands alone or with verb forms after it — …, der Hauptstadt, aufhält; …, gesehen hat)
+        const ownClause=c=>/^\p{Ll}/u.test(tokens[c.start][0])&&analyses[c.start].some(a=>a.kind==='finite')&&
+          words.slice(c.start+1,c.end+1).some((w,k)=>!analyses[c.start+1+k].some(a=>['finite','infinitive','participle'].includes(a.kind)))||
+          ZU_INFINITIVE_OPENERS.includes(words[c.start])||words.slice(c.start,c.end+1).some((w,k)=>w==='zu'&&(analyses[c.start+k+1]||[]).some(a=>a.kind==='infinitive'))||
+          analyses.slice(c.start,c.end+1).some(rows=>rows.some(a=>a.kind==='infinitive'&&a.zu))||
+          // (an inserted clause — a subordinator, a question / relative word, a preposition + relative word, or a subject pronoun of its own:
+          // wie er sagt, nachdem sie gegessen hatte, in der er lebt — stays a part of its own; reviewer 14.12)
+          // (a d- / welch- word before a capital noun is an article — an der Vermittlung, innerhalb der Bannmeile —, as in insertedClauseSpans)
+          insertedClauseOpenerAt(sentence,tokens,c.start)&&!articleAt(c.start)||prepositions.has(words[c.start])&&insertedClauseOpenerAt(sentence,tokens,c.start+1)&&!articleAt(c.start+1)||
+          words.slice(c.start,c.end+1).some(w=>subjectPersons[w]);
+        const verbless=c=>{for(let k=c.start;k<=c.end;k++)if(verbForm(k))return false;return true;};
+        const between=c=>['comma','boundary'].includes(c.relation);
+        // (the last member of an enumeration after und / oder with the verb — sich auf Brot, Butter und Käse beschränkt —, no subject of its own)
+        const lastMember=c=>c.relation==='coordinate'&&COORDINATORS_WITHOUT_COMMA.includes(words[c.start])&&!subjectPersons[words[c.start+1]];
+        // (a relative clause — die im Norden liegt — is an inserted clause of its own: insertedClauseSpans below)
+        const relativeStart=c=>['der','die','das','den','dem','dessen','deren'].includes(words[c.start])&&
+          (!(forms.get(words[c.start+1])||[]).some(e=>e.type==='Nomen')||['dessen','deren'].includes(words[c.start]));
+        for(let i=1;i+1<clauses.length;i++){
+          const prior=clauses[i-1],aside=clauses[i],next=clauses[i+1];
+          if(!between(aside)||!(between(next)||lastMember(next))||!sichIn(prior)||!noOwnVerb(prior)||!verbless(aside)||verbless(next)||relativeStart(next)||sichIn(next)||ownClause(next))continue;
+          prior.insertions=[...(prior.insertions||[]),{start:aside.start,end:aside.end},...(next.insertions||[])];prior.end=next.end;clauses.splice(i,2);i--;
+        }
+        // (the part after the comma itself closes with the verb — sich für Kinder, Kranke, Alte einsetzt: one part; not when it opens with a
+        // subject pronoun of its own, nor across und / oder with no comma — entrollte sich im Nu und schlängelte sich: two parts —, nor when the
+        // part after has a sich of its own)
+        for(let i=1;i<clauses.length;i++){
+          const prior=clauses[i-1],next=clauses[i];
+          if(!between(next)||!sichIn(prior)||!noOwnVerb(prior)||verbless(next)||subjectPersons[words[next.start]]||relativeStart(next)||sichIn(next)||ownClause(next))continue;
+          prior.insertions=[...(prior.insertions||[]),...(next.insertions||[])];prior.end=next.end;clauses.splice(i,1);i--;
+        }
+      }
       for(const r of parenInsertions){const c=clauses.find(c=>r.start>=c.start&&r.end<=c.end);if(c&&c.start<r.start)c.insertions=[...(c.insertions||[]),r];}
       // a finished subordinate clause between two commas does not cut the reflexive pronoun from its verb — the same insertedClauseSpans as the
       // chains (die sich, wenn man an einem ruhigen Sonntag nachdenkt, in der Erinnerung ungeordnet aufhäufen). The inserted clause stays a
@@ -8378,21 +8433,26 @@ function apostropheText(text) {
           // (no determiner: any word opens it — Direktor der Schule, Pudel, Anna, Seite 12, sogenannte Aufnahmen, gestern Abend; strict. Its
           // case is not seen, so no case check with the group before it: the verb of the frame right after the comma is the sign; advisor 8.12)
           if (!DETERMINER_WORD.test(norm(tokens[a+1][0]))) return {b, strict:true};
+          // (a group whose case is not read — die Freiherrn von Berg: Freiherrn is a singular form — or does not agree with the group before
+          // it, or follows a preposition + name — in Berlin, der Hauptstadt: strict, the frame's verb right after the comma is the sign;
+          // advisor 14.12, train s11559)
           const group = nominativeAccusativeGroupAt(tokens, a+1, Math.min(tokens.length-1, e));
-          if (!group?.cases.size || group.last > e) return null;
+          if (!group?.cases.size) return {b, strict:true};
+          if (group.last > e) return null;
           if (e > group.last) {
             // (a prepositional group after it, as before, or names / numbers after the noun — den Arzt Peter: strict)
             if (indexRange(group.last+1, e).every(nounEnd)) strict = true;
             else if (!prepositions.has(norm(tokens[group.last+1][0]))) return null;
           }
           const before = indexRange(Math.max(0, a-GROUP_BEFORE_WORDS), a).map(j => DETERMINER_WORD.test(norm(tokens[j][0])) ? nominativeAccusativeGroupAt(tokens, j, a) : null).find(g => g?.last === a);
-          if (before) return [...group.cases].some(c => before.cases.has(c)) ? {b, strict} : null;
-          // (a name: capital words without a determiner right before the comma, not after a preposition — in Russland, die Weißgardisten: in
-          // takes Dativ and Akkusativ, the apposition's case decides nothing; advisor 2.12)
+          if (before) return [...group.cases].some(c => before.cases.has(c)) ? {b, strict} : {b, strict:true};
+          // (a name: capital words without a determiner right before the comma; after a determiner or a preposition — in Russland, die
+          // Weißgardisten: in takes Dativ and Akkusativ, the apposition's case decides nothing (advisor 2.12) — strict, as a number / Roman
+          // numeral before the comma (die Charta II, ein Manifest; Teil 2, ein langes Kapitel); advisor 14.12)
           let n = a; while (n > 0 && /^\p{Lu}/u.test(tokens[n-1][0]) && !commaOnlyAfter(sentence,tokens,n-1)) n--;
           if (!(n > 0 && (DETERMINER_WORD.test(norm(tokens[n-1][0])) || prepositions.has(norm(tokens[n-1][0]))))) return {b, strict};
           // (a number / Roman numeral before the comma — die Charta II, ein Manifest; Teil 2, ein langes Kapitel: strict)
-          return ROMAN_NUMERAL.test(tokens[a][0]) || numberComma(a) ? {b, strict:true} : null;
+          return {b, strict:true};
         };
         // «, wie (bereits …) participle,» inside a part: an insertion for the chains and the reflexive search alike — not after so / ebenso /
         // genauso of the same part (the comparison so … wie)
