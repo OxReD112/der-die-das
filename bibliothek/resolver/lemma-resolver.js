@@ -84,6 +84,8 @@
   // The facts of an external (Kaikki) noun group: its article (fallback groupsFor → noun.article), the gender of each meaning, the
   // case cells, and «Plural» only when the tapped spelling is a form of the plural column and of no singular cell
   // (Goldmünzen — yes; Lehrer, Brunnen — no).
+  // The gender letter of an article (der → m, die → f, das → n).
+  const NOUN_GENDER_OF_ARTICLE = Object.freeze({der:'m',die:'f',das:'n'});
   const externalNounFacts = (group, word) => {
     const n = group?.noun, w = String(word || '').normalize('NFC').toLowerCase();
     // only for a noun-like spelling — a capital and lower-case letters (runden, schüppeln, BESITZEN are no noun taps)
@@ -3592,8 +3594,9 @@ function apostropheText(text) {
         // them the form, the outside noun of the same word does not bring it either: our card decides the word's declension — Englischen is
         // no form of das Englisch, den Posten no plural of die Post (plural «—»); advisor 14.12)
         const ownOfPos = (lemmas.get(norm(group.word)) || []).filter(e => e.type === canonicalPos(group.pos));
-        const own = ownOfPos.filter(e => e.type !== 'Nomen' || norm(group.word) === key || ownNounForm(e, key, outsidePlural(groups, key, group.word)));
-        if (!own.length && ownOfPos.some(e => e.type === 'Nomen')) return [];
+        const own = ownOfPos.filter(e => e.type !== 'Nomen' || norm(group.word) === key || ownNounForm(e, key, outsidePlural(groups, key, group.word, NOUN_GENDER_OF_ARTICLE[e.article] || null)));
+        // (unless the form is of another gender of the outside noun — outsideOtherGenderForm: die Mangeln)
+        if (!own.length && ownOfPos.some(e => e.type === 'Nomen') && !outsideOtherGenderForm(group, key, ownOfPos)) return [];
         // our noun card replaces the external noun of its word; the external meanings of a gender none of our cards has (der Tor «fool» beside
         // our das Tor) ride on our card as otherGenderNoun — no candidate of its own, so no window; externalGenderAgreement chooses it only when
         // the form rules our card's gender out (Der Tor lachte)
@@ -18561,7 +18564,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return own.every(e => { const w = norm(e.word); return !['','s','es','n','en','e','ns'].some(t => w + t === key); });
     }
     // The declension of our noun card by its own fields: the word, its genitive / old dative (-s, -es, -ses, -e, -ns, -ens), its plurals and their
-    // dative (-n); a masculine card also its weak singular (-n, -en: den Herrn, dem Jungen). A neuter or feminine card has no singular in
+    // dative (-n); a masculine card with a weak plural (or none) also its weak singular (-n, -en: den Herrn, dem Jungen). A neuter or feminine card has no singular in
     // -n / -en: das Englisch is not declined, Englischen is das Englische (advisor 14.12).
     // (a record without its own article and plural — a light record — and a card declined like an adjective — das Ganze, des Ganzen;
     // das Deutsche; ein Beamter by its declension_forms — keep every form the outside dictionary gives them. A card with a plural takes also
@@ -18571,16 +18574,29 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (!entry.article || typeof entry.plural !== "string" || /^(?:Adjektiv|Partizip)/u.test(String(entry.derived_from?.type || "")) ||
         declinedAsAdjective(entry)) return true;
       const word = norm(entry.word), key = norm(form), plurals = String(entry.plural || "").split(/\s*,\s*/u).map(norm).filter(p => p && p !== "—");
-      return ["", "s", "es", "ses", "e", "ns", "ens", ...(entry.article === "der" ? ["n", "en"] : [])].some(t => word + t === key) ||
+      // (the weak singular in -n / -en only for a masculine card whose plural is weak too, or that has none — der Junge, die Jungen; not der
+      // Mangel, die Mängel: Mangeln is die Mangel «каток»; advisor 15.12, «Астронавт» Mangeln)
+      const weak = entry.article === "der" && (!plurals.length || plurals.some(p => /e?n$/u.test(p)));
+      return ["", "s", "es", "ses", "e", "ns", "ens", ...(weak ? ["n", "en"] : [])].some(t => word + t === key) ||
         plurals.some(p => p === key || p + "n" === key) || outsidePlural && plurals.length > 0;
     }
     // Does the outside dictionary give the form as a plural of the noun `lemma` — in the plural of the noun's own table (ding: dinger,
     // dingern) or in a form note tagged plural?
-    function outsidePlural(groups, form, lemma) {
+    // (gender — m / f / n of our card: a record with a declension table of that gender gives only that table's plural — Mangeln is the
+    // plural of die Mangel, not of der Mangel (Mängel); advisor 15.12, «Астронавт» Mangeln)
+    function outsidePlural(groups, form, lemma, gender = null) {
+      const table = gender && (groups || []).find(g => !g.kind && norm(g.word) === norm(lemma) && canonicalPos(g.pos) === 'Nomen' && g.noun?.cases?.[gender])?.noun.cases[gender];
+      if (table) return (table[norm(form)]?.plural || []).length > 0;
       return (groups || []).some(g => !g.kind && norm(g.word) === norm(lemma) && canonicalPos(g.pos) === 'Nomen' &&
           (g.noun?.plural || []).some(f => norm(f) === norm(form)) ||
         g.kind === 'form-note' && (g.inflections || []).some(r => norm(r.form) === norm(form) &&
           norm(r.lemma) === norm(lemma) && canonicalPos(r.pos) === 'Nomen' && (r.tags || []).includes('plural')));
+    }
+    // Is the form in the outside noun's declension table of a gender none of our noun cards of the word has (die Mangeln — die Mangel
+    // «каток» beside our der Mangel)? Then the outside noun stays a reading, its gender chosen by the form (advisor 15.12, «Астронавт»).
+    function outsideOtherGenderForm(group, form, cards) {
+      const ownGenders = new Set(cards.filter(e => e.type === 'Nomen').map(e => NOUN_GENDER_OF_ARTICLE[e.article]));
+      return Object.entries(group.noun?.cases || {}).some(([g,t]) => !ownGenders.has(g) && !!t?.[norm(form)]);
     }
     // Is the word an adjective as a noun in -e, in any degree (Neue, Bessere, Beste, Kranke)? After der it is a nominative masculine only — the dative /
     // genitive feminine is der Besten (advisor 4.12, п. 19г). A noun in -e (Katze, Ost-Grenze) is not: its der is the dative too. Our noun
@@ -20679,6 +20695,73 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const result=confidentSuper?[...supers,...competitors]:[contraction,...(!nominal||stenWindow?supers:[]),...competitors];
       return {candidates:result,selected:choice?null:confidentSuper?supers[0]:contraction,evidence:choice?'contraction-choice':confidentSuper?bases[0].fallbackSuperlative?'fallback-am-superlative':'dictionary-am-superlative':extraContext||'preposition-article'};
     }
+    // Of two verb readings of one form (gedacht — denken and gedenken) the one whose data needs the Genitiv (complement «Genitiv») is chosen
+    // by the member of the sentence around the word (to a mark or und / oder / aber — COORDINATED_MEMBER; advisor 13.12 / 15.12, batch 349):
+    // - a Genitiv object without a preposition — des / eines / meines … + noun (des Freundes); der / dieser / aller / seiner … + a noun in the
+    //   plural or of a neuter card (der Opfer, aller Opfer, seiner Freunde); a genitive pronoun alone (seiner, ihrer) — only that reading;
+    // - the same with a feminine singular or an adjective noun (der Frau, ihrer Mutter, der Toten: Dativ or Genitiv), a noun in -ens or an
+    //   adjective noun after des (meines Erachtens, des Öfteren: adverbial) — the window;
+    // - no Genitiv — the other reading first, the Genitiv one among «Other meanings» (Ich habe an dich gedacht, Wer hätte das gedacht);
+    // - a sign of that other reading — daran / dran or an + Akkusativ in the member, or «, dass / ob» after it (Eines Tages habe ich daran
+    //   gedacht, Er hat des Weiteren gedacht, dass …) — the same as no Genitiv.
+    // The window and «no Genitiv» only for a form that is the Partizip II of the other verb too (gedacht); a finite form of the Genitiv verb
+    // alone (gedachte, gedachten) takes only a sure Genitiv (Er gedachte des Freundes) and stays as it is otherwise. Reviewer 15.12.
+    // {candidates, choice, later} — choice: the window must stay; later: the Genitiv readings set aside to be added back among «Other meanings»
+    // once the other reading is chosen (its links kept — An dich habe ich oft gedacht «an + Akkusativ»).
+    const GENITIVE_ONLY_DETERMINER = /^(?:des|eines|keines|meines|deines|seines|ihres|unseres|eures)$/u;
+    const GENITIVE_ER_DETERMINER = /^(?:der|dieser|jener|jeder|aller|einer|keiner|meiner|deiner|seiner|ihrer|unserer|unsrer|eurer)$/u;
+    const GENITIVE_PRONOUN = /^(?:meiner|deiner|seiner|ihrer|unser|euer)$/u;
+    function genitiveVerbReading(word, context, candidates) {
+      const none = {candidates,choice:false};
+      const complementsOf = c => c.item?.complements || lightByWordPos.get(`${norm(c.lemma)}|verb`)?.complements || [];
+      const verbs = candidates.filter(c => canonicalPos(c.pos) === 'Verb');
+      const genitive = verbs.filter(c => complementsOf(c).some(x => String(x.pattern || '').trim() === 'Genitiv'));
+      const other = verbs.filter(c => !genitive.includes(c));
+      if (!genitive.length || !other.length || !Number.isInteger(context?.tokenOffset)) return none;
+      // (the form is the Partizip II of the other verb too)
+      const shared = (verbAnalyses.get(norm(word)) || []).some(r => r.kind === 'participle' && other.some(c => norm(c.lemma).replace(/^sich\s+/u,'') === r.base));
+      const sentence = String(context.sentence || ''), tokens = sharedTokens(sentence,'genitiveVerbReading');
+      const index = clickedTokenIndex(tokens,context.tokenOffset,word);
+      if (index < 0) return none;
+      const start = partStartAt(sentence,tokens,index,COORDINATED_MEMBER), end = partEndAt(sentence,tokens,index,COORDINATED_MEMBER);
+      const low = k => norm(tokens[k][0]);
+      // the noun after a determiner at k (over lowercase adjectives), or -1
+      // (a capital word right after that noun makes the group a genitive before its noun — des Vaters Haus: no Genitiv object)
+      const nounAfter = k => { let j = k + 1; while (j <= end && /^\p{Ll}/u.test(tokens[j][0]) && /(?:e|en|em|er|es)$/u.test(low(j))) j++;
+        return j <= end && /^\p{Lu}/u.test(tokens[j][0]) && !(j + 1 <= end && /^\p{Lu}/u.test(tokens[j+1][0])) ? j : -1; };
+      // a sign of the other reading: an / daran / dran in the member, or an object clause after it
+      const after = sentence.slice(tokens[end].index + tokens[end][0].length);
+      // (an + Akkusativ only — an diesem Tag, an der Mauer are place and time; after the comma only dass / ob — wie / was / wo may open a
+      // relative or comparative clause; reviewer 15.12)
+      const otherSign = tokens.slice(start, end + 1).some((t,i,all) => /^(?:daran|dran)$/u.test(norm(t[0])) || norm(t[0]) === 'an' && i + 1 < all.length &&
+          /^(?:den|die|das|einen|eine|ein|keinen|keine|mich|dich|ihn|sie|es|uns|euch|meinen|deinen|seinen|ihren|unseren|euren|meine|deine|seine|ihre|unsere|eure|diesen|diese|dieses|jeden|jede|jedes|alle)$/u.test(norm(all[i+1][0]))) ||
+        /^\s*,\s*(?:dass|daß|ob)(?![\p{L}\p{M}])/iu.test(after);
+      let state = 'none';
+      for (let k = start; k <= end; k++) {
+        // (not after a preposition, nor right after a noun — the attribute of that noun: an die Zukunft der Kinder gedacht)
+        if (k === index || k > start && (prepositions.has(low(k-1)) || /^\p{Lu}/u.test(tokens[k-1][0]))) continue;
+        const w = low(k), noun = nounAfter(k);
+        if (noun >= 0 && (GENITIVE_ONLY_DETERMINER.test(w) || GENITIVE_ER_DETERMINER.test(w))) {
+          const n = low(noun);
+          // (adverbial: a noun in -ens — meines Erachtens, meines Wissens —, an adjective noun after des — des Öfteren)
+          if (/ens$/u.test(n) || (modifiers.get(n) || []).some(r => r.kind === 'adjective')) { state = 'both'; continue; }
+          if (GENITIVE_ONLY_DETERMINER.test(w)) { state = 'sure'; break; }
+          const cards = [...(forms.get(n) || []), ...(lemmas.get(n) || [])].filter(e => e.type === 'Nomen' && e.article);
+          if (!cards.length) { state = 'both'; continue; }
+          const plural = e => norm(e.word) !== n && String(e.plural || '').split(/\s*,\s*/u).map(norm).some(p => p === n || p + 'n' === n);
+          // (a neuter card or the plural of the noun after der … — the genitive plural; a feminine singular or an adjective noun — Dativ or Genitiv)
+          if (cards.every(e => !declinedAsAdjective(e) && (e.article === 'das' || plural(e)))) { state = 'sure'; break; }
+          if (cards.some(e => e.article === 'die' && !plural(e) || declinedAsAdjective(e))) state = 'both';
+          continue;
+        }
+        if (GENITIVE_PRONOUN.test(w) && /^\p{Ll}/u.test(tokens[k][0]) && noun < 0 && !(k + 1 <= end && /^\p{Lu}/u.test(tokens[k+1][0]))) { state = 'sure'; break; }
+      }
+      if (otherSign) state = 'none';
+      if (state === 'sure') return {candidates:candidates.filter(c => !other.includes(c)),choice:false};
+      if (!shared) return none;
+      if (state === 'none') return {candidates:candidates.filter(c => !genitive.includes(c)),choice:false,later:genitive};
+      return {candidates,choice:true};
+    }
     // Drop an external «superlative of X» form record when our adjective card covers the form (lowercase attributive use).
     function withoutSuperlativeFormRecord(word,context,candidates,inflections) {
       // Lowercase attributive use only; nominalized forms are a separate task.
@@ -21826,7 +21909,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             const siblings = lemmas.get(norm(group.word)) || [];
             // (our noun card only for a form of its own declension — ownNounForm: Englischen is no form of das Englisch)
             const main = siblings.filter(item => partOfSpeech && item.type === partOfSpeech &&
-              !(item.type === "Nomen" && norm(group.word) !== norm(word) && !ownNounForm(item, word, outsidePlural(morphology.groups, word, group.word))) &&
+              !(item.type === "Nomen" && norm(group.word) !== norm(word) && !ownNounForm(item, word, outsidePlural(morphology.groups, word, group.word, NOUN_GENDER_OF_ARTICLE[item.article] || null))) &&
               !(verbalNoun(item) && !norm(word).startsWith(norm(item.word))) &&
               !(item.type === "Pronomen" && !listsForm(item) && siblings.some(other => other !== item && other.type === "Pronomen" && listsForm(other))) &&
               !(item.inflected_only && (afterAm || norm(word) === norm(item.word))));
@@ -21835,21 +21918,27 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // (none of our cards of this noun has the form: the outside noun of the same word does not bring it either — den Posten, die Post)
             if (!main.length && partOfSpeech === "Nomen" && norm(group.word) !== norm(word) &&
               siblings.some(item => item.type === "Nomen") && siblings.filter(item => item.type === "Nomen").every(item =>
-                !ownNounForm(item, word, outsidePlural(morphology.groups, word, group.word)))) continue;
+                !ownNounForm(item, word, outsidePlural(morphology.groups, word, group.word, NOUN_GENDER_OF_ARTICLE[item.article] || null))) &&
+              !outsideOtherGenderForm(group, word, siblings)) continue;
             for (const item of main) dictionaryForms.add(item.id);
             candidates.push(...main.map(mainCandidate));
             // A verb of the Russian dictionary alone (überbaut — überbauen, abgeformt — abformen) is a candidate without English text.
             if (group.russianOnly && !group.meanings.length && partOfSpeech === "Verb" && !candidates.some(c => c.source === "fallback" && norm(c.lemma) === norm(group.word) && canonicalPos(c.pos) === "Verb"))
               candidates.push({source:"fallback",lemma:group.word,pos:"verb",posLabel:"Verb",meanings:[],translation:{en:"",ru:""},russianOnly:true,
                 ...(group.derived === "separable-participle" ? {separableParticiple:true} : {})});
-            if (group.meanings.length) candidates.push({source:"fallback",lemma:group.word,pos:group.pos || "",posLabel:partOfSpeech,
+            // (the form of one gender only of the outside noun, a gender none of our cards of the word has — die Mangeln: that gender's
+            // meanings, as the article would choose them; advisor 15.12)
+            const formGenders = partOfSpeech === "Nomen" && !main.length && siblings.some(item => item.type === "Nomen") ?
+              Object.entries(group.noun?.cases || {}).filter(([,t]) => t?.[norm(word)]).map(([g]) => g) : [];
+            const oneGender = formGenders.length === 1 && outsideOtherGenderForm(group, word, siblings) ? c => applyGenderChoice(c, formGenders[0]) : c => c;
+            if (group.meanings.length) candidates.push(oneGender({source:"fallback",lemma:group.word,pos:group.pos || "",posLabel:partOfSpeech,
               // of several dictionary spellings the one the text uses (Gaue — Gau, not GAU; Aids, Ufos)
               ...(group.written ? {written:(group.spellings || []).find(sp => String(word).startsWith(sp)) || group.written} : {}),
               ...(group.derived === "separable-participle" ? {separableParticiple:true} : {}),
               translation:{en:group.meanings.join("; "),ru:""},meanings:group.meanings,...(group.labels ? {meaningLabels:{en:group.labels}} : {}),
               ...externalNounFacts(group, word),
               ...(partOfSpeech === "Verb" && /^sich\s+/u.test(norm(group.word)) && norm(word) !== norm(group.word)
-                ? {reflexiveUnconfirmed:true} : {})});
+                ? {reflexiveUnconfirmed:true} : {})}));
           }
         } catch (e) { error = e; }
       }
@@ -22185,6 +22274,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           g.meanings.some(note => reference.test(norm(note))));
       });
       candidates=withoutSuperlativeFormRecord(word,context,candidates,inflections);
+      const genitiveRead=genitiveVerbReading(word,context,candidates);candidates=genitiveRead.candidates;
       const unconfirmed = candidates.filter(c => c.reflexiveUnconfirmed);
       // whether the external record lists its ordinary reading before the name (read by name rules below).
       if (candidates.some(c => c.pos === "name" && c.source === "fallback") && fallback.nameReadingOrder)
@@ -22445,6 +22535,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         },
         choiceBlocks:[
           {id:'reflexive-reciprocal-choice',active:needsReflexiveChoice,requiresChoice:true,evidence:needsReflexiveChoice ? "reflexive-reciprocal-choice" : null},
+          // (der Frau gedacht — Dativ or Genitiv: denken / gedenken stay a choice; genitiveVerbReading)
+          {id:'genitive-verb-choice',active:genitiveRead.choice,requiresChoice:true,evidence:genitiveRead.choice ? "genitive-verb-choice" : null},
           ...constructions.blocks
         ]});
       candidates = selection.candidates;
@@ -22676,6 +22768,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           const role = copulaOnlyReading(card,word,context);
           if (role) { const c = {...mainCandidate(card),usage:{kind:'adjective',role,form:word}};
             selection.override(resolution,'copula-or-attributive-card',{selected:c,candidates:[c,...resolution.candidates],evidence:'copula-or-attributive-card'}); } } }
+      // (no Genitiv: the Genitiv reading set aside by genitiveVerbReading goes back among «Other meanings» after the chosen one)
+      if (genitiveRead.later?.length && resolution.selected) resolution.candidates = [...resolution.candidates,...genitiveRead.later.filter(c => !resolution.candidates.includes(c))];
       selection.finish(resolution);
       observe('stage', {stage:'grammar-complete',selected:resolution.selected?.lemma || null});
       await presentResolution(word,context,resolution,litPhrasesFor);
@@ -24851,6 +24945,44 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (conjunctHead) return /^(?:ich|du|er|sie|es|wir|ihr|man|Sie|['’]s)$/u.test(rest[0] || "") ? null : {sure:false};
           return emptySubjectSlot(rest) ? {sure:false} : null;
         };
+        // A row of imperatives (advisor 15.12, «Астронавт» D25): the sentence (to . ! ? : ; a quote, a dash or a bracket) opens with parts joined
+        // by a comma / und / oder, each opened by a form with an Imperativ row and no subject pronoun right after it, the first of them with
+        // no word that can be its subject (emptySubjectSlot) — Setzt euch hin, holt tief Luft und atmet ruhig aus; Kommt rein und macht die
+        // Tür zu!; Kommt rein, macht die Tür zu und setzt euch. Every verb opening such a part, at least two of them, is the Imperativ. Not
+        // before «?» (Setzt ihr euch hin und atmet aus?), not with a subject in the first part (Kommt ein Mann in die Bar und bestellt ein
+        // Bier), not past a part opened by another word (Kommt rein und Peter macht die Tür zu), not without a sign of the address («!», euch /
+        // euer / bitte — Schmeckt gut, kostet aber viel). true / false.
+        const imperativeRow = () => {
+          const sentence = String(context?.sentence || ""), at = sources.get("Imperativ")?.start ?? context?.tokenOffset;
+          if (!Number.isInteger(at)) return false;
+          const verb = (/^[\p{L}\p{M}]+/u.exec(sentence.slice(at)) || [""])[0];
+          if (!verb) return false;
+          const before = sentence.slice(0, at), after = sentence.slice(at + verb.length);
+          const from = Math.max(...HARD_PART_MARKS.map(m => before.lastIndexOf(m))) + 1;
+          const ends = HARD_PART_MARKS.map(m => after.indexOf(m)).filter(x => x >= 0), to = ends.length ? Math.min(...ends) : after.length;
+          if ((/[.!?]/u.exec(after) || [""])[0] === "?") return false;
+          const row = before.slice(from) + verb + after.slice(0, to), verbAt = before.length - from;
+          // (a sign of the address: «!» ending the row, or euch / euer … / bitte in it — the 3rd person with its es left out is spelled alike:
+          // Schmeckt gut, kostet aber viel; Klingt gut und macht Spaß keep «Imperativ / Präsens»; reviewer 15.12)
+          if (!/^\s*!/u.test(after.slice(to)) && !/(?:^|[^\p{L}\p{M}])(?:euch|Euch|euer|eure\p{L}*|Eure\p{L}*|bitte|Bitte)(?![\p{L}\p{M}])/u.test(row)) return false;
+          // the parts of the row with the place of each in it
+          const parts = []; const sep = /\s*,\s*|\s+(?:und|oder)\s+/gu; let last = 0, m;
+          while ((m = sep.exec(row))) { parts.push({at:last, text:row.slice(last, m.index)}); last = m.index + m[0].length; }
+          parts.push({at:last, text:row.slice(last)});
+          const lead = row.slice(0, row.search(/\S|$/u)).length;
+          parts[0].at = Math.max(parts[0].at, lead);
+          const clicked = parts.findIndex(x => x.at + (x.text.length - x.text.trimStart().length) === verbAt);
+          if (clicked < 0) return false;
+          let chain = 0;
+          for (const part of parts) {
+            const words = wordsOfText(part.text);
+            if (!words.length || !(verbAnalyses.get(norm(words[0])) || []).some(r => r.kind === "imperative")) break;
+            if (/^(?:ich|du|er|sie|es|wir|ihr|man|Sie)$/u.test(words[1] || "") || /^['’]s$/u.test(words[1] || "")) break;
+            if (!chain && !emptySubjectSlot(words.slice(1))) return false;
+            chain++;
+          }
+          return chain >= 2 && clicked < chain;
+        };
         // a verb opening its sentence with no subject: «Imperativ» without «!» only when a particle of request follows it at once — Kommt
         // nur herein, Geht doch hin, Sag mal, Wartet bitte hier, Bleib ruhig sitzen;
         // otherwise «Imperativ / Präsens» stays (colloquial speech leaves the subject out). Not before «?» (Kommt doch noch?),
@@ -24951,6 +25083,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             }
           }
         }
+        if (labels.has("Imperativ") && [...labels].every(t => ["Imperativ","Präsens","Konjunktiv I","?"].includes(t)) &&
+            !(candidate.source === "main" && candidate.item?.imperative === "none") && !modalLemmas.has(base) && imperativeRow()) return {tense:"Imperativ"};
         if (labels.has("Imperativ") && labels.size > 1 && ownLabels.size && ![...labels].some(t => /^Partizip/u.test(t))) {
           const sign = imperativeSigns(), own = [...ownLabels];
           if (sign && !sign.subject && sign.end !== "?") {

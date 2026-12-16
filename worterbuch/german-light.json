@@ -8029,5 +8029,22 @@
   "separable_prefix": "dicht",
   "no_direction": true,
   "id": "light-0553"
+ },
+ {
+  "word": "gedenken",
+  "pos": "verb",
+  "translation_ru": "(высок.) чтить память (кого-либо), вспоминать (о ком-либо с почтением); (высок.) вспоминать (о ком-, чём-либо), думать (о ком-, чём-либо); намереваться, собираться (что-либо сделать)",
+  "translation_en": "(elevated) to commemorate, to remember (someone with respect); (elevated) to think of, to remember (someone, something); to intend, to mean (to do something)",
+  "auxiliary": "haben",
+  "complements": [
+   {
+    "pattern": "Genitiv",
+    "meaning_ru": "(высок.) чтить память (кого-либо), вспоминать (о ком-либо с почтением)",
+    "meaning_en": "(elevated) to commemorate, to remember (someone with respect)",
+    "note_ru": "кого, чего — Genitiv: Wir gedenken der Opfer. Wir haben der Opfer gedacht. Разговорное и швейц. — с Dativ.",
+    "note_en": "whom, what — Genitiv: Wir gedenken der Opfer. Wir haben der Opfer gedacht. Colloquial and Swiss — with the Dativ."
+   }
+  ],
+  "id": "light-0554"
  }
 ]
