@@ -26768,6 +26768,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     async function constructionAt(word, context) {
       if (!Number.isInteger(context?.tokenOffset) || !constructionAnchors.size) return null;
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'constructionAt');
+      // (a participle of a series read alone with its auxiliary — participleSeriesAlone, Er hat den Mund geschlossen und gehalten → … den
+      // Mund gehalten: the words of the series left out before the tapped word, from the sentence of the book; advisor 16.12, EXPR_OPEN 53)
+      const seriesLeftOut = (() => {
+        const book = context.seriesAlone ? String(context.seriesSentence || "") : "";
+        if (!book || book === sentence) return [];
+        let p = 0; while (p < book.length && p < sentence.length && book[p] === sentence[p]) p++;
+        let q = 0; while (q < book.length - p && q < sentence.length - p && book[book.length-1-q] === sentence[sentence.length-1-q]) q++;
+        // (only a series before the tapped participle — geschlossen und gehalten, not gehalten und geschwiegen)
+        if (!(p <= Number(context.tokenOffset))) return [];
+        return book.slice(p, book.length - q).match(/\p{L}+/gu) || [];
+      })();
       const index = clickedTokenIndex(tokens,context.tokenOffset,word);
       if (index < 0) return null;
       // (the shared classes of nouns — `not_after_class`)
@@ -26877,6 +26888,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // The subject of the part of the first part of a match `flat`, by form (subject_choice, correlate_subject): "person" — a personal
       // pronoun (SUBJECT_PRONOUNS but es) or a name (a capital word without an own card of a noun / adjective / adverb, no determiner before
       // it); "group" — a noun group, es or das; "none" — no subject found.
+      // A name at k (shared by subjectKindOf and third_dative_before): a capital word with no determiner right before it and no own card of a
+      // noun or another part of speech (Peter, Anna; not Montag — our noun card).
+      const nameWordAt = k => k < tokens.length && /^\p{Lu}/u.test(tokens[k][0]) &&
+        !(forms.get(keys[k]) || []).some(e => ["Nomen","Adjektiv","Adverb","Partikel","Konjunktion","Präposition","Pronomen","Verb"].includes(e.type));
+      const bareNameAt = k => nameWordAt(k) && !(k > 0 && clause[k-1] === clause[k] && DETERMINER_WORD.test(keys[k-1]));
       const subjectKindOf = flat => {
         const own = k => (forms.get(keys[k]) || []).map(e => e.type);
         let kind = "none";
@@ -26886,10 +26902,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (SUBJECT_PRONOUNS.has(key) && key !== "es" && (/^\p{Ll}/u.test(w) || opening[k] || key === "sie")) { kind = "person"; break; }
           if (key === "es" || key === "das" || DETERMINER_WORD.test(key) && !SUBJECT_PRONOUNS.has(key)) { kind = "group"; continue; }
           if (/^\p{Lu}/u.test(w)) {
-            const types = own(k);
-            if (types.includes("Nomen")) { kind = "group"; continue; }
-            const before = k > 0 && clause[k-1] === clause[k] && DETERMINER_WORD.test(keys[k-1]);
-            if (!before && !types.some(t => ["Adjektiv","Adverb","Partikel","Konjunktion","Präposition","Pronomen","Verb"].includes(t))) { kind = "person"; break; }
+            if (own(k).includes("Nomen")) { kind = "group"; continue; }
+            if (bareNameAt(k)) { kind = "person"; break; }
           }
         }
         return kind;
@@ -26970,7 +26984,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Kind, der Mutter; not der Mann — the subject) — someone else's mouth by form: the window. Not inside a prepositional group (in der
       // Sitzung), not an attribute after a noun (der Sitzung der Firma), not before a postposition (der Mutter zuliebe, ihr gegenüber);
       // mir / dir / uns / euch keep the expression (Halt mir den Mund!).
-      const thirdDativeInPart = (from, last) => {
+      // A name by Kaikki too (advisor 16.12): no reading of the word, nor of its small form, other than a name (Notfalls, Klugerweise, Sonntags
+      // — adverbs; Peter, Anna — names). Read only for a word with no card of ours.
+      const kaikkiNameOnly = async k => {
+        for (const w of new Set([tokens[k][0], tokens[k][0].toLowerCase()])) {
+          const facts = ((await lexicalLookup(w, 'constructionAt').catch(() => [])) || []).filter(g => !g.unresolved);
+          if (facts.some(g => g.pos !== "name" && canonicalPos(g.pos) !== "name")) return false;
+        }
+        return true;
+      };
+      const thirdDativeInPart = async (from, last) => {
         const [a, b] = partBounds(from, last), c = clause[from];
         const isPreposition = k => prepositions.has(basePreposition(tokens[k][0])) || !!contractionPrepositionOf(keys[k]);
         const governed = k => k > a && clause[k-1] === c && (isPreposition(k-1) || /^\p{Lu}/u.test(tokens[k-1][0]) && (forms.get(keys[k-1]) || []).some(e => e.type === "Nomen"));
@@ -26980,11 +27003,28 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             keys[k] === "ihr" && /^\p{Ll}/u.test(tokens[k][0]) && !/^\p{Lu}/u.test(tokens[k+1]?.[0] ?? "") &&
             !tokens.some((t,j) => clause[j] === c && verbRowsAt(tokens, j).some(r => r.kind === "finite" && r.person === "ihr"));
           if (pronoun && !governed(k) && !postpositionAt(k+1)) return true;
+          // (the demonstrative Dem opening the part right before its finite verb — Dem hält er den Mund; Sie sagte: „Dem halte ich …“;
+          // advisor 16.12, EXPR_OPEN 56)
+          if (k === a && keys[k] === "dem" && /^\p{Ll}/u.test(tokens[k+1]?.[0] ?? "") && clause[k+1] === c &&
+            verbRowsAt(tokens, k+1).some(r => r.kind === "finite")) return true;
+          // (a name with no article — no card of ours at all (bareNameAt; not In, Über, Im — capital prepositions and contractions) — is a Dativ when the part has
+          // another subject: a subject
+          // pronoun (Er hält Peter den Mund; Peter hält er den Mund); not the subject itself (Hält Peter den Mund?, Anna und Peter halten …);
+          // advisor 16.12, EXPR_OPEN 56)
+          // (not in a row with the subject pronoun over und / oder — Er und Peter halten den Mund: part of the subject; a row of names stays a
+          // Dativ — Er hält Peter und Anna den Mund; reviewer 16.12)
+          const inRow = (j, other) => j >= a && j <= b && /^(?:und|oder)$/u.test(keys[j]) && other >= a && other <= b && SUBJECT_PRONOUNS.has(keys[other]);
+          if (bareNameAt(k) && !(forms.get(keys[k]) || []).length && !isPreposition(k) && !governed(k) && !postpositionAt(k+1) && !inRow(k-1, k-2) && !inRow(k+1, k+2) &&
+            tokens.some((t,j) => j >= a && j <= b && j !== k && clause[j] === c && SUBJECT_PRONOUNS.has(keys[j]) && keys[j] !== "es" &&
+              (/^\p{Ll}/u.test(t[0]) || j === a)) && await kaikkiNameOnly(k)) return true;
           // (a relative pronoun opening the clause with no noun of its group after it — dem; der when another subject follows it (a subject
           // pronoun or a determiner with a nominative reading: der er, der der Mann; not der den Mund — der is the subject): a Dativ of the
           // 3rd person, as denen; advisor 16.12, EXPR_OPEN 57)
           if (k === a && (k === 0 || clause[k-1] !== c) && /^\p{Ll}/u.test(tokens[k][0]) && !/^\p{Lu}/u.test(tokens[k+1]?.[0] ?? "") &&
             (keys[k] === "dem" || keys[k] === "der" && (SUBJECT_PRONOUNS.has(keys[k+1]) || (determinerFeatures(tokens[k+1]?.[0] ?? "") || []).some(f => f.case === "nominative"))))
+            return true;
+          // (der + a name opening the clause: the name is the subject, der the Dativ — Die Frau, der Peter den Mund hält; EXPR_OPEN 56)
+          if (k === a && (k === 0 || clause[k-1] !== c) && keys[k] === "der" && /^\p{Ll}/u.test(tokens[k][0]) && nameWordAt(k+1) && !(forms.get(keys[k+1]) || []).length && await kaikkiNameOnly(k+1))
             return true;
           if (!/^\p{Lu}/u.test(tokens[k][0]) || !(forms.get(keys[k]) || []).some(e => e.type === "Nomen") || !determinerCasesAt(k).has("dative")) continue;
           let d = k - 1; while (d > a && /^\p{Ll}/u.test(tokens[d][0]) && !determinerFeatures(tokens[d][0])) d--;
@@ -27538,9 +27578,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             const thenKeeps = part.then_keeps ? partList(part, "then_keeps") : [];
             // (the pattern's own verbs — {halten} or an infinitive part — are the match's, no predicate after the part)
             const ownVerbs = part.not_then && m ? m.parts.flatMap(q => [].concat(q.form ?? [])).map(f => /^\{([^{}]+)\}$/u.exec(f)?.[1] ?? f).filter(f => /^\p{Ll}+$/u.test(f)) : [];
-            const thenAfter = part.not_then ? await directionOrPredicateAfter(last, thenKeeps, ownVerbs) : false;
+            // (a participle of another verb in the series left out — geschlossen und gehalten — is the predicate, as a single one: halten)
+            const seriesPredicate = part.not_then && seriesLeftOut.some(w => /^\p{Ll}/u.test(w) &&
+              verbRowsOf(norm(w)).some(a => a.kind === "participle" && !ownVerbs.includes(a.base) && !FRAME_AUXILIARIES.includes(a.base)));
+            const thenAfter = seriesPredicate ? true : part.not_then ? await directionOrPredicateAfter(last, thenKeeps, ownVerbs) : false;
             const thenInPart = part.not_then ? directionInPart(i, last, thenKeeps) : false;
-            const thirdDative = part.third_dative_before ? thirdDativeInPart(i, last) : false;
+            const thirdDative = part.third_dative_before ? await thirdDativeInPart(i, last) : false;
             if (thenAfter === true || thenInPart === true) continue;
             // `not_after_in_clause` — not when one of these pieces of adjacent words stands before the part in its clause (von einem Tag
             // zum andern, vom einen zum anderen — «от одного к другому», not zum einen … zum anderen; advisor 1.12). The order counts:
@@ -31296,7 +31339,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     function resolveText(word, context) {
       // a participle of a series reads as it stands alone with the auxiliary (participleSeriesAlone)
       const alone=context?.seriesAlone?null:participleSeriesAlone(word,context);
-      if(alone)return resolveText(word,{...context,sentence:alone,seriesAlone:true});
+      if(alone)return resolveText(word,{...context,sentence:alone,seriesAlone:true,seriesSentence:context.sentence});
       sourceActivation++;clearPartialSources();
       const sentence=String(context?.sentence || '');
       warmSentence(sentence,word);
