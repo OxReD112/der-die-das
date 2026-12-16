@@ -36108,6 +36108,7 @@
               "hin"
             ],
             "not_then": true,
+            "third_dative_before": true,
             "then_keeps": [
               "über"
             ]
@@ -36141,6 +36142,7 @@
               "bei"
             ],
             "not_then": true,
+            "third_dative_before": true,
             "then_keeps": [
               "über"
             ]
@@ -36181,6 +36183,7 @@
               "bei"
             ],
             "not_then": true,
+            "third_dative_before": true,
             "then_keeps": [
               "über"
             ]
@@ -36234,6 +36237,7 @@
               "bei"
             ],
             "not_then": true,
+            "third_dative_before": true,
             "then_keeps": [
               "über"
             ]

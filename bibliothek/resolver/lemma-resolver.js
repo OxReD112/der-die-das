@@ -26811,12 +26811,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (nounClasses && mannerGroupAt(sentence, tokens, {start: k, end}, k, nounClasses, {goesOn: false})) return false;
         return ihrGroup ? "window" : true;
       };
-      const directionInPart = (from, last, keeps = []) => {
+      // The part around the words from..last: its clause, up to und / oder before a subject pronoun or a finite verb of its own — [a, b].
+      const partBounds = (from, last) => {
         const c = clause[from];
         const newPart = j => /^(?:und|oder)$/u.test(keys[j]) && j + 1 < tokens.length && clause[j+1] === c &&
           (SUBJECT_PRONOUNS.has(keys[j+1]) || /^\p{Ll}/u.test(tokens[j+1][0]) && verbRowsAt(tokens, j+1).some(r => r.kind === "finite"));
         let a = from; while (a > 0 && clause[a-1] === c && !newPart(a-1)) a--;
         let b = last; while (b + 1 < tokens.length && clause[b+1] === c && !newPart(b+1)) b++;
+        return [a, b];
+      };
+      const directionInPart = (from, last, keeps = []) => {
+        const [a, b] = partBounds(from, last);
         let undecided = false;
         for (let k = a; k <= b; k++) {
           if (k >= from && k <= last) continue;
@@ -26827,13 +26832,48 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
         return undecided ? "window" : false;
       };
+      // A postposition at k — our card of a preposition that stands after its noun group (zuliebe, gegenüber, wegen, zufolge, halber: its
+      // government in the position "after", not only colloquial): the group before it is an adverbial, its case decided by it.
+      // An adverbial noun group k..g (advisor 16.12, EXPR_OPEN 52): its noun of the shared time class (eines Tages, dieses Mal, jedes Mal) or
+      // its first word a word of an expression of adjacent words (der Reihe nach, dem Anschein nach — the shared adjacentExpressionAt).
+      const adverbialGroupAt = (k, g) => !!nounClasses?.time?.has(keys[g]) ||
+        !!adjacentExpressionAt(tokens, k, (x,y) => tokenGap(sentence,tokens,x,y), (x,y) => clause[x] !== clause[y]);
+      const postpositionAt = k => k < tokens.length && /^\p{Ll}/u.test(tokens[k][0]) &&
+        (forms.get(keys[k]) || []).some(e => (e.government || []).some(g => g.position === "after" && g.status !== "colloquial"));
+      // `third_dative_before` (a part key; advisor 16.12, EXPR_OPEN 54; 164 Sie hält ihm den Mund, Dem Kind hält sie den Mund): a Dativ of the
+      // 3rd person anywhere in the part (partBounds, as not_then) — a dative pronoun that is no reflexive of the 1st / 2nd person (ihm,
+      // ihnen: DATIVE_ONLY_PRONOUN_WORD without REFLEXIVE_PERSONS), ihr with no noun of its group when no finite verb of its clause has the
+      // ihr person (not Haltet ihr den Mund!), or a noun whose determiner may be a Dativ by our noun card (the shared determinerCasesAt: dem
+      // Kind, der Mutter; not der Mann — the subject) — someone else's mouth by form: the window. Not inside a prepositional group (in der
+      // Sitzung), not an attribute after a noun (der Sitzung der Firma), not before a postposition (der Mutter zuliebe, ihr gegenüber);
+      // mir / dir / uns / euch keep the expression (Halt mir den Mund!).
+      const thirdDativeInPart = (from, last) => {
+        const [a, b] = partBounds(from, last), c = clause[from];
+        const isPreposition = k => prepositions.has(basePreposition(tokens[k][0])) || !!contractionPrepositionOf(keys[k]);
+        const governed = k => k > a && clause[k-1] === c && (isPreposition(k-1) || /^\p{Lu}/u.test(tokens[k-1][0]) && (forms.get(keys[k-1]) || []).some(e => e.type === "Nomen"));
+        for (let k = a; k <= b; k++) {
+          if (k >= from && k <= last) continue;
+          const pronoun = DATIVE_ONLY_PRONOUN_WORD.test(keys[k]) && !(keys[k] in REFLEXIVE_PERSONS) ||
+            keys[k] === "ihr" && /^\p{Ll}/u.test(tokens[k][0]) && !/^\p{Lu}/u.test(tokens[k+1]?.[0] ?? "") &&
+            !tokens.some((t,j) => clause[j] === c && verbRowsAt(tokens, j).some(r => r.kind === "finite" && r.person === "ihr"));
+          if (pronoun && !governed(k) && !postpositionAt(k+1)) return true;
+          if (!/^\p{Lu}/u.test(tokens[k][0]) || !(forms.get(keys[k]) || []).some(e => e.type === "Nomen") || !determinerCasesAt(k).has("dative")) continue;
+          let d = k - 1; while (d > a && /^\p{Ll}/u.test(tokens[d][0]) && !determinerFeatures(tokens[d][0])) d--;
+          // (a preposition a few small words before the determiner — in ein und demselben Haus — also governs the group)
+          let p = d - 1, inGroup = governed(d);
+          while (!inGroup && p >= a && d - p <= 3) { if (isPreposition(p)) inGroup = true; else if (!/^\p{Ll}/u.test(tokens[p][0])) break; p--; }
+          if (d < a || !determinerFeatures(tokens[d][0]) || inGroup || postpositionAt(k+1) || adverbialGroupAt(d, k)) continue;
+          return true;
+        }
+        return false;
+      };
       const directionOrPredicateAfter = async (last, keeps = [], ownVerbs = []) => {
         const c = clause[last];
         await warmPhraseNouns(sentence);
         // (an adjective seen — the look goes on: a participle or a group of direction after it still decides (schön geschlossen, ganz fest
         // an die Flasche); else the window; reviewer 15.12)
-        let adjective = false;
-        const end = () => adjective ? "window" : false;
+        let adjective = false, genitive = false;
+        const end = () => adjective || genitive ? "window" : false;
         for (let k = last + 1; k < tokens.length && clause[k] === c; k++) {
           if (!/^\s+$/u.test(tokenGap(sentence, tokens, k-1, k))) return end();
           if (keeps.includes(keys[k]) || keeps.includes(contractionPrepositionOf(keys[k]))) return end();
@@ -26850,8 +26890,21 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             return g < tokens.length && clause[g] === c && /^\p{Lu}/u.test(tokens[g][0]) ? g : -1; };
           // (ihr with no noun of its group after it is the pronoun — ihr an das Ohr)
           if ((DATIVE_ONLY_PRONOUN_WORD.test(keys[k]) || CONSTRUCTION_REFLEXIVE_DATIVE.includes(keys[k]) || keys[k] === "ihr") && groupEnd(k) < 0) continue;
-          const features = determinerFeatures(tokens[k][0]);
-          if (features?.some(f => f.case === "dative") && groupEnd(k) >= 0) { k = groupEnd(k); continue; }
+          // (a group that may be a Genitiv — der / einer / seiner + a feminine noun, der + a plural, des + a noun, aller (the shared
+          // GENITIVE_DETERMINER where the article tables have no card): the mouth of someone, by
+          // form; no group of direction after it → the window halten / 164; an unambiguous Dativ (dem Kind zuliebe) is skipped as before;
+          // advisor 16.12, EXPR_OPEN 52)
+          const features = determinerFeatures(tokens[k][0]) || (GENITIVE_DETERMINER.test(keys[k]) ? [{case:"genitive"}] : null);
+          if (features?.some(f => f.case === "dative" || f.case === "genitive") && groupEnd(k) >= 0) {
+            // (a postposition after the group decides its case — der Mutter zuliebe / wegen, der Lehrerin gegenüber: an adverbial, skipped
+            // with it; advisor 16.12)
+            if (postpositionAt(groupEnd(k) + 1)) { k = groupEnd(k) + 1; continue; }
+            // (an adverbial group — a noun of the shared time class (eines Tages, dieses / jedes Mal) or a word of an expression of adjacent
+            // words (der Reihe nach, dem Anschein nach — adverbialGroupAt): skipped, no Genitiv of den Mund; advisor 16.12)
+            if (adverbialGroupAt(k, groupEnd(k))) { k = groupEnd(k); continue; }
+            if (features.some(f => f.case === "genitive")) genitive = true;
+            k = groupEnd(k); continue;
+          }
           // (our cards decide when the word has one — a card of an adverb (gern, lieber, lange, besser) or a particle is skipped; Kaikki only
           // for a word we do not have; advisor 15.12, EXPR_OPEN 44)
           const own = forms.get(keys[k]) || [];
@@ -27358,6 +27411,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             const ownVerbs = part.not_then && m ? m.parts.flatMap(q => [].concat(q.form ?? [])).map(f => /^\{([^{}]+)\}$/u.exec(f)?.[1] ?? f).filter(f => /^\p{Ll}+$/u.test(f)) : [];
             const thenAfter = part.not_then ? await directionOrPredicateAfter(last, thenKeeps, ownVerbs) : false;
             const thenInPart = part.not_then ? directionInPart(i, last, thenKeeps) : false;
+            const thirdDative = part.third_dative_before ? thirdDativeInPart(i, last) : false;
             if (thenAfter === true || thenInPart === true) continue;
             // `not_after_in_clause` — not when one of these pieces of adjacent words stands before the part in its clause (von einem Tag
             // zum andern, vom einen zum anderen — «от одного к другому», not zum einen … zum anderen; advisor 1.12). The order counts:
@@ -27423,7 +27477,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               const shared = await sentenceSubjectFacts(sentence,'constructionAt');
               if (!reflexiveAgreesWithSubject(shared.facts,shared.subjectFacts,i)) continue;
             }
-            out.push(Object.assign(words.map((_,k) => i+k), thenAfter === "window" || thenInPart === "window" ? {thenWindow:true} : {}));
+            out.push(Object.assign(words.map((_,k) => i+k), thenAfter === "window" || thenInPart === "window" || thirdDative ? {thenWindow:true} : {}));
             // `adjectives_before: true` (advisor 2.12; im krassen Gegensatz zu, im direkten Anschluss an, in enger Verbindung mit): a
             // declined adjective — an uninflected adverb or adjective before it too (im völlig krassen Gegensatz) — between the previous part and this one; its
             // ending the dative singular of the noun's gender by the shared table: weak after im, strong after a bare in
