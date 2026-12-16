@@ -15260,6 +15260,24 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       for (let i=det;i<head;i++) if (!joinedTokens(sentence,tokens,i,i+1)) return blocked('display-boundary');
       return {hypothesis:nounHypothesis(sentence,tokens,det,head,'display',sources),sources};
     }
+    // Is the word at index a short colloquial ich form (schon = schone, lieb = liebe) held back right after its subject (advisor 15.12,
+    // «Астронавт» D20)? Held back when the word has our adverb / particle card and only words with such cards follow it to the end of its
+    // part — Ich schon. / Ich schon, er nicht. / Ich schon wieder? A particle of the verb closing the part keeps the verb (Ich halt mal an);
+    // a word without such a card keeps it too (Ich lieb dich, Ich lauf schnell). true / false.
+    const ADVERB_OR_PARTICLE = e => e.type === 'Adverb' || e.type === 'particle';
+    function shortIchFormHeldBack(sentence,tokens,index) {
+      const w = norm(tokens[index][0]);
+      if (!(forms.get(w) || []).some(ADVERB_OR_PARTICLE)) return false;
+      if (!(verbAnalyses.get(w + 'e') || []).some(a => a.kind === 'finite' && a.person === 'ich' && a.tense === 'Präsens')) return false;
+      const end = partEndAt(sentence,tokens,index,INFLECTION_SUBJECT_PART);
+      const prefixes = new Set((separatedForms.get(w + 'e') || []).map(p => p.prefix));
+      for (let j = index + 1; j <= end; j++) {
+        const t = norm(tokens[j][0]);
+        if (j === end && prefixes.has(t)) return false;
+        if (!(forms.get(t) || []).some(ADVERB_OR_PARTICLE)) return false;
+      }
+      return true;
+    }
     // Shared grammar rows: sentence-level facts — finite agreement
     // with an adjacent personal subject, then the shared nominal frame.
     async function sharedRoleRank(word,context,candidates) {
@@ -15277,8 +15295,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         finite:async()=>{
           if(finite)return finite;
           const rows=await tokenAnalyses(word, undefined, 'sharedRoleRank');
+          const shortHeld=subject===index-1&&shortIchFormHeldBack(sentence,tokens,index);
           return finite=candidates.filter(c=>canonicalPos(c.pos)==='Verb'&&rows.some(a=>a.kind==='finite'&&
-            persons[norm(tokens[subject][0])].includes(a.person)&&norm(a.base)===norm(c.lemma).replace(/^sich\s+/u,'')));
+            persons[norm(tokens[subject][0])].includes(a.person)&&norm(a.base)===norm(c.lemma).replace(/^sich\s+/u,'')&&
+            !(shortHeld&&a.person==='ich')));
         }};
       for(const id of sharedRuleOrder){
         const result=await sharedProducers[id](f);
@@ -15897,6 +15917,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (word.length > 1 && word === word.toUpperCase()) return null;
       const features = determinerFeatures(word);
       if (!features) return null;
+      // (an ein-form before a preposition with no attribute after it is the pronoun — see indefinitePronounBeforePreposition)
+      if (indefinitePronounBeforePreposition(word,context,candidates)) return null;
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'articleInNounGroup');
       const index = clickedTokenIndex(tokens,context.tokenOffset,word);
       if (index < 0) return null;
@@ -17368,6 +17390,40 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         e = e2;
       }
       return {candidate:article,evidence:dashCut ? 'g50-article-verbless-part-open' : 'g50-article-verbless-part'};
+    }
+    // An ein-form right before a preposition with no attribute and its noun after it is the pronoun «один / одна» (advisor 15.12,
+    // «Астронавт» D23): einer aus Polen, eine aus Spanien; Eine von uns muss gehen; Einer für alle. The article stays where a lowercase word
+    // that is no preposition, article or pronoun stands right before a capital noun later in the part (the noun of an extended attribute or
+    // of a numeral — eine aus Holz gebaute Hütte, ein bis zwei Tage, ein für alle Mal); the look stops at a finite verb of our cards
+    // that is not right before a capital word.
+    // {candidate, evidence} or null.
+    const PERSONAL_OBJECT_WORD = /^(?:ich|du|er|sie|es|wir|ihr|mich|mir|dich|dir|ihn|ihm|uns|euch|ihnen|sich)$/u;
+    function indefinitePronounBeforePreposition(word, context, candidates) {
+      if (!Number.isInteger(context?.tokenOffset)) return null;
+      const pronoun = candidates.find(c => c.source === 'main' && canonicalPos(c.pos) === 'Pronomen' && norm(c.lemma) === 'ein');
+      if (!pronoun || !/^ein(?:e|er|es|en|em)$/u.test(norm(word))) return null;
+      const sentence = String(context.sentence || ''), tokens = sharedTokens(sentence,'indefinitePronounBeforePreposition');
+      const index = clickedTokenIndex(tokens,context.tokenOffset,word);
+      // (the preposition in lower case — a capital noun spelled as a preposition is the noun: mit einer Kraft, daß …; Mac run 15.12)
+      if (index < 0 || index+1 >= tokens.length || !/^\s+$/u.test(tokenGap(sentence,tokens,index,index+1)) ||
+          !/^\p{Ll}/u.test(tokens[index+1][0]) || !prepositionCardsByForm.has(norm(tokens[index+1][0]))) return null;
+      let end = partEndAt(sentence,tokens,index,INFLECTION_SUBJECT_PART);
+      // (an attribute in -e / -en / … closing the part before a comma goes on in the next part — eine um 1500 entstandene, hölzerne
+      // Taufkapelle; aus einer von ihrem Vater 1973 erstellten, 100 Titel umfassenden Liste; Mac run 15.12)
+      while (end + 1 < tokens.length && /^\p{Ll}+(?:e|en|em|er|es)$/u.test(tokens[end][0]) && /^\s*,[\s\d]*$/u.test(tokenGap(sentence,tokens,end,end+1)))
+        end = partEndAt(sentence,tokens,end+1,INFLECTION_SUBJECT_PART);
+      // (a word that may stand right before the noun of the prepositional object itself: a preposition, an article, a pronoun)
+      // (only a personal pronoun — not a pronominal adjective with a pronoun card: eine für mich ganz andere Welt; reviewer 15.12)
+      const objectWord = t => prepositionCardsByForm.has(t) || !!determinerFeatures(t) || PERSONAL_OBJECT_WORD.test(t);
+      for (let j = index+2; j <= end; j++) {
+        const t = tokens[j][0];
+        // (a finite form that is also a declined participle or adjective of our cards goes on — eine aus Spanien importierte süße Orange,
+        // einer vor Jahren verkauften kleinen Firma; reviewer 15.12)
+        if (/^\p{Ll}/u.test(t) && (verbAnalyses.get(norm(t)) || []).some(a => a.kind === 'finite') && !(modifiers.get(norm(t)) || []).length &&
+          !(j < end && /^\p{Lu}/u.test(tokens[j+1][0]))) break;
+        if (/^\p{Lu}/u.test(t) && /^\p{Ll}/u.test(tokens[j-1][0]) && !objectWord(norm(tokens[j-1][0]))) return null;
+      }
+      return {candidate:pronoun,evidence:'indefinite-pronoun-before-preposition'};
     }
     // der / die / das / den / dem is not an article by the next word (a finite verb, a preposition, a pronoun …): its pronoun reading.
     function notArticleByNextWord(word, context, candidates) {
@@ -20057,7 +20113,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (er läuft, läufst du); no agreeing pronoun next to it — no choice by this row.
       'finite-verb-with-subject'(f) {
         const subjectPersons = PRONOUN_PERSONS;
-        const finiteCandidates = f.verbReadings.filter(c => [f.index-1,f.index+1].some(i => i >= f.start && i <= f.end &&
+        // (not a short ich form held back after ich — Ich schon., see shortIchFormHeldBack)
+        const held = i => i === f.index-1 && norm(f.tokens[i][0]) === "ich" && shortIchFormHeldBack(f.sentence,f.tokens,f.index);
+        const finiteCandidates = f.verbReadings.filter(c => [f.index-1,f.index+1].some(i => i >= f.start && i <= f.end && !held(i) &&
           (subjectPersons[norm(f.tokens[i][0])] || []).some(person => f.candidateFinite(c,person))));
         return finiteCandidates.length ? f.choose(finiteCandidates,"finite-verb-with-subject") : undefined;
       },
@@ -22401,6 +22459,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       if (selection.canFill('der-pronoun-role',resolution)) {
         const role = await derPronounRole(word,context,candidates) || await derRoleByVerbPlace(word,context,candidates) || notArticleByNextWord(word,context,candidates) ||
+          indefinitePronounBeforePreposition(word,context,candidates) ||
           await articleInVerblessPart(word,context,candidates);
         if (role?.candidate) selection.fill(resolution,'der-pronoun-role',role.candidate,role.evidence);
         // (not an article, the role not decided — the window keeps the demonstrative and the relative)
