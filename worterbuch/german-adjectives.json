@@ -3799,7 +3799,16 @@
     "example_en": "Are you really up to this task?",
     "usage_note_ru": "С Dativ, обычно с sein, а также с sich fühlen / sich zeigen: jemandem / einer Sache gewachsen sein; sich einer Aufgabe gewachsen fühlen — чувствовать, что справишься с задачей. Также форма глагола wachsen: Der Baum ist schnell gewachsen. — Дерево быстро выросло.",
     "usage_note_en": "With the Dativ, usually with sein, also with sich fühlen / sich zeigen: jemandem / einer Sache gewachsen sein; sich einer Aufgabe gewachsen fühlen — to feel up to a task. Also a form of the verb wachsen: Der Baum ist schnell gewachsen. — The tree grew quickly.",
-    "example_cloze": "Bist du dieser Aufgabe wirklich {{c1::gewachsen}}?"
+    "example_cloze": "Bist du dieser Aufgabe wirklich {{c1::gewachsen}}?",
+    "complements": [
+      {
+        "pattern": "Dativ",
+        "note_ru": "кому-либо, чему-либо: Sie ist der Aufgabe gewachsen. Er war seinem Gegner nicht gewachsen.",
+        "note_en": "to someone, to something: Sie ist der Aufgabe gewachsen. Er war seinem Gegner nicht gewachsen.",
+        "source": "Duden gewachsen 2, Wendungen: jemandem, einer Sache gewachsen sein (… standhalten, eine Aufgabe bewältigen …)",
+        "source_kind": "duden"
+      }
+    ]
   },
   {
     "id": "adjective-405",

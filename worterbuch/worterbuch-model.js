@@ -95,7 +95,7 @@
   const FILES = Object.freeze([
     { file: "german-nouns.json", version: "202612132053-wn-z345-languages-bestellen-1", type: "noun" },
     { file: "german-verbs.json", version: "202612160907-wn-z359-no-accusative-1", type: "verb" },
-    { file: "german-adjectives.json", version: "202612132053-wn-z344-participle-of-3", type: "adjective" },
+    { file: "german-adjectives.json", version: "202612162209-wn-z362-gewachsen-dativ-1", type: "adjective" },
     { file: "german-adverbs.json", version: "20261206-zzzzzz-z314-ast-cards-1", type: "adverb" },
     { file: "german-conjunctions.json", version: "20261206-zzzzzz-z317b-als-2", type: "conjunction" },
     { file: "german-pronouns.json", version: "202612132006-wn-z346-setzen-ausser-es-1", type: "pronoun" },

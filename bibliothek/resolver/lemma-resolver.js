@@ -1109,6 +1109,7 @@ function apostropheText(text) {
     {id:'predicate-complement-choice',stage:'initial',kind:'preference',group:'grammar'},
     {id:'temporal-adverb',stage:'initial',kind:'preference',group:'grammar'},
     {id:'adverbial-verb-modifier',stage:'initial',kind:'preference',group:'grammar'},
+    {id:'sein-adjective-by-verb-form',stage:'initial',kind:'preference',group:'grammar'},
     {id:'participle-adjective-sign',stage:'initial',kind:'preference',group:'grammar'},
     {id:'predicative-adjective',stage:'initial',kind:'preference',group:'grammar'},
     {id:'lowercase-adjective-over-noun',stage:'initial',kind:'preference',group:'grammar'},
@@ -13563,20 +13564,25 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     function etwasSubject(tokens, p, start, end) {
       if (wordAt(tokens,p-1) !== "etwas") return false;
       const part = indexRange(start, end).filter(i => i !== p && i !== p-1);
-      if (!part.some(i => dativeWords.has(wordAt(tokens,i)) && /^(?:mir|dir|ihm|uns|euch|ihnen)$/u.test(wordAt(tokens,i)))) return false;
+      // (ihr too — not the possessive, not the subject with a verb of the ihr person alone: Ihr ist etwas eingefallen)
+      const ihrDative = i => wordAt(tokens,i) === "ihr" && !possessiveIhrAt(tokens,i,p,end) && !ihrVerbInClause(tokens,indexRange(start,end),i,undefined,{only:true});
+      if (!part.some(i => dativeWords.has(wordAt(tokens,i)) && /^(?:mir|dir|ihm|uns|euch|ihnen)$/u.test(wordAt(tokens,i)) || ihrDative(i))) return false;
       if (!(verbAnalyses.get(norm(tokens[p][0])) || []).some(a => a.kind === "participle" && a.entry &&
         (a.entry.complements || []).some(c => /^Dativ$/u.test(String(c.pattern || "").trim())))) return false;
-      if (part.some(i => SUBJECT_PRONOUNS.has(wordAt(tokens,i)) && wordAt(tokens,i) !== "es" || /^(?:sind|waren|wären|seien)$/u.test(wordAt(tokens,i)))) return false;
+      if (part.some(i => SUBJECT_PRONOUNS.has(wordAt(tokens,i)) && wordAt(tokens,i) !== "es" && !ihrDative(i) || /^(?:sind|waren|wären|seien)$/u.test(wordAt(tokens,i)))) return false;
       return !part.some(i => /^(?:der|die|das|ein|eine|kein|keine|mein|meine|dein|deine|sein|seine|ihr|ihre|unser|unsere|euer|eure|dieser|diese|dieses)$/u.test(wordAt(tokens,i)) &&
         /^\p{Lu}/u.test(tokens[i+1]?.[0] ?? ""));
     }
+    // Does our adjective card govern a Dativ — a row «Dativ» among its complements (unterlegen, gewachsen, dankbar)? By the card's data, not
+    // by the text of a translation (rule 4; advisor 16.12).
+    const adjectiveNeedsDative = e => (e?.complements || []).some(c => String(c.pattern || "").trim() === "Dativ");
     function adjectiveSign(sentence, tokens, p, start, end) {
       const form = norm(tokens[p][0]);
       const cards = (forms.get(form) || []).filter(e => e.type === "Adjektiv" && norm(e.word) === form);
       if (!cards.length) return false;
       // A card that needs a dative (gewachsen, unterlegen) is proved only by its dative: Das Kind ist sehr gewachsen
       // is the verb «вырос».
-      const needsDative = cards.some(e => /\(\+\s*Dativ\)/u.test(String(e.translation_ru || "")));
+      const needsDative = cards.some(adjectiveNeedsDative);
       if (!needsDative && !etwasSubject(tokens, p, start, end) && (adjectiveDegreeWords.has(wordAt(tokens,(p-1))) || ["wenig","bisschen","bißchen"].includes(wordAt(tokens,(p-1))) && wordAt(tokens,(p-2)) === "ein")) return true;
       // Is the word at i a plain own adjective form with no verb reading?
       const plainAdjective = i => i >= start && i <= end && i !== p && /^\p{Ll}/u.test(tokens[i][0]) &&
@@ -13596,7 +13602,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         for (let i = Math.max(start,p-8); i < p; i++) {
           if (i > start && prepositions.has(wordAt(tokens,(i-1)))) continue;
           let j = -1;
+          // (der / einer / meiner … before a feminine noun of ours — the Dativ singular: der Aufgabe gewachsen)
+          // (not right after a noun with the finite sein right after the group, before any finite sein — the group is that noun's Genitiv
+          // attribute in the Vorfeld: das Gras der Wiese ist gewachsen; after the finite verb or in a Nebensatz it may be the Dativ: Heute
+          // ist Anna der Aufgabe gewachsen, ob Peter der Aufgabe gewachsen ist)
+          const genitiveAttribute = i > start && /^\p{Lu}/u.test(tokens[i-1][0]) && SEIN_FINITE_WORD.test(wordAt(tokens,i+2)) &&
+            !tokens.slice(start,i).some((_,k) => SEIN_FINITE_WORD.test(wordAt(tokens,start+k)));
+          const feminineDative = !genitiveAttribute && /^(?:der|einer|keiner|meiner|deiner|seiner|ihrer|unserer|eurer|dieser|jener)$/u.test(wordAt(tokens,i)) &&
+            /^\p{Lu}/u.test(tokens[i+1]?.[0] ?? "") && (forms.get(wordAt(tokens,i+1)) || []).some(e => e.type === "Nomen" && e.article === "die" && norm(e.word) === wordAt(tokens,i+1));
           if (dativeWords.has(wordAt(tokens,i)) && !DATIVE_SINGULAR_DETERMINERS.includes(wordAt(tokens,i))) j = i;
+          else if (feminineDative) j = i + 1;
           else if (DATIVE_SINGULAR_DETERMINERS.includes(wordAt(tokens,i)) ||
             wordAt(tokens,i) === "den" && /n$/u.test(wordAt(tokens,(i+1))) && /^\p{Lu}/u.test(tokens[i+1]?.[0] ?? "")) {
             for (let k = i+1; k < p && k <= i+3; k++) if (/^\p{Lu}/u.test(tokens[k][0])) { j = k; break; }
@@ -19716,6 +19731,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // the passive): the window, the adjective first. A plain adjective (Er wurde sehr müde) is no participle and not touched.
         // werden + the infinitive sein is the Futur of the state (werden sehr erleichtert sein): sein decides
         if (werden && !part.words.includes("sein")) return {candidates:[...adjectives,...f.candidates.filter(c => !adjectives.includes(c))],preferred:null,evidence:"participle-sein-adjective-window"};
+        if (sein && seinPerfectParticiple(f)) return seinPerfectWindow(f, own.length ? own : adjectives);
         return f.choose(own.length ? own : adjectives,"participle-degree-adjective");
       },
       // A finite
@@ -19847,10 +19863,46 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (!agent && !goal) return {candidates:[...own,...verbs,...f.candidates.filter(c => !own.includes(c) && !verbs.includes(c))],preferred:null,evidence:"participle-place-window"};
         return f.choose(verbs,"participle-verb-sign");
       },
+      // sein + an adjective card whose form no verb of it makes with sein (advisor 16.12): the form is not the verb's Partizip II (ist …
+      // überlegen — überlegt is), not after zu, no modal verb or werden in the part, no absentive object before it: the adjective.
+      'sein-adjective-by-verb-form'(f) {
+        if (!f.adjectives.length || !f.verbs.length || !f.clauseVerbs.some(e => e.word === "sein")) return undefined;
+        const {tokens,index} = f, form = norm(f.word);
+        // (our card or the outside dictionary's adjective of this very form)
+        const adjectives = f.adjectives.filter(c => norm(c.lemma) === form);
+        if (!adjectives.length || wordAt(tokens,index-1) === "zu") return undefined;
+        const words = participlePart(f).words, analyses = verbAnalyses.get(form) || [];
+        // (the word is itself a form of the verb — not a separable particle: fing an; and a finite sein stands in its part — not the
+        // possessive: breitete sein Tuch aus)
+        if (!analyses.length || !words.some(w => SEIN_FINITE_OR_GEWESEN.test(w))) return undefined;
+        if (words.some(w => MODAL_VERB_SET.has(w) || AUX_HINT_WERDEN.test(w) || w === "worden" || (verbAnalyses.get(w) || []).some(r => r.kind === "finite" && MODAL_VERB_SET.has(norm(r.base))))) return undefined;
+        // (the verbs are our cards, whose forms we know — an outside verb's participle is not in our rows: abgebrannt of abbrennen; a
+        // Partizip II with a Dativ — ist mir ergeben — is by form also the state passive of a verb with a Dativ object — es ist uns erlaubt:
+        // not decided here)
+        if (f.verbs.some(c => c.source !== "main") || analyses.some(r => r.kind === "participle")) return undefined;
+        // (is token i inside a prepositional group — a preposition or contraction before it over lowercase determiners / adjectives?)
+        const afterPreposition = i => { let j = i - 1; while (j >= f.start && /^\p{Ll}/u.test(tokens[j][0]) && (DETERMINER_WORD.test(wordAt(tokens,j)) ||
+          (forms.get(wordAt(tokens,j)) || []).some(e => e.type === "Adjektiv"))) j--;
+          return j >= f.start && /^\p{Ll}/u.test(tokens[j][0]) && (prepositions.has(wordAt(tokens,j)) || !!contractionArticle(wordAt(tokens,j))); };
+        const window = () => ({candidates:[...adjectives,...f.candidates.filter(c => !adjectives.includes(c))],preferred:null,evidence:"participle-sein-adjective-window"});
+        // (an adjective of ours right after it may be the predicate — waren achte tot, er war überlegen ruhig: the choice)
+        if (index + 1 < tokens.length && /^\p{Ll}/u.test(tokens[index+1][0]) && !GAP_SENTENCE_QUOTES_ALL.test(tokenGap(f.sentence,tokens,index,index+1)) &&
+          (forms.get(wordAt(tokens,index+1)) || []).some(e => e.type === "Adjektiv")) return window();
+        // (sein + an infinitive with its object right before it is the absentive — er ist Fliesen / das Kabel verlegen: the choice; not a
+        // noun of a prepositional group or after a Dativ determiner — er ist dem Mann überlegen)
+        // (only an infinitive can be the absentive — wenn ihr das Leben lieb wäre: lieb is no infinitive)
+        const object = analyses.some(r => r.kind === "infinitive") && index - 1 > f.start && /^\p{Lu}/u.test(tokens[index-1][0]) && !afterPreposition(index-1) && !dativeWords.has(wordAt(tokens,index-2));
+        return object ? window() : f.choose(adjectives,"sein-adjective-by-verb-form");
+      },
       // sein + a participle with its own adjective card and an explicit sign -> the adjective.
       'participle-adjective-sign'(f) {
         if (!f.adjectives.length || !f.verbs.length || !f.clauseVerbs.some(e => e.word === "sein")) return undefined;
-        return adjectiveSign(f.sentence,f.tokens,f.index,f.start,f.end) ? f.choose(f.adjectives,"participle-adjective-sign") : undefined;
+        if (!adjectiveSign(f.sentence,f.tokens,f.index,f.start,f.end)) return undefined;
+        const degree = adjectiveDegreeWords.has(wordAt(f.tokens,f.index-1)) || ["wenig","bisschen","bißchen"].includes(wordAt(f.tokens,f.index-1)) && wordAt(f.tokens,f.index-2) === "ein";
+        // (a card that needs a Dativ (adjectiveNeedsDative), proved by its Dativ — Er ist der Aufgabe gewachsen —, of a verb whose Perfekt is with sein: the Dativ
+        // may be the verb's too — Der Bart ist ihm gewachsen: the window; advisor 16.12)
+        const dativeCard = (forms.get(norm(f.word)) || []).some(e => e.type === "Adjektiv" && norm(e.word) === norm(f.word) && adjectiveNeedsDative(e));
+        return (degree || dativeCard) && seinPerfectParticiple(f) ? seinPerfectWindow(f, f.adjectives) : f.choose(f.adjectives,"participle-adjective-sign");
       },
       // predicative-adjective: an adjective / adverb pair after a copula with no noun after it and no other verb is the predicative
       // adjective (Er ist krank, Sie wurde müde); with a lexical verb it is not this row (Er läuft schnell).
@@ -20734,6 +20786,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const rows = (verbAnalyses.get(norm(word)) || []).filter(a => a.kind === "participle" && a.entry);
       return verbs.filter(c => c.source === "main" && rows.some(a => norm(a.base) === norm(c.lemma).replace(/^sich\s+/u,"")));
     }
+    // A degree word before the participle of a verb whose Perfekt is with sein (ist völlig eingefallen, ganz verschwunden) is the Perfekt as
+    // well as the adjective: the window, the adjective first (advisor 16.12 — the verb's meanings are not compared).
+    const seinPerfectParticiple = f => participleOwnVerb(f.word,f.verbs).some(c => auxiliariesOf(c.item).includes("sein"));
+    const seinPerfectWindow = (f, adjectives) => ({candidates:[...adjectives,...f.candidates.filter(c => !adjectives.includes(c))],preferred:null,evidence:"participle-sein-adjective-window"});
     // The participle's part (the step A part): cut at punctuation, und / oder / aber …, conjunctions and der / die / das / welche.
     function participlePart(f) {
       // The frame's facts; the lower-case word at token i.
