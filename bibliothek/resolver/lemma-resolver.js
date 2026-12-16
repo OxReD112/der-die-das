@@ -6715,6 +6715,35 @@ function apostropheText(text) {
         return !entries.length && /(?:(?:ig|lich|isch|haft|sam|bar|los|end)(?:e[nmrs]?)?|e[nmrs])$/u.test(key) && !/(?:t|te|ten|tet|test|st)$/u.test(key);
       };
       // Does the boundary between a and b stop the scan (a hard boundary that is not a passable coordinator)?
+      // («ein» before und / oder / bis / a comma and a number or a form of derselbe is a numeral or an article, no particle — in ein und
+      // dasselbe Haus, ein oder zwei Bücher mit, ein, zwei Freunde ein; unless that group opens a part of its own: a lowercase finite form
+      // follows before the part ends — Er stieg ein und zwei Leute folgten ihm. After und a number only after a preposition or with a
+      // particle that closes the part later (brachte ein und zwei Bücher mit); after a comma only after a preposition (mit ein, zwei
+      // Freunden): Er stieg ein, zwei Minuten vor der Abfahrt keeps einsteigen. The index of the last word of the joint — the number or derselbe word, or the joiner before a figure —
+      // the scan goes on after it, past the comma too; -1 when the ein may be the particle. Advisor 16.12, class 1, reviewer)
+      const sameWord = w => caseReadings(w).some(r => r.family === "derselbe");
+      const numeralGroupAfterEin = (j, possible) => {
+        if (norm(tokens[j][0]) !== "ein" || !tokens[j+1]) return -1;
+        const g = tokenGap(sentence,tokens,j,j+1), joiner = /^\s+$/u.test(g) && /^(?:und|oder|bis)$/u.test(norm(tokens[j+1][0]));
+        // (a figure lies in the gap: ein, 2 Freunde — ein oder 2 Freunde)
+        const figure = /^\s*,\s*\d+\s+$/u.test(g) ? j : joiner && tokens[j+2] && /^\s+\d+\s+$/u.test(tokenGap(sentence,tokens,j+1,j+2)) ? j+1 : -1;
+        const k = figure >= 0 ? figure : /^\s*,\s*$/u.test(g) ? j+1 : joiner && tokens[j+2] ? j+2 : -1;
+        if (k < 0) return -1;
+        const same = figure < 0 && sameWord(norm(tokens[k][0])), number = figure >= 0 || CARDINAL_WORD.test(norm(tokens[k][0]));
+        if (!same && !number) return -1;
+        let end = k; while (end+1 < tokens.length && !hard(end,end+1) && !soft(end,end+1)) end++;
+        if (indexRange(k+1, end).some(m => /^\p{Ll}/u.test(tokens[m][0]) && finiteVerbToken(tokens[m]))) return -1;
+        // (oder + a number opens no part of its own — ein oder zwei Blüten; bis + a number neither, unless a noun of time follows: bis zwei
+        // Minuten may be «до» — Man steigt ein bis zwei Minuten vor der Abfahrt; und and a comma may open an elliptical part — Er stieg ein
+        // und zwei Minuten später auch. Advisor 16.12)
+        const joinerWord = joiner ? norm(tokens[j+1][0]) : "", timeAfter = nounClassSets?.time?.has(norm(tokens[k+1]?.[0] ?? ""));
+        if (same || joinerWord === "oder" || joinerWord === "bis" && !timeAfter) return k;
+        // (after a comma a particle further on is not reached — the part is cut at the comma later: the ein is left as on main, Er lud ein,
+        // zwei Freunde ein stays einladen; advisor 16.12 — laden is another word)
+        const laterParticle = indexRange(k+1, end).some(m => /^\p{Ll}/u.test(tokens[m][0]) && possible.some(pair => pair.prefix === norm(tokens[m][0])));
+        if (!joiner && laterParticle) return -1;
+        return prepositions.has(norm(tokens[j-1]?.[0] ?? "")) || laterParticle ? k : -1;
+      };
       const stops = (a,b) => hard(a,b) && !(passable.has(norm(tokens[b][0])) &&
         !GAP_SENTENCE_NO_COMMA_BRACKETS_ELLIPSIS_QUOTES_ALL.test(gap(a,b)) && (secondary || passesCoordinator(b)));
       // aber is mostly the adverb inside a clause (sprachen sich aber … aus, schlägt aber fehl); und / oder — one function for every
@@ -7081,6 +7110,7 @@ function apostropheText(text) {
           if (insertionEnd.has(j-1)) { joined = j = insertionEnd.get(j-1); continue; }
           if (stops(j-1,j)) break;
           if (soft(j-1,j) && j-1 !== joined) crossed = true;
+          { const k = numeralGroupAfterEin(j, possible); if (k > 0) { j = k; continue; } }
           // A particle must close its local segment; otherwise it may be a preposition.
           // A number, #, % or an opening quote right after the word is its prepositional object (stieg auf 219, ab 1. Januar, mit 6:4, kam auf über
           // 39 %, legt Wert auf "…").
