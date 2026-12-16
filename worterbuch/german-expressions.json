@@ -36098,10 +36098,7 @@
             "not_next": [
               "zu",
               "geschlossen",
-              "auf",
               "fest",
-              "an",
-              "ans",
               "dicht",
               "nahe",
               "nah",
@@ -36142,6 +36139,10 @@
               "von",
               "zu",
               "bei"
+            ],
+            "not_then": true,
+            "then_keeps": [
+              "über"
             ]
           },
           {
@@ -36236,6 +36237,10 @@
               "von",
               "zu",
               "bei"
+            ],
+            "not_then": true,
+            "then_keeps": [
+              "über"
             ]
           },
           {
@@ -36261,7 +36266,7 @@
         "Er hielt sich die Hand vor den Mund.",
         "Sie hielt ihm den Mund zu.",
         "Sie hielt den Mund dicht an Alices Ohr.",
-        "Er hielt den Mund an ihr Ohr."
+        "Er hielt den Mund an sein Ohr."
       ]
     }
   },

@@ -2243,6 +2243,11 @@ function apostropheText(text) {
       // (as the old list: not the bare kein / mein … — twoWayCaseVisible counts them, the case stays to the noun; ein is in)
       !["kein",...POSSESSIVE_FAMILIES].includes(f)));
     const PHRASE_ACCUSATIVE_DET = formTest(PHRASE_ACCUSATIVE_FORMS);
+    // ein, kein, mein, dein, sein, unser, euer — a determiner with no ending (the name of its table): after a two-way preposition the
+    // Akkusativ when its noun follows (bareDeterminerCase); not ihr (an ihr Gefallen finden — the dative pronoun and a noun of its own)
+    const BARE_DETERMINER = new Set(["ein", "kein", ...POSSESSIVE_FAMILIES.filter(f => f !== "ihr")]);
+    // paar, bisschen, wenig: no case of their own after ein (in ein paar Tagen — a Dativ)
+    const INDECLINABLE_AFTER_EIN = /^(?:paar|bisschen|wenig)$/u;
     // den, meinen …, keinen, diesen, welchen …: the accusative masculine or the dative plural (both readings) — the noun decides
     // (enDeterminerCase); also allen, the dative of the alle table (an allen Halmen — the dative plural, allen Mut — the accusative
     // masculine, as den)
@@ -11798,6 +11803,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // an mich — accusative; an ihm, an mir —
     // dative), a quantifier in -e (an einige Freunde), a plural our noun card gives without -n (auf Bilder — the dative is Bildern)
     function twoWayCaseVisible(tokens, i, end = tokens.length - 1) {
+      // (ein paar / bisschen / wenig is transparent: the rest of the group decides, as a group with no determiner — einTransparent)
+      const t = einTransparent(tokens, i, end); if (t) return twoWayCaseVisible(t.tokens, 0, t.end);
       if (prepositionPhraseCase(tokens, i, end)) return true;
       // (den / seinen … + a weak masculine's -(e)n form allows both cases — the pair's own case is written: fliehen vor den Studenten
       // «vor + Dativ», denken an den Menschen «an + Akkusativ»; advisor 14.12)
@@ -11809,6 +11816,29 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (/^(?:kein|mein|dein|sein|unser|euer|sie|es|ihn|mich|dich|ihm|mir|dir|ihnen|einige|viele|manche|mehrere|beide|wenige|solche|welche|andere)$/u.test(d)) return true;
       if (/^\p{Lu}/u.test(tokens[i+1]?.[0] ?? "") && !/[ns]$/u.test(d) && (forms.get(d) || []).some(e => e.type === "Nomen" && e.plural && norm(String(e.plural)) === d && norm(String(e.word || "")) !== d)) return true;
       return false;
+    }
+    // A determiner with no ending at k after a two-way preposition (BARE_DETERMINER): the nominative is out after a preposition, the dative
+    // would be -em / -er — "Akkusativ", but only when its noun follows at once or past adjectives (an sein Ohr, in ein großes Glas, auf
+    // kein Blatt); before und / oder / bis, a comma or a number (in ein oder zwei Tagen, in ein und demselben Haus, an ein, zwei Stellen) or
+    // paar / bisschen / wenig (in ein paar Tagen) — null (advisor 15.12, the links chat).
+    // ein + paar / bisschen / wenig right after the preposition at i (INDECLINABLE_AFTER_EIN): the tokens with these two words left out —
+    // the preposition and the rest of the group — for the case of a group with no determiner; null otherwise.
+    function einTransparent(tokens, i, end) {
+      if (norm(tokens[i+1]?.[0] ?? "") !== "ein" || !/^\p{Ll}/u.test(tokens[i+1][0]) || i+3 > end || !INDECLINABLE_AFTER_EIN.test(norm(tokens[i+2]?.[0] ?? ""))) return null;
+      return {tokens: [tokens[i], ...tokens.slice(i+3)], end: end - (i+2)};
+    }
+    function bareDeterminerCase(tokens, k, end) {
+      const next = tokens[k+1];
+      if (!next || k+1 > end || !/^\s+$/u.test(String(next.input ?? "").slice(tokens[k].index + tokens[k][0].length, next.index))) return null;
+      const n = norm(next[0]);
+      if (INDECLINABLE_AFTER_EIN.test(n) || /^(?:und|oder|bis)$/u.test(n) || /^\d/u.test(n) || germanNumber(n) !== null) return null;
+      const h = phraseHead(tokens, k+1);
+      // (no noun: an adjective in -es as the group's word — a nominalized one written small, auf ein neues, in ein anderes — shows the
+      // Akkusativ too; the dative would be einem neuen)
+      if (h < 0 && /^\p{Ll}+es$/u.test(next[0]) && !(tokens[k+2] && k+2 <= end && /^\p{L}/u.test(tokens[k+2][0]) &&
+        /^\s+$/u.test(String(tokens[k+2].input ?? "").slice(next.index + next[0].length, tokens[k+2].index)))) return "Akkusativ";
+      if (h < 0 || h > end || tokens.slice(k+1, h).some(t => DETERMINER_WORD.test(norm(t[0])))) return null;
+      return "Akkusativ";
     }
     // The case of the group after the preposition at i by its form: a contraction (ins / im …), a determiner of one case after a two-way
     // preposition, or — a group with no determiner — the strong ending of its first adjective / nominalized adjective, also after
@@ -11858,6 +11888,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (!TWO_WAY_PREPOSITION.test(p)) return null;
       const d = norm(tokens[i+1]?.[0] ?? "");
       if (PHRASE_DATIVE_DET.test(d)) return "Dativ";
+      // (ein paar / bisschen / wenig — transparent: the case of the rest of the group, as with no determiner: an ein paar Freunde as an
+      // Freunde, auf ein bisschen frisches Brot as auf frisches Brot; advisor 15.12)
+      const t = einTransparent(tokens, i, end); if (t) return prepositionPhraseCase(t.tokens, 0, t.end);
+      if (BARE_DETERMINER.has(d)) return bareDeterminerCase(tokens, i+1, end);
       if (PHRASE_ACCUSATIVE_DET.test(d)) return "Akkusativ";
       if (pronounDenAt(tokens, i+1)) return "Akkusativ";
       if (PHRASE_EN_DET.test(d)) {
@@ -26541,7 +26575,54 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // or a mark ends the look.
       const FRAME_AUXILIARIES = [...PERFECT_AUXILIARIES, "werden"];
       const verbKindsAt = k => /^\p{Ll}/u.test(tokens[k][0]) ? verbAnalyses.get(keys[k]) || [] : [];
-      const directionOrPredicateAfter = async (last, keeps = []) => {
+      // `not_then`, the whole part (advisor 15.12, EXPR_OPEN 50): a group of direction — a two-way preposition with the accusative shown by its
+      // form (prepositionPhraseCase) — anywhere in the part of the words from..last, before or after them (Den Mund hält der Mann an die
+      // Flasche; An die Flasche hält er den Mund; Er hält den Mund in der Schule an die Wand); the prepositions of `then_keeps` (über) are the
+      // expression's own in any place. The part ends at its clause (a comma, a subordinate clause, a zu-infinitive part) and at und / oder
+      // before a finite verb or a subject pronoun of its own (Er hält den Mund und geht an die Tür).
+      // A group of direction at k (advisor, reviewer 15.12): a two-way preposition with the accusative shown by its form (prepositionPhraseCase)
+      // that is not a word of an expression of adjacent words (auf keinen Fall, auf diese Weise, auf die Dauer, im Hinblick auf, bis auf — the
+      // shared adjacentExpressionAt over its word and the one before), not the group of a bare noun of a prepositional group right before it
+      // (mit Blick auf die Kamera), not after bis, and not a group of time (a noun of the shared time class).
+      // ihr + its noun after the preposition shows no case (an ihr Ohr — the accusative; an ihr Gefallen finden — the dative pronoun): such a
+      // group is "window" (advisor 15.12).
+      const directionGroupAt = k => {
+        const kase = prepositionPhraseCase(tokens, k);
+        let h = -1;
+        const ihrGroup = kase === null && TWO_WAY_PREPOSITION.test(keys[k]) && keys[k+1] === "ihr" && clause[k+1] === clause[k] &&
+          (h = phraseHead(tokens, k+2)) >= 0 && clause[h] === clause[k] && !tokens.slice(k+2, h).some(t => DETERMINER_WORD.test(norm(t[0])));
+        if (kase !== "Akkusativ" && !ihrGroup) return false;
+        const gap = (a,b) => tokenGap(sentence, tokens, a, b), brk = (a,b) => clause[a] !== clause[b];
+        if (adjacentExpressionAt(tokens, k, gap, brk) || k > 0 && clause[k-1] === clause[k] && adjacentExpressionAt(tokens, k-1, gap, brk)) return false;
+        if (k > 0 && clause[k-1] === clause[k] && keys[k-1] === "bis") return false;
+        // (a bare noun of a prepositional group right before it takes the group: mit Blick auf die Kamera)
+        if (k > 1 && clause[k-2] === clause[k] && /^\p{Lu}/u.test(tokens[k-1][0]) && (forms.get(keys[k-1]) || []).some(e => e.type === "Nomen") &&
+          prepositions.has(basePreposition(tokens[k-2][0])) && (/^\p{Ll}/u.test(tokens[k-2][0]) || k - 2 === 0 || clause[k-3] !== clause[k])) return false;
+        let n = k + 1; while (n < tokens.length && clause[n] === clause[k] && /^\p{Ll}/u.test(tokens[n][0]) && n - k <= 3) n++;
+        if (n < tokens.length && clause[n] === clause[k] && nounClasses?.time?.has(keys[n])) return false;
+        // (a group of manner — the shared class manner: auf diese Weise / Art, auf eine Weise, die … — is no direction, as a group of time;
+        // whatever goes on after it: goesOn false; advisor 15.12)
+        let end = k; while (end + 1 < tokens.length && clause[end+1] === clause[k]) end++;
+        if (nounClasses && mannerGroupAt(sentence, tokens, {start: k, end}, k, nounClasses, {goesOn: false})) return false;
+        return ihrGroup ? "window" : true;
+      };
+      const directionInPart = (from, last, keeps = []) => {
+        const c = clause[from];
+        const newPart = j => /^(?:und|oder)$/u.test(keys[j]) && j + 1 < tokens.length && clause[j+1] === c &&
+          (SUBJECT_PRONOUNS.has(keys[j+1]) || /^\p{Ll}/u.test(tokens[j+1][0]) && verbRowsAt(tokens, j+1).some(r => r.kind === "finite"));
+        let a = from; while (a > 0 && clause[a-1] === c && !newPart(a-1)) a--;
+        let b = last; while (b + 1 < tokens.length && clause[b+1] === c && !newPart(b+1)) b++;
+        let undecided = false;
+        for (let k = a; k <= b; k++) {
+          if (k >= from && k <= last) continue;
+          if (keeps.includes(keys[k]) || keeps.includes(contractionPrepositionOf(keys[k]))) continue;
+          const group = directionGroupAt(k);
+          if (group === true) return true;
+          if (group) undecided = true;
+        }
+        return undecided ? "window" : false;
+      };
+      const directionOrPredicateAfter = async (last, keeps = [], ownVerbs = []) => {
         const c = clause[last];
         await warmPhraseNouns(sentence);
         // (an adjective seen — the look goes on: a participle or a group of direction after it still decides (schön geschlossen, ganz fest
@@ -26552,7 +26633,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (!/^\s+$/u.test(tokenGap(sentence, tokens, k-1, k))) return end();
           if (keeps.includes(keys[k]) || keeps.includes(contractionPrepositionOf(keys[k]))) return end();
           const caseHere = prepositionPhraseCase(tokens, k);
-          if (caseHere === "Akkusativ") return true;
+          const group = directionGroupAt(k);
+          if (group) return group;
           if (caseHere || TWO_WAY_PREPOSITION.test(keys[k]) || ANY_PREPOSITION.test(keys[k]) || contractionPrepositionOf(keys[k]) || !/^\p{Ll}/u.test(tokens[k][0])) return end();
           // (a dative object before the group — a pronoun (the shared DATIVE_ONLY_PRONOUN_WORD / CONSTRUCTION_REFLEXIVE_DATIVE) or a group whose
           // determiner may be a Dativ (also a Genitiv: seiner / der Mutter an die Stirn — either way a group of direction follows, and 164 has
@@ -26571,6 +26653,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           const facts = own.length ? [] : ((await lexicalLookup(tokens[k][0], 'constructionAt').catch(() => [])) || []).filter(g => !g.unresolved);
           const ownAdverb = own.some(e => e.type === "Partikel" || e.type === "Adverb" && !(e.parts_of_speech || []).includes("Adjektiv"));
           if (ownAdverb || facts.some(g => ["adv","particle"].includes(g.pos) || ["Adverb","Partikel"].includes(canonicalPos(g.pos)))) continue;
+          // (the participle of the pattern's own verb is the match's verb, no predicate — Ich hab halt den Mund gehalten)
+          if (verbKindsAt(k).some(a => a.kind === "participle" && ownVerbs.includes(a.base))) return end();
           if (verbKindsAt(k).some(a => a.kind === "participle"))
             return !tokens.some((t,j) => clause[j] === c && verbKindsAt(j).some(a => FRAME_AUXILIARIES.includes(a.base) && a.kind !== "participle")) ||
               tokens.some((t,j) => j > k && clause[j] === c && verbKindsAt(j).some(a => ["participle","infinitive"].includes(a.kind) && !FRAME_AUXILIARIES.includes(a.base))) || end();
@@ -27064,8 +27148,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // halten «держать», not the expression.
             // `then_keeps` — the prepositions whose group is the expression's own (164: über + Akkusativ «молчать о …» — Er hält den Mund
             // über die Sache); data of the record, not a list in the code (advisor 15.12).
-            const thenAfter = part.not_then ? await directionOrPredicateAfter(last, part.then_keeps ? partList(part, "then_keeps") : []) : false;
-            if (thenAfter === true) continue;
+            const thenKeeps = part.then_keeps ? partList(part, "then_keeps") : [];
+            // (the pattern's own verbs — {halten} or an infinitive part — are the match's, no predicate after the part)
+            const ownVerbs = part.not_then && m ? m.parts.flatMap(q => [].concat(q.form ?? [])).map(f => /^\{([^{}]+)\}$/u.exec(f)?.[1] ?? f).filter(f => /^\p{Ll}+$/u.test(f)) : [];
+            const thenAfter = part.not_then ? await directionOrPredicateAfter(last, thenKeeps, ownVerbs) : false;
+            const thenInPart = part.not_then ? directionInPart(i, last, thenKeeps) : false;
+            if (thenAfter === true || thenInPart === true) continue;
             // `not_after_in_clause` — not when one of these pieces of adjacent words stands before the part in its clause (von einem Tag
             // zum andern, vom einen zum anderen — «от одного к другому», not zum einen … zum anderen; advisor 1.12). The order counts:
             // Zum anderen sprach er von einem Problem stays.
@@ -27130,7 +27218,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               const shared = await sentenceSubjectFacts(sentence,'constructionAt');
               if (!reflexiveAgreesWithSubject(shared.facts,shared.subjectFacts,i)) continue;
             }
-            out.push(Object.assign(words.map((_,k) => i+k), thenAfter === "window" ? {thenWindow:true} : {}));
+            out.push(Object.assign(words.map((_,k) => i+k), thenAfter === "window" || thenInPart === "window" ? {thenWindow:true} : {}));
             // `adjectives_before: true` (advisor 2.12; im krassen Gegensatz zu, im direkten Anschluss an, in enger Verbindung mit): a
             // declined adjective — an uninflected adverb or adjective before it too (im völlig krassen Gegensatz) — between the previous part and this one; its
             // ending the dative singular of the noun's gender by the shared table: weak after im, strong after a bare in
