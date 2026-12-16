@@ -4931,6 +4931,12 @@ function apostropheText(text) {
               // (not the subject: with an empty es subject the real subject follows — es regt sich nichts)
               // (an imperative has no subject word — Hört euch das an! —; its pronoun object counts as well)
               if(subject.index===null&&a.kind!=='imperative'||subject.index!==null&&words[subject.index]==='es')return false;
+              // (a verb whose only reading of ours is reflexive — our card «sich X» with no dative case, no plain X: sich beeilen, sich schämen —
+              // keeps sich whatever a pronoun belongs to: Sie bat es sich zu beeilen; a dative card — sich einbilden — keeps the rule; advisor
+              // 16.12, class 1)
+              const sichCards=(lemmas.get('sich '+norm(a.base))||[]).filter(e=>e.type==='Verb');
+              if(sichCards.length&&!sichCards.some(e=>e.reflexive_case==='Dativ'||e.sich_dative===true)&&
+                !(lemmas.get(norm(a.base))||[]).some(e=>e.type==='Verb'&&!/^sich\s/u.test(norm(e.word||''))))return false;
               // (a subject word that is only an adverb or a conjunction is no subject: Seitdem hat sich alles entwickelt — alles is it)
               const subjectForms=subject.index===null?[]:forms.get(words[subject.index])||[];
               if(subjectForms.length&&subjectForms.every(e=>['Adverb','adverb','Konjunktion','conjunction','particle','preposition'].includes(e.type)))return false;
@@ -4941,11 +4947,20 @@ function apostropheText(text) {
               // Advisor 16.12, class 1, reviewer)
               const joiners=[...COORDINATORS_WITHOUT_COMMA,'sowie'],coordinated=i=>[...joiners,'auch'].includes(words[i-1])||joiners.includes(words[i+1]);
               // (nor ihn / sie after the finite verb that governs a zu-infinitive in the same part — Sie bat ihn sich zu beeilen: ihn is bitten's)
+              // (es opening a zu-infinitive part after a comma is no empty subject: the part has none — Er versuchte, es sich zu kaufen; advisor 16.12)
+              const zuPartOpening=tense==='zu-Infinitiv'&&controller!==v&&controller<clause.start;
               const governedByOther=i=>tense==='zu-Infinitiv'&&controller!==v&&controller>=clause.start&&controller<i;
               // (das before adjectives and a noun is an article — Das arme Mädchen mußte sich … setzen)
-              const articleBefore=i=>{let j=i+1;while(j<=clause.end&&j<=i+3&&/^[a-zäöüß]+(?:e|en|er|es|em)$/u.test(tokens[j][0]))j++;return j<=clause.end&&/^\p{Lu}/u.test(tokens[j][0]);};
+              // (or the article of an extended attribute: a preposition or contraction right after it, later in the part an -e / -en word right
+              // after the noun that closes the prepositional group and right before a capital noun the article agrees with — Das im Garten
+              // stehende Haus; not das before an ordinary group — sich das in der neuen Ausstellung gekauft. Advisor 16.12, class 1, reviewer)
+              const agrees=(d,k)=>(forms.get(words[k])||[]).some(e=>e.type==='Nomen'&&(norm(e.word)===words[k]&&e.article===d||d==='die'&&String(e.plural||'').split(/\s*,\s*/u).some(p=>norm(p)===words[k])));
+              const extendedAttribute=i=>['der','die','das'].includes(words[i])&&i+1<=clause.end&&(prepositions.has(words[i+1])||!!contractionForms[words[i+1]])&&
+                Array.from({length:Math.min(clause.end,i+8)-i-2},(_,k)=>i+3+k).some(j=>j<clause.end&&/^\p{Ll}+(?:e|en)$/u.test(tokens[j][0])&&
+                  /^\p{Lu}/u.test(tokens[j-1][0])&&!determiners.test(words[j-1])&&!contractionForms[words[j-1]]&&/^\p{Lu}/u.test(tokens[j+1][0])&&agrees(words[i],j+1));
+              const articleBefore=i=>{let j=i+1;while(j<=clause.end&&j<=i+3&&/^[a-zäöüß]+(?:e|en|er|es|em)$/u.test(tokens[j][0]))j++;return j<=clause.end&&/^\p{Lu}/u.test(tokens[j][0])||extendedAttribute(i);};
               for(let i=clause.start;i<=clause.end;i++)
-                if(i!==pronoun&&i!==subject.index&&(PRONOUN_OBJECTS.includes(words[i])||['ihn','sie'].includes(words[i])&&!governedByOther(i)&&!(words[i]==='sie'&&coordinated(i)))&&!(i===clause.start&&words[i]==='es')&&!articleBefore(i)&&!(i>clause.start&&((forms.get(words[i-1])||[]).some(e=>e.type==='preposition')||prepositions.has(words[i-1]))))return true;
+                if(i!==pronoun&&i!==subject.index&&(PRONOUN_OBJECTS.includes(words[i])||['ihn','sie'].includes(words[i])&&!governedByOther(i)&&!(words[i]==='sie'&&coordinated(i)))&&!(i===clause.start&&words[i]==='es'&&!zuPartOpening)&&!articleBefore(i)&&!(i>clause.start&&((forms.get(words[i-1])||[]).some(e=>e.type==='preposition')||prepositions.has(words[i-1]))))return true;
               return false;
             })();
             // (a possible object group after sich — sich einen Stuhl ans Fenster stellte, sich das Geld versteckte — may make sich a dative; by form
@@ -12359,6 +12374,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // Is x a form of an adjective of our cards — its bare form or the bare form with an ending (voll, voller, reife)?
     const ownAdjectiveStemForm = x => ADJECTIVE_ENDINGS_WITH_BARE.some(e => x.endsWith(e) && (forms.get(x.slice(0, x.length-e.length)) || []).some(r => r.type === "Adjektiv" && norm(r.word) === x.slice(0, x.length-e.length)));
     // … or a declined form of its comparative (the card's comparative field: bessere, höhere; advisor 2.12)?
+    // An old joined spelling with -mal (Duden, before 1996: das erstemal, zum letztenmal, das zwanzigstemal — now das erste Mal): an ordinal
+    // (a cardinal + t / st, erst, dritt …) or an adjective of ours + -e / -en + mal. Only after an article or a preposition is it a group of
+    // time; jedesmal, diesmal stand alone (advisor 16.12, class 2).
+    const ORDINAL_STEM = /^(?:erst|zweit|dritt|viert|fünft|sechst|sieb(?:en)?t|acht|neunt|zehnt|elft|zwölft|\p{L}+zehnt|\p{L}*(?:(?:zwan|vier|fünf|sech|sieb|acht|neun)zig|dreißig|hundert|tausend)st|x-t)$/u;
+    const oldMalTime = x => { const m = /^(\p{Ll}[\p{Ll}-]*?)(?:e|en)mal$/u.exec(x); return !!m && (ORDINAL_STEM.test(m[1]) || ownAdjectiveForm(m[1] + "e")); };
     const ownAdjectiveForm = x => ownAdjectiveStemForm(x) || (modifiers.get(x) || []).some(r => r.kind === "comparative");
     // Has the lowercase spelling x a reading of an adjective — a card of ours, a form of one, or a modifier reading (heißen, alten)?
     const adjectiveReadingOf = x => (forms.get(x) || []).some(e => e.type === "Adjektiv") || ownAdjectiveForm(x) || (modifiers.get(x) || []).length > 0;
@@ -12370,6 +12390,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // or a path; null when no group starts there.
     function nominativeAccusativeGroupAt(tokens, i, end) {
       const w = norm(tokens[i][0]), next = i < end ? tokens[i+1][0] : "";
+      // (an article with an old joined spelling with -mal — das erstemal, das zweitemal: a group of time, as das erste Mal)
+      if (DETERMINER_WORD.test(w) && i < end && /^\p{Ll}/u.test(next) && oldMalTime(norm(next))) return {last:i+1, cases:new Set(["nominative","accusative"]), uncounted:true};
       if (NOMINATIVE_PRONOUN.test(w)) return {last:i, cases:new Set(["nominative"])};
       // (die / das stand alone when no noun or adjective follows — die die Hirten treiben: the first die the relative pronoun)
       if (NOMINATIVE_ACCUSATIVE_PRONOUN.test(w) && !(DETERMINER_WORD.test(w) && (/^\p{Lu}/u.test(next) || /^\p{Ll}+e[nrsm]?$/u.test(next) && !finiteVerbToken(tokens[i+1]) && norm(next) !== w)))
