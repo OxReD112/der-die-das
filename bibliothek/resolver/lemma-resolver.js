@@ -26914,6 +26914,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             keys[k] === "ihr" && /^\p{Ll}/u.test(tokens[k][0]) && !/^\p{Lu}/u.test(tokens[k+1]?.[0] ?? "") &&
             !tokens.some((t,j) => clause[j] === c && verbRowsAt(tokens, j).some(r => r.kind === "finite" && r.person === "ihr"));
           if (pronoun && !governed(k) && !postpositionAt(k+1)) return true;
+          // (a relative pronoun opening the clause with no noun of its group after it — dem; der when another subject follows it (a subject
+          // pronoun or a determiner with a nominative reading: der er, der der Mann; not der den Mund — der is the subject): a Dativ of the
+          // 3rd person, as denen; advisor 16.12, EXPR_OPEN 57)
+          if (k === a && (k === 0 || clause[k-1] !== c) && /^\p{Ll}/u.test(tokens[k][0]) && !/^\p{Lu}/u.test(tokens[k+1]?.[0] ?? "") &&
+            (keys[k] === "dem" || keys[k] === "der" && (SUBJECT_PRONOUNS.has(keys[k+1]) || (determinerFeatures(tokens[k+1]?.[0] ?? "") || []).some(f => f.case === "nominative"))))
+            return true;
           if (!/^\p{Lu}/u.test(tokens[k][0]) || !(forms.get(keys[k]) || []).some(e => e.type === "Nomen") || !determinerCasesAt(k).has("dative")) continue;
           let d = k - 1; while (d > a && /^\p{Ll}/u.test(tokens[d][0]) && !determinerFeatures(tokens[d][0])) d--;
           // (a preposition a few small words before the determiner — in ein und demselben Haus — also governs the group)
