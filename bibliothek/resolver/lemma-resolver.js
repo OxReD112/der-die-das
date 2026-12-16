@@ -3918,6 +3918,16 @@ function apostropheText(text) {
         // sie; oder after an imperative opens a new clause — Setz dich ans Fenster oder Sie warten draußen —, so oder does not join after an
         // imperative that opens the part, without a finite verb)
         const modifierPair=modifierWord(i-1)&&modifierWord(i+1)&&!words.slice(start,i-1).some(w=>(separatedForms.get(w)||[]).some(pair=>pair.prefix===words[i-1]));
+        // und / oder inside an expression of adjacent words of ours with words of its part after it (Wir setzen uns ab und zu hin, Er geht ab
+        // und zu spazieren) opens no part: the shared adjacentExpressionAt; the pair at the end of the part — as before. Not when a lowercase
+        // finite verb that is no infinitive follows in the part — und then opens a part of its own: ab und zu kam niemand (advisor 16.12,
+        // class 1, reviewer)
+        const expressionCoord=COORDINATORS_WITHOUT_COMMA.includes(words[i])&&i+2<tokens.length&&/^\s+$/u.test(gap)&&
+          /^\s+$/u.test(tokenGap(sentence,tokens,i,i+1))&&/^\s+$/u.test(tokenGap(sentence,tokens,i+1,i+2))&&
+          adjacentExpressionAt(tokens,i,(x,y)=>tokenGap(sentence,tokens,x,y),()=>false)&&(()=>{
+            for(let k=i+2;k<tokens.length&&!GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(tokenGap(sentence,tokens,k-1,k));k++)
+              if(/^\p{Ll}/u.test(tokens[k][0])&&(analyses[k]||[]).some(a=>a.kind==='finite')&&!(analyses[k]||[]).some(a=>a.kind==='infinitive'))return false;
+            return true;})();
         const nominalCoord=['und','oder'].includes(words[i])&&!GAP_SENTENCE.test(gap)&&(!leftFinite||!rightFinite)&&
           (words[i]==='und'||leftFinite||!(analyses[CLAUSE_COORDINATOR_WORD.test(words[start])?start+1:start]||[]).some(a=>a.kind==='imperative'))&&(capitalPair||modifierPair||nounPhrasePair(sentence,tokens,i))||partsJoin;
         // damit without a punctuation mark before it is the pronominal adverb (mühte sich damit ab, stopfte die Löcher damit zu), not the
@@ -3985,7 +3995,7 @@ function apostropheText(text) {
         // zog sich um um zu gehen: sich is umziehen's, advisor 3.12, п. 20)
         const zuOpens=ZU_INFINITIVE_OPENERS.includes(words[i])&&i>start&&(words[i+1]==='zu'&&(analyses[i+2]||[]).some(a=>a.kind==='infinitive')||
           /^\p{Ll}/u.test(tokens[i+1]?.[0]??'')&&(analyses[i+1]||[]).some(a=>a.kind==='infinitive'&&a.zu));
-        if (GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(gap) || subordinatorAt(i)&&!adverbialDamit&&!nominalJoin&&!alsAs&&!midSubordinator&&!alsAttribute || coreOpens&&!bracketJoin || CLAUSE_COORDINATOR_WORD.test(words[i])&&!nominalCoord&&!adverbialAber&&!aberBracket&&!aberAfterSich&&!particleDenn&&!nominalJoin&&!bracketJoin ||
+        if (GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(gap) || subordinatorAt(i)&&!adverbialDamit&&!nominalJoin&&!alsAs&&!midSubordinator&&!alsAttribute || coreOpens&&!bracketJoin || CLAUSE_COORDINATOR_WORD.test(words[i])&&!nominalCoord&&!expressionCoord&&!adverbialAber&&!aberBracket&&!aberAfterSich&&!particleDenn&&!nominalJoin&&!bracketJoin ||
           comparisonAfterParticle(i,start) || zuOpens) {
           clauses.push({start,end:i-1,relation});
           start=i;relation=GAP_SENTENCE_NO_COMMA_ELLIPSIS.test(gap)?'root':subordinatorAt(i)?'subordinate':CLAUSE_COORDINATOR_WORD.test(words[i])?'coordinate':/^\s*,\s*$/u.test(gap)?'comma':'boundary';
