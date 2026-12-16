@@ -4926,10 +4926,16 @@ function apostropheText(text) {
               if(subjectForms.length&&subjectForms.every(e=>['Adverb','adverb','Konjunktion','conjunction','particle','preposition'].includes(e.type)))return false;
               // a pronoun object anywhere in the clause, when the subject is another word (Er hat es sich gekauft), not before a noun (das Schloss — an
               // article) and not after a preposition
+              // (ihn, and sie when it is not the subject, too — Er hat ihn sich gekauft, Sie haben sie sich geteilt «между собой»: never a dative,
+              // so the object; not sie with und / oder / sowie / auch beside it — a member of a coordinated subject, Er oder sie hat sich geirrt.
+              // Advisor 16.12, class 1, reviewer)
+              const joiners=[...COORDINATORS_WITHOUT_COMMA,'sowie'],coordinated=i=>[...joiners,'auch'].includes(words[i-1])||joiners.includes(words[i+1]);
+              // (nor ihn / sie after the finite verb that governs a zu-infinitive in the same part — Sie bat ihn sich zu beeilen: ihn is bitten's)
+              const governedByOther=i=>tense==='zu-Infinitiv'&&controller!==v&&controller>=clause.start&&controller<i;
               // (das before adjectives and a noun is an article — Das arme Mädchen mußte sich … setzen)
               const articleBefore=i=>{let j=i+1;while(j<=clause.end&&j<=i+3&&/^[a-zäöüß]+(?:e|en|er|es|em)$/u.test(tokens[j][0]))j++;return j<=clause.end&&/^\p{Lu}/u.test(tokens[j][0]);};
               for(let i=clause.start;i<=clause.end;i++)
-                if(i!==pronoun&&i!==subject.index&&PRONOUN_OBJECTS.includes(words[i])&&!(i===clause.start&&words[i]==='es')&&!articleBefore(i)&&!(i>clause.start&&((forms.get(words[i-1])||[]).some(e=>e.type==='preposition')||prepositions.has(words[i-1]))))return true;
+                if(i!==pronoun&&i!==subject.index&&(PRONOUN_OBJECTS.includes(words[i])||['ihn','sie'].includes(words[i])&&!governedByOther(i)&&!(words[i]==='sie'&&coordinated(i)))&&!(i===clause.start&&words[i]==='es')&&!articleBefore(i)&&!(i>clause.start&&((forms.get(words[i-1])||[]).some(e=>e.type==='preposition')||prepositions.has(words[i-1]))))return true;
               return false;
             })();
             // (a possible object group after sich — sich einen Stuhl ans Fenster stellte, sich das Geld versteckte — may make sich a dative; by form
