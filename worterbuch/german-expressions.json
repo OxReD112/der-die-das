@@ -36180,10 +36180,6 @@
               "zu",
               "bei"
             ],
-            "next_mark": [
-              "nicht ",
-              "nie "
-            ],
             "not_then": true,
             "then_keeps": [
               "über"
@@ -36196,7 +36192,6 @@
             "not_after": [
               "zu",
               "geschlossen",
-              "offen",
               "auf",
               "fest",
               "an",
