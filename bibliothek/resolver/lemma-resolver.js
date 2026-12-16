@@ -5353,6 +5353,23 @@ function apostropheText(text) {
     // modifiers), no separate noun head after it, a dictionary verb whose infinitive is this spelling and no noun reading of its own (das
     // Lesen, beim Fischen, vor Lachen). The base meaning is shown with an explicit grammatical label; no new meaning is invented. Returns
     // the candidate or null.
+    // The forms that are a Nominativ singular variant on -n of a masculine card of ours (der Glauben, der Namen, der Funken — beside der
+    // Glaube, der Name, der Funke): our card's headword + n, and the outside dictionary has the form as a noun of its own (its own headword)
+    // that is not a plural only. A weak masculine's -n is no Nominativ (der Junge — den Jungen: no outside headword Jungen). Filled by
+    // noteNominativeVariant before the sync rules read it.
+    const nominativeVariantForms = new Map();
+    async function noteNominativeVariant(word, candidates) {
+      const form = norm(word);
+      if (nominativeVariantForms.has(form) || !/^\p{Lu}/u.test(word) || !/n$/u.test(form)) return;
+      const cards = candidates.filter(c => c.source === "main" && canonicalPos(c.pos) === "Nomen" && c.item?.article === "der" && norm(c.item.word) + "n" === form);
+      // (no card of ours among these readings: not known yet — another tap may have it)
+      if (!cards.length || !fallback.lookupFacts) return;
+      let groups = [];
+      try { groups = (await fallback.lookupFacts(form)).groups || []; } catch (_) { groups = []; }
+      nominativeVariantForms.set(form, groups.some(g => !g.kind && canonicalPos(g.pos) === "Nomen" && norm(g.word) === form &&
+        !(g.noun?.cases && Object.values(g.noun.cases).every(t => !(t[form]?.singular || []).length))));
+    }
+    const nominativeVariant = word => nominativeVariantForms.get(norm(word)) === true;
     function generalInfinitiveNoun(word, context, candidates) {
       if (!/^[A-ZÄÖÜ][a-zäöüß]/u.test(word) || !context || !Number.isInteger(context.tokenOffset)) return null;
       const base = norm(word);
@@ -5403,7 +5420,10 @@ function apostropheText(text) {
         const neuterOnly = dn === "das" || /^(?:dies|jen|jed|all|welch|manch|solch)es$/u.test(dn) || /^(?:ein|kein|mein|dein|sein|ihr|unser|euer|eur)$/u.test(dn) && strongEs;
         // dem Fischen, beim Fischen: an outside neuter noun of this form is the noun from the infinitive itself
         const neuterDative = sameOuterNeuter && DATIVE_SINGULAR_DETERMINERS.includes(dn);
-        if (!neuterOnly && !neuterDative) return null;
+        // (the outside noun is our masculine card's Nominativ variant itself — sein Funken: der Funke or das Funken, the choice below)
+        const variant = nominativeVariant(word) && sameNoun.every(c => c.source !== "main" && c.nounArticle === "der") &&
+          (determinerFeatures(dn) || []).some(f => f.case === "nominative" && f.gender === "masculine");
+        if (!neuterOnly && !neuterDative && !variant) return null;
       }
       // (in the pair choice the noun from the verb of an own noun with the same headword needs our own verb card — the outside one carries the
       // meanings of the noun: Laden) not das / dem right after a comma — the relative pronoun (ein Dokument, das Daten … enthält; ein Büro, das
@@ -5428,8 +5448,21 @@ function apostropheText(text) {
         if (det === "ihr" && base !== w && plurals.includes(base)) return true;
         return oblique && c.item.article === "der" && plurals.includes(base) && (base === w + "n" && /e$/u.test(w) || base === w + "en");
       });
-      if (ownSingular) return null;
-      return infinitiveNounCandidate(base,verbs,word);
+      // (a determiner of both the masculine and the neuter Nominativ — mein, ein, kein … without an ending — before a masculine card's
+      // Nominativ variant on -n: der Glaube or das Glauben, sein Funken — der Funke or das Funken (its card's dem Funken does not block): the choice)
+      // (a strong adjective ending decides the gender — ein festes Glauben: das; mein fester Glauben: der Glaube, no noun from the verb; a
+      // plural verb makes the group a plural — Ihr Gedanken sind …; ihr with a verb of the ihr person alone is the subject — wenn ihr
+      // Funken seht: the plural of der Funke, no choice)
+      const strongEnding = d < index-1 ? (norm(tokens[index-1][0]).match(/(es|er)$/u) || [])[1] : null;
+      const part = indexRange(partStartAt(sentence,tokens,index,FINITE_ALONE_PART), partEndAt(sentence,tokens,index,FINITE_ALONE_PART));
+      const variantChoice = nominativeVariant(word) && neuterDeterminer(det) && strongEnding !== "es" &&
+        (determinerFeatures(det) || []).some(f => f.case === "nominative" && f.gender === "masculine") && subjectNumberAt(sentence,tokens,index) !== "pl" &&
+        !(det === "ihr" && ihrVerbInClause(tokens,part,index,undefined,{only:true}));
+      if (variantChoice && strongEnding === "er") return null;
+      // (an ein-word with a strong -es before it shows the neuter singular: no card's oblique singular — ein kleines Funken)
+      if (ownSingular && !variantChoice && !(strongEnding === "es" && neuterDeterminer(det))) return null;
+      const noun = infinitiveNounCandidate(base,verbs,word);
+      return variantChoice ? {...noun, usage:{...noun.usage, variantChoice:true}} : noun;
     }
     // The noun from the infinitive base (das Lesen) as written in form, of these verb candidates of that infinitive: our own verb's meaning
     // first, with the grammatical label; no new meaning is invented.
@@ -19120,7 +19153,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           return norm(tokens[i][0]) === (parts.length === 2 ? (phraseFirst(entry) ? parts[0] : parts[1]+parts[0]) : norm(form));
         });
       });
+    }    // Is ihr the subject of the clause — a finite verb of the ihr person among the tokens `indices` but `skip` (Habt ihr das gehört?, wenn
+    // ihr Funken seht)? `only`: a form of the ihr person alone, not the er form too (seht, habt — not steht, kommt: Ihr Namen steht hier
+    // may be the possessive). matches(i): the cards at token i. Shared by the dative ihr of gehören / gehört and the noun after ihr.
+    function ihrVerbInClause(tokens, indices, skip, matches = i => forms.get(norm(tokens[i]?.[0])) || [], {only = false} = {}) {
+      return indices.some(i => i !== skip && matches(i).some(e => e.type === "Verb" && ownFiniteAt(e,tokens,i,"ihr") &&
+        !(only && ownFiniteAt(e,tokens,i,"er/sie/es"))));
     }
+
     // Has the external inflection a finite row of lemma for this form and person?
     function importedFiniteRow(inflections, form, lemma, person) {
       return (inflections || []).some(row =>
@@ -19433,7 +19473,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (and not its singular) is that plural: «ihr» is then the pronoun of address — the possessive before a plural is «ihre»
         if (f.index > f.start && norm(f.tokens[f.index-1][0]) === "ihr" &&
           /^\s+$/u.test(f.sentence.slice(f.tokens[f.index-1].index + f.tokens[f.index-1][0].length, f.tokens[f.index].index))) {
-          const own = f.nouns.filter(c => c.source === "main" && c.item && norm(c.item.word) !== norm(f.word) &&
+          // (not a Nominativ singular variant — Ihr Namen steht hier: the possessive and der Namen as well; a plural verb or a verb of
+          // the ihr person alone keeps the address: Ihr Gedanken sind frei, wenn ihr Funken seht)
+          const variant = nominativeVariant(f.word) && subjectNumberAt(f.sentence,f.tokens,f.index) !== "pl" &&
+            !ihrVerbInClause(f.tokens,f.clauseIndices,f.index,f.matches,{only:true});
+          const own = f.nouns.filter(c => c.source === "main" && c.item && norm(c.item.word) !== norm(f.word) && !variant &&
             String(c.item.plural || "").split(/\s*,\s*/u).some(x => norm(x) === norm(f.word)));
           if (own.length === 1 && !f.nouns.some(c => c.source === "main" && c !== own[0])) return f.choose(own,"noun-after-ihr-address");
         }
@@ -20550,7 +20594,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // ihr is the subject only with a verb of the ihr person in the clause (Habt ihr das gehört?); otherwise it is the dative
       // (Er hat ihr gehört). uns / euch are accusative and dative alike — no evidence (Sie hat uns gehört, Das Haus hat
       // uns gehört — the choice).
-      const ihrSubject = f.clauseIndices.some(i => i !== index && f.matches(i).some(e => e.type === "Verb" && f.finite(e,i,"ihr")));
+      const ihrSubject = ihrVerbInClause(tokens,f.clauseIndices,index,f.matches);
       // Is ihr at token i a possessive?
       const possessiveIhr = i => possessiveIhrAt(tokens,i,index,f.end);
       // (a dative group too — dem / einem / meinem … + noun outside a prepositional phrase: der dem
@@ -22540,10 +22584,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const junk = c => ownForm(c) || pluralGerund(c) || echo(c);
         if (candidates.some(junk) && candidates.some(c => !junk(c))) candidates = candidates.filter(c => !junk(c));
       }
+      await noteNominativeVariant(word,candidates);
       const nominal = nominalizedReadings(word,context,candidates), nominalizedNoun = nominal.noun;
       if (nominalizedNoun) {
         const identity = window.BibliothekVocabulary.identity(nominalizedNoun);
         candidates = [nominalizedNoun,...candidates.filter(c => window.BibliothekVocabulary.identity(c) !== identity)];
+        // (the choice der Glaube / das Glauben is after a determiner: no verb of that infinitive there — mein glauben is no verb)
+        if (nominalizedNoun.usage?.variantChoice)
+          candidates = candidates.filter(c => !(canonicalPos(c.pos) === "Verb" && norm(c.lemma) === norm(nominalizedNoun.usage.base)));
       }
       const people = nominal.people;
       if (people) {
@@ -22861,6 +22909,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           {id:'reflexive-reciprocal-choice',active:needsReflexiveChoice,requiresChoice:true,evidence:needsReflexiveChoice ? "reflexive-reciprocal-choice" : null},
           // (der Frau gedacht — Dativ or Genitiv: denken / gedenken stay a choice; genitiveVerbReading)
           {id:'genitive-verb-choice',active:genitiveRead.choice,requiresChoice:true,evidence:genitiveRead.choice ? "genitive-verb-choice" : null},
+          // (mein Glauben — der Glaube or das Glauben; generalInfinitiveNoun)
+          {id:'infinitive-or-variant-choice',active:!!nominalizedNoun?.usage?.variantChoice,requiresChoice:true,evidence:nominalizedNoun?.usage?.variantChoice ? "infinitive-or-variant-choice" : null},
           ...constructions.blocks
         ]});
       candidates = selection.candidates;
