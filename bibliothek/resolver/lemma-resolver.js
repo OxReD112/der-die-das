@@ -29291,6 +29291,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const card = (lemmas.get(row[0]) || []).find(e => canonicalPos(e.type) === "Adverb" && e.translation_ru);
       return card ? [row[0], String(card.translation_ru), String(card.translation_en || row[2])] : row;
     }
+    // The groups whose verb is an infinitive (kann … zurückkämpfen, wird … zurückkämpfen).
+    const INFINITIVE_GROUPS = new Set(["modal-group","werden-future","werden-future-or-become"]);
     const DIRECTIONAL_CHAINS = new Set(["kommen-participle","perfect-group","modal-group","lassen-infinitive","werden-passive","werden-future","werden-future-or-become","modal-perfect-infinitive"]);
     // Is form an own form of the directional entry (its infinitive or word)?
     function directionalOwnForm(entry, form) {
@@ -29601,6 +29603,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         try { other = await directionalParticle(word, {...context, ownParticipleCard:true}, {...result, candidates:[], selected:null, preferred:null, status:"unresolved", unresolvedMeanings:[]}); } catch (_) { other = null; }
         return (other?.candidates || []).length ? other : result;
       }
+      // (an infinitive of a modal or a werden group found as a whole word with no reflexive reading, a reflexive pronoun in its sentence:
+      // read by its parts as the Perfekt is — Sie wollen sich zurückkämpfen as Sie haben sich zurückgekämpft: sich zurückkämpfen · Reflexiv
+      // · Modal; taken only when it gives the reflexive link. Advisor 16.12, class 1)
+      if (!force && !extraRow && INFINITIVE_GROUPS.has(result?.selected?.construction?.id) && canonicalPos(result.selected.pos) === "Verb" &&
+          !(result.candidates || []).some(c => /^reflexive/u.test(String(c.construction?.id || ""))) && joinedParticleShape(norm(String(word))) &&
+          sharedTokens(String(context?.sentence || ""), "directionalParticle").some(t => reflexivePronouns.has(norm(t[0])))) {
+        let other = null;
+        try { other = await directionalParticle(word, context, {...result, candidates:[], selected:null, preferred:null, status:"unresolved", unresolvedMeanings:[]}); } catch (_) { other = null; }
+        if (/^reflexive/u.test(String(other?.selected?.construction?.id || ""))) return other;
+      }
       if (!result || (result.candidates || []).length || result.selected || !Number.isInteger(context?.tokenOffset)) return result;
       // the first word of its sentence is read in lower case
       // (Mitgeliefert werden …); (1) a joined participle with an adjective ending (die herabgefallenen Nüsse, mit zusammengesteckten
@@ -29857,8 +29869,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // «zurückkämpfen (без sich) — …» when its record has no reflexive reading; its parts, when the record has no meaning in the
         // language, as above. No reflexive meaning is made up. Advisor 16.12, Alena, reference R-ud-10)
         let wholeReflexive = false;
-        if (ownWhole && otherBases.length && chosen && !Number.isInteger(force?.reflexive)) {
-          const r = (inner?.candidates || []).find(c => !chain(c) && reflexive(c) && plain(c) === plain(chosen));
+        // (an infinitive with no chain reading of the rest beside the reflexive one — Sie wollen sich zurückkämpfen: kämpfen · Reflexiv and
+        // the noun Kampf — the rest itself names the verb; advisor 16.12, class 1)
+        if (ownWhole && otherBases.length && (chosen || otherBases.includes(rest)) && !Number.isInteger(force?.reflexive)) {
+          const r = (inner?.candidates || []).find(c => !chain(c) && reflexive(c) && plain(c) === (chosen ? plain(chosen) : rest));
           if (r) { const v = {...r}; (await ownReading(v) ? reflexiveParts : plainRest).push(v); wholeReflexive = true; }
         }
         const restWithoutSich = !reflexiveParts.length && plainRest.length > 0;
@@ -30808,7 +30822,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     }
     // One link is seen from any of its words: a reflexive pronoun with no link of its own shows the link of a verb of its sentence read by
     // its parts with the reflexive card of the rest (sich … hindurchschlängeln, hatte sich hinabgebeugt — directionalParticle, advisor 15.12).
-    // Only a word no verb row knows (the reflexive path reads the others) whose link names the tapped pronoun; the nearest first.
+    // Only a word no verb row knows (the reflexive path reads the others) whose link names the tapped pronoun; the nearest first. (An
+    // infinitive a verb row knows, with a finite modal or werden in the sentence, too — Sie wollen sich zurückkämpfen, read by its parts:
+    // the reflexive path does not link it; advisor 16.12, class 1, reviewer)
     // (only a word of the shape directionalParticle reads — a particle of its table and a rest of three letters or more: the pipeline of
     // the part's other words is not run; reviewer 15.12)
     const joinedParticleShape = w => DIRECTIONAL.some(([p]) => w.startsWith(p) && w.length >= p.length + 3);
@@ -30821,12 +30837,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (the whole sentence, nearest first: the link itself must name the tapped pronoun — an enumeration with commas between sich and the
       // verb, dich durch die Jäger, Treiber … hindurchschlängeln, is one link, s2908)
       const a = 0, b = tokens.length - 1;
+      // (a finite modal or werden in the sentence: an infinitive a verb row knows may be the verb of its group, read by its parts)
+      const groupHead = tokens.some(t => (verbAnalyses.get(norm(t[0])) || []).some(r => r.kind === "finite" && (MODAL_VERB_SET.has(r.base) || r.base === "werden")));
       const order = []; for (let d = 1; k0-d >= a || k0+d <= b; d++) for (const k of [k0-d,k0+d])
-        if (k >= a && k <= b && /^\p{Ll}/u.test(tokens[k][0]) && !(verbAnalyses.get(norm(tokens[k][0])) || []).length && joinedParticleShape(norm(tokens[k][0]))) order.push(k);
+        if (k >= a && k <= b && /^\p{Ll}/u.test(tokens[k][0]) && joinedParticleShape(norm(tokens[k][0])) && (!(verbAnalyses.get(norm(tokens[k][0])) || []).length ||
+            groupHead && (verbAnalyses.get(norm(tokens[k][0])) || []).some(a => a.kind === "infinitive"))) order.push(k);
       for (const k of order) {
         let other; try { other = await pipeline(tokens[k][0], {...context, tokenOffset:tokens[k].index, noMirror:true}); } catch (_) { continue; }
         const verb = other?.selected, con = verb?.construction;
-        if (verb?.formation?.kind !== "particle-verb" || con?.id !== "reflexive-verb" || !(con.spans || []).some(span => span.start === at)) continue;
+        // (a verb by its parts, or the whole verb's card that the parts linked — Er muss sich weiterbewegen, advisor 16.12)
+        if (verb?.formation?.kind !== "particle-verb" && other?.evidence !== "directional-particle" || con?.id !== "reflexive-verb" || !(con.spans || []).some(span => span.start === at)) continue;
         return {...result, candidates:[...(result.candidates || []), {...verb, mirrored:true}], status:"ambiguous", selected:result.selected, preferred:result.preferred};
       }
       return result;
