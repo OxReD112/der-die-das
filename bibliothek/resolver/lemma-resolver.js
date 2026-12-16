@@ -5429,12 +5429,17 @@ function apostropheText(text) {
         return oblique && c.item.article === "der" && plurals.includes(base) && (base === w + "n" && /e$/u.test(w) || base === w + "en");
       });
       if (ownSingular) return null;
+      return infinitiveNounCandidate(base,verbs,word);
+    }
+    // The noun from the infinitive base (das Lesen) as written in form, of these verb candidates of that infinitive: our own verb's meaning
+    // first, with the grammatical label; no new meaning is invented.
+    function infinitiveNounCandidate(base, verbs, form) {
       const verb = verbs.find(c => c.source === "main") || verbs[0];
       const lemma = base.charAt(0).toUpperCase()+base.slice(1);
       const meaning = verb.translation || {};
       const translation = {en:`nominalized infinitive of “${base}”${meaning.en ? `: ${meaning.en}` : ""}`,
         ru:`субстантивированный инфинитив от «${base}»${meaning.ru ? `: ${meaning.ru}` : ""}`};
-      const usage = {role:"nominalized",kind:"infinitive",base,form:word,baseDictionaryId:verb.dictionaryId || null,general:true};
+      const usage = {role:"nominalized",kind:"infinitive",base,form,baseDictionaryId:verb.dictionaryId || null,general:true};
       return {source:"fallback",lemma,pos:"noun",posLabel:"Nomen",translation,usage,
         item:{word:lemma,article:"das",type:"Nomen",translation_en:translation.en,translation_ru:translation.ru,
           usage_note_en:`Nominalized infinitive of ${base}.`,usage_note_ru:`Субстантивированный инфинитив ${base}.`}};
@@ -20787,6 +20792,162 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const result=confidentSuper?[...supers,...competitors]:[contraction,...(!nominal||stenWindow?supers:[]),...competitors];
       return {candidates:result,selected:choice?null:confidentSuper?supers[0]:contraction,evidence:choice?'contraction-choice':confidentSuper?bases[0].fallbackSuperlative?'fallback-am-superlative':'dictionary-am-superlative':extraContext||'preposition-article'};
     }
+    // Number agreement of the subject with its finite verb (advisor 16.12). A noun group is the subject of its part only when nothing else
+    // there can be one by form: it fills the first field alone (only lowercase determiners / adjectives before it in the part) right before
+    // the finite verb, or follows the finite verb that opens the part (a question); no pronoun that can be a Nominativ (er, sie, es, man,
+    // das …) and no other noun outside a preposition group in the part (Mein Hobby sind Reisen, Mangeln macht Spaß — the other noun may be
+    // the subject); no row (Mangeln und Bügeln, Eine Menge Leute); a verb whose form has one number for a noun subject (ist, macht, steht /
+    // sind, stehen, können; lachten — wir / sie only, möge — not in our tables: none).
+    // 'sg' | 'pl' | null (silent). Shared: the expressions read the subject of their verb by it too.
+    const NOMINATIVE_PRONOUN_WORD = /^(?:ich|du|er|sie|es|wir|ihr|man|wer|was|das|dies|dieses|der|die|jemand|niemand|alles|nichts|etwas|einer|eine|eines|keiner|keine|keines|jeder|jede|jedes|beide|alle|viele|manche|welche|einige|mehrere|andere|selbst)$/u;
+    // (personal and reflexive forms that are never a Nominativ — the object pronouns that are no subject pronoun: legte sich, gab mir)
+    const objectOnlyPronoun = w => (PERSONAL_OBJECT_PRONOUN.test(w) || DATIVE_ONLY_PRONOUN_WORD.test(w) || ACCUSATIVE_REFLEXIVE_WORD.test(w)) && !SUBJECT_PRONOUN_WORD.test(w);
+    const SUBJECT_NUMBER_PART = FINITE_ALONE_PART;
+    function subjectNumberAt(sentence, tokens, index) {
+      if (!tokens[index] || !/^\p{Lu}\p{Ll}/u.test(tokens[index][0])) return null;
+      const start = partStartAt(sentence,tokens,index,SUBJECT_NUMBER_PART), end = partEndAt(sentence,tokens,index,SUBJECT_NUMBER_PART);
+      const low = k => norm(tokens[k][0]);
+      const spaced = (a,b) => /^\s+$/u.test(tokenGap(sentence,tokens,a,b));
+      // the number of the finite verb at k for a noun subject, or null
+      const verbNumber = k => {
+        // (a lowercase verb form may share its spelling with a noun — stehen / das Stehen; the capital first word of a question may not)
+        if (k < start || k > end || (forms.get(low(k)) || []).some(e => e.type && e.type !== "Verb" && (e.type !== "Nomen" || /^\p{Lu}/u.test(tokens[k][0])))) return null;
+        const persons = new Set((verbAnalyses.get(low(k)) || []).filter(r => r.kind === "finite").map(r => r.person));
+        const sg = persons.has("er/sie/es"), pl = persons.has("sie");
+        return sg === pl ? null : sg ? "sg" : "pl";
+      };
+      // the group: one determiner first (the first word of the part may be capital: Die Mangeln …), then lowercase adjectives only — two
+      // determiners make the first a pronoun (einer der Zwillinge, die seinem Ranzen …)
+      const attribute = (k, at) => k === at && (/^\p{Ll}/u.test(tokens[k][0]) || k === start) && DETERMINER_WORD.test(low(k)) ||
+        /^\p{Ll}/u.test(tokens[k][0]) && !DETERMINER_WORD.test(low(k)) && (forms.get(low(k)) || []).some(e => e.type === "Adjektiv");
+      // (a part after a comma may open with a relative pronoun or leave its subject out — …, die seinem Ranzen verliehen war; …, stieß seinen
+      // Gesellen an: none; a verb first only in a question — the part ends with «?»: …, schnitt Weiden und …; schickt rote Funken aus)
+      if (start > 0 && /,/u.test(tokenGap(sentence,tokens,start-1,start))) return null;
+      // (a part closed by a coordinator with no mark — Die Bilder malte und signierte Franz …: the subject may stand in the next part)
+      if (end + 1 < tokens.length && /^\s*$/u.test(tokenGap(sentence,tokens,end,end+1))) return null;
+      const question = /^[\s»«"“”„'’)]*\?/u.test(end + 1 < tokens.length ? tokenGap(sentence,tokens,end,end+1) : sentence.slice(tokens[end].index+tokens[end][0].length));
+      let first, verb;
+      if (index + 1 <= end && spaced(index,index+1) && /^\p{Ll}/u.test(tokens[index+1][0]) && verbNumber(index+1)) { first = start; verb = index + 1; }
+      else if (question && start < index && verbNumber(start)) { first = start + 1; verb = start; }
+      else return null;
+      for (let k = first; k < index; k++) if (!attribute(k,first) || !spaced(k,k+1)) return null;
+      if (verb === start && !spaced(start,first)) return null;
+      const number = verbNumber(verb);
+      if (!number) return null;
+      // (a plural verb form that is an infinitive as well may head an infinitive group — Die Herde füttern macht Spaß, Die Herde füttern!:
+      // none when the part has another finite form, ends with «!» or the verb opens it)
+      const infinitive = (verbAnalyses.get(low(verb)) || []).some(r => r.kind === "infinitive");
+      if (infinitive) {
+        const mark = end + 1 < tokens.length ? tokenGap(sentence,tokens,end,end+1) : sentence.slice(tokens[end].index+tokens[end][0].length);
+        if (/^[\s»«"“”„'’)]*!/u.test(mark)) return null;
+        for (let k = start; k <= end; k++) if (k !== verb && /^\p{Ll}/u.test(tokens[k][0]) &&
+          (verbAnalyses.get(low(k)) || []).some(r => r.kind === "finite")) return null;
+      }
+      // Is word k inside a preposition group (a preposition or contraction before it over lowercase determiners / adjectives)?
+      const inPrepositionGroup = k => { let j = k - 1;
+        while (j > start && /^\p{Ll}/u.test(tokens[j][0]) && (DETERMINER_WORD.test(low(j)) || (forms.get(low(j)) || []).some(e => e.type === "Adjektiv"))) j--;
+        return j >= start && j !== verb && /^\p{Ll}/u.test(tokens[j][0]) && (prepositions.has(low(j)) || !!contractionArticle(low(j))); };
+      // Can the noun at k be a Nominativ of the verb's number — by our cards of its spelling (der Spaß: singular; seine Sorgen: plural only)?
+      // A spelling of no card of ours, or a card declined like an adjective: not known — it may.
+      const copula = (verbAnalyses.get(low(verb)) || []).some(r => r.kind === "finite" && COPULA_OR_NAMING.has(r.base));
+      const mayBeSubject = k => {
+        // (a plural verb of a copula agrees with a plural predicate as well: Mein Hobby sind Reisen — any other noun may be the subject)
+        if (number === "pl" && copula) return true;
+        // (a determiner of a masculine Nominativ singular before the noun: der Funken, der Glauben — variant forms beside the headword)
+        if (number === "sg" && k > start && (determinerFeatures(tokens[k-1][0]) || []).some(f => f.case === "nominative" && f.gender === "masculine" && f.number === "singular")) return true;
+        // (a measure noun after a numeral takes a plural verb in its singular form: zehn Mann, drei Glas)
+        if (k > start && (/^\d/u.test(tokens[k-1][0]) || (forms.get(low(k-1)) || []).some(e => e.type === "numeral" || e.type === "Zahlwort"))) return true;
+        const cards = (forms.get(low(k)) || []).filter(e => e.type === "Nomen");
+        if (!cards.length || cards.some(e => adjectivalNounStem(e))) return true;
+        const w = low(k);
+        return cards.some(e => number === "sg" ? norm(e.word) === w :
+          String(e.plural || "").split(/\s*,\s*/u).map(norm).includes(w));
+      };
+      // (a determiner before its noun is no pronoun: die in «ist die Leidenschaft»)
+      const beforeNoun = k => { let j = k + 1;
+        while (j <= end && spaced(j-1,j) && /^\p{Ll}/u.test(tokens[j][0]) && (forms.get(low(j)) || []).some(e => e.type === "Adjektiv")) j++;
+        return j <= end && spaced(j-1,j) && /^\p{Lu}/u.test(tokens[j][0]); };
+      // Can the lowercase word at k be a subject by itself — a personal pronoun always (sie Gott, wir Montag); a word that may be a determiner,
+      // a pronoun or a numeral unless a noun follows it (diese, jener, derselbe, ein anderer, zwei, irgendwer)?
+      const pronounLike = k => SUBJECT_PRONOUN_WORD.test(low(k)) || !objectOnlyPronoun(low(k)) && (NOMINATIVE_PRONOUN_WORD.test(low(k)) || DETERMINER_WORD.test(low(k)) ||
+        /^(?:der|die|das)selb|^irgend/u.test(low(k)) || /^\d/u.test(tokens[k][0]) ||
+        (forms.get(low(k)) || []).some(e => e.type === "Pronomen" || e.type === "numeral" || e.type === "Zahlwort")) && !beforeNoun(k);
+      // (a part that ends on a comma, dash, bracket or colon, not on . ! ? — the subject may stand past the mark: after an insertion (Die
+      // Herde bewacht, wie immer, der Hund; …, so viel ich weiß, der Nachbar) or as a row that goes on (Die Herde hüteten Vater, Mutter und
+      // ich): none, unless every later part of the sentence has a finite verb of its own (Die Herde graste, die Hirten schliefen))
+      const endMark = end + 1 < tokens.length ? tokenGap(sentence,tokens,end,end+1) : sentence.slice(tokens[end].index+tokens[end][0].length);
+      if (!/^[\s»«"“”„'’]*(?:[.!?]|$)/u.test(endMark)) {
+        for (let p = end + 1; p < tokens.length;) {
+          const pe = partEndAt(sentence,tokens,p,SUBJECT_NUMBER_PART);
+          let own = false;
+          // (a verb form only — no other word of the same spelling, not after a determiner, not before a capital word: der liebe Nachbar,
+          // die liebe Mutter are no verb)
+          for (let k = p; k <= pe && !own; k++) own = /^\p{Ll}/u.test(tokens[k][0]) && (verbAnalyses.get(low(k)) || []).some(r => r.kind === "finite") &&
+            !(forms.get(low(k)) || []).some(e => e.type && e.type !== "Verb" && e.type !== "Nomen") &&
+            !(k > p && DETERMINER_WORD.test(low(k-1))) && !(k < pe && /^\p{Lu}/u.test(tokens[k+1][0]));
+          if (!own) return null;
+          p = Math.max(pe, p) + 1;
+        }
+      }
+      for (let k = start; k <= end; k++) {
+        if (k === verb || k >= Math.min(first,index) && k <= index || inPrepositionGroup(k)) continue;
+        if (COORDINATORS_WITHOUT_COMMA.includes(low(k))) return null;
+        if (/^\p{Lu}/u.test(tokens[k][0]) ? mayBeSubject(k) : pronounLike(k)) return null;
+      }
+      return number;
+    }
+    // The readings of a capital word by the number of its verb (subjectNumberAt): a singular verb leaves the readings that are a Nominativ
+    // singular — the noun from the infinitive where no noun has one (Mangeln ist anstrengend → das Mangeln); a plural verb leaves the nouns
+    // that are a Nominativ plural (Reisen sind teuer → die Reise). Silent where a reading's number is not known by form (a name, an
+    // adjective noun, a personal verb form, an outside noun without its case table) or where no reading would stay. {candidates, number}.
+    function subjectNumberReading(word, context, candidates) {
+      const none = {candidates, number:null};
+      if (!Number.isInteger(context?.tokenOffset) || !candidates.length) return none;
+      const sentence = String(context.sentence || ''), tokens = sharedTokens(sentence,'subjectNumberReading');
+      const index = clickedTokenIndex(tokens,context.tokenOffset,word);
+      if (index < 0) return none;
+      const base = norm(word), numbers = [];
+      // The determiner of the group (over lowercase adjectives) and its features (determinerFeatures). A masculine card whose headword + n
+      // is the form is its singular variant after a masculine Nominativ singular determiner (der Funken, ein Glauben, der Namen — beside der
+      // Funke, der Glaube, der Name); the noun from the infinitive only after a neuter Nominativ singular one (das Funken).
+      let d = index - 1;
+      while (d >= 0 && /^\p{Ll}/u.test(tokens[d][0]) && !DETERMINER_WORD.test(norm(tokens[d][0])) && (forms.get(norm(tokens[d][0])) || []).some(e => e.type === "Adjektiv")) d--;
+      const determiner = d >= 0 && DETERMINER_WORD.test(norm(tokens[d][0]));
+      const allFeatures = determiner ? determinerFeatures(tokens[d][0]) || [] : [], features = allFeatures.filter(f => f.case === "nominative");
+      if (determiner && !features.length) return none;
+      const nominativeSingular = gender => features.some(f => f.gender === gender && f.number === "singular");
+      for (const c of candidates) {
+        const pos = canonicalPos(c.pos);
+        if (pos === "Verb" && norm(c.lemma) === base && !c.construction) numbers.push({c, sg:true, pl:false, verb:true, gender:"neuter"});
+        else if (pos === "Nomen" && c.source === "main" && c.item && !adjectivalNounStem(c.item)) {
+          const plurals = String(c.item.plural || "").split(/\s*,\s*/u).map(norm).filter(p => p && p !== "—");
+          const gender = ARTICLE_GENDER[norm(c.item.article || "")] || null, headword = norm(c.item.word);
+          numbers.push({c, gender, sg:headword === base || gender === "masculine" && nominativeSingular("masculine") && headword + "n" === base, pl:plurals.includes(base)});
+        } else if (pos === "Nomen" && c.source !== "main" && !c.usage && String(c.pos).toLowerCase() !== "name") {
+          // (an outside noun without its case table: the Nominativ singular is its headword; its plural is not known — pl null)
+          const rows = Object.values(c.nounCases || {}).map(g => g[base]).filter(Boolean);
+          numbers.push(c.nounCases ? {c, gender:null, sg:rows.some(r => (r.singular || []).includes("nominative")), pl:rows.some(r => (r.plural || []).includes("nominative"))} :
+            {c, gender:null, sg:norm(c.lemma) === base, pl:null});
+        } else return none;
+      }
+      const number = subjectNumberAt(sentence,tokens,index);
+      if (!number) return none;
+      if (number === "pl" && numbers.some(n => n.pl === null)) return none;
+      const fits = numbers.filter(n => number === "sg" ? n.sg : n.pl);
+      if (fits.length === numbers.length) return {candidates, number};
+      // (a part may have no subject — an impersonal passive, a Dativ or Genitiv first: Der Kunde wurde nicht geglaubt, Der Herde wurde
+      // gedacht; a reading of the other number that the determiner allows in the Dativ or Genitiv stays: none)
+      const otherNumber = number === "sg" ? "plural" : "singular";
+      if (numbers.some(n => !fits.includes(n) && !n.verb && allFeatures.some(f => (f.case === "dative" || f.case === "genitive") && f.number === otherNumber &&
+        (otherNumber === "plural" || !n.gender || !f.gender || f.gender === n.gender)))) return none;
+      if (number === "sg" && fits.every(n => n.verb)) {
+        if (!fits.length || determiner && !nominativeSingular("neuter")) return none;
+        return {candidates:[infinitiveNounCandidate(base,fits.map(n => n.c),word)], number};
+      }
+      if (!fits.some(n => !n.verb)) return none;
+      return {candidates:candidates.filter(c => fits.some(n => n.c === c)), number};
+    }
+
     // Of two verb readings of one form (gedacht — denken and gedenken) the one whose data needs the Genitiv (complement «Genitiv») is chosen
     // by the member of the sentence around the word (to a mark or und / oder / aber — COORDINATED_MEMBER; advisor 13.12 / 15.12, batch 349):
     // - a Genitiv object without a preposition — des / eines / meines … + noun (des Freundes); der / dieser / aller / seiner … + a noun in the
@@ -22367,6 +22528,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       });
       candidates=withoutSuperlativeFormRecord(word,context,candidates,inflections);
       const genitiveRead=genitiveVerbReading(word,context,candidates);candidates=genitiveRead.candidates;
+      // (the number of the subject's verb: Mangeln ist anstrengend — das Mangeln; Reisen sind teuer — die Reise)
+      candidates=subjectNumberReading(word,context,candidates).candidates;
       const unconfirmed = candidates.filter(c => c.reflexiveUnconfirmed);
       // whether the external record lists its ordinary reading before the name (read by name rules below).
       if (candidates.some(c => c.pos === "name" && c.source === "fallback") && fallback.nameReadingOrder)
