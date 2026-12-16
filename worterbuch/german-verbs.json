@@ -7312,7 +7312,8 @@
       }
     },
     "separable_prefix": "fern",
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-140",
@@ -15197,7 +15198,8 @@
         "sie": "gehen kaputt"
       }
     },
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-277",
@@ -16918,7 +16920,8 @@
     },
     "separable_prefix": "schief",
     "imperative": "none",
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-316",
@@ -27366,7 +27369,8 @@
     },
     "separable_prefix": "fest",
     "imperative": "none",
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-526",
@@ -47030,7 +47034,8 @@
         "sie": "kommen klar"
       }
     },
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-908",
@@ -50027,7 +50032,8 @@
       }
     },
     "imperative": "none",
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-968",
@@ -69389,7 +69395,8 @@
         "Sie": "halten Sie still"
       }
     },
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-1378",
@@ -94528,7 +94535,8 @@
         "sie": "bleiben fern"
       }
     },
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-1908",
@@ -96716,7 +96724,8 @@
         "sie": "stehen gleich"
       }
     },
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-2786",
@@ -96872,7 +96881,8 @@
         "sie": "kommen gleich"
       }
     },
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-1953",
@@ -97564,7 +97574,8 @@
     "forms": null,
     "separable_prefix": "hell",
     "imperative": "none",
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-1968",
@@ -105818,7 +105829,8 @@
         "sie": "gehen sicher"
       }
     },
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-2143",
@@ -131841,7 +131853,8 @@
         "text": "wie geht es (dir)?"
       }
     ],
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-2714",
@@ -134477,7 +134490,8 @@
         "sie": "kämen frei"
       }
     },
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-2798",
@@ -134766,7 +134780,8 @@
       }
     },
     "source_url": "https://www.duden.de/rechtschreibung/lockerlassen",
-    "no_direction": true
+    "no_direction": true,
+    "no_accusative": true
   },
   {
     "id": "verb-2804",

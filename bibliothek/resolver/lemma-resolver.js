@@ -2396,11 +2396,15 @@ function apostropheText(text) {
     for (const e of lightRecords) for (const f of new Set([e.word, ...(e.plural ? [e.plural] : []), ...(Array.isArray(e.forms) ? e.forms : [])].map(x => norm(String(x || ""))).filter(Boolean)))
       lightByForm.set(f, [...(lightByForm.get(f) || []), e]);
     const LIGHT_FIELDS = ["auxiliary", "complements", "reflexive", "separable_prefix"];
-    // The particle verbs with our record marked no_direction — no two-way preposition + Akkusativ group (batch 358 v2): our cards and light
-    // records, one set (reviewer 15.12).
-    const NO_DIRECTION_VERBS = new Set([...entries.filter(e => e.type === "Verb" && e.no_direction === true), ...lightRecords.filter(e => e.pos === "verb" && e.no_direction === true)]
-      .map(e => norm(String(e.word || "")).replace(/^sich\s+/u, "")));
-    const noDirectionVerb = word => NO_DIRECTION_VERBS.has(norm(String(word || "")).replace(/^sich\s+/u, ""));
+    // The verbs every record of ours of which — each card and the light record — has the key (no_direction, no_accusative): the key is a
+    // card's, and a verb with another card without it (ausziehen «съезжать» / «снимать», nachziehen, abreißen) is none (reviewer 15.12)
+    const everyRecordHas = key => { const all = new Map();
+      for (const e of [...entries.filter(e => e.type === "Verb"), ...lightRecords.filter(e => e.pos === "verb")]) {
+        const w = norm(String(e.word || "")).replace(/^sich\s+/u, ""); all.set(w, all.get(w) !== false && e[key] === true); }
+      return new Set([...all].filter(([, has]) => has).map(([w]) => w)); };
+    const markedVerb = set => word => set.has(norm(String(word || "")).replace(/^sich\s+/u, ""));
+    // (batch 358 v2) no two-way preposition + Akkusativ group; (batch 359, advisor 15.12) no direct object in any meaning
+    const noDirectionVerb = markedVerb(everyRecordHas("no_direction")), noAccusativeVerb = markedVerb(everyRecordHas("no_accusative"));
     // The fields of a record for an external verb go the way of the external dictionary's own data, so the rules read them with no logic of
     // their own: auxiliary → perfectAuxiliaries (as the auxiliary rows of the export: Perfekt / state), complements «X + Kasus» →
     // verbPrepositions (the verb + preposition list), separable_prefix → separableEntries (the separable index: [verb, particle, the base's
@@ -7239,6 +7243,10 @@ function apostropheText(text) {
             !(norm(pair.entry?.word ?? "").replace(/^sich\s+/u,"") === pair.prefix + "geben" && esGibtSubject(i) && esGibtObjectBefore(j)) &&
             !(pair.entry.derivedSeparable && (crossed || trailing && !directionNachfeld(j, pair))) && !(extraposed && !zuComplement(pair)) && !(pair.sharedForm && (crossed || AND_OR_NEXT_ADVERB(j) || sharedFrameEnd(i,j))) && !(vorSichHin && !literalPlacing(pair)) &&
             !(objectInside === "proven" && intransitiveSein(pair)) &&
+            // (a particle verb whose record of ours has no_accusative — no direct object in any meaning — is not the verb of a part where an
+            // object in the Akkusativ stands: Er hält die Tür dicht is halten + dicht, not dichthalten; a group of time is no object — Er sieht
+            // jeden Abend fern stays fernsehen. Batch 359, advisor 15.12, class 1)
+            !(noAccusativeVerb(pair.entry?.word) && accusativeObjectBesideTime(sentence, tokens, i, j)) &&
             // (a pronominal adverb (daran, darauf …) as the particle of an external record (daransetzen; its reflexive use is sich daransetzen, etwas
             // zu tun), sich in the bracket and no zu-infinitive after: the plain reflexive verb + the adverb — setzten sich alle siebene daran und
             // beweinten es «сели вокруг»; the same test as the reflexive group)
@@ -12354,6 +12362,26 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       for (let j = start; j <= end; j++) if (ownFinite(j)) return false;
       const counted = countedGroups(sentence, tokens, start, end, at, oblique);
       return !!counted && counted.length === 2 && counted.some(g => g.cases.has("accusative"));
+    }
+    // The same object of two groups with the groups of time out of the count — a group of time in the Akkusativ is no object (jeden Abend,
+    // den ganzen Tag, die ganze Woche: timeGroupBefore): Er hält die Tür jeden Tag dicht — die Tür; Er sieht jeden Abend fern — none. (the
+    // particle word at `particle` is no finite verb of its own — still is also the imperative of stillen)
+    function accusativeObjectBesideTime(sentence, tokens, at, particle) {
+      const {start, end} = partSpanAt(sentence,tokens,at,FINITE_ALONE_PART);
+      const opensGroup = j => (nominativeAccusativeGroupAt(tokens, j, end)?.last ?? j) > j;
+      const ownFinite = j => j !== at && j !== particle && finiteVerbToken(tokens[j]) && !opensGroup(j) && !verbRowsAt(tokens,j).some(r => r.kind === "finite" && [...MODAL_VERBS,"haben","sein","werden"].includes(norm(r.base || "")));
+      for (let j = start; j <= end; j++) if (ownFinite(j)) return false;
+      // (a pronoun only Akkusativ — ihn, mich, dich — is the object by itself: Er hält ihn still)
+      if (indexRange(start, end).some(j => j !== at && /^(?:ihn|mich|dich)$/u.test(norm(tokens[j][0])) && !prepositions.has(norm(tokens[j-1]?.[0] ?? "")))) return true;
+      // (the object is an Akkusativ and no Dativ, not es — ging es den Kindern gut has none. Between the verb and the particle it is one;
+      // before the verb next to a subject that may be a Nominativ and is no bare es — Die Tür hält er / sie / das Kind dicht; Das erstemal
+      // ging's gut and Hermine und Neville ging es nicht gut have none. Mac run 16.12, reviewer)
+      const counted = (countedGroups(sentence, tokens, start, end, at, "out", true) || []).filter(g => !g.out && !timeGroupBefore(sentence, tokens, g.last + 1));
+      if (counted.length !== 2) return false;
+      const bareEs = g => g.first === g.last && norm(tokens[g.first][0]) === "es";
+      const accusativeOnly = g => g.cases.has("accusative") && !g.cases.has("dative") && !bareEs(g);
+      const subject = g => g.cases.has("nominative") && !bareEs(g);
+      return counted.some((g, k) => accusativeOnly(g) && (g.first > at && (particle == null || g.last < particle) || g.last < at && subject(counted[1 - k])));
     }
     // Two groups Nom / Akk in the part of `at` (one of them may be the Akkusativ), a case of Dativ / Genitiv by the form too allowed — the
     // nouns' genders are not loaded here (Der Pilot — der of a feminine noun is Dativ too): with haben, which has no second nominative,
@@ -29313,6 +29341,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const shifted = sentence.slice(0, context.tokenOffset) + rest + sentence.slice(context.tokenOffset + w.length);
         let inner = null;
         try { inner = await resolveWithDiagnostics(rest, {...context, sentence:shifted, directionalParticle:particle}); } catch (_) { inner = null; }
+        // (zu inside the word: the rest read with its zu before it — sich zu beugen — finds the reflexive link of the simple verb, as the plain
+        // zu-infinitive shows it; taken only when it gives a reflexive reading: sich hinabzubeugen is hinab + sich beugen. Advisor 15.12, class 1)
+        let zuShift = false;
+        if (rest !== after) {
+          const withZu = sentence.slice(0, context.tokenOffset) + "zu " + rest + sentence.slice(context.tokenOffset + w.length);
+          let z = null;
+          try { z = await resolveWithDiagnostics(rest, {...context, sentence:withZu, tokenOffset:context.tokenOffset + 3, directionalParticle:particle}); } catch (_) { z = null; }
+          if ((z?.candidates || []).some(c => canonicalPos(c.pos) === "Verb" && /^reflexive/u.test(String(c.construction?.id || "")))) { inner = z; zuShift = true; }
+        }
+        // (its spans as the word stands: the zu read before the rest is gone, the spans after it move back)
+        const withoutZu = k => { if (!zuShift || !k?.spans) return k; const at = context.tokenOffset;
+          const back = span => span.start > at ? {...span, start:span.start - 3, end:span.end - 3} : span;
+          const named = Object.fromEntries(["verb","pronoun","subject"].filter(key => Number.isInteger(k[key]?.start)).map(key => [key, back(k[key])]));
+          return {...k, ...named, spans:k.spans.filter(span => !(span.start === at && span.text === "zu")).map(back)}; };
         // The lemma without sich.
         const plain = (c) => cardLemmaBase(c);
         // (after zu inside the word the rest is an infinitive: a verb this form is only a finite form of is not taken — hindurchzuzwängen
@@ -29457,7 +29499,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const renamed = k => { if (!k?.coordinatedLemma) return k; const names = String(k.coordinatedLemma).split(/( und | oder |, )/u);
           const at = names.findIndex((x, i) => i % 2 === 0 && x === plain(chosen));
           return at < 0 ? k : {...k, coordinatedLemma:names.map((x, i) => i === at ? whole : x).join("")}; };
-        const construction = renamed(directionalSpans(chosen.construction, context.tokenOffset, rest, w));
+        const construction = renamed(directionalSpans(withoutZu(chosen.construction), context.tokenOffset, rest, w));
         // A copy of the card without construction and form features.
         // (the reflexive card of the rest keeps its link — the line of the parts is «sich X — …», the meaning of sich X; meaning-display)
         const bare = c => { const v = {...c}; if (!reflexiveParts.length || !reflexive(c)) delete v.construction; delete v.formFeatures; return v; };
