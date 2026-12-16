@@ -6859,6 +6859,8 @@ function apostropheText(text) {
       const expressionWord = j => adjacentExpressionAt(tokens, j, gap, (a,b) => hard(a,b) || soft(a,b));
       // A non-final particle can close the verbal bracket before a proven adverbial continuation. Bare determiners / nouns remain preposition
       // uses.
+      // (the particles whose tail trailingAdverbial read as ein bis + a number + a noun of time + a point in time — the window, see there)
+      const numeralTailAt = new Set();
       const trailingAdverbial = j => {
         // alle with words after it in its part is the pronoun «все» (machten sie sich alle zusammen auf den Weg) — the particle of allemachen
         // only closes its part (machte sie alle.)
@@ -6886,7 +6888,7 @@ function apostropheText(text) {
         if (["ab","vor","nach","seit","von","bis","über","auf","für","zu"].includes(norm(tokens[j][0])) &&
             !prepositions.has(norm(tokens[j+1][0])) && !["wegen","trotz","während","innerhalb","außerhalb"].includes(norm(tokens[j+1][0]))) return false;
         const tailPreps = new Set([...prepositions,"wegen","trotz","während","innerhalb","außerhalb"]);
-        let k = j + 1;
+        let k = j + 1, numeral = false;
         while (k < end) {
           if (!/^\s+$/u.test(gap(k-1,k))) return false;
           const key = norm(tokens[k][0]), entries = entriesAt(k);
@@ -6896,6 +6898,15 @@ function apostropheText(text) {
           // … bis zum …)
           if (key === "bis" && k+1 < end && tailPreps.has(norm(tokens[k+1][0])) && /^\s+$/u.test(gap(k,k+1)) &&
             !/^(?:an|aus|ab|nach)$/u.test(norm(tokens[j][0]))) { k++; continue; }
+          // (ein bis + a number + a noun of time + a point in time — vor / nach + a group, später, früher: bis zwei Minuten vor der Abfahrt may
+          // be «до» after the particle, ein bis zwei Minuten the numeral; by the form both — the window, numeralTailAt. Without the point in
+          // time — the numeral, as on main. Advisor 16.12, class 1)
+          if (key === "bis" && k === j+1 && norm(tokens[j][0]) === "ein" && k+2 < end) {
+            const figure = /^\s+\d+\s+$/u.test(gap(k,k+1)), noun = figure ? k+1 : k+2;
+            if ((figure || CARDINAL_WORD.test(norm(tokens[k+1][0])) && /^\s+$/u.test(gap(k+1,k+2))) && noun+1 < end &&
+                /^\p{Lu}/u.test(tokens[noun][0]) && nounClassSets?.time?.has(norm(tokens[noun][0])) && /^\s+$/u.test(gap(noun,noun+1)) &&
+                /^(?:vor|nach|später|früher)$/u.test(norm(tokens[noun+1][0]))) { numeral = true; k = noun + 1; continue; }
+          }
           if (tailPreps.has(key)) {
             let head = k + 1;
             if (head < end && DETERMINER_FORM.test(norm(tokens[head][0]))) head++;
@@ -6917,6 +6928,7 @@ function apostropheText(text) {
             k++;
           }
         }
+        if (numeral && end > j+1) numeralTailAt.add(j);
         return end > j+1;
       };
       // Immediate zu + lexical infinitive is a verbal continuation, not a prepositional object. Prepared lexical data only: no new fetches.
@@ -7334,7 +7346,7 @@ function apostropheText(text) {
               results.push({...mainCandidate(pair.entry),construction:{id:"separable-verb",spans,
                 // (a particle um right before zu + an infinitive may be the conjunction um … zu — kam um zu helfen: kommen or umkommen; a
                 // window, advisor 3.12, п. 20)
-                ...(crossed || objectInside === "possible" && intransitiveSein(pair) || openerGroupAt(j) || festGroup && !pairGroupAfter(pair) ? {confidence:"tentative"} : {}),
+                ...(crossed || objectInside === "possible" && intransitiveSein(pair) || openerGroupAt(j) || festGroup && !pairGroupAfter(pair) || numeralTailAt.has(j) ? {confidence:"tentative"} : {}),
                 // (the particle before a prepositional Nachfeld — by nachfeldRestFits or as a directional particle, zog sich zurück in sein Zimmer — is
                 // marked for the reflexive search, which links it like a final particle)
                 ...(nachfeldParticle || trailingOther && prepositions.has(norm(tokens[j+1]?.[0] ?? "")) ? {nachfeld:true} : {})}});
