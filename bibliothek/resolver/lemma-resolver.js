@@ -29566,6 +29566,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // made up; not an empty card. Advisor 15.12, class 1, Alena)
         const plainRest = [];
         if (!ownWhole) for (const c of inner?.candidates || []) if (!chain(c) && reflexive(c)) { const v = {...c}; (await ownReading(v) ? reflexiveParts : plainRest).push(v); }
+        // (the whole verb in a dictionary, sich linked to the rest: the joined form as the separated one — Sie haben sich zurückgekämpft as
+        // Sie kämpften sich zurück: the reflexive reading of the rest goes to the whole verb, sich zurückkämpfen · Reflexiv, the line
+        // «zurückkämpfen (без sich) — …» when its record has no reflexive reading; its parts, when the record has no meaning in the
+        // language, as above. No reflexive meaning is made up. Advisor 16.12, Alena, reference R-ud-10)
+        let wholeReflexive = false;
+        if (ownWhole && otherBases.length && chosen && !Number.isInteger(force?.reflexive)) {
+          const r = (inner?.candidates || []).find(c => !chain(c) && reflexive(c) && plain(c) === plain(chosen));
+          if (r) { const v = {...r}; (await ownReading(v) ? reflexiveParts : plainRest).push(v); wholeReflexive = true; }
+        }
         const restWithoutSich = !reflexiveParts.length && plainRest.length > 0;
         if (restWithoutSich) reflexiveParts.push(...plainRest);
         if (reflexiveParts.length) {
@@ -29621,7 +29630,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // A copy of the card without construction and form features.
         // (the reflexive card of the rest keeps its link — the line of the parts is «sich X — …», the meaning of sich X; meaning-display)
         const bare = c => { const v = {...c}; if (!reflexiveParts.length || !reflexive(c)) delete v.construction; delete v.formFeatures; return v; };
-        const verbList = cards.map(bare), verb = verbList[0];
+        // (the reflexive link of the rest goes with each own card of it — bewegen «двигать» / «побуждать»: weiter + sich bewegen)
+        const verbList = cards.map(c => bare(reflexiveParts.length && reflexive(chosen) && !c.construction ? {...c, construction:chosen.construction} : c)), verb = verbList[0];
         const formation = {kind:"particle-verb", particle:{form:particle, ru, en}, verb, verbs:verbList, lemma:whole, pos:"Verb", ...(restWithoutSich ? {restWithoutSich:true} : {})};
         // The meaning stored with a saved word (Wortschatz): the parts with their meanings, as on the card.
         const translation = {en:window.BibliothekMeaningDisplay?.formationText?.(formation,"en") || "", ru:window.BibliothekMeaningDisplay?.formationText?.(formation,"ru") || ""};
@@ -29639,7 +29649,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const filled = f => ({...f, translation:{en:meaningOf(f, "en") || translation.en, ru:meaningOf(f, "ru") || translation.ru}, directionalPhrase:{en:phraseOnly(f.translation?.en), ru:phraseOnly(f.translation?.ru)}});
         const candidate = fulls.length
           ? {...filled(fulls[0]), ...(chosen.formFeatures ? {formFeatures:chosen.formFeatures} : {}),
-             ...(construction ? {construction:{...construction, lemma:fulls[0].lemma}} : {}), directionalSimple:simple, directionalFull:fulls[0]}
+             // (a reflexive sense confirmed for the rest — sich bewegen — is the rest's, not the whole verb's record: not carried over)
+             ...(construction ? {construction:{...construction, lemma:fulls[0].lemma, ...(wholeReflexive ? {lexicalSenseConfirmed:false} : {})}} : {}),
+             // (with the reflexive link the whole verb's card as the separated form shows it — not its parts when it has no meaning in the
+             // language: «weiterbewegen (without sich) — weiter — … · bewegen — …»)
+             ...(wholeReflexive ? {} : {directionalSimple:simple}), directionalFull:fulls[0]}
           : simple;
         return {...result, candidates:[candidate], preferred:candidate, selected:candidate, status:"resolved", unresolvedMeanings:[], evidence:"directional-particle"};
       }
