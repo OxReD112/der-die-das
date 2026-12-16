@@ -5007,6 +5007,206 @@
     "m"
    ],
    "text": "(pot.) wódka zbożowa"
+  },
+  {
+   "word": "zusammensparen",
+   "pos": "verb",
+   "text": "uzbierać, uskładać, zaoszczędzić (pieniądze)"
+  },
+  {
+   "word": "zischeln",
+   "pos": "verb",
+   "text": "szeptać sycząco, syczeć szeptem; szeptać złośliwie za plecami, obgadywać szeptem"
+  },
+  {
+   "word": "umkleidekabine",
+   "pos": "noun",
+   "text": "przebieralnia, kabina do przebierania się; (w sklepie) przymierzalnia"
+  },
+  {
+   "word": "nebelhorn",
+   "pos": "noun",
+   "text": "syrena mgłowa, buczek mgłowy"
+  },
+  {
+   "word": "autoschlange",
+   "pos": "noun",
+   "text": "sznur samochodów, kolumna samochodów (w korku)"
+  },
+  {
+   "word": "verwarnen",
+   "pos": "verb",
+   "text": "upominać, upomnieć, udzielać upomnienia (pod groźbą kary)"
+  },
+  {
+   "word": "ausschlüpfen",
+   "pos": "verb",
+   "text": "wykluwać się, wykluć się (z jaja, kokonu, poczwarki)"
+  },
+  {
+   "word": "türpfosten",
+   "pos": "noun",
+   "text": "boczna część futryny (ościeżnicy), słupek futryny, węgar"
+  },
+  {
+   "word": "zusammenschrecken",
+   "pos": "verb",
+   "text": "wzdrygnąć się, drgnąć (z przestrachu)"
+  },
+  {
+   "word": "schlenker",
+   "pos": "noun",
+   "text": "(pot.) nagły skręt, odbicie w bok, zakos; (pot.) mały objazd, zboczenie z drogi; (pot.) dygresja, odejście od tematu"
+  },
+  {
+   "word": "auseinanderziehen",
+   "pos": "verb",
+   "text": "rozciągać, rozciągnąć; rozdzielać, rozdzielić (ciągnąc); rozsuwać, rozsunąć (zasłony); (sich) rozciągać się, rozciągnąć się (o kolumnie, grupie); wyprowadzać się, wyprowadzić się (ze wspólnego mieszkania)"
+  },
+  {
+   "word": "häuslein",
+   "pos": "noun",
+   "text": "domek, domeczek"
+  },
+  {
+   "word": "anschneiden",
+   "pos": "verb",
+   "text": "napoczynać, napocząć, ukroić pierwszy kawałek (chleba, tortu); poruszać, poruszyć (temat), napomknąć (o czymś); ścinać, ściąć (zakręt); podcinać, podciąć (łodygi); podkręcić (piłkę); uchwycić częściowo w kadrze"
+  },
+  {
+   "word": "durchbiegen",
+   "pos": "verb",
+   "text": "wyginać, wygiąć do oporu (np. plecy); (sich) uginać się, ugiąć się (pod ciężarem)"
+  },
+  {
+   "word": "auseinanderzerren",
+   "pos": "verb",
+   "text": "rozdzielać siłą, odciągać od siebie (np. bijących się); rozrywać, rozszarpywać"
+  },
+  {
+   "word": "morphemik",
+   "pos": "noun",
+   "text": "(jęz.) morfemika"
+  },
+  {
+   "word": "sosehr",
+   "pos": "conj",
+   "text": "choćby nie wiem jak bardzo, jakkolwiek bardzo, chociaż bardzo"
+  },
+  {
+   "word": "blessur",
+   "pos": "noun",
+   "text": "(książk.) rana, obrażenie, kontuzja (zwł. sportowa); (przestarz.) rana wojenna"
+  },
+  {
+   "word": "friktionsfrei",
+   "pos": "adj",
+   "text": "bez tarć, bezkonfliktowy, płynny"
+  },
+  {
+   "word": "germinieren",
+   "pos": "verb",
+   "text": "(bot.) kiełkować"
+  },
+  {
+   "word": "eibenholz",
+   "pos": "noun",
+   "text": "drewno cisowe"
+  },
+  {
+   "word": "synsemantikum",
+   "pos": "noun",
+   "text": "(jęz.) wyraz synsemantyczny, wyraz niesamodzielny, wyraz funkcyjny"
+  },
+  {
+   "word": "nationalsozialistischer untergrund",
+   "pos": "phrase",
+   "text": "Narodowosocjalistyczne Podziemie (NSU, skrajnie prawicowa organizacja terrorystyczna w Niemczech)"
+  },
+  {
+   "word": "ganz",
+   "pos": "adv",
+   "text": "zupełnie, całkowicie, wręcz; bardzo, naprawdę (akcentowane); całkiem, dość (nieakcentowane)"
+  },
+  {
+   "word": "wobei",
+   "pos": "adv",
+   "text": "przy czym (w zdaniu podrzędnym); przy czym, podczas czego (w pytaniu); (pot.) chociaż, co prawda, z drugiej strony"
+  },
+  {
+   "word": "a. a.",
+   "pos": "adv",
+   "text": "ad acta (do akt)"
+  },
+  {
+   "word": "darauf",
+   "pos": "adv",
+   "text": "na tym, na nim, na to, na niego (o miejscu); na tym, na to, o tym (o sprawie, celu); potem, po tym, następnie; w odpowiedzi na to, wskutek tego"
+  },
+  {
+   "word": "darüber",
+   "pos": "adv",
+   "text": "nad tym, powyżej; na to, na wierzch; ponad tym, przez to (na drugą stronę); w tym czasie, tymczasem, przy tym; o tym, na ten temat; więcej, powyżej (o liczbie), dłużej (o czasie)"
+  },
+  {
+   "word": "gang und gäbe",
+   "pos": "adv",
+   "text": "na porządku dziennym, powszechnie przyjęty"
+  },
+  {
+   "word": "wieso",
+   "pos": "adv",
+   "text": "dlaczego, czemu, z jakiej racji; (w odpowiedzi) jak to?, skąd ten pomysł"
+  },
+  {
+   "word": "etlich",
+   "pos": "pron",
+   "text": "kilka, kilku, parę, niejeden; (pot.) sporo, niemało, wiele; (w l. poj.) trochę, nieco, pewien"
+  },
+  {
+   "word": "vulgo",
+   "pos": "adv",
+   "text": "vulgo, potocznie, w języku potocznym; (przy nazwie) zwany, alias"
+  },
+  {
+   "word": "drauf und dran",
+   "pos": "adv",
+   "text": "o krok od (zrobienia czegoś), bliski (czegoś), już już (miał coś zrobić)"
+  },
+  {
+   "word": "hieran",
+   "pos": "adv",
+   "text": "w tym miejscu, tutaj, na tym, przy tym, do tego (o miejscu, przedmiocie); na tym, o tym, z tego, po tym (o wspomnianej sprawie)"
+  },
+  {
+   "word": "antwortlich",
+   "pos": "prep",
+   "text": "(przestarz., urz.) w odpowiedzi na"
+  },
+  {
+   "word": "bis auf weiteres",
+   "pos": "adv",
+   "text": "do odwołania, na razie"
+  },
+  {
+   "word": "untertags",
+   "pos": "adv",
+   "text": "(reg.) w ciągu dnia, za dnia"
+  },
+  {
+   "word": "en masse",
+   "pos": "adv",
+   "text": "masowo, w dużych ilościach, en masse; (o ludziach) tłumnie"
+  },
+  {
+   "word": "auf biegen und brechen",
+   "pos": "adv",
+   "text": "za wszelką cenę, na siłę"
+  },
+  {
+   "word": "vornüber",
+   "pos": "adv",
+   "text": "do przodu, naprzód (pochylając się, upadając)"
   }
  ]
 }
