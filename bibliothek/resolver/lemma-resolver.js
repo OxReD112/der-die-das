@@ -20976,7 +20976,19 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     const GENITIVE_ONLY_DETERMINER = /^(?:des|eines|keines|meines|deines|seines|ihres|unseres|eures)$/u;
     const GENITIVE_ER_DETERMINER = /^(?:der|dieser|jener|jeder|aller|einer|keiner|meiner|deiner|seiner|ihrer|unserer|unsrer|eurer)$/u;
     const GENITIVE_PRONOUN = /^(?:meiner|deiner|seiner|ihrer|unser|euer)$/u;
-    function genitiveVerbReading(word, context, candidates) {
+    // Our noun cards by their plural forms and the Dativ plural (the plural + n): Gräber, Gräbern → das Grab. Built once.
+    let pluralFormOwners = null;
+    function nounsByPluralForm() {
+      if (pluralFormOwners) return pluralFormOwners;
+      pluralFormOwners = new Map();
+      for (const e of byId.values()) {
+        if (e?.type !== 'Nomen' || !e.article || typeof e.plural !== 'string') continue;
+        for (const p of e.plural.split(/\s*,\s*/u).map(norm).filter(p => p && p !== '—'))
+          for (const f of new Set([p, p.endsWith('n') ? p : p + 'n'])) { if (!pluralFormOwners.has(f)) pluralFormOwners.set(f,[]); pluralFormOwners.get(f).push(e); }
+      }
+      return pluralFormOwners;
+    }
+    async function genitiveVerbReading(word, context, candidates) {
       const none = {candidates,choice:false};
       const complementsOf = c => c.item?.complements || lightByWordPos.get(`${norm(c.lemma)}|verb`)?.complements || [];
       const verbs = candidates.filter(c => canonicalPos(c.pos) === 'Verb');
@@ -20998,18 +21010,38 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const after = sentence.slice(tokens[end].index + tokens[end][0].length);
       // (an + Akkusativ only — an diesem Tag, an der Mauer are place and time; after the comma only dass / ob — wie / was / wo may open a
       // relative or comparative clause; reviewer 15.12)
-      const otherSign = tokens.slice(start, end + 1).some((t,i,all) => /^(?:daran|dran)$/u.test(norm(t[0])) || norm(t[0]) === 'an' && i + 1 < all.length &&
-          /^(?:den|die|das|einen|eine|ein|keinen|keine|mich|dich|ihn|sie|es|uns|euch|meinen|deinen|seinen|ihren|unseren|euren|meine|deine|seine|ihre|unsere|eure|diesen|diese|dieses|jeden|jede|jedes|alle)$/u.test(norm(all[i+1][0]))) ||
-        /^\s*,\s*(?:dass|daß|ob)(?![\p{L}\p{M}])/iu.test(after);
       let state = 'none';
+      const adverbial = new Set();
       for (let k = start; k <= end; k++) {
-        // (not after a preposition, nor right after a noun — the attribute of that noun: an die Zukunft der Kinder gedacht)
-        if (k === index || k > start && (prepositions.has(low(k-1)) || /^\p{Lu}/u.test(tokens[k-1][0]))) continue;
+        // (not after a preposition; right after a noun a genitive may be the attribute of that noun or the object — am Grab der Opfer
+        // gedacht: the window, unless a sign of the other reading (an die Zukunft der Kinder gedacht))
+        if (k === index || k > start && prepositions.has(low(k-1))) continue;
         const w = low(k), noun = nounAfter(k);
+        // (in the first field — no finite verb before it in the part, one after it — the noun and its Genitiv are one member: the attribute;
+        // Das Buch des Autors ist für Kinder gedacht, Am Ende des Tages habe ich gedacht)
+        // (an adverbial Genitiv before it is no noun to take an attribute: eines Tages der Opfer)
+        if (k > start && /^\p{Lu}/u.test(tokens[k-1][0]) && !adverbial.has(k - 1)) {
+          const finiteAt = j => /^\p{Ll}/u.test(tokens[j][0]) && !DETERMINER_WORD.test(low(j)) && (verbAnalyses.get(low(j)) || []).some(r => r.kind === 'finite');
+          const firstField = !indexRange(start, k - 1).some(finiteAt) && indexRange(k + 1, end).some(j => j !== index && finiteAt(j));
+          if (!firstField && noun >= 0 && (GENITIVE_ONLY_DETERMINER.test(w) || GENITIVE_ER_DETERMINER.test(w))) state = 'both';
+          continue;
+        }
         if (noun >= 0 && (GENITIVE_ONLY_DETERMINER.test(w) || GENITIVE_ER_DETERMINER.test(w))) {
           const n = low(noun);
+          // (before a postposition of the Genitiv the group is its object — des Wetters wegen, der Kinder halber: no object of the verb; not
+          // when a noun group follows it — then it is the preposition of that group: der Opfer wegen des Krieges, wegen großer Not, wegen
+          // drei Morden, wegen 1945)
+          if (noun + 1 <= end && postpositionAt(tokens, noun + 1, "genitive") &&
+            !(noun + 2 <= end && (DETERMINER_WORD.test(low(noun + 2)) || /^\p{Lu}/u.test(tokens[noun + 2][0]) || nounAfter(noun + 1) >= 0 ||
+              (forms.get(low(noun + 2)) || []).some(e => e.type === 'numeral' || e.type === 'Zahlwort') || /\d/u.test(tokenGap(sentence,tokens,noun + 1,noun + 2))))) continue;
           // (adverbial: a noun in -ens — meines Erachtens, meines Wissens —, an adjective noun after des — des Öfteren)
-          if (/ens$/u.test(n) || (modifiers.get(n) || []).some(r => r.kind === 'adjective')) { state = 'both'; continue; }
+          // (and a period noun — eines Tages, eines Abends, des Nachts)
+          // (the Genitiv ending -s or -es off, the -e of the stem kept: Wochenendes; after eines the period noun may close a compound —
+          // eines Sommerabends; after des only the period noun itself — des Nachts, not des Jahrestages)
+          const stems = /s$/u.test(n) ? [n.slice(0,-1), n.slice(0,-2)] : [];
+          const period = stems.some(b => PERIOD_NOUN.test(b) || w === 'eines' && [...b].some((_,i) => b.length - i >= 3 && PERIOD_NOUN.test(b.slice(i))));
+          if (period) adverbial.add(noun);
+          if (/ens$/u.test(n) || period || (modifiers.get(n) || []).some(r => r.kind === 'adjective')) { state = 'both'; continue; }
           if (GENITIVE_ONLY_DETERMINER.test(w)) { state = 'sure'; break; }
           const cards = [...(forms.get(n) || []), ...(lemmas.get(n) || [])].filter(e => e.type === 'Nomen' && e.article);
           if (!cards.length) { state = 'both'; continue; }
@@ -21021,7 +21053,32 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
         if (GENITIVE_PRONOUN.test(w) && /^\p{Ll}/u.test(tokens[k][0]) && noun < 0 && !(k + 1 <= end && /^\p{Lu}/u.test(tokens[k+1][0]))) { state = 'sure'; break; }
       }
+      // (the signs of the other reading — only when a Genitiv was found: the outside lookups stay out of every other gedacht)
+      if (state === 'none') { if (!shared) return none; return {candidates:candidates.filter(c => !genitive.includes(c)),choice:false,later:genitive}; }
+      // (after an + a determiner that may be a Dativ plural — den, diesen, seinen … — the noun by our cards, else by the outside case table (Kaikki);
+      // after the other determiners an Akkusativ only (an die Müllers, an einen Freund) — a sign: a form that may be an Akkusativ — the
+      // singular, a weak masculine singular, the plural: an + Akkusativ may be (an den Urlaub, an den Jungen, an die Kinder); only the Dativ
+      // plural — place and time, no sign (an den Tagen, an den Gräbern); a form with no case known anywhere — a sign only for the window
+      // (an den Mahnmalen))
+      const anNoun = async k => { const noun = nounAfter(k); if (noun < 0) return 'sign';
+        const n = low(noun), cards = [...new Set([...(forms.get(n) || []).filter(e => e.type === 'Nomen' && e.article), ...(nounsByPluralForm().get(n) || [])])];
+        if (cards.length) return cards.some(e => { const word = norm(e.word), plurals = String(e.plural || '').split(/\s*,\s*/u).map(norm).filter(p => p && p !== '—');
+          const weak = e.article === 'der' && (!plurals.length || plurals.some(p => /e?n$/u.test(p)));
+          return word === n || plurals.includes(n) || weak && (word + 'n' === n || word + 'en' === n) || declinedAsAdjective(e); }) ? 'sign' : 'none';
+        let groups = [];
+        try { groups = (await fallback.lookupFacts?.(n))?.groups || []; } catch (_) { groups = []; }
+        const rows = groups.filter(g => !g.kind && canonicalPos(g.pos) === 'Nomen').flatMap(g => Object.values(g.noun?.cases || {}).map(t => t[n]).filter(Boolean));
+        if (!rows.length) return 'maybe';
+        return rows.some(r => [...(r.singular || []), ...(r.plural || [])].includes('accusative')) ? 'sign' : 'none'; };
+      const signs = [];
+      for (let k = start; k <= end; k++) {
+        const t = low(k), next = k + 1 <= end ? low(k+1) : '';
+        signs.push(/^(?:daran|dran)$/u.test(t) ? 'sign' : t === 'an' && /^(?:den|die|das|einen|eine|ein|keinen|keine|mich|dich|ihn|sie|es|uns|euch|meinen|deinen|seinen|ihren|unseren|euren|meine|deine|seine|ihre|unsere|eure|diesen|diese|dieses|jeden|jede|jedes|alle)$/u.test(next) ?
+          ((determinerFeatures(next) || []).some(f => f.case === 'dative' && f.number === 'plural') ? await anNoun(k + 1) : 'sign') : 'none');
+      }
+      const otherSign = signs.includes('sign') || /^\s*,\s*(?:dass|daß|ob)(?![\p{L}\p{M}])/iu.test(after), maybeSign = signs.includes('maybe');
       if (otherSign) state = 'none';
+      else if (maybeSign && state === 'sure') state = 'both';
       if (state === 'sure') return {candidates:candidates.filter(c => !other.includes(c)),choice:false};
       if (!shared) return none;
       if (state === 'none') return {candidates:candidates.filter(c => !genitive.includes(c)),choice:false,later:genitive};
@@ -22539,7 +22596,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           g.meanings.some(note => reference.test(norm(note))));
       });
       candidates=withoutSuperlativeFormRecord(word,context,candidates,inflections);
-      const genitiveRead=genitiveVerbReading(word,context,candidates);candidates=genitiveRead.candidates;
+      const genitiveRead=await genitiveVerbReading(word,context,candidates);candidates=genitiveRead.candidates;
       // (the number of the subject's verb: Mangeln ist anstrengend — das Mangeln; Reisen sind teuer — die Reise)
       candidates=subjectNumberReading(word,context,candidates).candidates;
       const unconfirmed = candidates.filter(c => c.reflexiveUnconfirmed);
