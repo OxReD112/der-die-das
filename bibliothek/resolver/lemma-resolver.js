@@ -27325,7 +27325,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (k + 1 <= to && /^\p{Ll}/u.test(tokens[k][0]) && /^\p{Lu}/u.test(tokens[k+1][0]) && !flat.includes(k+1) && determinerFeatures(tokens[k][0])) continue;
           if (ACCUSATIVE_OBJECT_PRONOUN_WORD.test(keys[k])) return "no";
           if (NOMINATIVE_PRONOUNS.includes(keys[k]) || keys[k] === "man") { yes = true; continue; }
-          if (/^(?:sie|es)$/u.test(keys[k])) { window = true; continue; }
+          // (sie / es opening the sentence is read by the shared subjectNumberAt: Sie ist die Sorgen los — 'sg', the subject; advisor 16.12)
+          if (/^(?:sie|es)$/u.test(keys[k])) { if (opening[k] && subjectNumberAt(sentence, tokens, k)) yes = true; else window = true; continue; }
           // (a name opening the sentence — a capital word with no own card of any kind: the nominative or the accusative by its form —
           // Peter ist seine Sorgen los; advisor 15.12)
           if (opening[k] && /^\p{Lu}/u.test(tokens[k][0]) && !(forms.get(keys[k]) || []).length) { window = true; continue; }
@@ -27338,6 +27339,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             else if (!cs.size || cs.has("nominative")) window = true;
           }
         }
+        // (EXPR_OPEN 48: a noun or a name of the part that the shared subjectNumberAt names the only subject of its verb — Peter ist seine
+        // Sorgen los: 'sg', seine Sorgen can be no subject of ist; Die Familie ist ihre Sorgen los — is the subject: the pattern's group is
+        // the object; null — the number does not decide: the window stays; advisor 16.12)
+        if (!yes && window) for (let k = from; k <= to; k++)
+          if (!flat.includes(k) && !ownGroup.has(k) && /^\p{Lu}/u.test(tokens[k][0]) && !NOMINATIVE_PRONOUNS.includes(keys[k]) && !/^(?:sie|es)$/u.test(keys[k]) &&
+            subjectNumberAt(sentence, tokens, k)) { yes = true; break; }
         return yes ? "yes" : window ? "window" : "no";
       };
       // particle — a word of the pattern has a separable particle at the end of its part (particleEndAt — the reader's own search): a way, read before a
