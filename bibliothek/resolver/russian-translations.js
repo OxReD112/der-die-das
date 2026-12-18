@@ -118,7 +118,7 @@
   // (the word with that part of speech is in Kaikki: dev/lang/check-own-words-ru.cjs) the Russian Wiktionary does not know or
   // translates badly. Display only — the resolver never reads it; asked before the Russian dictionary (lookup), so it also
   // replaces a Wiktionary text. No source link. Read once; missing or broken — no own words (as before), asked again a minute later.
-  const ownWordsUrl = new URL("data/own-words-ru.json?v=202612152224-own-ru-gender", document.currentScript.src);
+  const ownWordsUrl = new URL("data/own-words-ru.json?v=202612180936-own-ru5d", document.currentScript.src);
   let ownWordsFile = null, ownWordsFailedAt = -Infinity;
   function ownWords() {
     if (!ownWordsFile && Date.now() - ownWordsFailedAt < 60000) return Promise.resolve(new Map());
