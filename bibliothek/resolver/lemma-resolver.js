@@ -10389,12 +10389,31 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // Essen wird er nie; advisor 8.12 (а))
         return {rows, open: !pronounSubject || k === s0 && noun};
       }
+      // (our adjective / adverb entry with this form, or the external dictionary's — überlegen, verlegen)
+      const adjectiveOrAdverbReading = async word => { if (adjectivalForm(word)) return true; let facts = [];
+        try { facts = await lexicalLookup(word,'werdenGroup'); } catch (_) { facts = []; }
+        return facts.some(g => !g.kind && !g.unresolved && ['Adjektiv','Adverb'].includes(canonicalPos(g.pos)) && norm(g.word) === norm(word)); };
       for (const head of heads) {
         if (head.e.word === "werden" && infinitiveWerden(head.i)) continue;
         if (futurePassiveAux.has(head.i)) continue;
         const front = await frontedInfinitive(head);
         let tail = front ? head.i-1 : head.i === end ? end-1 : end;
         if (!front && (tail <= start || tail === head.i)) continue;
+        // (a zu-infinitive closing the part without a comma before it — the comma is optional there: the plain infinitive right before it is the
+        // group's last verb — Er wird versuchen zu arbeiten, …, weil er versuchen wird zu arbeiten; not a participle — Er wird gebeten zu
+        // kommen; only Präsens / Konjunktiv II — wurde + infinitive is no Futur; advisor 18.12, class 1)
+        if (!front && head.e.word === "werden" && (zuInf(tail) || norm(tokens[tail-1]?.[0] ?? "") === "zu") &&
+            tenses(head.e,head.i).some(t => t.includes("Präsens") || t.includes("Konjunktiv II"))) {
+          const zuStart = zuInf(tail) ? tail : tail-1;
+          for (let k = zuStart-1; k > start-1 && k >= 0; k--) {
+            if (k === head.i) continue;
+            if (!/^\s+$/u.test(tokenGap(clause.sentence,tokens,k,k+1))) break;
+            // (not a word that is also an own adjective — ganz verlegen bei dem Gedanken zu tanzen, überlegen bei dem Versuch; reviewer 18.12)
+            if (/^\p{Ll}/u.test(tokens[k][0]) && infinitives(k).length && await adjectiveOrAdverbReading(tokens[k][0])) break;
+            if (/^\p{Ll}/u.test(tokens[k][0]) && infinitives(k).length && !participles(k).length && !zuInf(k) && norm(tokens[k-1]?.[0] ?? "") !== "zu") { tail = k; break; }
+            if (/^\p{Ll}/u.test(tokens[k][0]) && (infinitives(k).length || participles(k).length)) break;
+          }
+        }
         if (!front && head.e.word === "werden" && !werdenGroupPair(tokens, head.i, tail)) continue;
         // (the participle before a prepositional phrase / zu-infinitive after it; not a participle that is
         // also an own adjective — wurde gereizt wegen der Hitze, wurde ausgelassen vor Freude)
