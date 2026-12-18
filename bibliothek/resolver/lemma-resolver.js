@@ -21096,15 +21096,62 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // the subject); no row (Mangeln und Bügeln, Eine Menge Leute); a verb whose form has one number for a noun subject (ist, macht, steht /
     // sind, stehen, können; lachten — wir / sie only, möge — not in our tables: none).
     // 'sg' | 'pl' | null (silent). Shared: the expressions read the subject of their verb by it too.
+    // (the card types of a word that is never a subject — adverbs, prepositions, conjunctions, particles)
+    const NO_SUBJECT_WORD_TYPES = new Set(["Adverb","adverb","preposition","Konjunktion","particle","Partikel"]);
     const NOMINATIVE_PRONOUN_WORD = /^(?:ich|du|er|sie|es|wir|ihr|man|wer|was|das|dies|dieses|der|die|jemand|niemand|alles|nichts|etwas|einer|eine|eines|keiner|keine|keines|jeder|jede|jedes|beide|alle|viele|manche|welche|einige|mehrere|andere|selbst)$/u;
     // (personal and reflexive forms that are never a Nominativ — the object pronouns that are no subject pronoun: legte sich, gab mir)
     const objectOnlyPronoun = w => (PERSONAL_OBJECT_PRONOUN.test(w) || DATIVE_ONLY_PRONOUN_WORD.test(w) || ACCUSATIVE_REFLEXIVE_WORD.test(w)) && !SUBJECT_PRONOUN_WORD.test(w);
     const SUBJECT_NUMBER_PART = FINITE_ALONE_PART;
+    // The cases the determiner of the noun at i shows (advisor 4.12, п. 9а; shared by the expressions and subjectNumberAt): the nearest
+    // determiner before it within its unit (inUnit) over lower-case words (einen kurzen Blick), its features (the shared determinerFeatures)
+    // that agree with our noun card of the word — its gender by the article, the singular; its plural form the plural. No determiner, or no
+    // noun card — an empty set.
+    function determinerCasesOf(tokens, i, inUnit) {
+      const key = norm(tokens[i][0]);
+      const nouns = (forms.get(key) || []).filter(e => e.type === "Nomen");
+      const readings = [...nouns.filter(e => norm(e.word) === key).map(e => ({number:"singular", gender:ARTICLE_GENDER[e.article] || null})),
+        ...nouns.filter(e => e.plural && norm(e.plural) === key).map(() => ({number:"plural", gender:null}))];
+      for (let j = i - 1; j >= 0 && j >= i - 4 && inUnit(j); j--) {
+        const features = determinerFeatures(tokens[j][0]);
+        if (features) return new Set(features.filter(f => readings.some(r => f.number === r.number && (r.number === "plural" || !r.gender || f.gender === r.gender)))
+          .map(f => f.case));
+        if (!/^\p{Ll}/u.test(tokens[j][0])) break;
+      }
+      return new Set();
+    }
+    // May the word stand before a noun as its determiner — by the shared tables, no list of words (advisor 18.12): a determiner of our
+    // article cards (determinerFeatures: manche, welche), a word of the class indefinite-quantity (etwas Wasser, viel Geld), or a pronoun
+    // card declined in the plural with the strong endings of a determiner — Nominativ -e, Dativ -en, Genitiv -er of one stem (viele,
+    // einige, mehrere, andere Bücher); jemand, wer, man — not.
+    function mayBeDeterminerWord(w) {
+      const key = norm(w);
+      if (determinerFeatures(key) || indefiniteQuantity?.has(key)) return true;
+      return (forms.get(key) || []).some(e => e.type === "Pronomen" && (Array.isArray(e.forms) ? e.forms : []).some(t => {
+        const first = c => String((t?.rows?.[c] || [])[0] || "").split(/\s*\/\s*/u)[0];
+        const n = first("Nominativ"), d = first("Dativ"), g = first("Genitiv");
+        return /e$/u.test(n) && d === n + "n" && g === n + "r";
+      }));
+    }
     function subjectNumberAt(sentence, tokens, index) {
       if (!tokens[index] || !/^\p{Lu}\p{Ll}/u.test(tokens[index][0])) return null;
       const start = partStartAt(sentence,tokens,index,SUBJECT_NUMBER_PART), end = partEndAt(sentence,tokens,index,SUBJECT_NUMBER_PART);
       const low = k => norm(tokens[k][0]);
       const spaced = (a,b) => /^\s+$/u.test(tokenGap(sentence,tokens,a,b));
+      // (only a word that may be a subject has a number: a noun or a name, a pronoun, a verb (its infinitive as a noun: Mangeln), an
+      // adjective (die Alte) — or a word of no card of ours; a capital word whose cards are adverbs, prepositions, conjunctions or particles
+      // only has none: Hierbei kann man das sehen, Dabei …, Deshalb …; advisor 18.12)
+      const cards = forms.get(low(index)) || [];
+      if (cards.length && cards.every(e => NO_SUBJECT_WORD_TYPES.has(e.type))) return null;
+      // (a general rule of the function, for every position of the subject: its own determiner shows no Nominativ by our noun card — den
+      // zukünftigen Festplatz, den Kindern, des Versuches: no subject; for a noun of no card of ours, a determiner of no Nominativ at all —
+      // den, dem, des; review of EXPR_OPEN 60, 18.12)
+      const own = determinerCasesOf(tokens, index, j => j >= start);
+      if (own.size && !own.has("nominative")) return null;
+      for (let j = index - 1; j >= start && j >= index - 4; j--) {
+        const features = determinerFeatures(tokens[j][0]);
+        if (features) { if (features.length && !features.some(f => f.case === "nominative")) return null; break; }
+        if (!/^\p{Ll}/u.test(tokens[j][0])) break;
+      }
       // the number of the finite verb at k for a noun subject, or null
       const verbNumber = k => {
         // (a lowercase verb form may share its spelling with a noun — stehen / das Stehen; the capital first word of a question may not)
@@ -21123,10 +21170,45 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a part closed by a coordinator with no mark — Die Bilder malte und signierte Franz …: the subject may stand in the next part)
       if (end + 1 < tokens.length && /^\s*$/u.test(tokenGap(sentence,tokens,end,end+1))) return null;
       const question = /^[\s»«"“”„'’)]*\?/u.test(end + 1 < tokens.length ? tokenGap(sentence,tokens,end,end+1) : sentence.slice(tokens[end].index+tokens[end][0].length));
-      let first, verb;
+      // (a determiner before its noun is no pronoun: die in «ist die Leidenschaft»)
+      const beforeNoun = k => { let j = k + 1;
+        while (j <= end && spaced(j-1,j) && /^\p{Ll}/u.test(tokens[j][0]) && (forms.get(low(j)) || []).some(e => e.type === "Adjektiv")) j++;
+        return j <= end && spaced(j-1,j) && /^\p{Lu}/u.test(tokens[j][0]); };
+      // Can the lowercase word at k be a subject by itself — a personal pronoun always (sie Gott, wir Montag); a word that may be a determiner,
+      // a pronoun or a numeral unless a noun follows it (diese, jener, derselbe, ein anderer, zwei, irgendwer)?
+      // (a word that may be a Nominativ pronoun and is never a determiner by the shared tables (mayBeDeterminerWord) — jemand, wer, man —
+      // is a Nominativ by itself before a noun too: hat jemand Peter gegeben; viele, einige, etwas before a noun are its determiner;
+      // beforeNounToo: any such word, a determiner one too — between the verb and the group after it: hat beide / irgendwer / derselbe
+      // Reisen versprochen; review 18.12)
+      const pronounLike = (k, {beforeNounToo = false} = {}) => SUBJECT_PRONOUN_WORD.test(low(k)) ||
+        NOMINATIVE_PRONOUN_WORD.test(low(k)) && !DETERMINER_WORD.test(low(k)) && !mayBeDeterminerWord(low(k)) || !objectOnlyPronoun(low(k)) && (NOMINATIVE_PRONOUN_WORD.test(low(k)) || DETERMINER_WORD.test(low(k)) ||
+        /^(?:der|die|das)selb|^irgend/u.test(low(k)) || /^\d/u.test(tokens[k][0]) ||
+        (forms.get(low(k)) || []).some(e => e.type === "Pronomen" || e.type === "numeral" || e.type === "Zahlwort")) && (beforeNounToo || !beforeNoun(k));
+      let first, verb, after = false;
       if (index + 1 <= end && spaced(index,index+1) && /^\p{Ll}/u.test(tokens[index+1][0]) && verbNumber(index+1)) { first = start; verb = index + 1; }
       else if (question && start < index && verbNumber(start)) { first = start + 1; verb = start; }
-      else return null;
+      else {
+        // (EXPR_OPEN 60, advisor 18.12: the subject after the finite verb in the second place — Seine Sorgen ist Peter los, Die Entscheidungen
+        // hat gestern Peter getroffen: the first finite form of the part stands after its first field, before the noun's group over lowercase
+        // words that are no finite form (gestern); the noun's group — a determiner, then adjectives)
+        let g = index;
+        while (g - 1 > start && spaced(g-1,g) && /^\p{Ll}/u.test(tokens[g-1][0]) && !DETERMINER_WORD.test(low(g-1)) && (forms.get(low(g-1)) || []).some(e => e.type === "Adjektiv")) g--;
+        // (a determiner that may stand alone as a Nominativ — beide, alle, jeder, manche — is no part of the group here: haben beide Peter;
+        // a word of the determiner spelling with no determiner card — jedermann — neither)
+        if (g - 1 > start && spaced(g-1,g) && /^\p{Ll}/u.test(tokens[g-1][0]) && DETERMINER_WORD.test(low(g-1)) && determinerFeatures(tokens[g-1][0]) &&
+          !(NOMINATIVE_PRONOUN_WORD.test(low(g-1)) && !ARTICLE_WORD.test(low(g-1)))) g--;
+        let v = -1;
+        for (let k = start + 1; k < g; k++) if (/^\p{Ll}/u.test(tokens[k][0]) && (verbAnalyses.get(low(k)) || []).some(r => r.kind === "finite")) { v = k; break; }
+        if (v < 0 || !verbNumber(v)) return null;
+        // (no preposition, contraction or determiner among the lowercase words right before the verb — the form is an attribute in a group
+        // then: bei besonders gefährdeten Patienten; between the verb and the group no preposition (mit Reisen, im Jahre) and no pronoun that
+        // may be a Nominativ by itself (jemand, wer, beide, irgendwer, derselbe — hat jemand Reisen versprochen; pronounLike without its
+        // noun exception) and no word of no card of ours (nix, jedermann — what it is is not known); review 18.12)
+        for (let k = v - 1; k >= start && /^\p{Ll}/u.test(tokens[k][0]); k--) if (prepositions.has(low(k)) || contractionArticle(low(k)) || DETERMINER_WORD.test(low(k))) return null;
+        for (let k = v + 1; k < g; k++) if (!/^\p{Ll}/u.test(tokens[k][0]) || (verbAnalyses.get(low(k)) || []).some(r => r.kind === "finite") ||
+          DETERMINER_WORD.test(low(k)) || pronounLike(k, {beforeNounToo:true}) || !(forms.get(low(k)) || []).length || prepositions.has(low(k)) || contractionArticle(low(k)) || !spaced(k,k+1)) return null;
+        first = g; verb = v; after = true;
+      }
       for (let k = first; k < index; k++) if (!attribute(k,first) || !spaced(k,k+1)) return null;
       if (verb === start && !spaced(start,first)) return null;
       const number = verbNumber(verb);
@@ -21151,7 +21233,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (a plural verb of a copula agrees with a plural predicate as well: Mein Hobby sind Reisen — any other noun may be the subject)
         if (number === "pl" && copula) return true;
         // (a determiner of a masculine Nominativ singular before the noun: der Funken, der Glauben — variant forms beside the headword)
-        if (number === "sg" && k > start && (determinerFeatures(tokens[k-1][0]) || []).some(f => f.case === "nominative" && f.gender === "masculine" && f.number === "singular")) return true;
+        // (only a form that is no singular headword of ours: der Firma stays a Genitiv / Dativ of die Firma)
+        if (number === "sg" && k > start && !(forms.get(low(k)) || []).some(e => e.type === "Nomen" && norm(e.word) === low(k)) &&
+          (determinerFeatures(tokens[k-1][0]) || []).some(f => f.case === "nominative" && f.gender === "masculine" && f.number === "singular")) return true;
+        // (its determiner shows no Nominativ by our noun card — den Hund, der Firma after a noun: no subject; advisor 18.12)
+        const cases = determinerCasesOf(tokens, k, j => j >= start);
+        if (cases.size && !cases.has("nominative")) return false;
         // (a measure noun after a numeral takes a plural verb in its singular form: zehn Mann, drei Glas)
         if (k > start && (/^\d/u.test(tokens[k-1][0]) || (forms.get(low(k-1)) || []).some(e => e.type === "numeral" || e.type === "Zahlwort"))) return true;
         const cards = (forms.get(low(k)) || []).filter(e => e.type === "Nomen");
@@ -21160,15 +21247,6 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return cards.some(e => number === "sg" ? norm(e.word) === w :
           String(e.plural || "").split(/\s*,\s*/u).map(norm).includes(w));
       };
-      // (a determiner before its noun is no pronoun: die in «ist die Leidenschaft»)
-      const beforeNoun = k => { let j = k + 1;
-        while (j <= end && spaced(j-1,j) && /^\p{Ll}/u.test(tokens[j][0]) && (forms.get(low(j)) || []).some(e => e.type === "Adjektiv")) j++;
-        return j <= end && spaced(j-1,j) && /^\p{Lu}/u.test(tokens[j][0]); };
-      // Can the lowercase word at k be a subject by itself — a personal pronoun always (sie Gott, wir Montag); a word that may be a determiner,
-      // a pronoun or a numeral unless a noun follows it (diese, jener, derselbe, ein anderer, zwei, irgendwer)?
-      const pronounLike = k => SUBJECT_PRONOUN_WORD.test(low(k)) || !objectOnlyPronoun(low(k)) && (NOMINATIVE_PRONOUN_WORD.test(low(k)) || DETERMINER_WORD.test(low(k)) ||
-        /^(?:der|die|das)selb|^irgend/u.test(low(k)) || /^\d/u.test(tokens[k][0]) ||
-        (forms.get(low(k)) || []).some(e => e.type === "Pronomen" || e.type === "numeral" || e.type === "Zahlwort")) && !beforeNoun(k);
       // (a part that ends on a comma, dash, bracket or colon, not on . ! ? — the subject may stand past the mark: after an insertion (Die
       // Herde bewacht, wie immer, der Hund; …, so viel ich weiß, der Nachbar) or as a row that goes on (Die Herde hüteten Vater, Mutter und
       // ich): none, unless every later part of the sentence has a finite verb of its own (Die Herde graste, die Hirten schliefen))
@@ -21188,6 +21266,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       for (let k = start; k <= end; k++) {
         if (k === verb || k >= Math.min(first,index) && k <= index || inPrepositionGroup(k)) continue;
+        // (the first field's determiner before its noun — Seine Sorgen, Die Entscheidungen — belongs to the noun, read there)
+        if (after && DETERMINER_WORD.test(low(k)) && beforeNoun(k)) continue;
         if (COORDINATORS_WITHOUT_COMMA.includes(low(k))) return null;
         if (/^\p{Lu}/u.test(tokens[k][0]) ? mayBeSubject(k) : pronounLike(k)) return null;
       }
@@ -27526,17 +27606,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // The cases the determiner of the noun at i shows (advisor 4.12, п. 9а): the nearest determiner before it in its part over lower-case
       // words (einen kurzen Blick), its features (the shared determinerFeatures) that agree with our noun card of the word — its gender by
       // the article, the singular; its plural form the plural. No determiner, or no noun card — an empty set.
-      const determinerCasesAt = i => {
-        const nouns = (forms.get(keys[i]) || []).filter(e => e.type === "Nomen");
-        const readings = [...nouns.filter(e => norm(e.word) === keys[i]).map(e => ({number:"singular", gender:ARTICLE_GENDER[e.article] || null})),
-          ...nouns.filter(e => e.plural && norm(e.plural) === keys[i]).map(() => ({number:"plural", gender:null}))];
-        for (let j = i - 1; j >= 0 && j >= i - 4 && clause[j] === clause[i]; j--) {
-          const features = determinerFeatures(tokens[j][0]);
-          if (features) return new Set(features.filter(f => readings.some(r => f.number === r.number && (r.number === "plural" || !r.gender || f.gender === r.gender)))
-            .map(f => f.case));
-          if (!/^\p{Ll}/u.test(tokens[j][0])) break;
-        }
-        return new Set(); };
+      const determinerCasesAt = i => determinerCasesOf(tokens, i, j => clause[j] === clause[i]);
       // The occurrences of one part of an expression in the sentence (its words, alternatives, reflexive / zu-infinitive / pronoun forms),
       // with the conditions above.
       const occurrences = async (part, expression = false, m = null) => {
