@@ -1300,7 +1300,8 @@ function apostropheText(text) {
   //   dict.mayBe(spelling) -> boolean     cheap prefilter (false = surely in no dictionary)
   //   dict.blocked(spelling) -> boolean   an own function word / preposition / adverb card or a verb particle (never a part)
   //   dict.ru(lemma, pos) -> Promise<string | {text, labels}>  the Russian meanings ('' when there is none); an external word
-  //        with usage labels gives them too: labels {shown meaning: [codes]} (rude meanings of a part)
+  //        with usage labels gives them too: labels {shown meaning: [codes]} (rude meanings of a part). The split is chosen by them,
+  //        so the German Wiktionary supplement of the Russian dictionary is not read (lookup {parsing:true}, advisor 16.12)
   //   dict.gender(lemma) -> Promise<'der'|'die'|'das'|null>  one singular gender of an external noun
   //   dict.prefix(spelling) -> Promise<{meanings, rudeLabel?, ownText?, ru?} | null>  a light record «spelling-» (own texts, ownText), else
   //                                the English dictionary's prefix record (inter-, homo-): its meanings without a rude one, all of them with
@@ -4589,7 +4590,7 @@ function apostropheText(text) {
         const own=rows.some(r=>r.entry&&!reflexiveEntries.has(r.entry));
         let plain=own||rows.some(r=>r.candidate&&!/^sich\s/u.test(norm(r.candidate.lemma||'')));
         if(!own&&rows.some(r=>r.candidate&&!/^sich\s/u.test(norm(r.candidate.lemma||'')))&&typeof window!=='undefined'&&window.BibliothekRussianTranslations?.lookup){
-          let ru=null;try{ru=await window.BibliothekRussianTranslations.lookup(base,'verb');}catch(_){ru=null;}
+          let ru=null;try{ru=await window.BibliothekRussianTranslations.lookup(base,'verb',{parsing:true});}catch(_){ru=null;}
           const meanings=(ru?.meanings||[]).map(String);
           // Is a meaning marked reflexive (starts with «sich»)?
           if(meanings.length){const marked=m=>/^\(?sich\b/u.test(m.trim());
@@ -5988,7 +5989,7 @@ function apostropheText(text) {
           const own = (lemmas.get(norm(lemma)) || []).find(e => e.type === pos);
           if (own) return String(own.translation_ru || "");
           try {
-            const r = await window.BibliothekRussianTranslations?.lookup(lemma,{Nomen:"noun",Adjektiv:"adj",Verb:"verb"}[pos]);
+            const r = await window.BibliothekRussianTranslations?.lookup(lemma,{Nomen:"noun",Adjektiv:"adj",Verb:"verb"}[pos],{parsing:true});
             // a meaning that is a name (the source marks it: Runkel «Рункель», a town) is no meaning of a part
             const names = new Set(r?.names || []);
             const text = r ? (r.shown || r.meanings || []).filter(m => !names.has(m)).join("; ") : "";

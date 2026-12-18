@@ -25,11 +25,11 @@
   // hasWhole(word, language) -> Promise<boolean>: «maybe» — the Russian record may then be asked (lookup); false — surely
   // not. Only the Russian interface: for another language false, and nothing is downloaded. The file (~73 KB gzip) is read
   // once, at the first question. No reader code asks it yet (the second resolver chat decides where).
-  const wholeWordsUrl = new URL("data/ru-whole-words.json?v=20261122-ru-whole-1", document.currentScript.src);
+  const wholeWordsUrl = new URL("data/ru-whole-words.json?v=20261216-ru-supplement-1", document.currentScript.src);
   let wholeWords = null;
   // Version in the data addresses (26.10.2026): the reader's data cache (bibliothek/dictionary-cache-sw.js) keeps a
   // versioned file for good — a changed part or manifest needs a new version here (dev/bibliothek/tools/data-versions.json).
-  const version = "1024-3";
+  const version = "1024-4";
   // D19 (16.10.2026): bounded like the parts in fallback-dictionary.js; an
   // evicted part is requested again when needed (same file, same result).
   const partLimit = 60;
@@ -159,7 +159,10 @@
     return {language:"ru", source:"", own:true, entries:[{word:row.word, pos, senses:[{glosses:meanings}], shown:meanings}], meanings,
       ...(Object.keys(reflexive).length ? {reflexive} : {})};
   }
-  async function lookup(lemma, partOfSpeech) {
+  // (advisor 16.12, variant (c)) {parsing:true}: a question of the resolver that decides by the answer (the choice of a compound split, a
+  // reflexive reading) — the records of the German Wiktionary supplement (source de.wiktionary) are not read; the cards are chosen by
+  // our dictionary and the English one only (principle 4). Every other question (the text of a card, a whole word) reads them.
+  async function lookup(lemma, partOfSpeech, {parsing = false} = {}) {
     const word = String(lemma || "").normalize("NFC").trim(), pos = posOf(partOfSpeech);
     if (!word || !pos) return null;
     const own = await ownWord(word, pos);
@@ -172,7 +175,7 @@
       ? [word.charAt(0).toUpperCase() + word.slice(1),word,...(word.includes("-") ? [word.split("-").map(p => p.charAt(0).toUpperCase() + p.slice(1)).join("-")] : [])]
       : [word,word.toLowerCase()])];
     for (const spelling of spellings) {
-      const matched = (await records(spelling)).filter(row => row.word === spelling && row.pos === pos);
+      const matched = (await records(spelling)).filter(row => row.word === spelling && row.pos === pos && !(parsing && row.source === "de.wiktionary"));
       const hidden = matched.length ? await hiddenParts() : new Map();
       const known = matched.some(row => row.senses.some(s => Array.isArray(s.labels) && s.labels.length)) ? await abbreviations() : new Map();
       // G45 (2), reference 2.A (user 22.10): a label at the start of a gloss (G17, a706d75: [gloss index, cut, codes]) is shown
