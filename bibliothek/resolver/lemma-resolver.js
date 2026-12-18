@@ -1103,6 +1103,7 @@ function apostropheText(text) {
     {id:'internal-capital-noun',stage:'initial',kind:'preference',group:'grammar'},
     {id:'address-adjective-before-name',stage:'initial',kind:'preference',group:'grammar'},
     {id:'sentence-initial-noun-in-clause',stage:'initial',kind:'preference',group:'grammar'},
+    {id:'imperative-after-und-object',stage:'initial',kind:'preference',group:'grammar'},
     {id:'sentence-initial-finite-verb',stage:'initial',kind:'preference',group:'grammar'},
     {id:'object-predicative-adjective',stage:'initial',kind:'preference',group:'grammar'},
     {id:'lexical-adverb-modifier',stage:'initial',kind:'preference',group:'grammar'},
@@ -3128,6 +3129,23 @@ function apostropheText(text) {
     const NO_DERIVED_IMPERATIVE = new Set(["sein","haben","werden","wissen","können","müssen","dürfen","sollen","wollen","mögen","möchten"]);
     // (kept apart from separatedForms, which other rules read as «a verb form»: only the bracket scanner takes them)
     const imperativeCache = new Map(), imperativeSeparated = new Map();
+    // The regular du imperative of the simple verb key from a Präsens table whose forms begin with the simple verb's form (its own table,
+    // or the table of a separable card: wachst auf — wach); null without the du / er forms.
+    function duImperativeOfTable(key, table) {
+      // The first word of the Präsens form of a person.
+      const first = person => norm(String(table["Präsens"]?.[person] || "")).split(/\s+/u)[0];
+      const du = first("du"), er = first("er/sie/es"), stem = key.replace(/(?:e?n)$/u,"");
+      if (!du || !er) return null;
+      if (/i/u.test(er) && !/i/u.test(stem)) return du === er ? er.replace(/t$/u,"") : du.replace(/st$/u,"");
+      return /[dt]$/u.test(stem) || /[mn]$/u.test(stem) && !/(?:mm|nn|[aeiouäöü]h?[mn]|[lr][mn])$/u.test(stem) ? stem + "e" : stem;
+    }
+    // Is the word at i a second imperative after «und / oder» — the sentence opens with an imperative (Sei / Seid / Seien …, no indicative
+    // form of it) and no subject pronoun stands before the word: Sei nicht faul und wach endlich auf!, Sei so gut und leer den Eimer!
+    function imperativeRowAfterAnd(tokens, i) {
+      const first = verbAnalyses.get(norm(tokens[0][0])) || [];
+      return i > 1 && ["und","oder"].includes(norm(tokens[i-1][0])) && first.some(a => a.kind === "imperative") &&
+        !first.some(a => a.kind === "finite" && a.tense !== "Konjunktiv I") && !tokens.slice(1,i-1).some(t => SUBJECT_PRONOUNS.has(norm(t[0])));
+    }
     // The du imperative forms of a simple verb (see above), as a set.
     function duImperatives(simple) {
       const key = norm(simple);
@@ -3137,12 +3155,8 @@ function apostropheText(text) {
         for (const card of (lemmas.get(key) || []).filter(e => e.type === "Verb" && norm(e.word) === key)) {
           const table = formsOf(card), own = norm(String(table.Imperativ?.du || "")).replace(/[.!?]+$/u,"").split(/\s+/u)[0];
           if (own) { out.add(own); continue; }
-          // The first word of the Präsens form of a person.
-          const first = person => norm(String(table["Präsens"]?.[person] || "")).split(/\s+/u)[0];
-          const du = first("du"), er = first("er/sie/es"), stem = key.replace(/(?:e?n)$/u,"");
-          if (!du || !er) continue;
-          if (/i/u.test(er) && !/i/u.test(stem)) out.add(du === er ? er.replace(/t$/u,"") : du.replace(/st$/u,""));
-          else out.add(/[dt]$/u.test(stem) || /[mn]$/u.test(stem) && !/(?:mm|nn|[aeiouäöü]h?[mn]|[lr][mn])$/u.test(stem) ? stem + "e" : stem);
+          const derived = duImperativeOfTable(key, table);
+          if (derived) out.add(derived);
         }
       // warten keeps its colloquial short imperative wart beside warte (wart nur ab — abwarten, wart nur ein Weilchen); the stems in -t / -d
       // otherwise keep their -e (rede, bete). Only this verb: its short form is frequent.
@@ -3156,7 +3170,14 @@ function apostropheText(text) {
       if (entry.type !== "Verb" || !entry.separable_prefix || /\s/u.test(norm(entry.word)) || formsOf(entry).Imperativ?.du || entry.imperative === "none") continue;
       const prefix = norm(entry.separable_prefix), word = norm(entry.word);
       if (!word.startsWith(prefix) || word === prefix) continue;
-      for (const stem of duImperatives(word.slice(prefix.length))) {
+      // (the simple verb without a card of ours — aufwachen, wachen: the stem from the separable card's own Präsens, wachst auf — wach)
+      const simple = word.slice(prefix.length);
+      let stems = duImperatives(simple);
+      if (!stems.length && !NO_DERIVED_IMPERATIVE.has(simple) && REGULAR_INFINITIVE_SHAPE.test(simple)) {
+        const own = duImperativeOfTable(simple, formsOf(entry));
+        stems = own && /^[\p{Ll}]+$/u.test(own) ? [own] : [];
+      }
+      for (const stem of stems) {
         const pairs = imperativeSeparated.get(stem) || [];
         if (!pairs.some(pair => pair.entry.id === entry.id && pair.prefix === prefix)) pairs.push({entry,prefix,imperative:true});
         imperativeSeparated.set(stem,pairs);
@@ -7132,7 +7153,10 @@ function apostropheText(text) {
         const objectOpening = i > 0 && /^(?:das|dies|den|dem)$/u.test(norm(tokens[i-1][0])) && /^\s+$/u.test(gapBefore) &&
           (i === 1 || GAP_SENTENCE_OPEN_BRACKET_DASHES_ELLIPSIS_QUOTES_ALL.test(gapBeforeAdverb)) && /^\p{Ll}/u.test(tokens[i][0]) &&
           !SUBJECT_PRONOUNS.has(norm(tokens[i+1]?.[0] ?? ""));
-        const clauseOpening = (i === 0 || GAP_SENTENCE_OPEN_BRACKET_DASHES_ELLIPSIS_QUOTES_ALL.test(gapBefore) || ["und","oder"].includes(norm(tokens[i-1][0])) || adverbOpening || objectOpening) && !ownOther &&
+        // (a word with an own other card may still be the second imperative after «und / oder» when the sentence opens with an imperative —
+        // Sei nicht faul und wach endlich auf!; Er war müde und wach — no)
+        const imperativeAfterAnd = imperativeRowAfterAnd(tokens,i);
+        const clauseOpening = (i === 0 || GAP_SENTENCE_OPEN_BRACKET_DASHES_ELLIPSIS_QUOTES_ALL.test(gapBefore) || ["und","oder"].includes(norm(tokens[i-1][0])) || adverbOpening || objectOpening) && (!ownOther || imperativeAfterAnd) &&
           !["ich","er","wir","man"].includes(norm(tokens[i+1]?.[0] ?? ""));
         // (a direction particle stays one although it is also an adjective: Komm rein! — rein «чистый»)
         const imperativeParticle = prefix => (DIRECTION_PARTICLE.test(prefix) || !(forms.get(prefix) || []).some(e => e.type === "Adjektiv" && norm(e.word) === prefix)) && !SHORT_PRONOMINAL_ADVERB.test(prefix);
@@ -19618,6 +19642,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // a finite form before a personal pronoun or in a clause closed by ! or ?
       // is a verb in first position (Macht weiter so!). Otherwise (headlines)
       // the reader keeps the choice.
+      // A second imperative after «und» with its object right after it: Sei so gut und leer den Eimer! — the verb; without an object (Sei so
+      // gut und leer!, Sei stark und mutig!) the rule says nothing.
+      'imperative-after-und-object'(f) {
+        if (!f.verbs.length || !f.adjectives.length || !/^\p{Ll}/u.test(f.word) || !imperativeRowAfterAnd(f.tokens,f.index)) return undefined;
+        const {tokens,index} = f;
+        // (a determiner that may be accusative — not des / dem / der / eines …: Sei froh und leer des Kummers — the adjective with its Genitiv)
+        if (index + 1 >= tokens.length || !/^\p{Ll}/u.test(tokens[index+1][0]) ||
+          !/^(?:den|die|das|(?:ein|kein|mein|dein|sein|ihr|unser|euer|eur)(?:e|en)?|(?:dies|jen)(?:e|en|es))$/u.test(wordAt(tokens,index+1)) ||
+          GAP_SENTENCE.test(tokenGap(f.sentence,tokens,index,index+1))) return undefined;
+        // (a finite form of the candidate — an imperative of ours, or an outside verb's form: leeren — as the sentence-initial rule reads it)
+        const imperatives = f.verbs.filter(c => f.candidateFinite(c) ||
+          (verbAnalyses.get(norm(f.word)) || []).some(a => a.kind === "imperative" && a.entry?.id === c.dictionaryId));
+        return imperatives.length ? f.choose(imperatives,"imperative-after-und-object") : undefined;
+      },
       'sentence-initial-finite-verb'(f) {
         if (!f.nouns.length || !f.verbs.length || !/^[A-ZÄÖÜ]/u.test(f.word) || !f.startsUtterance) return undefined;
         const {tokens,index,end,sentence,word} = f;
@@ -19915,14 +19953,41 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const {tokens,index} = f, form = norm(f.word);
         // (after «und» and an own adjective of ours the word is its second predicate — the finite sein / werden before them, with no
         // mark in between, counts: Ihm war angst und bange, Mir wurde angst und bange)
-        const beforeAnd = index - 2;
-        let andPredicate = false, andSein = "";
-        if (wordAt(tokens,index-1) === "und" && beforeAnd >= 0 && /^\p{Ll}/u.test(tokens[beforeAnd][0]) &&
-          (forms.get(wordAt(tokens,beforeAnd)) || []).some(e => e.type === "Adjektiv" && norm(e.word) === wordAt(tokens,beforeAnd)) &&
-          !(verbAnalyses.get(wordAt(tokens,beforeAnd)) || []).length && !GAP_SENTENCE.test(tokenGap(f.sentence,tokens,beforeAnd,index)))
-          for (let i = beforeAnd - 1; i >= 0 && !GAP_SENTENCE.test(tokenGap(f.sentence,tokens,i,i+1)); i--)
-            if (SEIN_FINITE_OR_GEWESEN.test(wordAt(tokens,i)) || AUX_HINT_WERDEN.test(wordAt(tokens,i))) { andPredicate = true; andSein = wordAt(tokens,i); break; }
-        if (!andPredicate && !f.clauseVerbs.some(e => e.word === "sein")) return undefined;
+        // A row over «und / oder» — of adverbs (körperlich und geistig überlegen) or of predicates (gewachsen und überlegen): the words
+        // before the coordinator are lowercase, with an adjective or adverb card of their own form and no finite verb form of it.
+        const rowWord = i => /^\p{Ll}/u.test(tokens[i][0]) && (forms.get(wordAt(tokens,i)) || []).some(e => ["Adjektiv","Adverb"].includes(e.type) && norm(e.word) === wordAt(tokens,i)) &&
+          !(verbAnalyses.get(wordAt(tokens,i)) || []).some(r => r.kind === "finite" || r.kind === "imperative");
+        let andPredicate = false, andSein = "", sawAnd = false;
+        for (let i = index - 1; i >= 0 && !GAP_SENTENCE.test(tokenGap(f.sentence,tokens,i,i+1)); i--) {
+          const w = wordAt(tokens,i);
+          if (/^(?:und|oder)$/u.test(w)) { if (i === 0 || !rowWord(i-1)) break; sawAnd = true; continue; }
+          if (sawAnd && (SEIN_FINITE_OR_GEWESEN.test(w) || AUX_HINT_WERDEN.test(w))) { andPredicate = true; andSein = w; break; }
+          if (!sawAnd && !rowWord(i)) break;
+          if (sawAnd && !rowWord(i) && !dativeWords.has(w) && !SUBJECT_PRONOUNS.has(w)) break;
+        }
+        // (right after the coordinator the word may also be a second finite verb of the same subject — wir sind da und überlegen: the
+        // choice, when a subject of one of its persons stands before it; ihm war angst und bange, er war ihm gewachsen und überlegen — none)
+        // (the subject's person is the one of the finite sein / werden before the row — war: ich / er; sind: wir / sie)
+        let finiteRow = false;
+        if (andPredicate && /^(?:und|oder)$/u.test(wordAt(tokens,index-1))) {
+          const persons = new Set((verbAnalyses.get(form) || []).filter(r => r.kind === "finite").map(r => r.person));
+          const shared = new Set((verbAnalyses.get(andSein) || []).filter(r => r.kind === "finite" && persons.has(r.person)).map(r => r.person));
+          // (and a subject of that person stands before it — its pronoun, or for the 3rd person a noun / name that is no Dativ: ihm war angst
+          // und bange — none)
+          const PERSON_PRONOUN = {ich:"ich",du:"du",wir:"wir",ihr:"ihr"};
+          for (let i = index - 2; i >= 0 && !finiteRow && !GAP_SENTENCE.test(tokenGap(f.sentence,tokens,i,i+1)); i--) {
+            const w = wordAt(tokens,i);
+            const third = /^(?:er|sie|es|man)$/u.test(w) || /^\p{Lu}/u.test(tokens[i][0]) && !SUBJECT_PRONOUNS.has(w) && !dativeWords.has(w) &&
+              !(i > 0 && (prepositions.has(wordAt(tokens,i-1)) || dativeWords.has(wordAt(tokens,i-1))));
+            finiteRow = [...shared].some(p => PERSON_PRONOUN[p] ? PERSON_PRONOUN[p] === w : third);
+          }
+        }
+        // (in a Nebensatz the finite sein / werden stands right after the predicate, at the end of the part: daß einem angst und bange ward,
+        // wenn mir bange wird)
+        const lastCopula = index + 1 < tokens.length && (SEIN_FINITE_OR_GEWESEN.test(wordAt(tokens,index+1)) || AUX_HINT_WERDEN.test(wordAt(tokens,index+1))) &&
+          !GAP_SENTENCE.test(tokenGap(f.sentence,tokens,index,index+1)) &&
+          (index + 2 >= tokens.length || GAP_SENTENCE.test(tokenGap(f.sentence,tokens,index+1,index+2))) ? wordAt(tokens,index+1) : "";
+        if (!andPredicate && !lastCopula && !f.clauseVerbs.some(e => e.word === "sein")) return undefined;
         // (after a sein in the Konjunktiv the second word may be a verb in the Konjunktiv I with the same subject — er sei krank und bange
         // um sie: the choice)
         const subjunctiveAnd = andPredicate && (verbAnalyses.get(form) || []).some(r => r.kind === "finite") &&
@@ -19934,8 +19999,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const words = participlePart(f).words, analyses = verbAnalyses.get(form) || [];
         // (the word is itself a form of the verb — not a separable particle: fing an; and a finite sein stands in its part — not the
         // possessive: breitete sein Tuch aus)
-        if (!analyses.length || !andPredicate && !words.some(w => SEIN_FINITE_OR_GEWESEN.test(w))) return undefined;
-        if (words.some(w => MODAL_VERB_SET.has(w) || AUX_HINT_WERDEN.test(w) || w === "worden" || (verbAnalyses.get(w) || []).some(r => r.kind === "finite" && MODAL_VERB_SET.has(norm(r.base))))) return undefined;
+        if (!analyses.length || !andPredicate && !lastCopula && !words.some(w => SEIN_FINITE_OR_GEWESEN.test(w))) return undefined;
+        const others = lastCopula ? words.filter((w,k) => k !== words.indexOf(lastCopula)) : words;
+        if (others.some(w => MODAL_VERB_SET.has(w) || AUX_HINT_WERDEN.test(w) || w === "worden" || (verbAnalyses.get(w) || []).some(r => r.kind === "finite" && MODAL_VERB_SET.has(norm(r.base))))) return undefined;
         // (the verbs are our cards, whose forms we know — an outside verb's participle is not in our rows: abgebrannt of abbrennen; a
         // Partizip II with a Dativ — ist mir ergeben — is by form also the state passive of a verb with a Dativ object — es ist uns erlaubt:
         // not decided here)
@@ -19952,7 +20018,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // noun of a prepositional group or after a Dativ determiner — er ist dem Mann überlegen)
         // (only an infinitive can be the absentive — wenn ihr das Leben lieb wäre: lieb is no infinitive)
         const object = analyses.some(r => r.kind === "infinitive") && index - 1 > f.start && /^\p{Lu}/u.test(tokens[index-1][0]) && !afterPreposition(index-1) && !dativeWords.has(wordAt(tokens,index-2));
-        return object || subjunctiveAnd ? window() : f.choose(adjectives,"sein-adjective-by-verb-form");
+        // (an infinitive before a final werden is also its Futur — weil er es überlegen wird: the choice)
+        const futur = !!lastCopula && AUX_HINT_WERDEN.test(lastCopula) && analyses.some(r => r.kind === "infinitive");
+        return object || subjunctiveAnd || futur || finiteRow ? window() : f.choose(adjectives,"sein-adjective-by-verb-form");
       },
       // sein + a participle with its own adjective card and an explicit sign -> the adjective.
       'participle-adjective-sign'(f) {
@@ -30711,6 +30779,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const noPassive = !!adjective && adjective.item.passive === "none" && (result.candidates || []).some(c => canonicalPos(c.pos) === "Verb" && !c.construction &&
         (verbAnalyses.get(norm(word)) || []).some(a => a.kind === "participle" && a.base === norm(c.lemma)));
       if (!BECOME_ADJECTIVES.has(norm(word)) && !noPassive) return result;
+      // (the window of a Dativ card over the participle of a sein-Perfekt verb stays — Sie ist dem Gegner unterlegen: also the Perfekt of
+      // unterliegen with its Dativ; advisor 18.12)
+      if (result.evidence === "participle-sein-adjective-window" && adjectiveNeedsDative(adjective?.item)) return result;
       if (!adjective || !noPassive && !(result.candidates || []).some(c => norm(c.lemma).replace(/^sich\s+/u, "") === norm(adjective.item.participle_of || ""))) return result;
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence, "becomeAdjective"), at = clickedTokenIndex(tokens, context.tokenOffset, word);
       if (at < 0) return result;
@@ -31293,7 +31364,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (leftOut && adjectives.length) return choose("attribute-noun-left-out");
       let first = k; for (let j = before(first); j >= 0; j = before(first)) first = j;
       let last = k; for (let j = after(last); j > last && member(j); j = after(last)) last = j;
-      if (last === first || !(joinedTokens(sentence,tokens,last,last+1) && noun(last+1))) return result;
+      // (a row at the end of the sentence has no noun after it — Ich war müde und bange.)
+      if (last === first || last + 1 >= tokens.length || !(joinedTokens(sentence,tokens,last,last+1) && noun(last+1))) return result;
       // (the place of the finite verb: right after a subject pronoun, or after a capital word that is no determiner — a noun or a name: Die
       // Kellner leeren und kühlen Gläser; reviewer 15.12)
       const subjectBefore = first > 0 && joinedTokens(sentence,tokens,first-1,first) &&
