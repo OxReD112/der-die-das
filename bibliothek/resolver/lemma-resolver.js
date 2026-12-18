@@ -13566,7 +13566,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (wordAt(tokens,p-1) !== "etwas") return false;
       const part = indexRange(start, end).filter(i => i !== p && i !== p-1);
       // (ihr too — not the possessive, not the subject with a verb of the ihr person alone: Ihr ist etwas eingefallen)
-      const ihrDative = i => wordAt(tokens,i) === "ihr" && !possessiveIhrAt(tokens,i,p,end) && !ihrVerbInClause(tokens,indexRange(start,end),i,undefined,{only:true});
+      const ihrDative = i => ihrDativeAt(tokens, i, p, start, end);
       if (!part.some(i => dativeWords.has(wordAt(tokens,i)) && /^(?:mir|dir|ihm|uns|euch|ihnen)$/u.test(wordAt(tokens,i)) || ihrDative(i))) return false;
       if (!(verbAnalyses.get(norm(tokens[p][0])) || []).some(a => a.kind === "participle" && a.entry &&
         (a.entry.complements || []).some(c => /^Dativ$/u.test(String(c.pattern || "").trim())))) return false;
@@ -13574,6 +13574,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return !part.some(i => /^(?:der|die|das|ein|eine|kein|keine|mein|meine|dein|deine|sein|seine|ihr|ihre|unser|unsere|euer|eure|dieser|diese|dieses)$/u.test(wordAt(tokens,i)) &&
         /^\p{Lu}/u.test(tokens[i+1]?.[0] ?? ""));
     }
+    // Is ihr at i the Dativ of sie in the part start..end of the word at p — not the possessive (ihr Freund), not the subject with a verb
+    // of the ihr person alone (Ihr seid gewachsen)? Ihr ist etwas eingefallen, Er ist ihr gewachsen. true / false.
+    const ihrDativeAt = (tokens, i, p, start, end) => wordAt(tokens,i) === "ihr" && !possessiveIhrAt(tokens,i,p,end) &&
+      !ihrVerbInClause(tokens,indexRange(start,end),i,undefined,{only:true});
     // Does our adjective card govern a Dativ — a row «Dativ» among its complements (unterlegen, gewachsen, dankbar)? By the card's data, not
     // by the text of a translation (rule 4; advisor 16.12).
     const adjectiveNeedsDative = e => (e?.complements || []).some(c => String(c.pattern || "").trim() === "Dativ");
@@ -13600,7 +13604,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // Is the word at i a light word between the parts of a coordination (lowercase, not a preposition / determiner; a subject pronoun)?
         const light = i => /^\p{Ll}/u.test(tokens[i][0]) && !prepositions.has(wordAt(tokens,i)) && !determiners.has(wordAt(tokens,i)) &&
           (subjectPronouns.has(wordAt(tokens,i)) || !GAP_SENTENCE_QUOTES_ALL.test(tokenGap(sentence,tokens,i-1,i)));
-        for (let i = Math.max(start,p-8); i < p; i++) {
+        for (let i = Math.max(start,p-12); i < p; i++) {
           if (i > start && prepositions.has(wordAt(tokens,(i-1)))) continue;
           let j = -1;
           // (der / einer / meiner … before a feminine noun of ours — the Dativ singular: der Aufgabe gewachsen)
@@ -13611,7 +13615,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             !tokens.slice(start,i).some((_,k) => SEIN_FINITE_WORD.test(wordAt(tokens,start+k)));
           const feminineDative = !genitiveAttribute && /^(?:der|einer|keiner|meiner|deiner|seiner|ihrer|unserer|eurer|dieser|jener)$/u.test(wordAt(tokens,i)) &&
             /^\p{Lu}/u.test(tokens[i+1]?.[0] ?? "") && (forms.get(wordAt(tokens,i+1)) || []).some(e => e.type === "Nomen" && e.article === "die" && norm(e.word) === wordAt(tokens,i+1));
-          if (dativeWords.has(wordAt(tokens,i)) && !DATIVE_SINGULAR_DETERMINERS.includes(wordAt(tokens,i))) j = i;
+          if (dativeWords.has(wordAt(tokens,i)) && !DATIVE_SINGULAR_DETERMINERS.includes(wordAt(tokens,i)) || ihrDativeAt(tokens,i,p,start,end)) j = i;
           else if (feminineDative) j = i + 1;
           else if (DATIVE_SINGULAR_DETERMINERS.includes(wordAt(tokens,i)) ||
             wordAt(tokens,i) === "den" && /n$/u.test(wordAt(tokens,(i+1))) && /^\p{Lu}/u.test(tokens[i+1]?.[0] ?? "")) {
@@ -13628,6 +13632,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               if (m >= p || m > k+4 || GAP_SENTENCE.test(sentence.slice(tokens[k].index, tokens[m].index))) { ok = false; break; }
               k = m; continue;
             }
+            // a group of a determiner and a noun is skipped whole — the Genitiv attribute of the dative (dem Druck der Kritik) or the
+            // subject (den Kindern der Nachbarn sind die Haare gewachsen); the card needs no other object
+            // (one group after another too: dem Druck der Kritik seiner Kollegen)
+            if (DETERMINER_FORM.test(wordAt(tokens,k)) && /^\p{Ll}/u.test(tokens[k][0])) {
+              let m = k+1;
+              while (m < p && m <= k+4 && !/^\p{Lu}/u.test(tokens[m][0])) m++;
+              if (m >= p || m > k+4 || GAP_SENTENCE.test(sentence.slice(tokens[k].index, tokens[m].index))) { ok = false; break; }
+              k = m; continue;
+            }
+            // (a coordinator starts another part — its dative belongs to another verb: er dankte ihm und ist … unterlegen)
+            if (/^(?:und|oder|aber|sondern|denn|sowie)$/u.test(wordAt(tokens,k))) { ok = false; break; }
             ok = light(k);
           }
           if (ok && !GAP_SENTENCE.test(tokenGap(sentence,tokens,j,p))) return true;
@@ -19867,15 +19882,30 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // sein + an adjective card whose form no verb of it makes with sein (advisor 16.12): the form is not the verb's Partizip II (ist …
       // überlegen — überlegt is), not after zu, no modal verb or werden in the part, no absentive object before it: the adjective.
       'sein-adjective-by-verb-form'(f) {
-        if (!f.adjectives.length || !f.verbs.length || !f.clauseVerbs.some(e => e.word === "sein")) return undefined;
+        if (!f.adjectives.length || !f.verbs.length) return undefined;
         const {tokens,index} = f, form = norm(f.word);
+        // (after «und» and an own adjective of ours the word is its second predicate — the finite sein / werden before them, with no
+        // mark in between, counts: Ihm war angst und bange, Mir wurde angst und bange)
+        const beforeAnd = index - 2;
+        let andPredicate = false, andSein = "";
+        if (wordAt(tokens,index-1) === "und" && beforeAnd >= 0 && /^\p{Ll}/u.test(tokens[beforeAnd][0]) &&
+          (forms.get(wordAt(tokens,beforeAnd)) || []).some(e => e.type === "Adjektiv" && norm(e.word) === wordAt(tokens,beforeAnd)) &&
+          !(verbAnalyses.get(wordAt(tokens,beforeAnd)) || []).length && !GAP_SENTENCE.test(tokenGap(f.sentence,tokens,beforeAnd,index)))
+          for (let i = beforeAnd - 1; i >= 0 && !GAP_SENTENCE.test(tokenGap(f.sentence,tokens,i,i+1)); i--)
+            if (SEIN_FINITE_OR_GEWESEN.test(wordAt(tokens,i)) || AUX_HINT_WERDEN.test(wordAt(tokens,i))) { andPredicate = true; andSein = wordAt(tokens,i); break; }
+        if (!andPredicate && !f.clauseVerbs.some(e => e.word === "sein")) return undefined;
+        // (after a sein in the Konjunktiv the second word may be a verb in the Konjunktiv I with the same subject — er sei krank und bange
+        // um sie: the choice)
+        const subjunctiveAnd = andPredicate && (verbAnalyses.get(form) || []).some(r => r.kind === "finite") &&
+          /^(?:sei|seist|seiest|seien|seiet|wäre|wärest|wärst|wären|wäret|wärt)$/u.test(andSein) &&
+          tokens.slice(0, index-2).some((_,i) => SUBJECT_PRONOUNS.has(wordAt(tokens,i)) && wordAt(tokens,i) !== "es" && !GAP_SENTENCE.test(tokenGap(f.sentence,tokens,i,index-2)));
         // (our card or the outside dictionary's adjective of this very form)
         const adjectives = f.adjectives.filter(c => norm(c.lemma) === form);
         if (!adjectives.length || wordAt(tokens,index-1) === "zu") return undefined;
         const words = participlePart(f).words, analyses = verbAnalyses.get(form) || [];
         // (the word is itself a form of the verb — not a separable particle: fing an; and a finite sein stands in its part — not the
         // possessive: breitete sein Tuch aus)
-        if (!analyses.length || !words.some(w => SEIN_FINITE_OR_GEWESEN.test(w))) return undefined;
+        if (!analyses.length || !andPredicate && !words.some(w => SEIN_FINITE_OR_GEWESEN.test(w))) return undefined;
         if (words.some(w => MODAL_VERB_SET.has(w) || AUX_HINT_WERDEN.test(w) || w === "worden" || (verbAnalyses.get(w) || []).some(r => r.kind === "finite" && MODAL_VERB_SET.has(norm(r.base))))) return undefined;
         // (the verbs are our cards, whose forms we know — an outside verb's participle is not in our rows: abgebrannt of abbrennen; a
         // Partizip II with a Dativ — ist mir ergeben — is by form also the state passive of a verb with a Dativ object — es ist uns erlaubt:
@@ -19893,7 +19923,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // noun of a prepositional group or after a Dativ determiner — er ist dem Mann überlegen)
         // (only an infinitive can be the absentive — wenn ihr das Leben lieb wäre: lieb is no infinitive)
         const object = analyses.some(r => r.kind === "infinitive") && index - 1 > f.start && /^\p{Lu}/u.test(tokens[index-1][0]) && !afterPreposition(index-1) && !dativeWords.has(wordAt(tokens,index-2));
-        return object ? window() : f.choose(adjectives,"sein-adjective-by-verb-form");
+        return object || subjunctiveAnd ? window() : f.choose(adjectives,"sein-adjective-by-verb-form");
       },
       // sein + a participle with its own adjective card and an explicit sign -> the adjective.
       'participle-adjective-sign'(f) {
