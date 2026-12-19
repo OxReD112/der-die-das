@@ -593,6 +593,7 @@
     passive:{ru:'Вспомогательный глагол пассива', en:'Passive auxiliary · be'},
     futureOrPassive:{ru:'Вспомогательный глагол · будущее время или пассив', en:'Auxiliary verb · future or passive'},
     futureOrBecome:{ru:'Вспомогательный глагол · будущее время или «становиться»', en:'Auxiliary verb · future or «become»'},
+    passiveOrBecome:{ru:'Вспомогательный глагол · пассив или «становиться»', en:'Auxiliary verb · passive or «become»'},
     // würde in narration is also «future in the past»;
     // the form does not tell them apart, so every würde + infinitive shows both.
     conditional:{ru:'Условная конструкция · бы / будущее в прошлом', en:'Conditional construction · would'},
@@ -694,7 +695,11 @@
       // er habe … versucht, er sei … gestorben — the participle «Konjunktiv I», habe / sei «Konjunktiv I mit …».
       // (the state group in Konjunktiv II / I — wäre verwandelt, seien vernichtet — «Konjunktiv II · состояние mit …»,
       // not «бы (о прошлом)»)
-      case 'perfect-group': if (k.stateOnly) return {marks:[`${k.label === 'Plusquamperfekt' ? 'Präteritum · ' : /^Konjunktiv I{1,2}$/u.test(k.label || '') ? `${k.label} · ` : ''}${L(language, 'состояние', 'state')} mit ${name}`], role:k.clickedRole && k.clickedRole !== 'conditionalPast' ? k.clickedRole : isMain ? null : 'auxiliary', spans};
+      // (a bare infinitive + the participle in one group — hatte … liegen gelassen, doubleModal: the participle's verb): the infinitive and
+      // the participle each name the other verb, as in the Ersatzinfinitiv — liegen «… mit lassen», gelassen «… mit liegen»; links 19.12)
+      case 'perfect-group': if (k.doubleModal && !k.stateOnly && (isMain || own === verbBase(k.doubleModal)))
+          return {marks:[`${k.label} mit ${isMain ? k.doubleModal : main}`], role:null, spans};
+        if (k.stateOnly) return {marks:[`${k.label === 'Plusquamperfekt' ? 'Präteritum · ' : /^Konjunktiv I{1,2}$/u.test(k.label || '') ? `${k.label} · ` : ''}${L(language, 'состояние', 'state')} mit ${name}`], role:k.clickedRole && k.clickedRole !== 'conditionalPast' ? k.clickedRole : isMain ? null : 'auxiliary', spans};
         if (k.label === 'Konjunktiv I') return isMain && !k.clickedRole ? {marks:['Konjunktiv I'], role:null, spans}
           : {marks:[`Konjunktiv I mit ${name}`], role:k.clickedRole || 'auxiliary', spans};
         if (k.label === 'Konjunktiv II') return isMain && !k.clickedRole ? {marks:['Konjunktiv II'], role:null, spans}
@@ -710,6 +715,9 @@
         return {marks:[`${past ? 'Präteritum · ' : ''}Passiv mit ${name}`], role:isMain ? null : 'passive', spans};
       }
       // werden + a form that is both infinitive and participle, no evidence either way.
+      // (werden + a participle that is also an adjective + a zu-infinitive — the passive or the copula: «Passiv / становиться mit zwingen»;
+      // links 19.12)
+      case 'werden-passive-or-become': return {marks:[`${k.past ? 'Präteritum · ' : k.mood ? k.mood + ' · ' : ''}Passiv / ${L(language, 'становиться', 'become')} mit ${name}`], role:isMain ? null : 'passiveOrBecome', spans};
       case 'werden-future-or-passive': return {marks:[`Futur I / Passiv mit ${name}`], role:isMain ? null : 'futureOrPassive', spans};
       // werden + a comma list closed by the infinitive (Er wird Brot, Milch und Käse kaufen) — Futur I or a part of its own, the becoming.
       case 'werden-future-or-become': if (k.mood === 'Konjunktiv I') return {marks:[isMain ? 'Konjunktiv I' : `Konjunktiv I / ${L(language, 'становиться', 'become')} mit ${name}`], role:isMain ? null : 'futureOrBecome', spans};

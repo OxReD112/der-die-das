@@ -109,6 +109,9 @@
   const DETERMINER_WORD = /^(?:der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|kein\w*|mein\w*|dein\w*|sein\w*|ihr\w*|unser\w*|eur\w*|dies\w*|jen\w*|jed\w*|all\w*|welch\w*|solch\w*|manch\w*|beide\w*)$/u;
   // A definite, indefinite, negative, possessive or demonstrative (dies-, jen-) determiner form, with its ending.
   const DETERMINER_FORM = /^(?:der|die|das|den|dem|des|(?:ein|kein|mein|dein|sein|ihr|unser|euer|eur)(?:e|en|em|er|es)?|(?:dies|jen)(?:e|en|em|er|es))$/u;
+  // The forms that always stand before their noun, never alone as a pronoun object: der / den / dem / des, ein- / kein-, the possessives
+  // except ihr- / sein- (alles, das, dies, beide liegen gelassen — the object; zum, beim, dem lesen — before a noun).
+  const NOUN_ONLY_DETERMINER = /^(?:der|den|dem|des|(?:ein|kein)(?:e|en|em|er|es)?|(?:mein|dein|unser|euer|eur)(?:e|en|em|er|es)?)$/u;
   // Determiners.
   // ein / eine / einen: an indefinite article that may open a predicate noun (… hielt ihn für einen Spitzbuben).
   const INDEFINITE_NOM_ACC = /^(?:ein|eine|einen)$/u;
@@ -10439,16 +10442,39 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // Essen wird er nie; advisor 8.12 (а))
         return {rows, open: !pronounSubject || k === s0 && noun};
       }
-      // (our entry of these parts of speech with this form, or the external dictionary's — überlegen, verlegen; schwer, schwierig)
-      const readingAs = async (word, kinds) => {
-        if ((forms.get(norm(word)) || []).some(e => kinds.includes(e.type) && norm(e.word) === norm(word))) return true;
-        let facts = [];
-        try { facts = await lexicalLookup(word,'werdenGroup'); } catch (_) { facts = []; }
-        return facts.some(g => !g.kind && !g.unresolved && kinds.includes(canonicalPos(g.pos)) && norm(g.word) === norm(word)); };
-      const adjectiveOrAdverbReading = word => readingAs(word, ['Adjektiv','Adverb']);
-      const adjectiveReading = word => readingAs(word, ['Adjektiv']);
+      // (our entry or the external dictionary's — the shared wordReadingAs: überlegen, verlegen; schwer, schwierig)
+      const adjectiveOrAdverbReading = word => wordReadingAs(word, ['Adjektiv','Adverb']);
+      const adjectiveReading = word => wordReadingAs(word, ['Adjektiv']);
       // (a participle the werden passive takes: not one that is also an own adjective, not a «become» adjective)
       const passiveParticiple = i => participles(i).length > 0 && !adjectivalForm(tokens[i][0]) && !becomeAdjectives.has(norm(tokens[i][0]));
+      // (a participle after werden that is also an own adjective card — gezwungen, gereizt — before a zu-infinitive closing the part: the
+      // passive (wird gezwungen, zu gehen) or the copula with the adjective, which takes a zu-infinitive too (sich gezwungen sehen, … zu tun)
+      // — the form does not decide: the window «Passiv / становиться» on werden; advisor 19.12, class 1). The first lowercase word after
+      // werden that is no adverb is the participle; between it and the zu-infinitive no other verb form (its object, its adjectives: gezwungen
+      // das Land zu verlassen, still zu sitzen). An agent before it shows the passive — {k, agent:true}: von seinem Vater gezwungen; a degree
+      // word the copula — none (the shared degreeBecome: sehr gereizt). {k:-1} — no such participle.
+      // (a zu-infinitive: zu + an infinitive of ours, or a joined …zu… form — zu spät, zu freundlich are no zu-infinitive; advisor 19.12)
+      const passiveOrBecomeAt = async (head, tail) => {
+        const none = {k:-1};
+        const zuApart = norm(tokens[tail-1]?.[0] ?? "") === "zu";
+        if (!(zuApart ? infinitives(tail).length : zuInf(tail))) return none;
+        const zuStart = zuApart ? tail-1 : tail;
+        const k = indexRange(head.i+1, zuStart-1).find(i => /^\p{Ll}/u.test(tokens[i][0]) && (participles(i).length || verbRowsAt(tokens, i).length && !adjectivalForm(tokens[i][0])));
+        if (k === undefined || !participles(k).length || passiveParticiple(k) || becomeAdjectives.has(norm(tokens[k][0])) ||
+            new Set(participles(k).map(e => norm(e.word).replace(/^sich\s+/u,""))).size !== 1) return none;
+        if (indexRange(k+1, zuStart-1).some(i => /^\p{Ll}/u.test(tokens[i][0]) && (participles(i).length || verbRowsAt(tokens, i).length || infinitives(i).length) && !adjectivalForm(tokens[i][0]))) return none;
+        if (passiveAgentBefore(tokens, indices, k)) return {k, agent:true};
+        // (a participle with an adverb reading of its own or Kaikki's right before an adjective is a degree word — ausgesprochen schwierig
+        // zu entscheiden: the copula; gezwungen still zu sitzen keeps the window)
+        const next = k+1 < zuStart && /^\p{Ll}/u.test(tokens[k+1][0]) ? tokens[k+1][0] : null;
+        if (next && await adjectiveReading(next) && await wordReadingAs(tokens[k][0], ['Adverb'])) return none;
+        return degreeBecome(k) ? none : {k};
+      };
+      // The window group on werden (the participle keeps its own choice — the verb and the adjective).
+      const passiveOrBecomeGroup = (head, k) => ({id:"werden-passive-or-become",note:{en:"Passive or becoming",ru:"Passiv или становление"},
+        meaning:{en:"auxiliary: passive or become",ru:"вспомогательный глагол: пассив или «становиться»"},
+        lemma:String(participles(k)[0].word).replace(/^sich\s+/u,""),roles:[head.e,...participles(k)],spans:[clause.span(head.i)],
+        ...(finite(head.e,head.i,"Präteritum") ? {past:true} : finite(head.e,head.i,"Konjunktiv II") ? {mood:"Konjunktiv II"} : {})});
       for (const head of heads) {
         if (head.e.word === "werden" && infinitiveWerden(head.i)) continue;
         if (futurePassiveAux.has(head.i)) continue;
@@ -10475,9 +10501,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // before werden — a Nebensatz — it is the tail: weil er gebeten wird zu kommen; after werden one the Nachfeld takes, not a degree
           // word before an adjective (a participle that is an adjective / adverb itself) — Er wird gebeten (leise) zu kommen, not Es wird
           // verdammt schwer zu sagen; reviewer 18.12. Right before werden, as at the end of a group, an own adjective card does not stop
-          // the passive — dass es entspannt wird zu arbeiten, as Er wird entspannt)
+          // the passive — Er wird entspannt; with a zu-infinitive the window, below)
           if (tail >= zuStart && (zuInf(tail) || infinitives(tail).length)) {
-            if (head.i > start && /^\p{Ll}/u.test(tokens[head.i-1][0]) && participles(head.i-1).length) tail = head.i-1;
+            if (head.i > start && /^\p{Ll}/u.test(tokens[head.i-1][0]) && participles(head.i-1).length) {
+              // (a participle that is also an own adjective — the window, as after werden: dass er gezwungen wird zu gehen, dass es entspannt
+              // wird zu arbeiten; an agent — the passive; a degree word — the copula; advisor 19.12)
+              const p = head.i-1;
+              if (passiveParticiple(p) || becomeAdjectives.has(norm(tokens[p][0])) || passiveAgentBefore(tokens, indices, p)) tail = p;
+              else { if (!degreeBecome(p) && new Set(participles(p).map(e => norm(e.word).replace(/^sich\s+/u,""))).size === 1 && selected === head.i)
+                result.push(passiveOrBecomeGroup(head, p)); continue; }
+            }
             else {
               let passive = false;
               for (const i of indexRange(head.i+1, zuStart-1)) {
@@ -10486,13 +10519,21 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
                 if (i+1 < zuStart && /^\p{Ll}/u.test(next) && await adjectiveReading(next) && await adjectiveOrAdverbReading(tokens[i][0])) continue;
                 passive = true;
               }
-              if (!passive) continue;
+              if (!passive) { const {k, agent} = await passiveOrBecomeAt(head, tail);
+                if (k > 0 && agent) tail = k;
+                else { if (k > 0 && selected === head.i) result.push(passiveOrBecomeGroup(head, k)); continue; } }
             }
           }
         }
         if (!front && head.e.word === "werden" && !werdenGroupPair(tokens, head.i, tail)) continue;
         // (the participle before a prepositional phrase / zu-infinitive after it; not a participle that is
         // also an own adjective — wurde gereizt wegen der Hitze, wurde ausgelassen vor Freude)
+        // (a participle that is also an own adjective before a zu-infinitive — the window, as above, in any tense: wurde gezwungen zu gehen)
+        if (head.e.word === "werden" && head.i < tail && nachfeldTail(tokens, head.i, tail, passiveParticiple, true) <= 0) {
+          const {k, agent} = await passiveOrBecomeAt(head, tail);
+          if (k > 0 && agent) tail = k;
+          else if (k > 0) { if (selected === head.i) result.push(passiveOrBecomeGroup(head, k)); continue; }
+        }
         if (head.e.word === "werden" && head.i < tail) { const k = nachfeldTail(tokens, head.i, tail, passiveParticiple, true); if (k > 0) tail = k;
           // (the infinitive of Futur / würde before wie / als without a verb — wird dir genauso ergehen wie deinen Eltern)
           else { const c = comparisonTail(tokens, head.i, tail); if (c > 0 && infinitives(c).length) tail = c; } }
@@ -11636,6 +11677,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     }
     // (the infinitives right before und / oder that only another dictionary knows, per sentence — read synchronously by
     // the join of verbalClause: Ich will die Kuh melken und mich waschen — melken closes the first predicate as an own infinitive would)
+    // Has the word an own card of these parts of speech with this very form, or one of the external dictionary — überlegen (Kaikki),
+    // verlegen; schwer, schwierig? Shared: the werden group and the group of an infinitive before a participle (adjectiveBeforeParticiple).
+    async function wordReadingAs(word, kinds) {
+      if ((forms.get(norm(word)) || []).some(e => kinds.includes(e.type) && norm(e.word) === norm(word))) return true;
+      let facts = [];
+      try { facts = await lexicalLookup(word,'wordReadingAs'); } catch (_) { facts = []; }
+      return facts.some(g => !g.kind && !g.unresolved && kinds.includes(canonicalPos(g.pos)) && norm(g.word) === norm(word));
+    }
+    // (the lowercase words right before a participle of ours that are also an adjective / adverb, per sentence — read synchronously by the
+    // perfect group: verlegen geworden, überlegen gefühlt are no infinitive of the group; reviewer 19.12)
+    const adjectiveBeforeParticiple = new Map();
     const externalInfinitiveWords = new Map();
     // Look up, once per sentence, the words that may be infinitives only the external dictionary knows.
     async function warmExternalInfinitives(sentence) {
@@ -11643,8 +11695,19 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const tokens = sharedTokens(sentence,'externalInfinitiveWords'), found = new Set();
       externalInfinitiveWords.set(sentence,found);
       if (externalInfinitiveWords.size > 200) externalInfinitiveWords.delete(externalInfinitiveWords.keys().next().value);
+      const adjectives = new Set(); adjectiveBeforeParticiple.set(sentence,adjectives);
+      if (adjectiveBeforeParticiple.size > 200) adjectiveBeforeParticiple.delete(adjectiveBeforeParticiple.keys().next().value);
+      // (only a word that may pass as the group's infinitive — our infinitive, or an external one's shape with no record of ours: nicht,
+      // schon, sich need no lookup)
       for (let i = 1; i+1 < tokens.length; i++) {
-        if (!['und','oder'].includes(norm(tokens[i+1][0]))) continue;
+        const w = norm(tokens[i][0]);
+        if (!/^\p{Ll}/u.test(tokens[i][0]) || !(verbAnalyses.get(norm(tokens[i+1][0])) || []).some(a => a.kind === "participle")) continue;
+        if (!(verbAnalyses.get(w) || []).some(a => a.kind === "infinitive") && !(REGULAR_INFINITIVE_SHAPE.test(w) && !(forms.get(w) || []).length)) continue;
+        if (await wordReadingAs(tokens[i][0], ['Adjektiv','Adverb'])) adjectives.add(w);
+      }
+      for (let i = 1; i+1 < tokens.length; i++) {
+        // (… or right before a participle of ours — spazieren gegangen: the group of the participle takes it; advisor 19.12)
+        if (!['und','oder'].includes(norm(tokens[i+1][0])) && !(verbAnalyses.get(norm(tokens[i+1][0])) || []).some(a => a.kind === "participle")) continue;
         const t = tokens[i][0], w = norm(t);
         if (t !== w || !REGULAR_INFINITIVE_SHAPE.test(w) || (verbAnalyses.get(w) || []).length || (forms.get(w) || []).length || (modifiers.get(w) || []).length) continue;
         let facts = [];
@@ -14187,6 +14250,30 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             if (partner.length) { linked = [...linked,k]; roles = [...roles,...partner.filter(e => !roles.includes(e))]; }
           }
         }
+        // (an infinitive right before the participle after a preposition or an article is a noun written small — zum mitnehmen bestellt, beim
+        // essen gesessen: no verb of the group and no competitor of the participle; not zu — zu + infinitive is the
+        // zu-infinitive; Mac run 19.12)
+        const nounInfinitiveBefore = t => t-2 >= 0 && /^\p{Ll}/u.test(tokens[t-1]?.[0] ?? "") && infinitives(t-1).length > 0 &&
+          norm(tokens[t-2][0]) !== "zu" && (prepositions.has(norm(tokens[t-2][0])) || !!contractionPrepositionOf(tokens[t-2][0]) || NOUN_ONLY_DETERMINER.test(norm(tokens[t-2][0])));
+        // (a bare infinitive right before the closing participle is a verb of the same group, as with the Ersatzinfinitiv — the reference:
+        // hatte … bestreichen lassen «Plusquamperfekt mit bestreichen lassen»: hatte das Buch liegen gelassen «Plusquamperfekt mit liegen
+        // lassen», hat lesen gelernt, ist schwimmen gegangen; not a zu-infinitive — hat versucht zu lesen; not a word that is also an
+        // adjective / adverb — verlegen geworden, überlegen gefühlt (adjectiveBeforeParticiple); advisor 19.12, class 1)
+        if (id === "perfect-group" && frontedParticiple === null && !stateOnly && !coordinatedNames && main.length && new Set(main.map(base)).size === 1 &&
+            // (no warmed set for the sentence — no join: the adjective check must have run)
+            adjectiveBeforeParticiple.has(String(context.sentence || "")) && !adjectiveBeforeParticiple.get(String(context.sentence || "")).has(norm(tokens[tail-1]?.[0] ?? "")) &&
+            tail-1 >= start && tail-1 !== head.i && /^\p{Ll}/u.test(tokens[tail-1][0]) && norm(tokens[tail-2]?.[0] ?? "") !== "zu" && !nounInfinitiveBefore(tail) &&
+            /^\s+$/u.test(String(context.sentence || "").slice(tokens[tail-1].index + tokens[tail-1][0].length, tokens[tail].index))) {
+          const reflexiveIn = indices.some(i => reflexivePronouns.has(norm(tokens[i][0])));
+          // (an infinitive of a verb only the external dictionary knows — spazieren gegangen: warmExternalInfinitives)
+          const own = infinitives(tail-1).filter(e => reflexiveIn || !/^sich\s/u.test(norm(e.word)));
+          const external = !own.length && !matches(tail-1).length && externalInfinitiveWords.get(String(context.sentence || ""))?.has(norm(tokens[tail-1][0]));
+          const inner = own.length ? own : external ? [{word:norm(tokens[tail-1][0]),type:"Verb"}] : [];
+          if (inner.length && new Set(inner.map(base)).size === 1 && !matches(tail-1).some(e => clause.participleOf(e,tail-1))) {
+            const participleVerb = main.find(e => norm(e.word) === base(e)) || main[0];
+            main = inner; mainIndex = tail-1; linked = [head.i,tail-1,tail]; roles = [head.e,...inner,participleVerb]; doubleModal = base(participleVerb);
+          }
+        }
         // (Poter / iPhone: dass jemand den Namen gehört hatte): a participle of two verbs with the same auxiliary
         // (gehört: hören / gehören, both with haben) gives the same chain — the link and the tense do not depend on the card;
         // only the card on the participle stays a choice.
@@ -14201,7 +14288,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (a zu-infinitive right before the closing participle is its object — hat zu helfen versucht,
         // haben … zu beweisen versucht: it does not compete with the participle)
         const zuBeforeParticiple = i => id === "perfect-group" && i === tail-1 && i-1 > head.i && norm(tokens[i-1][0]) === "zu" && /^\p{Ll}/u.test(tokens[i][0]);
-        if (indices.some(i => !linked.includes(i) && !(nachfeldFrom > 0 && i >= nachfeldFrom) && !zuBeforeHaben(i) && !zuBeforeParticiple(i) && clause.competing(i) && !clause.nounToken(i) && !clause.possessiveBeforeNoun(i))) continue;
+        const nounInfinitive = i => id === "perfect-group" && i === tail-1 && nounInfinitiveBefore(tail);
+        if (indices.some(i => !linked.includes(i) && !(nachfeldFrom > 0 && i >= nachfeldFrom) && !zuBeforeHaben(i) && !zuBeforeParticiple(i) && !nounInfinitive(i) && clause.competing(i) && !clause.nounToken(i) && !clause.possessiveBeforeNoun(i))) continue;
         // The group names the plain verb; a confirmed reflexive reading adds sich
         // in the card (reflexive-verb construction), not here.
         // Without a confirmed reflexive link the group names the bare verb, also
