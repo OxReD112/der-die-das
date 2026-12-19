@@ -1338,22 +1338,22 @@
    "pl": "ci"
   },
   {
-   "en": "he",
+   "en": "he / it",
    "ru": "он",
    "pl": "on"
   },
   {
-   "en": "him",
+   "en": "him / it",
    "ru": "его",
    "pl": "go"
   },
   {
-   "en": "him",
+   "en": "him / it",
    "ru": "ему",
    "pl": "mu"
   },
   {
-   "en": "she / they / you",
+   "en": "she / it / they / you",
    "ru": "она / они / Вы",
    "pl": "ona / oni, one / Pan, Pani"
   },
@@ -1378,7 +1378,7 @@
    "pl": "nas"
   },
   {
-   "en": "you / her",
+   "en": "you / her / it",
    "ru": "вы / ей",
    "pl": "wy / jej"
   },
@@ -1398,7 +1398,7 @@
    "pl": "im / Panu, Pani"
   },
   {
-   "en": "her / them / you",
+   "en": "her / it / them / you",
    "ru": "её / их / Вас",
    "pl": "jej / ich / Pana, Pani"
   },
@@ -1423,7 +1423,7 @@
    "pl": "jego / swój"
   },
   {
-   "en": "her",
+   "en": "her / its",
    "ru": "её",
    "pl": "jej"
   },
