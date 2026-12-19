@@ -85890,5 +85890,84 @@
         "Er sagte, dann und dann komme er."
       ]
     }
+  },
+  {
+    "id": "expression-563",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "mit sich bringen",
+    "translation_ru": "влечь за собой, приводить к чему-либо",
+    "translation_en": "to entail, to bring about",
+    "example_de": "Der neue Job bringt viele Reisen mit sich.",
+    "example_ru": "Новая работа влечёт за собой много поездок.",
+    "example_en": "The new job entails a lot of travel.",
+    "notes_ru": [
+      "Часто с es и придаточным с dass: Das bringt es mit sich, dass wir früher aufstehen müssen. — Из-за этого нам приходится вставать раньше.",
+      "Не путать: mitbringen — приносить с собой (Bring bitte Brot mit!); etwas hinter sich bringen — покончить с чем-либо, пережить."
+    ],
+    "notes_en": [
+      "Often with es and a dass clause: Das bringt es mit sich, dass wir früher aufstehen müssen. — Because of this we have to get up earlier.",
+      "Do not confuse: mitbringen — to bring along (Bring bitte Brot mit!); etwas hinter sich bringen — to get something over with."
+    ],
+    "related_ids": [
+      "verb-038",
+      "verb-163",
+      "preposition-003"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/mit_sich_bringen",
+    "source": "Duden, mit sich bringen (eigene Seite): «bedeuten, zu etwas führen»; bringen 4, Wendungen: «etwas mit sich bringen (etwas zur Folge haben, als Nebeneffekt haben)». Пометы нет.",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{bringen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
+            ]
+          },
+          {
+            "form": "mit sich",
+            "not_direction_in_part": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": "mit sich",
+            "not_direction_in_part": true
+          },
+          {
+            "form": [
+              "{bringen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Der neue Job bringt viele Reisen mit sich.",
+        "Das bringt es mit sich, dass wir früher aufstehen müssen.",
+        "Die Arbeit hat viel Stress mit sich gebracht.",
+        "Das wird hohe Kosten mit sich bringen."
+      ],
+      "negative": [
+        "Er bringt seinen Bruder mit.",
+        "Er hat es hinter sich gebracht.",
+        "Sie bringt das Kind mit sich nach Hause.",
+        "Er ist mit sich zufrieden."
+      ]
+    }
   }
 ]

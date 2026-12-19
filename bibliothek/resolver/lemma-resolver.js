@@ -24031,7 +24031,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     function mannerGroupAt(sentence, tokens, clause, p, nounClasses, {goesOn = true} = {}) {
       const kase = {auf:"accusative", in:"dative"}[norm(tokens[p]?.[0] ?? "")];
       if (!kase) return false;
-      const h = phraseHead(tokens, p+1); if (h <= p || h > clause.end) return false;
+      let h = phraseHead(tokens, p+1); if (h <= p || h > clause.end) return false;
+      // (the group's first capital word when it is a noun of the class — phraseHead goes on past a capital word with an adjective card,
+      // weise «мудрый»: auf diese Weise Probleme; advisor 19.12, the expressions chat)
+      const firstCapital = indexRange(p+1, h).find(k => /^\p{Lu}/u.test(tokens[k][0]));
+      if (firstCapital !== undefined && firstCapital < h && nounClasses.manner?.has(norm(tokens[firstCapital][0]))) h = firstCapital;
       // (Art und Weise: the group's last noun is Weise)
       const last = norm(tokens[h][0]) === "art" && norm(tokens[h+1]?.[0] ?? "") === "und" ? h+2 : h;
       if (!nounClasses.manner?.has(norm(tokens[last]?.[0] ?? "")) || !/^\p{Lu}/u.test(tokens[last][0])) return false;
@@ -27946,6 +27950,21 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             const thenInPart = part.not_then ? directionInPart(i, last, thenKeeps) : false;
             const thirdDative = part.third_dative_before ? await thirdDativeInPart(i, last) : false;
             if (thenAfter === true || thenInPart === true) continue;
+            // `not_direction_in_part: true` (advisor 19.12; mit sich bringen «влечь за собой») — no sign of a direction anywhere in the part
+            // around the expression's words (the shared directionSignIn: nach Hause, a place name after nach, zu + a group, a two-way
+            // preposition with the accusative, a direction adverb): Sie bringt das Kind mit sich nach Hause — bringen «приносить».
+            // A group whose case does not show — a two-way preposition before a bare noun (in Ordnung, in Einklang, in Gefahr) — or zu before
+            // a noun of the shared DIRECTION_ZU_IDIOM (zu Ende) may be the goal of the verb as well (etwas in Ordnung / zu Ende bringen): not
+            // this expression — the verb and its other expressions as on main (reviewer 19.12).
+            // A two-way preposition with the accusative is read by the shared directionGroupAt (as for 164 in p. 50): a group of manner
+            // (mannerGroupAt: auf diese Weise) or of time (a noun of the time class: über die Jahre) is no direction (advisor 19.12).
+            if (part.not_direction_in_part) { const [a, b] = partBounds(i, last);
+              const own = k => k >= i && k <= last, twoWay = k => TWO_WAY_PREPOSITION.test(basePreposition(tokens[k][0]));
+              if (directionSignIn(tokens, a, b, {skip: new Set([...indexRange(i, last), ...indexRange(a, b).filter(twoWay)])})) continue;
+              if (indexRange(a, b).some(k => !own(k) && twoWay(k) && directionGroupAt(k))) continue;
+              if (indexRange(a, b - 1).some(k => !own(k) &&
+                (TWO_WAY_PREPOSITION.test(keys[k]) && prepositionPhraseCase(tokens, k) === null ||
+                  basePreposition(tokens[k][0]) === "zu" && DIRECTION_ZU_IDIOM.test(keys[k+1])))) continue; }
             // `not_after_in_clause` — not when one of these pieces of adjacent words stands before the part in its clause (von einem Tag
             // zum andern, vom einen zum anderen — «от одного к другому», not zum einen … zum anderen; advisor 1.12). The order counts:
             // Zum anderen sprach er von einem Problem stays.
