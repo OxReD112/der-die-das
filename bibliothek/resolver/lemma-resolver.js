@@ -6944,6 +6944,12 @@ function apostropheText(text) {
       // not_next / not_after conditions; a pair that is no expression (schloss auf und zu, ging auf und herein kam Harry — elliptic or a new
       // clause) keeps the particle.
       const expressionWord = j => adjacentExpressionAt(tokens, j, gap, (a,b) => hard(a,b) || soft(a,b));
+      // (an expression that opens with a preposition some candidate verb of the particle governs — von mir aus after ausgehen von + Dativ:
+      // the preposition and the particle are that verb's — Die Gefahr geht von mir aus; reviewer 19.12)
+      // Not over und / oder — auf und ab, ab und zu are a pair of particles: Wir sehen uns auf und ab.
+      const ownPrepositionExpression = (j, pair) => indexRange(Math.max(0,j-3), j-2).some(k => prepositions.has(norm(tokens[k][0])) &&
+        !indexRange(k+1, j-1).some(m => /^(?:und|oder)$/u.test(norm(tokens[m][0]))) &&
+        governedNachfeldParticle([pair.prefix, norm(tokens[k][0])], 0, pair.prefix, pair.entry));
       // A non-final particle can close the verbal bracket before a proven adverbial continuation. Bare determiners / nouns remain preposition
       // uses.
       // (the particles whose tail trailingAdverbial read as ein bis + a number + a noun of time + a point in time — the window, see there)
@@ -7378,7 +7384,8 @@ function apostropheText(text) {
             const pairedVerb = own.some(e => String(e.auxiliary || "").trim() === "haben") && own.some(e => String(e.auxiliary || "").trim() === "sein");
             return pairedVerb && verbRowsAt(tokens,prev).some(a => a.kind === "finite") && /^\p{Ll}/u.test(tokens[prev][0]) ? "possible" : null;
           })();
-          const pairs = (closes || trailing) && !nominalParticle(i,j) && !graded && !repeated && !duration && !adverbForm && !expressionWord(j) && !/^[A-ZÄÖÜ]/u.test(tokens[j][0]) && !alleAfterPronoun(tokens,j) && !weiterAfterIndefinite(tokens,j) ? possible.filter(pair => pair.prefix === norm(tokens[j][0]) &&
+          const pairs = (closes || trailing) && !nominalParticle(i,j) && !graded && !repeated && !duration && !adverbForm && !/^[A-ZÄÖÜ]/u.test(tokens[j][0]) && !alleAfterPronoun(tokens,j) && !weiterAfterIndefinite(tokens,j) ? possible.filter(pair => pair.prefix === norm(tokens[j][0]) &&
+            !(expressionWord(j) && !ownPrepositionExpression(j, pair)) &&
             // (es gibt «имеется» is a closed construction — subject es + geben + accusative; a particle does not join geben there: Es gibt keinen Weg
             // zurück, gibt es … nur noch den Weg zurück nach Hause. es right before or after the form and no other subject before it in the part — a
             // personal pronoun or an article + noun: Er gibt es ihm zurück, Das Kind gibt es nicht her keep zurückgeben / hergeben)
@@ -7422,6 +7429,25 @@ function apostropheText(text) {
           const opensNoGroup = k => /^\p{Ll}/u.test(tokens[k][0]) && possible.some(pair => pair.prefix === norm(tokens[k][0])) &&
             k+1 < tokens.length && !(forms.get(norm(tokens[k][0])) || []).some(e => e.type === "Adjektiv") && /^\s+$/u.test(gap(k,k+1)) && prepositions.has(basePreposition(tokens[k+1][0]));
           const endsPart = m => m === tokens.length-1 || hard(m,m+1) || soft(m,m+1);
+          // (a noun group in the Dativ right before nach that closes the part — its determiner shows the Dativ by our noun card, the shared
+          // determinerCasesOf, or den / -en before a plural + n; the group outside a preposition: nach may be its postposition — Er kommt
+          // meiner Meinung nach, kommen — or the particle — Er kommt meiner Bitte nach, nachkommen: the same form, a window. A pronoun — Er
+          // sieht ihr nach — and an expression of its own — der Reihe nach — not here; Alena's decision, advisor 19.12, class 1)
+          const dativeGroupBeforeNach = () => {
+            const n = j-1;
+            if (norm(tokens[j][0]) !== "nach" || !closes || n <= i || !/^\p{Lu}/u.test(tokens[n][0]) || !/^\s+$/u.test(gap(n,j))) return false;
+            let d = n-1; while (d > i && /^\p{Ll}/u.test(tokens[d][0]) && !determinerFeatures(tokens[d][0]) && /^\s+$/u.test(gap(d,d+1))) d--;
+            if (d <= i || !determinerFeatures(tokens[d][0]) || !/^\s+$/u.test(gap(d,d+1))) return false;
+            if (prepositions.has(basePreposition(tokens[d-1]?.[0] ?? ""))) return false;
+            const pluralDative = /^(?:den|\p{Ll}+en)$/u.test(norm(tokens[d][0])) && (forms.get(norm(tokens[n][0])) || []).some(e => e.type === "Nomen" &&
+              String(e.plural || "").split(/\s*,\s*/u).some(p => { const pl = norm(p); return pl !== norm(e.word) && norm(tokens[n][0]) === pl + "n"; }));
+            return pluralDative || determinerCasesOf(tokens, n, k => k > d-1).has("dative");
+          };
+          // (von + a personal pronoun + aus closing the part, by a verb that governs von — von mir aus «as far as I'm concerned» or ausgehen von:
+          // the same form, a window; davon / von hier aus — not here; advisor 19.12)
+          const vonPronounAus = pair => closes && norm(tokens[j][0]) === "aus" && j-2 > i && norm(tokens[j-2][0]) === "von" &&
+            /^(?:mir|dir|uns|euch|ihm|ihr|ihnen|sich)$/u.test(norm(tokens[j-1][0])) && /^\s+$/u.test(gap(j-2,j-1)) && /^\s+$/u.test(gap(j-1,j)) &&
+            governedNachfeldParticle([pair.prefix, "von"], 0, pair.prefix, pair.entry);
           let doubleWindow = null;
           if (pairs.length && !crossed) {
             const k = closesDouble(i, j) ? indexRange(i+1, j-1).find(k => opensNoGroup(k) && closesDouble(k, j)) : undefined;
@@ -7444,6 +7470,9 @@ function apostropheText(text) {
                 // (a particle um right before zu + an infinitive may be the conjunction um … zu — kam um zu helfen: kommen or umkommen; a
                 // window, advisor 3.12, п. 20)
                 ...(crossed || objectInside === "possible" && intransitiveSein(pair) || openerGroupAt(j) || festGroup && !pairGroupAfter(pair) || numeralTailAt.has(j) ? {confidence:"tentative"} : {}),
+                // (a particle that may be a postposition / the end of «von mir aus» — the window of the plain verb and the pair, marked so the
+                // expression of the plain verb keeps that window too: Er hält den Mund meiner Meinung nach; links 19.12)
+                ...(dativeGroupBeforeNach() || vonPronounAus(pair) ? {confidence:"tentative", tentativeBy:"postposition"} : {}),
                 // (the particle before a prepositional Nachfeld — by nachfeldRestFits or as a directional particle, zog sich zurück in sein Zimmer — is
                 // marked for the reflexive search, which links it like a final particle)
                 ...(nachfeldParticle || trailingOther && prepositions.has(norm(tokens[j+1]?.[0] ?? "")) ? {nachfeld:true} : {})}});
@@ -26910,7 +26939,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       for (const {entry, m} of constructionAnchors.get(wordAt(tokens,j)) || []) {
         // only conditions this check can test (form, not_next, not_after, clause_has, not_clause_has, not_next_number); others — not here
         if (entry.type !== "Ausdruck" || m.scope !== "adjacent" || m.parts.some(part => part.optional || part.reflexive || !part.form ||
-          Object.keys(part).some(key => !["form","not_next","not_after","clause_has","not_clause_has","not_next_number"].includes(key)))) continue;
+          Object.keys(part).some(key => !["form","not_next","not_after","clause_has","not_clause_has","not_next_number","not_next_capital","not_next_determiner"].includes(key)))) continue;
         const parts = m.parts.map(part => [].concat(part.form).map(f => String(f).trim().split(/\s+/u)));
         // every way to write the pattern word by word (one alternative per part)
         let spellings = [[]];
@@ -26925,6 +26954,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             const first = m.parts[0], last = m.parts.at(-1), end = start + lastOf.at(-1);
             if (first.not_after && start > 0 && [].concat(first.not_after).map(norm).includes(wordAt(tokens,(start-1)))) continue;
             if (last.not_next && end+1 < tokens.length && [].concat(last.not_next).map(norm).includes(wordAt(tokens,(end+1)))) continue;
+            // not_next_capital / not_next_determiner (dem / allem Anschein nach): no capital word, no determiner right after a part in its
+            // part of the sentence — as in constructionAt (the part then opens a group of its own: nach dem Essen)
+            if (m.parts.some((part,n) => { const k = start + lastOf[n] + 1; return k < tokens.length && /^\s+$/u.test(gap(k-1,k)) && !hard(k-1,k) &&
+              (part.not_next_capital && /^\p{Lu}/u.test(tokens[k][0]) || part.not_next_determiner && DETERMINER_WORD.test(wordAt(tokens,k))); })) continue;
             // not_next_number (bis auf): a number in digits right after the part — as in constructionAt, but only
             // when a word follows the number (a number closing the sentence is not seen here; harmless — then
             // the part is only not taken as a particle)
@@ -29669,6 +29702,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (found.choice === "own-or-expression" && rest.length)
         return {...resolution, preferred:rest[0], selected:null, status:"ambiguous", evidence:"expression-or-verb", candidates:[rest[0], candidate]};
       const candidates = [candidate, ...rest];
+      // (a separable verb of the expression's own verb word whose particle may be a postposition — tentativeBy "postposition": Er hält den
+      // Mund meiner Meinung nach, halten … nach as nachhalten or meiner Meinung nach as the postposition — keeps the window of the expression
+      // and that verb, as the window of the pair has it; another tentative pair (um … zu) leaves the expression: Er kommt zu Wort um zu
+      // helfen; links 19.12, reviewer)
+      const tentativeOwn = (resolution.candidates || []).filter(c => c.construction?.id === "separable-verb" && c.construction.tentativeBy === "postposition" &&
+        (c.construction.spans || []).some(x => found.spans.some(y => y.start === x.start))).map(({contraction, ...c}) => c);
+      if (tentativeOwn.length) return {...resolution, preferred:null, selected:null, status:"ambiguous", evidence:"expression-or-separable-verb",
+        candidates:[candidate, ...tentativeOwn]};
       if (found.choice === true) {
         // Both readings in the window: the expression and the separable verb of the same words (not a bare geben).
         // (a contracted verb shows the verb in the window, not «Gibt's = Gibt + es»)
