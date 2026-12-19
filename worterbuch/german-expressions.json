@@ -85969,5 +85969,385 @@
         "Er ist mit sich zufrieden."
       ]
     }
+  },
+  {
+    "id": "expression-564",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "aller Wahrscheinlichkeit nach",
+    "translation_ru": "по всей вероятности, скорее всего",
+    "translation_en": "in all probability, most likely",
+    "example_de": "Der Zug kommt aller Wahrscheinlichkeit nach mit einer Stunde Verspätung an.",
+    "example_ru": "Поезд, по всей вероятности, придёт с опозданием на час.",
+    "example_en": "The train will in all probability arrive an hour late.",
+    "notes_ru": [
+      "Слова стоят подряд и не меняются: aller — Genitiv, nach — после существительного. В начале предложения или в середине: Aller Wahrscheinlichkeit nach regnet es morgen."
+    ],
+    "notes_en": [
+      "The words come together and do not change: aller is Genitiv, nach follows the noun. At the start of the sentence or in the middle: Aller Wahrscheinlichkeit nach regnet es morgen."
+    ],
+    "related_ids": [
+      "noun-4834",
+      "adverb-349",
+      "preposition-004"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Wahrscheinlichkeit",
+    "source": "Duden, Wahrscheinlichkeit 1, Wendungen: «aller Wahrscheinlichkeit nach (sehr wahrscheinlich)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": "aller"
+          },
+          {
+            "form": "Wahrscheinlichkeit"
+          },
+          {
+            "form": "nach",
+            "not_next_capital": true,
+            "not_next_determiner": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Der Zug kommt aller Wahrscheinlichkeit nach später.",
+        "Aller Wahrscheinlichkeit nach regnet es morgen.",
+        "Er kommt aller Wahrscheinlichkeit nach."
+      ],
+      "negative": [
+        "Die Wahrscheinlichkeit ist gering.",
+        "Mit aller Wahrscheinlichkeit nach Berlin.",
+        "Er fragt nach der Wahrscheinlichkeit."
+      ]
+    }
+  },
+  {
+    "id": "expression-565",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "aller Voraussicht nach / nach menschlicher Voraussicht",
+    "translation_ru": "по всей вероятности, скорее всего (о будущем)",
+    "translation_en": "in all likelihood, most probably (of the future)",
+    "example_de": "Die Arbeiten sind aller Voraussicht nach im Frühjahr fertig.",
+    "example_ru": "Работы, по всей вероятности, закончатся весной.",
+    "example_en": "The work will in all likelihood be finished in the spring.",
+    "notes_ru": [
+      "Чаще о том, что будет. Слова стоят подряд и не меняются. Вариант nach menschlicher Voraussicht — то же значение: Nach menschlicher Voraussicht wird alles gut gehen."
+    ],
+    "notes_en": [
+      "Mostly about what is to come. The words come together and do not change. The variant nach menschlicher Voraussicht means the same: Nach menschlicher Voraussicht wird alles gut gehen."
+    ],
+    "related_ids": [
+      "adverb-349",
+      "preposition-004"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Voraussicht",
+    "source": "Duden, Voraussicht, Wendungen: «aller Voraussicht nach, nach menschlicher Voraussicht (höchstwahrscheinlich)»",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": "aller"
+          },
+          {
+            "form": "Voraussicht"
+          },
+          {
+            "form": "nach",
+            "not_next_capital": true,
+            "not_next_determiner": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": "nach"
+          },
+          {
+            "form": "menschlicher"
+          },
+          {
+            "form": "Voraussicht"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 2
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Die Arbeiten sind aller Voraussicht nach im Frühjahr fertig.",
+        "Aller Voraussicht nach kommt er morgen.",
+        "Nach menschlicher Voraussicht wird alles gut gehen."
+      ],
+      "negative": [
+        "Er handelt mit Voraussicht.",
+        "Ihm fehlt jede Voraussicht."
+      ]
+    }
+  },
+  {
+    "id": "expression-566",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "meines Erachtens / meinem Erachten nach / nach meinem Erachten",
+    "translation_ru": "по моему мнению, на мой взгляд",
+    "translation_en": "in my opinion, in my view",
+    "example_de": "Meines Erachtens ist der Plan zu teuer.",
+    "example_ru": "По-моему, этот план слишком дорогой.",
+    "example_en": "In my opinion the plan is too expensive.",
+    "notes_ru": [
+      "Притяжательное меняется: deines, seines, ihres, unseres Erachtens; seinem Erachten nach. Сокращение: m. E. Без nach — Genitiv (meines Erachtens), с nach — Dativ (meinem Erachten nach); «meines Erachtens nach» — ошибка."
+    ],
+    "notes_en": [
+      "The possessive changes: deines, seines, ihres, unseres Erachtens; seinem Erachten nach. Abbreviation: m. E. Without nach — Genitiv (meines Erachtens), with nach — Dativ (meinem Erachten nach); «meines Erachtens nach» is a mistake."
+    ],
+    "related_ids": [
+      "noun-265",
+      "preposition-004"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Erachten",
+    "source": "Duden, Erachten, Wendungen: «meinem Erachten nach/nach meinem Erachten/meines Erachtens (meiner Meinung, Ansicht nach)»; своя статья «meines Erachtens» (Abkürzung m. E.)",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "meines",
+              "deines",
+              "seines",
+              "ihres",
+              "Ihres",
+              "unseres",
+              "unsres",
+              "eures"
+            ]
+          },
+          {
+            "form": "Erachtens"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "meinem",
+              "deinem",
+              "seinem",
+              "ihrem",
+              "Ihrem",
+              "unserem",
+              "unsrem",
+              "eurem"
+            ]
+          },
+          {
+            "form": "Erachten"
+          },
+          {
+            "form": "nach",
+            "not_next_capital": true,
+            "not_next_determiner": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": "nach"
+          },
+          {
+            "form": [
+              "meinem",
+              "deinem",
+              "seinem",
+              "ihrem",
+              "Ihrem",
+              "unserem",
+              "unsrem",
+              "eurem"
+            ]
+          },
+          {
+            "form": "Erachten"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 2
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Meines Erachtens ist das falsch.",
+        "Er hält meines Erachtens den Mund.",
+        "Seinem Erachten nach hat er recht.",
+        "Nach meinem Erachten ist das falsch.",
+        "Das ist unseres Erachtens falsch."
+      ],
+      "negative": [
+        "Das Erachten fällt ihm schwer.",
+        "Er hält das für richtig."
+      ]
+    }
+  },
+  {
+    "id": "expression-567",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "es stellt sich die Frage / die Frage stellt sich",
+    "translation_ru": "возникает вопрос, встаёт вопрос",
+    "translation_en": "the question arises",
+    "example_de": "Bei so vielen Angeboten stellt sich die Frage, welches das beste ist.",
+    "example_ru": "При таком количестве предложений возникает вопрос, какое из них лучшее.",
+    "example_en": "With so many offers, the question arises which one is the best.",
+    "notes_ru": [
+      "Часто дальше придаточное (ob, wie, welche) или nach + Dativ: Es stellt sich die Frage nach den Kosten. Порядок слов меняется: Damit stellt sich die Frage …, Die Frage stellt sich nicht.",
+      "Не путать: jemandem eine Frage stellen — задать кому-либо вопрос; sich (Dativ) die Frage stellen — задаваться вопросом (Ich stelle mir die Frage, ob …)."
+    ],
+    "notes_en": [
+      "Often followed by a clause (ob, wie, welche) or nach + Dativ: Es stellt sich die Frage nach den Kosten. The word order changes: Damit stellt sich die Frage …, Die Frage stellt sich nicht.",
+      "Do not confuse: jemandem eine Frage stellen — to ask someone a question; sich (Dativ) die Frage stellen — to ask oneself (Ich stelle mir die Frage, ob …)."
+    ],
+    "related_ids": [
+      "noun-003",
+      "verb-189",
+      "verb-2574",
+      "expression-299"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Frage",
+    "source": "Duden, Frage 1, Beispiel mit Erklärung: «es stellt sich die Frage (man muss sich fragen), ob das reichen wird»; umgangssprachlich auch kurz «Frage: …». В значениях stellen (Duden, DWDS, de.wiktionary) и Frage (DWDS) такого нет.",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{stellen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
+            ]
+          },
+          {
+            "form": "sich"
+          },
+          {
+            "form": [
+              "Frage",
+              "Fragen"
+            ],
+            "not_after": [
+              "in",
+              "zur",
+              "außer",
+              "ohne",
+              "der"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "group_is_subject": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Frage",
+              "Fragen"
+            ],
+            "not_after": [
+              "in",
+              "zur",
+              "außer",
+              "ohne",
+              "der"
+            ]
+          },
+          {
+            "form": [
+              "{stellen}"
+            ],
+            "verb_kinds": [
+              "finite",
+              "imperative"
+            ]
+          },
+          {
+            "form": "sich"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "group_is_subject": true
+      },
+      {
+        "parts": [
+          {
+            "form": "sich"
+          },
+          {
+            "form": [
+              "Frage",
+              "Fragen"
+            ],
+            "not_after": [
+              "in",
+              "zur",
+              "außer",
+              "ohne",
+              "der"
+            ]
+          },
+          {
+            "form": [
+              "{stellen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "group_is_subject": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Es stellt sich die Frage, ob das reicht.",
+        "Die Frage stellt sich, ob das reicht.",
+        "Hier stellen sich viele Fragen.",
+        "Es hat sich die Frage gestellt, ob das reicht."
+      ],
+      "negative": [
+        "Ich stelle mir die Frage, ob das stimmt.",
+        "Er stellt dem Lehrer eine Frage.",
+        "Die Kinder stellen sich die Frage.",
+        "Er stellt sich der Frage."
+      ]
+    }
   }
 ]

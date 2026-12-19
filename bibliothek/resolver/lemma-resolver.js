@@ -27667,7 +27667,19 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (determinerCasesAt) → "yes"; an accusative object pronoun (ACCUSATIVE_OBJECT_PRONOUN_WORD) or a noun showing only the accusative → "no"
       // (Die Entscheidung hat ihn / den Chef getroffen «задело»); sie, es, a noun of both cases or with no determiner (die Chefin, Peter) →
       // "window"; no such group → "no".
-      const nominativeSubject = flat => {
+      // {ownGroupSubject} (group_is_subject, advisor 19.12): es opening the sentence is the placeholder of a subject after the verb (Es
+      // stellt sich die Frage), not counted; a word that may be a Nominativ by itself — the shared NOMINATIVE_PRONOUN_WORD or a determiner
+      // word not before its noun (jeder, niemand, viele, dieser, wer, das) — is a subject: "yes" (reviewer 19.12).
+      // (a determiner before its noun — over lower-case words with an adjective ending (no finite verb, pronoun, preposition, or a card
+      // of NO_SUBJECT_WORD_TYPES: oder, wieder, immer) and
+      // determiners of the same group: eine wichtige Frage, alle diese Fragen)
+      const beforeItsNoun = k => { let j = k + 1;
+        while (j < tokens.length && clause[j] === clause[k] && /^\p{Ll}/u.test(tokens[j][0]) &&
+          (DETERMINER_WORD.test(keys[j]) || /(?:e|en|er|es|em)$/u.test(keys[j]) && !verbRowsAt(tokens, j).some(r => r.kind === "finite") &&
+            !NOMINATIVE_PRONOUN_WORD.test(keys[j]) && !prepositions.has(basePreposition(tokens[j][0])) &&
+            !(forms.get(keys[j]) || []).some(e => NO_SUBJECT_WORD_TYPES.has(e.type)))) j++;
+        return j < tokens.length && clause[j] === clause[k] && /^\p{Lu}/u.test(tokens[j][0]); };
+      const nominativeSubject = (flat, {ownGroupSubject = false} = {}) => {
         const last = Math.max(...flat), c = clause[last];
         let from = last, to = last;
         while (from > 0 && clause[from-1] === c && !/^(?:und|oder)$/u.test(keys[from-1])) from--;
@@ -27699,6 +27711,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (ACCUSATIVE_OBJECT_PRONOUN_WORD.test(keys[k])) return "no";
           if (NOMINATIVE_PRONOUNS.includes(keys[k]) || keys[k] === "man") { yes = true; continue; }
           // (sie / es opening the sentence is read by the shared subjectNumberAt: Sie ist die Sorgen los — 'sg', the subject; advisor 16.12)
+          if (ownGroupSubject && keys[k] === "es" && opening[k]) continue;
+          if (ownGroupSubject && !/^(?:sie|es)$/u.test(keys[k]) && (/^\p{Ll}/u.test(tokens[k][0]) || opening[k]) &&
+            (NOMINATIVE_PRONOUN_WORD.test(keys[k]) || DETERMINER_WORD.test(keys[k])) && !beforeItsNoun(k)) { yes = true; continue; }
           if (/^(?:sie|es)$/u.test(keys[k])) { if (opening[k] && subjectNumberAt(sentence, tokens, k)) yes = true; else window = true; continue; }
           // (a name opening the sentence — a capital word with no own card of any kind: the nominative or the accusative by its form —
           // Peter ist seine Sorgen los; advisor 15.12)
@@ -28333,6 +28348,24 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             if (m.dative_subject_choice) { const choice = dativeSubjectChoice(flat); if (choice === "no") return; if (choice === "window") subjectWindow = true; }
             if (m.other_accusative) { const other = otherAccusative(flat); if (other === "no") return; if (other === "window") subjectWindow = true; }
             if (m.nominative_subject) { const subject = nominativeSubject(flat); if (subject === "no") return; if (subject === "window") subjectWindow = true; }
+            // `group_is_subject: true` (advisor 19.12; es stellt sich die Frage) — the pattern's noun is the subject of its part: it agrees in
+            // number with the finite verb of the part (our noun card: the headword singular, its plural; the verb's person er/sie/es or sie),
+            // and the shared nominativeSubject finds no other subject (an opening es is the placeholder) — "window" keeps the window.
+            if (m.group_is_subject) {
+              // (the noun: a capital word of the pattern with a noun card, not the verb opening the sentence — Stellen Sie sich …)
+              const nounAt = k => /^\p{Lu}/u.test(tokens[k][0]) && (forms.get(keys[k]) || []).some(e => e.type === "Nomen");
+              const noun = flat.find(k => nounAt(k) && !opening[k]) ?? flat.find(nounAt);
+              const cards = noun === undefined ? [] : (forms.get(keys[noun]) || []).filter(e => e.type === "Nomen");
+              const singular = cards.some(e => norm(e.word) === keys[noun]), plural = cards.some(e => String(e.plural || "").split(/\s*,\s*/u).map(norm).includes(keys[noun]));
+              const c = clause[noun];
+              const finite = indexRange(0, tokens.length - 1).find(k => clause[k] === c && (/^\p{Ll}/u.test(tokens[k][0]) || opening[k]) && verbRowsAt(tokens, k).some(r => r.kind === "finite"));
+              const persons = finite === undefined ? new Set() : new Set(verbRowsAt(tokens, finite).filter(r => r.kind === "finite").map(r => r.person));
+              if (!(singular && persons.has("er/sie/es") || plural && persons.has("sie"))) return;
+              // (a finite verb right after und / oder / aber / sondern — its subject is left out, the one of the part before: Er kam und stellte
+              // sich die Frage; reviewer 19.12)
+              if (finite > 0 && /^(?:und|oder|aber|sondern)$/u.test(keys[finite-1])) return;
+              const subject = nominativeSubject(flat, {ownGroupSubject: true}); if (subject === "yes") return; if (subject === "window") subjectWindow = true;
+            }
             // `tail_choice` (advisor 5.12, 112 wie geht es): the rest of the part after the pattern decides — tailChoice below
             if (m.tail_choice) { const tail = tailChoice(flat, m, flat.some(k => particleEndAt(k, flat) >= 0)); if (tail === "no") return; if (tail === "window") subjectWindow = true; }
             if (m.subject_choice) {
