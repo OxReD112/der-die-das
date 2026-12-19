@@ -29,6 +29,11 @@
   "_src": "547a970d",
   "_src_reader": "547a970d"
  },
+ "light-0007": {
+  "translation_pl": "zamiast; zamiast (coś robić)",
+  "_src": "8c274192",
+  "_src_reader": "8c274192"
+ },
  "light-0009": {
   "translation_pl": "(pot.) zamknięty; zamknięty (o sklepie); zapięty; (pot.) zalany w trupa",
   "_src": "1382e111",
@@ -253,6 +258,11 @@
   "translation_pl": "źdźbło trawy",
   "_src": "0fbf717e",
   "_src_reader": "0fbf717e"
+ },
+ "light-0070": {
+  "translation_pl": "linia prosta; prosty odcinek, prosta (toru, bieżni)",
+  "_src": "6d1e3808",
+  "_src_reader": "6d1e3808"
  },
  "light-0071": {
   "translation_pl": "należny, niezapłacony; oczekiwany, nadchodzący",

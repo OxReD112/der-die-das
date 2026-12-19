@@ -36318,11 +36318,11 @@
   "_src_reader": "db90d92c"
  },
  "noun-5401": {
-  "plural_note_tr": "Artikelsiz çoğul biçimi — Dritte: von Dritten, an Dritte.",
+  "plural_note_tr": "Artikelsiz çoğul biçimi — Dritte: von Dritten, an Dritte. Die Firma gibt unsere Adressen nicht an Dritte weiter. — Şirket adreslerimizi üçüncü kişilere aktarmıyor.",
   "translation_tr": "üçüncü kişi, yabancı; (çoğ.) üçüncü kişiler",
   "declension_note_tr": "Bu, isimleşmiş bir sıra sayı sıfatıdır; bu yüzden sonu sıfat gibi çekimlenir: der Dritte, ein Dritter, Daten an Dritte weitergeben.",
-  "example_tr": "Şirket adreslerimizi üçüncü kişilere vermiyor.",
-  "_src": "bd5032b6",
-  "_src_reader": "e31f80ef"
+  "example_tr": "Bu sırrı hiçbir yabancıya anlatmamalısın.",
+  "_src": "742adbe1",
+  "_src_reader": "f94bf8f0"
  }
 }

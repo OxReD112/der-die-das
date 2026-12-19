@@ -36317,11 +36317,11 @@
   "_src_reader": "db90d92c"
  },
  "noun-5401": {
-  "plural_note_pl": "Bez rodzajnika w liczbie mnogiej — Dritte: von Dritten, an Dritte.",
+  "plural_note_pl": "Bez rodzajnika w liczbie mnogiej — Dritte: von Dritten, an Dritte. Die Firma gibt unsere Adressen nicht an Dritte weiter. — Firma nie przekazuje naszych adresów osobom trzecim.",
   "translation_pl": "osoba trzecia, osoba postronna; (lm) osoby trzecie",
   "declension_note_pl": "To liczebnik porządkowy użyty jako rzeczownik, dlatego końcówka zmienia się jak u przymiotnika: der Dritte, ein Dritter, Daten an Dritte weitergeben.",
-  "example_pl": "Firma nie przekazuje naszych adresów osobom trzecim.",
-  "_src": "bd5032b6",
-  "_src_reader": "e31f80ef"
+  "example_pl": "Nie wolno ci zdradzić tego sekretu nikomu postronnemu.",
+  "_src": "742adbe1",
+  "_src_reader": "f94bf8f0"
  }
 }

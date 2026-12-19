@@ -29482,7 +29482,7 @@
  "verb-2812": {
   "translation_pl": "studzić, schładzać; (z sein) stygnąć",
   "usage_note_pl": "Rozdzielny, słaby: kühlte ab, hat abgekühlt; bez dopełnienia i bez sich — ist abgekühlt: Die Suppe ist abgekühlt. Tryb rozkazujący: kühl ab! / kühle ab! Es hat sich stark abgekühlt — mocno się ochłodziło.",
-  "example_pl": "Daj ciastu najpierw trochę ostygnąć, a potem je pokrój.",
+  "example_pl": "Ona studzi gorącą zupę odrobiną zimnej wody.",
   "reflexive": {
    "translation_pl": "stygnąć, ochładzać się; orzeźwiać się (o człowieku)",
    "example_pl": "Po burzy wyraźnie się ochłodziło.",
@@ -29499,7 +29499,7 @@
     "meaning_pl": "(z sein) stygnąć"
    }
   ],
-  "_src": "8a98c3e1",
+  "_src": "5a3ac6c3",
   "_src_reader": "18e6ab01"
  }
 }

@@ -29476,7 +29476,7 @@
  "verb-2812": {
   "translation_tr": "soğutmak; (sein ile) soğumak",
   "usage_note_tr": "Ayrılabilen, zayıf fiil: kühlte ab, hat abgekühlt; tümleçsiz ve sich olmadan — ist abgekühlt: Die Suppe ist abgekühlt. Emir kipi: kühl ab! / kühle ab! Es hat sich stark abgekühlt — hava epey soğudu.",
-  "example_tr": "Keki kesmeden önce biraz soğumaya bırak.",
+  "example_tr": "Sıcak çorbayı biraz soğuk suyla soğutuyor.",
   "reflexive": {
    "translation_tr": "soğumak, (hava) serinlemek; (insan için) serinlemek, ferahlamak",
    "example_tr": "Fırtınadan sonra hava belirgin biçimde serinledi.",
@@ -29493,7 +29493,7 @@
     "meaning_tr": "(sein ile) soğumak"
    }
   ],
-  "_src": "8a98c3e1",
+  "_src": "5a3ac6c3",
   "_src_reader": "18e6ab01"
  }
 }
