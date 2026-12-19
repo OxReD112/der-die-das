@@ -25,7 +25,7 @@
      collect(state, reading, cards) → words              reading = BibliothekReadingData.exportData() (or null);
                                                           cards = WorterbuchModel.entries()
        words: [{ id, card, inWorterbuch, books: [{ id, title, at }], at }]   at = the newest mark
-     markOf(words, id) → { marked, inWorterbuch, books } the ribbon and the «Markiert:» line of a card
+     markOf(words, id) → { marked, inWorterbuch, books } the ribbon of a card
      sourcesText(word) → "Wörterbuch · Grimms Märchen"
      filters(words) → { kinds: [{ id: "all" | "wb" | "books", label, count }], books: [{ id, label, count }] }
      list(words, { sort: "az" | "new", kind, book: "all" | bookId }) → { rows: [{ id, card, word, translation, sources }],
@@ -46,7 +46,6 @@
     worterbuch: "Wörterbuch",
     books: "Bücher",
     allBooks: "Alle Bücher",
-    marked: "Markiert",
     none: "Noch keine Wörter markiert. Markiere Wörter hier im Wörterbuch oder beim Lesen.",
     count: n => n === 1 ? "1 Wort" : `${n} Wörter`,
     removeTitle: "Aus Meine Wörter entfernen?",

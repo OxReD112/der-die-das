@@ -213,8 +213,6 @@
     if (WM) {
       entry.classList.add("has-mark");
       placeMark(makeMark(item));
-      const line = markedLine(item);
-      if (line) entry.append(line);
     }
     data.blocks.forEach((block, index) => {
       if (index === data.addToWortschatzAt && data.addToWortschatz) entry.append(makeAddToWortschatz(item));
@@ -279,7 +277,7 @@
     button.append(mark);
   }
 
-  // the ribbon of a card: the Wörterbuch mark on / off; the «Markiert:» line says where the word is marked
+  // the ribbon of a card: the word in / out of «Meine Wörter» (19.12.2026, Alena: no «Markiert: …» line under the word)
   function makeMark(item) {
     const state = WM.markOf(words, item.id);
     const button = node("button", "dictionary-entry-mark");
@@ -341,11 +339,6 @@
   document.getElementById("marksRemoveNo")?.addEventListener("click", () => answerRemove(false));
   document.getElementById("marksRemoveYes")?.addEventListener("click", () => answerRemove(true));
   askWin?.addEventListener("windowclose", () => answerRemove(false));
-
-  function markedLine(item) {
-    const w = words.find(x => x.id === String(item.id));
-    return w ? node("p", "dictionary-entry-marked", `${WM.TEXT.marked}: ${WM.sourcesText(w)}`) : null;
-  }
 
   // a menu that looks like a line of text with ⌄ — the system's own list opens (on the iPhone its picker)
   function menu(className, options, value, onChange, label) {

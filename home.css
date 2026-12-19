@@ -3018,12 +3018,10 @@ html:not(.home-wide-layout) .settings-icon-button svg {
 .dictionary-entry-mark:active { transform: scale(0.94); }
 .dictionary-entry.has-mark { position: relative; }
 .dictionary-entry.has-mark > .dictionary-entry-pos,
-.dictionary-entry.has-mark > .dictionary-entry-headword,
-.dictionary-entry.has-mark > .dictionary-entry-marked { padding-right: 40px; } /* the ribbon's corner; the rest of the card keeps its width */
+.dictionary-entry.has-mark > .dictionary-entry-headword { padding-right: 40px; } /* the ribbon's corner; the rest of the card keeps its width */
 .dictionary-entry-mark { position: absolute; top: -8px; right: 0; }
 .dictionary-entry-mark[aria-pressed="true"] { color: var(--mint); }
 .dictionary-entry-mark[aria-pressed="true"] svg { fill: currentColor; }
-.dictionary-entry-marked { margin: 4px 0 0; color: var(--mint); font-size: 12px; line-height: 1.35; }
 .dictionary-match.is-marked { position: relative; padding-right: 34px; }
 .dictionary-match-mark { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: var(--mint); }
 .dictionary-match-mark svg { width: 11px; height: 16px; fill: currentColor; }
