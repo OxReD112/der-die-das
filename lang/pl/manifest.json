@@ -2,7 +2,7 @@
  "lang": "pl",
  "name": "Polski",
  "format_version": 1,
- "version": "483b1bcf82de",
+ "version": "f9cce26fee85",
  "source_commit": "cb3b6449b2b1c4ba35cd3c7f4e438d956b21943e",
  "exercise_files": {
   "partikeln__sentences": {
@@ -244,7 +244,7 @@
   },
   "worterbuch/german-adjectives.json": {
    "items": 1529,
-   "texts": 3717,
+   "texts": 3718,
    "done": 1529
   },
   "worterbuch/german-adverbs.json": {
@@ -273,8 +273,8 @@
    "done": 50
   },
   "worterbuch/german-light.json": {
-   "items": 552,
-   "texts": 1072,
+   "items": 553,
+   "texts": 1073,
    "done": 509
   },
   "worterbuch/german-nouns.json": {

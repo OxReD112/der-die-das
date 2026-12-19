@@ -1963,8 +1963,13 @@
   "translation_pl": "(+ Dativ) zdolny poradzić sobie (z czymś); dorównujący (komuś), równorzędny",
   "example_pl": "Naprawdę poradzisz sobie z tym zadaniem?",
   "usage_note_pl": "Z Dativem, zwykle z sein, a także z sich fühlen / sich zeigen: jemandem / einer Sache gewachsen sein; sich einer Aufgabe gewachsen fühlen — czuć, że się podoła zadaniu. Także forma czasownika wachsen: Der Baum ist schnell gewachsen. — Drzewo szybko urosło.",
-  "_src": "fed752f2",
-  "_src_reader": "a3aca7d6"
+  "complements": [
+   {
+    "note_pl": "komuś, czemuś: Sie ist der Aufgabe gewachsen. Er war seinem Gegner nicht gewachsen."
+   }
+  ],
+  "_src": "eb5c8463",
+  "_src_reader": "60256677"
  },
  "adjective-405": {
   "translation_pl": "zniszczony, zaniedbany; który się stoczył, podupadły",
