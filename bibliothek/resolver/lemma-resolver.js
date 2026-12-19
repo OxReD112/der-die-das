@@ -5434,6 +5434,54 @@ function apostropheText(text) {
         !(g.noun?.cases && Object.values(g.noun.cases).every(t => !(t[form]?.singular || []).length))));
     }
     const nominativeVariant = word => nominativeVariantForms.get(norm(word)) === true;
+    // Is the capital word right after a declined adjective in -em (the strong dative singular: nach langem Warten, mit lautem Rufen)? Only
+    // an adjective of ours, a declined comparative of ours or an adjective form of our modifiers, joined to the word.
+    function strongDativeBefore(word, context) {
+      if (!/^\p{Lu}\p{Ll}/u.test(String(word)) || !Number.isInteger(context?.tokenOffset)) return false;
+      const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'strongDativeBefore');
+      const at = clickedTokenIndex(tokens,context.tokenOffset,word);
+      if (at < 1 || !/^\s+$/u.test(tokenGap(sentence,tokens,at-1,at))) return false;
+      const prev = tokens[at-1][0], key = norm(prev);
+      if (!/^\p{Ll}+em$/u.test(prev)) return false;
+      return !DETERMINER_WORD.test(key) && (modifiers.get(key) || []).some(r => r.kind === "adjective" && r.ending === "em") || declinedComparative(key);
+    }
+    // Does a word that may be a plural determiner or a number stand right before the capital word, past declined adjectives in -en
+    // (den, vielen, zwei, diesen, nach den vielen …)?
+    const PLURAL_QUANTIFIER_EN = /^(?:viel|wenig|einig|mehrer|beid|etlich|zahlreich|verschieden|all|manch|solch)en$/u;
+    function pluralDeterminerBefore(word, context) {
+      if (!Number.isInteger(context?.tokenOffset)) return false;
+      const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'pluralDeterminerBefore');
+      const at = clickedTokenIndex(tokens,context.tokenOffset,word);
+      let k = at - 1;
+      const plural = t => (determinerFeatures(t) || []).some(f => f.number === "plural") || /^\p{N}+$/u.test(t) || !!numeralGrammar(t) && norm(t) !== "ein" ||
+        PLURAL_QUANTIFIER_EN.test(norm(t));
+      while (k > 0 && !plural(tokens[k][0]) && /^\p{Ll}+en$/u.test(tokens[k][0]) && !determinerFeatures(tokens[k][0]) && /^\s+$/u.test(tokenGap(sentence,tokens,k,k+1))) k--;
+      if (k < 0 || !/^\s+$/u.test(tokenGap(sentence,tokens,k,k+1))) return false;
+      // (a preposition before the strong -en of the adjectives — nach langen Reisen, mit großen Augen: the dative plural)
+      return plural(tokens[k][0]) || k < at - 1 && prepositions.has(norm(tokens[k][0])) && !contractionArticle(norm(tokens[k][0]));
+    }
+    // Is form the dative singular of the noun reading c? The headword itself (or + e); our card declined like an adjective (dem Bekannten);
+    // a weak masculine of ours (dem Jungen); a form our card's notes give after dem (dem Herzen); an outside noun whose table names it the
+    // dative singular.
+    async function dativeSingularForm(c, form) {
+      const w = norm(c.item?.word || c.lemma);
+      if (form === w || form === w + "e") return true;
+      if (c.source === "main" && c.item) {
+        if (adjectivalNounStem(c.item)) return true;
+        const notes = [c.item.usage_note_ru,c.item.usage_note_en,c.item.declension_note_ru,c.item.declension_note_en,c.item.declension_forms].filter(Boolean).join(" ");
+        if (new RegExp(`(?:^|[\\s(:;,])dem\\s+${form}(?=[\\s,.;)]|$)`,"iu").test(norm(notes))) return true;
+        // (a masculine in -e: its -n form is the dative singular whatever its plural — weak or mixed: dem Glauben, dem Namen; reviewer 19.12)
+        if (c.item.article === "der" && /e$/u.test(w) && form === w + "n") return true;
+        const plurals = String(c.item.plural || "").split(/\s*,\s*/u).map(norm);
+        return c.item.article === "der" && plurals.includes(form) && form === w + "en";
+      }
+      if (!fallback.lookupFacts) return true;
+      const groups = await fallback.lookupFacts(c.lemma).then(f => f.groups || [], () => []);
+      const tables = groups.filter(g => g.pos === "noun" && !g.kind && norm(g.word) === w).map(g => g.noun?.cases || {});
+      return !tables.length || tables.some(t => Object.values(t).some(x => (x[form]?.singular || []).includes("dative")));
+    }
+    // The article of a noun reading: our card's, the outside record's.
+    const nounGenderOf = c => c.source === "main" ? c.item?.article || null : c.nounArticle || null;
     function generalInfinitiveNoun(word, context, candidates) {
       if (!/^[A-ZÄÖÜ][a-zäöüß]/u.test(word) || !context || !Number.isInteger(context.tokenOffset)) return null;
       const base = norm(word);
@@ -5459,13 +5507,17 @@ function apostropheText(text) {
         [...["e","en","er","em","es"]].some(ending => norm(adjectivalNounStem(c.item))+ending === base))) return null;
       const verbs = candidates.filter(c => canonicalPos(c.pos) === "Verb" && norm(c.lemma) === base);
       if (!verbs.length) return null;
+      // (a plural noun reading of the form after a plural determiner or a number — nach vielen / den / zwei Morden: der Mord · Plural; the
+      // noun from the infinitive is a neuter singular; advisor 19.12)
+      if (candidates.some(c => canonicalPos(c.pos) === "Nomen" && c.formFeatures?.number === "plural") && pluralDeterminerBefore(word,context)) return null;
       if (pairChoice && sameNoun.some(c => c.source === "main") && !verbs.some(c => c.source === "main")) return null;
       const slot = nominalSlot(word,context,'generalInfinitiveNoun',{headModifiers:false});
       if (!slot || slot.separateHead) return null;
       const {sentence,tokens,index,joined} = slot;
       let d = index-1;
+      // (a declined comparative too — nach längerem Kramen; advisor 19.12)
       while (d > 0 && index-d <= 3 && /^[a-zäöüß]/u.test(tokens[d][0]) && joined(d-1,d) &&
-        (modifiers.has(norm(tokens[d][0])) || (forms.get(norm(tokens[d][0])) || []).some(e => e.type === "Adjektiv"))) d--;
+        (modifiers.has(norm(tokens[d][0])) || (forms.get(norm(tokens[d][0])) || []).some(e => e.type === "Adjektiv") || declinedComparative(norm(tokens[d][0])))) d--;
       // a bare preposition right before it — vor Lachen, ohne Zögern, nach Belieben, an Durchgehen war nicht zu denken — when no dictionary has
       // a noun reading of this form at all (vor Sorgen, von Bäumen — plurals)
       const barePreposition = d === index-1 && prepositions.has(norm(tokens[d][0])) && !contractionArticle(norm(tokens[d][0])) &&
@@ -5477,7 +5529,12 @@ function apostropheText(text) {
       // the noun from the verb; a personal form with its own outside verb entry (Glaub — glaub, Sach — sach) does not (advisor 6.12)
       const bareCapital = d === index-1 && /(?:en|ern|eln)$/u.test(base) && /^\p{Ll}/u.test(tokens[d][0]) && !DETERMINER_WORD.test(norm(tokens[d][0])) && !contractionArticle(norm(tokens[d][0])) && !allCapsWord(word) && !allCapsWord(tokens[d][0]) &&
         !candidates.some(c => ["Nomen","name"].includes(canonicalPos(c.pos)));
-      if (!barePreposition && !bareCapital && !neuterDeterminer(norm(tokens[d][0]))) return null;
+      // a preposition before a declined adjective whose ending is that of the neuter singular (-em, -es: nach längerem Kramen, mit lautem
+      // Rufen) — the infinitive form, when no dictionary has a noun reading of this form (mit großen Augen, bei starkem Regen: the nouns)
+      // (advisor 19.12)
+      const prepositionAdjective = d < index-1 && prepositions.has(norm(tokens[d][0])) && !contractionArticle(norm(tokens[d][0])) &&
+        /(?:em|es)$/u.test(norm(tokens[index-1][0])) && /(?:en|ern|eln)$/u.test(base) && !candidates.some(c => ["Nomen","name"].includes(canonicalPos(c.pos)));
+      if (!barePreposition && !bareCapital && !prepositionAdjective && !neuterDeterminer(norm(tokens[d][0]))) return null;
       if (sameNoun.length) {
         const dn = contractionArticle(norm(tokens[d][0])) || norm(tokens[d][0]);
         const strongEs = d < index-1 && /es$/u.test(norm(tokens[index-1][0]));
@@ -22571,6 +22628,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // outside record Huhn) and another outside record of this very spelling has no gender (tage «period, that time of the month»,
     // hühner «a loud group of women») — the plural reading first. Words with two gendered nouns (die Schalen: Schal / Schale)
     // are not touched.
+    // (advisor 19.12) two own noun cards read the form as their plural after a plural determiner or a number (nach vielen Reisen — die
+    // Reise, der Reis) and one card says its plural is rare (its plural note: «usually used without a plural», «the plural is rare»): the
+    // other card, the rare one in the other meanings
+    const RARE_PLURAL_NOTE = /(?:^|\.\s)(?:The plural is rare|The plural is rarely used|Usually singular|Usually used in the singular)|usually used without a plural/u;
+    function rarePluralSecond(word, context, result) {
+      if (result?.status !== 'ambiguous' || !/^\p{Lu}/u.test(String(word)) || !pluralDeterminerBefore(word,context)) return result;
+      const plurals = (result.candidates || []).filter(c => c.source === 'main' && canonicalPos(c.pos) === 'Nomen' && c.formFeatures?.number === 'plural' && c.item);
+      if (plurals.length !== 2 || norm(plurals[0].lemma) === norm(plurals[1].lemma)) return result;
+      const rare = plurals.filter(c => RARE_PLURAL_NOTE.test(String(c.item.plural_note_en || '')));
+      if (rare.length !== 1) return result;
+      const pick = plurals.find(c => c !== rare[0]);
+      return keepDecision(result,{...result,candidates:[pick,...result.candidates.filter(c => c !== pick)],selected:pick,preferred:pick,status:'resolved',
+        evidence:'rare-plural-second'},{outcome:'selected',rule:'rare-plural-second',reason:`${pick.lemma} / ${rare[0].lemma}`});
+    }
     function pluralOverBareRecord(word, context, result) {
       const list = result?.candidates || [];
       if (!result || result.status !== 'ambiguous' || list.length < 2) return result;
@@ -22775,7 +22846,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           const subjects = !exact.length && !(forms.get(norm(word)) || []).length && !ownVerbReading(word) ? inflectionOnlySubjects(word, context) : [];
           const inflectionVerb = subjects.length && fallback.inflectionOnlyVerbGroups && (!fallback.mayBeVerb || await fallback.mayBeVerb(norm(word)).catch(() => false)) ?
             await fallback.inflectionOnlyVerbGroups(word).catch(() => []) : [];
-          const readings = inflectionVerb.length && inflectionOnlyVerbFits(subjects, inflectionVerb) ? [...morphology.groups, ...inflectionVerb] : morphology.groups;
+          const readings0 = inflectionVerb.length && inflectionOnlyVerbFits(subjects, inflectionVerb) ? [...morphology.groups, ...inflectionVerb] : morphology.groups;
+          // (advisor 19.12) the dative plural of an outside noun that the lookup of the form does not give (Morden — its table has it, the
+          // form is the infinitive morden too): after a word that may be a plural determiner or a number (nach den / vielen / zwei Morden),
+          // a capital form in -n with no noun reading — the noun of the form without -n whose table names this form the dative plural
+          // (not a form of an adjective either — der Linken, meine Besten: the nominalized adjective)
+          const readings = !readings0.some(g => g.pos === "noun" || g.pos === "adj") && !(forms.get(norm(word)) || []).some(e => ["Nomen","Adjektiv"].includes(e.type)) &&
+            !(modifiers.get(norm(word)) || []).length &&
+            /^\p{Lu}\p{Ll}+n$/u.test(String(word)) && pluralDeterminerBefore(word, context) && fallback.lookupFacts ?
+            [...readings0, ...(await fallback.lookupFacts(word.slice(0, -1)).then(f => f.groups || [], () => []))
+              .filter(g => g.pos === "noun" && !g.kind && Object.values(g.noun?.cases || {}).some(t => (t[norm(word)]?.plural || []).includes("dative")))] : readings0;
           for (const group of readings) {
             if (abbreviationDot && group.pos === "verb") continue;
             // (inventory №2: a capitalised word inside the sentence keeps the external noun of haben / sein —
@@ -23105,6 +23185,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (candidates.some(junk) && candidates.some(c => !junk(c))) candidates = candidates.filter(c => !junk(c));
       }
       await noteNominativeVariant(word,candidates);
+      // after a declined adjective in -em (the strong dative singular — nach langem Warten, mit lautem Rufen, nach längerem Suchen) a noun
+      // reading of this form in the plural or of the feminine is not possible: those readings leave (die Suche, der Ruf · Plural, die
+      // Warte · Plural); the noun of the masculine / neuter singular stays (bei starkem Regen); advisor 19.12
+      if (strongDativeBefore(word,context)) {
+        const form = norm(word), keep = new Set();
+        for (const c of candidates) if (canonicalPos(c.pos) === "Nomen" && !c.usage && nounGenderOf(c) !== "die" && c.formFeatures?.number !== "plural" &&
+          await dativeSingularForm(c, form)) keep.add(c);
+        const excluded = c => canonicalPos(c.pos) === "Nomen" && !c.usage && !keep.has(c);
+        if (candidates.some(excluded) && candidates.some(c => !excluded(c))) candidates = candidates.filter(c => !excluded(c));
+      }
       const nominal = nominalizedReadings(word,context,candidates), nominalizedNoun = nominal.noun;
       if (nominalizedNoun) {
         const identity = window.BibliothekVocabulary.identity(nominalizedNoun);
@@ -31082,6 +31172,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (whole.some(x => canonicalPos(x.pos || "Verb") === "Verb" && norm(x.base || x.lemma || "") === w + base)) return result;
         }
       }
+      // (3) right before the infinitive that closes the part, with another finite verb in the part (a modal too) — the participle of the
+      // manner: Patienten können Ärzte später informiert fragen, Wir müssen es repariert abgeben; not before haben / sein / werden (the
+      // perfect or passive infinitive: gesehen haben, gegangen sein, repariert werden — the auxiliaries returned above); advisor 19.12
+      if (at + 1 === end && /^\p{Ll}/u.test(tokens[at + 1][0]) && (verbAnalyses.get(low(at + 1)) || []).some(a => a.kind === "infinitive") &&
+          !AUX.test(low(at + 1)) && (adjective || verbParticiple) &&
+          part.some(k => k !== at && k !== at + 1 && !/,/u.test(tokenGap(sentence,tokens,Math.min(k,at),Math.max(k,at))) &&
+            /^\p{Ll}/u.test(tokens[k][0]) && (verbAnalyses.get(low(k)) || []).some(a => a.kind === "finite") &&
+            !(forms.get(low(k)) || []).some(e => ["article","Pronomen","preposition","Konjunktion"].includes(e.type)))) {
+        const manner = adjective || verbParticiple;
+        return {...result, candidates:withParticiple(manner), selected:manner, preferred:manner, status:"resolved", evidence:"participle-manner-infinitive"};
+      }
       // (2) a full finite verb of another lemma in the part (not a modal / lassen / an auxiliary)
       const ownBases = new Set(verbRows.map(x => norm(x.base || x.lemma || "")).filter(Boolean));
       // (kommen + a participle is the manner of coming — kam herangezogen, Er kam gelaufen; bleiben / scheinen are copulas like sein — Sie blieb gefasst stays the window, also when blieb may be hierbleiben …; a capitalised word is a noun, not a finite verb: keine Ruhe
@@ -31967,7 +32068,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Release the sentence's shared context (and the partial sources when none is left).
       const release=()=>{if(--active.references===0)activeContexts.delete(sentence);if(!activeContexts.size)clearPartialSources();};
       // The pipeline of one tap: the resolution and every step after the card choice, in order (see above).
-      const pipeline=(w,c)=>warmOldMal(c).then(()=>resolveWithDiagnostics(w,c)).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>presentOverKonj2(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>c?.noMirror?result:mirrorReflexiveParts(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>pluralOnlyCard(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>particleVerbRow(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>requiredDativeJoined(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>attributeRow(w,c,result)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
+      const pipeline=(w,c)=>warmOldMal(c).then(()=>resolveWithDiagnostics(w,c)).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>presentOverKonj2(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>c?.noMirror?result:mirrorReflexiveParts(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>rarePluralSecond(w,c,result)).then(result=>pluralOnlyCard(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>particleVerbRow(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>requiredDativeJoined(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>attributeRow(w,c,result)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
       // the first variant of a hyphen stub whose whole word is known; else «part of a word» for a function word, else.
       const known=r=>r&&r.status!=='unresolved'&&r.selected;
       // (E-Mail- und Telefonkontakt → E-Mail-Kontakt) a whole word with a hyphen that no dictionary lists is

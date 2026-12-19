@@ -135244,10 +135244,10 @@
     ],
     "usage_note_ru": "Отделяемый, слабый: kühlte ab, hat abgekühlt; без дополнения и без sich — ist abgekühlt: Die Suppe ist abgekühlt. Повелительное: kühl ab! / kühle ab! Es hat sich stark abgekühlt — сильно похолодало.",
     "usage_note_en": "Separable, weak: kühlte ab, hat abgekühlt; without an object and without sich — ist abgekühlt: Die Suppe ist abgekühlt. Imperative: kühl ab! / kühle ab! Es hat sich stark abgekühlt — it has got much colder.",
-    "example_de": "Lass den Kuchen erst ein bisschen abkühlen, bevor du ihn schneidest.",
-    "example_cloze": "Lass den Kuchen erst ein bisschen {{c1::abkühlen}}, bevor du ihn schneidest.",
-    "example_ru": "Дай пирогу сначала немного остыть, а потом режь.",
-    "example_en": "Let the cake cool a little before you cut it.",
+    "example_de": "Sie kühlt die heiße Suppe mit etwas kaltem Wasser ab.",
+    "example_cloze": "Sie {{c1::kühlt}} die heiße Suppe mit etwas kaltem Wasser {{c1::ab}}.",
+    "example_ru": "Она остужает горячий суп небольшим количеством холодной воды.",
+    "example_en": "She cools the hot soup with a little cold water.",
     "perfect_form": "haben abgekühlt",
     "forms": {
       "Präsens": {
