@@ -444,12 +444,24 @@
     // (the same deadline as the own cards — counted from the start of their load: the first tap never waits for all of them)
     const load = ownTexts(code).catch(() => null), left = (ownStarted.get(code) || 0) + OWN_WAIT_MS - Date.now();
     const texts = await (typeof setTimeout === "function" ? Promise.race([load, new Promise(resolve => setTimeout(() => resolve(null), Math.max(0, left)))]) : load);
-    const ownText = (id, english) => {
+    // (19.12, main languages chat) the senses of a card's text: split at «;» outside brackets
+    const senses = text => { const out = []; let depth = 0, cur = "";
+      for (const ch of String(text || "")) { if (ch === "(" || ch === "[") depth++; else if ((ch === ")" || ch === "]") && depth > 0) depth--;
+        if (ch === ";" && depth === 0) { out.push(cur.trim()); cur = ""; } else cur += ch; }
+      out.push(cur.trim()); return out.filter(Boolean); };
+    // the card's pack text for its whole English text; with oneSense, for one of its senses too (a part narrowed to one sense —
+    // nah «next (nächste…)» in das nächste Mal): the pack's sense of the same number, when the pack has as many senses and the
+    // English sense is one of a kind — else none (English)
+    const ownText = (id, english, oneSense = false) => {
       if (id == null || typeof entryOf !== "function" || !texts) return "";
       let item = null; try { item = entryOf({id}); } catch (_) { item = null; }
       const fields = item && typeof item.id === "string" ? texts.get(item.id) : null;
       if (!fields || typeof fields._src_reader === "string" && outdated(fields._src_reader, item)) return "";
-      return same(english, item.translation_en) ? String(fields[`translation_${code}`] || "").trim() : "";
+      const text = String(fields[`translation_${code}`] || "").trim();
+      if (same(english, item.translation_en)) return text;
+      if (!oneSense || !text) return "";
+      const en = senses(item.translation_en), pack = senses(text), wanted = String(english || "").trim(), k = en.indexOf(wanted);
+      return wanted && k >= 0 && en.lastIndexOf(wanted) === k && en.length > 1 && pack.length === en.length ? pack[k] : "";
     };
     for (const c of nominal) {
       let item = null; try { item = typeof entryOf === "function" ? entryOf({id:c.usage.baseDictionaryId}) : null; } catch (_) { item = null; }
@@ -466,9 +478,14 @@
     };
     // (19.12) a prefix part read from a light record (haupt-, porno-: the resolver's lightId — not dictionaryId, which would make the
     // part a link to a card) takes that record's pack text
+    // (19.12) a part narrowed to one sense of its card (no dictionaryId then — not a link to the whole card; the card's id in senseOf,
+    // the links chat's old -mal spellings: nah «next (nächste…)»): that sense of the pack text (ownText oneSense)
     const partText = async p => !p || typeof p !== "object" ? "" :
-      ownText(p.dictionaryId ?? p.lightId, p.en) || (p.source !== "main" && p.lemma && p.pos ? await dictionaryText(p.lemma, p.pos) : "");
-    const withPack = async p => { if (!p || typeof p !== "object") return p; const t = await partText(p); return t ? {...p, pack:{...(p.pack || {}), [code]:t}} : p; };
+      ownText(p.dictionaryId ?? p.lightId ?? p.senseOf, p.en, true) || (p.source !== "main" && p.lemma && p.pos ? await dictionaryText(p.lemma, p.pos) : "");
+    // (19.12) a part's second reading (p.alt: Fließ- / fließen, einige / einig) takes its pack text too
+    const withPack = async p => { if (!p || typeof p !== "object") return p;
+      const t = await partText(p), alt = p.alt && typeof p.alt === "object" ? await withPack(p.alt) : p.alt;
+      return !t && alt === p.alt ? p : {...p, ...(t ? {pack:{...(p.pack || {}), [code]:t}} : {}), ...(alt !== p.alt ? {alt} : {})}; };
     await Promise.all(externalBase.map(async c => {
       const t = await dictionaryText(c.usage.base, c.usage.kind === "adjective" ? "adj" : "verb");
       if (t) c.usage = {...c.usage, externalBaseText:{...(c.usage.externalBaseText || {}), [code]:t}};
