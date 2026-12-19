@@ -1256,6 +1256,11 @@
    "pl": "Czasownik posiłkowy · czas przyszły lub „stawać się”"
   },
   {
+   "en": "Auxiliary verb · passive or «become»",
+   "ru": "Вспомогательный глагол · пассив или «становиться»",
+   "pl": "Czasownik posiłkowy · strona bierna lub „stawać się”"
+  },
+  {
    "en": "become",
    "ru": "становиться",
    "pl": "stawać się"
@@ -1266,9 +1271,19 @@
    "pl": "Futur I lub stawanie się"
   },
   {
+   "en": "Passive or becoming",
+   "ru": "Passiv или становление",
+   "pl": "Passiv lub stawanie się"
+  },
+  {
    "en": "auxiliary: future or become",
    "ru": "вспомогательный глагол: будущее время или «становиться»",
    "pl": "czasownik posiłkowy: czas przyszły lub „stawać się”"
+  },
+  {
+   "en": "auxiliary: passive or become",
+   "ru": "вспомогательный глагол: пассив или «становиться»",
+   "pl": "czasownik posiłkowy: strona bierna lub „stawać się”"
   },
   {
    "en": "reduplication (part of a paired word)",

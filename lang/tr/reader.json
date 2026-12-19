@@ -226,6 +226,11 @@
    "tr": "Yardımcı fiil · gelecek zaman ya da “… olmak”"
   },
   {
+   "en": "Auxiliary verb · passive or «become»",
+   "ru": "Вспомогательный глагол · пассив или «становиться»",
+   "tr": "Yardımcı fiil · edilgen çatı ya da “… olmak”"
+  },
+  {
    "en": "Conditional construction · would",
    "ru": "Условная конструкция · бы / будущее в прошлом",
    "tr": "Koşul yapısı · -ArdI / geçmişteki gelecek"
@@ -856,6 +861,11 @@
    "tr": "Futur I ya da “… olmak”"
   },
   {
+   "en": "Passive or becoming",
+   "ru": "Passiv или становление",
+   "tr": "Passiv ya da “… olmak”"
+  },
+  {
    "en": "become",
    "ru": "становиться",
    "tr": "olmak"
@@ -869,6 +879,11 @@
    "en": "auxiliary: future or become",
    "ru": "вспомогательный глагол: будущее время или «становиться»",
    "tr": "yardımcı fiil: gelecek zaman ya da “… olmak”"
+  },
+  {
+   "en": "auxiliary: passive or become",
+   "ru": "вспомогательный глагол: пассив или «становиться»",
+   "tr": "yardımcı fiil: edilgen çatı ya da “… olmak”"
   },
   {
    "en": "Inference",
