@@ -4295,5 +4295,21 @@
   "translation_pl": "(pot.) trzymać język za zębami, nie zdradzać tajemnicy",
   "_src": "663b06ef",
   "_src_reader": "663b06ef"
+ },
+ "light-0554": {
+  "translation_pl": "(podn.) czcić pamięć (kogoś), wspominać (kogoś z szacunkiem); (podn.) wspominać (kogoś, coś), myśleć (o kimś, o czymś); zamierzać, mieć zamiar (coś zrobić)",
+  "complements": [
+   {
+    "meaning_pl": "(podn.) czcić pamięć (kogoś), wspominać (kogoś z szacunkiem)",
+    "note_pl": "kogo, czego — Genitiv: Wir gedenken der Opfer. Wir haben der Opfer gedacht. W języku potocznym i w Szwajcarii — z Dativem."
+   }
+  ],
+  "_src": "64e9eb7a",
+  "_src_reader": "64e9eb7a"
+ },
+ "light-0555": {
+  "translation_pl": "pełen lęku, pełen obaw, niespokojny (mir ist bange, angst und bange)",
+  "_src": "727ea832",
+  "_src_reader": "727ea832"
  }
 }

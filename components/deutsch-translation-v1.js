@@ -136,8 +136,8 @@
   var PACKS = {
     /* (05.12.2026, Alena: both languages open to everyone) version = the pack's manifest.json «version» — set at every
        port of the pack to the site (dev/lang/pack-version.cjs --check), so a device asks for the new files, not its cached copy */
-    pl: { name: "Polski", version: "f9cce26fee85", published: true },
-    tr: { name: "Türkçe", version: "fe1875da3c2b", published: true }
+    pl: { name: "Polski", version: "825d9191f509", published: true },
+    tr: { name: "Türkçe", version: "717cda9c1825", published: true }
   };
   /* Test packs (17.11.2026, for checks only: "a new language needs no code"): a test registers a pack language
      without touching PACKS — localStorage "deutschLangTestPacksV1" = {"zz": {"name": "Testsprache", "version": "1"}}
