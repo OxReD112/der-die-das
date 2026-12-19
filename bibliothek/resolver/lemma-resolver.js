@@ -5709,7 +5709,8 @@ function apostropheText(text) {
       const nominalization = c => c.source === "fallback" && ["Nomen","name"].includes(canonicalPos(c.pos)) &&
         [stem0+"e",stem0+"er",stem0+"es"].includes(norm(c.lemma)) && (marked(c) || femalePair(c));
       // Our own noun declined like an adjective (der / die Kranke) is chosen by its agreement step, not here.
-      if ((lemmas.get(stem0+"e") || []).some(e => e.type === "Nomen" && adjectivalNounStem(e))) return null;
+      // (not for an ordinal: der Dritte, our card of it, is the second reading of the pair window — ordinalNounPair; advisor 19.12)
+      if (!ordinal && (lemmas.get(stem0+"e") || []).some(e => e.type === "Nomen" && adjectivalNounStem(e))) return null;
       const others = candidates.filter(c => !["Adjektiv","Adverb"].includes(canonicalPos(c.pos)));
       const article = DETERMINER_WORD.test(determiner) || !!contractionArticle(determiner);
       const before = slot.index > 1 && slot.joined(slot.index-2,slot.index-1) ? norm(slot.tokens[slot.index-2][0]) : "";
@@ -5751,7 +5752,11 @@ function apostropheText(text) {
         c.dictionaryId === personCard.entry.id;
       // (the whole first field of the sentence counts as an opener: the outside record of this nominalization does not block it — Neues gibt
       // es nicht reads as etwas Neues, the record only lends its meaning; advisor 15.12, rule 8.12)
-      if (others.length && !((opener || slot.index === 0) && others.every(c => outsideHomograph(c) || ownHomograph(c) || markerHomograph(c) || ownReading(c)))) return null;
+      // (an ordinal: our own noun declined like an adjective of it — der Dritte — blocks nothing; it is the pair's second reading)
+      // (the plural alone — die Dritten kamen, von Dritten: our card, the plural of der Dritte, decides)
+      const ownOrdinalNoun = c => !!ordinal && c.source === "main" && canonicalPos(c.pos) === "Nomen" && !!adjectivalNounStem(c.item) &&
+        [...genders].some(g => g !== "plural");
+      if (others.length && !((opener || slot.index === 0) && others.every(c => outsideHomograph(c) || ownHomograph(c) || markerHomograph(c) || ownReading(c) || ownOrdinalNoun(c)))) return null;
       const {sentence,tokens,index} = slot, next = tokens[index+1];
       // A compound hyphen or any capitalised next word (a head or part of a name:
       // die Neue Zürcher Zeitung) keeps the adjective attributive.
@@ -5800,14 +5805,17 @@ function apostropheText(text) {
       const ordinalNoun = ordinal ? (() => {
         const formGenders = article ? genders : prepositions.has(determiner) || NOMINAL_MARKERS.has(determiner) ? new Set() : new Set(strongGenders[ending] || []);
         const single = [...formGenders].filter(g => g !== "plural");
-        if (single.length !== 1) return null;
+        // (a form of two singular genders — einem / dem Dritten, masculine or neuter — still has one record if only one of them has it:
+        // the window too, both readings fit; advisor 19.12). Not after a preposition with the article in it — am / zum Dritten: the date,
+        // the ordinal alone, as before
+        if (!single.length || single.length > 1 && CONTRACTION_FORMS.includes(determiner)) return null;
         const byArticle = {der:"male",die:"female",das:"neuter"};
         // The gender of a person noun record: our article, the outside article, or «female / male» from its English gloss.
         const genderOf = c => { const en = String(c.meanings?.[0] || c.translation?.en || "");
           return c.source === "main" ? byArticle[String(c.item?.article || "")] : byArticle[c.nounArticle] ||
             (/^female equivalent of\b|\(female\b/iu.test(en) ? "female" : /\(male\b/iu.test(en) ? "male" : null); };
         const records = allCandidates.filter(c => ["main","fallback"].includes(c.source) && canonicalPos(c.pos) === "Nomen" && !c.usage &&
-          [stem0,stem0+"e",stem0+"er",stem0+"es"].includes(norm(c.lemma)) && genderOf(c) === single[0]);
+          [stem0,stem0+"e",stem0+"er",stem0+"es"].includes(norm(c.lemma)) && single.includes(genderOf(c)));
         return records.length === 1 ? {source:records[0].source,lemma:records[0].lemma} : null; })() : null;
       if (participleVerb) {
         const verbBase = norm(participleVerb.lemma);
@@ -17608,10 +17616,34 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // the word after der / die / das / den / dem is an adjective-like word with the weak ending that fits the article
     // (der / die / das + -e; der / die / den / dem + -en; andern), no capital word comes right after it, and it is no verb form (die
     // meinen, die reichen — the relative + a verb) and no strong-only determiner (die alle, die keine, die beide — the relative too).
+    // Does a row of adjectives start at token i and run to a noun — the word an own adjective card's declined form (-e, -en …), then
+    // only adjectives (an own or outside adjective, a participle on -end-), degree words (adverbs of ours) and commas, the row closed by a
+    // capital noun after white space? die kühle, blitzblank schimmernde Küche; die warme, frisch gebackene Torte. true / false.
+    function adjectiveRowToNoun(sentence, tokens, i) {
+      const k1 = norm(tokens[i]?.[0] ?? "");
+      // (a declined form of an own adjective card: its stem without the ending is the card's word — kühle, kühlen → kühl)
+      const declinedAdjective = w => [w.replace(/(?:es|en|em|er)$/u,""), w.replace(/e$/u,"")].some(x => x !== w &&
+        (lemmas.get(x) || []).some(e => e.type === "Adjektiv"));
+      if (!/^\p{Ll}/u.test(tokens[i]?.[0] ?? "") || !declinedAdjective(k1)) return false;
+      let comma = false;
+      for (let j = i + 1; j < tokens.length && j <= i + 5; j++) {
+        const gap = tokenGap(sentence,tokens,j-1,j), w = norm(tokens[j][0]);
+        if (/^\s*,\s*$/u.test(gap)) comma = true; else if (!/^\s+$/u.test(gap)) return false;
+        if (/^\p{Lu}/u.test(tokens[j][0])) return comma && /^\s+$/u.test(gap);
+        const cards = forms.get(w) || [];
+        // (a word of no card of ours that is no verb form of ours either — blitzblank, an outside adjective — counts too)
+        if (!(cards.some(e => e.type === "Adjektiv" || e.type === "Adverb") || declinedAdjective(w) || /end(?:e|en|er|es|em)?$/u.test(w) ||
+          !cards.length && !(verbAnalyses.get(w) || []).some(r => r.kind === "finite" || r.kind === "infinitive"))) return false;
+      }
+      return false;
+    }
     function ellipticArticleWord(sentence, tokens, index) {
       const w = norm(tokens[index][0]), t1 = tokens[index+1][0], k1 = norm(t1);
       if (!/^\s+$/u.test(tokenGap(sentence,tokens,index,index+1))) return false;
       if (index+2 < tokens.length && /^\s+$/u.test(tokenGap(sentence,tokens,index+1,index+2)) && /^\p{Lu}/u.test(tokens[index+2][0])) return false;
+      // (the word after the determiner opens a row of adjectives up to a noun — die kühle, blitzblank schimmernde Küche: the article
+      // whatever verb forms the word has; advisor 19.12)
+      if (adjectiveRowToNoun(sentence,tokens,index+1)) return true;
       if (verbRowsOf(k1).length > 0) return false;
       // (after a comma a part with its finite verb at the end is a relative clause: Dinge, die anderen verborgen blieben)
       // (also a lowercase last word with a verb ending that is no other word of ours: das Korn, das andere nährt)
@@ -17620,7 +17652,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (partEndsWithFiniteVerb(sentence,tokens,index) || e > index+1 && /^\p{Ll}/u.test(tokens[e][0]) &&
           (forms.get(ke) || []).every(x => x.type === 'Verb') && /(?:te|ten|tet|test|t|en|st)$/u.test(ke)) return false;
       }
-      const types = new Set((forms.get(k1) || []).map(e => e.type));
+      // (a lowercase word is not our noun card declined like an adjective when our numeral or adjective has the form — der dritte, die
+      // kranke: the same rule as for the tap of the word; advisor 19.12)
+      const base1 = k1.replace(/(?:e|en)$/u, '');
+      const cards1 = forms.get(k1) || [], ownBase1 = cards1.some(e => e.type === 'numeral' || e.type === 'Adjektiv') ||
+        base1 !== k1 && (forms.get(base1) || []).some(e => e.type === 'Adjektiv');
+      const types = new Set(cards1.filter(e => !(/^\p{Ll}/u.test(t1) && ownBase1 && e.type === 'Nomen' && adjectivalNounStem(e))).map(e => e.type));
       // (an adverb card beside a declined adjective of ours keeps the elliptic reading: das lange, schmale Paket)
       if (['Nomen','Verb','Partikel','Präposition','Konjunktion'].some(t => types.has(t)) || (types.has('Adverb') && !types.has('Adjektiv'))) return false;
       if (w === 'das' && /^\p{Ll}+mal$/u.test(k1) && /^(?:erste|zweite|dritte|letzte|nächste|vorige)mal$/u.test(k1)) return true;
@@ -18043,7 +18080,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return pronoun ? {candidate:pronoun,evidence:"eins-pronoun"} : null;
       }
       // (3) an ordinal after a determiner or als.
-      if (kind === "ordinal" && index > 0 && numeralDeterminer(low(index-1)) && /^\s*$/u.test(tokenGap(sentence,tokens,index-1,index))) return choose("ordinal-after-determiner");
+      // (a capital ordinal with no capital noun after it beside our card of the noun from it — die Dritten kamen: der Dritte, the noun
+      // decides; advisor 19.12)
+      // (its plural form after a determiner that may be plural only — Er war der Dritte, der kam; am Dritten des Monats: the ordinal)
+      const ownNounOfIt = capital(index) && !(index + 1 < tokens.length && capital(index+1) && /^\s+$/u.test(tokenGap(sentence,tokens,index,index+1))) &&
+        (determinerFeatures(text(index-1)) || []).some(f => f.number === "plural") &&
+        candidates.some(c => c.source === "main" && canonicalPos(c.pos) === "Nomen" && c.item?.declension_forms && norm(c.item.plural || "") === surface);
+      if (kind === "ordinal" && !ownNounOfIt && index > 0 && numeralDeterminer(low(index-1)) && /^\s*$/u.test(tokenGap(sentence,tokens,index-1,index))) return choose("ordinal-after-determiner");
       // (2) a whole reply: »Fünf«, sagte Ron. / »Null.«
       const before = sentence.slice(0,tokens[index].index), after = sentence.slice(tokens[index].index + text(index).length);
       if (/(?:^|[»«„“"‘–—])\s*$/u.test(before) && /^\s*[.!?…]?\s*[«»“”"‘’]/u.test(after)) return choose("numeral-reply");
@@ -23264,6 +23307,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           candidates = candidates.filter(c => !junk(c));
         }
       }
+      // a lowercase word is not our noun card declined like an adjective (der Dritte, der Kranke) when our numeral or adjective has the
+      // form: in der dritten, die kranke lag im Bett — the ordinal / the adjective, the article as before (advisor 19.12, Mac run 19.12)
+      if (/^\p{Ll}/u.test(String(word))) {
+        const adjectival = c => c.source === 'main' && canonicalPos(c.pos) === 'Nomen' && !c.usage && !!adjectivalNounStem(c.item);
+        const ownBase = candidates.some(c => c.source === 'main' && (c.pos === 'numeral' || canonicalPos(c.pos) === 'Adjektiv'));
+        if (ownBase && candidates.some(adjectival)) candidates = candidates.filter(c => !adjectival(c));
+      }
       const selection = selectionCore.start({candidates,derivedOnly,covered:coverage.removed,lowercaseNoun,lowercaseOther,reflexiveInSentence,
         proposals:{
           ...nominal.proposals,
@@ -26131,7 +26181,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           const PLURAL_DET = /^(?:die|keine|meine|deine|seine|ihre|unsere|eure|diese|jene|alle|welche|solche|manche|viele|vielen|mehrere|mehreren|einige|einigen|wenige|wenigen|beide|beiden|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{L}+zehn|\p{L}*zig|\p{L}*hundert|\p{L}*tausend|\d+|uns|euch|wir|ihr)$/u;
           const OTHER_DET = {test:w => /^(?:der|den|dem|des|das|ein|eine|einen|einem|einer|eines|kein|keinen|keinem|keiner|keines|mein|meinen|meinem|meiner|meines|dein|deinen|deinem|deiner|deines|sein|seinen|seinem|seiner|seines|ihren|ihrem|ihrer|ihres|unseren|unserem|unserer|unseres|euren|eurem|eurer|eures|diesen|diesem|dieser|dieses|jenen|jenem|jener|jenes|jeden|jedem|jeder|jedes|als|wie)$/u.test(w) || isDativeContraction(w)};
           let k = words.length - 1, attrs = 0;
-          while (k >= 0 && attrs < 3 && /^\p{Ll}{2,}(?:e|en|er|es|em)$/u.test(words[k]) && !PLURAL_DET.test(norm(words[k])) && !OTHER_DET.test(norm(words[k]))) { k--; attrs++; }
+          // (an attribute word — not a finite verb with no adjective card of its own: wurde, werden in «Sie wurde Dritte» is the predicative's
+          // verb, read below; advisor 19.12)
+          const finiteVerbOnly = w => (verbAnalyses.get(norm(w)) || []).some(r => r.kind === "finite") && !(forms.get(norm(w)) || []).some(e => e.type === "Adjektiv");
+          while (k >= 0 && attrs < 3 && /^\p{Ll}{2,}(?:e|en|er|es|em)$/u.test(words[k]) && !PLURAL_DET.test(norm(words[k])) && !OTHER_DET.test(norm(words[k])) && !finiteVerbOnly(words[k])) { k--; attrs++; }
           const det = k >= 0 ? norm(words[k]) : "";
           // (not next to a hyphen — dem CHOGM-Vorsitzenden, als Kolchos-Vorsitzende; not after a bracket or a quote — (Vorsitzende),
           // » Deutsche Heimschule «; not a predicative after sein / werden / bleiben — ist Vorsitzende des Stadtrates; not after ins / ans …)
@@ -26912,10 +26965,27 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     }
     // A degree word after so (so geschwind, so viel, so große Freude): an adjective or adverb, not a finite verb
     // (so steige ich), a pronoun or a preposition (so hinter einem Baum).
-    async function degreeToken(token) {
+    // Has the part of token i (clause — the part numbers of the tokens) a finite verb other than i that is no other word — a lowercase word
+    // whose only cards are verbs, with a finite form (klang, ist)? One finite verb in a part (advisor 19.12). true / false.
+    // (or a finite form right after a subject pronoun of its person that opens the part — Ich kühle es so kühl wie möglich; reviewer 19.12)
+    function undisputedFiniteInPart(tokens, clause, i) {
+      const PERSON = {ich:"ich",du:"du",er:"er/sie/es",es:"er/sie/es",wir:"wir",ihr:"ihr"};
+      // (the word itself with a subject pronoun of its person right after it is the finite verb there — so weiß er schon, wie es
+      // steht: weiß of wissen, not the degree word; Mac run 19.12, advisor)
+      const next = tokens[i+1];
+      if (next && clause[i+1] === clause[i] && verbRowsAt(tokens,i).some(r => r.kind === "finite" && r.person === PERSON[norm(next[0])])) return false;
+      return tokens.some((t,k) => k !== i && clause[k] === clause[i] && /^\p{Ll}/u.test(t[0]) && verbRowsAt(tokens,k).some(r => r.kind === "finite") &&
+        ((forms.get(norm(t[0])) || []).every(e => e.type === "Verb") ||
+          k > 0 && clause[k-1] === clause[k] && (k - 1 === 0 || clause[k-2] !== clause[k]) &&
+          verbRowsAt(tokens,k).some(r => r.kind === "finite" && r.person === PERSON[norm(tokens[k-1][0])])));
+    }
+    // (finiteElsewhere — the part has another undisputed finite verb: one finite verb in a part, so a word with an adjective / adverb card
+    // and a verb form is the degree word there — so kühl klang wie sonst; advisor 19.12)
+    async function degreeToken(token, {finiteElsewhere = false} = {}) {
       if (!token || /^\p{Lu}/u.test(token[0]) || (isPureSubordinator(norm(token[0])) || ['wie','als','ob'].includes(norm(token[0])))) return false;
       const own = forms.get(norm(token[0])) || [];
-      if (own.some(e => ["Verb","Pronomen","preposition","article","Konjunktion"].includes(e.type))) return false;
+      const adjectiveCard = own.some(e => e.type === "Adjektiv" || e.type === "Adverb");
+      if (own.some(e => ["Pronomen","preposition","article","Konjunktion"].includes(e.type) || e.type === "Verb" && !(finiteElsewhere && adjectiveCard))) return false;
       if (own.some(e => e.type === "Adjektiv" || e.type === "Adverb") || comparativeForms.has(norm(token[0]))) return true;
       try {
         const morph = await tokenMorphology(token,{discoverModifiers:true},'constructionAt');
@@ -27907,7 +27977,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // another verb in its part of the sentence (Sie hat ihm eine Stelle in Aussicht gestellt — 539, not 540)
             if (part.not_auxiliary && tokens.some((t,k) => (k < i || k > last) && clause[k] === clause[i] && verbRowsAt(tokens, k).some(r => r.kind === "participle"))) continue;
             if (part.next === "comparative" && !(tokens[last+1] && clause[last+1] === clause[last] && await comparativeToken(tokens,last+1,same))) continue;
-            if (part.next === "degree" && !(tokens[last+1] && clause[last+1] === clause[last] && await degreeToken(tokens[last+1]))) continue;
+            if (part.next === "degree" && !(tokens[last+1] && clause[last+1] === clause[last] &&
+              await degreeToken(tokens[last+1], {finiteElsewhere:undisputedFiniteInPart(tokens, clause, last+1)}))) continue;
             // (`not_next_same_part: true` — the list holds only with no mark between: 360 dazu etwas «вдобавок» against dazu, etwas zu sagen;
             // advisor 9.12. Without the key the list looks across a comma — 101 dabei, als …, 079 nicht einmal, sondern …)
             if (part.not_next && tokens[last+1] && !(part.not_next_same_part && /[,;:.!?]/u.test(tokenGap(sentence, tokens, last, last+1))) &&
@@ -31537,7 +31608,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         /en$/u.test(norm(word)) && (result.candidates || []).some(c => canonicalPos(c.pos) === "Verb");
       // (nothing after it but a lower-case word or the end — not a capital word after a comma: Eine schicke, Lokalität …)
       const capitalNext = !!tokens[k+1] && /^\p{Lu}/u.test(tokens[k+1][0]);
-      const leftOut = k > 0 && joinedTokens(sentence,tokens,k-1,k) && determinerAt(k-1) && !relativeBefore(k-1) && !pluralVerb && !capitalAfter(k) && !capitalNext &&
+      // (a subject pronoun right after a word with a finite verb reading: the verb in the second place, the d-word its object — Das kühle
+      // ich lieber ab, Die kühle ich zuerst; advisor 19.12)
+      // (only in a main clause — the d-word opens the sentence or a part after . ! ? : ; (dass die kühle ihr gefällt: the Nebensatz's
+      // subject / dative); the pronoun agrees with a finite form of the word — ich kühle, not wir; reviewer 19.12)
+      const PRONOUN_PERSON = {ich:["ich"],du:["du"],er:["er/sie/es"],es:["er/sie/es"],sie:["er/sie/es","sie"],wir:["wir"],ihr:["ihr"]};
+      const subjectAfter = k > 0 && !!tokens[k+1] && joinedTokens(sentence,tokens,k,k+1) && ROW_PRONOUN.test(norm(tokens[k+1][0])) &&
+        (k - 1 === 0 || /[.!?:;]\s*$/u.test(tokenGap(sentence,tokens,k-2,k-1))) &&
+        (verbAnalyses.get(norm(word)) || []).some(a => a.kind === "finite" && (PRONOUN_PERSON[norm(tokens[k+1][0])] || []).includes(a.person));
+      const leftOut = k > 0 && joinedTokens(sentence,tokens,k-1,k) && determinerAt(k-1) && !relativeBefore(k-1) && !pluralVerb && !capitalAfter(k) && !capitalNext && !subjectAfter &&
         (result.candidates || []).every(c => ["Adjektiv","Nomen","Verb"].includes(canonicalPos(c.pos)));
       if (leftOut && adjectives.length) return choose("attribute-noun-left-out");
       let first = k; for (let j = before(first); j >= 0; j = before(first)) first = j;
@@ -33676,9 +33755,43 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     }
     // (der Zehnte) an ordinal left without its noun beside a noun record of the same stem whose gender the form confirms
     // (generalAdjectiveNoun: usage.ordinalNoun): the window of the two readings — «N-й (по счёту…)» and the record — no choice by meaning
+    // Does the form name the ordinal itself, not a noun card of it? After jed- (jeder Dritte «каждый третий», jedem Dritten) and after
+    // der / dem / des / den right after a capital word with no card of ours but a name — a name: Heinrich der Dritte, unter Heinrich dem Dritten
+    // (not das Haus der Dritten — Haus is our noun: the genitive plural). Advisor 19.12.
+    function ordinalAloneByForm(word, context) {
+      if (!context || !Number.isInteger(context.tokenOffset)) return false;
+      const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'ordinalAloneByForm');
+      const at = clickedTokenIndex(tokens,context.tokenOffset,word);
+      if (at < 1 || !/^\s+$/u.test(tokenGap(sentence,tokens,at-1,at))) return false;
+      const det = norm(tokens[at-1][0]);
+      if (/^jed(?:er|e|es|em|en)$/u.test(det)) return true;
+      if (at < 2 || !/^(?:der|dem|des|den)$/u.test(det) || !/^\s+$/u.test(tokenGap(sentence,tokens,at-2,at-1))) return false;
+      const name = tokens[at-2][0];
+      // (a name: no card of ours of any kind but a name — not Und / Doch / Nur / Mit opening the sentence: Und der Dritte schwieg — the window)
+      return /^\p{Lu}\p{Ll}+s?$/u.test(name) && ![name, name.replace(/s$/u,"")].some(n => [...(lemmas.get(norm(n)) || []), ...(forms.get(norm(n)) || [])]
+        .some(e => !/^Name$/iu.test(String(e.type || ""))));
+    }
     async function ordinalNounPair(word, context, result) {
-      const sel = result?.selected, own = sel?.usage?.kind === "ordinal" ? sel.usage.ordinalNoun : null;
+      const sel = result?.selected;
+      // (b) our own noun card of an ordinal (der Dritte «третье лицо», derived from the Zahlwort) chosen where the form does not tell it
+      // from the ordinal with the noun left out (Sie wurde Dritte, Die Dritten im Wettbewerb …): the window, the ordinal first; the card
+      // keeps its number mark (Plural by the form). Only the plural with no determiner right after a preposition is the card alone — the
+      // ordinal always has a determiner there (von Dritten, an Dritte, für Dritte); advisor 19.12
+      if (sel?.source === "main" && canonicalPos(sel.pos) === "Nomen" && sel.item?.derived_from?.type === "Zahlwort" && !sel.usage && context &&
+          Number.isInteger(context.tokenOffset) && !ordinalAloneByForm(word, context)) {
+        const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'ordinalNounPair');
+        const at = clickedTokenIndex(tokens,context.tokenOffset,word);
+        const afterPreposition = at > 0 && prepositions.has(norm(tokens[at-1][0])) && /^\s+$/u.test(tokenGap(sentence,tokens,at-1,at));
+        if (afterPreposition && sel.formFeatures?.number === "plural") return result;
+        const ordinal = generalAdjectiveNoun(word, context, (result.candidates || []).filter(c => c !== sel));
+        if (ordinal?.usage?.kind !== "ordinal") return result;
+        return keepDecision(result,{...result,candidates:[ordinal,sel],selected:null,preferred:null,
+          status:'ambiguous',evidence:'ordinal-noun-pair'},{outcome:'window',rule:'ordinal-noun-pair',reason:`${ordinal.lemma} / ${sel.lemma}`});
+      }
+      const own = sel?.usage?.kind === "ordinal" ? sel.usage.ordinalNoun : null;
       if (!own) return result;
+      // (a) the ordinal alone where the form names it — Heinrich der Dritte, jeder Dritte
+      if (ordinalAloneByForm(word, context)) return result;
       const record = (result.candidates || []).find(c => c.source === own.source && c.lemma === own.lemma && canonicalPos(c.pos) === "Nomen" && !c.usage);
       if (!record) return result;
       return keepDecision(result,{...result,candidates:[sel,record],selected:null,preferred:null,status:'ambiguous',evidence:'ordinal-noun-pair'},

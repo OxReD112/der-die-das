@@ -135175,5 +135175,137 @@
       }
     ],
     "source_url": "https://www.duden.de/rechtschreibung/umlagern_umlagert"
+  },
+  {
+    "id": "verb-2811",
+    "infinitive": "kühlen",
+    "translation_ru": "охлаждать, остужать; давать прохладу, освежать",
+    "translation_en": "to cool, to chill; to be cooling, to refresh",
+    "auxiliary": "haben",
+    "usage_note_ru": "Слабый: kühlte, hat gekühlt. Повелительное: kühl! / kühle! Gut gekühlte Getränke — хорошо охлаждённые напитки. Не путать: kühl (прил.) — прохладный; kühl stellen — поставить в холод.",
+    "usage_note_en": "Weak: kühlte, hat gekühlt. Imperative: kühl! / kühle! Gut gekühlte Getränke — well-chilled drinks. Do not confuse: kühl (adjective) — cool; kühl stellen — to put somewhere cold.",
+    "example_de": "Vor der Party kühlen wir die Getränke im Keller.",
+    "example_cloze": "Vor der Party {{c1::kühlen}} wir die Getränke im Keller.",
+    "example_ru": "Перед вечеринкой мы охлаждаем напитки в подвале.",
+    "example_en": "Before the party we chill the drinks in the cellar.",
+    "perfect_form": "haben gekühlt",
+    "forms": {
+      "Präsens": {
+        "ich": "kühle",
+        "du": "kühlst",
+        "er/sie/es": "kühlt",
+        "wir": "kühlen",
+        "ihr": "kühlt",
+        "sie": "kühlen"
+      },
+      "Präteritum": {
+        "ich": "kühlte",
+        "du": "kühltest",
+        "er/sie/es": "kühlte",
+        "wir": "kühlten",
+        "ihr": "kühltet",
+        "sie": "kühlten"
+      },
+      "Konjunktiv II": {
+        "ich": "kühlte",
+        "du": "kühltest",
+        "er/sie/es": "kühlte",
+        "wir": "kühlten",
+        "ihr": "kühltet",
+        "sie": "kühlten"
+      },
+      "Imperativ": {
+        "du": "Kühl!",
+        "ihr": "Kühlt!",
+        "Sie": "Kühlen Sie!"
+      }
+    },
+    "complements": [
+      {
+        "pattern": "Akkusativ",
+        "required": true,
+        "meaning_ru": "охлаждать, остужать",
+        "meaning_en": "to cool, to chill",
+        "note_ru": "что-либо: die Stirn, den Wein kühlen",
+        "note_en": "something: die Stirn, den Wein kühlen"
+      }
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/kuehlen"
+  },
+  {
+    "id": "verb-2812",
+    "infinitive": "abkühlen",
+    "separable_prefix": "ab",
+    "translation_ru": "остужать, охлаждать; (с sein) остывать",
+    "translation_en": "to cool (down), to let cool; (with sein) to cool down, to cool off",
+    "auxiliary": [
+      "haben",
+      "sein"
+    ],
+    "usage_note_ru": "Отделяемый, слабый: kühlte ab, hat abgekühlt; без дополнения и без sich — ist abgekühlt: Die Suppe ist abgekühlt. Повелительное: kühl ab! / kühle ab! Es hat sich stark abgekühlt — сильно похолодало.",
+    "usage_note_en": "Separable, weak: kühlte ab, hat abgekühlt; without an object and without sich — ist abgekühlt: Die Suppe ist abgekühlt. Imperative: kühl ab! / kühle ab! Es hat sich stark abgekühlt — it has got much colder.",
+    "example_de": "Lass den Kuchen erst ein bisschen abkühlen, bevor du ihn schneidest.",
+    "example_cloze": "Lass den Kuchen erst ein bisschen {{c1::abkühlen}}, bevor du ihn schneidest.",
+    "example_ru": "Дай пирогу сначала немного остыть, а потом режь.",
+    "example_en": "Let the cake cool a little before you cut it.",
+    "perfect_form": "haben abgekühlt",
+    "forms": {
+      "Präsens": {
+        "ich": "kühle ab",
+        "du": "kühlst ab",
+        "er/sie/es": "kühlt ab",
+        "wir": "kühlen ab",
+        "ihr": "kühlt ab",
+        "sie": "kühlen ab"
+      },
+      "Präteritum": {
+        "ich": "kühlte ab",
+        "du": "kühltest ab",
+        "er/sie/es": "kühlte ab",
+        "wir": "kühlten ab",
+        "ihr": "kühltet ab",
+        "sie": "kühlten ab"
+      },
+      "Konjunktiv II": {
+        "ich": "kühlte ab",
+        "du": "kühltest ab",
+        "er/sie/es": "kühlte ab",
+        "wir": "kühlten ab",
+        "ihr": "kühltet ab",
+        "sie": "kühlten ab"
+      },
+      "Imperativ": {
+        "du": "Kühl ab!",
+        "ihr": "Kühlt ab!",
+        "Sie": "Kühlen Sie ab!"
+      }
+    },
+    "reflexive": {
+      "translation_ru": "остывать, охлаждаться; освежаться (о человеке)",
+      "translation_en": "to cool down, to get cooler; to cool (oneself) off",
+      "example_de": "Nach dem Gewitter hat es sich spürbar abgekühlt.",
+      "example_ru": "После грозы заметно похолодало.",
+      "example_en": "After the storm it got noticeably cooler.",
+      "note_ru": "Ich kühle mich im See ab. — Освежаюсь в озере. (перен.) Ihre Freundschaft hat sich abgekühlt. — Их дружба охладела.",
+      "note_en": "Ich kühle mich im See ab. — I cool off in the lake. (figurative) Ihre Freundschaft hat sich abgekühlt. — Their friendship cooled."
+    },
+    "complements": [
+      {
+        "pattern": "Akkusativ",
+        "required": true,
+        "meaning_ru": "остужать, охлаждать",
+        "meaning_en": "to cool (down), to let cool",
+        "note_ru": "что-либо: die Milch, die Suppe abkühlen",
+        "note_en": "something: die Milch, die Suppe abkühlen"
+      }
+    ],
+    "sense_marks": [
+      {
+        "rule": "aux-sein",
+        "meaning_ru": "(с sein) остывать",
+        "meaning_en": "(with sein) to cool down, to cool off"
+      }
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/abkuehlen"
   }
 ]

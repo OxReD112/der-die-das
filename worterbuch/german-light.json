@@ -8058,5 +8058,13 @@
   "translation_en": "afraid, anxious, frightened (mir ist bange, angst und bange)",
   "translation_ru": "боязно, страшно, тревожно (mir ist bange, angst und bange)",
   "id": "light-0555"
+ },
+ {
+  "word": "rutschen",
+  "pos": "verb",
+  "auxiliary": "sein",
+  "translation_ru": "скользить, соскальзывать, сползать, выскальзывать; поскользнуться; (разг.) подвинуться",
+  "translation_en": "to slide, to slip (off, down); to slip (and fall); (colloquial) to move over",
+  "id": "light-0556"
  }
 ]

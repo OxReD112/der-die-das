@@ -28,8 +28,8 @@
     "word": "Frage",
     "article": "die",
     "plural": "Fragen",
-    "translation_ru": "вопрос",
-    "translation_en": "question",
+    "translation_ru": "вопрос; проблема, вопрос о (чём-либо)",
+    "translation_en": "question; issue, question about / of (something)",
     "example_de": "Ich habe noch eine Frage.",
     "example_cloze": "Ich habe noch eine {{c1::Frage}}.",
     "example_ru": "У меня есть ещё один вопрос.",
@@ -38,7 +38,11 @@
       {
         "pattern": "nach + Dativ",
         "note_ru": "вопрос о чём-либо: die Frage nach dem Weg",
-        "note_en": "question about something: die Frage nach dem Weg"
+        "note_en": "question about something: die Frage nach dem Weg",
+        "meaning_ru": "проблема, вопрос о (чём-либо)",
+        "meaning_en": "issue, question about / of (something)",
+        "source": "Duden Frage 2 (Problem; zu erörterndes Thema, zu klärende Sache): die Frage nach dem Sinn des Lebens",
+        "source_kind": "duden"
       }
     ]
   },
@@ -72824,5 +72828,28 @@
     "example_en": "My colleague knows Polish well.",
     "usage_note_ru": "Обычно без артикля: Polnisch lernen, gut Polnisch sprechen, auf Polnisch — по-польски. С определением — с артиклем: das Polnisch der Kinder. Прилагательное — polnisch «польский».",
     "usage_note_en": "Usually without an article: Polnisch lernen, gut Polnisch sprechen, auf Polnisch — in Polish. With a modifier — with an article: das Polnisch der Kinder. Adjective — polnisch “Polish”."
+  },
+  {
+    "id": "noun-5401",
+    "word": "Dritte",
+    "article": "der",
+    "plural": "Dritten",
+    "plural_note_ru": "Без артикля во множественном числе — Dritte: von Dritten, an Dritte.",
+    "plural_note_en": "Without an article, the plural is Dritte: von Dritten, an Dritte.",
+    "translation_ru": "третье лицо, посторонний; (мн. ч.) третьи лица",
+    "translation_en": "third party, outsider; (plural) third parties",
+    "declension_forms": "der Dritte · ein Dritter · mit dem Dritten · die Dritten · an Dritte",
+    "derived_from": {
+      "type": "Zahlwort",
+      "word": "dritte"
+    },
+    "declension_note_ru": "Это порядковое числительное, ставшее существительным, поэтому окончание меняется, как у прилагательного: der Dritte, ein Dritter, Daten an Dritte weitergeben.",
+    "declension_note_en": "This is an ordinal number used as a noun, so its ending changes like an adjective's: der Dritte, ein Dritter, Daten an Dritte weitergeben.",
+    "example_de": "Die Firma gibt unsere Adressen nicht an Dritte weiter.",
+    "example_cloze": "Die Firma gibt unsere Adressen nicht an {{c1::Dritte}} weiter.",
+    "example_ru": "Фирма не передаёт наши адреса третьим лицам.",
+    "example_en": "The company does not pass our addresses on to third parties.",
+    "source_url": "https://www.duden.de/rechtschreibung/dritte",
+    "source": "Duden, dritte (Zahlwort): substantiviert «etwas einem Dritten (einem Unbeteiligten, Außenstehenden) gegenüber erwähnen», «in den Augen Dritter». Порядковое «третий (по счёту)» без существительного резолвер строит сам — в карточку не включено (советник 19.12). Отдельной статьи Dritte нет."
   }
 ]
