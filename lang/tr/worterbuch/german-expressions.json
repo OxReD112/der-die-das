@@ -5266,5 +5266,15 @@
   ],
   "_src": "33b7bfcf",
   "_src_reader": "bacddde1"
+ },
+ "expression-563": {
+  "translation_tr": "beraberinde getirmek, (bir şeye) yol açmak",
+  "example_tr": "Yeni iş beraberinde çok sayıda seyahat getiriyor.",
+  "notes_tr": [
+   "Sıklıkla es ve dass ile kurulan yan cümleyle: Das bringt es mit sich, dass wir früher aufstehen müssen. — Bu yüzden daha erken kalkmak zorunda kalıyoruz.",
+   "Karıştırılmamalı: mitbringen — yanında getirmek (Bring bitte Brot mit!); etwas hinter sich bringen — bir şeyi bitirmek, atlatmak."
+  ],
+  "_src": "cf59d2e7",
+  "_src_reader": "643fd529"
  }
 }

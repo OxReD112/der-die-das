@@ -2,7 +2,7 @@
  "lang": "pl",
  "name": "Polski",
  "format_version": 1,
- "version": "825d9191f509",
+ "version": "41293df69763",
  "source_commit": "cb3b6449b2b1c4ba35cd3c7f4e438d956b21943e",
  "exercise_files": {
   "partikeln__sentences": {
@@ -160,8 +160,8 @@
   "example-senses": {
    "source": "deutsch-home/wortschatz/example-senses.json",
    "key": "id",
-   "items": 5446,
-   "done": 5446
+   "items": 5449,
+   "done": 5449
   }
  },
  "files": {
@@ -234,8 +234,8 @@
    "done": 129
   },
   "wortschatz/example-senses.json": {
-   "items": 5446,
-   "done": 5446
+   "items": 5449,
+   "done": 5449
   },
   "worterbuch/german-adjective-adverbs.json": {
    "items": 604,
@@ -263,9 +263,9 @@
    "done": 58
   },
   "worterbuch/german-expressions.json": {
-   "items": 562,
-   "texts": 1874,
-   "done": 562
+   "items": 563,
+   "texts": 1878,
+   "done": 563
   },
   "worterbuch/german-function-words.json": {
    "items": 50,
@@ -273,14 +273,14 @@
    "done": 50
   },
   "worterbuch/german-light.json": {
-   "items": 553,
-   "texts": 1073,
-   "done": 511
+   "items": 554,
+   "texts": 1074,
+   "done": 512
   },
   "worterbuch/german-nouns.json": {
-   "items": 5392,
-   "texts": 13456,
-   "done": 5392
+   "items": 5393,
+   "texts": 13461,
+   "done": 5393
   },
   "worterbuch/german-numerals.json": {
    "items": 24,
@@ -298,9 +298,9 @@
    "done": 62
   },
   "worterbuch/german-verbs.json": {
-   "items": 2804,
-   "texts": 10749,
-   "done": 2804
+   "items": 2806,
+   "texts": 10763,
+   "done": 2806
   },
   "ui.json": {
    "items": 355,

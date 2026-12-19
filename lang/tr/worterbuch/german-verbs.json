@@ -29459,5 +29459,41 @@
   ],
   "_src": "f1c81622",
   "_src_reader": "e7ffe1f5"
+ },
+ "verb-2811": {
+  "translation_tr": "soğutmak; serinlik vermek, serinletmek",
+  "usage_note_tr": "Zayıf fiil: kühlte, hat gekühlt. Emir kipi: kühl! / kühle! Gut gekühlte Getränke — iyice soğutulmuş içecekler. Karıştırılmamalı: kühl (sıfat) — serin; kühl stellen — soğuk bir yere koymak.",
+  "example_tr": "Partiden önce içecekleri bodrumda soğutuyoruz.",
+  "complements": [
+   {
+    "meaning_tr": "soğutmak",
+    "note_tr": "bir şeyi: die Stirn, den Wein kühlen"
+   }
+  ],
+  "_src": "30497ad5",
+  "_src_reader": "3d8122b8"
+ },
+ "verb-2812": {
+  "translation_tr": "soğutmak; (sein ile) soğumak",
+  "usage_note_tr": "Ayrılabilen, zayıf fiil: kühlte ab, hat abgekühlt; tümleçsiz ve sich olmadan — ist abgekühlt: Die Suppe ist abgekühlt. Emir kipi: kühl ab! / kühle ab! Es hat sich stark abgekühlt — hava epey soğudu.",
+  "example_tr": "Keki kesmeden önce biraz soğumaya bırak.",
+  "reflexive": {
+   "translation_tr": "soğumak, (hava) serinlemek; (insan için) serinlemek, ferahlamak",
+   "example_tr": "Fırtınadan sonra hava belirgin biçimde serinledi.",
+   "note_tr": "Ich kühle mich im See ab. — Gölde serinliyorum. (mec.) Ihre Freundschaft hat sich abgekühlt. — Arkadaşlıkları soğudu."
+  },
+  "complements": [
+   {
+    "meaning_tr": "soğutmak",
+    "note_tr": "bir şeyi: die Milch, die Suppe abkühlen"
+   }
+  ],
+  "sense_marks": [
+   {
+    "meaning_tr": "(sein ile) soğumak"
+   }
+  ],
+  "_src": "8a98c3e1",
+  "_src_reader": "18e6ab01"
  }
 }

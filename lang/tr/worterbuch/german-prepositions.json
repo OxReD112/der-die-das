@@ -83,7 +83,7 @@
   "_src_reader": "07cbefbe"
  },
  "preposition-007": {
-  "translation_tr": "birine, birinin yanına; bir yere, bir etkinliğe (kişiye, yere, etkinliğe yön); için, uğruna (amaç: zu deinem Schutz)",
+  "translation_tr": "birine, birinin yanına; bir yere, bir etkinliğe (kişiye, yere, etkinliğe yön); için, uğruna (amaç: zu deinem Schutz); -de, -da (zaman: zu Mittag, zu Ostern)",
   "example_tr": "Doktora gidiyorum.",
   "government": [
    {
@@ -92,8 +92,8 @@
   ],
   "forms_note_tr": "Birleşik biçimler: zum = zu dem, zur = zu der.",
   "usage_note_tr": "zu Hause — evde (ama nach Hause — eve). zu Fuß — yürüyerek. Amaç: zum Lernen — öğrenmek için. Mastar önündeki zu (Ich habe keine Zeit zu lesen) ve “fazla” anlamındaki zu (zu groß) edat değildir. zu cümlenin sonunda bir fiille birlikte duruyorsa (Mach die Tür zu), zumachen fiilinin bir parçasıdır. “için, uğruna (amaç: zu deinem Schutz)”: Das mache ich nur zu deiner Sicherheit. — Bunu sadece senin güvenliğin için yapıyorum.",
-  "_src": "8b353bd3",
-  "_src_reader": "b4a44a14"
+  "_src": "0103abed",
+  "_src_reader": "721c98ea"
  },
  "preposition-008": {
   "translation_tr": "bir şeyden itibaren, bir yerden başlayarak (zaman, yer için)",

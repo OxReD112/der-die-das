@@ -12,15 +12,16 @@
   "_src_reader": "33886165"
  },
  "noun-003": {
-  "translation_tr": "soru",
+  "translation_tr": "soru; sorun, (bir şey) meselesi",
   "example_tr": "Bir sorum daha var.",
   "complements": [
    {
-    "note_tr": "bir şey hakkında soru: die Frage nach dem Weg"
+    "note_tr": "bir şey hakkında soru: die Frage nach dem Weg",
+    "meaning_tr": "sorun, (bir şey) meselesi"
    }
   ],
-  "_src": "c59258d3",
-  "_src_reader": "4c5a9c6a"
+  "_src": "e8819ec3",
+  "_src_reader": "61b1eb42"
  },
  "noun-004": {
   "translation_tr": "elma",
@@ -36315,5 +36316,13 @@
   "usage_note_tr": "Genellikle artikelsiz: Polnisch lernen, gut Polnisch sprechen, auf Polnisch — Lehçe (olarak). Bir niteleyiciyle artikelli: das Polnisch der Kinder. Sıfatı — polnisch «Leh, Polonya».",
   "_src": "1ca273e9",
   "_src_reader": "db90d92c"
+ },
+ "noun-5401": {
+  "plural_note_tr": "Artikelsiz çoğul biçimi — Dritte: von Dritten, an Dritte.",
+  "translation_tr": "üçüncü kişi, yabancı; (çoğ.) üçüncü kişiler",
+  "declension_note_tr": "Bu, isimleşmiş bir sıra sayı sıfatıdır; bu yüzden sonu sıfat gibi çekimlenir: der Dritte, ein Dritter, Daten an Dritte weitergeben.",
+  "example_tr": "Şirket adreslerimizi üçüncü kişilere vermiyor.",
+  "_src": "bd5032b6",
+  "_src_reader": "e31f80ef"
  }
 }

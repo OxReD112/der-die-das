@@ -3008,11 +3008,11 @@
   "_src_reader": "25923ed2"
  },
  "adverb-442": {
-  "translation_tr": "neyi, neye, neyin üzerinde (soru); neyden, nereden (tanımak, anlamak)",
+  "translation_tr": "neyi, neye, neyin üzerinde (soru); neyden, nereden (tanımak, anlamak); …-dığı, …-diği (ilgi cümlesi: leiden an → çektiği hastalık)",
   "example_tr": "Şu anda neyi düşünüyorsun?",
   "usage_note_tr": "wo + an: an alan fiillerle bir şey hakkında soru: denken an → Woran denkst du? Woran arbeitest du? — Ne üzerinde çalışıyorsun? Woran liegt das? — Bunun sebebi ne? Woran erkennt man …? — … nereden anlaşılır? İnsanlar için: An wen …? Cevap: daran.",
-  "_src": "9ff023c7",
-  "_src_reader": "9587ac9b"
+  "_src": "4fe14116",
+  "_src_reader": "adfad7ec"
  },
  "adverb-443": {
   "translation_tr": "(konuş.) bunu (düşünmek, hatırlamak); bunun üzerinde, onun üzerinde, buna (= daran); (an etwas ist etwas dran) bunda bir şey var; (dran sein) (birinin) sırası",

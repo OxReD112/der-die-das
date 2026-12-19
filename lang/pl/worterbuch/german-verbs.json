@@ -29465,5 +29465,41 @@
   ],
   "_src": "f1c81622",
   "_src_reader": "e7ffe1f5"
+ },
+ "verb-2811": {
+  "translation_pl": "chłodzić, schładzać; dawać chłód, orzeźwiać",
+  "usage_note_pl": "Słaby: kühlte, hat gekühlt. Tryb rozkazujący: kühl! / kühle! Gut gekühlte Getränke — dobrze schłodzone napoje. Nie mylić: kühl (przym.) — chłodny; kühl stellen — postawić w chłodnym miejscu.",
+  "example_pl": "Przed imprezą chłodzimy napoje w piwnicy.",
+  "complements": [
+   {
+    "meaning_pl": "chłodzić, schładzać",
+    "note_pl": "coś: die Stirn, den Wein kühlen"
+   }
+  ],
+  "_src": "30497ad5",
+  "_src_reader": "3d8122b8"
+ },
+ "verb-2812": {
+  "translation_pl": "studzić, schładzać; (z sein) stygnąć",
+  "usage_note_pl": "Rozdzielny, słaby: kühlte ab, hat abgekühlt; bez dopełnienia i bez sich — ist abgekühlt: Die Suppe ist abgekühlt. Tryb rozkazujący: kühl ab! / kühle ab! Es hat sich stark abgekühlt — mocno się ochłodziło.",
+  "example_pl": "Daj ciastu najpierw trochę ostygnąć, a potem je pokrój.",
+  "reflexive": {
+   "translation_pl": "stygnąć, ochładzać się; orzeźwiać się (o człowieku)",
+   "example_pl": "Po burzy wyraźnie się ochłodziło.",
+   "note_pl": "Ich kühle mich im See ab. — Ochładzam się w jeziorze. (przen.) Ihre Freundschaft hat sich abgekühlt. — Ich przyjaźń ochłodła."
+  },
+  "complements": [
+   {
+    "meaning_pl": "studzić, schładzać",
+    "note_pl": "coś: die Milch, die Suppe abkühlen"
+   }
+  ],
+  "sense_marks": [
+   {
+    "meaning_pl": "(z sein) stygnąć"
+   }
+  ],
+  "_src": "8a98c3e1",
+  "_src_reader": "18e6ab01"
  }
 }

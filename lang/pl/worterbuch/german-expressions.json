@@ -5266,5 +5266,15 @@
   ],
   "_src": "33b7bfcf",
   "_src_reader": "bacddde1"
+ },
+ "expression-563": {
+  "translation_pl": "pociągać za sobą, prowadzić do czegoś",
+  "example_pl": "Nowa praca pociąga za sobą wiele podróży.",
+  "notes_pl": [
+   "Często z es i zdaniem z dass: Das bringt es mit sich, dass wir früher aufstehen müssen. — Przez to musimy wstawać wcześniej.",
+   "Nie mylić: mitbringen — przynosić ze sobą (Bring bitte Brot mit!); etwas hinter sich bringen — uporać się z czymś, mieć coś za sobą."
+  ],
+  "_src": "cf59d2e7",
+  "_src_reader": "643fd529"
  }
 }

@@ -12,15 +12,16 @@
   "_src_reader": "33886165"
  },
  "noun-003": {
-  "translation_pl": "pytanie",
+  "translation_pl": "pytanie; problem, kwestia, pytanie o (coś)",
   "example_pl": "Mam jeszcze jedno pytanie.",
   "complements": [
    {
-    "note_pl": "pytanie o coś: die Frage nach dem Weg"
+    "note_pl": "pytanie o coś: die Frage nach dem Weg",
+    "meaning_pl": "problem, kwestia, pytanie o (coś)"
    }
   ],
-  "_src": "c59258d3",
-  "_src_reader": "4c5a9c6a"
+  "_src": "e8819ec3",
+  "_src_reader": "61b1eb42"
  },
  "noun-004": {
   "translation_pl": "jabłko",
@@ -36314,5 +36315,13 @@
   "usage_note_pl": "Zwykle bez rodzajnika: Polnisch lernen, gut Polnisch sprechen, auf Polnisch — po polsku. Z określeniem — z rodzajnikiem: das Polnisch der Kinder. Przymiotnik — polnisch „polski”.",
   "_src": "1ca273e9",
   "_src_reader": "db90d92c"
+ },
+ "noun-5401": {
+  "plural_note_pl": "Bez rodzajnika w liczbie mnogiej — Dritte: von Dritten, an Dritte.",
+  "translation_pl": "osoba trzecia, osoba postronna; (lm) osoby trzecie",
+  "declension_note_pl": "To liczebnik porządkowy użyty jako rzeczownik, dlatego końcówka zmienia się jak u przymiotnika: der Dritte, ein Dritter, Daten an Dritte weitergeben.",
+  "example_pl": "Firma nie przekazuje naszych adresów osobom trzecim.",
+  "_src": "bd5032b6",
+  "_src_reader": "e31f80ef"
  }
 }

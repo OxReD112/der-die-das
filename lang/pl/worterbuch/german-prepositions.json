@@ -83,7 +83,7 @@
   "_src_reader": "07cbefbe"
  },
  "preposition-007": {
-  "translation_pl": "do (kogoś); do, na (kierunek: do osoby, miejsca, na wydarzenie); dla, w celu (cel: zu deinem Schutz)",
+  "translation_pl": "do (kogoś); do, na (kierunek: do osoby, miejsca, na wydarzenie); dla, w celu (cel: zu deinem Schutz); w, na (o czasie: zu Mittag, zu Ostern)",
   "example_pl": "Idę do lekarza.",
   "government": [
    {
@@ -92,8 +92,8 @@
   ],
   "forms_note_pl": "Formy ściągnięte: zum = zu dem, zur = zu der.",
   "usage_note_pl": "zu Hause — w domu (a nach Hause — do domu). zu Fuß — pieszo. Cel: zum Lernen — do nauki. zu przed bezokolicznikiem (Ich habe keine Zeit zu lesen) i zu „zbyt” (zu groß) — to nie przyimek. Jeśli zu stoi na końcu zdania przy czasowniku (Mach die Tür zu), jest częścią czasownika zumachen. „dla, w celu (cel: zu deinem Schutz)”: Das mache ich nur zu deiner Sicherheit. — Robię to tylko dla twojego bezpieczeństwa.",
-  "_src": "8b353bd3",
-  "_src_reader": "b4a44a14"
+  "_src": "0103abed",
+  "_src_reader": "721c98ea"
  },
  "preposition-008": {
   "translation_pl": "od, począwszy od (o czasie, miejscu)",
