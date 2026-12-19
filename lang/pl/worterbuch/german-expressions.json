@@ -5276,5 +5276,42 @@
   ],
   "_src": "cf59d2e7",
   "_src_reader": "643fd529"
+ },
+ "expression-564": {
+  "translation_pl": "według wszelkiego prawdopodobieństwa, najprawdopodobniej",
+  "example_pl": "Pociąg według wszelkiego prawdopodobieństwa przyjedzie z godzinnym opóźnieniem.",
+  "notes_pl": [
+   "Słowa stoją obok siebie i się nie zmieniają: aller — Genitiv, nach — po rzeczowniku. Na początku zdania lub w środku: Aller Wahrscheinlichkeit nach regnet es morgen."
+  ],
+  "_src": "02f9ec9b",
+  "_src_reader": "b9df6e27"
+ },
+ "expression-565": {
+  "translation_pl": "według wszelkiego prawdopodobieństwa, najprawdopodobniej (o przyszłości)",
+  "example_pl": "Prace według wszelkiego prawdopodobieństwa zakończą się wiosną.",
+  "notes_pl": [
+   "Częściej o tym, co będzie. Słowa stoją obok siebie i się nie zmieniają. Wariant nach menschlicher Voraussicht — to samo znaczenie: Nach menschlicher Voraussicht wird alles gut gehen."
+  ],
+  "_src": "16580bd2",
+  "_src_reader": "103038c9"
+ },
+ "expression-566": {
+  "translation_pl": "moim zdaniem, według mnie",
+  "example_pl": "Moim zdaniem ten plan jest za drogi.",
+  "notes_pl": [
+   "Zaimek dzierżawczy się zmienia: deines, seines, ihres, unseres Erachtens; seinem Erachten nach. Skrót: m. E. Bez nach — Genitiv (meines Erachtens), z nach — Dativ (meinem Erachten nach); „meines Erachtens nach” to błąd."
+  ],
+  "_src": "ca5be5c0",
+  "_src_reader": "03dbca30"
+ },
+ "expression-567": {
+  "translation_pl": "pojawia się pytanie, nasuwa się pytanie",
+  "example_pl": "Przy tak wielu ofertach pojawia się pytanie, która z nich jest najlepsza.",
+  "notes_pl": [
+   "Często dalej zdanie podrzędne (ob, wie, welche) lub nach + Dativ: Es stellt sich die Frage nach den Kosten. Szyk wyrazów się zmienia: Damit stellt sich die Frage …, Die Frage stellt sich nicht.",
+   "Nie mylić: jemandem eine Frage stellen — zadać komuś pytanie; sich (Dativ) die Frage stellen — zadawać sobie pytanie (Ich stelle mir die Frage, ob …)."
+  ],
+  "_src": "48cb9e4f",
+  "_src_reader": "fe84dde7"
  }
 }
