@@ -60,7 +60,7 @@
   {
    "word": "Alte",
    "pos": "noun",
-   "text": "yaşlı kadın, yaşlı adam; (konuş.) karı, koca; (konuş.) anne, baba"
+   "text": "yaşlı kadın, yaşlı adam; (teklifsiz) karı, koca; (teklifsiz) anne, baba"
   },
   {
    "word": "hineingehen",
@@ -295,7 +295,7 @@
   {
    "word": "rübe",
    "pos": "noun",
-   "text": "şalgam, pancar; (konuş.) kafa"
+   "text": "şalgam, pancar; (teklifsiz) kafa"
   },
   {
    "word": "rosenrot",
@@ -450,7 +450,7 @@
   {
    "word": "anblasen",
    "pos": "verb",
-   "text": "(birine, bir şeye) üflemek; (ateşi) üfleyerek canlandırmak; (konuş.) azarlamak, fırça atmak"
+   "text": "(birine, bir şeye) üflemek; (ateşi) üfleyerek canlandırmak; (teklifsiz) azarlamak, fırça atmak"
   },
   {
    "word": "leuchten",
@@ -495,7 +495,7 @@
   {
    "word": "auffressen",
    "pos": "verb",
-   "text": "(hayvan) yiyip bitirmek; (konuş.) silip süpürmek; (mec.) yıpratmak, tüketmek"
+   "text": "(hayvan) yiyip bitirmek; (kaba) silip süpürmek; (mec.) yıpratmak, tüketmek"
   },
   {
    "word": "grinsen",
@@ -1070,7 +1070,7 @@
   {
    "word": "Kleine",
    "pos": "noun",
-   "text": "küçük, ufaklık (çocuk); (konuş.) kız"
+   "text": "küçük, ufaklık (çocuk); (teklifsiz) kız"
   },
   {
    "word": "herunterfallen",
@@ -2740,7 +2740,7 @@
   {
    "word": "wanst",
    "pos": "noun",
-   "text": "(konuş., olumsuz) göbek, işkembe"
+   "text": "(teklifsiz, olumsuz) göbek, işkembe"
   },
   {
    "word": "zunähen",
@@ -3335,7 +3335,7 @@
   {
    "word": "lausen",
    "pos": "verb",
-   "text": "bitlerini ayıklamak; (konuş.) (mich laust der Affe) şaşırıp kalmak"
+   "text": "bitlerini ayıklamak; (teklifsiz) (mich laust der Affe) şaşırıp kalmak"
   },
   {
    "word": "einschlummern",
@@ -3940,7 +3940,7 @@
   {
    "word": "missgeburt",
    "pos": "noun",
-   "text": "(olumsuz) ucube (hakaret); (esk.) doğuştan ağır sakat canlı"
+   "text": "(aşağılayıcı, olumsuz) ucube (hakaret); (aşağılayıcı, esk.) doğuştan ağır sakat canlı"
   },
   {
    "word": "verdrücken",
@@ -4815,7 +4815,7 @@
   {
    "word": "pfote",
    "pos": "noun",
-   "text": "pati, pençe; (konuş.) el"
+   "text": "pati, pençe; (teklifsiz) el"
   },
   {
    "word": "kirchhof",
@@ -6470,7 +6470,7 @@
   {
    "word": "brut",
    "pos": "noun",
-   "text": "kuluçka; yavrular (kuş, balık); (konuş., olumsuz) takım, güruh"
+   "text": "kuluçka; yavrular (kuş, balık); (teklifsiz, olumsuz) takım, güruh"
   },
   {
    "word": "bekanntheit",
@@ -8690,7 +8690,7 @@
   {
    "word": "irre",
    "pos": "adj",
-   "text": "deli, aklî dengesi bozuk; şaşkın, aklı karışmış; (konuş.) müthiş, çılgınca"
+   "text": "(aşağılayıcı) deli, aklî dengesi bozuk; şaşkın, aklı karışmış; (teklifsiz) müthiş, çılgınca"
   },
   {
    "word": "dutzend",
@@ -9226,7 +9226,7 @@
   {
    "word": "scheiß",
    "pos": "noun",
-   "text": "(konuş., olumsuz) saçmalık, zırva; boktan şey, saçma iş (mach keinen Scheiß = saçmalama)"
+   "text": "(teklifsiz, olumsuz) saçmalık, zırva; boktan şey, saçma iş (mach keinen Scheiß = saçmalama)"
   },
   {
    "word": "verzeihung",
@@ -9391,7 +9391,7 @@
   {
    "word": "knarre",
    "pos": "noun",
-   "text": "(konuş.) silah, tabanca, tüfek; cırcır, çıngırak (ses çıkaran alet)"
+   "text": "(teklifsiz) silah, tabanca, tüfek; cırcır, çıngırak (ses çıkaran alet)"
   },
   {
    "word": "ausdenken",
@@ -9446,7 +9446,7 @@
   {
    "word": "penner",
    "pos": "noun",
-   "text": "(konuş., olumsuz) evsiz serseri, sokak serserisi; (konuş., olumsuz) uyuşuk, sersem"
+   "text": "(aşağılayıcı, teklifsiz, olumsuz) evsiz serseri, sokak serserisi; (teklifsiz, olumsuz) uyuşuk, sersem"
   },
   {
    "word": "miststück",
@@ -9566,12 +9566,12 @@
   {
    "word": "schwuchtel",
    "pos": "noun",
-   "text": "(olumsuz) ibne, nonoş (eşcinsel erkek için aşağılayıcı söz)"
+   "text": "(aşağılayıcı) ibne, nonoş (eşcinsel erkek için aşağılayıcı söz)"
   },
   {
    "word": "vollidiot",
    "pos": "noun",
-   "text": "(konuş., olumsuz) tam bir aptal, gerizekalı, salak"
+   "text": "(teklifsiz, olumsuz) tam bir aptal, gerizekalı, salak"
   },
   {
    "word": "schonmal",
@@ -9676,7 +9676,7 @@
   {
    "word": "vögeln",
    "pos": "verb",
-   "text": "(konuş.) (biriyle) yatmak, sevişmek, (birini) düzmek"
+   "text": "(teklifsiz) (biriyle) yatmak, sevişmek, (birini) düzmek"
   },
   {
    "word": "süßes",
@@ -9726,7 +9726,7 @@
   {
    "word": "krüppel",
    "pos": "noun",
-   "text": "(olumsuz) sakat, kötürüm, çolak; bodur, cılız (ağaç, bitki)"
+   "text": "(aşağılayıcı) sakat, kötürüm, çolak; bodur, cılız (ağaç, bitki)"
   },
   {
    "word": "ami",
@@ -9761,7 +9761,7 @@
   {
    "word": "knall",
    "pos": "noun",
-   "text": "patlama sesi, gümbürtü, şak; (konuş.) (einen Knall haben) kafadan çatlak olmak; (Knall auf Fall) apansız"
+   "text": "patlama sesi, gümbürtü, şak; (teklifsiz) (einen Knall haben) kafadan çatlak olmak; (Knall auf Fall) apansız"
   },
   {
    "word": "wrack",
@@ -9896,7 +9896,7 @@
   {
    "word": "muschi",
    "pos": "noun",
-   "text": "(konuş.) kadın cinsel organı, kukuş; pisi, kedi (çocuk dilinde)"
+   "text": "(teklifsiz) kadın cinsel organı, kukuş; pisi, kedi (çocuk dilinde)"
   },
   {
    "word": "einjagen",
@@ -9961,12 +9961,12 @@
   {
    "word": "flachlegen",
    "pos": "verb",
-   "text": "(konuş.) yere yatırmak, devirmek; (sich flachlegen) uzanmak, kestirmek; (konuş.) (birini) yatağa atmak"
+   "text": "(teklifsiz) yere yatırmak, devirmek; (sich flachlegen) uzanmak, kestirmek; (teklifsiz) (birini) yatağa atmak"
   },
   {
    "word": "killen",
    "pos": "verb",
-   "text": "(konuş.) öldürmek, gebertmek, temizlemek"
+   "text": "(teklifsiz) öldürmek, gebertmek, temizlemek"
   },
   {
    "word": "à",
@@ -10016,7 +10016,7 @@
   {
    "word": "schiss",
    "pos": "noun",
-   "text": "(konuş.) korku (Schiss haben = ödü kopmak); (kaba) bok, sıçma"
+   "text": "(teklifsiz) korku (Schiss haben = ödü kopmak); (kaba) bok, sıçma"
   },
   {
    "word": "umzingeln",
@@ -10036,7 +10036,7 @@
   {
    "word": "flittchen",
    "pos": "noun",
-   "text": "(konuş., olumsuz) hafifmeşrep kadın, sürtük"
+   "text": "(aşağılayıcı, teklifsiz, olumsuz) hafifmeşrep kadın, sürtük"
   },
   {
    "word": "klippe",
@@ -10306,7 +10306,7 @@
   {
    "word": "tierisch",
    "pos": "adj",
-   "text": "hayvansal, hayvani; (olumsuz) hayvanca, vahşi; (konuş.) müthiş, son derece (tierisch Hunger haben)"
+   "text": "hayvansal, hayvani; (olumsuz) hayvanca, vahşi; (teklifsiz) müthiş, son derece (tierisch Hunger haben)"
   },
   {
    "word": "lebewohl",
@@ -10366,7 +10366,7 @@
   {
    "word": "neger",
    "pos": "noun",
-   "text": "(esk., olumsuz) zenci (ağır ırkçı, aşağılayıcı söz)"
+   "text": "(aşağılayıcı, esk.) zenci (ağır ırkçı, aşağılayıcı söz)"
   },
   {
    "word": "antenne",
@@ -10436,7 +10436,7 @@
   {
    "word": "schmieren",
    "pos": "verb",
-   "text": "(tereyağı, krem) sürmek; yağlamak; (konuş.) (birine) rüşvet vermek; (konuş.) (jemandem eine schmieren) tokat atmak; (konuş.) kargacık burgacık yazmak"
+   "text": "(tereyağı, krem) sürmek; yağlamak; (konuş.) (birine) rüşvet vermek; (teklifsiz) (jemandem eine schmieren) tokat atmak; (konuş.) kargacık burgacık yazmak"
   },
   {
    "word": "arschgesicht",
@@ -10491,7 +10491,7 @@
   {
    "word": "fettsack",
    "pos": "noun",
-   "text": "(kaba) şişko, yağ tulumu"
+   "text": "(aşağılayıcı, kaba) şişko, yağ tulumu"
   },
   {
    "word": "körperteil",
@@ -10666,7 +10666,7 @@
   {
    "word": "mieze",
    "pos": "noun",
-   "text": "(teklifsiz) pisi, kedi; (konuş.) hatun, kız"
+   "text": "(teklifsiz) pisi, kedi; (teklifsiz) hatun, kız"
   },
   {
    "word": "gutaussehend",
@@ -10736,7 +10736,7 @@
   {
    "word": "luder",
    "pos": "noun",
-   "text": "(konuş., olumsuz) kaltak, sürtük; (konuş.) (şaka yollu) kerata, şeytan (kız); (av) yem olarak konan leş"
+   "text": "(teklifsiz, olumsuz) kaltak, sürtük; (teklifsiz) (şaka yollu) kerata, şeytan (kız); (av) yem olarak konan leş"
   },
   {
    "word": "amerikanerin",
@@ -10951,12 +10951,12 @@
   {
    "word": "bumsen",
    "pos": "verb",
-   "text": "(konuş.) sevişmek, yatmak; (konuş.) gümlemek, güm diye çarpmak"
+   "text": "(teklifsiz) sevişmek, yatmak; (konuş.) gümlemek, güm diye çarpmak"
   },
   {
    "word": "piepen",
    "pos": "noun",
-   "text": "bip sesi, öterek ses çıkarma; (konuş.) para, mangır"
+   "text": "bip sesi, öterek ses çıkarma; (teklifsiz) para, mangır"
   },
   {
    "word": "gelübde",
@@ -10966,7 +10966,7 @@
   {
    "word": "irrenhaus",
    "pos": "noun",
-   "text": "(esk., olumsuz) tımarhane; (konuş.) (mec.) tımarhane gibi yer"
+   "text": "(aşağılayıcı, esk.) tımarhane; (konuş.) (mec.) tımarhane gibi yer"
   },
   {
    "word": "appartement",
@@ -11141,7 +11141,7 @@
   {
    "word": "schlappschwanz",
    "pos": "noun",
-   "text": "(konuş., olumsuz) pısırık, sünepe, ödlek"
+   "text": "(teklifsiz, olumsuz) pısırık, sünepe, ödlek"
   },
   {
    "word": "deckname",
@@ -11191,7 +11191,7 @@
   {
    "word": "scheich",
    "pos": "noun",
-   "text": "şeyh; (konuş., esk.) (bir kızın) erkek arkadaşı, sevgili; (konuş., esk., olumsuz) herif, tip"
+   "text": "şeyh; (konuş., esk.) (bir kızın) erkek arkadaşı, sevgili; (teklifsiz, esk., olumsuz) herif, tip"
   },
   {
    "word": "witzbold",
@@ -11686,7 +11686,7 @@
   {
    "word": "schlitzauge",
    "pos": "noun",
-   "text": "çekik göz; (olumsuz) çekik gözlü kimse (ırkçı hakaret)"
+   "text": "çekik göz; (aşağılayıcı) çekik gözlü kimse (ırkçı hakaret)"
   },
   {
    "word": "großmaul",
@@ -11976,7 +11976,7 @@
   {
    "word": "hinhauen",
    "pos": "verb",
-   "text": "(konuş.) yolunda gitmek, işe yaramak; (konuş.) vurmak, çarpmak; atıvermek; (sich hinhauen) yatıp uzanmak"
+   "text": "(teklifsiz) yolunda gitmek, işe yaramak; (konuş.) vurmak, çarpmak; atıvermek; (sich hinhauen) yatıp uzanmak"
   },
   {
    "word": "hauptverdächtiger",
@@ -12061,7 +12061,7 @@
   {
    "word": "kotze",
    "pos": "noun",
-   "text": "(konuş.) kusmuk; (yöresel) kaba yün battaniye, yün pelerin"
+   "text": "(teklifsiz) kusmuk; (yöresel) kaba yün battaniye, yün pelerin"
   },
   {
    "word": "gunst",
@@ -13162,7 +13162,7 @@
   {
    "word": "klotz",
    "pos": "noun",
-   "text": "kütük, tahta blok; (konuş., olumsuz) kaba, hantal adam, hödük; (ein Klotz am Bein, konuş.) ayak bağı, yük; (olumsuz) hantal bina"
+   "text": "kütük, tahta blok; (teklifsiz, olumsuz) kaba, hantal adam, hödük; (ein Klotz am Bein, konuş.) ayak bağı, yük; (olumsuz) hantal bina"
   },
   {
    "word": "blutkörperchen",
@@ -13317,7 +13317,7 @@
   {
    "word": "irrenanstalt",
    "pos": "noun",
-   "text": "(esk., olumsuz) tımarhane, akıl hastanesi"
+   "text": "(aşağılayıcı, esk.) tımarhane, akıl hastanesi"
   },
   {
    "word": "abschiedsgeschenk",
@@ -13332,12 +13332,12 @@
   {
    "word": "reinhauen",
    "pos": "verb",
-   "text": "(konuş.) (jemandem eine reinhauen) (birine) vurmak, patlatmak; (konuş.) (yemeğe) saldırmak, tıkınmak"
+   "text": "(teklifsiz) (jemandem eine reinhauen) (birine) vurmak, patlatmak; (teklifsiz) (yemeğe) saldırmak, tıkınmak"
   },
   {
    "word": "macke",
    "pos": "noun",
-   "text": "(konuş.) tuhaf huy, kaçıklık; (konuş.) kusur, arıza, çizik"
+   "text": "(teklifsiz) tuhaf huy, kaçıklık; (konuş.) kusur, arıza, çizik"
   },
   {
    "word": "halluzinieren",
@@ -13417,7 +13417,7 @@
   {
    "word": "schnallen",
    "pos": "verb",
-   "text": "tokayla bağlamak, kayışla tutturmak; (konuş.) anlamak, çakmak"
+   "text": "tokayla bağlamak, kayışla tutturmak; (teklifsiz) anlamak, çakmak"
   },
   {
    "word": "faulpelz",
@@ -13612,7 +13612,7 @@
   {
    "word": "beknackt",
    "pos": "adj",
-   "text": "(konuş.) aptal, salak; aptalca, saçma"
+   "text": "(teklifsiz) aptal, salak; aptalca, saçma"
   },
   {
    "word": "skinhead",
@@ -13667,7 +13667,7 @@
   {
    "word": "lümmel",
    "pos": "noun",
-   "text": "(olumsuz) terbiyesiz genç, kaba herif, hödük; (teklifsiz) yaramaz, haylaz; (konuş.) penis"
+   "text": "(olumsuz) terbiyesiz genç, kaba herif, hödük; (teklifsiz) yaramaz, haylaz; (teklifsiz) penis"
   },
   {
    "word": "kassierer",
@@ -13802,7 +13802,7 @@
   {
    "word": "zigeunerin",
    "pos": "noun",
-   "text": "(olumsuz) Çingene (kadın)"
+   "text": "(aşağılayıcı) Çingene (kadın)"
   },
   {
    "word": "unordentlich",
@@ -13842,7 +13842,7 @@
   {
    "word": "verrecken",
    "pos": "verb",
-   "text": "(kaba) gebermek, köpek gibi ölmek; (konuş.) (makine) bozulmak; (nicht ums Verrecken, konuş.) asla, ölsem de"
+   "text": "(kaba) gebermek, köpek gibi ölmek; (teklifsiz) (makine) bozulmak; (nicht ums Verrecken, teklifsiz) asla, ölsem de"
   },
   {
    "word": "höhlenmensch",
@@ -14312,7 +14312,7 @@
   {
    "word": "Dumpfbacke",
    "pos": "noun",
-   "text": "(konuş.) (olumsuz) aptal, salak, kalın kafalı"
+   "text": "(teklifsiz) (olumsuz) aptal, salak, kalın kafalı"
   },
   {
    "word": "Müllkippe",
@@ -14937,7 +14937,7 @@
   {
    "word": "Fettkloß",
    "pos": "noun",
-   "text": "(konuş.) (olumsuz) şişko, yağ tulumu"
+   "text": "(aşağılayıcı, teklifsiz) şişko, yağ tulumu"
   },
   {
    "word": "Sonderausgabe",
@@ -15832,7 +15832,7 @@
   {
    "word": "Schreckschraube",
    "pos": "noun",
-   "text": "(konuş., olumsuz) cadaloz, kocakarı"
+   "text": "(teklifsiz, olumsuz) cadaloz, kocakarı"
   },
   {
    "word": "Wischmopp",
