@@ -10389,10 +10389,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // Essen wird er nie; advisor 8.12 (а))
         return {rows, open: !pronounSubject || k === s0 && noun};
       }
-      // (our adjective / adverb entry with this form, or the external dictionary's — überlegen, verlegen)
-      const adjectiveOrAdverbReading = async word => { if (adjectivalForm(word)) return true; let facts = [];
+      // (our entry of these parts of speech with this form, or the external dictionary's — überlegen, verlegen; schwer, schwierig)
+      const readingAs = async (word, kinds) => {
+        if ((forms.get(norm(word)) || []).some(e => kinds.includes(e.type) && norm(e.word) === norm(word))) return true;
+        let facts = [];
         try { facts = await lexicalLookup(word,'werdenGroup'); } catch (_) { facts = []; }
-        return facts.some(g => !g.kind && !g.unresolved && ['Adjektiv','Adverb'].includes(canonicalPos(g.pos)) && norm(g.word) === norm(word)); };
+        return facts.some(g => !g.kind && !g.unresolved && kinds.includes(canonicalPos(g.pos)) && norm(g.word) === norm(word)); };
+      const adjectiveOrAdverbReading = word => readingAs(word, ['Adjektiv','Adverb']);
+      const adjectiveReading = word => readingAs(word, ['Adjektiv']);
+      // (a participle the werden passive takes: not one that is also an own adjective, not a «become» adjective)
+      const passiveParticiple = i => participles(i).length > 0 && !adjectivalForm(tokens[i][0]) && !becomeAdjectives.has(norm(tokens[i][0]));
       for (const head of heads) {
         if (head.e.word === "werden" && infinitiveWerden(head.i)) continue;
         if (futurePassiveAux.has(head.i)) continue;
@@ -10404,7 +10410,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // kommen; only Präsens / Konjunktiv II — wurde + infinitive is no Futur; advisor 18.12, class 1)
         if (!front && head.e.word === "werden" && (zuInf(tail) || norm(tokens[tail-1]?.[0] ?? "") === "zu") &&
             tenses(head.e,head.i).some(t => t.includes("Präsens") || t.includes("Konjunktiv II"))) {
-          const zuStart = zuInf(tail) ? tail : tail-1;
+          // (the zu-infinitive starts at its «zu», when apart)
+          const zuStart = norm(tokens[tail-1]?.[0] ?? "") === "zu" ? tail-1 : tail;
           for (let k = zuStart-1; k > start-1 && k >= 0; k--) {
             if (k === head.i) continue;
             if (!/^\s+$/u.test(tokenGap(clause.sentence,tokens,k,k+1))) break;
@@ -10413,11 +10420,30 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             if (/^\p{Ll}/u.test(tokens[k][0]) && infinitives(k).length && !participles(k).length && !zuInf(k) && norm(tokens[k-1]?.[0] ?? "") !== "zu") { tail = k; break; }
             if (/^\p{Ll}/u.test(tokens[k][0]) && (infinitives(k).length || participles(k).length)) break;
           }
+          // (no plain infinitive before it: a zu-infinitive is never the Futur's infinitive — werden is the copula, with no other reading: Er
+          // wird Lehrer um zu helfen, Es wird schwer zu sagen; advisor 18.12, class 1. Only the passive's participle keeps a group: right
+          // before werden — a Nebensatz — it is the tail: weil er gebeten wird zu kommen; after werden one the Nachfeld takes, not a degree
+          // word before an adjective (a participle that is an adjective / adverb itself) — Er wird gebeten (leise) zu kommen, not Es wird
+          // verdammt schwer zu sagen; reviewer 18.12. Right before werden, as at the end of a group, an own adjective card does not stop
+          // the passive — dass es entspannt wird zu arbeiten, as Er wird entspannt)
+          if (tail >= zuStart && (zuInf(tail) || infinitives(tail).length)) {
+            if (head.i > start && /^\p{Ll}/u.test(tokens[head.i-1][0]) && participles(head.i-1).length) tail = head.i-1;
+            else {
+              let passive = false;
+              for (const i of indexRange(head.i+1, zuStart-1)) {
+                if (!/^\p{Ll}/u.test(tokens[i][0]) || !passiveParticiple(i)) continue;
+                const next = tokens[i+1]?.[0] ?? "";
+                if (i+1 < zuStart && /^\p{Ll}/u.test(next) && await adjectiveReading(next) && await adjectiveOrAdverbReading(tokens[i][0])) continue;
+                passive = true;
+              }
+              if (!passive) continue;
+            }
+          }
         }
         if (!front && head.e.word === "werden" && !werdenGroupPair(tokens, head.i, tail)) continue;
         // (the participle before a prepositional phrase / zu-infinitive after it; not a participle that is
         // also an own adjective — wurde gereizt wegen der Hitze, wurde ausgelassen vor Freude)
-        if (head.e.word === "werden" && head.i < tail) { const k = nachfeldTail(tokens, head.i, tail, i => participles(i).length > 0 && !adjectivalForm(tokens[i][0]) && !becomeAdjectives.has(norm(tokens[i][0])), true); if (k > 0) tail = k;
+        if (head.e.word === "werden" && head.i < tail) { const k = nachfeldTail(tokens, head.i, tail, passiveParticiple, true); if (k > 0) tail = k;
           // (the infinitive of Futur / würde before wie / als without a verb — wird dir genauso ergehen wie deinen Eltern)
           else { const c = comparisonTail(tokens, head.i, tail); if (c > 0 && infinitives(c).length) tail = c; } }
         if (head.e.word === "werden" && head.i < tail && comparativeAlsParticiple(tokens, head.i, tail)) continue;
