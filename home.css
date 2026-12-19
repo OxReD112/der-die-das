@@ -3064,19 +3064,42 @@ html:not(.home-wide-layout) .settings-icon-button svg {
 .dictionary-results.is-marks::before { display: none; }
 .dictionary-marks-head { position: sticky; top: 0; z-index: 2; background: var(--bg); }
 .dictionary-marks-head::after { position: absolute; left: 0; right: 0; top: 100%; height: 12px; background: linear-gradient(to bottom, var(--bg), transparent); content: ""; pointer-events: none; }
-.dictionary-search,
-.dictionary-intro { max-height: 160px; transition: max-height 0.26s ease, margin 0.26s ease, opacity 0.2s ease; }
-.dictionary-content.search-away .dictionary-search,
-.dictionary-content.search-away .dictionary-intro { max-height: 0; margin-top: 0; margin-bottom: 0; opacity: 0; overflow: hidden; pointer-events: none; }
+.dictionary-search { max-height: 160px; transition: max-height 0.26s ease, opacity 0.2s ease; }
+.dictionary-content.search-away .dictionary-search { max-height: 0; opacity: 0; overflow: hidden; pointer-events: none; }
 .dictionary-content.search-away .dictionary-results { margin-top: 0; }
-@media (prefers-reduced-motion: reduce) { .dictionary-search, .dictionary-intro { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dictionary-search { transition: none; } }
 .dictionary-entry-backbar > .dictionary-entry-mark { position: absolute; top: calc(100% - 1px); right: 0; z-index: 3; padding: 0; }
 .dictionary-entry-backbar > .dictionary-entry-mark svg { stroke-linecap: butt; }
-/* the line above «MEINE WÖRTER» belongs to the head, so it stays between the hint and the head when they meet */
+/* 19.12.2026 (Alena): no line above «MEINE WÖRTER» — the field stands right above it */
 .dictionary-marks { border-top: 0; padding-top: 0; margin-top: 18px; }
-.dictionary-marks-head { border-top: 1px solid var(--hairline); padding-top: 18px; }
-.dictionary-content.search-away .dictionary-marks-head { border-top-color: transparent; padding-top: 4px; }
+.dictionary-marks-head { padding-top: 8px; }
 .dictionary-marks-head::after { height: 20px; }
 /* 13.12.2026 (tests chat): on the wide Home the results (their reveal animation makes a layer of their own) lay over the
    ribbon hanging from the line — the lower half could not be tapped. The row with the line is lifted above them. */
 .dictionary-entry-backbar { z-index: 2; }
+
+/* 19.12.2026 (Alena): «Meine Wörter» opens with the ribbon to the right of the field — the Bibliothek bookmark as on a
+   card: outline (--muted) while the list is closed, filled mint while it is open (worterbuch.js). The list stands in
+   place of the results, without the hint under the field. The head keeps one height while the field slides away (its
+   change of height made the list jump). */
+.dictionary-search { display: flex; align-items: center; gap: 6px; }
+.dictionary-input-wrap { flex: 1; min-width: 0; }
+.dictionary-marks-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  margin-right: -8px; /* the ribbon's line meets the column's edge, as the × of the title row */
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.dictionary-marks-toggle svg { display: block; width: 16px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.dictionary-marks-toggle[aria-pressed="true"] { color: var(--mint); }
+.dictionary-marks-toggle[aria-pressed="true"] svg { fill: currentColor; }
+.dictionary-marks-toggle:active { transform: scale(0.94); }
+.dictionary-marks-none { margin-top: 40px; text-align: center; }

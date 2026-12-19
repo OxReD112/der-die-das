@@ -234,6 +234,7 @@ window.DEUTSCH_WIDE_QUERY = "(orientation: landscape) and (min-width: 1024px) an
       dictInput.value = "";
       dictInput.dispatchEvent(new Event("input", { bubbles: true }));
     }
+    document.dispatchEvent(new Event("deutsch:dictionaryclose")); // worterbuch.js: «Meine Wörter» closes too
     slide(false);
     if (window.scrollY || window.scrollX) window.scrollTo(0, 0);
   }
@@ -322,8 +323,16 @@ window.DEUTSCH_WIDE_QUERY = "(orientation: landscape) and (min-width: 1024px) an
       if (!columns || !isOpen()) return;
       if (dictLayer.contains(document.activeElement)) return;
       if (keyboardProxy && document.activeElement === keyboardProxy) return; // iPad: mid hand-over
-      if (!dictInput.value.trim()) closeDictionary();
+      if (!dictInput.value.trim() && !marksOpen()) closeDictionary();
     }, 160);
+  });
+  // 19.12.2026 (Alena): the ribbon by the field opens «Meine Wörter» (worterbuch.js) — the Wörterbuch slides open without
+  // the keyboard, and an open list keeps it open with nothing typed
+  const marksOpen = () => Boolean(dictLayer.querySelector(".dictionary-content.is-marks"));
+  document.addEventListener("deutsch:marksopen", () => {
+    if (!columns) return;
+    setTop();
+    slide(true);
   });
   document.addEventListener("keydown", event => {
     if (columns && event.key === "Escape" && isOpen()) closeDictionary();
@@ -1923,6 +1932,7 @@ document.getElementById("backupFile")?.addEventListener("change", event => {
   function closeDictionary() {
     if (document.documentElement.classList.contains("home-wide-layout")) return; // wide: initWideHome closes it
     dictionarySearchInput?.blur();
+    document.dispatchEvent(new Event("deutsch:dictionaryclose")); // worterbuch.js: «Meine Wörter» closes too
     if (canMorphDictionary) playCloseMorph(dictionaryOpen, dictionaryTitle, dictionaryGhost);
     dictionaryPanel.classList.remove("is-open");
     dictionaryPanel.setAttribute("aria-hidden", "true");

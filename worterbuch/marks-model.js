@@ -6,8 +6,9 @@
        KEY = "deutschWoerterbuchMarksV1": { version: 1, marks: [{ id, at }] } (id = the card's id, at = ms);
      - words marked while reading in the Bibliothek — read only, as the Bibliothek stores them (deutschReadingDataV1:
        states = the books, vocabulary = the words, each with its dictionaryId = the same card id).
-   Where it stands (Alena 12.12, variant A): in the empty search of the Wörterbuch, once a word is marked — typing
-   searches the whole Wörterbuch, an empty field shows the list again.
+   Where it stands (Alena 19.12): the ribbon to the right of the Wörterbuch's field opens the list in place of the
+   results (the keyboard goes away), a second tap closes it; typing searches the whole Wörterbuch. Nothing marked yet →
+   TEXT.none.
    Only words that have a Wörterbuch card are listed (Alena 12.12: a word only Wiktionary knows stays in its book).
    One list for the person (Alena 13.12, variant B): a mint ribbon = the word is in «Meine Wörter»; tapping it takes the
    word out everywhere. A word marked in a book too is asked first (ask(), the Home's small window) — then its marks in
@@ -46,6 +47,7 @@
     books: "Bücher",
     allBooks: "Alle Bücher",
     marked: "Markiert",
+    none: "Noch keine Wörter markiert. Markiere Wörter hier im Wörterbuch oder beim Lesen.",
     count: n => n === 1 ? "1 Wort" : `${n} Wörter`,
     removeTitle: "Aus Meine Wörter entfernen?",
     removeText: titles => titles.length === 1

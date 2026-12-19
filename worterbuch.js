@@ -12,6 +12,8 @@
   const entryType = document.getElementById("dictionaryEntryType");
   const backButton = document.getElementById("dictionaryBack");
   const open = document.getElementById("dictionaryOpen");
+  const content = results.closest(".dictionary-content");
+  const marksToggle = document.getElementById("dictionaryMarksToggle");
   const M = window.WorterbuchModel;
   if (!input || !form || !results || !open || !M) return;
 
@@ -21,10 +23,11 @@
   const WM = window.WorterbuchMarks;
   const MARKS_VIEW_KEY = "deutschWoerterbuchMarksViewV1"; // the chosen sort, on this device only
   let marks = WM ? WM.read(storageGet(WM.KEY)) : null, reading = null, words = [];
-  // Alena 12.12, variant A: the list stands where the search is empty (nothing to open or close); typing searches the
-  // whole Wörterbuch, × or an empty field brings the list back. Kind = Alle · Wörterbuch · Bücher; in «Bücher» one
-  // book can be chosen (a menu); sort = A–Z / Neueste (a menu)
-  let marksSort = "az", marksKind = "all", marksBook = "all";
+  // 19.12.2026 (Alena): the list opens with the ribbon to the right of the field (outline — closed, mint — open), in
+  // place of the results; opening it puts the keyboard away, the second tap closes it and gives the field the keyboard.
+  // Typing (or ×) searches again. Kind = Alle · Wörterbuch · Bücher; in «Bücher» one book can be chosen (a menu);
+  // sort = A–Z / Neueste (a menu)
+  let marksOpen = false, marksSort = "az", marksKind = "all", marksBook = "all";
   try { if (JSON.parse(storageGet(MARKS_VIEW_KEY) || "null")?.sort === "new") marksSort = "new"; } catch (_) {}
   // 30.11.2026 (Alena): the cards a link was tapped in, oldest first — { card, scroll }; «‹ Zurück» takes one step back
   let steps = [];
@@ -362,16 +365,24 @@
   function showMarks() {
     if (entryBackbar) entryBackbar.hidden = true;
     if (entryType) entryType.textContent = "";
+    if (!M.loaded()) { // the dots; the list comes with the cards
+      results.replaceChildren(loadingDots());
+      return loadDatabase();
+    }
     const f = WM.filters(words);
     if (marksKind !== "all" && !f.kinds.some(k => k.id === marksKind)) marksKind = "all";
     if (marksBook !== "all" && !f.books.some(b => b.id === marksBook)) marksBook = "all";
     const data = WM.list(words, { sort: marksSort, kind: marksKind, book: marksBook });
     const box = node("section", "dictionary-marks");
     // 13.12.2026 (Alena): the head (title, tabs, menus) stays on top while the words scroll; the field slides away
-    // (searchAway) and comes back at the first scroll up
+    // (searchAway) and comes back at a scroll up
     const head = node("div", "dictionary-marks-head");
     head.append(node("p", "dictionary-entry-pos dictionary-marks-title", WM.TEXT.title));
     head.append(node("p", "dictionary-marks-note", WM.TEXT.note));
+    box.append(head);
+    results.classList.add("is-marks");
+    results.replaceChildren(box);
+    if (!words.length) return box.append(node("p", "dictionary-hint dictionary-marks-none", WM.TEXT.none));
     if (f.kinds.length > 2) {
       const tabs = node("div", "dictionary-marks-tabs");
       tabs.setAttribute("role", "tablist");
@@ -396,7 +407,6 @@
       showMarks();
     }, WM.TEXT.sort));
     head.append(bar);
-    box.append(head);
     const list = node("div", "dictionary-matches");
     data.rows.forEach(r => {
       const button = node("button", "dictionary-match");
@@ -414,8 +424,6 @@
       list.append(button);
     });
     box.append(list);
-    results.classList.add("is-marks");
-    results.replaceChildren(box);
   }
 
   function showEntry(item) {
@@ -438,46 +446,76 @@
     else results.replaceChildren(node("p", "dictionary-hint", M.TEXT.none));
   }
 
-  // the list stands in the empty search, once there is a marked word
-  const marksHere = query => Boolean(WM) && !query.trim() && words.length > 0;
-
   function render() {
     const query = input.value;
     if (clear) clear.hidden = !query;
+    marksToggle?.setAttribute("aria-pressed", String(marksOpen));
+    content?.classList.toggle("is-marks", marksOpen); // home.js: an open list keeps the wide Wörterbuch open
     if (intro) {
-      intro.hidden = Boolean(query.trim()); // stays above «Meine Wörter»: the field searches the whole Wörterbuch (Alena 12.12)
+      intro.hidden = Boolean(query.trim()) || marksOpen; // not over «Meine Wörter» (Alena 19.12)
       // centred, a new line after the colon (21.11.2026, Alena)
       intro.replaceChildren(...M.TEXT.introLines().flatMap((line, i) => (i ? [node("br"), line] : [line])));
     }
     results.classList.remove("is-marks");
     placeMark(null);
-    if (!selected && marksHere(query)) return showMarks();
+    if (marksOpen && !selected) return showMarks();
     searchAway(false);
     if (selected) return showEntry(selected);
     show(M.decide(query));
   }
 
-  // 13.12.2026 (Alena): over «Meine Wörter» the field (and the hint) slide away while the words scroll down and come
-  // back at the first scroll up — more room, the head with the tabs stays
-  const content = results.closest(".dictionary-content");
-  let lastTop = 0;
+  function setMarks(on) {
+    marksOpen = Boolean(WM) && on;
+    selected = null;
+    steps = [];
+    render();
+    results.scrollTop = 0;
+  }
+  marksToggle?.addEventListener("click", () => {
+    if (marksOpen) { // back to the search, with the keyboard (the tap itself focuses — iOS opens it only so)
+      setMarks(false);
+      input.focus({ preventScroll: true });
+      return;
+    }
+    input.blur(); // the keyboard goes away
+    loadReading();
+    setMarks(true);
+    document.dispatchEvent(new Event("deutsch:marksopen")); // the wide Home slides the Wörterbuch open
+  });
+  document.addEventListener("deutsch:dictionaryclose", () => { if (marksOpen) setMarks(false); });
+
+  // 13.12.2026 (Alena): over «Meine Wörter» the field slides away while the words scroll down and comes back at a scroll
+  // up — more room, the head with the tabs stays. Not on the wide Home: its column has the room.
+  // 19.12.2026 (Alena: it jumped): hiding the field makes the list taller. Near its end, or when it is only a little
+  // longer than the screen, the browser then pulls the list back — that read as a scroll up, the field came back, the
+  // list grew short again… So: a direction counts after AWAY.travel px of one scroll; the field hides only when the
+  // list stays longer than the screen without it; for AWAY.settle ms after a change (the slide) nothing is read; the
+  // end of the list (and its bounce) is no scroll up.
+  const AWAY = { travel: 24, settle: 320, room: 48 };
+  let lastTop = 0, travel = 0, settleUntil = 0;
+  const isWide = () => document.documentElement.classList.contains("home-wide-layout");
   function searchAway(on) {
     if (!content || content.classList.contains("search-away") === on) return;
-    // not on the wide Home: there the column has room, and the field keeps the Wörterbuch open. On the phone the field
-    // is focused when the Wörterbuch opens — scrolling the words puts the keyboard away with it
-    if (on && document.documentElement.classList.contains("home-wide-layout")) return;
-    if (on && document.activeElement === input) input.blur();
+    if (on && isWide()) return;
+    if (on && document.activeElement === input) input.blur(); // the field leaves — so does its keyboard
     content.classList.toggle("search-away", on);
+    travel = 0;
+    settleUntil = performance.now() + AWAY.settle;
   }
   results.addEventListener("scroll", () => {
     const top = results.scrollTop, step = top - lastTop;
     lastTop = top;
     if (!results.classList.contains("is-marks")) return;
-    if (top <= 0 || step < -2) searchAway(false);
-    else if (top > 24 && step > 2) searchAway(true);
+    if (top <= 0) return searchAway(false);
+    const end = results.scrollHeight - results.clientHeight;
+    if (performance.now() < settleUntil || top >= end - 1) return;
+    travel = Math.sign(step) === Math.sign(travel) ? travel + step : step;
+    if (travel < -AWAY.travel) searchAway(false);
+    else if (travel > AWAY.travel && end > form.offsetHeight + AWAY.room) searchAway(true);
   }, { passive: true });
 
   input.addEventListener("input", () => {
+    marksOpen = false; // typing searches the whole Wörterbuch
     selected = null;
     steps = [];
     render();
@@ -512,6 +550,7 @@
   });
   clear?.addEventListener("click", () => {
     input.value = "";
+    marksOpen = false;
     selected = null;
     steps = [];
     render();
@@ -520,6 +559,7 @@
   form.addEventListener("submit", event => {
     event.preventDefault();
     const result = M.submit(input.value);
+    marksOpen = false;
     steps = [];
     if (result.kind === "entry") { selected = result.card; input.blur(); } // the card in sight, as after a row (30.11)
     render();
