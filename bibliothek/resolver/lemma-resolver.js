@@ -1308,6 +1308,8 @@ function apostropheText(text) {
   //                                its id lightId — the part keeps it for the language packs), else
   //                                the English dictionary's prefix record (inter-, homo-): its meanings without a rude one, all of them with
   //                                rudeLabel when every one is rude
+  //   dict.boundFirst(spelling) -> Promise<the dict.prefix record> | null  a light record «spelling-» with bound_first (rück-, miss-):
+  //                                the part always and first
   //   ctx: {det, defDirect, otherDet, adj, contraction, prep, title, nextNoun, pluralDet, singularDet} (resolver: wordFormationContext)
   function createWordFormation(dict) {
     const LINKS = ['', 's', 'es', 'n', 'en', 'e', 'ens', 'ns'];
@@ -1399,15 +1401,12 @@ function apostropheText(text) {
     // Modifier (non-final part): a noun / adjective lemma, a noun's plural (Hühner-), a verb stem; a linking element only after a noun.
     // Ranks: an own word, then an own verb stem (Lese-sessel is lesen, not Lese «harvest»), an external word, a linking element of a word
     // whose form the whole spelling is (Drache(n)-, Küche(n)-), other linking elements, a plural, a dropped -e, an external verb stem.
-    // Bound first parts: a beginning that is no word of its own but a frequent start of compounds, with a fixed meaning (as the
-    // half-suffixes -frei, -los at the end). rück- «назад, обратно; задний» (Rückspiegel, Rückweg, Rückblick) — not the verb rücken
-    // «передвигать» (its form rück); Rücken- (Rückenwind) and Rücke- (Rückewagen, from rücken) stay. Also miss- (Missbrauch), stief-
-    // (Stiefmutter), sonder- (Sonderzug, not the verb sondern), fehl- (Fehlstart, not Fehl «порок»). Not erz- (Erz «руда»: Erzbergbau),
-    // mords-, riesen-.
-    const BOUND_FIRST = {rück: {ru: 'назад, обратно; задний', en: 'back, backwards; rear'}, miss: {ru: 'не-, плохо', en: 'mis-, badly'},
-      stief: {ru: 'неродной, сводный', en: 'step-'}, sonder: {ru: 'особый, специальный', en: 'special'}, fehl: {ru: 'ошибочный, неудачный', en: 'wrong, failed'},
-      // hinter- as a first part «задний», as Vorder- — Hinterfüße, Hintertür; not the preposition
-      hinter: {ru: 'задний', en: 'back, rear, hind'}};
+    // Bound first parts: a beginning that is no free word of the same meaning but a frequent start of compounds, with a fixed meaning
+    // (as the half-suffixes -frei, -los at the end) — a light record «spelling-» of the part of speech prefix with bound_first (the cards
+    // chat sets it; batch 369): rück- (Rückspiegel, Rückweg, Rückblick) — not the verb rücken «передвигать» (its form rück); Rücken-
+    // (Rückenwind) and Rücke- (Rückewagen, from rücken) stay. Also miss- (Missbrauch), stief- (Stiefmutter), sonder- (Sonderzug, not the
+    // verb sondern), fehl- (Fehlstart, not Fehl «порок»), hinter- «задний» as Vorder- (Hinterfüße, Hintertür; not the preposition). Its texts
+    // and its id come from dict.prefix, as for haupt- (prefixFirst): the language packs translate the part by the id.
     // A first part read as a verb stem (lern-, wart-e-) or as a noun without its -e (Straf- = Strafe, Pell- = Pelle): the readings and
     // their length conditions, shared by modifier() and the stub of «X- und Y» (resolver hyphenEllipsis).
     async function stemVerbReadings(a) {
@@ -1452,7 +1451,9 @@ function apostropheText(text) {
     // linking elements, a dropped -e, verb stems — each with its rank (lower first).
     async function modifier(s, min) {
       if (s.length === 2) return await twoLetterFirst(s);
-      if (BOUND_FIRST[s]) return [{pos: 'Präfix', lemma: s, source: 'bound', form: false, text: s, link: '', bound: true, rank: 0, ...BOUND_FIRST[s]}];
+      const boundRecord = dict.boundFirst ? dict.boundFirst(s) : null, bound = boundRecord && await boundRecord;
+      if (bound) return [{pos: 'Präfix', lemma: s, source: 'bound', form: false, text: s, link: '', bound: true, rank: 0, ru: bound.ru || '',
+        en: bound.meanings.join('; '), ownText: true, boundFirst: true, ...(bound.lightId != null ? {lightId: bound.lightId} : {})}];
       if (NUMERAL_FIRST[s]) return [{pos: 'Zahlwort', lemma: s, source: 'bound', form: false, text: s, link: '', bound: true, numeral: true, rank: 0,
         ru: NUMERAL_FIRST[s].ru, en: NUMERAL_FIRST[s].en}];
       if (dict.blocked(s)) return [];
@@ -1776,6 +1777,10 @@ function apostropheText(text) {
       const r = found?.parts && found.at ? {...found, parts: await stemAlts(found, found.w || w, p => p.source === 'fallback' && p.ownText)} : found;
       // a numeral split that may be a name (Siebengebirge, Vierbach) is not read: the name stays
       if (r?.parts && r.maybeName && r.parts[0].numeral) return null;
+      // (advisor 19.12) a bound first part of a light record with bound_first (modifier: boundFirst) does not split a derived word either —
+      // the same guard as the last try (derivedWord): Internationalität ← international + -ität, not Inter + Nationalität. Only these
+      // parts: a prefix of prefixFirst (haupt-, homo-) is as before
+      if ([r?.parts, r?.noRu?.parts].some(parts => parts?.[0]?.boundFirst) && await derivedWord(w)) return null;
       // (advisor 13.12, (г)) Ion after a part ending in s or x is the Latin suffix -sion / -xion (Divisions, Kommis(s)ionen), never the noun
       // Ion: no split (Calciumionen, Natriumionen stay); after t it may be a salt and Ion (Sulfat + Ion, Nitrit + Ion) — kept (variant (б))
       const latinIon = parts => parts?.length > 1 && norm(parts.at(-1).lemma || '') === 'ion' && /[sx]$/u.test(norm(parts.at(-2).text || ''));
@@ -5914,6 +5919,17 @@ function apostropheText(text) {
       }
       return "";
     }
+    // The prefix record of a first part «spelling-» (dict.prefix, dict.boundFirst).
+    const prefixRecord = async s => { try {
+      // (advisor 13.12, batch 338) a light record «spelling-» of the part of speech prefix comes before the English dictionary's record
+      // (19.12, languages chat) with the record's id: a language pack finds its text for the part by it (pack-translations.js)
+      const light = lightText(s + "-", "prefix"), lightId = lightRecord(s + "-", "prefix")?.id;
+      if (light) return {meanings:[light.en], ownText:true, ru:light.ru, ...(lightId != null ? {lightId} : {})};
+      const g = ((await fallback.lookupFacts(s + "-")).groups || []).find(g => g.pos === "prefix");
+      if (!g?.meanings?.length) return null;
+      const polite = g.meanings.filter(m => !rudeLabel(g.labels?.[m] || []));
+      return polite.length ? {meanings:polite} : {meanings:g.meanings, rudeLabel:rudeLabel(g.labels?.[g.meanings[0]] || [])};
+    } catch (_) { return null; } };
     // The dict object createWordFormation reads (readings, mayBe, blocked, ru, gender, name), over our cards and the external dictionary.
     function wordFormationDictionary() {
       // A pending request is shared (the word-formation steps request spellings together first, then read them).
@@ -6005,17 +6021,11 @@ function apostropheText(text) {
         blocked:s => WORD_FORMATION_PARTICLES.has(s) || closed(s),
         // the external dictionary has a name of this spelling (Schwarzwald, Goldstein)
         name:async s => { try { return ((await fallback.lookupFacts(s)).groups || []).some(g => g.pos === "name"); } catch (_) { return false; } },
+        // (19.12, batch 369) a light record «spelling-» with bound_first: the part, always and first (no free word of the same meaning)
+        // (null at once when there is no such record — no wait for every part; modifier awaits only a record)
+        boundFirst:s => lightRecord(s + "-", "prefix")?.bound_first === true ? prefixRecord(s) : null,
         // (advisor 13.12) a rude prefix meaning as a rude part meaning (RUDE_LABEL): scheiß- «(вульг.) Intensifies nouns and adjectives.»
-        prefix:async s => { try {
-          // (advisor 13.12, batch 338) a light record «spelling-» of the part of speech prefix comes before the English dictionary's record
-          // (19.12, languages chat) with the record's id: a language pack finds its text for the part by it (pack-translations.js)
-          const light = lightText(s + "-", "prefix"), lightId = lightRecord(s + "-", "prefix")?.id;
-          if (light) return {meanings:[light.en], ownText:true, ru:light.ru, ...(lightId != null ? {lightId} : {})};
-          const g = ((await fallback.lookupFacts(s + "-")).groups || []).find(g => g.pos === "prefix");
-          if (!g?.meanings?.length) return null;
-          const polite = g.meanings.filter(m => !rudeLabel(g.labels?.[m] || []));
-          return polite.length ? {meanings:polite} : {meanings:g.meanings, rudeLabel:rudeLabel(g.labels?.[g.meanings[0]] || [])};
-        } catch (_) { return null; } },
+        prefix:prefixRecord,
         gender:lemma => fallback.nounGender ? fallback.nounGender(lemma).catch(() => null) : Promise.resolve(null),
         ru:async (lemma, pos) => {
           const own = (lemmas.get(norm(lemma)) || []).find(e => e.type === pos);

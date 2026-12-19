@@ -7511,14 +7511,16 @@
   "pos": "prefix",
   "translation_ru": "меж-, интер- (между, взаимно)",
   "translation_en": "inter- (between, mutual)",
-  "id": "light-0496"
+  "id": "light-0496",
+  "bound_first": true
  },
  {
   "word": "trans-",
   "pos": "prefix",
   "translation_ru": "транс-, сквозь, через, за пределы (чего-либо)",
   "translation_en": "trans- (across, through, beyond)",
-  "id": "light-0497"
+  "id": "light-0497",
+  "bound_first": true
  },
  {
   "word": "homo-",
@@ -7650,7 +7652,8 @@
   "pos": "prefix",
   "translation_ru": "микро-, малый, мелкий; микро- (миллионная доля, в единицах измерения)",
   "translation_en": "micro-, small, minute; micro- (a millionth, in units of measure)",
-  "id": "light-0511"
+  "id": "light-0511",
+  "bound_first": true
  },
  {
   "word": "schwieger-",
@@ -8066,5 +8069,53 @@
   "translation_ru": "скользить, соскальзывать, сползать, выскальзывать; поскользнуться; (разг.) подвинуться",
   "translation_en": "to slide, to slip (off, down); to slip (and fall); (colloquial) to move over",
   "id": "light-0556"
+ },
+ {
+  "word": "rück-",
+  "pos": "prefix",
+  "translation_ru": "назад, обратно; задний",
+  "translation_en": "back, backwards; rear",
+  "bound_first": true,
+  "id": "light-0557"
+ },
+ {
+  "word": "miss-",
+  "pos": "prefix",
+  "translation_ru": "не-, плохо",
+  "translation_en": "mis-, badly",
+  "bound_first": true,
+  "id": "light-0558"
+ },
+ {
+  "word": "stief-",
+  "pos": "prefix",
+  "translation_ru": "неродной, сводный",
+  "translation_en": "step-",
+  "bound_first": true,
+  "id": "light-0559"
+ },
+ {
+  "word": "sonder-",
+  "pos": "prefix",
+  "translation_ru": "особый, специальный",
+  "translation_en": "special",
+  "bound_first": true,
+  "id": "light-0560"
+ },
+ {
+  "word": "fehl-",
+  "pos": "prefix",
+  "translation_ru": "ошибочный, неудачный",
+  "translation_en": "wrong, failed",
+  "bound_first": true,
+  "id": "light-0561"
+ },
+ {
+  "word": "hinter-",
+  "pos": "prefix",
+  "translation_ru": "задний",
+  "translation_en": "back, rear, hind",
+  "bound_first": true,
+  "id": "light-0562"
  }
 ]
