@@ -5224,5 +5224,47 @@
   ],
   "_src": "5e299d2e",
   "_src_reader": "65884c57"
+ },
+ "expression-559": {
+  "translation_tr": "(konuş.) sıvışmak, tüymek, kaçıp gitmek",
+  "example_tr": "Polis geldiğinde hırsızlar çoktan sıvışmıştı.",
+  "notes_tr": [
+   "Hızla ve fark ettirmeden gitmek. Dönüşlü zamir Akkusativ hâlinde: Er macht sich aus dem Staub. Ich mache mich aus dem Staub.",
+   "Eski biçimi de görülür: aus dem Staube.",
+   "Karıştırılmamalı: den Staub vom Tisch wischen — masanın tozunu almak (gerçek anlamıyla)."
+  ],
+  "_src": "50e32be6",
+  "_src_reader": "51446fb9"
+ },
+ "expression-560": {
+  "translation_tr": "(konuş.) kafa yormak, endişelenmek, kafaya takmak (bir şey yüzünden)",
+  "example_tr": "Kafana takma, biz bunu hallederiz!",
+  "notes_tr": [
+   "Genellikle olumsuz cümlede: Mach dir keinen Kopf! — Dert etme, kafana takma!",
+   "Dönüşlü zamir Dativ hâlinde: Ich mache mir einen Kopf um die Prüfung. Ne yüzünden — um, über + Akkusativ ya da darum, darüber.",
+   "Karıştırılmamalı: sich den Kopf stoßen — başını çarpmak (gerçek anlamıyla)."
+  ],
+  "_src": "f58a86f2",
+  "_src_reader": "729c69ba"
+ },
+ "expression-561": {
+  "translation_tr": "bazen, ara sıra",
+  "example_tr": "Ara sıra eski öğretmenime parkta rastlıyorum.",
+  "notes_tr": [
+   "Daha çok Almanya'nın kuzeyinde; aynı anlamda — ab und zu, dann und wann.",
+   "Karıştırılmamalı: Er stieg ab und an der Ecke wartete ein Taxi. — İndi ve köşede bir taksi bekliyordu (ab — absteigen fiilinin ayrılabilir ön eki, an — edat)."
+  ],
+  "_src": "c5f7c7ac",
+  "_src_reader": "00e871de"
+ },
+ "expression-562": {
+  "translation_tr": "bazen, ara sıra, zaman zaman",
+  "example_tr": "Kuzenim zaman zaman bana bir kartpostal yazar.",
+  "notes_tr": [
+   "Aynı anlamda: ab und zu, ab und an, hin und wieder.",
+   "Karıştırılmamalı: dann und dann — şu zaman, falanca zamanda (belirli bir zamanda): Er sagte, er komme dann und dann."
+  ],
+  "_src": "33b7bfcf",
+  "_src_reader": "bacddde1"
  }
 }

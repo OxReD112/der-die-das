@@ -1963,8 +1963,13 @@
   "translation_tr": "(+ Dativ) (bir şeyle) başa çıkabilen; (birine) denk, (biriyle) boy ölçüşebilen",
   "example_tr": "Bu görevle gerçekten başa çıkabilir misin?",
   "usage_note_tr": "Dativ ile, genellikle sein ile, ayrıca sich fühlen / sich zeigen ile: jemandem / einer Sache gewachsen sein; sich einer Aufgabe gewachsen fühlen — bir görevin üstesinden gelebileceğini hissetmek. Aynı zamanda wachsen fiilinin bir biçimi: Der Baum ist schnell gewachsen. — Ağaç hızla büyüdü.",
-  "_src": "fed752f2",
-  "_src_reader": "a3aca7d6"
+  "complements": [
+   {
+    "note_tr": "birine, bir şeye: Sie ist der Aufgabe gewachsen. Er war seinem Gegner nicht gewachsen."
+   }
+  ],
+  "_src": "eb5c8463",
+  "_src_reader": "60256677"
  },
  "adjective-405": {
   "translation_tr": "harap, bakımsız; kendini salmış, çöküntüye uğramış",

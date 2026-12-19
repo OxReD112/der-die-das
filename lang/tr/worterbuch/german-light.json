@@ -39,6 +39,11 @@
   "_src": "1382e111",
   "_src_reader": "1382e111"
  },
+ "light-0010": {
+  "translation_tr": "hoş geldin(iz)!",
+  "_src": "bc7b5904",
+  "_src_reader": "bc7b5904"
+ },
  "light-0011": {
   "translation_tr": "(konuş.) önemli olan, yeter ki",
   "_src": "b09d2aa7",
@@ -84,6 +89,11 @@
   "_src": "c885d84e",
   "_src_reader": "c885d84e"
  },
+ "light-0020": {
+  "translation_tr": "bir buçuk",
+  "_src": "4c9fd5b4",
+  "_src_reader": "4c9fd5b4"
+ },
  "light-0021": {
   "translation_tr": "kenara itmek; geçiştirmek, bir kenara bırakmak",
   "_src": "33408063",
@@ -93,6 +103,11 @@
   "translation_tr": "yatak kenarı",
   "_src": "8459a49d",
   "_src_reader": "8459a49d"
+ },
+ "light-0023": {
+  "translation_tr": "şişlik, yumru; göçük, ezik",
+  "_src": "b91382a9",
+  "_src_reader": "b91382a9"
  },
  "light-0024": {
   "translation_tr": "bağlantı halkası, bağlayıcı unsur",
@@ -164,10 +179,20 @@
   "_src": "c978ef3d",
   "_src_reader": "c978ef3d"
  },
+ "light-0038": {
+  "translation_tr": "yepyeni, gıcır gıcır",
+  "_src": "68fd2d32",
+  "_src_reader": "68fd2d32"
+ },
  "light-0039": {
   "translation_tr": "en yakın",
   "_src": "1ce7a639",
   "_src_reader": "1ce7a639"
+ },
+ "light-0040": {
+  "translation_tr": "oval",
+  "_src": "cb1fdf0d",
+  "_src_reader": "cb1fdf0d"
  },
  "light-0041": {
   "translation_tr": "tulum",
@@ -389,6 +414,11 @@
   "_src": "aa85f7e7",
   "_src_reader": "aa85f7e7"
  },
+ "light-0085": {
+  "translation_tr": "jet, jet uçağı",
+  "_src": "50d2f57d",
+  "_src_reader": "50d2f57d"
+ },
  "light-0086": {
   "translation_tr": "geçiş bölmesi, hava kilidi",
   "_src": "3775b98e",
@@ -479,6 +509,11 @@
   "_src": "7af648aa",
   "_src_reader": "7af648aa"
  },
+ "light-0104": {
+  "translation_tr": "formaldehit",
+  "_src": "39c9014d",
+  "_src_reader": "39c9014d"
+ },
  "light-0105": {
   "translation_tr": "otoklav",
   "_src": "c7f56205",
@@ -508,6 +543,11 @@
   "translation_tr": "doğru anı seçme, zamanlama",
   "_src": "88b7b407",
   "_src_reader": "88b7b407"
+ },
+ "light-0111": {
+  "translation_tr": "toga",
+  "_src": "d3485c86",
+  "_src_reader": "d3485c86"
  },
  "light-0112": {
   "translation_tr": "e-posta listesi, posta listesi",
@@ -1212,6 +1252,11 @@
   "_src": "f63c80fe",
   "_src_reader": "f63c80fe"
  },
+ "light-0211": {
+  "translation_tr": "iki katlı otobüs",
+  "_src": "dcaad83f",
+  "_src_reader": "dcaad83f"
+ },
  "light-0212": {
   "translation_tr": "ahşap korkuluk, ahşap tırabzan",
   "_src": "ced1169f",
@@ -1246,6 +1291,11 @@
   "translation_tr": "boyun eğmez, bükülmez",
   "_src": "8dbba245",
   "_src_reader": "8dbba245"
+ },
+ "light-0219": {
+  "translation_tr": "Almanlaştırmak",
+  "_src": "f04f0f6e",
+  "_src_reader": "f04f0f6e"
  },
  "light-0220": {
   "translation_tr": "ruhsal heyecan, duygulanım, duygu",
@@ -1346,6 +1396,11 @@
   "translation_tr": "briç, kâğıt oyunu; (müz.) köprü, şarkıda geçiş bölümü",
   "_src": "f74f0703",
   "_src_reader": "f74f0703"
+ },
+ "light-0240": {
+  "translation_tr": "bungalov",
+  "_src": "992364e6",
+  "_src_reader": "992364e6"
  },
  "light-0241": {
   "translation_tr": "ata binmek, eyere oturmak; kanmak, oltaya gelmek",
@@ -4417,5 +4472,54 @@
   "translation_tr": "alıntılama, alıntı (kaynak gösterme)",
   "_src": "5137da1b",
   "_src_reader": "5137da1b"
+ },
+ "light-0549": {
+  "translation_tr": "dönmek, sapmak (bir yere, bir yana); içeri döndürmek, içeri çevirmek (bir şeyi)",
+  "sense_marks": [
+   {
+    "meaning_tr": "dönmek, sapmak (bir yere, bir yana)"
+   }
+  ],
+  "_src": "9b3ed6e0",
+  "_src_reader": "9b3ed6e0"
+ },
+ "light-0550": {
+  "translation_tr": "bastırmak, sıkıştırmak (bir şeye); tıkıştırmak, sokuşturmak (az yer olan bir yere); kıstırmak, ezmek (sıkıştırarak); (konuş.) sımsıkı sıkmak (eli); (yöresel) sıkmak, suyunu çıkarmak",
+  "reflexive": {
+   "translation_tr": "sıkışarak geçmek, sıkışıp girmek"
+  },
+  "_src": "680db70a",
+  "_src_reader": "680db70a"
+ },
+ "light-0551": {
+  "translation_tr": "somun",
+  "_src": "6e700c30",
+  "_src_reader": "6e700c30"
+ },
+ "light-0552": {
+  "translation_tr": "uğramak, kısa bir ziyaret yapmak (birine); ötesine bakmak (birinin, bir şeyin)",
+  "_src": "920edc35",
+  "_src_reader": "920edc35"
+ },
+ "light-0553": {
+  "translation_tr": "(konuş.) ağzını sıkı tutmak, sırrı açık etmemek",
+  "_src": "663b06ef",
+  "_src_reader": "663b06ef"
+ },
+ "light-0554": {
+  "translation_tr": "(edebî) anmak, hatırasını yaşatmak (birinin), saygıyla anmak (birini); (edebî) hatırlamak, düşünmek (birini, bir şeyi); niyetlenmek, niyetinde olmak (bir şey yapmaya)",
+  "complements": [
+   {
+    "meaning_tr": "(edebî) anmak, hatırasını yaşatmak (birinin), saygıyla anmak (birini)",
+    "note_tr": "kimi, neyi — Genitiv ile: Wir gedenken der Opfer. Wir haben der Opfer gedacht. Konuşma dilinde ve İsviçre'de — Dativ ile."
+   }
+  ],
+  "_src": "64e9eb7a",
+  "_src_reader": "64e9eb7a"
+ },
+ "light-0555": {
+  "translation_tr": "korkmuş, endişeli, kaygılı (mir ist bange, angst und bange)",
+  "_src": "727ea832",
+  "_src_reader": "727ea832"
  }
 }

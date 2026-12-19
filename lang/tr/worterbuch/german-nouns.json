@@ -11455,9 +11455,9 @@
  "noun-1706": {
   "translation_tr": "ilişki, bağ; bağlantı; ulaşım bağlantısı",
   "example_tr": "İnternet bağlantısı kesildi.",
+  "usage_note_tr": "Biriyle, bir şeyle bağ, ilişki — farklı edatlarla: die Verbindung zur Außenwelt, die Verbindung mit der Firma, die Verbindung zwischen zwei Städten, eine direkte Verbindung nach Berlin.",
   "_src": "bee0874a",
-  "_src_reader": "2a5dab4b",
-  "usage_note_tr": "Biriyle, bir şeyle bağ, ilişki — farklı edatlarla: die Verbindung zur Außenwelt, die Verbindung mit der Firma, die Verbindung zwischen zwei Städten, eine direkte Verbindung nach Berlin."
+  "_src_reader": "2a5dab4b"
  },
  "noun-1707": {
   "translation_tr": "yasak",
@@ -36238,5 +36238,82 @@
   "usage_note_tr": "Sıklıkla von ve bir ölçüyle: eine Dicke von 2 mm. der / die Dicke ile karıştırılmamalı — şişman adam, şişman kadın (sıfat gibi çekimlenir: ein Dicker, eine Dicke).",
   "_src": "f975a93d",
   "_src_reader": "4dcd9ebb"
+ },
+ "noun-5390": {
+  "translation_tr": "İngilizce",
+  "example_tr": "Akıcı bir şekilde İngilizce konuşuyor.",
+  "usage_note_tr": "Genellikle artikelsiz: Englisch lernen, gut Englisch sprechen, auf Englisch — İngilizce (olarak). Bir niteleyiciyle artikelli: das Englisch der Kinder. Sıfatı — englisch «İngiliz».",
+  "_src": "b8282025",
+  "_src_reader": "7a1d3b72"
+ },
+ "noun-5391": {
+  "translation_tr": "Fransızca",
+  "example_tr": "İki yıldır Fransızca öğreniyoruz.",
+  "usage_note_tr": "Genellikle artikelsiz: Französisch lernen, gut Französisch sprechen, auf Französisch — Fransızca (olarak). Bir niteleyiciyle artikelli: das Französisch der Kinder. Sıfatı — französisch «Fransız».",
+  "_src": "00ed8942",
+  "_src_reader": "19d64c0c"
+ },
+ "noun-5392": {
+  "translation_tr": "Rusça",
+  "example_tr": "Büyükannem yalnızca Rusça konuşuyor.",
+  "usage_note_tr": "Genellikle artikelsiz: Russisch lernen, gut Russisch sprechen, auf Russisch — Rusça (olarak). Bir niteleyiciyle artikelli: das Russisch der Kinder. Sıfatı — russisch «Rus».",
+  "_src": "ec807280",
+  "_src_reader": "51315300"
+ },
+ "noun-5393": {
+  "translation_tr": "İspanyolca",
+  "example_tr": "Tatilde biraz İspanyolca öğrendim.",
+  "usage_note_tr": "Genellikle artikelsiz: Spanisch lernen, gut Spanisch sprechen, auf Spanisch — İspanyolca (olarak). Bir niteleyiciyle artikelli: das Spanisch der Kinder. Sıfatı — spanisch «İspanyol».",
+  "_src": "7d62a745",
+  "_src_reader": "125d2b8a"
+ },
+ "noun-5394": {
+  "translation_tr": "Çince",
+  "example_tr": "Çince benim için çok zor.",
+  "usage_note_tr": "Genellikle artikelsiz: Chinesisch lernen, gut Chinesisch sprechen, auf Chinesisch — Çince (olarak). Bir niteleyiciyle artikelli: das Chinesisch der Kinder. Sıfatı — chinesisch «Çin».",
+  "_src": "5d068c57",
+  "_src_reader": "ca7864f3"
+ },
+ "noun-5395": {
+  "translation_tr": "Latince, Latin dili",
+  "example_tr": "Okulda beş yıl Latince dersimiz vardı.",
+  "usage_note_tr": "Genellikle artikelsiz: Latein lernen, gut Latein sprechen, auf Latein — Latince (olarak). Bir niteleyiciyle artikelli: das Latein der Kinder. Sıfatı — lateinisch «Latin».",
+  "_src": "0b56ea55",
+  "_src_reader": "d4e3a2df"
+ },
+ "noun-5396": {
+  "translation_tr": "Yunanca",
+  "example_tr": "Biraz Yunanca anlıyor.",
+  "usage_note_tr": "Genellikle artikelsiz: Griechisch lernen, gut Griechisch sprechen, auf Griechisch — Yunanca (olarak). Bir niteleyiciyle artikelli: das Griechisch der Kinder. Sıfatı — griechisch «Yunan».",
+  "_src": "6c45d780",
+  "_src_reader": "ee511d86"
+ },
+ "noun-5397": {
+  "translation_tr": "Türkçe",
+  "example_tr": "Evde Türkçe konuşuyoruz.",
+  "usage_note_tr": "Genellikle artikelsiz: Türkisch lernen, gut Türkisch sprechen, auf Türkisch — Türkçe (olarak). Bir niteleyiciyle artikelli: das Türkisch der Kinder. Sıfatı — türkisch «Türk».",
+  "_src": "f4b8e780",
+  "_src_reader": "87ed80cf"
+ },
+ "noun-5398": {
+  "translation_tr": "Ukraynaca",
+  "example_tr": "Bu formun Ukraynacası da var.",
+  "usage_note_tr": "Genellikle artikelsiz: Ukrainisch lernen, gut Ukrainisch sprechen, auf Ukrainisch — Ukraynaca (olarak). Bir niteleyiciyle artikelli: das Ukrainisch der Kinder. Sıfatı — ukrainisch «Ukrayna».",
+  "_src": "e9e7f98b",
+  "_src_reader": "8260c806"
+ },
+ "noun-5399": {
+  "translation_tr": "Portekizce",
+  "example_tr": "Halk eğitim merkezinde Portekizce öğretiyor.",
+  "usage_note_tr": "Genellikle artikelsiz: Portugiesisch lernen, gut Portugiesisch sprechen, auf Portugiesisch — Portekizce (olarak). Bir niteleyiciyle artikelli: das Portugiesisch der Kinder. Sıfatı — portugiesisch «Portekiz».",
+  "_src": "1c648eb5",
+  "_src_reader": "15dd7645"
+ },
+ "noun-5400": {
+  "translation_tr": "Lehçe",
+  "example_tr": "İş arkadaşım iyi Lehçe biliyor.",
+  "usage_note_tr": "Genellikle artikelsiz: Polnisch lernen, gut Polnisch sprechen, auf Polnisch — Lehçe (olarak). Bir niteleyiciyle artikelli: das Polnisch der Kinder. Sıfatı — polnisch «Leh, Polonya».",
+  "_src": "1ca273e9",
+  "_src_reader": "db90d92c"
  }
 }
