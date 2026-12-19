@@ -1304,7 +1304,8 @@ function apostropheText(text) {
   //        with usage labels gives them too: labels {shown meaning: [codes]} (rude meanings of a part). The split is chosen by them,
   //        so the German Wiktionary supplement of the Russian dictionary is not read (lookup {parsing:true}, advisor 16.12)
   //   dict.gender(lemma) -> Promise<'der'|'die'|'das'|null>  one singular gender of an external noun
-  //   dict.prefix(spelling) -> Promise<{meanings, rudeLabel?, ownText?, ru?} | null>  a light record «spelling-» (own texts, ownText), else
+  //   dict.prefix(spelling) -> Promise<{meanings, rudeLabel?, ownText?, ru?, lightId?} | null>  a light record «spelling-» (own texts, ownText,
+  //                                its id lightId — the part keeps it for the language packs), else
   //                                the English dictionary's prefix record (inter-, homo-): its meanings without a rude one, all of them with
   //                                rudeLabel when every one is rude
   //   ctx: {det, defDirect, otherDet, adj, contraction, prep, title, nextNoun, pluralDet, singularDet} (resolver: wordFormationContext)
@@ -1748,7 +1749,7 @@ function apostropheText(text) {
       const own = `${norm(p.lemma)}- (`, en = record.ownText ? meanings.join('; ')
         : meanings.map(String).map(m => norm(m).startsWith(own) && m.endsWith(')') ? m.slice(own.length, -1) : m).join('; ');
       return [{pos: 'Präfix', lemma: norm(p.lemma), source: 'bound', form: false, text: p.text, link: '', bound: true, ru: record.ru || '', en,
-        ...(record.ownText ? {ownText: true} : {}), ...(record.rudeLabel ? {rudeLabel: record.rudeLabel} : {}), ...(p.surface ? {surface: p.surface} : {})}, ...parts.slice(1)];
+        ...(record.ownText ? {ownText: true} : {}), ...(record.lightId != null ? {lightId: record.lightId} : {}), ...(record.rudeLabel ? {rudeLabel: record.rudeLabel} : {}), ...(p.surface ? {surface: p.surface} : {})}, ...parts.slice(1)];
     }
     // The split with its first part read as a prefix record where there is one (prefixFirst).
     async function withPrefixFirst(r) {
@@ -2392,8 +2393,9 @@ function apostropheText(text) {
     const lightRecords = (Array.isArray(light) ? light : []).filter(e => e && typeof e === "object" && e.id != null && e.word && e.pos);
     const lightByWordPos = new Map(lightRecords.map(e => [`${norm(e.word)}|${e.pos}`, e]));
     const lightByForm = new Map();
-    // The own texts of a light record of a word and part of speech for a part of a split ({en, guessEn, ru, ownText}), or null.
-    const lightText = (word, pos) => { const e = lightByWordPos.get(`${norm(word)}|${pos}`);
+    // The light record of a word and part of speech, or undefined; its own texts for a part of a split ({en, guessEn, ru, ownText}), or null.
+    const lightRecord = (word, pos) => lightByWordPos.get(`${norm(word)}|${pos}`);
+    const lightText = (word, pos) => { const e = lightRecord(word, pos);
       return e?.translation_en ? {en:String(e.translation_en), guessEn:String(e.translation_en), ...(e.translation_ru ? {ru:String(e.translation_ru)} : {}), ownText:true} : null; };
     // (a separable verb with no forms of its own: its joined participle is the particle + a participle of its base by the verb rows —
     // freigestanden: frei + gestanden of stehen; every card of the base; read at the tap, when the rows are built; advisor 8.12, batch 332)
@@ -5998,8 +6000,9 @@ function apostropheText(text) {
         // (advisor 13.12) a rude prefix meaning as a rude part meaning (RUDE_LABEL): scheiß- «(вульг.) Intensifies nouns and adjectives.»
         prefix:async s => { try {
           // (advisor 13.12, batch 338) a light record «spelling-» of the part of speech prefix comes before the English dictionary's record
-          const light = lightText(s + "-", "prefix");
-          if (light) return {meanings:[light.en], ownText:true, ru:light.ru};
+          // (19.12, languages chat) with the record's id: a language pack finds its text for the part by it (pack-translations.js)
+          const light = lightText(s + "-", "prefix"), lightId = lightRecord(s + "-", "prefix")?.id;
+          if (light) return {meanings:[light.en], ownText:true, ru:light.ru, ...(lightId != null ? {lightId} : {})};
           const g = ((await fallback.lookupFacts(s + "-")).groups || []).find(g => g.pos === "prefix");
           if (!g?.meanings?.length) return null;
           const polite = g.meanings.filter(m => !rudeLabel(g.labels?.[m] || []));
@@ -6292,7 +6295,7 @@ function apostropheText(text) {
       // One part of a split as the card shows it (text, link, lemma, part of speech, source, meanings).
       const part = p => ({text:p.text,link:p.link || "",drop:!!p.drop,plural:!!p.plural,stem:!!p.stem,surface:p.surface || p.text,lemma:p.lemma,pos:p.pos,
         source:p.source,dictionaryId:p.entry?.id || null,ru:p.ru || "",...(p.ruLabels ? {ruLabels:p.ruLabels} : {}),en:p.en || (p.entry ? String(p.entry.translation_en || "") : ""),
-        ...(p.rudeLabel ? {rudeLabel:p.rudeLabel} : {}),...(p.ownText ? {ownText:true} : {}),...(p.alt ? {alt:part(p.alt)} : {})});
+        ...(p.rudeLabel ? {rudeLabel:p.rudeLabel} : {}),...(p.ownText ? {ownText:true} : {}),...(p.lightId != null ? {lightId:p.lightId} : {}),...(p.alt ? {alt:part(p.alt)} : {})});
       if (asName) {
         const formation = {kind:"name",parts:found.compound.parts.map(part),lemma:spelling,gender:null,number:null,pos:"Name"};
         const translation = {en:window.BibliothekMeaningDisplay?.formationText?.(formation,"en") || "",ru:window.BibliothekMeaningDisplay?.formationText?.(formation,"ru") || ""};

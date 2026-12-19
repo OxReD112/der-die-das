@@ -464,8 +464,10 @@
         return typeof setTimeout === "function" ? await Promise.race([asked, new Promise(resolve => setTimeout(() => resolve(""), Math.max(0, partsUntil - Date.now())))]) : await asked;
       } catch (_) { return ""; }
     };
+    // (19.12) a prefix part read from a light record (haupt-, porno-: the resolver's lightId — not dictionaryId, which would make the
+    // part a link to a card) takes that record's pack text
     const partText = async p => !p || typeof p !== "object" ? "" :
-      ownText(p.dictionaryId, p.en) || (p.source !== "main" && p.lemma && p.pos ? await dictionaryText(p.lemma, p.pos) : "");
+      ownText(p.dictionaryId ?? p.lightId, p.en) || (p.source !== "main" && p.lemma && p.pos ? await dictionaryText(p.lemma, p.pos) : "");
     const withPack = async p => { if (!p || typeof p !== "object") return p; const t = await partText(p); return t ? {...p, pack:{...(p.pack || {}), [code]:t}} : p; };
     await Promise.all(externalBase.map(async c => {
       const t = await dictionaryText(c.usage.base, c.usage.kind === "adjective" ? "adj" : "verb");
