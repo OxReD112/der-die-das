@@ -1355,7 +1355,7 @@
   {
    "en": "she / it / they / you",
    "ru": "она / они / Вы",
-   "pl": "ona / oni, one / Pan, Pani"
+   "pl": "ona / oni, one / Pan, Pani, Państwo"
   },
   {
    "en": "it",
@@ -1395,12 +1395,12 @@
   {
    "en": "them / you",
    "ru": "им / Вам",
-   "pl": "im / Panu, Pani"
+   "pl": "im / Panu, Pani, Państwu"
   },
   {
    "en": "her / it / them / you",
    "ru": "её / их / Вас",
-   "pl": "jej / ich / Pana, Pani"
+   "pl": "jej / ich / Pana, Pani, Państwa"
   },
   {
    "en": "impersonal it",
@@ -1445,7 +1445,7 @@
   {
    "en": "your",
    "ru": "Ваш",
-   "pl": "Pana, Pani"
+   "pl": "Pana, Pani, Państwa"
   },
   {
    "en": "myself",

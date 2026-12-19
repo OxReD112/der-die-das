@@ -511,36 +511,6 @@
    "tr": "bizi"
   },
   {
-   "en": "back, backwards; rear",
-   "ru": "назад, обратно; задний",
-   "tr": "geri, geriye; arka"
-  },
-  {
-   "en": "mis-, badly",
-   "ru": "не-, плохо",
-   "tr": "yanlış, kötü"
-  },
-  {
-   "en": "step-",
-   "ru": "неродной, сводный",
-   "tr": "üvey"
-  },
-  {
-   "en": "special",
-   "ru": "особый, специальный",
-   "tr": "özel"
-  },
-  {
-   "en": "wrong, failed",
-   "ru": "ошибочный, неудачный",
-   "tr": "yanlış, başarısız"
-  },
-  {
-   "en": "back, rear, hind",
-   "ru": "задний",
-   "tr": "arka"
-  },
-  {
    "en": "two",
    "ru": "два",
    "tr": "iki"
@@ -1373,22 +1343,22 @@
    "tr": "sana"
   },
   {
-   "en": "he",
+   "en": "he / it",
    "ru": "он",
    "tr": "o"
   },
   {
-   "en": "him",
+   "en": "him / it",
    "ru": "его",
    "tr": "onu"
   },
   {
-   "en": "him",
+   "en": "him / it",
    "ru": "ему",
    "tr": "ona"
   },
   {
-   "en": "she / they / you",
+   "en": "she / it / they / you",
    "ru": "она / они / Вы",
    "tr": "o / onlar / siz (resmî)"
   },
@@ -1413,7 +1383,7 @@
    "tr": "bizi"
   },
   {
-   "en": "you / her",
+   "en": "you / her / it",
    "ru": "вы / ей",
    "tr": "siz / ona"
   },
@@ -1433,7 +1403,7 @@
    "tr": "onlara / size (resmî)"
   },
   {
-   "en": "her / them / you",
+   "en": "her / it / them / you",
    "ru": "её / их / Вас",
    "tr": "onu / onları / sizi (resmî)"
   },
@@ -1458,7 +1428,7 @@
    "tr": "onun / kendi"
   },
   {
-   "en": "her",
+   "en": "her / its",
    "ru": "её",
    "tr": "onun"
   },
