@@ -36384,10 +36384,12 @@
     "example_ru": "Да замолчи ты наконец!",
     "example_en": "Shut up, will you!",
     "notes_ru": [
-      "Также: über etwas den Mund halten — молчать о чём-либо. Не путать: sich die Hand vor den Mund halten — прикрыть рот рукой; jdm. den Mund zuhalten — зажать кому-либо рот."
+      "Также: über etwas den Mund halten — молчать о чём-либо. Не путать: sich die Hand vor den Mund halten — прикрыть рот рукой; jdm. den Mund zuhalten — зажать кому-либо рот.",
+      "Также: seinen Mund halten — не выдавать тайну, ничего не рассказывать (Er hat seinen Mund gehalten.). Грубо: das Maul halten; фамильярно: die Klappe halten."
     ],
     "notes_en": [
-      "Also: über etwas den Mund halten — to keep quiet about something. Do not confuse: sich die Hand vor den Mund halten — to put one's hand over one's mouth; jdm. den Mund zuhalten — to put one's hand over someone's mouth."
+      "Also: über etwas den Mund halten — to keep quiet about something. Do not confuse: sich die Hand vor den Mund halten — to put one's hand over one's mouth; jdm. den Mund zuhalten — to put one's hand over someone's mouth.",
+      "Also: seinen Mund halten — to keep a secret, not to tell anything (Er hat seinen Mund gehalten.). Vulgar: das Maul halten; familiar: die Klappe halten."
     ],
     "related_ids": [
       "noun-370"
@@ -36407,7 +36409,17 @@
             ]
           },
           {
-            "form": "den Mund",
+            "form": [
+              "den Mund",
+              "meinen Mund",
+              "deinen Mund",
+              "seinen Mund",
+              "ihren Mund",
+              "Ihren Mund",
+              "unseren Mund",
+              "unsren Mund",
+              "euren Mund"
+            ],
             "not_after": [
               "vor",
               "an",
@@ -36443,7 +36455,9 @@
             "third_dative_before": true,
             "then_keeps": [
               "über"
-            ]
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true
           }
         ],
         "order": "fixed",
@@ -36453,7 +36467,17 @@
       {
         "parts": [
           {
-            "form": "den Mund",
+            "form": [
+              "den Mund",
+              "meinen Mund",
+              "deinen Mund",
+              "seinen Mund",
+              "ihren Mund",
+              "Ihren Mund",
+              "unseren Mund",
+              "unsren Mund",
+              "euren Mund"
+            ],
             "not_after": [
               "vor",
               "an",
@@ -36477,7 +36501,9 @@
             "third_dative_before": true,
             "then_keeps": [
               "über"
-            ]
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true
           },
           {
             "form": [
@@ -36493,7 +36519,15 @@
         "parts": [
           {
             "form": [
-              "den Mund"
+              "den Mund",
+              "meinen Mund",
+              "deinen Mund",
+              "seinen Mund",
+              "ihren Mund",
+              "Ihren Mund",
+              "unseren Mund",
+              "unsren Mund",
+              "euren Mund"
             ],
             "not_after": [
               "vor",
@@ -36518,7 +36552,9 @@
             "third_dative_before": true,
             "then_keeps": [
               "über"
-            ]
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true
           },
           {
             "form": [
@@ -36548,7 +36584,17 @@
       {
         "parts": [
           {
-            "form": "den Mund",
+            "form": [
+              "den Mund",
+              "meinen Mund",
+              "deinen Mund",
+              "seinen Mund",
+              "ihren Mund",
+              "Ihren Mund",
+              "unseren Mund",
+              "unsren Mund",
+              "euren Mund"
+            ],
             "not_after": [
               "vor",
               "an",
@@ -36572,7 +36618,9 @@
             "third_dative_before": true,
             "then_keeps": [
               "über"
-            ]
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true
           },
           {
             "form": "zu"
@@ -86714,6 +86762,840 @@
         "Er stellt dem Lehrer eine Frage.",
         "Die Kinder stellen sich die Frage.",
         "Er stellt sich der Frage."
+      ]
+    }
+  },
+  {
+    "id": "expression-568",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "das Maul halten",
+    "translation_ru": "молчать, заткнуться (груб.)",
+    "translation_en": "to shut one's trap, to shut up (vulgar)",
+    "example_de": "Halt endlich das Maul!",
+    "example_ru": "Да заткнись ты наконец!",
+    "example_en": "Just shut your trap!",
+    "notes_ru": [
+      "Грубо — то же, что den Mund halten. Не путать: jemandem das Maul zuhalten — зажать (животному) пасть; ein großes Maul haben — хвастаться, много болтать (груб.)."
+    ],
+    "notes_en": [
+      "A vulgar form of den Mund halten. Do not confuse: jemandem das Maul zuhalten — to hold (an animal's) mouth shut; ein großes Maul haben — to brag, to have a big mouth (vulgar)."
+    ],
+    "related_ids": [
+      "expression-164"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Maul",
+    "source": "Duden, Maul 2a (derb abwertend: Mund 1a), Wendungen: «das Maul halten (derb; Mund 1a)» — толкование по Mund: «den Mund halten (umgangssprachlich: 1. schweigen […] 2. ein Geheimnis nicht verraten)».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{halten}"
+            ],
+            "verb_kinds": [
+              "imperative"
+            ]
+          },
+          {
+            "form": [
+              "das Maul",
+              "mein Maul",
+              "dein Maul",
+              "sein Maul",
+              "ihr Maul",
+              "Ihr Maul",
+              "unser Maul",
+              "euer Maul",
+              "die Mäuler",
+              "meine Mäuler",
+              "deine Mäuler",
+              "seine Mäuler",
+              "ihre Mäuler",
+              "Ihre Mäuler",
+              "unsere Mäuler",
+              "unsre Mäuler",
+              "eure Mäuler"
+            ],
+            "not_after": [
+              "vor",
+              "an",
+              "in",
+              "über",
+              "auf",
+              "unter",
+              "hinter",
+              "zwischen",
+              "um",
+              "durch",
+              "für",
+              "gegen",
+              "aus",
+              "mit",
+              "von",
+              "zu",
+              "bei"
+            ],
+            "not_next": [
+              "zu",
+              "geschlossen",
+              "fest",
+              "dicht",
+              "nahe",
+              "nah",
+              "ganz",
+              "zum",
+              "zur",
+              "hin"
+            ],
+            "not_then": true,
+            "third_dative_before": true,
+            "then_keeps": [
+              "über"
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true,
+            "not_next_genitive": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{halten}"
+            ],
+            "verb_kinds": [
+              "finite"
+            ]
+          },
+          {
+            "form": [
+              "das Maul",
+              "mein Maul",
+              "dein Maul",
+              "sein Maul",
+              "ihr Maul",
+              "Ihr Maul",
+              "unser Maul",
+              "euer Maul",
+              "die Mäuler",
+              "meine Mäuler",
+              "deine Mäuler",
+              "seine Mäuler",
+              "ihre Mäuler",
+              "Ihre Mäuler",
+              "unsere Mäuler",
+              "unsre Mäuler",
+              "eure Mäuler"
+            ],
+            "not_after": [
+              "vor",
+              "an",
+              "in",
+              "über",
+              "auf",
+              "unter",
+              "hinter",
+              "zwischen",
+              "um",
+              "durch",
+              "für",
+              "gegen",
+              "aus",
+              "mit",
+              "von",
+              "zu",
+              "bei"
+            ],
+            "not_next": [
+              "zu",
+              "geschlossen",
+              "fest",
+              "dicht",
+              "nahe",
+              "nah",
+              "ganz",
+              "zum",
+              "zur",
+              "hin"
+            ],
+            "not_then": true,
+            "third_dative_before": true,
+            "then_keeps": [
+              "über"
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true,
+            "not_next_genitive": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "nominative_subject": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "das Maul",
+              "mein Maul",
+              "dein Maul",
+              "sein Maul",
+              "ihr Maul",
+              "Ihr Maul",
+              "unser Maul",
+              "euer Maul",
+              "die Mäuler",
+              "meine Mäuler",
+              "deine Mäuler",
+              "seine Mäuler",
+              "ihre Mäuler",
+              "Ihre Mäuler",
+              "unsere Mäuler",
+              "unsre Mäuler",
+              "eure Mäuler"
+            ],
+            "not_after": [
+              "vor",
+              "an",
+              "in",
+              "über",
+              "auf",
+              "unter",
+              "hinter",
+              "zwischen",
+              "um",
+              "durch",
+              "für",
+              "gegen",
+              "aus",
+              "mit",
+              "von",
+              "zu",
+              "bei"
+            ],
+            "not_then": true,
+            "third_dative_before": true,
+            "then_keeps": [
+              "über"
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true,
+            "not_next_genitive": true
+          },
+          {
+            "form": [
+              "{halten}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0,
+        "nominative_subject": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "das Maul",
+              "mein Maul",
+              "dein Maul",
+              "sein Maul",
+              "ihr Maul",
+              "Ihr Maul",
+              "unser Maul",
+              "euer Maul",
+              "die Mäuler",
+              "meine Mäuler",
+              "deine Mäuler",
+              "seine Mäuler",
+              "ihre Mäuler",
+              "Ihre Mäuler",
+              "unsere Mäuler",
+              "unsre Mäuler",
+              "eure Mäuler"
+            ],
+            "not_after": [
+              "vor",
+              "an",
+              "in",
+              "über",
+              "auf",
+              "unter",
+              "hinter",
+              "zwischen",
+              "um",
+              "durch",
+              "für",
+              "gegen",
+              "aus",
+              "mit",
+              "von",
+              "zu",
+              "bei"
+            ],
+            "not_then": true,
+            "third_dative_before": true,
+            "then_keeps": [
+              "über"
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true,
+            "not_next_genitive": true
+          },
+          {
+            "form": [
+              "{halten}"
+            ],
+            "not_after": [
+              "zu",
+              "geschlossen",
+              "auf",
+              "fest",
+              "an",
+              "ans",
+              "dicht",
+              "nahe",
+              "nah",
+              "ganz",
+              "zum",
+              "zur",
+              "hin"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nominative_subject": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "das Maul",
+              "mein Maul",
+              "dein Maul",
+              "sein Maul",
+              "ihr Maul",
+              "Ihr Maul",
+              "unser Maul",
+              "euer Maul",
+              "die Mäuler",
+              "meine Mäuler",
+              "deine Mäuler",
+              "seine Mäuler",
+              "ihre Mäuler",
+              "Ihre Mäuler",
+              "unsere Mäuler",
+              "unsre Mäuler",
+              "eure Mäuler"
+            ],
+            "not_after": [
+              "vor",
+              "an",
+              "in",
+              "über",
+              "auf",
+              "unter",
+              "hinter",
+              "zwischen",
+              "um",
+              "durch",
+              "für",
+              "gegen",
+              "aus",
+              "mit",
+              "von",
+              "zu",
+              "bei"
+            ],
+            "not_then": true,
+            "third_dative_before": true,
+            "then_keeps": [
+              "über"
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true,
+            "not_next_genitive": true
+          },
+          {
+            "form": "zu"
+          },
+          {
+            "form": "halten"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{halten}"
+            ],
+            "verb_kinds": [
+              "imperative"
+            ]
+          },
+          {
+            "form": [
+              "s Maul"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Maul"
+            ],
+            "clause_start": true
+          },
+          {
+            "form": [
+              "halten"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Halt endlich das Maul!",
+        "Halt's Maul!",
+        "Er hat das Maul gehalten.",
+        "Maul halten!"
+      ],
+      "negative": [
+        "Der Tierarzt hält das Maul des Pferdes.",
+        "Er hält dem Hund das Maul zu."
+      ]
+    }
+  },
+  {
+    "id": "expression-569",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "die Klappe halten",
+    "translation_ru": "молчать, помалкивать, заткнуться (разг., фам.)",
+    "translation_en": "to shut up, to keep quiet (slang)",
+    "example_de": "Kannst du nicht mal fünf Minuten die Klappe halten?",
+    "example_ru": "Ты можешь хоть пять минут помолчать?",
+    "example_en": "Can't you shut up for five minutes?",
+    "notes_ru": [
+      "Также: seine Klappe halten. Фамильярно — то же, что den Mund halten. Не путать: die Klappe des Ofens halten — держать заслонку печи; eine große Klappe haben — хвастаться, много болтать."
+    ],
+    "notes_en": [
+      "Also: seine Klappe halten. A familiar form of den Mund halten. Do not confuse: die Klappe des Ofens halten — to hold the stove door; eine große Klappe haben — to brag, to have a big mouth."
+    ],
+    "related_ids": [
+      "expression-164"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Klappe",
+    "source": "Duden, Klappe 3 (salopp, meist abwertend: Mund, Mundwerk), Wendungen: «die/seine Klappe halten (salopp: zu reden aufhören, stillschweigen)»; «eine große Klappe haben (salopp abwertend: großsprecherisch, frech sein)».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{halten}"
+            ],
+            "verb_kinds": [
+              "imperative"
+            ]
+          },
+          {
+            "form": [
+              "die Klappe",
+              "meine Klappe",
+              "deine Klappe",
+              "seine Klappe",
+              "ihre Klappe",
+              "Ihre Klappe",
+              "unsere Klappe",
+              "unsre Klappe",
+              "eure Klappe",
+              "die Klappen",
+              "meine Klappen",
+              "deine Klappen",
+              "seine Klappen",
+              "ihre Klappen",
+              "Ihre Klappen",
+              "unsere Klappen",
+              "unsre Klappen",
+              "eure Klappen"
+            ],
+            "not_after": [
+              "vor",
+              "an",
+              "in",
+              "über",
+              "auf",
+              "unter",
+              "hinter",
+              "zwischen",
+              "um",
+              "durch",
+              "für",
+              "gegen",
+              "aus",
+              "mit",
+              "von",
+              "zu",
+              "bei"
+            ],
+            "not_next": [
+              "zu",
+              "geschlossen",
+              "fest",
+              "dicht",
+              "nahe",
+              "nah",
+              "ganz",
+              "zum",
+              "zur",
+              "hin"
+            ],
+            "not_then": true,
+            "third_dative_before": true,
+            "then_keeps": [
+              "über"
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true,
+            "not_next_genitive": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{halten}"
+            ],
+            "verb_kinds": [
+              "finite"
+            ]
+          },
+          {
+            "form": [
+              "die Klappe",
+              "meine Klappe",
+              "deine Klappe",
+              "seine Klappe",
+              "ihre Klappe",
+              "Ihre Klappe",
+              "unsere Klappe",
+              "unsre Klappe",
+              "eure Klappe",
+              "die Klappen",
+              "meine Klappen",
+              "deine Klappen",
+              "seine Klappen",
+              "ihre Klappen",
+              "Ihre Klappen",
+              "unsere Klappen",
+              "unsre Klappen",
+              "eure Klappen"
+            ],
+            "not_after": [
+              "vor",
+              "an",
+              "in",
+              "über",
+              "auf",
+              "unter",
+              "hinter",
+              "zwischen",
+              "um",
+              "durch",
+              "für",
+              "gegen",
+              "aus",
+              "mit",
+              "von",
+              "zu",
+              "bei"
+            ],
+            "not_next": [
+              "zu",
+              "geschlossen",
+              "fest",
+              "dicht",
+              "nahe",
+              "nah",
+              "ganz",
+              "zum",
+              "zur",
+              "hin"
+            ],
+            "not_then": true,
+            "third_dative_before": true,
+            "then_keeps": [
+              "über"
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true,
+            "not_next_genitive": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "nominative_subject": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "die Klappe",
+              "meine Klappe",
+              "deine Klappe",
+              "seine Klappe",
+              "ihre Klappe",
+              "Ihre Klappe",
+              "unsere Klappe",
+              "unsre Klappe",
+              "eure Klappe",
+              "die Klappen",
+              "meine Klappen",
+              "deine Klappen",
+              "seine Klappen",
+              "ihre Klappen",
+              "Ihre Klappen",
+              "unsere Klappen",
+              "unsre Klappen",
+              "eure Klappen"
+            ],
+            "not_after": [
+              "vor",
+              "an",
+              "in",
+              "über",
+              "auf",
+              "unter",
+              "hinter",
+              "zwischen",
+              "um",
+              "durch",
+              "für",
+              "gegen",
+              "aus",
+              "mit",
+              "von",
+              "zu",
+              "bei"
+            ],
+            "not_then": true,
+            "third_dative_before": true,
+            "then_keeps": [
+              "über"
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true,
+            "not_next_genitive": true
+          },
+          {
+            "form": [
+              "{halten}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0,
+        "nominative_subject": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "die Klappe",
+              "meine Klappe",
+              "deine Klappe",
+              "seine Klappe",
+              "ihre Klappe",
+              "Ihre Klappe",
+              "unsere Klappe",
+              "unsre Klappe",
+              "eure Klappe",
+              "die Klappen",
+              "meine Klappen",
+              "deine Klappen",
+              "seine Klappen",
+              "ihre Klappen",
+              "Ihre Klappen",
+              "unsere Klappen",
+              "unsre Klappen",
+              "eure Klappen"
+            ],
+            "not_after": [
+              "vor",
+              "an",
+              "in",
+              "über",
+              "auf",
+              "unter",
+              "hinter",
+              "zwischen",
+              "um",
+              "durch",
+              "für",
+              "gegen",
+              "aus",
+              "mit",
+              "von",
+              "zu",
+              "bei"
+            ],
+            "not_then": true,
+            "third_dative_before": true,
+            "then_keeps": [
+              "über"
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true,
+            "not_next_genitive": true
+          },
+          {
+            "form": [
+              "{halten}"
+            ],
+            "not_after": [
+              "zu",
+              "geschlossen",
+              "auf",
+              "fest",
+              "an",
+              "ans",
+              "dicht",
+              "nahe",
+              "nah",
+              "ganz",
+              "zum",
+              "zur",
+              "hin"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nominative_subject": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "die Klappe",
+              "meine Klappe",
+              "deine Klappe",
+              "seine Klappe",
+              "ihre Klappe",
+              "Ihre Klappe",
+              "unsere Klappe",
+              "unsre Klappe",
+              "eure Klappe",
+              "die Klappen",
+              "meine Klappen",
+              "deine Klappen",
+              "seine Klappen",
+              "ihre Klappen",
+              "Ihre Klappen",
+              "unsere Klappen",
+              "unsre Klappen",
+              "eure Klappen"
+            ],
+            "not_after": [
+              "vor",
+              "an",
+              "in",
+              "über",
+              "auf",
+              "unter",
+              "hinter",
+              "zwischen",
+              "um",
+              "durch",
+              "für",
+              "gegen",
+              "aus",
+              "mit",
+              "von",
+              "zu",
+              "bei"
+            ],
+            "not_then": true,
+            "third_dative_before": true,
+            "then_keeps": [
+              "über"
+            ],
+            "possessive_subject": true,
+            "adjectives_inside": true,
+            "not_next_genitive": true
+          },
+          {
+            "form": "zu"
+          },
+          {
+            "form": "halten"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Klappe"
+            ],
+            "clause_start": true
+          },
+          {
+            "form": [
+              "halten"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Kannst du nicht mal fünf Minuten die Klappe halten?",
+        "Halt die Klappe!",
+        "Er versprach, die Klappe zu halten.",
+        "Klappe halten!"
+      ],
+      "negative": [
+        "Er hält die Klappe des Ofens.",
+        "Die Klappe hält nicht mehr.",
+        "Er hält die Klappe auf."
       ]
     }
   }

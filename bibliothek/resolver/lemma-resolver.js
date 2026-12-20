@@ -27906,6 +27906,47 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
         return true;
       };
+      // `possessive_subject: true` (a part key; advisor 20.12, EXPR_OPEN 55; 164 seinen Mund halten, das / sein Maul halten, die / seine Klappe
+      // halten): a possessive opening the part (from) agrees with the subject of its part (partBounds) — the possessor is the subject (Duden
+      // «seinen Mund halten»). The subject: a subject pronoun of the part outside a prepositional group — ich, du, er, wir, man always; sie, es,
+      // ihr (and Sie) and a noun or a name only where the shared subjectNumberAt names them a subject; with none, an imperative of the part
+      // (halt — du, haltet — ihr). ich — mein-, du — dein-, er / es / man — sein-, sie / Sie — ihr- (Ihr-), wir — unser-, ihr — euer-; a noun or a
+      // name — sein- or ihr-. false — another possessor by form (Er hält ihren Mund, Sie hält seinen Mund): the window; no subject seen — true.
+      const POSSESSOR_OF = {ich:["mein"], du:["dein"], er:["sein"], es:["sein"], man:["sein"], sie:["ihr"], wir:["unser"], ihr:["euer"]};
+      const possessiveFitsSubject = (from, last) => {
+        if (!POSSESSIVE_WORD.test(keys[from])) return true;
+        const stem = /^(mein|dein|sein|ihr|unser|euer|eur)/u.exec(keys[from])[1].replace(/^eur$/u, "euer");
+        const [a, b] = partBounds(from, last), c = clause[from];
+        const outside = k => k < from || k > last;
+        const inPrepositionGroup = k => { let j = k - 1;
+          while (j >= a && clause[j] === c && /^\p{Ll}/u.test(tokens[j][0]) && (DETERMINER_WORD.test(keys[j]) || LOWERCASE_DECLINED_WORD.test(keys[j])) &&
+            !prepositions.has(basePreposition(tokens[j][0]))) j--;
+          return j >= a && clause[j] === c && prepositions.has(basePreposition(tokens[j][0])) && (/^\p{Ll}/u.test(tokens[j][0]) || opening[j]); };
+        // (ihr before a finite verb of the part whose every finite reading is the ihr person — Ihr haltet ihren Mund — is the subject too;
+        // reviewer 20.12)
+        const ihrVerb = indexRange(a, b).some(j => outside(j) && clause[j] === c && (rows => rows.length && rows.every(r => r.person === "ihr"))(
+          verbRowsAt(tokens, j).filter(r => r.kind === "finite")));
+        let possessors = null, subject = -1;
+        for (let k = a; k <= b && !possessors; k++) {
+          if (!outside(k) || clause[k] !== c || inPrepositionGroup(k)) continue;
+          const key = keys[k];
+          if (/^(?:ich|du|er|wir|man)$/u.test(key)) possessors = POSSESSOR_OF[key];
+          else if (/^(?:sie|es|ihr)$/u.test(key) && !/^\p{Lu}/u.test(tokens[k+1]?.[0] ?? "") && (subjectNumberAt(sentence, tokens, k) || key === "ihr" && ihrVerb)) possessors = POSSESSOR_OF[key];
+          else if (/^\p{Lu}/u.test(tokens[k][0]) && !SUBJECT_PRONOUNS.has(key) && !determinerFeatures(tokens[k][0]) && subjectNumberAt(sentence, tokens, k)) possessors = ["sein", "ihr"];
+          if (possessors) subject = k;
+        }
+        // (the polite Ihr- — a capital possessive inside the sentence — belongs to the polite Sie only: a capital Sie of the part and a finite
+        // verb of the part with the plural sie reading (Sie hält Ihren Mund — hält: sie «она», the window; Halten Sie Ihren Mund); a lower-case
+        // ihr- not to the polite Sie, a capital sie inside the sentence (Halten Sie ihren Mund — the window); reviewer 20.12)
+        if (stem === "ihr" && /^\p{Lu}/u.test(tokens[from][0]) && !opening[from])
+          return indexRange(a, b).some(k => outside(k) && keys[k] === "sie" && /^\p{Lu}/u.test(tokens[k][0])) &&
+            indexRange(a, b).some(j => outside(j) && verbRowsAt(tokens, j).some(r => ["finite", "imperative"].includes(r.kind) && r.person === "sie"));
+        if (stem === "ihr" && indexRange(a, b).some(k => outside(k) && keys[k] === "sie" && /^\p{Lu}/u.test(tokens[k][0]) && !opening[k] && !inPrepositionGroup(k))) return false;
+        // (the imperative opens its part — Halt deinen Mund!, Haltet euren Mund!; not the infinitive halten of seinen Mund zu halten)
+        if (!possessors && outside(a)) { const row = verbRowsAt(tokens, a).find(r => r.kind === "imperative" && /^(?:du|ihr)$/u.test(r.person) && imperativeHere(a));
+          if (row) possessors = POSSESSOR_OF[row.person]; }
+        return !possessors || possessors.includes(stem);
+      };
       const thirdDativeInPart = async (from, last) => {
         const [a, b] = partBounds(from, last), c = clause[from];
         const isPreposition = k => prepositions.has(basePreposition(tokens[k][0])) || !!contractionPrepositionOf(keys[k]);
@@ -28271,9 +28312,24 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (words.some(w => !VERB_SLOT.test(w) && w !== "es" && w !== "etwas" && !keySet.has(w))) continue;
           for (let i = 0; i + words.length <= tokens.length; i++) {
             if (determiner && !determinerPositions.has(i)) continue;
-            if (!words.every((w,k) => (VERB_SLOT.test(w) ? verbFormOf(i+k, VERB_SLOT.exec(w)[1], part.verb_kinds, m) : keyIs(i+k, w)) && clause[i+k] === clause[i] &&
-              (upper(raw[k]) === upper(tokens[i+k][0]) || !upper(raw[k]) && (opening[i+k] || verseAsIf(i+k))))) continue;
-            const last = i + words.length - 1;
+            // `adjectives_inside: true` (advisor 20.12, EXPR_OPEN 55; Halt deinen großen Mund!, Halt dein dreckiges Maul!) — a part of a determiner
+            // and its noun takes up to two declined adjectives between them (lower-case words with an adjective ending by the shared
+            // modifierEndings, no determiner, finite verb, preposition or pronoun): `inside` — their count
+            let inside = 0;
+            const fitsAt = (k, at) => { const w = words[k];
+              return (VERB_SLOT.test(w) ? verbFormOf(at, VERB_SLOT.exec(w)[1], part.verb_kinds, m) : keyIs(at, w)) && clause[at] === clause[i] &&
+                (upper(raw[k]) === upper(tokens[at][0]) || !upper(raw[k]) && (opening[at] || verseAsIf(at))); };
+            if (!words.every((w,k) => fitsAt(k, i+k))) {
+              if (!(part.adjectives_inside && words.length === 2 && fitsAt(0, i))) continue;
+              const adjective = async k => k < tokens.length && clause[k] === clause[i] && LOWERCASE_DECLINED_WORD.test(keys[k]) && !DETERMINER_WORD.test(keys[k]) &&
+                !finiteHere(k) && !prepositions.has(basePreposition(tokens[k][0])) && !(forms.get(keys[k]) || []).some(e => ["Pronomen","Konjunktion","Präposition"].includes(e.type)) &&
+                !!(await modifierEndings(tokens[k], 'constructionAt'))?.endings?.size;
+              let n = 0; while (n < 2 && await adjective(i + 1 + n)) n++;
+              if (!n || !fitsAt(1, i + 1 + n)) continue;
+              inside = n;
+            }
+            const last = i + words.length - 1 + inside;
+            const span = indexRange(i, last);
             // (`clause_start_after`: one of these words may open the clause before the part — Und was hat er für ein Auto?, Mit was für Leuten)
             // `sentence_start: true` (advisor 6.12, A13; 362 Und ob!) — the part opens its sentence (opening — also after a quotation mark or a dash)
             if (part.sentence_start && i > 0 && !opening[i]) continue;
@@ -28593,7 +28649,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               const shared = await sentenceSubjectFacts(sentence,'constructionAt');
               if (!reflexiveAgreesWithSubject(shared.facts,shared.subjectFacts,i)) continue;
             }
-            out.push(Object.assign(words.map((_,k) => i+k), thenAfter === "window" || thenInPart === "window" || thirdDative ? {thenWindow:true} : {}));
+            // (`possessive_subject`: a possessive of another person than the subject — the window, see possessiveFitsSubject)
+            const otherPossessor = part.possessive_subject && !possessiveFitsSubject(i, last);
+            out.push(Object.assign(span, thenAfter === "window" || thenInPart === "window" || thirdDative || otherPossessor ? {thenWindow:true} : {}));
             // `adjectives_before: true` (advisor 2.12; im krassen Gegensatz zu, im direkten Anschluss an, in enger Verbindung mit): a
             // declined adjective — an uninflected adverb or adjective before it too (im völlig krassen Gegensatz) — between the previous part and this one; its
             // ending the dative singular of the noun's gender by the shared table: weak after im, strong after a bare in
