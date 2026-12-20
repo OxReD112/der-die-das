@@ -110,8 +110,11 @@
   // A definite, indefinite, negative, possessive or demonstrative (dies-, jen-) determiner form, with its ending.
   const DETERMINER_FORM = /^(?:der|die|das|den|dem|des|(?:ein|kein|mein|dein|sein|ihr|unser|euer|eur)(?:e|en|em|er|es)?|(?:dies|jen)(?:e|en|em|er|es))$/u;
   // The forms that always stand before their noun, never alone as a pronoun object: der / den / dem / des, ein- / kein-, the possessives
-  // except ihr- / sein- (alles, das, dies, beide liegen gelassen — the object; zum, beim, dem lesen — before a noun).
-  const NOUN_ONLY_DETERMINER = /^(?:der|den|dem|des|(?:ein|kein)(?:e|en|em|er|es)?|(?:mein|dein|unser|euer|eur)(?:e|en|em|er|es)?)$/u;
+  // except ihr- / sein- (alles, das, dies, beide liegen gelassen — the object; zum, beim, dem lesen — before a noun). At the opening of a
+  // part der / den / dem is the relative pronoun — the callers skip it there (der schwimmen gelernt hat; RELATIVE_OPENER_DETERMINER).
+  const RELATIVE_OPENER_DETERMINER = /^(?:der|den|dem)$/u;
+  // (not einer / keiner / einen / keinen / eines / keines — they stand alone as a pronoun too: weil keiner lesen gelernt hat; reviewer 19.12)
+  const NOUN_ONLY_DETERMINER = /^(?:der|den|dem|des|(?:ein|kein)(?:e|em)?|(?:mein|dein|unser|euer|eur)(?:e|en|em|er|es)?)$/u;
   // Determiners.
   // ein / eine / einen: an indefinite article that may open a predicate noun (… hielt ihn für einen Spitzbuben).
   const INDEFINITE_NOM_ACC = /^(?:ein|eine|einen)$/u;
@@ -9502,8 +9505,13 @@ function apostropheText(text) {
         return rows.length > 0 && rows.every(r => r.kind === "imperative"); };
       // Is token i a lower-case imperative only, not after a joining word (a quoted command)?
       const quotedImperative = i => i > start && /^\p{Ll}/u.test(tokens[i][0]) && imperativeOnly(i) && !joinWords.has(norm(tokens[i-1][0]));
+      // (a lowercase infinitive right after a form that always stands before its noun or after a contraction of a preposition and an article is a
+      // noun written small — dem lesen nichts abgewonnen, beim lesen lange geschlafen, vom essen; not after das / alles / dies, which may be
+      // the pronoun object: das lesen wollen; advisor 19.12, class 2)
+      const nounAfterArticle = i => i-1 >= start && !(i-1 === start && RELATIVE_OPENER_DETERMINER.test(norm(tokens[i-1][0]))) && /^\p{Ll}/u.test(tokens[i][0]) && (verbAnalyses.get(norm(tokens[i][0])) || []).some(a => a.kind === "infinitive") &&
+        (NOUN_ONLY_DETERMINER.test(norm(tokens[i-1][0])) || !!contractionPrepositionOf(tokens[i-1][0]));
       // Does token i compete as the verb of the part?
-      const competing = (i, strict = false) => possibleVerb(i) && !middleModifier(i, strict) && !quotedImperative(i);
+      const competing = (i, strict = false) => possibleVerb(i) && !middleModifier(i, strict) && !quotedImperative(i) && !nounAfterArticle(i);
       // The span of token i: {text, start, end}.
       const span = (i) => tokenSpan(tokens,i);
       return {sentence,tokens,selected,start,end,indices:Array.from({length:end-start+1},(_,i)=>start+i).filter(i=>!skipped.has(i)),
@@ -14334,7 +14342,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (an infinitive right before the participle after a preposition or an article is a noun written small — zum mitnehmen bestellt, beim
         // essen gesessen: no verb of the group and no competitor of the participle; not zu — zu + infinitive is the
         // zu-infinitive; Mac run 19.12)
-        const nounInfinitiveBefore = t => t-2 >= 0 && /^\p{Ll}/u.test(tokens[t-1]?.[0] ?? "") && infinitives(t-1).length > 0 &&
+        const nounInfinitiveBefore = t => t-2 >= start && !(t-2 === start && RELATIVE_OPENER_DETERMINER.test(norm(tokens[t-2][0]))) && /^\p{Ll}/u.test(tokens[t-1]?.[0] ?? "") && infinitives(t-1).length > 0 &&
           norm(tokens[t-2][0]) !== "zu" && (prepositions.has(norm(tokens[t-2][0])) || !!contractionPrepositionOf(tokens[t-2][0]) || NOUN_ONLY_DETERMINER.test(norm(tokens[t-2][0])));
         // (a bare infinitive right before the closing participle is a verb of the same group, as with the Ersatzinfinitiv — the reference:
         // hatte … bestreichen lassen «Plusquamperfekt mit bestreichen lassen»: hatte das Buch liegen gelassen «Plusquamperfekt mit liegen
@@ -32119,6 +32127,63 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       };
       return Promise.resolve(resolveText(read, ctx)).then(result => back(result, new Set()));
     }
+    // An old joined spelling with -mal tapped itself (Duden, before 1996: das nächstemal — now das nächste Mal) that no dictionary has
+    // (letztemal has its Kaikki record, erstemal / zweitemal the numeral card, jedesmal / allemal their own cards): a lowercase adjective
+    // form + -e / -en / -es + mal whose adjective form has a reading of its own — our card, else Kaikki (resolved as an attribute before Mal).
+    // The card by its parts: «nächstemal = das nächste Mal», «Adverb · alte Schreibung», a line for the adjective and one for Mal (our
+    // card); the meaning in the sentence is not guessed. The words before Mal by form: a determiner or a contraction right before the word
+    // is written out (das nächstemal, beim nächstenmal → beim nächsten Mal); none — a -e form is the plural count word (unzähligemal,
+    // verschiedenemal → unzählige Male), a -es form the bare singular (nächstesmal → nächstes Mal); a bare -en form is left as it is
+    // (reviewer 19.12). A meaning of the adjective's card naming the form in a bracket — nah «следующий
+    // (nächste…)» — is the only one shown. Advisor 19.12, class 1.
+    // (the articles that open a singular «Mal»; not ihr / sein / alle / manche — a pronoun, a verb or a plural word before a count word:
+    // Ich habe ihr unzähligemal geschrieben, Wir waren alle verschiedenemal dort; reviewer 19.12)
+    const SINGULAR_MAL_OPENER = /^(?:das|dem|des|(?:dies|jen|jed|welch|manch)(?:es|em)|ein|einem|kein|keinem|(?:mein|dein|sein|ihr|unser|euer|eur)(?:em|es)|mein|dein|unser|euer)$/u;
+    async function oldMalParts(word, context, result) {
+      if (!result || (result.candidates || []).length || result.selected) return result;
+      const m = /^(\p{Ll}[\p{Ll}-]*?)(e|en|es)mal$/u.exec(String(word));
+      if (!m || ORDINAL_STEM.test(m[1])) return result;
+      const form = m[1] + m[2], mal = (lemmas.get("mal") || []).find(e => e.type === "Nomen" && e.article);
+      if (!mal) return result;
+      const before = String(context?.sentence || "").slice(0, Number.isInteger(context?.tokenOffset) ? context.tokenOffset : 0);
+      const previous = norm((before.match(/([\p{L}]+)\s+$/u) || [])[1] || "");
+      const opener = previous && (isContraction(previous) || SINGULAR_MAL_OPENER.test(previous)) ? previous : "";
+      if (!opener && m[2] === "en") return result;
+      let read = null;
+      try { read = await resolvePublic(form, m[2] === "es" ? {sentence:`${form} Mal`, tokenOffset:0} : {sentence:`das ${form} Mal`, tokenOffset:4}); } catch (_) { read = null; }
+      // (our cards of the form first — an adjective or a pronoun: anderemal — andere, einigemal — einige «несколько» and einig «единый», both
+      // lines, the form does not choose; none — a Kaikki adjective: vorigemal — vorig)
+      const readings = (read?.candidates || []).filter(c => !c.formation && (c.translation?.ru || c.translation?.en));
+      const own = readings.filter(c => c.source === "main" && ["Adjektiv","Pronomen"].includes(canonicalPos(c.pos)));
+      const chosen = own.length ? own.slice(0, 2) : readings.filter(c => canonicalPos(c.pos) === "Adjektiv").slice(0, 1);
+      if (!chosen.length) return result;
+      // (the meanings naming the tapped form: «следующий (nächste…)» of nah; none — the whole text)
+      const named = text => { const parts = String(text || "").split(/;\s*/u), own = parts.filter(t => t.includes(`(${m[1]}e…)`) || t.includes(`(${form}…)`));
+        return own.length ? own.join("; ") : String(text || ""); };
+      // The line of one reading of the form.
+      const partOf = c => { const narrowed = named(c.translation.en) !== String(c.translation.en || "") || named(c.translation.ru) !== String(c.translation.ru || "");
+        return {text:form, shown:form, link:"", drop:false, plural:false, stem:false, surface:form, lemma:String(c.lemma), pos:canonicalPos(c.pos),
+          source:c.source === "main" ? "main" : "fallback", dictionaryId:c.source === "main" && !narrowed ? c.dictionaryId || null : null,
+          // (a narrowed part keeps no link to the card, but its number for the packs — the language chat's part-sense-piece reads it, 19.12)
+          ...(c.source === "main" && narrowed && c.dictionaryId ? {senseOf:c.dictionaryId} : {}),
+          ru:named(c.translation.ru), en:named(c.translation.en)}; };
+      const adjectivePart = {...partOf(chosen[0]), ...(chosen[1] ? {alt:partOf(chosen[1])} : {})};
+      const malPart = {text:"Mal", link:"", drop:false, plural:false, stem:false, surface:"Mal", lemma:mal.word, pos:"Nomen", source:"main", dictionaryId:mal.id || null,
+        ru:String(mal.translation_ru || ""), en:String(mal.translation_en || "")};
+      // (the adjective of the heading by the declension after the article, whatever the old spelling wrote — advisor 19.12: a dative, -em or
+      // a contraction — einem anderen Mal, beim nächsten Mal; a genitive, des / eines — des nächsten Males; a bare ein / kein / mein … (neuter
+      // Nom / Akk) — ein anderes Mal; das — das nächste Mal; dieses / jedes / jenes / welches / manches do not decide the case themselves
+      // (Nom / Akk / Gen) — the old spelling's ending does: dieses nächstemal — dieses nächste Mal, dieses nächstenmal — dieses nächsten Males)
+      const declined = !opener ? null : isContraction(opener) || /em$/u.test(opener) ? `${opener} ${m[1]}en Mal`
+        : /^(?:dies|jen|jed|welch|manch)es$/u.test(opener) ? m[2] === "en" ? `${opener} ${m[1]}en Males` : `${opener} ${m[1]}e Mal`
+        : opener === "des" || /^(?:ein|kein|mein|dein|sein|ihr|unser|euer|eur)es$/u.test(opener) ? `${opener} ${m[1]}en Males`
+        : /^(?:ein|kein|mein|dein|unser|euer)$/u.test(opener) ? `${opener} ${m[1]}es Mal` : `${opener} ${m[1]}e Mal`;
+      const formation = {kind:"old-spelling", expansion:declined || (m[2] === "e" ? `${form} Male` : `${form} Mal`), parts:[adjectivePart, malPart], lemma:String(word), pos:"Adverb"};
+      const translation = {en:window.BibliothekMeaningDisplay?.formationText?.(formation, "en") || "", ru:window.BibliothekMeaningDisplay?.formationText?.(formation, "ru") || ""};
+      const card = {source:"fallback", lemma:String(word), pos:"adv", posLabel:"Adverb", translation, formation,
+        item:{word:String(word), type:"Adverb", translation_en:translation.en, translation_ru:translation.ru}};
+      return {...result, candidates:[card], preferred:card, selected:card, status:"resolved", unresolvedMeanings:[], evidence:"old-mal-parts"};
+    }
     // One tap through the pipeline (see the area header): the resolution the popup shows.
     function resolveText(word, context) {
       // a participle of a series reads as it stands alone with the auxiliary (participleSeriesAlone)
@@ -32137,7 +32202,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Release the sentence's shared context (and the partial sources when none is left).
       const release=()=>{if(--active.references===0)activeContexts.delete(sentence);if(!activeContexts.size)clearPartialSources();};
       // The pipeline of one tap: the resolution and every step after the card choice, in order (see above).
-      const pipeline=(w,c)=>warmOldMal(c).then(()=>resolveWithDiagnostics(w,c)).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>presentOverKonj2(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>c?.noMirror?result:mirrorReflexiveParts(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>rarePluralSecond(w,c,result)).then(result=>pluralOnlyCard(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>particleVerbRow(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>requiredDativeJoined(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>attributeRow(w,c,result)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
+      const pipeline=(w,c)=>warmOldMal(c).then(()=>resolveWithDiagnostics(w,c)).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>presentOverKonj2(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>oldMalParts(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>c?.noMirror?result:mirrorReflexiveParts(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>rarePluralSecond(w,c,result)).then(result=>pluralOnlyCard(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>particleVerbRow(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>requiredDativeJoined(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>attributeRow(w,c,result)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>englishByParts(result));
       // the first variant of a hyphen stub whose whole word is known; else «part of a word» for a function word, else.
       const known=r=>r&&r.status!=='unresolved'&&r.selected;
       // (E-Mail- und Telefonkontakt → E-Mail-Kontakt) a whole word with a hyphen that no dictionary lists is

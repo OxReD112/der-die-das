@@ -929,7 +929,8 @@
     bar:['-bar: можно …','-bar: can be …'], un:['un-: не-','un-: not …'],
     reduplication:['звуковой повтор (часть парного слова)','reduplication (part of a paired word)']};
   // a bound first part is named with its hyphen: «rück- — назад, обратно; задний»
-  const formationName = p => p.pos === 'Nomen' ? p.lemma.charAt(0).toUpperCase() + p.lemma.slice(1) : p.pos === 'Präfix' ? `${p.lemma}-` : p.lemma;
+  // (a part named by its form — the adjective of an old -mal spelling, «nächste»: p.shown)
+  const formationName = p => p.shown ? p.shown : p.pos === 'Nomen' ? p.lemma.charAt(0).toUpperCase() + p.lemma.slice(1) : p.pos === 'Präfix' ? `${p.lemma}-` : p.lemma;
   // A part shows its first two meanings; the rest is counted for «ещё N значений» (the part's own card).
   // An external part loses its brackets (Latin names, usage notes: «елец (Leuciscus leuciscus L.)»), as compact() does for
   // external cards; an own part keeps them, as its card does.
@@ -1023,6 +1024,8 @@
     // «Rock — юбка · Tasche — карман (уменьш.)».
     // a feminine in -in: the masculine word's parts and meaning («Kommissar — комиссар»)
     if (f.kind === 'feminine') return f.parts.map(p => gloss(p));
+    // (an old -mal spelling: a form with two own cards — einige, einig — both lines, as a compound part with two readings)
+    if (f.kind === 'old-spelling') return f.parts.flatMap(p => p.alt ? [gloss(p), gloss(p.alt)] : [gloss(p)]);
     if (f.kind === 'diminutive') return f.parts.map((p, k) => { const g = gloss(p);
       return k === f.parts.length - 1 && g.text ? {...g, text:`${g.text} ${L(language, '(уменьш.)', '(diminutive)')}`} : g; });
     if (f.kind === 'compound') {
@@ -1111,6 +1114,12 @@
       const text = nameLiteral(f, language);
       return {heading:f.lemma, grammar:'Name', text, lines:[{text, more:0, helpEntry:null}], textLanguage:isPack(language) ? 'en' : language, missing:false, derived:true,
         note:'', more:0, spans:null, helpEntry:null};
+    }
+    // an old joined spelling (das nächstemal): «nächstemal = das nächste Mal», «Adverb · alte Schreibung», a line for each part
+    if (f.kind === 'old-spelling') {
+      const lines = formationLines(f, language).map(l => ({text:l.text, more:l.more, helpEntry:l.entryId ? lookup({id:l.entryId}) : null, ...(l.language ? {language:l.language} : {})}));
+      return {heading:`${f.lemma} = ${f.expansion}`, grammar:`${f.pos} · alte Schreibung`, text:lines.map(l => l.text).join(' · '), lines,
+        textLanguage:isPack(language) ? lines.some(l => l.language === language) ? language : 'en' : language, missing:false, derived:true, note:'', more:0, spans:null, helpEntry:null};
     }
     let heading = `${f.gender ? f.gender + ' ' : ''}${f.lemma}`, marks = [];
     if (f.number === 'plural') marks.push('Plural');
