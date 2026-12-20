@@ -5447,6 +5447,14 @@ function apostropheText(text) {
     }
     // Does a word that may be a plural determiner or a number stand right before the capital word, past declined adjectives in -en
     // (den, vielen, zwei, diesen, nach den vielen …)?
+    // Is the form only a plural of our noun cards — some card has it as its plural (or the plural + n), none as a singular form (Kriegen,
+    // Diebstählen; not Abenteuer — the singular too)?
+    function pluralOnlyNounForm(form) {
+      const key = norm(form), cards = (forms.get(key) || []).concat(lemmas.get(key) || []).filter(e => e.type === "Nomen" && e.article && typeof e.plural === "string");
+      const asPlural = e => String(e.plural).split(/\s*,\s*/u).map(norm).some(p => p && p !== "—" && (p === key || p + "n" === key));
+      const asSingular = e => ["", "s", "es", "e", "ns", "ens"].some(t => norm(e.word) + t === key) || declinedAsAdjective(e);
+      return cards.some(asPlural) && !cards.some(asSingular);
+    }
     const PLURAL_QUANTIFIER_EN = /^(?:viel|wenig|einig|mehrer|beid|etlich|zahlreich|verschieden|all|manch|solch)en$/u;
     function pluralDeterminerBefore(word, context) {
       if (!Number.isInteger(context?.tokenOffset)) return false;
@@ -5456,6 +5464,16 @@ function apostropheText(text) {
       const plural = t => (determinerFeatures(t) || []).some(f => f.number === "plural") || /^\p{N}+$/u.test(t) || !!numeralGrammar(t) && norm(t) !== "ein" ||
         PLURAL_QUANTIFIER_EN.test(norm(t));
       while (k > 0 && !plural(tokens[k][0]) && /^\p{Ll}+en$/u.test(tokens[k][0]) && !determinerFeatures(tokens[k][0]) && /^\s+$/u.test(tokenGap(sentence,tokens,k,k+1))) k--;
+      // (und / oder with a noun that is only a plural by its form — von Morden und Kriegen, von Kriegen und Morden: the row is plural;
+      // advisor 19.12)
+      const partner = j => j >= 0 && j < tokens.length && /^\p{Lu}/u.test(tokens[j][0]) && pluralOnlyNounForm(tokens[j][0]);
+      const joinedTo = (a, b) => /^\s+$/u.test(tokenGap(sentence,tokens,a,b));
+      // (only a row after a preposition or a plural determiner — the dative plural of the row; not und between two clauses: Er schreibt
+      // Bücher und Reisen bildet; reviewer 19.12)
+      const rowOpened = first => first > 0 && joinedTo(first-1,first) && (plural(tokens[first-1][0]) ||
+        prepositions.has(norm(tokens[first-1][0])) && !contractionArticle(norm(tokens[first-1][0])));
+      if (at + 2 < tokens.length && /^(?:und|oder)$/u.test(norm(tokens[at+1][0])) && joinedTo(at,at+1) && joinedTo(at+1,at+2) && partner(at+2) && rowOpened(at) ||
+          at >= 2 && /^(?:und|oder)$/u.test(norm(tokens[at-1][0])) && joinedTo(at-1,at) && joinedTo(at-2,at-1) && partner(at-2) && rowOpened(at-2)) return true;
       if (k < 0 || !/^\s+$/u.test(tokenGap(sentence,tokens,k,k+1))) return false;
       // (a preposition before the strong -en of the adjectives — nach langen Reisen, mit großen Augen: the dative plural)
       return plural(tokens[k][0]) || k < at - 1 && prepositions.has(norm(tokens[k][0])) && !contractionArticle(norm(tokens[k][0]));
@@ -5576,14 +5594,20 @@ function apostropheText(text) {
       // Funken seht: the plural of der Funke, no choice)
       const strongEnding = d < index-1 ? (norm(tokens[index-1][0]).match(/(es|er)$/u) || [])[1] : null;
       const part = indexRange(partStartAt(sentence,tokens,index,FINITE_ALONE_PART), partEndAt(sentence,tokens,index,FINITE_ALONE_PART));
-      const variantChoice = nominativeVariant(word) && neuterDeterminer(det) && strongEnding !== "es" &&
-        (determinerFeatures(det) || []).some(f => f.case === "nominative" && f.gender === "masculine") && subjectNumberAt(sentence,tokens,index) !== "pl" &&
-        !(det === "ihr" && ihrVerbInClause(tokens,part,index,undefined,{only:true}));
+      // (the dative singular too: seinem / dem / einem are masculine and neuter alike, and the variant on -n is the masculine card's dative —
+      // mit seinem Glauben: der Glaube or das Glauben; advisor 19.12)
+      const features = determinerFeatures(det) || [];
+      // (the masculine card ends in -e — der Glaube, der Funke; der Donner's -n is its plural: im rollenden Donnern stays das Donnern)
+      const dativeBoth = ["masculine","neuter"].every(g => features.some(f => f.case === "dative" && f.number !== "plural" && f.gender === g)) &&
+        (lemmas.get(base.replace(/n$/u,"")) || []).some(e => e.type === "Nomen" && e.article === "der" && /e$/u.test(norm(e.word)));
+      const variantChoice = nominativeVariant(word) && strongEnding !== "es" && (dativeBoth ||
+        neuterDeterminer(det) && features.some(f => f.case === "nominative" && f.gender === "masculine") && subjectNumberAt(sentence,tokens,index) !== "pl" &&
+        !(det === "ihr" && ihrVerbInClause(tokens,part,index,undefined,{only:true})));
       if (variantChoice && strongEnding === "er") return null;
       // (an ein-word with a strong -es before it shows the neuter singular: no card's oblique singular — ein kleines Funken)
       if (ownSingular && !variantChoice && !(strongEnding === "es" && neuterDeterminer(det))) return null;
       const noun = infinitiveNounCandidate(base,verbs,word);
-      return variantChoice ? {...noun, usage:{...noun.usage, variantChoice:true}} : noun;
+      return variantChoice ? {...noun, usage:{...noun.usage, variantChoice:true, ...(dativeBoth ? {variantDative:true} : {})}} : noun;
     }
     // The noun from the infinitive base (das Lesen) as written in form, of these verb candidates of that infinitive: our own verb's meaning
     // first, with the grammatical label; no new meaning is invented.
@@ -23202,6 +23226,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (the choice der Glaube / das Glauben is after a determiner: no verb of that infinitive there — mein glauben is no verb)
         if (nominalizedNoun.usage?.variantChoice)
           candidates = candidates.filter(c => !(canonicalPos(c.pos) === "Verb" && norm(c.lemma) === norm(nominalizedNoun.usage.base)));
+        // (the dative — mit seinem Glauben: our masculine card first, the frequent reading; the noun from the infinitive second; advisor 19.12)
+        if (nominalizedNoun.usage?.variantDative) {
+          const masculine = candidates.find(c => c.source === "main" && canonicalPos(c.pos) === "Nomen" && c.item?.article === "der");
+          if (masculine) candidates = [masculine,...candidates.filter(c => c !== masculine)];
+        }
       }
       const people = nominal.people;
       if (people) {
@@ -31087,6 +31116,27 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const wide = []; for (let k = ab; k <= ae; k++) wide.push(k);
       const RECIPIENT_PASSIVE = new Set(["bekommen","kriegen","erhalten"]);
       if (wide.some(k => k !== at && (verbAnalyses.get(low(k)) || []).some(a => a.kind === "finite" && RECIPIENT_PASSIVE.has(a.base)))) return result;
+      // (the participle + a verb of its part is a dictionary verb — verloren ging (verlorengehen), gefangen zu nehmen (gefangennehmen))
+      for (const k of part) {
+        if (k === at) continue;
+        for (const base of new Set((verbAnalyses.get(low(k)) || []).map(a => a.base))) {
+          let whole = [];
+          try { whole = await tokenAnalyses(w + base, undefined, "participleModifier"); } catch (_) {}
+          if (whole.some(x => canonicalPos(x.pos || "Verb") === "Verb" && norm(x.base || x.lemma || "") === w + base)) return result;
+        }
+      }
+      // (3) right before the infinitive that closes the part, with another finite verb in the part (a modal too) — the participle (of the
+      // manner or of the object's state, one card): Patienten können Ärzte später informiert fragen; before the object-pronoun check — Wir
+      // müssen es repariert abgeben, lassen es repariert liefern; not before haben / sein / werden (the perfect or passive infinitive:
+      // gesehen haben, gegangen sein, repariert werden — the auxiliaries returned above); advisor 19.12
+      if (at + 1 === end && /^\p{Ll}/u.test(tokens[at + 1][0]) && (verbAnalyses.get(low(at + 1)) || []).some(a => a.kind === "infinitive") &&
+          !AUX.test(low(at + 1)) && (adjective || verbParticiple) &&
+          part.some(k => k !== at && k !== at + 1 && !/,/u.test(tokenGap(sentence,tokens,Math.min(k,at),Math.max(k,at))) &&
+            /^\p{Ll}/u.test(tokens[k][0]) && (verbAnalyses.get(low(k)) || []).some(a => a.kind === "finite") &&
+            !(forms.get(low(k)) || []).some(e => ["article","Pronomen","preposition","Konjunktion"].includes(e.type)))) {
+        const manner = adjective || verbParticiple;
+        return {...result, candidates:withParticiple(manner), selected:manner, preferred:manner, status:"resolved", evidence:"participle-manner-infinitive"};
+      }
       // (an object pronoun right before the participle may be what the participle says something about — hielt ihn gefangen, gab ihn
       // verloren, glaubte sich verloren, sah ihn gefesselt liegen: the form does not tell it from the manner of the subject (sah ihn verdutzt
       // an), so the choice stays. ihn / mich / dich / sich / uns / euch always; es / sie when the part has another subject pronoun before
@@ -31163,26 +31213,6 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (mod) { const pick = adverb && adverb.source === "main" ? adverb : adjective?.source === "main" ? adjective : adverb || adjective || verbParticiple; return {...result, candidates:withParticiple(pick), selected:pick, preferred:pick, status:"resolved", evidence:"participle-before-modifier"}; }
       }
       if (wide.some(k => AUX.test(low(k)))) return result;
-      // (the participle + a verb of its part is a dictionary verb — verloren ging (verlorengehen), gefangen zu nehmen (gefangennehmen))
-      for (const k of part) {
-        if (k === at) continue;
-        for (const base of new Set((verbAnalyses.get(low(k)) || []).map(a => a.base))) {
-          let whole = [];
-          try { whole = await tokenAnalyses(w + base, undefined, "participleModifier"); } catch (_) {}
-          if (whole.some(x => canonicalPos(x.pos || "Verb") === "Verb" && norm(x.base || x.lemma || "") === w + base)) return result;
-        }
-      }
-      // (3) right before the infinitive that closes the part, with another finite verb in the part (a modal too) — the participle of the
-      // manner: Patienten können Ärzte später informiert fragen, Wir müssen es repariert abgeben; not before haben / sein / werden (the
-      // perfect or passive infinitive: gesehen haben, gegangen sein, repariert werden — the auxiliaries returned above); advisor 19.12
-      if (at + 1 === end && /^\p{Ll}/u.test(tokens[at + 1][0]) && (verbAnalyses.get(low(at + 1)) || []).some(a => a.kind === "infinitive") &&
-          !AUX.test(low(at + 1)) && (adjective || verbParticiple) &&
-          part.some(k => k !== at && k !== at + 1 && !/,/u.test(tokenGap(sentence,tokens,Math.min(k,at),Math.max(k,at))) &&
-            /^\p{Ll}/u.test(tokens[k][0]) && (verbAnalyses.get(low(k)) || []).some(a => a.kind === "finite") &&
-            !(forms.get(low(k)) || []).some(e => ["article","Pronomen","preposition","Konjunktion"].includes(e.type)))) {
-        const manner = adjective || verbParticiple;
-        return {...result, candidates:withParticiple(manner), selected:manner, preferred:manner, status:"resolved", evidence:"participle-manner-infinitive"};
-      }
       // (2) a full finite verb of another lemma in the part (not a modal / lassen / an auxiliary)
       const ownBases = new Set(verbRows.map(x => norm(x.base || x.lemma || "")).filter(Boolean));
       // (kommen + a participle is the manner of coming — kam herangezogen, Er kam gelaufen; bleiben / scheinen are copulas like sein — Sie blieb gefasst stays the window, also when blieb may be hierbleiben …; a capitalised word is a noun, not a finite verb: keine Ruhe
@@ -31836,8 +31866,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // person: Kinder, die starren, …; Getränke, die kühlen — reviewer 15.12)
       const relativeBefore = i => i > 0 && /,/u.test(tokenGap(sentence,tokens,i-1,i));
       // (a verb reading of an -en form among the candidates counts too — the rows may miss the plural person: was die leeren; reviewer 15.12)
-      const pluralVerb = (verbAnalyses.get(norm(word)) || []).some(a => a.kind === "finite" && ["wir","sie","ihr"].includes(a.person)) ||
-        /en$/u.test(norm(word)) && (result.candidates || []).some(c => canonicalPos(c.pos) === "Verb");
+      // (only after a determiner that may be a Nominativ plural pronoun — die, diese, welche: was die leeren; not den / dem — Ich nehme den
+      // heißen, Er nahm den leeren: the adjective; advisor 19.12)
+      const pluralSubjectDeterminer = k > 0 && (determinerFeatures(tokens[k-1][0]) || []).some(f => f.case === "nominative" && f.number === "plural");
+      // (an infinitive right before a finite modal / werden / lassen is the verb — was das heißen sollte: the d-word its subject; regressions 19.12)
+      const HEAD = new Set([...MODAL_VERBS,"werden","lassen","möchten","sehen","hören"]);
+      // (or closing its clause after such a finite verb — Was soll das heißen? Soll das heißen, …: Mac run 19.12)
+      const headFinite = j => (verbAnalyses.get(norm(tokens[j][0])) || []).some(a => a.kind === "finite" && HEAD.has(a.base));
+      // (an outside verb's infinitive too: leeren, runden, reifen — Er muss das leeren; reviewer 19.12)
+      const isInfinitive = (verbAnalyses.get(norm(word)) || []).some(a => a.kind === "infinitive") ||
+        /en$/u.test(norm(word)) && (result.candidates || []).some(c => /Verb$/u.test(canonicalPos(c.pos)));
+      const closesClause = !tokens[k+1] || /[,.;:!?«»"“”—–-]/u.test(tokenGap(sentence,tokens,k,k+1));
+      let headBefore = false;
+      for (let j = k - 1; j >= 0 && !/[,.;:!?]/u.test(tokenGap(sentence,tokens,j,j+1)); j--) if (headFinite(j)) { headBefore = true; break; }
+      const infinitiveOfHead = isInfinitive && (!!tokens[k+1] && joinedTokens(sentence,tokens,k,k+1) && headFinite(k+1) || closesClause && headBefore);
+      const pluralVerb = infinitiveOfHead || pluralSubjectDeterminer && ((verbAnalyses.get(norm(word)) || []).some(a => a.kind === "finite" && ["wir","sie","ihr"].includes(a.person)) ||
+        /en$/u.test(norm(word)) && (result.candidates || []).some(c => canonicalPos(c.pos) === "Verb"));
       // (nothing after it but a lower-case word or the end — not a capital word after a comma: Eine schicke, Lokalität …)
       const capitalNext = !!tokens[k+1] && /^\p{Lu}/u.test(tokens[k+1][0]);
       // (a subject pronoun right after a word with a finite verb reading: the verb in the second place, the d-word its object — Das kühle
@@ -31845,10 +31889,35 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (only in a main clause — the d-word opens the sentence or a part after . ! ? : ; (dass die kühle ihr gefällt: the Nebensatz's
       // subject / dative); the pronoun agrees with a finite form of the word — ich kühle, not wir; reviewer 19.12)
       const PRONOUN_PERSON = {ich:["ich"],du:["du"],er:["er/sie/es"],es:["er/sie/es"],sie:["er/sie/es","sie"],wir:["wir"],ihr:["ihr"]};
-      const subjectAfter = k > 0 && !!tokens[k+1] && joinedTokens(sentence,tokens,k,k+1) && ROW_PRONOUN.test(norm(tokens[k+1][0])) &&
-        (k - 1 === 0 || /[.!?:;]\s*$/u.test(tokenGap(sentence,tokens,k-2,k-1))) &&
-        (verbAnalyses.get(norm(word)) || []).some(a => a.kind === "finite" && (PRONOUN_PERSON[norm(tokens[k+1][0])] || []).includes(a.person));
-      const leftOut = k > 0 && joinedTokens(sentence,tokens,k-1,k) && determinerAt(k-1) && !relativeBefore(k-1) && !pluralVerb && !capitalAfter(k) && !capitalNext && !subjectAfter &&
+      // (one coordinator may open the clause before the d-word — Aber das kühle ich lieber ab, Und die kühle ich zuerst; advisor 19.12)
+      const clauseOpen = j => j === 0 || /[.!?:;]\s*$/u.test(tokenGap(sentence,tokens,j-1,j));
+      const opensClause = k - 1 >= 0 && (clauseOpen(k-1) || k - 2 >= 0 && /^(?:und|aber|oder|denn)$/u.test(norm(tokens[k-2][0])) && clauseOpen(k-2));
+      // (the person by the ending when only a separable verb of ours has the form — Das leere ich aus: ausleeren; advisor 19.12)
+      // (-e is the Konjunktiv I of er / sie / es too: Die kühle sie lieber — kühlen; advisor 19.12)
+      const ENDING_PERSON = [[/st$/u,"du"],[/en$/u,"wir"],[/en$/u,"sie"],[/t$/u,"er/sie/es"],[/t$/u,"ihr"],[/e$/u,"ich"],[/e$/u,"er/sie/es"]];
+      const subjectPronoun = norm(tokens[k+1]?.[0] ?? "");
+      const subjectAfter = k > 0 && !!tokens[k+1] && joinedTokens(sentence,tokens,k,k+1) && ROW_PRONOUN.test(subjectPronoun) && opensClause &&
+        ((verbAnalyses.get(norm(word)) || []).some(a => a.kind === "finite" && (PRONOUN_PERSON[subjectPronoun] || []).includes(a.person)) ||
+         (result.candidates || []).some(c => /Verb$/u.test(canonicalPos(c.pos))) &&
+         ENDING_PERSON.some(([re, person]) => re.test(norm(word)) && (PRONOUN_PERSON[subjectPronoun] || []).includes(person)));
+      // (the d-word opening the clause: «d-word + adjective» is the first field, so the finite verb must follow right after (Den schönen nehme
+      // ich); a form with a finite reading followed by anything else is the verb — Den lieben alle, Den heißen viele Peter; reviewer 19.12)
+      const finiteNext = !!tokens[k+1] && joinedTokens(sentence,tokens,k,k+1) && /^\p{Ll}/u.test(tokens[k+1][0]) &&
+        (verbAnalyses.get(norm(tokens[k+1][0])) || []).some(a => a.kind === "finite");
+      // (not before a subject pronoun the form does not agree with — Das kühle wir trinken: kühle is no wir-form, the adjective stays)
+      const disagreeingPronoun = ROW_PRONOUN.test(subjectPronoun) && !subjectAfter;
+      const verbInFirstField = opensClause && !finiteNext && !disagreeingPronoun && ((verbAnalyses.get(norm(word)) || []).some(a => a.kind === "finite") ||
+        (result.candidates || []).some(c => /Verb$/u.test(canonicalPos(c.pos))));
+      // (not when the attributive reading already found its noun past a row — einem verblassten purpurroten Kissen: the own participle stays;
+      // Mac run 19.12)
+      // (only when the choice would leave our card for an outside one; with our own adjective chosen the result is the same — Mit einem
+      // letzten verzweifelten Blick: letzte, as on main; Mac run 20.12)
+      const headFound = adjectives[0]?.source !== "main" &&
+        (result.candidates || []).some(c => c.source === "main" && c.usage?.role === "attributive" && c.usage?.head);
+      // (das takes only the weak -e of the nominative / accusative: das leeren is no adjective — the verb; reviewer 19.12)
+      const dasEn = k > 0 && norm(tokens[k-1][0]) === "das" && /en$/u.test(norm(word));
+      const leftOut = k > 0 && joinedTokens(sentence,tokens,k-1,k) && determinerAt(k-1) && !relativeBefore(k-1) && !pluralVerb && !verbInFirstField && !capitalAfter(k) && !capitalNext && !subjectAfter &&
+        !headFound && !dasEn &&
         (result.candidates || []).every(c => ["Adjektiv","Nomen","Verb"].includes(canonicalPos(c.pos)));
       if (leftOut && adjectives.length) return choose("attribute-noun-left-out");
       let first = k; for (let j = before(first); j >= 0; j = before(first)) first = j;
