@@ -2528,7 +2528,7 @@
   "_src_reader": "06a41552"
  },
  "noun-367": {
-  "translation_tr": "öğle, öğlen; öğle yemeği saati",
+  "translation_tr": "öğle vakti; öğlen, saat on iki; öğle yemeği saati",
   "example_tr": "Öğle yemeği saatinde genellikle yemekhanede yemek yerim.",
   "_src": "04337007",
   "_src_reader": "f66bcf76"
@@ -3465,7 +3465,7 @@
  },
  "noun-511": {
   "plural_note_tr": "Çoğulda artikelsiz — Jugendliche: zwei Jugendliche, viele Jugendliche.",
-  "translation_tr": "ergen, genç",
+  "translation_tr": "genç; ergen",
   "declension_note_tr": "Bu, adlaşmış bir sıfattır, bu yüzden eki sıfattaki gibi değişir. İpucu: kelimeden sonra görünmeyen bir “Mann” ya da “Mensch” olduğunu düşün ve sıfatın alacağı eki koy: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
   "example_tr": "Genç, mesleki eğitim için bir yer arıyor.",
   "_src": "5ac201a5",
@@ -4075,7 +4075,7 @@
  },
  "noun-602": {
   "plural_note_tr": "Çoğulda artikelsiz — Auszubildende: zwei Auszubildende, viele Auszubildende.",
-  "translation_tr": "çırak (meslek eğitimi alan)",
+  "translation_tr": "meslek eğitimi alan kişi, stajyer; çırak",
   "declension_note_tr": "Bu, adlaşmış bir sıfattır, bu yüzden eki sıfattaki gibi değişir. İpucu: kelimeden sonra görünmeyen bir “Mann” ya da “Mensch” kelimesi düşün ve sıfatın alacağı eki koy: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
   "example_tr": "Firmamız iki yeni çırak arıyor.",
   "_src": "8a10592c",
@@ -11109,7 +11109,7 @@
   "_src_reader": "a6010720"
  },
  "noun-1656": {
-  "translation_tr": "ölen erkek, merhum",
+  "translation_tr": "ölen erkek; merhum",
   "example_tr": "Merhum, memleketindeki mezarlığa defnediliyor.",
   "declension_note_tr": "Sıfat gibi çekimlenir: kelimeden sonra görünmeyen bir “Mann” olduğunu düşün ve eki ona göre seç.",
   "plural_note_tr": "Artikelle: die Toten; artikelsiz: zwei Tote.",
@@ -11117,7 +11117,7 @@
   "_src_reader": "e310cbbf"
  },
  "noun-1657": {
-  "translation_tr": "ölen kadın, merhume",
+  "translation_tr": "ölen kadın; merhume",
   "example_tr": "Yakınları merhumeye veda ediyor.",
   "declension_note_tr": "Sıfat gibi çekimlenir: kelimeden sonra görünmeyen bir “Frau” olduğunu düşün ve eki ona göre seç.",
   "plural_note_tr": "Artikelle: die Toten; artikelsiz: zwei Tote.",
@@ -11714,7 +11714,7 @@
   "_src_reader": "caca3424"
  },
  "noun-1736": {
-  "translation_tr": "virüs, enfeksiyon etkeni",
+  "translation_tr": "virüs; enfeksiyon etkeni",
   "example_tr": "Virüs canlı hücrelerde çoğalır.",
   "usage_note_tr": "Biyolojik virüs: das Virus; uzmanlık dili dışında ayrıca der Virus. Bilgisayar virüsü: genellikle der Virus.",
   "_src": "dcd518b6",
@@ -13326,7 +13326,7 @@
   "_src_reader": "abad2932"
  },
  "noun-1970": {
-  "translation_tr": "kişisel bilgisayar",
+  "translation_tr": "kişisel bilgisayar; PC, bilgisayar",
   "example_tr": "Bilgisayar çalışma masamın üzerinde duruyor.",
   "usage_note_tr": "Kısaltma, açılımı: Personal Computer. Politik doğruculuk — die PC.",
   "plural_note_tr": "Genellikle PCs; daha nadiren değişmeden: PC.",
@@ -13556,7 +13556,7 @@
   "_src_reader": "aae9fe6c"
  },
  "noun-2004": {
-  "translation_tr": "çalışan, eleman",
+  "translation_tr": "çalışan; eleman",
   "example_tr": "Bir çalışan bana yeni makineyi anlatıyor.",
   "declension_note_tr": "Sıfat gibi çekimlenir (görünmeyen bir Mann kelimesinin önündeymiş gibi): ein Beschäftigter, mit dem Beschäftigten.",
   "plural_note_tr": "Artikelle: die Beschäftigten; artikelsiz: zwei Beschäftigte.",
@@ -13564,7 +13564,7 @@
   "_src_reader": "5909d9e2"
  },
  "noun-2005": {
-  "translation_tr": "çalışan, eleman (kadın)",
+  "translation_tr": "çalışan (kadın); eleman (kadın)",
   "example_tr": "Kadın çalışan sorumu yanıtlıyor.",
   "declension_note_tr": "Sıfat gibi çekimlenir (görünmeyen bir Frau kelimesinin önündeymiş gibi): eine Beschäftigte, mit der Beschäftigten.",
   "plural_note_tr": "Artikelle: die Beschäftigten; artikelsiz: zwei Beschäftigte.",
@@ -15134,7 +15134,7 @@
   "_src_reader": "cd9523a6"
  },
  "noun-2237": {
-  "translation_tr": "sekizlik nota",
+  "translation_tr": "sekizlik nota; sekizlik",
   "example_tr": "Sekizlik nota, dörtlük notanın yarısı kadar sürer.",
   "usage_note_tr": "Müzikteki anlamı. Ayrıca: das Achtel; İsviçre'de ayrıca der Achtel.",
   "_src": "2d66368a",
@@ -16429,7 +16429,7 @@
   "_src_reader": "63adc5b8"
  },
  "noun-2443": {
-  "translation_tr": "amir, üst yönetici",
+  "translation_tr": "amir; üst yönetici",
   "example_tr": "Amir, görevleri ekiple görüşüyor.",
   "declension_note_tr": "Sıfat gibi çekimlenir (görünmeyen bir Mann kelimesinin önündeymiş gibi): ein Vorgesetzter, mit dem Vorgesetzten.",
   "plural_note_tr": "Artikelle: die Vorgesetzten; artikelsiz: zwei Vorgesetzte.",
@@ -16437,7 +16437,7 @@
   "_src_reader": "208a0c9f"
  },
  "noun-2444": {
-  "translation_tr": "amir, üst yönetici (kadın)",
+  "translation_tr": "amir (kadın); üst yönetici (kadın)",
   "example_tr": "Amir bize geri bildirim veriyor.",
   "declension_note_tr": "Sıfat gibi çekimlenir (görünmeyen bir Frau kelimesinin önündeymiş gibi): eine Vorgesetzte, mit der Vorgesetzten.",
   "plural_note_tr": "Artikelle: die Vorgesetzten; artikelsiz: zwei Vorgesetzte.",
@@ -16955,13 +16955,13 @@
   "_src_reader": "f1d4dd04"
  },
  "noun-2525": {
-  "translation_tr": "kazanç, işten elde edilen gelir",
+  "translation_tr": "kazanç; işten elde edilen gelir",
   "example_tr": "Kazanç kirayı karşılamaya yetiyor.",
   "_src": "158d5b97",
   "_src_reader": "6a76e57f"
  },
  "noun-2526": {
-  "translation_tr": "emek, takdiri hak eden davranış ya da başarı",
+  "translation_tr": "hizmet, emek; takdiri hak eden davranış ya da başarı",
   "example_tr": "Projenin başarısı onun emeğidir.",
   "_src": "33594867",
   "_src_reader": "9a69e664"
@@ -17758,7 +17758,7 @@
   "_src_reader": "e0ae73ab"
  },
  "noun-2640": {
-  "translation_tr": "gönüllü; gönüllü çalışan",
+  "translation_tr": "gönüllü, gönüllü çalışan",
   "example_tr": "Gönüllü bir çalışan yaşlı ziyaretçileri müzede gezdiriyor.",
   "declension_note_tr": "Sıfat gibi çekimlenir: zihninde arkasına Mann kelimesini ekle ve uygun eki seç.",
   "plural_note_tr": "Artikelsiz: zwei Freiwillige.",
@@ -17766,7 +17766,7 @@
   "_src_reader": "c8ce967d"
  },
  "noun-2641": {
-  "translation_tr": "gönüllü (kadın); gönüllü çalışan (kadın)",
+  "translation_tr": "gönüllü (kadın), gönüllü çalışan (kadın)",
   "example_tr": "Gönüllü çalışan, yardımcılara sıcak içecek dağıtıyor.",
   "declension_note_tr": "Sıfat gibi çekimlenir: zihninde arkasına Frau kelimesini ekle ve uygun eki seç.",
   "plural_note_tr": "Artikelsiz: zwei Freiwillige.",
@@ -18390,7 +18390,7 @@
   "_src_reader": "84ec1db5"
  },
  "noun-2737": {
-  "translation_tr": "üst düzey asker; kıdemli subay",
+  "translation_tr": "üst düzey asker, kıdemli subay",
   "example_tr": "Durumla ilgili toplantıya birkaç üst düzey asker katıldı.",
   "plural_note_tr": "Genellikle çoğul kullanılır.",
   "_src": "059001a6",

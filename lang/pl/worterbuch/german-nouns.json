@@ -2528,7 +2528,7 @@
   "_src_reader": "06a41552"
  },
  "noun-367": {
-  "translation_pl": "południe; pora obiadowa",
+  "translation_pl": "południe; dwunasta w południe; pora obiadowa",
   "example_pl": "W porze obiadowej jem przeważnie w stołówce.",
   "_src": "04337007",
   "_src_reader": "f66bcf76"
@@ -3465,7 +3465,7 @@
  },
  "noun-511": {
   "plural_note_pl": "Bez rodzajnika w liczbie mnogiej — Jugendliche: zwei Jugendliche, viele Jugendliche.",
-  "translation_pl": "nastolatek, młody człowiek",
+  "translation_pl": "młody człowiek; nastolatek",
   "declension_note_pl": "To przymiotnik użyty jako rzeczownik, dlatego jego końcówka zmienia się tak jak w przymiotniku. Wskazówka: wyobraź sobie po tym słowie niewidzialne „Mann” lub „Mensch” i postaw końcówkę, którą miałby przymiotnik: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
   "example_pl": "Młody człowiek szuka miejsca do nauki zawodu.",
   "_src": "5ac201a5",
@@ -4075,7 +4075,7 @@
  },
  "noun-602": {
   "plural_note_pl": "Bez rodzajnika w liczbie mnogiej — Auszubildende: zwei Auszubildende, viele Auszubildende.",
-  "translation_pl": "praktykant (uczący się zawodu)",
+  "translation_pl": "praktykant; uczeń (uczący się zawodu)",
   "declension_note_pl": "To przymiotnik użyty jako rzeczownik, dlatego jego końcówka zmienia się tak jak u przymiotnika. Wskazówka: wyobraź sobie po tym słowie niewidoczne „Mann” lub „Mensch” i postaw końcówkę, którą miałby przymiotnik: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
   "example_pl": "Nasza firma szuka dwóch nowych praktykantów.",
   "_src": "8a10592c",
@@ -11109,7 +11109,7 @@
   "_src_reader": "a6010720"
  },
  "noun-1656": {
-  "translation_pl": "zmarły, nieboszczyk",
+  "translation_pl": "zmarły; nieboszczyk",
   "example_pl": "Zmarły zostaje pochowany na cmentarzu w swojej rodzinnej miejscowości.",
   "declension_note_pl": "Odmienia się jak przymiotnik: wyobraź sobie po tym słowie niewidoczne „Mann” i wybierz końcówkę.",
   "plural_note_pl": "Z rodzajnikiem: die Toten; bez rodzajnika: zwei Tote.",
@@ -11117,7 +11117,7 @@
   "_src_reader": "e310cbbf"
  },
  "noun-1657": {
-  "translation_pl": "zmarła, nieboszczka",
+  "translation_pl": "zmarła; nieboszczka",
   "example_pl": "Krewni żegnają się ze zmarłą.",
   "declension_note_pl": "Odmienia się jak przymiotnik: wyobraź sobie po tym słowie niewidoczne „Frau” i wybierz końcówkę.",
   "plural_note_pl": "Z rodzajnikiem: die Toten; bez rodzajnika: zwei Tote.",
@@ -11714,7 +11714,7 @@
   "_src_reader": "caca3424"
  },
  "noun-1736": {
-  "translation_pl": "wirus, czynnik zakaźny",
+  "translation_pl": "wirus; czynnik zakaźny",
   "example_pl": "Wirus namnaża się w żywych komórkach.",
   "usage_note_pl": "Wirus biologiczny: das Virus; poza językiem specjalistycznym także der Virus. Wirus komputerowy: zwykle der Virus.",
   "_src": "dcd518b6",
@@ -13325,7 +13325,7 @@
   "_src_reader": "abad2932"
  },
  "noun-1970": {
-  "translation_pl": "komputer osobisty",
+  "translation_pl": "komputer osobisty; PC, pecet",
   "example_pl": "Komputer stoi na moim biurku.",
   "usage_note_pl": "Skrót od Personal Computer. Poprawność polityczna — die PC.",
   "plural_note_pl": "Zwykle PCs; rzadziej nieodmienne PC.",
@@ -13555,7 +13555,7 @@
   "_src_reader": "aae9fe6c"
  },
  "noun-2004": {
-  "translation_pl": "pracownik",
+  "translation_pl": "pracownik; zatrudniony",
   "example_pl": "Pracownik objaśnia mi działanie nowej maszyny.",
   "declension_note_pl": "Odmienia się jak przymiotnik przed niewidocznym słowem Mann: ein Beschäftigter, mit dem Beschäftigten.",
   "plural_note_pl": "Z rodzajnikiem: die Beschäftigten; bez rodzajnika: zwei Beschäftigte.",
@@ -13563,7 +13563,7 @@
   "_src_reader": "5909d9e2"
  },
  "noun-2005": {
-  "translation_pl": "pracownica",
+  "translation_pl": "pracownica; zatrudniona",
   "example_pl": "Pracownica odpowiada na moje pytanie.",
   "declension_note_pl": "Odmienia się jak przymiotnik przed niewidocznym słowem Frau: eine Beschäftigte, mit der Beschäftigten.",
   "plural_note_pl": "Z rodzajnikiem: die Beschäftigten; bez rodzajnika: zwei Beschäftigte.",
@@ -15133,7 +15133,7 @@
   "_src_reader": "cd9523a6"
  },
  "noun-2237": {
-  "translation_pl": "ósemka (nuta)",
+  "translation_pl": "ósemka (nuta); nuta ósemkowa",
   "example_pl": "Ósemka trwa o połowę krócej niż ćwierćnuta.",
   "usage_note_pl": "Znaczenie muzyczne. Także: das Achtel; w Szwajcarii także der Achtel.",
   "_src": "2d66368a",
@@ -16428,7 +16428,7 @@
   "_src_reader": "63adc5b8"
  },
  "noun-2443": {
-  "translation_pl": "szef, przełożony",
+  "translation_pl": "przełożony; kierownik, szef",
   "example_pl": "Przełożony omawia zadania z zespołem.",
   "declension_note_pl": "Odmienia się jak przymiotnik przed niewidocznym słowem Mann: ein Vorgesetzter, mit dem Vorgesetzten.",
   "plural_note_pl": "Z rodzajnikiem: die Vorgesetzten; bez rodzajnika: zwei Vorgesetzte.",
@@ -16436,7 +16436,7 @@
   "_src_reader": "208a0c9f"
  },
  "noun-2444": {
-  "translation_pl": "szefowa, przełożona",
+  "translation_pl": "przełożona; kierowniczka, szefowa",
   "example_pl": "Przełożona przekazuje nam informację zwrotną.",
   "declension_note_pl": "Odmienia się jak przymiotnik przed niewidocznym słowem Frau: eine Vorgesetzte, mit der Vorgesetzten.",
   "plural_note_pl": "Z rodzajnikiem: die Vorgesetzten; bez rodzajnika: zwei Vorgesetzte.",
@@ -16954,13 +16954,13 @@
   "_src_reader": "f1d4dd04"
  },
  "noun-2525": {
-  "translation_pl": "zarobek, dochód z pracy",
+  "translation_pl": "zarobek; dochód z pracy",
   "example_pl": "Zarobek wystarcza na czynsz.",
   "_src": "158d5b97",
   "_src_reader": "6a76e57f"
  },
  "noun-2526": {
-  "translation_pl": "zasługa, czyn lub osiągnięcie godne uznania",
+  "translation_pl": "zasługa; czyn lub osiągnięcie godne uznania",
   "example_pl": "Sukces projektu to jej zasługa.",
   "_src": "33594867",
   "_src_reader": "9a69e664"
@@ -17757,7 +17757,7 @@
   "_src_reader": "e0ae73ab"
  },
  "noun-2640": {
-  "translation_pl": "ochotnik; wolontariusz",
+  "translation_pl": "ochotnik, wolontariusz",
   "example_pl": "Wolontariusz oprowadza starszych zwiedzających po muzeum.",
   "declension_note_pl": "Odmienia się jak przymiotnik przed niewidocznym słowem Mann: dodaj je w myślach i wybierz końcówkę.",
   "plural_note_pl": "Bez rodzajnika: zwei Freiwillige.",
@@ -17765,7 +17765,7 @@
   "_src_reader": "c8ce967d"
  },
  "noun-2641": {
-  "translation_pl": "ochotniczka; wolontariuszka",
+  "translation_pl": "ochotniczka, wolontariuszka",
   "example_pl": "Wolontariuszka rozdaje pomocnikom ciepłe napoje.",
   "declension_note_pl": "Odmienia się jak przymiotnik przed niewidocznym słowem Frau: dodaj je w myślach i wybierz końcówkę.",
   "plural_note_pl": "Bez rodzajnika: zwei Freiwillige.",
@@ -18389,7 +18389,7 @@
   "_src_reader": "84ec1db5"
  },
  "noun-2737": {
-  "translation_pl": "wysoki rangą wojskowy; starszy oficer",
+  "translation_pl": "wysoki rangą wojskowy, starszy oficer",
   "example_pl": "Kilku wysokich rangą wojskowych wzięło udział w naradzie na temat sytuacji.",
   "plural_note_pl": "Zwykle występuje w liczbie mnogiej.",
   "_src": "059001a6",
