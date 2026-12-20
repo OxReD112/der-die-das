@@ -258,6 +258,16 @@
         }
       } catch (_) { /* optional */ }
     }));
+    // (Alena 20.12, «Перевод у имён») a name of the external dictionary: the Russian dictionary keeps names as nouns with a capital (Russland
+    // «Россия») — their glosses go to the name card (nameGlosses; meaning-display.js nameTranslation keeps the glosses of a proper name);
+    // its translation.ru stays as it was
+    await Promise.all(resolution.candidates.filter(c => c.source === "fallback" && c.pos === "name" && !c.abbreviationRu && !c.nameGlosses?.ru).map(async candidate => {
+      const lemma = String(candidate.lemma || "").normalize("NFC").trim();
+      try {
+        const result = await lookup(lemma.charAt(0).toUpperCase() + lemma.slice(1),"noun");
+        if (result) candidate.nameGlosses = {...(candidate.nameGlosses || {}),ru:result.entries.flatMap(e => e.senses.flatMap(s => s.glosses)).map(text => ({text,name:false}))};
+      } catch (_) { /* optional: the name stays without a translation */ }
+    }));
     await Promise.all(resolution.candidates.filter(c => c.source === "fallback" && !c.translation?.ru).map(async candidate => {
       const key = JSON.stringify([candidate.lemma,posOf(candidate.pos)]);
       if (!pending.has(key)) pending.set(key,lookup(candidate.lemma,candidate.pos));

@@ -162,7 +162,8 @@
     (!brief(candidate.directionalFull || candidate, 'en') || !!candidate.directionalPhrase?.en);
   // The language a card is built in: the pack language only when this candidate has a text, parts or lines in it, otherwise English.
   const cardLanguage = (candidate, value) => { const language = textLanguage(value);
-    return isPack(language) && !packText(candidate, language) && !byParts(candidate) && !simpleParts(candidate) && !candidate?.formOf?.text?.[language] && !englishPartsLines(candidate, language) &&
+    // (a name of the external dictionary is built in the pack language: its text is that dictionary's or none — nameTranslation)
+    return isPack(language) && !packText(candidate, language) && !(candidate?.source === 'fallback' && candidate.pos === 'name') && !byParts(candidate) && !simpleParts(candidate) && !candidate?.formOf?.text?.[language] && !englishPartsLines(candidate, language) &&
       // a reflexive use of a verb without a pack text (sich bezeigen): the card in the pack — its own lines say «(bez sich)»
       // and carry the English meaning with the mark (cardBase below), never a whole English card without one
       candidate?.construction?.id !== 'reflexive-verb' ? 'en' : language; };
@@ -200,6 +201,32 @@
   // Dictionary labels before their meaning, from both dictionaries
   // (codes: English senses[6], Russian `labels`). Style and region map to a short set; the domain
   // (Russian only) is shown on later meanings, on a first meaning only for a short list of special domains; grammar codes never.
+  // (Alena 20.12, «Перевод у имён»; advisor 20.12) the translation of a name card: English — the card's own meanings (Kaikki); Russian and a
+  // pack — the glosses of that dictionary's records of the name (nameGlosses {text, source, name}: russian-translations.js, pack-translations.js), never the
+  // English text in another language. A gloss naming a proper name — after its leading labels (зоол., (город)) the first word, or the second
+  // one after a lowercase word, begins with a capital (Россия; Ганс, Ханс (мужское имя); город Берлин) — is the translation; a sentence
+  // (two words or more before a full stop: «Bir soyadı.») and a lowercase gloss in a record of a name («imię męskie», «a surname») are a
+  // note, not the text; a lowercase gloss of a common noun of the same spelling (Wolf «зоол. волк», Axel «аксель») is left out.
+  // (only the labels before the text are cut: «зоол. волк» → «волк», «(город) Бонн» → «Бонн»)
+  const NAME_GLOSS_LABELS = /^(?:\([^()]*\)\s*|\p{Ll}+\.\s+)+/u;
+  const nameGloss = text => {
+    const t = String(text || '').trim().replace(NAME_GLOSS_LABELS, ''), words = t.split(/\s+/u), capital = w => /^\p{Lu}/u.test(w || '');
+    if (/^\S+(?:\s+\S+)+?\.(?:\s|$)/u.test(t)) return false;
+    return capital(words[0]) || !!words[1] && !words[1].startsWith('(') && capital(words[1]);
+  };
+  function nameTranslation(candidate, language) {
+    const glosses = language === 'en'
+      ? (Array.isArray(candidate.meanings) ? candidate.meanings : String(candidate.translation?.en || '').split(/;\s*/u)).map(text => ({text, name:true}))
+      : candidate.nameGlosses?.[language] || [];
+    const texts = [], notes = [];
+    for (const {text, source, name} of glosses) {
+      const t = String(text || '').trim();
+      if (!t) continue;
+      if (nameGloss(source || t)) { if (!texts.includes(t)) texts.push(t); }
+      else if (name && !notes.includes(t)) notes.push(t);
+    }
+    return {texts, notes};
+  }
   const LABEL_SET = [
     ['colloquial', 'разг.', 'разговорное', 'colloq.', 'colloquial', ['colloquial','familiar','vernacular','informal']],
     ['slang', 'жарг.', 'жаргонное', 'slang', 'slang', ['slang']],
@@ -1589,8 +1616,10 @@
       return {heading:headingText, grammar:'Abkürzung', text:'', textLanguage:language, missing:false, derived:false, note:'', more:0,
         spans:k.spans || null, helpEntry:null};
     }
+    // (Alena 20.12, «Перевод у имён») a name shows a translation of the name from the dictionary of the interface language only (nameTranslation)
     if (candidate.source === 'fallback' && candidate.pos === 'name' && !usage && !contraction) {
-      return {heading:headingText, grammar:'Name', text:'', textLanguage:language, missing:false, derived:false, note:'', more:0,
+      const {texts, notes} = nameTranslation(candidate, language);
+      return {heading:headingText, grammar:'Name', text:texts.join('; '), textLanguage:language, missing:false, derived:false, note:notes.join('; '), more:0,
         spans:k.spans || null, helpEntry:null};
     }
     const derived = !!text;

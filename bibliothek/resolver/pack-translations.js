@@ -594,6 +594,26 @@
         candidate.packTranslationError = "unavailable";
       }
     }));
+    // (Alena 20.12, «Перевод у имён») a name of the external dictionary: the pack dictionary's records of the name (Ostsee «Baltık Denizi»,
+    // Frankreich «Francja») — their glosses go to the name card (nameGlosses; meaning-display.js nameTranslation decides). Not the records
+    // of a noun of the same spelling: a pack language writes languages, peoples and faiths with a capital (Deutsch «Almanca», Christ
+    // «Hıristiyan» — reviewer 20.12)
+    await Promise.all(resolution.candidates.filter(c => c && c.source === "fallback" && c.pos === "name" && !c.nameGlosses?.[code]).map(async candidate => {
+      const lemma = String(candidate.lemma || "").normalize("NFC").trim(), spelling = lemma.charAt(0).toUpperCase() + lemma.slice(1);
+      try {
+        // (the text as the dictionary gives it for showing — `shown[i]`, "" left out — and the source gloss, whose full stop marks a sentence:
+        // «Bir soyadı.» shown «Bir soyadı»)
+        const rows = (await records(code, spelling)).filter(row => row.word === spelling && row.pos === "name");
+        const hidden = rows.length ? await hiddenParts(code) : new Map();
+        const glosses = rows.flatMap(row => row.senses.filter(s => s.display_status === "translation" && Array.isArray(s.data?.glosses))
+          .flatMap(s => s.data.glosses.map((g, i) => {
+            const display = Array.isArray(s.shown) && typeof s.shown[i] === "string" ? s.shown[i].trim() : null;
+            const text = typeof g === "string" && display !== "" ? withoutHidden(display || g.trim(), row.word, row.pos, hidden) : "";
+            return text ? {text, source:g.trim(), name:true} : null;
+          }).filter(Boolean)));
+        if (glosses.length) candidate.nameGlosses = {...(candidate.nameGlosses || {}), [code]:glosses};
+      } catch (_) { /* a pack not downloaded: the name stays without a translation */ }
+    }));
     // (19.11.2026) a nominalized adjective whose meaning is an outside noun of it (die Alte «old woman» — usage.noun): that noun's record
     // in the pack dictionary (the popup and its reference alike; none — English with the mark, as before)
     await Promise.all(resolution.candidates.filter(c => c && c.usage?.role === "nominalized" && c.usage.noun?.translation?.en && !c.usage.noun.translation[code]).map(async c => {

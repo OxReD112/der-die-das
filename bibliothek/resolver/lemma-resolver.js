@@ -1151,7 +1151,9 @@ function apostropheText(text) {
     {id:'noun-homonym-agreement',stage:'fill',requires:['no-tentative-construction']},
     {id:'participle-base',stage:'late'},
     // a word no dictionary knows, explained by its parts (one card; never beside a dictionary card)
-    {id:'word-formation',stage:'override'}
+    {id:'word-formation',stage:'override'},
+    // (20.12) a word with only an external record of a name, after a determiner / an attribute: the window «the name / by its parts»
+    {id:'name-or-parts',stage:'override'}
   ].map(rule => Object.freeze(rule)));
   // The evidence label keeps its own precedence; the deciding row is reported separately in decision.rule.
   const selectionEvidenceOrder = Object.freeze(['reflexive-reciprocal-choice','nominalized-person','nominalized-noun',
@@ -6139,6 +6141,11 @@ function apostropheText(text) {
     const WORD_FORMATION_COPULA = /^(?:ist|war|sind|waren|bin|bist|seid|wird|wurde|wurden|werden|wirst|wurdest|bleibt|blieb|bleiben|blieben|wäre|wären|scheint|schien)$/u;
     // The signs around the tapped word for word formation (ctx): determiner, attribute, contraction, preposition, title, name, the noun after
     // it, bare / object / name slots.
+    // A determiner, an attribute or a contraction right before the word (der Eichbaum, der kleine Wolfgang, im Eichbaum) — a sign that it may be
+    // a common noun (wordFormationContext; false when the context cannot be read)
+    function commonNounSign(word, context) {
+      try { const c = wordFormationContext(word,context); return !!(c && (c.det || c.adj || c.contraction)); } catch (_) { return false; }
+    }
     function wordFormationContext(word, context) {
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'wordFormation');
       const i = clickedTokenIndex(tokens,context.tokenOffset,word);
@@ -23995,13 +24002,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           resolution.adjectivalPair = {masculine:agreement.candidate.dictionaryId,feminine:agreement.pair.dictionaryId};
       }
       // only when no dictionary knows the word at all — no card, no external record or form note.
-      // an external name / surname record without a Russian meaning is no reading that stops the split of a
-      // compound — Eichbaum «a surname» → Eiche + Baum «дуб»; the record stays when the word does not split
-      const bareNames = resolution.candidates.length > 0 && resolution.candidates.every(c => c.source === "fallback" && c.pos === "name" && !String(c.translation?.ru || "").trim() &&
+      // (Alena 20.12, advisor 20.12) a word with only an external record of a name / surname (Hartmut, Wolfgang, Neubauer «a surname») is the
+      // name, shown whole — not split (Hart + Mut). A determiner, an attribute or a contraction before it (der Eichbaum, der kleine Wolfgang,
+      // im Eichbaum) may show a common noun read by its parts — and colloquial German puts an article before a name too (Der Hartmut hat
+      // angerufen): the window «the name / by its parts», the name first. The same for every language (no Russian text decides: principle 4)
+      const bareNames = resolution.candidates.length > 0 && resolution.candidates.every(c => c.source === "fallback" && c.pos === "name" &&
         SURNAME_GLOSS.test(String(c.translation?.en || "")));
       if (bareNames && !resolution.selected?.formation && /^\p{Lu}/u.test(word)) {
-        const formed = await wordFormationCandidate(word,context,{ignoreRecord:true}).catch(() => null);
-        if (formed?.formation && formed.pos !== "name") selection.override(resolution,'word-formation',{selected:formed,candidates:[formed,...resolution.candidates],evidence:'word-formation'});
+        const formed = commonNounSign(word,context) ? await wordFormationCandidate(word,context,{ignoreRecord:true}).catch(() => null) : null;
+        if (formed?.formation && formed.pos !== "name")
+          selection.override(resolution,'name-or-parts',{selected:null,preferred:null,status:'ambiguous',candidates:[...resolution.candidates,formed],evidence:'name-or-parts'});
       }
       if (!resolution.candidates.length && !unresolvedMeanings.length && !formNotes.length && !error) {
         const formed = await wordFormationCandidate(word,context);
