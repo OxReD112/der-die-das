@@ -12616,6 +12616,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // Land), nach + a name / Hause, zu / zum / zur (not zu Fuß, zum Beispiel …), in Richtung + a noun; with `own`, the prepositions of
     // a card's own complements (um die Ecke, aus der Tür) with their case.
     const DIRECTION_ADVERB = /^(?:heim|hinaus|hinein|heraus|herein|hinauf|herauf|hinunter|herunter|hinab|herab|fort|weg|zurück|dahin|davon|hervor|vorbei|empor|entlang|hindurch|abwärts|aufwärts|heimwärts|davon|wohin|hierhin|irgendwohin|nirgendwohin|überallhin)$/u;
+    // (zu Hause / zu Haus — the place «дома», not a direction: Er bleibt zu Hause, Er fegt zu Hause; nach Hause is the direction; links
+    // 20.12, class 2. Not a goal of the verb either — unlike zu Ende bringen, so not in DIRECTION_ZU_IDIOM)
+    const ZU_PLACE_IDIOM = /^(?:hause|haus)$/u;
+    // (the idiom at token i: the bare zu — not zum Haus —, not the second half of von Haus zu Haus; reviewer 20.12)
+    const zuPlaceAt = (tokens, i) => norm(tokens[i]?.[0] ?? "") === "zu" && ZU_PLACE_IDIOM.test(norm(tokens[i+1]?.[0] ?? "")) &&
+      !(norm(tokens[i-2]?.[0] ?? "") === "von" && norm(tokens[i-1]?.[0] ?? "") === norm(tokens[i+1][0]));
     const DIRECTION_ZU_IDIOM = /^(?:fuß|fuss|beispiel|zeit|glück|teil|schluss|schluß|recht|unrecht|hilfe|anfang|ende|beginn|trotz)$/u;
     // (davon is a direction only last in its part — lief davon; first or inside it is the pronominal adverb: Davon wollen wir weg)
     function directionAdverbAt(tokens, i, from, to) {
@@ -12633,7 +12639,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (w === "in" && norm(next) === "richtung" && i+2 <= to) return true;
         if (w === "nach" && /^\p{Lu}/u.test(next) && (norm(next) === "hause" || !(forms.get(norm(next)) || []).some(e => e.type === "Nomen"))) return true;
         // (zu + a noun, a determiner or a pronoun — zu dem Bette, zu ihm; not an infinitive zu: zu gehen; not zu Fuß / zum Beispiel)
-        if (basePreposition(w) === "zu" && next && !DIRECTION_ZU_IDIOM.test(norm(next)) &&
+        if (basePreposition(w) === "zu" && next && !DIRECTION_ZU_IDIOM.test(norm(next)) && !zuPlaceAt(tokens,i) &&
           (/^\p{Lu}/u.test(next) || DETERMINER_WORD.test(norm(next)) || /^(?:mir|dir|ihm|ihr|uns|euch|ihnen|sich)$/u.test(norm(next)))) return true;
         for (const [p,kase] of own) if (w === p && (!kase || !TWO_WAY_PREPOSITION.test(p) || prepositionPhraseCase(tokens,i,to) === kase)) return true;
       }
@@ -14763,7 +14769,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (headWord !== null && !MODAL_PREPOSITION.test(w(headWord))) {
             const noun = tokens[headWord][0];
             // (the case by the shared prepositionPhraseCase, as the card choice of the motion twins
-            const accusative = basePreposition(t) === "zu" && !DIRECTION_ZU_IDIOM.test(norm(noun)) || prepositionPhraseCase(tokens,i,end) === "Akkusativ";
+            const accusative = basePreposition(t) === "zu" && !DIRECTION_ZU_IDIOM.test(norm(noun)) && !(det === null && zuPlaceAt(tokens,i)) ||
+              prepositionPhraseCase(tokens,i,end) === "Akkusativ";
             // (nach + a name or Hause: not nach Einschätzung «по оценке», nach Abs. — a card noun / an abbreviation)
             const nach = t === "nach" && det === null && /^\p{Lu}/u.test(noun) && (norm(noun) === "hause" ||
               !(forms.get(norm(noun)) || []).some(e => e.type === "Nomen") && !(noun.length <= 4 && /^\s*\./u.test(gapAfter(headWord))));
@@ -28199,7 +28206,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             const next = keys[k+1] || "", det = k + 1 <= end && determinerFeatures(tokens[k+1][0]);
             // (after a preposition only its cases count: in die Stadt — the accusative, its nominative is no reading here)
             const accusative = k + 1 <= end && (cs => cs.has("accusative") && !cs.has("dative"))(determinerCasesAt(end));
-            if (p === "zu" && next !== "hause" || p === "nach" && !det || p === "in" && (w === "ins" || accusative) || p === "über" || p === "durch") way = true;
+            if (p === "zu" && !zuPlaceAt(tokens,k) || p === "nach" && !det || p === "in" && (w === "ins" || accusative) || p === "über" || p === "durch") way = true;
             else group = true;
             k = end; continue;
           }
@@ -34748,7 +34755,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           const n = /^(?:mir|dir|ihm|ihnen|denen)$/u.test(wordAt(tokens,i)) ? i : phraseEnd(i), next = tokens[n+1]?.[0] ?? "";
           if (!postpositionAt(tokens,n+1,"dative") && !/^\p{Ll}\p{L}{3,}end$/u.test(next)) return "dative";
         }
-        if ((basePreposition(wordAt(tokens,i)) === "zu" || isDirectionContraction(wordAt(tokens,i))) && i < e) return "direction";
+        if ((basePreposition(wordAt(tokens,i)) === "zu" || isDirectionContraction(wordAt(tokens,i))) && i < e && !zuPlaceAt(tokens,i)) return "direction";
         if (wordAt(tokens,i) === "nach" && i < e && (wordAt(tokens,(i+1)) === "hause" || /^\p{Lu}/u.test(tokens[i+1][0]) && !(forms.get(wordAt(tokens,(i+1))) || []).length || /^(?:die|das|den)$/u.test(wordAt(tokens,(i+1))))) return "direction";
         if (/^(?:in|an|auf|über)$/u.test(wordAt(tokens,i)) && i < e && STATE_ACC_DET.test(wordAt(tokens,(i+1)))) return "direction";
         if (/^(?:in|an|auf|über)$/u.test(wordAt(tokens,i)) && i < e && wordAt(tokens,(i+1)) === "den") { const n = phraseEnd(i+1); if (n > i+1 && !/n$/u.test(wordAt(tokens,n))) return "direction"; }
