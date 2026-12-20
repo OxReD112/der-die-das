@@ -15593,6 +15593,116 @@
           1
         ],
         "nominative_subject": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Entscheidung",
+              "Entscheidungen"
+            ],
+            "not_after": [
+              "der",
+              "dem",
+              "den",
+              "des",
+              "einer",
+              "einem",
+              "eines",
+              "seiner",
+              "ihrer",
+              "meiner",
+              "deiner",
+              "unserer",
+              "eurer",
+              "dieser",
+              "diesem",
+              "jener",
+              "keiner",
+              "keinem",
+              "zur",
+              "zum",
+              "vom",
+              "beim",
+              "im",
+              "am",
+              "ins",
+              "ans",
+              "aufs",
+              "bei",
+              "nach",
+              "vor",
+              "seit",
+              "von",
+              "zu",
+              "mit",
+              "für",
+              "um",
+              "über",
+              "unter",
+              "wegen",
+              "trotz",
+              "während",
+              "bis",
+              "durch",
+              "ohne",
+              "gegen",
+              "in",
+              "an",
+              "auf",
+              "aus",
+              "hinter",
+              "neben",
+              "zwischen",
+              "dessen",
+              "deren",
+              "wessen"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ]
+          },
+          {
+            "form": "getroffen",
+            "not_after": [
+              "Entscheidung",
+              "Entscheidungen",
+              "sehr",
+              "hart",
+              "schwer",
+              "tief",
+              "empfindlich",
+              "härter",
+              "stark",
+              "besonders",
+              "schlimm",
+              "zu"
+            ]
+          },
+          {
+            "form": [
+              "habe",
+              "hab",
+              "hast",
+              "hat",
+              "haben",
+              "habt",
+              "hatte",
+              "hattest",
+              "hatten",
+              "hattet",
+              "hätte",
+              "hättest",
+              "hätten",
+              "hättet"
+            ],
+            "right_after_previous": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nominative_subject": true
       }
     ],
     "tests": {
@@ -17373,6 +17483,114 @@
           1,
           1
         ],
+        "nominative_subject": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Wahl"
+            ],
+            "not_after": [
+              "der",
+              "dem",
+              "den",
+              "des",
+              "einer",
+              "einem",
+              "eines",
+              "seiner",
+              "ihrer",
+              "meiner",
+              "deiner",
+              "unserer",
+              "eurer",
+              "dieser",
+              "diesem",
+              "jener",
+              "keiner",
+              "keinem",
+              "zur",
+              "zum",
+              "vom",
+              "beim",
+              "im",
+              "am",
+              "ins",
+              "ans",
+              "aufs",
+              "bei",
+              "nach",
+              "vor",
+              "seit",
+              "von",
+              "zu",
+              "mit",
+              "für",
+              "um",
+              "über",
+              "unter",
+              "wegen",
+              "trotz",
+              "während",
+              "bis",
+              "durch",
+              "ohne",
+              "gegen",
+              "in",
+              "an",
+              "auf",
+              "aus",
+              "hinter",
+              "neben",
+              "zwischen",
+              "dessen",
+              "deren",
+              "wessen"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ]
+          },
+          {
+            "form": "getroffen",
+            "not_after": [
+              "Wahl",
+              "sehr",
+              "hart",
+              "schwer",
+              "tief",
+              "empfindlich",
+              "härter",
+              "stark",
+              "besonders",
+              "schlimm",
+              "zu"
+            ]
+          },
+          {
+            "form": [
+              "habe",
+              "hab",
+              "hast",
+              "hat",
+              "haben",
+              "habt",
+              "hatte",
+              "hattest",
+              "hatten",
+              "hattet",
+              "hätte",
+              "hättest",
+              "hätten",
+              "hättet"
+            ],
+            "right_after_previous": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
         "nominative_subject": true
       }
     ],
@@ -19189,6 +19407,120 @@
           1,
           1
         ],
+        "nominative_subject": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Maßnahmen",
+              "Maßnahme",
+              "Massnahmen",
+              "Massnahme"
+            ],
+            "not_after": [
+              "der",
+              "dem",
+              "den",
+              "des",
+              "einer",
+              "einem",
+              "eines",
+              "seiner",
+              "ihrer",
+              "meiner",
+              "deiner",
+              "unserer",
+              "eurer",
+              "dieser",
+              "diesem",
+              "jener",
+              "keiner",
+              "keinem",
+              "zur",
+              "zum",
+              "vom",
+              "beim",
+              "im",
+              "am",
+              "ins",
+              "ans",
+              "aufs",
+              "bei",
+              "nach",
+              "vor",
+              "seit",
+              "von",
+              "zu",
+              "mit",
+              "für",
+              "um",
+              "über",
+              "unter",
+              "wegen",
+              "trotz",
+              "während",
+              "bis",
+              "durch",
+              "ohne",
+              "gegen",
+              "in",
+              "an",
+              "auf",
+              "aus",
+              "hinter",
+              "neben",
+              "zwischen",
+              "dessen",
+              "deren",
+              "wessen"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ]
+          },
+          {
+            "form": "getroffen",
+            "not_after": [
+              "Maßnahmen",
+              "Maßnahme",
+              "Massnahmen",
+              "Massnahme",
+              "sehr",
+              "hart",
+              "schwer",
+              "tief",
+              "empfindlich",
+              "härter",
+              "stark",
+              "besonders",
+              "schlimm",
+              "zu"
+            ]
+          },
+          {
+            "form": [
+              "habe",
+              "hab",
+              "hast",
+              "hat",
+              "haben",
+              "habt",
+              "hatte",
+              "hattest",
+              "hatten",
+              "hattet",
+              "hätte",
+              "hättest",
+              "hätten",
+              "hättet"
+            ],
+            "right_after_previous": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
         "nominative_subject": true
       }
     ],
@@ -41636,6 +41968,41 @@
         "order": "fixed",
         "scope": "clause",
         "anchor": 2
+      },
+      {
+        "parts": [
+          {
+            "form": "es"
+          },
+          {
+            "form": "los"
+          },
+          {
+            "form": [
+              "bin",
+              "bist",
+              "ist",
+              "sind",
+              "seid",
+              "war",
+              "warst",
+              "waren",
+              "wart",
+              "wäre",
+              "wärst",
+              "wären",
+              "wärt",
+              "sei",
+              "seien",
+              "sein",
+              "gewesen"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "nominative_subject": true
       }
     ],
     "tests": {
