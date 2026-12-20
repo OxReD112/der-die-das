@@ -425,7 +425,8 @@
   // dictionary's record of the part; none → nothing (meaning-display shows the English with the mark). The formation is copied, never
   // changed in place (the resolver keeps it): part.pack[code] / verb.translation[code].
   async function enrichParts(resolution, code, entryOf) {
-    const formed = resolution.candidates.filter(c => c && c.formation && typeof c.formation === "object" && c.formation.kind !== "name");
+    // (20.12) a name read by its parts too (Kronwall = Kron + Wall: meaning-display's literal line)
+    const formed = resolution.candidates.filter(c => c && c.formation && typeof c.formation === "object");
     // (19.11.2026) an external verb shown by its parts (G47, the resolver's directionalSimple card): its parts as a particle verb's — on a copy
     const simple = resolution.candidates.filter(c => c && c.directionalSimple && typeof c.directionalSimple === "object" && c.directionalSimple.formation?.kind === "particle-verb");
     // (19.11.2026, advisor: ENGLISH_BY_PARTS) an external particle verb whose English text the resolver built from its parts keeps that

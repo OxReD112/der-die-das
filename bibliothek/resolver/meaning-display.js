@@ -1021,14 +1021,38 @@
   // part's entry id and the number of the meanings not shown.
   // a name read literally — one line «буквально: Weiß + Kopf — белый + голова», the first meaning of
   // each part (as for other names, no translation of the name itself).
+  // (20.12, languages chat) in a pack language each part takes the pack's first meaning as the parts of other words do (p.pack: its
+  // card's text, the pack's dictionary; none → the English with the pack's mark «angielski: »), «literally» from reader.json; the
+  // line's language: the pack's when a part is in it (nameLiteralLanguage). RU / EN unchanged.
   function nameLiteral(f, language) {
     // The literal reading of a name made of parts: «буквально: Weiß + Kopf — белый + голова».
-    const first = p => { const m = formationMeaning(p, isPack(language) ? 'en' : language).text; return m.split(/;\s*/u)[0].replace(/^(английский: )?([^,]*),.*$/u, '$1$2'); };
+    const mark = isPack(language) ? englishPrefix(language) : 'английский: ';
+    // (its first meaning up to its first comma; in a pack language «;» and «,» outside brackets only — «wał (z ziemi, kamieni itp.)»
+    // stays whole; RU / EN as before)
+    const firstPiece = t => isPack(language) ? beforeOutsideBrackets(beforeOutsideBrackets(t, ';'), ',')
+      : t.split(/;\s*/u)[0].replace(/^([^,]*),.*$/u, '$1');
+    const first = p => { const m = formationMeaning(p, language).text, k = mark && m.startsWith(mark) ? mark.length : 0;
+      return m.slice(0, k) + firstPiece(m.slice(k)); };
     // The first meaning of a part (up to its first comma).
     const label = (p, k) => `${k === 0 || p.pos === 'Nomen' ? p.text.charAt(0).toUpperCase() + p.text.slice(1) : p.text}${p.link ? `(${p.link})` : ''}`;
     const last = f.parts.length - 1;
     const names = f.parts.map((p, k) => k === last ? formationName(p) : label(p, k)).join(' + ');
     return `${L(language, 'буквально', 'literally')}: ${names} — ${f.parts.map(first).join(' + ')}`;
+  }
+  // A text up to the first separator outside brackets, trimmed (the whole text when there is none).
+  function beforeOutsideBrackets(text, separator) {
+    let depth = 0;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '(') depth++;
+      else if (ch === ')' && depth > 0) depth--;
+      else if (ch === separator && depth === 0) return text.slice(0, i).trim();
+    }
+    return text;
+  }
+  // The language of a name's literal line: a pack's when a part is in it (else English, the parts' mark), as formation cards.
+  function nameLiteralLanguage(f, language) {
+    return !isPack(language) ? language : f.parts.some(p => formationMeaning(p, language).language === language) ? language : 'en';
   }
   // One line «name — meaning», signed with the word it belongs to: a part of a compound / the base of a diminutive and the
   // plain verb under a reflexive «sich X» without its own meaning — never shown as the meaning of the whole.
@@ -1139,7 +1163,7 @@
     }
     if (f.kind === 'name') {
       const text = nameLiteral(f, language);
-      return {heading:f.lemma, grammar:'Name', text, lines:[{text, more:0, helpEntry:null}], textLanguage:isPack(language) ? 'en' : language, missing:false, derived:true,
+      return {heading:f.lemma, grammar:'Name', text, lines:[{text, more:0, helpEntry:null}], textLanguage:nameLiteralLanguage(f, language), missing:false, derived:true,
         note:'', more:0, spans:null, helpEntry:null};
     }
     // an old joined spelling (das nächstemal): «nächstemal = das nächste Mal», «Adverb · alte Schreibung», a line for each part
