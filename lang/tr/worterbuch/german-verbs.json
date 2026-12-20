@@ -1571,7 +1571,7 @@
    },
    {
     "meaning_tr": "inmek, gerilemek (fiyat, seviye, sıcaklık için)",
-    "note_tr": "…'e / …'a inmek: Der Kurs fiel auf 1,05 Dollar."
+    "note_tr": "…-e / -a düşmek: Der Kurs fiel auf 1,05 Dollar."
    }
   ],
   "_src": "e91417ae",
@@ -1925,7 +1925,7 @@
   "_src_reader": "565ad772"
  },
  "verb-161": {
-  "translation_tr": "durmak, yatmak (yatay olarak); bulunmak; (birine) bağlı olmak, (birinden / bir şeyden) kaynaklanmak; (birine) önemli olmak, (birine) değerli olmak; (bir düzeyde) bulunmak, … düzeyinde olmak (miktar için)",
+  "translation_tr": "yatmak, durmak (yatay olarak); bulunmak; (birine) bağlı olmak, (birinden / bir şeyden) kaynaklanmak; (biri için) önemli, değerli olmak; (bir düzeyde) bulunmak, … düzeyinde olmak (miktar için)",
   "usage_note_tr": "Güney Almanya'da, Avusturya'da ve İsviçre'de Perfekt sein ile: ist gelegen. Bağlı olmak, kaynaklanmak — genellikle kişisiz, an + Dativ: Ob das Projekt gelingt, liegt jetzt an euch. — Projenin başarılı olup olmaması artık size bağlı. Önemli, değerli olmak — jemandem liegt viel / nichts an jemandem, etwas: Mir liegt viel an dir. — Benim için çok değerlisin.",
   "example_tr": "Telefon masanın üstünde duruyor.",
   "complements": [
@@ -1937,7 +1937,7 @@
     "note_tr": "es liegt an jemandem, etwas — birine bağlı olmak, sebep birinde / bir şeyde olmak: Woran liegt es? Es liegt an dir."
    },
    {
-    "meaning_tr": "(birine) önemli olmak, (birine) değerli olmak",
+    "meaning_tr": "(biri için) önemli, değerli olmak",
     "note_tr": "jemandem liegt viel / nichts an jemandem, etwas — biri / bir şey birine çok önemli / hiç önemli değil: Mir liegt viel an dir. Ihm liegt nichts daran."
    },
    {
@@ -29230,7 +29230,7 @@
    },
    {
     "meaning_tr": "(rüzgâra, akıntıya karşı) koşmak, ilerlemek",
-    "note_tr": "rüzgâra, akıntıya karşı koşmak: Die Läufer sind lange gegen den starken Wind angelaufen."
+    "note_tr": "rüzgâra, akıntıya karşı koşmak, ilerlemek: Die Läufer sind lange gegen den starken Wind angelaufen. — Koşucular uzun süre şiddetli rüzgâra karşı koştu."
    }
   ],
   "sense_marks": [
@@ -29413,7 +29413,7 @@
   "_src_reader": "501fca66"
  },
  "verb-2807": {
-  "translation_tr": "(atları) değiştirmek, yeniden arabaya koşmak; (elektrik) (akımı) dönüştürmek",
+  "translation_tr": "(atları) değiştirmek, yeniden arabaya koşmak; (akımı) dönüştürmek (elektrikte)",
   "usage_note_tr": "Ayrılabilen: spannt um, spannte um, hat umgespannt; umzuspannen. die Pferde umspannen; den Strom auf 12 Volt umspannen. Karıştırılmamalı: ayrılmayan umspannen (umspannt, hat umspannt) — kavramak, kapsamak.",
   "example_tr": "Hanın önünde atlar değiştirildi.",
   "complements": [

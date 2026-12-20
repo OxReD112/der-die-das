@@ -4582,7 +4582,7 @@
   "translation_tr": "bir dakika!, dur(un) bakalım!, bekle(yin)!",
   "example_tr": "Bir dakika, bunu kim söyledi?",
   "notes_tr": [
-   "Ünlem: itiraz etmek ya da başka bir şeye dikkat çekmek istendiğinde söylenir. Bazen mal olmadan da kullanılır: Moment, ich bin noch nicht fertig!",
+   "Ünlem: itiraz etmek ya da başka bir şeye dikkat çekmek istendiğinde söylenir. Bazen „mal“ olmadan da kullanılır: Moment, ich bin noch nicht fertig!",
    "Karıştırılmamalı: einen Moment bitte — bir dakika lütfen (bekleme ricası); im Moment — şu anda."
   ],
   "_src": "975b7ddb",
@@ -4592,7 +4592,7 @@
   "translation_tr": "yer yer, orada burada, kimi yerlerde; bazen, ara sıra",
   "example_tr": "Bahçede yer yer laleler açmış bile.",
   "notes_tr": [
-   "İkinci anlam — zaman: Hier und da treffen wir uns noch. — Ara sıra hâlâ buluşuyoruz. Varyant: hier und dort.",
+   "İkinci anlam — zaman: Hier und da treffen wir uns noch. — Hâlâ ara sıra buluşuyoruz. Varyant: hier und dort.",
    "Karıştırılmamalı: …, und da du müde bist, … — burada virgülden sonraki da “-dığı için” anlamındadır."
   ],
   "_src": "cbdfb4b0",
@@ -4642,8 +4642,8 @@
   "translation_tr": "(konuş.) hay aksi şeytan!, lanet olsun!",
   "example_tr": "Hay aksi şeytan, anahtarlarım nerede?",
   "notes_tr": [
-   "Canı sıkılınca söylenen bir lanet ünlemi; daha kısası: verflixt!, verflixt noch mal!",
-   "Karıştırılmamalı: Die Wunde ist zugenäht. — Yara dikili (verflixt und olmadan — gerçek anlamıyla, zunähen fiilinden)."
+   "Canı sıkılınca söylenen bir sövgü ünlemi; kısa biçimleri: verflixt!, verflixt noch mal!",
+   "Karıştırılmamalı: Die Wunde ist zugenäht. — Yara dikilmiş (verflixt und olmadan — gerçek anlamıyla, zunähen fiilinden)."
   ],
   "_src": "6755228e",
   "_src_reader": "b4f25f9b"
@@ -4699,7 +4699,7 @@
   "_src_reader": "2609cdb7"
  },
  "expression-501": {
-  "translation_tr": "kullanmak, yararlanmak (bir şeyden), başvurmak (bir şeye); gerektirmek, almak (zamanı, enerjiyi)",
+  "translation_tr": "kullanmak, (bir şeyden) yararlanmak, (bir şeye) başvurmak; gerektirmek, (zamanı, gücü) almak",
   "example_tr": "Yeni iş onu çok meşgul ediyor.",
   "notes_tr": [
    "Bir hizmetten yararlanmak: Sie hat die Hilfe eines Anwalts in Anspruch genommen. — Bir avukatın yardımına başvurdu."
@@ -5055,8 +5055,8 @@
   "_src_reader": "1d45015c"
  },
  "expression-540": {
-  "translation_tr": "(bir şeyi) beklemek, (bir şey) ufukta olmak",
-  "example_tr": "Onun için ufukta yeni bir iş var.",
+  "translation_tr": "(bir şeyi) ummak, (bir şey) görünürde olmak",
+  "example_tr": "Görünürde yeni bir işi var.",
   "notes_tr": [
    "= mit etwas rechnen können. Krş. in Aussicht stellen — vaat etmek."
   ],
@@ -5109,7 +5109,7 @@
   "_src_reader": "71c5ceb7"
  },
  "expression-546": {
-  "translation_tr": "(bir şeyi) not etmek, (bir şeye) dikkat etmek",
+  "translation_tr": "(bir şeyi) dikkate almak, (bir şeyden) haberdar olmak, (bir şeye) dikkat etmek",
   "example_tr": "Kurum şikâyetimizi dikkate aldı.",
   "notes_tr": [
    "Krş. etwas zur Kenntnis nehmen — aynı anlamda."
@@ -5252,7 +5252,7 @@
   "example_tr": "Ara sıra eski öğretmenime parkta rastlıyorum.",
   "notes_tr": [
    "Daha çok Almanya'nın kuzeyinde; aynı anlamda — ab und zu, dann und wann.",
-   "Karıştırılmamalı: Er stieg ab und an der Ecke wartete ein Taxi. — İndi ve köşede bir taksi bekliyordu (ab — absteigen fiilinin ayrılabilir ön eki, an — edat)."
+   "Karıştırılmamalı: Er stieg ab und an der Ecke wartete ein Taxi. — İndi, köşede de bir taksi bekliyordu (ab — absteigen fiilinin ayrılabilir ön eki, an — edat)."
   ],
   "_src": "c5f7c7ac",
   "_src_reader": "00e871de"

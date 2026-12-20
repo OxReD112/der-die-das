@@ -60,7 +60,7 @@
   {
    "word": "Alte",
    "pos": "noun",
-   "text": "yaşlı kadın, yaşlı adam; (teklifsiz) karı, koca; (teklifsiz) anne, baba"
+   "text": "yaşlı kadın, yaşlı adam; (teklifsiz) karı, koca; (teklifsiz) anne, baba; (teklifsiz) patron, şef"
   },
   {
    "word": "hineingehen",
@@ -185,7 +185,7 @@
   {
    "word": "nimbus",
    "pos": "noun",
-   "text": "hale, ışık halesi; (mec.) ün, itibar"
+   "text": "(yaz.) ün, itibar, şan; hale, ışık halesi (azizlerin başında)"
   },
   {
    "word": "stiefmutter",
@@ -205,7 +205,7 @@
   {
    "word": "anlangen",
    "pos": "verb",
-   "text": "(yaz.) varmak, ulaşmak; (was … anlangt) …-e / -a gelince; (yöresel) dokunmak, ellemek"
+   "text": "varmak, ulaşmak; (yöresel) dokunmak, ellemek; (was … anlangt) …-e / -a gelince"
   },
   {
    "word": "knüppel",
@@ -250,7 +250,7 @@
   {
    "word": "auftun",
    "pos": "verb",
-   "text": "(yaz.) açmak; (sich auftun) açılmak, belirmek; (konuş.) tesadüfen bulmak, keşfetmek"
+   "text": "(edebî, esk.) açmak; (sich auftun) (edebî) açılmak, belirmek; (konuş.) tesadüfen bulmak, keşfetmek; (konuş.) (yemeği tabağa) koymak"
   },
   {
    "word": "magd",
@@ -505,7 +505,7 @@
   {
    "word": "emporsteigen",
    "pos": "verb",
-   "text": "(yaz.) yukarı çıkmak, tırmanmak; yükselmek; (mec.) mevki kazanmak"
+   "text": "yukarı çıkmak, tırmanmak; yükselmek; (mevkide) yükselmek, kariyer yapmak"
   },
   {
    "word": "anlächeln",
@@ -770,7 +770,7 @@
   {
    "word": "heimführen",
    "pos": "verb",
-   "text": "eve götürmek; (yaz., esk.) gelin olarak almak, evlenmek; (yaz.) eve dönmeye sevk etmek"
+   "text": "eve götürmek; (edebî, esk.) (bir kadınla) evlenmek, gelin olarak almak; (edebî) eve dönmeye sevk etmek"
   },
   {
    "word": "wegschieben",
@@ -850,7 +850,7 @@
   {
    "word": "nachsetzen",
    "pos": "verb",
-   "text": "(birinin) peşine düşmek, kovalamak"
+   "text": "(birinin) peşine düşmek, (birini) kovalamak; arkaya koymak, sona getirmek (dilbilgisinde)"
   },
   {
    "word": "jedermann",
@@ -1100,7 +1100,7 @@
   {
    "word": "stopfen",
    "pos": "verb",
-   "text": "tıkıştırmak, doldurmak; (delik) tıkamak, kapatmak; (çorabı) örerek yamamak"
+   "text": "tıkıştırmak, doldurmak; (delik) tıkamak, kapatmak; (çorabı) örerek yamamak; (konuş.) tıkınmak; kabız etmek (yiyecek)"
   },
   {
    "word": "fromm",
@@ -1730,7 +1730,7 @@
   {
    "word": "zurücklegen",
    "pos": "verb",
-   "text": "geri koymak, yerine koymak; (para) biriktirmek, (müşteri için mal) ayırmak; (yol) almak, katetmek"
+   "text": "geri koymak, yerine koymak; (para) biriktirmek, kenara koymak; (müşteri için mal) ayırmak; (yol) almak, katetmek; (sich zurücklegen) arkaya yaslanmak; (Avusturya) (görevden) çekilmek, istifa etmek"
   },
   {
    "word": "davonrennen",
@@ -1805,7 +1805,7 @@
   {
    "word": "blaffen",
    "pos": "verb",
-   "text": "(konuş.) (birini) terslemek, (birine) bağırıp çıkışmak; (köpek) kısa kısa havlamak"
+   "text": "(köpek) kısa kısa havlamak; (konuş., olumsuz) (birini) terslemek, (birine) bağırıp çıkışmak"
   },
   {
    "word": "sturzflug",
@@ -1985,7 +1985,7 @@
   {
    "word": "gehörig",
    "pos": "adj",
-   "text": "gereken, layıkıyla; (konuş.) epey, adamakıllı, iyice; (bir şeye) ait"
+   "text": "gereken, layıkıyla; epey, adamakıllı, iyice; (birine, bir şeye) ait"
   },
   {
    "word": "anbinden",
@@ -2090,7 +2090,7 @@
   {
    "word": "welch",
    "pos": "det",
-   "text": "hangi; (ünlemde) ne, ne kadar (welch ein …!)"
+   "text": "hangi; ne, ne kadar, nasıl bir (welch ein …!, ünlemde); ki, -an, -en (ilgi zamiri olarak); biraz, birkaç tane, bazıları (Ich habe welche.)"
   },
   {
    "word": "närrisch",
@@ -2275,7 +2275,7 @@
   {
    "word": "hochkommen",
    "pos": "verb",
-   "text": "(konuş.) yukarı çıkmak, ayağa kalkmak; (mec.) yükselmek, ilerlemek; (anı, duygu) su yüzüne çıkmak, (yemek) midesi bulanmak"
+   "text": "(konuş.) yukarı çıkmak, yukarı gelmek; (konuş.) ayağa kalkmak, doğrulmak; (konuş.) su yüzüne çıkmak; (konuş.) iyileşmek, toparlanmak; (konuş.) (meslekte, toplumda) yükselmek, ilerlemek; (konuş.) (yemek) geri gelmek, kusacak gibi olmak; (konuş.) (anı, duygu) canlanmak, akla gelmek"
   },
   {
    "word": "stolzieren",
@@ -2930,7 +2930,7 @@
   {
    "word": "strang",
    "pos": "noun",
-   "text": "ip, halat; (iplik) çile; (yol, tren) hat"
+   "text": "ip, halat; (koşum) kayış; (iplik) çile, lif demeti; (demiryolu, boru) hat; (olay örgüsünde) kol; (an einem Strang ziehen) aynı amaç için birlikte çalışmak"
   },
   {
    "word": "unbarmherzig",
@@ -3325,7 +3325,7 @@
   {
    "word": "findling",
    "pos": "noun",
-   "text": "(jeol.) buzul taşı, iri kaya; buluntu çocuk, sokağa bırakılmış bebek"
+   "text": "buzul taşı, iri kaya (jeolojide); (esk.) buluntu çocuk, sokağa bırakılmış bebek"
   },
   {
    "word": "menschenfleisch",
@@ -3370,7 +3370,7 @@
   {
    "word": "nimmer",
    "pos": "adv",
-   "text": "(yöresel) artık … değil; (esk.) asla, hiçbir zaman (nie und nimmer: asla)"
+   "text": "(yöresel) artık … değil; (esk.) asla, hiçbir zaman; (nie und nimmer) asla, katiyen"
   },
   {
    "word": "Reiche",
@@ -4130,7 +4130,7 @@
   {
    "word": "geschnatter",
    "pos": "noun",
-   "text": "(kaz, ördek) vaklama, gıdaklama; (konuş., olumsuz) gevezelik, şamata, cır cır konuşma"
+   "text": "(kaz, ördek) vaklama, vakvak; (konuş., olumsuz) gevezelik, çene çalma, şamata"
   },
   {
    "word": "wogend",
@@ -4305,7 +4305,7 @@
   {
    "word": "zurückfahren",
    "pos": "verb",
-   "text": "(araçla) geri dönmek, (birini) geri götürmek; (üretim, kapasite) azaltmak, kısmak; (korkuyla) geri çekilmek"
+   "text": "(araçla) geri dönmek; (birini, bir şeyi araçla) geri götürmek; geri geri gitmek; (korkuyla) irkilip geri çekilmek; (üretimi, kapasiteyi) azaltmak, kısmak"
   },
   {
    "word": "besprühen",
@@ -4375,7 +4375,7 @@
   {
    "word": "schuldbewusst",
    "pos": "adj",
-   "text": "suçluluk duygusu içinde, mahcup; suçluluk duygusuyla"
+   "text": "suçluluk duygusu içinde, suçlu suçlu, mahcup"
   },
   {
    "word": "davonmachen",
@@ -4565,7 +4565,7 @@
   {
    "word": "vorgehen",
    "pos": "verb",
-   "text": "olmak, meydana gelmek; davranmak, hareket etmek (gegen: -e karşı önlem almak); önden gitmek, (saat) ileri gitmek"
+   "text": "olup bitmek, cereyan etmek; davranmak, hareket etmek; (gegen) (birine, bir şeye karşı) harekete geçmek, önlem almak; öncelikli olmak, önce gelmek; öne doğru gitmek; (konuş.) önden gitmek, önden yürümek; ileri gitmek (saat)"
   },
   {
    "word": "feder",
@@ -4575,7 +4575,7 @@
   {
    "word": "losgehen",
    "pos": "verb",
-   "text": "yola çıkmak, gitmek; başlamak; (auf jemanden) (birine) saldırmak, (silah) ateş almak"
+   "text": "yola çıkmak, gitmek; (konuş.) başlamak; (auf jemanden) (birine) saldırmak; (silah) ateş almak, (bomba) patlamak; (konuş.) (düğme) kopmak"
   },
   {
    "word": "diener",
@@ -4710,7 +4710,7 @@
   {
    "word": "hacke",
    "pos": "noun",
-   "text": "çapa; (yöresel) topuk"
+   "text": "çapa; (yöresel) topuk, ökçe; (Avusturya) balta"
   },
   {
    "word": "wurzel",
@@ -4720,7 +4720,7 @@
   {
    "word": "gut",
    "pos": "noun",
-   "text": "mal, mülk; çiftlik, malikâne"
+   "text": "mal, mülk, varlık; çiftlik, malikâne; (taşınan) yük, mal, emtia"
   },
   {
    "word": "lauf",
@@ -4760,12 +4760,12 @@
   {
    "word": "zusammenfallen",
    "pos": "verb",
-   "text": "çökmek, yıkılmak; (zamanca) çakışmak, denk gelmek"
+   "text": "çökmek, yıkılmak; (hamur, balon) sönmek, inmek; (kişi) çökmek, zayıflamak; (zaman bakımından) çakışmak, denk gelmek"
   },
   {
    "word": "zweig",
    "pos": "noun",
-   "text": "(ince) dal; (mec.) dal, kol"
+   "text": "dal; (ailede) kol; (bir alanda) dal, kol, şube"
   },
   {
    "word": "kamin",
@@ -4795,7 +4795,7 @@
   {
    "word": "klammern",
    "pos": "verb",
-   "text": "(sich an etwas klammern) sıkıca tutunmak, sarılmak; (zımbayla, mandalla) tutturmak"
+   "text": "(sich an etwas klammern) (bir şeye, birine) sıkıca tutunmak, sarılmak; (bir şeyi) (mandalla, zımbayla) tutturmak; (tıp) (yarayı) klipsle kapatmak"
   },
   {
    "word": "springer",
@@ -4870,7 +4870,7 @@
   {
    "word": "pfeife",
    "pos": "noun",
-   "text": "pipo; düdük"
+   "text": "düdük; pipo; (teklifsiz, olumsuz) beceriksiz, ezik, korkak; (kaba) penis"
   },
   {
    "word": "sommersprosse",
@@ -4915,12 +4915,12 @@
   {
    "word": "not",
    "pos": "noun",
-   "text": "sıkıntı, darlık; yoksulluk, yokluk; zor durum, tehlike"
+   "text": "zor durum, sıkıntı, tehlike; yoksulluk, yokluk, darlık; dert, zahmet; (zur Not) gerekirse, olmazsa"
   },
   {
    "word": "miene",
    "pos": "noun",
-   "text": "yüz ifadesi, surat"
+   "text": "yüz ifadesi, çehre"
   },
   {
    "word": "hahn",
@@ -4950,7 +4950,7 @@
   {
    "word": "maul",
    "pos": "noun",
-   "text": "(hayvan) ağız; (olumsuz) (insan) ağız, çene"
+   "text": "(hayvan) ağız; (kaba, olumsuz) (insan) ağız, çene"
   },
   {
    "word": "zuwerfen",
@@ -4960,32 +4960,32 @@
   {
    "word": "ferne",
    "pos": "noun",
-   "text": "uzak yerler, uzaklar; uzaklık"
+   "text": "uzaklık, uzak mesafe; (edebî) uzak diyarlar, uzaklar, gurbet; uzak geçmiş, uzak gelecek; (in weiter Ferne) çok uzakta, çok ileride, çok geride"
   },
   {
    "word": "mühle",
    "pos": "noun",
-   "text": "değirmen; dokuz taş (oyun)"
+   "text": "değirmen; öğütücü (kahve, biber vb.); dokuz taş (oyun); (konuş.) külüstür, hurda (araba, uçak)"
   },
   {
    "word": "treiber",
    "pos": "noun",
-   "text": "(hayvan) güden kimse; (avda) sürek yapan kimse; (bilişim) sürücü"
+   "text": "(hayvan) güden kimse; (avda) sürekçi, sürek yapan kimse; (olumsuz) başkalarını durmadan çalıştıran kimse; sürücü (bilişim)"
   },
   {
    "word": "stamm",
    "pos": "noun",
-   "text": "gövde; kabile, boy; soy, köken"
+   "text": "gövde; kabile, boy; soy, köken; çekirdek kadro, müdavimler; kök (sözcüğün)"
   },
   {
    "word": "horn",
    "pos": "noun",
-   "text": "boynuz; boru, korno (çalgı)"
+   "text": "boynuz; boynuz (malzeme); (müz.) korno, boru; korna, düdük"
   },
   {
    "word": "gleichen",
    "pos": "verb",
-   "text": "benzemek, andırmak"
+   "text": "(birine, bir şeye) benzemek, andırmak"
   },
   {
    "word": "rausfinden",
@@ -5595,7 +5595,7 @@
   {
    "word": "reformieren",
    "pos": "verb",
-   "text": "reform etmek, yeniden düzenlemek; (reformiert) (din) Reforme kilisesine bağlı, Kalvinist"
+   "text": "reform etmek, yeniden düzenlemek; (reformiert) Reforme Kilise'ye bağlı, Kalvinist (din)"
   },
   {
    "word": "ukrainisch",
@@ -5990,7 +5990,7 @@
   {
    "word": "austreten",
    "pos": "verb",
-   "text": "(bir kuruluştan, kiliseden) ayrılmak; (gaz, sıvı) sızmak, dışarı çıkmak; (konuş.) tuvalete gitmek"
+   "text": "(bir kuruluştan, kiliseden) ayrılmak, üyelikten çıkmak; (gaz, sıvı) sızmak, dışarı çıkmak; (konuş.) tuvalete gitmek; (sigarayı, ateşi) ayakla ezip söndürmek; (ayakkabıyı) giye giye genişletmek, (basamakları) aşındırmak"
   },
   {
    "word": "böhmisch",
@@ -6795,7 +6795,7 @@
   {
    "word": "kirchspiel",
    "pos": "noun",
-   "text": "(esk.) kilise bölgesi, cemaat"
+   "text": "kilise bölgesi, cemaat"
   },
   {
    "word": "queen",
@@ -8625,7 +8625,7 @@
   {
    "word": "verband",
    "pos": "noun",
-   "text": "sargı, bandaj; dernek, federasyon, birlik; (ask.) birlik"
+   "text": "sargı, bandaj; dernek, federasyon, birlik; birlik (askerî); kol, filo (uçak, gemi)"
   },
   {
    "word": "schnellhefter",
@@ -8635,7 +8635,7 @@
   {
    "word": "konversion",
    "pos": "noun",
-   "text": "dönüşüm; (din) din değiştirme"
+   "text": "din değiştirme, mezhep değiştirme; dönüşüm, dönüştürme"
   },
   {
    "word": "rauchabzug",
@@ -8725,7 +8725,7 @@
   {
    "word": "willentlich",
    "pos": "adv",
-   "text": "(yaz.) bile bile, kasten, isteyerek"
+   "text": "(edebî) bile bile, kasten, isteyerek"
   },
   {
    "word": "zehntausendfach",
@@ -8745,7 +8745,7 @@
   {
    "word": "gemessen",
    "pos": "adj",
-   "text": "ölçülmüş; ölçülü, ağırbaşlı, uygun; (gemessen an) …-e göre, …-e oranla"
+   "text": "ölçülü, ağırbaşlı, ağır (adım); uygun, yerinde; (gemessen an) …-e göre, …-e oranla; ölçülmüş"
   },
   {
    "word": "abstützen",
@@ -8765,7 +8765,7 @@
   {
    "word": "verheißen",
    "pos": "adj",
-   "text": "(yaz.) vaat edilmiş, müjdelenmiş"
+   "text": "(edebî) vaat edilmiş, müjdelenmiş"
   },
   {
    "word": "dreizehnjährige",
@@ -8775,7 +8775,7 @@
   {
    "word": "abmelden",
    "pos": "verb",
-   "text": "kaydını sildirmek, kaydını iptal ettirmek; (sich abmelden) ayrıldığını bildirmek, kaydını sildirmek; (bilişim) oturumu kapatmak"
+   "text": "(birinin, bir şeyin) kaydını sildirmek, kaydını iptal ettirmek; (sich abmelden) ayrıldığını bildirmek, kaydını sildirmek; oturumu kapatmak, çıkış yapmak (bilişim)"
   },
   {
    "word": "entladen",
@@ -8785,7 +8785,7 @@
   {
    "word": "kneifen",
    "pos": "verb",
-   "text": "çimdiklemek, (sich kneifen) kendini çimdiklemek; (giysi) sıkmak, vurmak; (konuş.) (bir şeyden) kaçmak, korkup vazgeçmek"
+   "text": "çimdiklemek, (sich kneifen) kendini çimdiklemek; (giysi) sıkmak, vurmak; (gözlerini) kısmak, (dudaklarını) sıkmak; (konuş., olumsuz) (bir şeyden) kaçmak, korkup vazgeçmek"
   },
   {
    "word": "zweieinhalb",
