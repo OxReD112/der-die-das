@@ -15331,6 +15331,96 @@
           },
           {
             "form": [
+              "{treffen}"
+            ],
+            "verb_kinds": [
+              "finite"
+            ],
+            "right_after_previous": "genitive"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nominative_subject": true,
+        "not_particle_at_end": [
+          "ein",
+          "zusammen",
+          "zu",
+          "aufeinander"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Entscheidung",
+              "Entscheidungen"
+            ],
+            "not_after": [
+              "der",
+              "dem",
+              "den",
+              "des",
+              "einer",
+              "einem",
+              "eines",
+              "seiner",
+              "ihrer",
+              "meiner",
+              "deiner",
+              "unserer",
+              "eurer",
+              "dieser",
+              "diesem",
+              "jener",
+              "keiner",
+              "keinem",
+              "zur",
+              "zum",
+              "vom",
+              "beim",
+              "im",
+              "am",
+              "ins",
+              "ans",
+              "aufs",
+              "bei",
+              "nach",
+              "vor",
+              "seit",
+              "von",
+              "zu",
+              "mit",
+              "für",
+              "um",
+              "über",
+              "unter",
+              "wegen",
+              "trotz",
+              "während",
+              "bis",
+              "durch",
+              "ohne",
+              "gegen",
+              "in",
+              "an",
+              "auf",
+              "aus",
+              "hinter",
+              "neben",
+              "zwischen",
+              "dessen",
+              "deren",
+              "wessen"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ],
+            "group_opens_clause": true
+          },
+          {
+            "form": [
               "werde",
               "wirst",
               "wird",
@@ -15719,7 +15809,8 @@
         "Er hat die Entscheidung für sie getroffen.",
         "Schließlich trafen sie eine Entscheidung.",
         "Die Entscheidung muss bis morgen getroffen werden.",
-        "Eine Entscheidung soll bis Freitag getroffen werden."
+        "Eine Entscheidung soll bis Freitag getroffen werden.",
+        "Die Entscheidung trifft er nie."
       ],
       "negative": [
         "Die Entscheidung traf ihn hart.",
@@ -15732,7 +15823,8 @@
         "Gestern traf die Entscheidung des Gerichts ein.",
         "Am härtesten trifft die Entscheidung die Bauern.",
         "Hat dich die Entscheidung sehr getroffen?",
-        "Wir wollen uns morgen treffen und die Entscheidung besprechen."
+        "Wir wollen uns morgen treffen und die Entscheidung besprechen.",
+        "Die Entscheidung trifft ihn hart."
       ]
     }
   },
@@ -17153,6 +17245,95 @@
           "aufeinander"
         ],
         "clause_rest_zu_infinitive": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Wahl"
+            ],
+            "not_after": [
+              "der",
+              "dem",
+              "den",
+              "des",
+              "einer",
+              "einem",
+              "eines",
+              "seiner",
+              "ihrer",
+              "meiner",
+              "deiner",
+              "unserer",
+              "eurer",
+              "dieser",
+              "diesem",
+              "jener",
+              "keiner",
+              "keinem",
+              "zur",
+              "zum",
+              "vom",
+              "beim",
+              "im",
+              "am",
+              "ins",
+              "ans",
+              "aufs",
+              "bei",
+              "nach",
+              "vor",
+              "seit",
+              "von",
+              "zu",
+              "mit",
+              "für",
+              "um",
+              "über",
+              "unter",
+              "wegen",
+              "trotz",
+              "während",
+              "bis",
+              "durch",
+              "ohne",
+              "gegen",
+              "in",
+              "an",
+              "auf",
+              "aus",
+              "hinter",
+              "neben",
+              "zwischen",
+              "dessen",
+              "deren",
+              "wessen"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ],
+            "group_opens_clause": true
+          },
+          {
+            "form": [
+              "{treffen}"
+            ],
+            "verb_kinds": [
+              "finite"
+            ],
+            "right_after_previous": "genitive"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nominative_subject": true,
+        "not_particle_at_end": [
+          "ein",
+          "zusammen",
+          "zu",
+          "aufeinander"
+        ]
       },
       {
         "parts": [
@@ -19142,6 +19323,98 @@
           },
           {
             "form": [
+              "{treffen}"
+            ],
+            "verb_kinds": [
+              "finite"
+            ],
+            "right_after_previous": "genitive"
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "nominative_subject": true,
+        "not_particle_at_end": [
+          "ein",
+          "zusammen",
+          "zu",
+          "aufeinander"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "Maßnahmen",
+              "Maßnahme",
+              "Massnahmen",
+              "Massnahme"
+            ],
+            "not_after": [
+              "der",
+              "dem",
+              "den",
+              "des",
+              "einer",
+              "einem",
+              "eines",
+              "seiner",
+              "ihrer",
+              "meiner",
+              "deiner",
+              "unserer",
+              "eurer",
+              "dieser",
+              "diesem",
+              "jener",
+              "keiner",
+              "keinem",
+              "zur",
+              "zum",
+              "vom",
+              "beim",
+              "im",
+              "am",
+              "ins",
+              "ans",
+              "aufs",
+              "bei",
+              "nach",
+              "vor",
+              "seit",
+              "von",
+              "zu",
+              "mit",
+              "für",
+              "um",
+              "über",
+              "unter",
+              "wegen",
+              "trotz",
+              "während",
+              "bis",
+              "durch",
+              "ohne",
+              "gegen",
+              "in",
+              "an",
+              "auf",
+              "aus",
+              "hinter",
+              "neben",
+              "zwischen",
+              "dessen",
+              "deren",
+              "wessen"
+            ],
+            "not_after_phrase": [
+              "preposition"
+            ],
+            "group_opens_clause": true
+          },
+          {
+            "form": [
               "werde",
               "wirst",
               "wird",
@@ -19532,7 +19805,8 @@
         "Es wurden Maßnahmen getroffen.",
         "Die Stadt will Maßnahmen gegen den Lärm treffen.",
         "Die nötigen Maßnahmen sind getroffen worden.",
-        "Die Maßnahmen müssen schnell getroffen werden."
+        "Die Maßnahmen müssen schnell getroffen werden.",
+        "Die Maßnahmen trifft die Regierung."
       ],
       "negative": [
         "Die Maßnahmen treffen vor allem Familien.",
