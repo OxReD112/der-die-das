@@ -6400,7 +6400,8 @@ function apostropheText(text) {
       // One part of a split as the card shows it (text, link, lemma, part of speech, source, meanings).
       const part = p => ({text:p.text,link:p.link || "",drop:!!p.drop,plural:!!p.plural,stem:!!p.stem,surface:p.surface || p.text,lemma:p.lemma,pos:p.pos,
         source:p.source,dictionaryId:p.entry?.id || null,ru:p.ru || "",...(p.ruLabels ? {ruLabels:p.ruLabels} : {}),en:p.en || (p.entry ? String(p.entry.translation_en || "") : ""),
-        ...(p.rudeLabel ? {rudeLabel:p.rudeLabel} : {}),...(p.ownText ? {ownText:true} : {}),...(p.lightId != null ? {lightId:p.lightId} : {}),...(p.alt ? {alt:part(p.alt)} : {})});
+        ...(p.rudeLabel ? {rudeLabel:p.rudeLabel} : {}),...(p.ownText ? {ownText:true} : {}),...(p.lightId != null ? {lightId:p.lightId} : {}),
+        ...(Array.isArray(p.genderCards) ? {genderCards:p.genderCards.map(c => ({...c}))} : {}),...(p.alt ? {alt:part(p.alt)} : {})});
       if (asName) {
         const formation = {kind:"name",parts:found.compound.parts.map(part),lemma:spelling,gender:null,number:null,pos:"Name"};
         const translation = {en:window.BibliothekMeaningDisplay?.formationText?.(formation,"en") || "",ru:window.BibliothekMeaningDisplay?.formationText?.(formation,"ru") || ""};
@@ -6455,7 +6456,9 @@ function apostropheText(text) {
             } else {
               const both = cards.filter((e, k) => cards.findIndex(x => x.article === e.article) === k);
               if (both.length < 2) return null;
+              // (20.12, languages chat) genderCards: the cards' ids for the language packs (their own text of the same line)
               Object.assign(head, {entry:null, source:"main", twoGenders:both.map(e => e.article),
+                genderCards:both.map(e => ({article:e.article, word:e.word, id:e.id})),
                 ru:both.map(e => `${e.article} ${e.word}: ${String(e.translation_ru || "").split(/;\s*/u)[0]}`).join("; "),
                 en:both.map(e => `${e.article} ${e.word}: ${String(e.translation_en || "").split(/;\s*/u)[0]}`).join("; ")});
               delete head.ruLabels;

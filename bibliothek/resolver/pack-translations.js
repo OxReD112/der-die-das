@@ -452,12 +452,17 @@
     // the card's pack text for its whole English text; with oneSense, for one of its senses too (a part narrowed to one sense —
     // nah «next (nächste…)» in das nächste Mal): the pack's sense of the same number, when the pack has as many senses and the
     // English sense is one of a kind — else none (English)
-    const ownText = (id, english, oneSense = false) => {
-      if (id == null || typeof entryOf !== "function" || !texts) return "";
+    // a card and its current pack text ({item, text}), or null (no card, no text, an outdated text)
+    const currentText = id => {
+      if (id == null || typeof entryOf !== "function" || !texts) return null;
       let item = null; try { item = entryOf({id}); } catch (_) { item = null; }
       const fields = item && typeof item.id === "string" ? texts.get(item.id) : null;
-      if (!fields || typeof fields._src_reader === "string" && outdated(fields._src_reader, item)) return "";
-      const text = String(fields[`translation_${code}`] || "").trim();
+      if (!fields || typeof fields._src_reader === "string" && outdated(fields._src_reader, item)) return null;
+      return {item, text:String(fields[`translation_${code}`] || "").trim()};
+    };
+    const ownText = (id, english, oneSense = false) => {
+      const own = currentText(id); if (!own) return "";
+      const {item, text} = own;
       if (same(english, item.translation_en)) return text;
       if (!oneSense || !text) return "";
       const en = senses(item.translation_en), pack = senses(text), wanted = String(english || "").trim(), k = en.indexOf(wanted);
@@ -478,10 +483,22 @@
     };
     // (19.12) a prefix part read from a light record (haupt-, porno-: the resolver's lightId — not dictionaryId, which would make the
     // part a link to a card) takes that record's pack text
+    // (20.12) a part of two cards of different gender that its form does not tell apart (Teil in Seitenteil: «der Teil: part; das Teil:
+    // part, component» — the resolver's line of each card's first sense): the same line of the pack's first senses, when the line is the
+    // resolver's own (the English equals it) and every card has a current pack text of as many senses as English — else none (English)
+    const genderLine = p => {
+      if (!Array.isArray(p.genderCards) || p.genderCards.length < 2) return "";
+      const line = (c, t) => `${c.article} ${c.word}: ${senses(t)[0] || ""}`;
+      const cards = p.genderCards.map(c => ({c, own:currentText(c.id)}));
+      // the first sense of the pack only when the pack has as many senses as English (as ownText's oneSense) — never a shifted sense
+      if (cards.some(({own}) => !own || !own.text || !own.item.translation_en || senses(own.text).length !== senses(own.item.translation_en).length)) return "";
+      const english = cards.map(({c, own}) => `${c.article} ${c.word}: ${String(own.item.translation_en).split(/;\s*/u)[0]}`).join("; ");
+      return same(english, p.en) ? cards.map(({c, own}) => line(c, own.text)).join("; ") : "";
+    };
     // (19.12) a part narrowed to one sense of its card (no dictionaryId then — not a link to the whole card; the card's id in senseOf,
     // the links chat's old -mal spellings: nah «next (nächste…)»): that sense of the pack text (ownText oneSense)
     const partText = async p => !p || typeof p !== "object" ? "" :
-      ownText(p.dictionaryId ?? p.lightId ?? p.senseOf, p.en, true) || (p.source !== "main" && p.lemma && p.pos ? await dictionaryText(p.lemma, p.pos) : "");
+      ownText(p.dictionaryId ?? p.lightId ?? p.senseOf, p.en, true) || genderLine(p) || (p.source !== "main" && p.lemma && p.pos ? await dictionaryText(p.lemma, p.pos) : "");
     // (19.12) a part's second reading (p.alt: Fließ- / fließen, einige / einig) takes its pack text too
     const withPack = async p => { if (!p || typeof p !== "object") return p;
       const t = await partText(p), alt = p.alt && typeof p.alt === "object" ? await withPack(p.alt) : p.alt;
