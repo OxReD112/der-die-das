@@ -7541,15 +7541,71 @@ function apostropheText(text) {
           // determinerCasesOf, or den / -en before a plural + n; the group outside a preposition: nach may be its postposition — Er kommt
           // meiner Meinung nach, kommen — or the particle — Er kommt meiner Bitte nach, nachkommen: the same form, a window. A pronoun — Er
           // sieht ihr nach — and an expression of its own — der Reihe nach — not here; Alena's decision, advisor 19.12, class 1)
+          // (advisor 20.12, the same form also: with no article, the Dativ shown by a strong adjective — alter Tradition nach; a genitive
+          // attribute between the group and nach — der Meinung des Arztes nach; a Saxon genitive, which shows no case — Peters Meinung nach;
+          // meines Erachtens nach — the expression 566 without nach, or nachkommen with no object)
+          const spaced = (a, b) => /^\s+$/u.test(gap(a,b));
+          // (an own adjective declined in its positive — not a comparative, not a word of its own: später, mehr Post nach is the Akkusativ;
+          // reviewer 20.12)
+          const ownAdjective = k => { const w = norm(tokens[k][0]);
+            return /^\p{Ll}/u.test(tokens[k][0]) && ownAdjectiveStemForm(w) && !(modifiers.get(w) || []).some(r => r.kind === "comparative") &&
+              !(forms.get(w) || []).some(e => ["Adjektiv","Adverb"].includes(e.type) && norm(e.word) === w); };
+          // (a plural + n: Kindern, Bräuchen — the card found by the form or by the plural without n)
+          const pluralDativeNoun = n => { const w = norm(tokens[n][0]);
+            return [...(forms.get(w) || []), ...(/n$/u.test(w) ? forms.get(w.slice(0,-1)) || [] : [])].some(e => e.type === "Nomen" &&
+              String(e.plural || "").split(/\s*,\s*/u).some(p => { const pl = norm(p); return pl !== norm(e.word) && w === pl + "n"; })); };
+          const pluralNoun = n => { const w = norm(tokens[n][0]);
+            return [...(forms.get(w) || []), ...(/n$/u.test(w) ? forms.get(w.slice(0,-1)) || [] : [])].some(e => e.type === "Nomen" &&
+              String(e.plural || "").split(/\s*,\s*/u).some(p => { const pl = norm(p); return pl !== norm(e.word) && (w === pl || w === pl + "n"); })); };
+          // (a capital word in -s that is no noun form of ours in the Nominativ, right before the group: Peters, Annas, Deutschlands)
+          const saxonGenitive = k => /^\p{Lu}\p{Ll}+[^s]s$/u.test(tokens[k][0]) &&
+            !(forms.get(norm(tokens[k][0])) || []).some(e => e.type === "Nomen" && norm(e.word) === norm(tokens[k][0]));
+          // The Dativ (or a case not shown) of the group whose noun is n, outside a preposition.
+          const dativeGroupAt = n => {
+            if (n <= i || !/^\p{Lu}/u.test(tokens[n][0])) return false;
+            let a = n-1; while (a > i && ownAdjective(a) && spaced(a,a+1)) a--;
+            // (no article: one adjective or more right after the verb or a word that is no preposition / determiner — -em; -er before a
+            // feminine noun of ours; -en before a plural of ours: the strong plural -e / -er is Nom / Akk / Gen, -en only the Dativ)
+            if (a < n-1 && spaced(a,a+1) && !determinerFeatures(tokens[a][0]) && !prepositions.has(basePreposition(tokens[a][0])) && !saxonGenitive(a)) {
+              const last = norm(tokens[n-1][0]);
+              // (a noun with no card of ours — its Kaikki cases: alten Bräuchen)
+              const external = externalNounCases.get(norm(tokens[n][0])) || [];
+              return /em$/u.test(last) || /en$/u.test(last) && (pluralNoun(n) || external.some(r => r.number === "plural" && r.case === "dative")) ||
+                /er$/u.test(last) && ((forms.get(norm(tokens[n][0])) || []).some(e => e.type === "Nomen" && e.article === "die" && norm(e.word) === norm(tokens[n][0])) ||
+                  external.some(r => r.number === "singular" && r.gender === "feminine" && r.case === "dative"));
+            }
+            let d = n-1; while (d > i && /^\p{Ll}/u.test(tokens[d][0]) && !determinerFeatures(tokens[d][0]) && spaced(d,d+1)) d--;
+            if (d <= i || !spaced(d,d+1) || prepositions.has(basePreposition(tokens[d-1]?.[0] ?? ""))) return false;
+            // (a Saxon genitive only before a common noun of ours — Peters Meinung; not a full name: Dann kam Klaus Meier nach)
+            if (saxonGenitive(d)) return !determinerFeatures(tokens[d-1]?.[0] ?? "") && (forms.get(norm(tokens[n][0])) || []).some(e => e.type === "Nomen");
+            const features = determinerFeatures(tokens[d][0]);
+            if (!features) return false;
+            if (/^(?:den|\p{Ll}+en)$/u.test(norm(tokens[d][0])) && pluralDativeNoun(n) || determinerCasesOf(tokens, n, k => k > d-1).has("dative")) return true;
+            // (a noun with no card of ours: Kaikki's cases of the form against the determiner's — den alten Bräuchen; none known — the
+            // determiner alone when it is only the Dativ: dem alten Brauch; den Flubbern — as on main)
+            if ((forms.get(norm(tokens[n][0])) || []).some(e => e.type === "Nomen")) return false;
+            const readings = externalNounCases.get(norm(tokens[n][0])) || [];
+            if (readings.length) return features.some(f => f.case === "dative" && readings.some(r => r.case === "dative" && r.number === f.number &&
+              (r.number === "plural" || !r.gender || !f.gender || r.gender === f.gender)));
+            return features.every(f => f.case === "dative");
+          };
+          // (the plain verb of the pair, ours or Kaikki's (externalPlainVerbs, warmed before the scan) — no ahmen: nachahmen alone, advisor 20.12)
+          const plainVerbOfPair = pair => { const plain = plainVerbOf(pair);
+            return ownPlainVerb(plain) || externalPlainVerbs.has(plain); };
           const dativeGroupBeforeNach = () => {
             const n = j-1;
-            if (norm(tokens[j][0]) !== "nach" || !closes || n <= i || !/^\p{Lu}/u.test(tokens[n][0]) || !/^\s+$/u.test(gap(n,j))) return false;
-            let d = n-1; while (d > i && /^\p{Ll}/u.test(tokens[d][0]) && !determinerFeatures(tokens[d][0]) && /^\s+$/u.test(gap(d,d+1))) d--;
-            if (d <= i || !determinerFeatures(tokens[d][0]) || !/^\s+$/u.test(gap(d,d+1))) return false;
-            if (prepositions.has(basePreposition(tokens[d-1]?.[0] ?? ""))) return false;
-            const pluralDative = /^(?:den|\p{Ll}+en)$/u.test(norm(tokens[d][0])) && (forms.get(norm(tokens[n][0])) || []).some(e => e.type === "Nomen" &&
-              String(e.plural || "").split(/\s*,\s*/u).some(p => { const pl = norm(p); return pl !== norm(e.word) && norm(tokens[n][0]) === pl + "n"; }));
-            return pluralDative || determinerCasesOf(tokens, n, k => k > d-1).has("dative");
+            if (norm(tokens[j][0]) !== "nach" || !closes || n <= i || !spaced(n,j)) return false;
+            if (norm(tokens[n][0]) === "erachtens" && n-1 > i && spaced(n-1,n) && /^(?:mein|dein|sein|ihr|unser|euer|eur)es$/u.test(norm(tokens[n-1][0]))) return true;
+            if (dativeGroupAt(n)) return true;
+            // (a genitive attribute: des / eines / meines … / der … + adjectives + its noun, right after the group's noun)
+            let g = n-1; while (g > i && /^\p{Ll}/u.test(tokens[g][0]) && !determinerFeatures(tokens[g][0]) && spaced(g,g+1)) g--;
+            // (the attribute's case by the shared determinerCasesOf when the noun is ours — der Wagen (plural) yes, der Mann no: a new
+            // group; a form no card lists — des Arztes — by des / eines / meines … and -s; reviewer 20.12)
+            if (!(g-1 > i && spaced(g,g+1) && spaced(g-1,g) && determinerFeatures(tokens[g][0]))) return false;
+            const cases = determinerCasesOf(tokens, n, k => k > g-1);
+            const genitive = cases.size ? cases.has("genitive") :
+              /^(?:des|eines|keines|meines|deines|seines|ihres|unseres|eures|dieses|jenes|jedes|welches)$/u.test(norm(tokens[g][0])) && /s$/u.test(norm(tokens[n][0]));
+            return genitive && dativeGroupAt(g-1);
           };
           // (von + a personal pronoun + aus closing the part, by a verb that governs von — von mir aus «as far as I'm concerned» or ausgehen von:
           // the same form, a window; davon / von hier aus — not here; advisor 19.12)
@@ -7580,7 +7636,8 @@ function apostropheText(text) {
                 ...(crossed || objectInside === "possible" && intransitiveSein(pair) || openerGroupAt(j) || festGroup && !pairGroupAfter(pair) || numeralTailAt.has(j) ? {confidence:"tentative"} : {}),
                 // (a particle that may be a postposition / the end of «von mir aus» — the window of the plain verb and the pair, marked so the
                 // expression of the plain verb keeps that window too: Er hält den Mund meiner Meinung nach; links 19.12)
-                ...(dativeGroupBeforeNach() || vonPronounAus(pair) ? {confidence:"tentative", tentativeBy:"postposition"} : {}),
+                // (only when the plain verb is ours — no ahmen: nachahmen alone, advisor 20.12)
+                ...(dativeGroupBeforeNach() && plainVerbOfPair(pair) || vonPronounAus(pair) ? {confidence:"tentative", tentativeBy:"postposition"} : {}),
                 // (the particle before a prepositional Nachfeld — by nachfeldRestFits or as a directional particle, zog sich zurück in sein Zimmer — is
                 // marked for the reflexive search, which links it like a final particle)
                 ...(nachfeldParticle || trailingOther && prepositions.has(norm(tokens[j+1]?.[0] ?? "")) ? {nachfeld:true} : {})}});
@@ -8281,6 +8338,7 @@ function apostropheText(text) {
     // masked, with the external infinitives after zu looked up.
     async function separableScope(context) {
       await loadNounClasses();
+      await warmNachWindowFacts(String(context?.sentence || ''));
       // (the list of pairs for a particle before a number — object_number, scanSeparableCandidates)
       if (verbPrepositionRows === null && fallback.verbPrepositions) { try { verbPrepositionRows = await fallback.verbPrepositions(); } catch (_) { /* no list — no condition */ } }
       if (!context || !Number.isInteger(context.tokenOffset)) return context;
@@ -11778,6 +11836,43 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // perfect group: verlegen geworden, überlegen gefühlt are no infinitive of the group; reviewer 19.12)
     const adjectiveBeforeParticiple = new Map();
     const externalInfinitiveWords = new Map();
+    // The facts of the nach window from Kaikki, for a sentence with the word nach: the plain verbs only Kaikki knows of the nach- pairs, read by the nach window
+    // (scanSeparableCandidates plainVerbOfPair): weisen of nachweisen keeps the window; no plain verb at all — the pair alone (no ahmen:
+    // nachahmen; advisor 20.12, reviewer). Verb lemmas are facts of the words — one set; the sentences already read — a short list.
+    const externalPlainVerbs = new Set(), plainVerbSentences = new Set();
+    // (Kaikki's noun cases of a capital form with no noun card of ours, in the same sentences: [{gender, number, case}], read by the nach
+    // window only — Bräuchen, dative plural of Brauch; advisor 20.12)
+    const externalNounCases = new Map(), NOUN_CASE_GENDER = {m:"masculine", f:"feminine", n:"neuter"};
+    // (the plain verb of a separable pair: nachweisen — weisen, sich nachsehen — sehen)
+    const plainVerbOf = pair => norm(String(pair.entry?.word ?? "")).replace(/^sich\s+/u,"").slice(pair.prefix.length);
+    // (an own Verb card of the plain verb, the reflexive one included: freuen — sich freuen)
+    const ownPlainVerb = plain => [...(lemmas.get(plain) || []), ...(lemmas.get(`sich ${plain}`) || [])].some(e => e.type === "Verb");
+    async function warmNachWindowFacts(sentence) {
+      if (!sentence || plainVerbSentences.has(sentence)) return;
+      plainVerbSentences.add(sentence);
+      if (plainVerbSentences.size > 200) plainVerbSentences.delete(plainVerbSentences.values().next().value);
+      if (!/(?<![\p{L}])nach(?![\p{L}])/iu.test(sentence)) return;
+      for (const t of sharedTokens(sentence,'externalPlainVerbs')) {
+        const key = norm(t[0]);
+        if (/^\p{Lu}/u.test(t[0]) && !externalNounCases.has(key) && !(forms.get(key) || []).some(e => e.type === "Nomen")) {
+          const readings = []; externalNounCases.set(key,readings);
+          if (externalNounCases.size > 2000) externalNounCases.delete(externalNounCases.keys().next().value);
+          let facts = [];
+          try { facts = await lexicalLookup(t[0],'externalNounCases'); } catch (_) { facts = []; }
+          for (const g of facts) if (g.pos === "noun" && g.noun?.cases)
+            for (const [gender, table] of Object.entries(g.noun.cases)) for (const number of ["singular","plural"])
+              for (const c of table?.[key]?.[number] || []) readings.push({gender:NOUN_CASE_GENDER[gender] || null, number, case:c});
+        }
+        for (const pair of separatedForms.get(norm(t[0])) || []) {
+          if (pair.prefix !== "nach") continue;
+          const plain = plainVerbOf(pair);
+          if (!plain || externalPlainVerbs.has(plain) || ownPlainVerb(plain)) continue;
+          let facts = [];
+          try { facts = await lexicalLookup(plain,'externalPlainVerbs'); } catch (_) { continue; }
+          if (facts.some(g => !g.unresolved && !g.kind && canonicalPos(g.pos) === 'Verb' && norm(String(g.word || '')).replace(/^sich\s+/u,'') === plain)) externalPlainVerbs.add(plain);
+        }
+      }
+    }
     // Look up, once per sentence, the words that may be infinitives only the external dictionary knows.
     async function warmExternalInfinitives(sentence) {
       if (!sentence || externalInfinitiveWords.has(sentence)) return;
