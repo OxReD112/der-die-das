@@ -4167,6 +4167,33 @@ function apostropheText(text) {
         const joined={start:clauses[pi].start,end:clauses[ni].end,relation:clauses[pi].relation,insertions:clauses.slice(pi,ni+1).flatMap(c=>c.insertions||[])};
         clauses.splice(pi,ni-pi+1,joined);
       }
+      // a list / apposition after a comma running on to the end of the sentence with no verb form, closed by a detached particle of a verb of
+      // the part before it — ließ sich an der Küste, in einem Dorf, nieder — does not cut the part either: the same rule as the separable scan
+      // (verblessToEnd; advisor 20.12, class 2)
+      for(let i=0;i+1<clauses.length;i++){
+        const last=clauses.length-1,end=tokens.length-1;
+        // (a part after a comma, a number list's mark, or und / oder of the list — sich durch einen Ton, extreme Beweglichkeit und eine Höhe
+        // aus; aus 31,9 % Moldauern, 30,3 % Russen … zusammen)
+        const listPart=c=>(['comma','boundary'].includes(c.relation)||c.relation==='coordinate'&&COORDINATORS_WITHOUT_COMMA.includes(words[c.start]))&&
+          !insertedClauseOpenerAt(sentence,tokens,c.start)&&!words.slice(c.start,c.end+1).some(w=>subjectPersons[w]);
+        if(clauses[last].end!==end||!clauses.slice(i+1).every(listPart))continue;
+        // (a participle with an adjective ending before a capital noun is an attribute — eine leichte, strahlende Höhe)
+        const verbless=k=>!(/^\p{Ll}/u.test(tokens[k][0])&&(analyses[k]||[]).some(a=>['finite','participle','infinitive','imperative'].includes(a.kind))&&
+          !((analyses[k]||[]).every(a=>a.kind==='participle')&&/(?:e|en|er|es|em)$/u.test(words[k])&&/^\p{Lu}/u.test(tokens[k+1]?.[0]??'')))&&
+          // (a lowercase word no dictionary knows may be the verb of its part — und ruhete sich … aus)
+          !(/^\p{Ll}+$/u.test(tokens[k][0])&&!forms.has(words[k])&&!lemmas.has(words[k])&&!(analyses[k]||[]).length&&!prepositions.has(basePreposition(words[k]))&&!contractionPrepositionOf(words[k])&&
+            !ownAdjectiveForm(words[k])&&!(modifiers.get(words[k])||[]).length&&!determinerFeatures(words[k])&&
+            // (a participle I is an attribute or adverbial, no verb of the part — strahlende)
+            !/end(?:e[mnrs]?)?$/u.test(words[k]));
+        if(!indexRange(clauses[i+1].start,end-1).every(verbless))continue;
+        const prior=clauses[i];
+        const particleOf=(p,from,to)=>indexRange(from,to).some(k=>/^\p{Ll}/u.test(tokens[k][0])&&(separatedForms.get(words[k])||[]).some(pair=>pair.prefix===p));
+        if(!particleOf(words[end],prior.start,prior.end))continue;
+        // (not when the first part already closes with a particle of its own verb — gapping: Peter zieht sich an und Anna sich aus; reviewer)
+        if(prior.end>prior.start&&particleOf(words[prior.end],prior.start,prior.end-1))continue;
+        clauses.splice(i,clauses.length-i,{start:prior.start,end,relation:prior.relation,insertions:clauses.slice(i).flatMap(c=>c.insertions||[])});
+        break;
+      }
       for(const c of clauses)c.relative=c.relation==='comma'&&['der','die','das','den','dem','dessen','deren'].includes(words[c.start])&&
         (!(forms.get(words[c.start+1])||[]).some(e=>e.type==='Nomen')||['dessen','deren'].includes(words[c.start]));
       return clauses;
@@ -6924,13 +6951,22 @@ function apostropheText(text) {
       const comparativeAt = k => k >= 0 && k < tokens.length && /^\p{Ll}/u.test(tokens[k][0]) && (irregularComparatives.has(norm(tokens[k][0])) || comparativeForms.has(norm(tokens[k][0])));
       return comparativeAt(j) && [[j+1, j+2], [j-1, j-2]].some(([u, k]) => norm(tokens[u]?.[0] ?? "") === "und" && comparativeAt(k) && norm(tokens[k][0]) !== w);
     }
-    // A genitive before its noun by form (the Saxon genitive; links chat, shared since EXPR_OPEN 40, advisor 20.12): a capital word in -s
-    // (not -ss) that is no noun form of ours in the Nominativ — Peters, Annas, Mamas, Deutschlands (not Haus, Kurs). The callers decide what
-    // must stand after it (a common noun of ours: Peters Meinung, Peters Entscheidung).
-    function saxonGenitiveAt(tokens, k) {
-      return /^\p{Lu}\p{Ll}+[^s]s$/u.test(tokens[k]?.[0] ?? "") &&
-        !(forms.get(norm(tokens[k][0])) || []).some(e => e.type === "Nomen" && norm(e.word) === norm(tokens[k][0]));
+    // A Saxon genitive at token k — the form only: a capital word in -s (not -ss) that is no Nominativ noun form of ours (Peters, Annas,
+    // Deutschlands), or a capital word in -s / -x / -z / -ß with an apostrophe right after it (Hans', Max', Fritz'). What stands around it —
+    // a determiner before it, an own noun after it — is the caller's (the nach window, the expressions' group before the verb; links 20.12)
+    function saxonGenitiveAt(sentence, tokens, k) {
+      const t = tokens[k]?.[0] ?? "";
+      if (/^\p{Lu}\p{Ll}*[sxzß]$/u.test(t) && /^['’]\s/u.test(tokenGap(sentence, tokens, k, k+1))) return true;
+      return /^\p{Lu}\p{Ll}+[^s]s$/u.test(t) && !(forms.get(norm(t)) || []).some(e => e.type === "Nomen" && norm(e.word) === norm(t));
     }
+    // An own plural at token n: the plural of a noun card of ours, also + n in the Dativ (Kinder, Kindern, Traditionen, Schritten).
+    function ownPluralNounAt(tokens, n) {
+      const w = norm(tokens[n]?.[0] ?? "");
+      return [...(forms.get(w) || []), ...(/n$/u.test(w) ? forms.get(w.slice(0,-1)) || [] : [])].some(e => e.type === "Nomen" &&
+        String(e.plural || "").split(/\s*,\s*/u).some(p => { const pl = norm(p); return pl !== norm(e.word) && (w === pl || w === pl + "n"); }));
+    }
+    // An own noun at token n — a noun card of ours by the form, or its plural (the noun after a Saxon genitive: Peters Meinung, Snapes Schritten).
+    const ownNounAt = (tokens, n) => (forms.get(norm(tokens[n]?.[0] ?? "")) || []).some(e => e.type === "Nomen") || ownPluralNounAt(tokens, n);
     function scanSeparableCandidates(word, context, secondary = false, pendingNouns = new Set(), nounEvidence = separableNounEvidence) {
       if (!context || !Number.isInteger(context.tokenOffset)) return [];
       const sentence = shoutedSentence(String(context.separableSentence || context.sentence || "")), tokens = sharedTokens(sentence,'scanSeparableCandidates',sentenceContext(String(context.sentence || '')));
@@ -7332,6 +7368,35 @@ function apostropheText(text) {
       // its particle: the scan goes on after it as without it, its words never count (Er rief, wie immer, seine Mutter an — anrufen; Er rief,
       // die Tür weit auf, nach seiner Mutter — rufen); the comma before it starts the insertion — the token before it → its last token
       const insertionEnd = new Map(insertedClauseSpans(sentence,tokens,"chain"));
+      // (a short comma insertion with no finite verb whose verb form is a participle — ehrlich gesagt, völlig erschöpft, gefolgt von seinem
+      // Hund — is no verb of its own between the verb and its particle: Er hört, ehrlich gesagt, auf — aufhören. Up to 6 words between two
+      // commas, not opened by a relative word / conjunction (insertedClauseOpenerAt), every verb form in it a participle (a form that is
+      // also finite — erschöpft — counts as the participle here), one at least: the token before the first comma → the insertion's last
+      // token, as insertionEnd. Advisor 20.12, class 1)
+      const participleInsertionEnd = a => {
+        if (a+2 >= tokens.length || !soft(a,a+1) || insertedClauseOpenerAt(sentence,tokens,a+1)) return -1;
+        let b = a+1; while (b+1 < tokens.length && b-a <= 6 && !hard(b,b+1) && !soft(b,b+1)) b++;
+        if (b-a > 6 || b+1 >= tokens.length || !soft(b,b+1)) return -1;
+        const rows = k => verbAnalyses.get(norm(tokens[k][0])) || [];
+        const verbs = indexRange(a+1,b).filter(k => /^\p{Ll}/u.test(tokens[k][0]) && rows(k).some(r => ["finite","participle","infinitive"].includes(r.kind)));
+        return verbs.length && verbs.every(k => rows(k).some(r => r.kind === "participle")) ? b : -1;
+      };
+      // (from token j to the end of the sentence: no lowercase verb form but a particle of the scan, no clause opener after a comma, no
+      // stop — a list / apposition / address running on to the particle)
+      const verblessToEnd = (j, possible) => {
+        if (insertedClauseOpenerAt(sentence,tokens,j)) return false;
+        for (let k = j; k < tokens.length; k++) {
+          if (k > j && (stops(k-1,k) || soft(k-1,k) && insertedClauseOpenerAt(sentence,tokens,k))) return false;
+          const w = norm(tokens[k][0]);
+          // (an imperative too — das bringt Kuchen, mach auf; a subject pronoun — so schließ ich …; a small word no dictionary knows may be a verb)
+          if (/^\p{Ll}/u.test(tokens[k][0]) && !possible.some(pair => pair.prefix === w) &&
+            ((verbAnalyses.get(w) || []).some(r => ["finite","participle","infinitive","imperative"].includes(r.kind)) || SUBJECT_PRONOUNS.has(w) && w !== "sie" && w !== "es" ||
+              !forms.has(w) && !lemmas.has(w) && !(verbAnalyses.get(w) || []).length && !(modifiers.get(w) || []).length &&
+              !prepositions.has(basePreposition(w)) && !contractionPrepositionOf(w) && !determinerFeatures(w) && !ownAdjectiveForm(w) && !/end(?:e[mnrs]?)?$/u.test(w) && !/^\d/u.test(w))) return false;
+          if (k === tokens.length-1 || hard(k,k+1)) return true;
+        }
+        return true;
+      };
       for (let i = 0; i < tokens.length-1; i++) {
         // (a derived du imperative only opens its clause — Hör auf!, …, und komm mit — never inside it: Ich hör … auf is the colloquial ich form,
         // already a form of the card when it is one)
@@ -7412,11 +7477,18 @@ function apostropheText(text) {
         // Sein before a noun or an adjective is the possessive (Sein Kopf fühlte sich an).
         if (tokens.slice(start,i).some((t,k) => !possessiveSein(start+k) && (forms.get(norm(t[0])) || []).some(e => e.type === "Verb" &&
           ["haben","sein","werden","können","müssen","dürfen","sollen","wollen","mögen","möchten","lassen"].includes(e.word)))) continue;
-        let crossed = secondary, joined = -1;
+        // (a comma after which the sentence runs on to its end with no verb form, no clause opener — a list or an apposition: in Spanien, in
+        // Italien … vor; an der Küste, in einem Dorf, nieder; Hör, Peter, auf! — leaves the pair whole when its particle ends the sentence;
+        // a particle with more after it — Er rief, die Tür weit auf, nach … — stays crossed. Advisor 20.12, class 2)
+        let crossedReal = secondary, listCrossed = false, joined = -1;
         for (let j = i+1; j < tokens.length; j++) {
           if (insertionEnd.has(j-1)) { joined = j = insertionEnd.get(j-1); continue; }
+          { const e = j-1 !== joined ? participleInsertionEnd(j-1) : -1; if (e > 0) { joined = j = e; continue; } }
           if (stops(j-1,j)) break;
-          if (soft(j-1,j) && j-1 !== joined) crossed = true;
+          // (a comma only — a dash insertion stays crossed: Er kommt – endlich – an)
+          if (soft(j-1,j) && j-1 !== joined) { if (/^\s*,[^–—-]*$/u.test(gap(j-1,j)) && verblessToEnd(j, possible)) listCrossed = true; else crossedReal = true; }
+          // (a hyphen right after the word — aus - und wieder aufzubauen, aus- und abzubauen — makes it a cut word, not the closing particle)
+          const crossed = crossedReal || listCrossed && !(j === tokens.length-1 || hard(j,j+1) && !/^\s*-/u.test(gap(j,j+1)));
           { const k = numeralGroupAfterEin(j, possible); if (k > 0) { j = k; continue; } }
           // A particle must close its local segment; otherwise it may be a preposition.
           // A number, #, % or an opening quote right after the word is its prepositional object (stieg auf 219, ab 1. Januar, mit 6:4, kam auf über
@@ -7640,10 +7712,9 @@ function apostropheText(text) {
           const pluralDativeNoun = n => { const w = norm(tokens[n][0]);
             return [...(forms.get(w) || []), ...(/n$/u.test(w) ? forms.get(w.slice(0,-1)) || [] : [])].some(e => e.type === "Nomen" &&
               String(e.plural || "").split(/\s*,\s*/u).some(p => { const pl = norm(p); return pl !== norm(e.word) && w === pl + "n"; })); };
-          const pluralNoun = n => { const w = norm(tokens[n][0]);
-            return [...(forms.get(w) || []), ...(/n$/u.test(w) ? forms.get(w.slice(0,-1)) || [] : [])].some(e => e.type === "Nomen" &&
-              String(e.plural || "").split(/\s*,\s*/u).some(p => { const pl = norm(p); return pl !== norm(e.word) && (w === pl || w === pl + "n"); })); };
-          const saxonGenitive = k => saxonGenitiveAt(tokens, k);
+          const pluralNoun = n => ownPluralNounAt(tokens, n);
+          // (the shared saxonGenitiveAt right before the group: Peters, Annas, Deutschlands, Hans')
+          const saxonGenitive = k => saxonGenitiveAt(sentence, tokens, k);
           // The Dativ (or a case not shown) of the group whose noun is n, outside a preposition.
           const dativeGroupAt = n => {
             if (n <= i || !/^\p{Lu}/u.test(tokens[n][0])) return false;
@@ -7659,9 +7730,12 @@ function apostropheText(text) {
                   external.some(r => r.number === "singular" && r.gender === "feminine" && r.case === "dative"));
             }
             let d = n-1; while (d > i && /^\p{Ll}/u.test(tokens[d][0]) && !determinerFeatures(tokens[d][0]) && spaced(d,d+1)) d--;
-            if (d <= i || !spaced(d,d+1) || prepositions.has(basePreposition(tokens[d-1]?.[0] ?? ""))) return false;
+            // (a preposition right before the group, in the same stretch — not across a comma: den Gang entlang, Snapes Schritten nach)
+            // (Hans' Meinung — the apostrophe after the genitive)
+            if (d <= i || !(spaced(d,d+1) || saxonGenitive(d) && /^['’]\s+$/u.test(gap(d,d+1))) || spaced(d-1,d) && prepositions.has(basePreposition(tokens[d-1]?.[0] ?? ""))) return false;
             // (a Saxon genitive only before a common noun of ours — Peters Meinung; not a full name: Dann kam Klaus Meier nach)
-            if (saxonGenitive(d)) return !determinerFeatures(tokens[d-1]?.[0] ?? "") && (forms.get(norm(tokens[n][0])) || []).some(e => e.type === "Nomen");
+            // (its plural of ours too — Snapes Schritten)
+            if (saxonGenitive(d)) return !(spaced(d-1,d) && determinerFeatures(tokens[d-1]?.[0] ?? "")) && ownNounAt(tokens, n);
             const features = determinerFeatures(tokens[d][0]);
             if (!features) return false;
             if (/^(?:den|\p{Ll}+en)$/u.test(norm(tokens[d][0])) && pluralDativeNoun(n) || determinerCasesOf(tokens, n, k => k > d-1).has("dative")) return true;
@@ -26089,8 +26163,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // labels; null — a subject (a pronoun, a determiner, jeder / niemand …, a name or an unknown capital word) or the form opens its part
         // with words after it (Entdeckt die Welt!, Trainiert jeden Tag! — the Imperativ rules) → as before. The subject words are the ones
         // of emptySubjectSlot.
+        // (a separated verb tapped on its particle — gehört … an — looks for the subject around its verb form, not the particle: the part of
+        // the particle after a comma insertion holds no subject; advisor 20.12, class 1)
         const participleSubject = () => {
-          const sentence = String(context?.sentence || ""), tokens = sharedTokens(sentence, "formFeatures"), at = clickedTokenIndex(tokens, context?.tokenOffset, word);
+          const verbSpan = separableSpans ? sources.get("Partizip II") : null;
+          const sentence = String(context?.sentence || ""), tokens = sharedTokens(sentence, "formFeatures"),
+            at = verbSpan ? clickedTokenIndex(tokens, verbSpan.start, verbSpan.form) : clickedTokenIndex(tokens, context?.tokenOffset, word);
           if (at < 0) return null;
           const {start, end} = partSpanAt(sentence, tokens, at, PARTICIPLE_SUBJECT_PART);
           let first = start; while (first < at && CLAUSE_COORDINATOR_WORD.test(norm(tokens[first][0]))) first++;
@@ -28244,7 +28322,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // apostrophe — Hans' Entscheidung; a determiner in the Genitiv and its noun in -s — des Königs Entscheidung)
         else if (j > 0 && clause[j-1] === clause[i] && (forms.get(keys[i]) || []).some(e => e.type === "Nomen")) {
           const g = j - 1, single = g === 0 || clause[g-1] !== clause[i] || !determinerFeatures(tokens[g-1][0]);
-          if (saxonGenitiveAt(tokens, g) && single || /^\p{Lu}\p{Ll}*[sxzß]$/u.test(tokens[g][0]) && /^['’]\s/u.test(tokenGap(sentence, tokens, g, g+1)) && single) {
+          if (saxonGenitiveAt(sentence, tokens, g) && single) {
             j = g; if (j > 0 && clause[j-1] === clause[i] && bareNameAt(j-1) && !(forms.get(keys[j-1]) || []).length) j--;
           } else if (/^\p{Lu}\p{Ll}+e?s$/u.test(tokens[g][0]) && g > 0 && clause[g-1] === clause[i] &&
             (determinerFeatures(tokens[g-1][0]) || []).some(f => f.case === "genitive")) j = g - 1;
