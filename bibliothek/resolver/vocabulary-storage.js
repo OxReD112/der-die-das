@@ -36,7 +36,9 @@
     if (entry.dictionaryId != null) return JSON.stringify(["main", String(entry.dictionaryId)]);
     // Unresolved forms stay separate until the resolver establishes a lemma.
     const resolved = entry.source === "fallback" && norm(entry.lemma);
-    return JSON.stringify([resolved ? "fallback" : "unresolved", norm(resolved || entry.form).toLowerCase(), norm(entry.pos)]);
+    // (20.12) two cards of one word read by different splits in a window (Schalloch: Schal + Loch / Schall + Loch) — the split keeps them apart
+    const split = resolved && typeof entry.splitIdentity === "string" && entry.splitIdentity ? [entry.splitIdentity] : [];
+    return JSON.stringify([resolved ? "fallback" : "unresolved", norm(resolved || entry.form).toLowerCase(), norm(entry.pos), ...split]);
   }
   function occurrence(input) {
     const loc = input.location;

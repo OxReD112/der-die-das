@@ -7,8 +7,10 @@
   const POS_LABELS = {verb:'Verb',noun:'Nomen',pron:'Pronomen',adj:'Adjektiv',adv:'Adverb'};
   // The German part-of-speech label of a candidate.
   const pos = c => POS_LABELS[c.pos] || c.posLabel || c.pos;
-  // The group key of a candidate: lemma, part of speech and (own cards) dictionary id.
-  const key = c => `${norm(c.lemma)}:${pos(c)}${c.source === 'main' && c.dictionaryId ? ':' + c.dictionaryId : ''}`;
+  // The group key of a candidate: lemma, part of speech and (own cards) dictionary id; a word read by its parts — its split too (Schalloch:
+  // Schal + Loch and Schall + Loch are two cards of the window, advisor 20.12).
+  const key = c => `${norm(c.lemma)}:${pos(c)}${c.source === 'main' && c.dictionaryId ? ':' + c.dictionaryId : ''}` +
+    (c.formation?.kind === 'compound' && Array.isArray(c.formation.parts) ? ':' + c.formation.parts.map(p => norm(p.lemma)).join('+') : '');
   // Candidates grouped by key, each group with its rows and its first candidate.
   function groups(candidates) {
     const result = new Map();

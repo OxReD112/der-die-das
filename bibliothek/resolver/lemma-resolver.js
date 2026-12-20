@@ -1457,14 +1457,16 @@ function apostropheText(text) {
     };
     // The readings of a first part s (at least min letters): bound and numeral parts, a two-letter noun, own and external words, plurals,
     // linking elements, a dropped -e, verb stems — each with its rank (lower first).
-    async function modifier(s, min) {
+    async function modifier(s, min, closedFirst = false) {
       if (s.length === 2) return await twoLetterFirst(s);
       const boundRecord = dict.boundFirst ? dict.boundFirst(s) : null, bound = boundRecord && await boundRecord;
       if (bound) return [{pos: 'Präfix', lemma: s, source: 'bound', form: false, text: s, link: '', bound: true, rank: 0, ru: bound.ru || '',
         en: bound.meanings.join('; '), ownText: true, boundFirst: true, ...(bound.lightId != null ? {lightId: bound.lightId} : {})}];
       if (NUMERAL_FIRST[s]) return [{pos: 'Zahlwort', lemma: s, source: 'bound', form: false, text: s, link: '', bound: true, numeral: true, rank: 0,
         ru: NUMERAL_FIRST[s].ru, en: NUMERAL_FIRST[s].en}];
-      if (dict.blocked(s)) return [];
+      // (advisor 20.12) a preposition or an adverb card of ours as the first part of the word (Neben + Verdienst, Zwischen + Bericht, Selbst +
+      // Hilfe) — the closed class by its card, not a list; only in the last try of analyse (closedFirst) and only at the start of the word
+      if (dict.blocked(s)) return closedFirst && dict.closedFirst ? dict.closedFirst(s) : [];
       await warm(modifierSpellings(s, min));
       const out = [];
       const formsOfWhole = new Set((await readings(s, ['Nomen'])).filter(r => r.form).map(r => norm(r.lemma)));
@@ -1496,6 +1498,10 @@ function apostropheText(text) {
       }
       out.sort((x, y) => x.rank - y.rank || ownFirst(x, y) || (x.pos === 'Nomen' ? 0 : 1) - (y.pos === 'Nomen' ? 0 : 1));
       await withRu(out);
+      // (the last try, the start of the word: our noun of the spelling keeps the other reading of the spelling as its second one — Ober
+      // «официант» · ober «верхний», closedFirstOther)
+      const other = closedFirst && out[0] && out[0].source === 'main' && out[0].pos === 'Nomen' && !out[0].link && !out[0].alt && norm(out[0].lemma) === s && dict.closedFirstOther ? dict.closedFirstOther(s) : null;
+      if (other) out[0] = {...out[0], alt: other};
       // An external spelling without a Russian meaning gives way to the same word with a linking -s / -n (Liebling(s)-, not «lieblings»).
       if (out[0] && !out[0].ru && !out[0].link && out[0].source === 'fallback') {
         const linked = out.find(r => r.ru && ['s', 'es', 'n', 'ens', 'ns'].includes(r.link));
@@ -1844,7 +1850,9 @@ function apostropheText(text) {
       // The head readings of a spelling, cached per spelling and minimum length.
       const headOf = (s, min) => { const k = s + '|' + min; if (!heads.has(k)) heads.set(k, head(s, noun, min, neuter, dative)); return heads.get(k); };
       // The modifier readings of a spelling, cached per spelling and minimum length.
-      const modOf = (s, min) => { const k = s + '|' + min; if (!mods.has(k)) mods.set(k, modifier(s, min)); return mods.get(k); };
+      // (the first part of the word may be a preposition / an adverb card in the last try: ctx.closedFirst)
+      const modOf = (s, min, first = false) => { const closed = first && !!ctx.closedFirst, k = s + '|' + min + (closed ? '|c' : '');
+        if (!mods.has(k)) mods.set(k, modifier(s, min, closed)); return mods.get(k); };
       const cuts = [];
       const two = w.length >= 6 && (await twoLetterFirst(w.slice(0, 2))).length > 0;
       if (two) cuts.push([2, 2]);
@@ -1855,7 +1863,7 @@ function apostropheText(text) {
       const cutHeads = await Promise.all(cuts.map(([, h0]) => headOf(w.slice(h0), 3)));
       await Promise.all(cuts.map(([i], k) => {
         const hs = cutHeads[k];
-        return hs.length && (noun || adjHead(hs, ctx)) ? modOf(w.slice(0, i), 3) : null;
+        return hs.length && (noun || adjHead(hs, ctx)) ? modOf(w.slice(0, i), 3, true) : null;
       }));
       // Old spelling with two consonants for three (Schalloch = Schall + Loch): the head may share the doubled consonant;
       // with an ordinary split as well (Schal + Loch) the word has two splits — no card.
@@ -1868,13 +1876,13 @@ function apostropheText(text) {
           // Stau + Becken / Staub + Ecke — two last parts, no split
           // (a first part that is no way of its own — a linking -s after a full vowel, a plural in -s — does not make an undecided cut:
           // Pharma(s) + Parte; advisor 9.12)
-          if (!hs.length) { if (hs.undecided && noun && !shared && (await modOf(w.slice(0, i), 3)).some(m => !noFirstWay(m))) undecided.push(h0); continue; }
+          if (!hs.length) { if (hs.undecided && noun && !shared && (await modOf(w.slice(0, i), 3, true)).some(m => !noFirstWay(m))) undecided.push(h0); continue; }
           // An adjective with an ending stands before a noun; one without an ending does not (Zwergenreich Moria is a name).
           // When the first head does not fit, a comparative / superlative head may (ward nur noch goldgieriger).
           const head = noun ? hs[0] : adjHead(hs, ctx);
           if (!head) continue;
           // A verb stem never shares the consonant (Kommandantin is not Komm + Mandantin; Schwimmeister is not split).
-          const ms = (await modOf(w.slice(0, i), 3)).filter(m => !shared || !m.stem);
+          const ms = (await modOf(w.slice(0, i), 3, true)).filter(m => !shared || !m.stem);
           if (!ms.length) continue;
           const parts = [ms[0], headPart(head, w.slice(h0))];
           // das Stühlerücken, das Zeitunglesen: a plural object before an infinitive is a nominalized verb phrase.
@@ -1885,11 +1893,22 @@ function apostropheText(text) {
             // without a sign of a noun the last part -reich is the half-suffix «богатый (чем-то)» (Goldreich — the word could be the adjective
             // goldreich); das Reich only with a sign of a noun (das Königreich, im Goldreich der Zwerge)
             if (ok === 'maybe' && norm(parts[1].lemma) === 'reich') parts[1] = {pos: 'Adjektiv', lemma: 'reich', source: 'main', form: false, text: 'reich', ending: '', half: true, ru: 'reich', en: 'reich', surface: parts[1].surface};
-            if (ok) splits.push({w, at: [h0], parts, ...(ok === 'maybe' ? {maybeName: true} : {})});
-            else blocked.push({w, at: [h0], parts});
+            if (ok) splits.push({w, at: [h0], parts, ...(ok === 'maybe' ? {maybeName: true} : {}), ...(shared ? {shared: true} : {})});
+            else blocked.push({w, at: [h0], parts, ...(shared ? {shared: true} : {})});
           }
         }
       }
+      // (advisor 20.12) the old spelling — three consonants written as two (Schiffahrt = Schiff + Fahrt) — alone when no ordinary split
+      // exists; beside an ordinary split the form does not choose (Splittermine — Splitter + Mine / Splitt + Termine, Schalloch, Wetturnen):
+      // the ordinary split, marked oldSpelling — the card adds the old-spelling split as the second card of the window (ctx.oldSpelling
+      // asks for that one)
+      // (not when the old-spelling split names the same parts as an ordinary one — Fluss + Sohle in Flusssohle, Thron + Nachfolge in
+      // Thronnachfolge, Liebling(s) / lieblings- in Lieblingssendung: one reading, the ordinary split; a linking -s is no part of a lemma)
+      const partsOf = x => x.parts.map(p => norm(p.lemma).replace(/s$/u, '')).join('+');
+      const oldSpelling = splits.some(x => x.shared && !splits.some(y => !y.shared && partsOf(y) === partsOf(x))) && splits.some(x => !x.shared);
+      // keep the ordinary splits — or, for the second card of the window (ctx.oldSpelling), the old-spelling ones
+      const keepSplits = wantOld => { for (const list of [splits, blocked]) list.splice(0, list.length, ...list.filter(x => !!x.shared === wantOld)); };
+      if (splits.some(x => !x.shared)) keepSplits(oldSpelling && !!ctx.oldSpelling);
       let result = null;
       if (splits.length && undecided.some(at => splits.every(x => at < x.at[0]))) return {ambiguous: [...splits]};
       // A word that splits into known parts in more than one way is not split — also when the other way is one the context does not allow
@@ -1903,6 +1922,7 @@ function apostropheText(text) {
         result = c && splits.includes(c) ? (c.parts.every(p => p.ru) ? c : {noRu: c, ways: new Set([...all.filter(x => x === c || !noFirstWay(x.parts[0])).map(x => x.at[0]), ...undecided]).size})
           : shift && splits.includes(shift) ? shift : {ambiguous: all};
       }
+      if (result && oldSpelling) (result.noRu || result).oldSpelling = true;
       if (result && !result.noRu) return result;
       // Three parts: only when two fail; every part at least 4 letters; exactly one split; nouns only (sozialpsychologisch is not sozial +
       // Psycho + logisch). A two-part split without a Russian meaning keeps its head (Biberfell + Mantel -> Biber + Fell + Mantel), never
@@ -1913,13 +1933,13 @@ function apostropheText(text) {
       const firstPart = r => !r.stem && !r.drop, pairs = [];
       for (let i = 4; i <= w.length - 8; i++) for (let j = i + 4; j <= w.length - 4; j++) if (keep === null || j === keep) pairs.push([i, j]);
       const withHead = (await Promise.all(pairs.map(([, j]) => headOf(w.slice(j), 4)))).map((hs, k) => hs.length ? pairs[k] : null).filter(Boolean);
-      const m1s = await Promise.all(withHead.map(([i]) => modOf(w.slice(0, i), 4)));
+      const m1s = await Promise.all(withHead.map(([i]) => modOf(w.slice(0, i), 4, true)));
       await Promise.all(withHead.map(([i, j], k) => m1s[k].some(firstPart) ? modOf(w.slice(i, j), 4) : null));
       for (let i = 4; i <= w.length - 8; i++) for (let j = i + 4; j <= w.length - 4; j++) {
         if (keep !== null && j !== keep) continue;
         const hs = await headOf(w.slice(j), 4);
         if (!hs.length) continue;
-        const m1 = (await modOf(w.slice(0, i), 4)).filter(firstPart);
+        const m1 = (await modOf(w.slice(0, i), 4, true)).filter(firstPart);
         if (!m1.length) continue;
         const m2 = (await modOf(w.slice(i, j), 4)).filter(firstPart);
         if (!m2.length) continue;
@@ -2158,7 +2178,14 @@ function apostropheText(text) {
       }
       const d = await derivation(w, noun, ctx);
       // Several splits: no card, and not a name either (the caller stops).
-      return d ? {derivation: d} : c && c.ambiguous ? {ambiguous: true} : null;
+      if (d) return {derivation: d};
+      if (c && c.ambiguous) return {ambiguous: true};
+      // (advisor 20.12) nothing found: the last try with a preposition / an adverb card of ours as the first part (Nebenverdienst)
+      // A verb infinitive after it is a nominalized verb of that particle (das Entlanglaufen, das Mitkommen), not a compound.
+      if (!noun || ctx.closedFirst || ctx.title) return null;
+      const last = await analyse(w, noun, {...ctx, closedFirst: true}), parts = last?.compound?.parts;
+      if (parts && ['Präposition', 'Adverb'].includes(parts[0].pos) && (await readings(norm(parts.at(-1).text), ['Verb'], true)).length) return null;
+      return last;
     }
     // a first part known only as a verb stem or a noun without its -e (the stub of «X- und Y»: Brat- und Pellkartoffeln)
     const stemOrDroppedE = async a => (await stemVerbReadings(a)).length > 0 || (await droppedEReadings(a)).length > 0;
@@ -6087,6 +6114,38 @@ function apostropheText(text) {
         wordFormationReadings.set(s,rows);
         return rows;
       };
+      // (advisor 20.12) the first part of a word in the last try of analyse: an own card of the spelling — a preposition or an adverb (Neben +
+      // Verdienst, Zwischen + Bericht); a noun card of the same spelling together with the other reading as the second one of the part
+      // (p.alt, as Fließ- / fließen: Ober «официант» · ober «верхний», Weg «путь» · weg «прочь»), a preposition / adverb with the adjective
+      // of its -e the same way (unter · untere); the card of that very spelling (drauf is no
+      // darauf), three letters only a verb particle (mit, vor — not per, pro, gar). An adverb or preposition in -s / -ns / -es whose rest is
+      // our noun is that noun with its linking letters first (Name + ns in Namensetiketten, Recht + s), the adverb its second reading.
+      const CLOSED_FIRST_POS = {Nomen:"Nomen", preposition:"Präposition", Adverb:"Adverb", Adjektiv:"Adjektiv"};
+      function closedFirstReadings(s) {
+        const reading = (e, text, link) => ({pos:CLOSED_FIRST_POS[e.type], lemma:e.word, source:"main", form:false, entry:e, text, link, rank:0,
+          ru:String(e.translation_ru || ""), en:String(e.translation_en || "")});
+        for (const link of ["ns","es","s"]) {
+          const stem = s.endsWith(link) ? s.slice(0, -link.length) : "", noun = stem && (lemmas.get(stem) || []).find(e => e.type === "Nomen" && norm(e.word) === stem);
+          // (the adverb stays the second reading of the part: Link(s) · links in Linkspartei, Recht(s) · rechts — the form does not choose)
+          const adverb = noun && closedFirstOther(s);
+          if (noun) return [adverb ? {...reading(noun, stem, link), alt:adverb} : reading(noun, stem, link)];
+        }
+        if (s.length <= 3 && !WORD_FORMATION_PARTICLES.has(s)) return [];
+        const noun = (lemmas.get(s) || []).find(e => e.type === "Nomen" && norm(e.word) === s), other = closedFirstOther(s);
+        if (!noun && !other) return [];
+        if (noun) return [other ? {...reading(noun, s, ""), alt:other} : reading(noun, s, "")];
+        // (a preposition / an adverb with an adjective card of its -e beside it: both — unter «под» · untere «нижний», hinter · hintere)
+        const adjective = other.pos !== "Adjektiv" && (lemmas.get(s + "e") || []).find(x => x.type === "Adjektiv" && norm(x.word) === s + "e");
+        return [adjective ? {...other, alt:reading(adjective, s, "")} : other];
+      }
+      // The other reading of a first part beside a noun card of its spelling: an own preposition, adverb or adjective card of the spelling, the
+      // adjective also with its -e (ober- of obere «верхний», inner- of innere); null when there is none
+      function closedFirstOther(s) {
+        const e = (lemmas.get(s) || []).find(x => ["preposition","Adverb","Adjektiv"].includes(x.type) && norm(x.word) === s) ||
+          (lemmas.get(s + "e") || []).find(x => x.type === "Adjektiv" && norm(x.word) === s + "e");
+        return e ? {pos:CLOSED_FIRST_POS[e.type], lemma:e.word, source:"main", form:false, entry:e, text:s, link:"", rank:0,
+          ru:String(e.translation_ru || ""), en:String(e.translation_en || "")} : null;
+      }
       // Is the spelling only a closed-class word (no noun or adjective reading)?
       const closed = s => (lemmas.get(s) || []).some(e => !WORD_FORMATION_POS.has(e.type)) && !(lemmas.get(s) || []).some(e => e.type === "Nomen" || e.type === "Adjektiv");
       return {
@@ -6108,6 +6167,9 @@ function apostropheText(text) {
           return {word:s.charAt(0).toUpperCase() + s.slice(1),source:"fallback",en:g.meanings.join("; "),gender:g.noun?.article || null};
         },
         blocked:s => WORD_FORMATION_PARTICLES.has(s) || closed(s),
+        // an own card as the first part in the last try (createWordFormation modifier): closedFirstReadings
+        closedFirst:closedFirstReadings,
+        closedFirstOther,
         // the external dictionary has a name of this spelling (Schwarzwald, Goldstein)
         name:async s => { try { return ((await fallback.lookupFacts(s)).groups || []).some(g => g.pos === "name"); } catch (_) { return false; } },
         // (19.12, batch 369) a light record «spelling-» with bound_first: the part, always and first (no free word of the same meaning)
@@ -6365,6 +6427,7 @@ function apostropheText(text) {
       if (dimBase) ctx.dimBase = dimBase;
       // ((в) composition: the record already says what the word is — the clause around it need not show it: Am achten Spieltag)
       if (options.ignoreRecord && !(ctx.det || ctx.adj || ctx.contraction || ctx.prep)) { ctx.bare = false; ctx.name = false; ctx.nameSlot = false; ctx.adj = true; }
+      if (options.oldSpelling) ctx.oldSpelling = true;
       let noun = capital, found = await wordFormationCore.analyse(w,noun,ctx);
       if (found?.ambiguous) return null;
       if (capital && clauseInitial(context.sentence,context.tokenOffset)) {
@@ -6550,8 +6613,14 @@ function apostropheText(text) {
       const candidate = {source:"fallback",lemma,pos:noun ? "noun" : "adj",posLabel:noun ? "Nomen" : "Adjektiv",translation,formation,
         ...(degree ? {formationDegree:degree,formFeatures:{degree}} : {}),
         item:{...item,translation_en:translation.en,translation_ru:translation.ru}};
+      // (the split in the old spelling beside the ordinary one — Splitt + Termine beside Splitter + Mine: the second card of the window,
+      // nothing chosen — resolveInternal)
+      if (found.compound?.oldSpelling && !options.oldSpelling) {
+        const other = await wordFormationCandidate(word,context,{...options,oldSpelling:true}).catch(() => null);
+        if (other?.formation) candidate.oldSpellingOther = other;
+      }
       // (the other twin of the head, for the window: the same word with the feminine head card)
-      if (twinOther) {
+      else if (twinOther) {
         const other = await wordFormationCandidate(word,context,{...options,twinHead:twinOther}).catch(() => null);
         if (other?.formation?.gender && other.formation.gender !== formation.gender) candidate.twinOther = other;
       }
@@ -24015,7 +24084,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       if (!resolution.candidates.length && !unresolvedMeanings.length && !formNotes.length && !error) {
         const formed = await wordFormationCandidate(word,context);
-        if (formed) selection.override(resolution,'word-formation',{selected:formed,candidates:[formed,...(formed.twinOther ? [formed.twinOther] : [])],evidence:'word-formation'});
+        // (an ordinary split beside one in the old spelling: the window of both, the ordinary first — Splittermine, Schalloch, Wetturnen)
+        // (each card keeps its split in its identity: the reader's choice of the second one is saved as that one — vocabulary-storage.js)
+        if (formed?.oldSpellingOther) selection.override(resolution,'word-formation',{selected:null,candidates:[formed,formed.oldSpellingOther].map(c =>
+          ({...c,splitIdentity:c.formation.parts.map(p => norm(p.lemma)).join('+')})),evidence:'word-formation-old-spelling'});
+        else if (formed) selection.override(resolution,'word-formation',{selected:formed,candidates:[formed,...(formed.twinOther ? [formed.twinOther] : [])],evidence:'word-formation'});
         // (a compound with a twin head in the passive: the window, the masculine first — as the twin itself, Der Kunde wurde bedient)
         if (formed?.twinOther) resolution.status = 'ambiguous';
         // a word in a name slot (»Nein«, sagte Kaltwasser; Herr …, a given name before it) stays «не нашёл»: the whole
@@ -35260,6 +35333,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         for (const full of COLLOQUIAL_JOINED[colloquial[1].toLocaleLowerCase("de-DE")]) {
           const target = (/^\p{Lu}/u.test(colloquial[1]) ? full[0].toUpperCase() + full.slice(1) : full) + colloquial[2];
           const read = await readAs(word, context, target, []);
+          // (a split of the full spelling whose first part is not that particle is no reading of the short one — Rangers is no her + Anger)
+          const parts = (read?.selected || read?.preferred)?.formation?.kind === "compound" ? (read.selected || read.preferred).formation.parts : null;
+          if (parts && norm(String(parts[0].text || "")) !== full) continue;
           if ((read?.candidates || []).length) { read.formReference = {...read.formReference, colloquial:true}; return read; }
         }
         return result;
