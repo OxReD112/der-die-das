@@ -6924,6 +6924,13 @@ function apostropheText(text) {
       const comparativeAt = k => k >= 0 && k < tokens.length && /^\p{Ll}/u.test(tokens[k][0]) && (irregularComparatives.has(norm(tokens[k][0])) || comparativeForms.has(norm(tokens[k][0])));
       return comparativeAt(j) && [[j+1, j+2], [j-1, j-2]].some(([u, k]) => norm(tokens[u]?.[0] ?? "") === "und" && comparativeAt(k) && norm(tokens[k][0]) !== w);
     }
+    // A genitive before its noun by form (the Saxon genitive; links chat, shared since EXPR_OPEN 40, advisor 20.12): a capital word in -s
+    // (not -ss) that is no noun form of ours in the Nominativ — Peters, Annas, Mamas, Deutschlands (not Haus, Kurs). The callers decide what
+    // must stand after it (a common noun of ours: Peters Meinung, Peters Entscheidung).
+    function saxonGenitiveAt(tokens, k) {
+      return /^\p{Lu}\p{Ll}+[^s]s$/u.test(tokens[k]?.[0] ?? "") &&
+        !(forms.get(norm(tokens[k][0])) || []).some(e => e.type === "Nomen" && norm(e.word) === norm(tokens[k][0]));
+    }
     function scanSeparableCandidates(word, context, secondary = false, pendingNouns = new Set(), nounEvidence = separableNounEvidence) {
       if (!context || !Number.isInteger(context.tokenOffset)) return [];
       const sentence = shoutedSentence(String(context.separableSentence || context.sentence || "")), tokens = sharedTokens(sentence,'scanSeparableCandidates',sentenceContext(String(context.sentence || '')));
@@ -7636,9 +7643,7 @@ function apostropheText(text) {
           const pluralNoun = n => { const w = norm(tokens[n][0]);
             return [...(forms.get(w) || []), ...(/n$/u.test(w) ? forms.get(w.slice(0,-1)) || [] : [])].some(e => e.type === "Nomen" &&
               String(e.plural || "").split(/\s*,\s*/u).some(p => { const pl = norm(p); return pl !== norm(e.word) && (w === pl || w === pl + "n"); })); };
-          // (a capital word in -s that is no noun form of ours in the Nominativ, right before the group: Peters, Annas, Deutschlands)
-          const saxonGenitive = k => /^\p{Lu}\p{Ll}+[^s]s$/u.test(tokens[k][0]) &&
-            !(forms.get(norm(tokens[k][0])) || []).some(e => e.type === "Nomen" && norm(e.word) === norm(tokens[k][0]));
+          const saxonGenitive = k => saxonGenitiveAt(tokens, k);
           // The Dativ (or a case not shown) of the group whose noun is n, outside a preposition.
           const dativeGroupAt = n => {
             if (n <= i || !/^\p{Lu}/u.test(tokens[n][0])) return false;
@@ -28234,6 +28239,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         while (j > 0 && clause[j-1] === clause[i] && /^\p{Ll}/u.test(tokens[j-1][0]) && !determinerAt(tokens, keys, clause, j-1) &&
           !verbRowsAt(tokens, j-1).some(r => r.kind === "finite") && !prepositions.has(basePreposition(tokens[j-1][0])) && !PERSONAL_PRONOUN_WORD.test(keys[j-1])) j--;
         if (j > 0 && clause[j-1] === clause[i] && determinerAt(tokens, keys, clause, j-1)) j--;
+        // (a genitive before the noun of our card is the group's own, in the place of its determiner (EXPR_OPEN 40, advisor 20.12): the shared
+        // saxonGenitiveAt — Peters Entscheidung, with a first name before it: Peter Müllers Entscheidung; a name in -s / -x / -z with the
+        // apostrophe — Hans' Entscheidung; a determiner in the Genitiv and its noun in -s — des Königs Entscheidung)
+        else if (j > 0 && clause[j-1] === clause[i] && (forms.get(keys[i]) || []).some(e => e.type === "Nomen")) {
+          const g = j - 1, single = g === 0 || clause[g-1] !== clause[i] || !determinerFeatures(tokens[g-1][0]);
+          if (saxonGenitiveAt(tokens, g) && single || /^\p{Lu}\p{Ll}*[sxzß]$/u.test(tokens[g][0]) && /^['’]\s/u.test(tokenGap(sentence, tokens, g, g+1)) && single) {
+            j = g; if (j > 0 && clause[j-1] === clause[i] && bareNameAt(j-1) && !(forms.get(keys[j-1]) || []).length) j--;
+          } else if (/^\p{Lu}\p{Ll}+e?s$/u.test(tokens[g][0]) && g > 0 && clause[g-1] === clause[i] &&
+            (determinerFeatures(tokens[g-1][0]) || []).some(f => f.case === "genitive")) j = g - 1;
+        }
         return mainClauseFirstPlace(sentence, tokens, keys, clause, opening, i, j);
       };
       // `nominative_subject: true` (advisor 8.12, Б1; 074–076 with the noun first: Welche Entscheidung hast du getroffen?, Die Entscheidung hat der
