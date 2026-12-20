@@ -6967,6 +6967,20 @@ function apostropheText(text) {
     }
     // An own noun at token n — a noun card of ours by the form, or its plural (the noun after a Saxon genitive: Peters Meinung, Snapes Schritten).
     const ownNounAt = (tokens, n) => (forms.get(norm(tokens[n]?.[0] ?? "")) || []).some(e => e.type === "Nomen") || ownPluralNounAt(tokens, n);
+    // At most one noun phrase in the part besides the words skipped — the subject alone, no object (a personal / reflexive pronoun, a capital
+    // noun or name that is no adverb, conjunction or subordinator; a capital after a capital is the same phrase): Er wird verlegen, Der Mann
+    // wird verlegen — yes; weil er das Treffen verlegen wird, Er wird es sich überlegen — no (werden + an infinitive that is also an
+    // adjective; links 20.12)
+    // (a dative pronoun is no object of its own here — Er wird ihm bald überlegen: überlegen takes the dative as the adjective; a pronoun
+    // object — das, alles, nichts — counts; a determiner-like das / dies / dieses / einen before a capital noun is that noun's phrase: weil
+    // das Kind verlegen wird; a capital word at the start goes by the capital rule, once)
+    const NOUN_PHRASE_PRONOUN = /^(?:ich|du|er|sie|es|wir|ihr|man|mich|dich|sich|uns|euch|ihn|das|dies|dieses|alles|etwas|nichts|jemanden|niemanden|einen|was)$/u;
+    function subjectOnlyPhrase(tokens, indices, skip) {
+      return indices.filter(k => !skip.includes(k) && (/^\p{Ll}/u.test(tokens[k][0]) && NOUN_PHRASE_PRONOUN.test(norm(tokens[k][0])) &&
+          !(/^(?:das|dies|dieses|einen)$/u.test(norm(tokens[k][0])) && /^\p{Lu}/u.test(tokens[k+1]?.[0] || "")) ||
+        /^\p{Lu}/u.test(tokens[k][0]) && !(forms.get(norm(tokens[k][0])) || []).some(e => ["Adverb","Konjunktion","Präposition"].includes(e.type)) &&
+          !subordinatorKind(norm(tokens[k][0])) && (k === 0 || !/^\p{Lu}/u.test(tokens[k-1][0])))).length <= 1;
+    }
     function scanSeparableCandidates(word, context, secondary = false, pendingNouns = new Set(), nounEvidence = separableNounEvidence) {
       if (!context || !Number.isInteger(context.tokenOffset)) return [];
       const sentence = shoutedSentence(String(context.separableSentence || context.sentence || "")), tokens = sharedTokens(sentence,'scanSeparableCandidates',sentenceContext(String(context.sentence || '')));
@@ -10780,6 +10794,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         meaning:{en:"auxiliary: passive or become",ru:"вспомогательный глагол: пассив или «становиться»"},
         lemma:String(participles(k)[0].word).replace(/^sich\s+/u,""),roles:[head.e,...participles(k)],spans:[clause.span(head.i)],
         ...(finite(head.e,head.i,"Präteritum") ? {past:true} : finite(head.e,head.i,"Konjunktiv II") ? {mood:"Konjunktiv II"} : {})});
+      // (werden + an infinitive that is also an adjective of ours or Kaikki's — verlegen, überlegen — with no noun phrase of its own besides the
+      // subject: Futur I or «становиться» + the adjective — the form does not decide: the window on werden, «Futur I / становиться»; the
+      // infinitive keeps its own choice. A degree word before it — the adjective (sehr verlegen wird); an object or a reflexive pronoun —
+      // Futur (das Treffen verlegen wird, es sich überlegen). links 20.12, from the second resolver chat; advisor 20.12, class 1)
+      const futureOrBecome = async (head, tail) => {
+        if (!/^\p{Ll}/u.test(tokens[tail][0]) || participles(tail).length || !(await adjectiveReading(tokens[tail][0]))) return null;
+        if (degreeBecome(tail)) return "become";
+        return subjectOnlyPhrase(tokens, indices, [head.i, tail]) ? "window" : null;
+      };
+      const futureOrBecomeGroup = (head, tail) => ({id:"werden-future-or-become",note:{en:"Future or becoming",ru:"Futur или становление"},
+        meaning:{en:"auxiliary: future or become",ru:"вспомогательный глагол: будущее или «становиться»"},
+        lemma:String(infinitives(tail)[0].word).replace(/^sich\s+/u,""),roles:[head.e,...infinitives(tail)],spans:[clause.span(head.i)]});
       for (const head of heads) {
         if (head.e.word === "werden" && infinitiveWerden(head.i)) continue;
         if (futurePassiveAux.has(head.i)) continue;
@@ -10999,6 +11025,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               note = {en:"Future / inference",ru:"Будущее / предположение"};
               meaning = {en:"will / probably",ru:"будет / вероятно"};
             }
+          } else if (tense.includes("Präsens") && infinitives(tail).length && await futureOrBecome(head, tail) === "become") {
+            main = predicate(tail); id = "werden-become";
+            note = {en:"Becoming",ru:"Становление"};
+          } else if (tense.includes("Präsens") && infinitives(tail).length && await futureOrBecome(head, tail) === "window") {
+            if (selected === head.i) result.push(futureOrBecomeGroup(head, tail));
+            continue;
           } else if (tense.includes("Präsens") && infinitives(tail).length) {
             main = infinitives(tail); id = "werden-future";
             // wohl supports inference; without it, both readings stay possible.
@@ -20404,8 +20436,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const part = participlePart(f);
         if (!part.words.some(w => SEIN_FINITE_WORD.test(w)) || part.words.some(w => AUX_HINT_WERDEN.test(w) || ["werden","worden","geworden"].includes(w))) return undefined;
         const agentAfterVon = /^(?:der|die|das|den|dem|des|ein|eine|einem|einer|eines|mein\p{L}*|dein\p{L}*|sein\p{L}*|ihr\p{L}*|unser\p{L}*|eur\p{L}*|dies\p{L}*|jen\p{L}*|mir|dir|ihm|uns|euch|ihnen|allen|jedem|niemandem|jemandem)$/u;
-        // a dative pronoun is the verb's object (Ist es uns jetzt erlaubt; es sei dir erlaubt):
-        if (part.words.some(w => /^(?:mir|dir|uns|euch|ihm|ihnen)$/u.test(w))) return undefined;
+        // (a dative pronoun decides nothing: the verb's object or the adjective's — Es ist uns erlaubt, Er ist mir ergeben — the window;
+        // advisor 20.12)
         if (part.words.some((w,k) => basePreposition(w) === "von" && (isContraction(w) || agentAfterVon.test(part.words[k+1] || ""))) || /(?:^|[^\d])(?:1\d{3}|20\d{2})(?:[^\d]|$)/u.test(f.sentence)) return undefined;
         // a direction group — a two-way preposition with the accusative (auf ein Schiff, in den Wagen, ins Haus) — is a
         // sign of the verb, as the agent with von: Als alles auf ein Schiff geladen war; not the place with the dative (im Hof, auf dem
@@ -20523,7 +20555,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // A row over «und / oder» — of adverbs (körperlich und geistig überlegen) or of predicates (gewachsen und überlegen): the words
         // before the coordinator are lowercase, with an adjective or adverb card of their own form and no finite verb form of it.
         const rowWord = i => /^\p{Ll}/u.test(tokens[i][0]) && (forms.get(wordAt(tokens,i)) || []).some(e => ["Adjektiv","Adverb"].includes(e.type) && norm(e.word) === wordAt(tokens,i)) &&
-          !(verbAnalyses.get(wordAt(tokens,i)) || []).some(r => r.kind === "finite" || r.kind === "imperative");
+          // (an imperative reading only opening the part — schnell of schnellen inside a row is the adjective: Sie waren schnell und überlegen)
+          !(verbAnalyses.get(wordAt(tokens,i)) || []).some(r => r.kind === "finite" || r.kind === "imperative" && i === f.start);
         let andPredicate = false, andSein = "", sawAnd = false;
         for (let i = index - 1; i >= 0 && !GAP_SENTENCE.test(tokenGap(f.sentence,tokens,i,i+1)); i--) {
           const w = wordAt(tokens,i);
@@ -20763,6 +20796,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const modal = f.clauseIndices.some(i => i < f.index && f.matches(i).some(e => e.type === "Verb" &&
           ["können","müssen","dürfen","sollen","wollen","mögen","möchten","werden","lassen"].includes(e.word) && f.finite(e,i) && !pastWerden(e,i)));
         if (!modal || !/^[a-zäöü]/u.test(f.word)) return undefined;
+        // (a finite wird / werden … + this infinitive that is also an adjective of this form, with no object — Er wird verlegen: Futur or
+        // «становиться» + the adjective, the window, as the werden group's «Futur I / становиться»; a degree word before it — the adjective;
+        // links 20.12)
+        const werdenHead = f.clauseIndices.some(i => i < f.index && f.matches(i).some(e => e.type === "Verb" && e.word === "werden" && f.finite(e,i) && !pastWerden(e,i)));
+        // (an infinitive only — a participle is the passive: betrieben wird, geraten wird)
+        const infinitiveOnly = (verbAnalyses.get(norm(f.word)) || []).some(r => r.kind === "infinitive") &&
+          !(verbAnalyses.get(norm(f.word)) || []).some(r => r.kind === "participle");
+        const ownForm = f.adjectives.filter(c => norm(c.lemma) === norm(f.word));
+        // (the word closes the part, only werden after it, no zu before it — Er wird zu verlegen sein is sein's group)
+        const closesPart = f.clauseIndices.filter(i => i > f.index).every(i => f.matches(i).some(e => e.type === "Verb" && e.word === "werden")) &&
+          wordAt(f.tokens,f.index-1) !== "zu";
+        if (werdenHead && infinitiveOnly && closesPart && ownForm.length && !f.clauseIndices.some(i => i < f.index && f.matches(i).some(e => e.type === "Verb" && MODAL_VERB_SET.has(e.word)))) {
+          if (becomeDegreeBefore(f.tokens, f.index)) return f.choose(ownForm,"werden-become-degree");
+          if (subjectOnlyPhrase(f.tokens, f.clauseIndices, [f.index, ...f.clauseIndices.filter(i => f.matches(i).some(e => e.type === "Verb" && e.word === "werden"))]))
+            return {candidates:[...ownForm,...f.candidates.filter(c => !ownForm.includes(c))],preferred:null,evidence:"werden-future-or-become-window"};
+        }
         // (advisor 4.12, 4c: zu + a word that is an infinitive and an adjective before sein — wird zu verlegen sein — is no infinitive of the group)
         if (zuAdjectiveAfterSein(f.sentence, f.tokens, f.index-1)) return undefined;
         // right after a preposition and right before a capital word the form is an attribute of that noun
@@ -23948,7 +23997,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           'name-homograph':{candidate:nameHomograph,evidence:nameHomograph ? 'name-homograph' : null},
           // an adjective card whose participle is by default the verb or the choice does not win by its exact
           // spelling next to its verb (der davon aufgeweckt ward — the passive is not recognised with ward): the choice.
-          'exact-form':{candidate:exclamationOwn ? exclamationOwn : !competingLexeme && grammatical.evidence !== "participle-sein-adjective-window" && !(exactChoice?.source === "main" && ["verb","choice"].includes(exactChoice.item?.participle_default) &&
+          'exact-form':{candidate:exclamationOwn ? exclamationOwn : !competingLexeme && !["participle-sein-adjective-window","werden-future-or-become-window"].includes(grammatical.evidence) && !(exactChoice?.source === "main" && ["verb","choice"].includes(exactChoice.item?.participle_default) &&
             candidates.some(c => canonicalPos(c.pos) === "Verb" && norm(c.lemma).replace(/^sich\s+/u,"") === norm(exactChoice.item.participle_of || "").replace(/^sich\s+/u,""))) ? exactChoice : null}
         },
         choiceBlocks:[
