@@ -605,6 +605,20 @@
     }
     return notes;
   }
+  // An adjective record whose spelling is linked to a verb only by a structured past-participle row of the form table — bekanntgegeben:
+  // adj «announced» + [bekanntgegeben, bekanntgeben, participle,past], no note «past participle of …» — gets that note, as the export
+  // writes it for abgesagt: the row is an explicit link too, and the record is then read as every participle record is (its verb groups
+  // only, the form note — sein: the state window, a lone participle: the adjective). Only with no form note and no verb sense of its own
+  // (geschlossen — the Swiss schliessen, empfangen — empfahen stay as they are). R2 п. 11 (а), advisor 21.12.
+  function withParticipleNote(word, data, direct) {
+    if (!direct.some(group => group.pos === 'adj' && group.meanings.length) ||
+      direct.some(group => group.formNotes.length || group.pos === 'verb' && group.meanings.length)) return null;
+    const lemmas = [...new Set((data?.inflections || []).filter(row => String(row[0]).normalize('NFC').toLowerCase() === word.toLowerCase() &&
+      String(row[2] || '').split(',').includes('participle') && String(row[2] || '').split(',').includes('past')).map(row => String(row[1])))];
+    if (lemmas.length !== 1) return null;
+    const sense = [-1, word, 'verb', `past participle of ${lemmas[0]}`, -1];
+    return {...data, senses:[sense, ...(data.senses || [])]};
+  }
   // The form mappings of a record: its explicit grammatical references and the structured rows that may stand for one.
   function formMappings(word, data, direct) {
     // Some lossless export rows contain only a structured noun inflection,
@@ -640,8 +654,10 @@
   // also the Konjunktiv II of fahren, and that reading belongs to the spelling führen, not to geführt / führt / führten.
   async function lexicalGroups(word, visited = new Set(), asLemma = null) {
     if (visited.has(word) || visited.size >= 4) return [];
-    const next = new Set([...visited,word]), data = await record(word);
-    const direct = groupsFor(word,data);
+    const next = new Set([...visited,word]);
+    let data = await record(word), direct = groupsFor(word,data);
+    const noted = withParticipleNote(word,data,direct);
+    if (noted) { data = noted; direct = groupsFor(word,data); }
     // (only for verbs: a noun / adjective lemma keeps its links — Beteiligten → beteiligter, Alliierten — there the further link
     // keeps the masculine card next to the feminine one)
     const headword = !!asLemma && asLemma.has("verb") && direct.some(group => group.meanings.length && group.pos === "verb");
@@ -807,9 +823,11 @@
     // warm-up has requested both already, so the extra part costs nothing there.
     const records = startAll(candidates, candidate => record(candidate));
     for (const candidate of candidates) {
-      const data = await records.get(candidate);
+      let data = await records.get(candidate);
       if (!data) continue;
-      const direct = groupsFor(candidate,data);
+      let direct = groupsFor(candidate,data);
+      const noted = withParticipleNote(candidate,data,direct);
+      if (noted) { data = noted; direct = groupsFor(candidate,data); }
       // The export also contains auxiliary relations and malformed form mappings.
       // Only grammatical references support resolving this spelling to another lemma.
       const mappings = formMappings(candidate,data,direct);
