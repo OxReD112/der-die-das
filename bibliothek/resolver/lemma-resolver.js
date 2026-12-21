@@ -13131,7 +13131,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // all), the singular of its gender when the form is the word or another form of it; both for a plural spelled as the singular (der /
     // die Lehrer; advisor 2.12) — by our cards, or by the external dictionary for a noun only it knows (read before:
     // warmExternalNounReadings); [] for a word found nowhere.
-    const externalNounReadings = new Map(), externalNotNoun = new Set();
+    // (externalAdjectiveToo: a capital form Kaikki knows as an adjective as well — a noun from an adjective may be declined as one: Kranke)
+    const externalNounReadings = new Map(), externalNotNoun = new Set(), externalAdjectiveToo = new Set();
     function nounNumberGender(n) {
       const ours = (forms.get(n) || []).filter(e => e.type === "Nomen").map(e => ({word:e.word, article:e.article, plural:[e.plural], pluralOnly:!!e.plural_only}));
       return (ours.length ? ours : externalNounReadings.get(n) || []).flatMap(e => {
@@ -13158,11 +13159,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (!/^\p{Lu}/u.test(tokens[j][0]) || externalNounReadings.has(n) || (forms.get(n) || []).some(e => e.type === "Nomen")) continue;
         let facts = null;
         try { facts = await lexicalLookup(tokens[j][0],'warmExternalNounReadings'); } catch (_) { continue; }
-        if (externalNounReadings.size >= 2048) { const old = externalNounReadings.keys().next().value; externalNounReadings.delete(old); externalNotNoun.delete(old); }
+        if (externalNounReadings.size >= 2048) { const old = externalNounReadings.keys().next().value; externalNounReadings.delete(old); externalNotNoun.delete(old); externalAdjectiveToo.delete(old); }
         externalNounReadings.set(n, (facts || []).filter(g => !g.kind && g.pos === "noun" && g.noun).map(g => ({word:g.word, article:g.noun.article, plural:g.noun.plural || []})));
         insertedSpansGeneration++;   // (the inserted spans read these readings — appositionAfter → nounNumberGender: computed afresh)
         // (a word the external dictionary knows as another part of speech too — Hierzulande, Neuerdings: an adverb — is no name: nameGroupAt)
         if ((facts || []).some(g => !g.kind && g.pos && g.pos !== "noun" && g.pos !== "name")) externalNotNoun.add(n);
+        if ((facts || []).some(g => !g.kind && g.pos === "adj")) externalAdjectiveToo.add(n);
       }
     }
     // (advisor 3.12) The zu-infinitive after token k in its part, not the tapped one at `at`, with no um / ohne / statt / anstatt between —
@@ -21959,8 +21961,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       // (the verb right after the word is the finite verb of the part only when no finite form stands before it — Die Entscheidungen muss
       // Peter treffen: treffen is the infinitive of muss; EXPR_OPEN 61)
+      // (nor a form that may be a participle with a finite form after it in the part — Weit verbreitet sind auch Etuis: verbreitet is the
+      // participle of sind; a verb form only — no word of another part of speech, not after a determiner: über eine breite …; r2-c2-number 21.12)
       else if (index + 1 <= end && spaced(index,index+1) && /^\p{Ll}/u.test(tokens[index+1][0]) && verbNumber(index+1) &&
-        !indexRange(start, index - 1).some(k => /^\p{Ll}/u.test(tokens[k][0]) && (verbAnalyses.get(low(k)) || []).some(r => r.kind === "finite"))) { first = start; verb = index + 1; }
+        !indexRange(start, index - 1).some(k => /^\p{Ll}/u.test(tokens[k][0]) && (verbAnalyses.get(low(k)) || []).some(r => r.kind === "finite")) &&
+        !((verbAnalyses.get(low(index+1)) || []).some(r => r.kind === "participle") &&
+          indexRange(index + 2, end).some(k => /^\p{Ll}/u.test(tokens[k][0]) && (verbAnalyses.get(low(k)) || []).some(r => r.kind === "finite") &&
+            !(forms.get(low(k)) || []).some(e => e.type && e.type !== "Verb") && !DETERMINER_WORD.test(low(k-1))))) { first = start; verb = index + 1; }
       else if (question && start < index && verbNumber(start)) { first = start + 1; verb = start; }
       else {
         // (EXPR_OPEN 60, advisor 18.12: the subject after the finite verb in the second place — Seine Sorgen ist Peter los, Die Entscheidungen
@@ -21990,22 +21997,31 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (!number) return null;
       // (a plural verb form that is an infinitive as well may head an infinitive group — Die Herde füttern macht Spaß, Die Herde füttern!:
       // none when the part has another finite form, ends with «!» or the verb opens it)
+      // (the other form may be the infinitive of the verb: at the end of the part after it — Die Kinder sollen das Buch lesen, Sollen die
+      // Kinder das Buch lesen? —, or right before it when the verb closes the part — …, weil die Kinder das Buch lesen sollen; a form that
+      // may be an infinitive there is no second finite verb; advisor 21.12, EXPR_OPEN 66)
+      const infinitiveOf = k => (verbAnalyses.get(low(k)) || []).some(r => r.kind === "infinitive") &&
+        (k === end && verb < end || verb === end && k === end - 1 && spaced(k,end));
       const infinitive = (verbAnalyses.get(low(verb)) || []).some(r => r.kind === "infinitive");
       if (infinitive) {
         const mark = end + 1 < tokens.length ? tokenGap(sentence,tokens,end,end+1) : sentence.slice(tokens[end].index+tokens[end][0].length);
         if (/^[\s»«"“”„'’)]*!/u.test(mark)) return null;
         for (let k = start; k <= end; k++) if (k !== verb && /^\p{Ll}/u.test(tokens[k][0]) &&
-          (verbAnalyses.get(low(k)) || []).some(r => r.kind === "finite")) return null;
+          (verbAnalyses.get(low(k)) || []).some(r => r.kind === "finite") && !infinitiveOf(k)) return null;
       }
       // Is word k inside a preposition group (a preposition or contraction before it over lowercase determiners / adjectives)?
       // (the conjunction opening the part — bis, während, seit — is no preposition: reviewer 19.12)
       const inPrepositionGroup = k => { let j = k - 1;
         while (j > start && /^\p{Ll}/u.test(tokens[j][0]) && (DETERMINER_WORD.test(low(j)) || (forms.get(low(j)) || []).some(e => e.type === "Adjektiv"))) j--;
         return j >= start && j !== verb && j !== opener && /^\p{Ll}/u.test(tokens[j][0]) && (prepositions.has(low(j)) || !!contractionArticle(low(j))); };
-      // (the word itself in a preposition group has no number — von Ruby, an eine Weiterfahrt; reviewer 19.12)
-      if (inPrepositionGroup(index)) return null;
+      // (the word itself in a preposition group has no number — von Ruby, an eine Weiterfahrt; reviewer 19.12; a row in one too — im Feuer
+      // und Glanz: r2-c2-number 21.12)
+      if (inPrepositionGroup(index) || row && inPrepositionGroup(row[0])) return null;
       // Can the noun at k be a Nominativ of the verb's number — by our cards of its spelling (der Spaß: singular; seine Sorgen: plural only)?
-      // A spelling of no card of ours, or a card declined like an adjective: not known — it may.
+      // A card declined like an adjective: not known — it may. A spelling of no card of ours: by Kaikki's noun of it (nounNumberGender,
+      // read before the taps: warmExternalNounReadings) — die Klappe is no plural subject (its interjection and verb readings are no
+      // Nominativ); not read, no noun there, or a form Kaikki knows as an adjective too (a noun from an adjective: Kranke): not known — it
+      // may (advisor 21.12, EXPR_OPEN 66).
       const copula = (verbAnalyses.get(low(verb)) || []).some(r => r.kind === "finite" && COPULA_OR_NAMING.has(r.base));
       const mayBeSubject = k => {
         // (a plural verb of a copula agrees with a plural predicate as well: Mein Hobby sind Reisen — any other noun may be the subject)
@@ -22020,7 +22036,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (a measure noun after a numeral takes a plural verb in its singular form: zehn Mann, drei Glas)
         if (k > start && (/^\d/u.test(tokens[k-1][0]) || (forms.get(low(k-1)) || []).some(e => e.type === "numeral" || e.type === "Zahlwort"))) return true;
         const cards = (forms.get(low(k)) || []).filter(e => e.type === "Nomen");
-        if (!cards.length || cards.some(e => adjectivalNounStem(e))) return true;
+        if (!cards.length) {
+          const readings = externalAdjectiveToo.has(low(k)) ? [] : nounNumberGender(low(k));
+          return !readings.length || readings.some(r => (r.number === "plural") === (number === "pl") && (!r.cases || r.cases.includes("nominative")));
+        }
+        if (cards.some(e => adjectivalNounStem(e))) return true;
         return cardNounNumbers(low(k), {dativeToo:false}).has(number === "sg" ? "singular" : "plural");
       };
       // (a part that ends on a comma, dash, bracket or colon, not on . ! ? — the subject may stand past the mark: after an insertion (Die
@@ -22047,6 +22067,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (COORDINATORS_WITHOUT_COMMA.includes(low(k))) return null;
         if (/^\p{Lu}/u.test(tokens[k][0]) ? mayBeSubject(k) : pronounLike(k)) return null;
       }
+      // (the word itself must be able to be a Nominativ of that number — the headword of a noun card of ours, or a word of no card of ours
+      // by Kaikki: …, die große Bedeutung haben können — die Bedeutung is no plural; a form that is only another card's form (Herde of
+      // der Herd — die Herde may be a word our cards lack) or a word with a card of another part of speech (Wir, Sie) is not asked;
+      // r2-c2-number 21.12)
+      const ownCards = forms.get(low(index)) || [];
+      if (!row && (ownCards.length ? ownCards.every(e => e.type === "Nomen") && ownCards.some(e => norm(e.word) === low(index)) : true) &&
+        !mayBeSubject(index)) return null;
       // (a member of a row: the subject together with the others — "row", its own number not known)
       return row ? "row" : number;
     }
