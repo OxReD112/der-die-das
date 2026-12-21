@@ -2096,6 +2096,13 @@
    "Kogo / co — w Akkusativie: Ich bin ihn los. Bez dopełnienia — los „coś się dzieje”: Was ist los? (to nie to wyrażenie).",
    "Pot. o pieniądzach, rzeczach — stracić, zgubić: Jetzt bin ich 50 Euro los. — Teraz mam o 50 euro mniej."
   ],
+  "tests": {
+   "window": [
+    {
+     "note_pl": "okno: was może być i podmiotem, i dopełnieniem (Was bist du los?) — po formie nie da się tego rozstrzygnąć (doradca 21.12, p. 68)"
+    }
+   ]
+  },
   "_src": "b9cd64f8",
   "_src_reader": "4552b41c"
  },
@@ -5314,5 +5321,23 @@
   ],
   "_src": "48cb9e4f",
   "_src_reader": "fe84dde7"
+ },
+ "expression-568": {
+  "translation_pl": "milczeć, stulić pysk (posp.)",
+  "example_pl": "Stul wreszcie pysk!",
+  "notes_pl": [
+   "Grubiańsko — to samo co den Mund halten. Nie mylić: jemandem das Maul zuhalten — zatkać (zwierzęciu) pysk; ein großes Maul haben — przechwalać się, dużo gadać (posp.)."
+  ],
+  "_src": "7f519e01",
+  "_src_reader": "cfda2219"
+ },
+ "expression-569": {
+  "translation_pl": "milczeć, siedzieć cicho, zamknąć się (pot.)",
+  "example_pl": "Nie możesz choć przez pięć minut posiedzieć cicho?",
+  "notes_pl": [
+   "Także: seine Klappe halten. Poufale — to samo co den Mund halten. Nie mylić: die Klappe des Ofens halten — trzymać drzwiczki pieca; eine große Klappe haben — przechwalać się, dużo gadać."
+  ],
+  "_src": "c55c5978",
+  "_src_reader": "f9eb703b"
  }
 }

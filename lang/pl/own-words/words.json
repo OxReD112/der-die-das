@@ -5237,6 +5237,66 @@
    "word": "chargennummer",
    "pos": "noun",
    "text": "numer partii (produkcyjnej), numer serii"
+  },
+  {
+   "word": "mittelständisch",
+   "pos": "adj",
+   "text": "z klasy średniej; średniej wielkości, z sektora małych i średnich przedsiębiorstw (o firmie)"
+  },
+  {
+   "word": "arbeitender",
+   "pos": "noun",
+   "text": "osoba pracująca; pracownik, pracujący"
+  },
+  {
+   "word": "überprüfbar",
+   "pos": "adj",
+   "text": "sprawdzalny, weryfikowalny, możliwy do sprawdzenia"
+  },
+  {
+   "word": "streichung",
+   "pos": "noun",
+   "text": "skreślenie, wykreślenie, odwołanie, likwidacja; obniżenie, cięcie (wydatków)"
+  },
+  {
+   "word": "neuausgabe",
+   "pos": "noun",
+   "text": "nowe wydanie, wznowienie"
+  },
+  {
+   "word": "verkostung",
+   "pos": "noun",
+   "text": "degustacja, próbowanie"
+  },
+  {
+   "word": "lehrkraft",
+   "pos": "noun",
+   "text": "nauczyciel, nauczycielka, pedagog"
+  },
+  {
+   "word": "rautenförmig",
+   "pos": "adj",
+   "text": "rombowy, w kształcie rombu"
+  },
+  {
+   "word": "rangliste",
+   "pos": "noun",
+   "text": "ranking, lista rankingowa, tabela wyników"
+  },
+  {
+   "word": "begünstigung",
+   "pos": "noun",
+   "text": "ułatwienie, sprzyjanie; faworyzowanie, uprzywilejowanie"
+  },
+  {
+   "word": "vorgesehen",
+   "pos": "adj",
+   "text": "przewidziany, przeznaczony, zaplanowany, planowany"
+  },
+  {
+   "word": "abgegeben",
+   "pos": "adj",
+   "text": "dostarczony, oddany; złożony (o pracy, wniosku)"
   }
  ]
 }
