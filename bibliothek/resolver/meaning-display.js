@@ -956,7 +956,9 @@
     erei:{Verb:['-erei: занятие (часто надоевшее)','-erei: activity (often tiresome)'],Nomen:['-erei: место для …','-erei: place for …']},
     ig:['-ig: с … / похожий на …','-ig: with … / like …'], lich:['-lich: с … / похожий на …','-lich: with … / like …'],
     bar:['-bar: можно …','-bar: can be …'], un:['un-: не-','un-: not …'],
-    reduplication:['звуковой повтор (часть парного слова)','reduplication (part of a paired word)']};
+    reduplication:['звуковой повтор (часть парного слова)','reduplication (part of a paired word)'],
+    // a part of a compound read as a name (Schiller + Platz: «Schiller — имя»)
+    name:['имя','name']};
   // a bound first part is named with its hyphen: «rück- — назад, обратно; задний»
   // (a part named by its form — the adjective of an old -mal spelling, «nächste»: p.shown)
   const formationName = p => p.shown ? p.shown : p.pos === 'Nomen' ? p.lemma.charAt(0).toUpperCase() + p.lemma.slice(1) : p.pos === 'Präfix' ? `${p.lemma}-` : p.lemma;
@@ -1067,30 +1069,37 @@
     if (f.kind === 'reduplication') { const t = FORMATION_TEXT.reduplication;
       return [isPack(language) ? {text:L(language, ...t), more:0, entryId:null, language:packPhrase(language, t[1], t[0]) ? language : 'en'} : {text:L(language, ...t), more:0, entryId:null}]; }
     // The line of one part: its name and meaning, signed «Возможно, от» for a derived base.
-    const gloss = (p, prefix = '') => { const m = formationMeaning(p, language);
+    const gloss = (p, prefix = '') => { if (p.pos === 'Name' && p.source === 'name') return nameLine(p);
+      const m = formationMeaning(p, language);
       // «ещё N значений» for every part, own or external: the external meanings are in the split whole.
       const line = namedLine(`${prefix}${formationName(p)}`, m.text, m.rest, p.dictionaryId || null);
       return m.language ? {...line, language:m.language} : line; };
     // (a pack language: a fixed line is the pack's phrase or the English one — its language)
     const fixed = (text, ru = null, en = null) => isPack(language) && en != null ? {text, more:0, entryId:null, language:packPhrase(language, en, ru) ? language : 'en'} : {text, more:0, entryId:null};
+    // a part read as a name: «Schiller — имя», the line of the table (a pack's phrase or the English one)
+    const nameLine = p => fixed(`${formationName(p)} — ${L(language, ...FORMATION_TEXT.name)}`, ...FORMATION_TEXT.name);
     // A diminutive — the base's parts, the last one marked «(уменьш.)»: «Spatz — воробей (уменьш.)»,
     // «Rock — юбка · Tasche — карман (уменьш.)».
     // a feminine in -in: the masculine word's parts and meaning («Kommissar — комиссар»)
     if (f.kind === 'feminine') return f.parts.map(p => gloss(p));
     // (an old -mal spelling: a form with two own cards — einige, einig — both lines, as a compound part with two readings)
-    if (f.kind === 'old-spelling') return f.parts.flatMap(p => p.alt ? [gloss(p), gloss(p.alt)] : [gloss(p)]);
+    // (a part with more readings — alt, its alt … — a line for each)
+    const readings = p => p ? [p, ...readings(p.alt)] : [];
+    if (f.kind === 'old-spelling') return f.parts.flatMap(p => readings(p).map(r => gloss(r)));
     if (f.kind === 'diminutive') return f.parts.map((p, k) => { const g = gloss(p);
       return k === f.parts.length - 1 && g.text ? {...g, text:`${g.text} ${L(language, '(уменьш.)', '(diminutive)')}`} : g; });
     if (f.kind === 'compound') {
       const parts = f.half ? f.parts.slice(0, -1) : f.parts;
       // the lines follow the parts of the word, as the heading (eulenfrei = Eule(n) + frei: Eule — …, then -frei)
       // (a part with two readings — a noun and a verb stem, Fließ- / fließen: both lines, the form does not choose)
-      return [...parts.flatMap(p => p.alt ? [gloss(p), gloss(p.alt)] : [gloss(p)]), ...(f.half ? [fixed(L(language, ...HALF_SUFFIX[f.half]), ...HALF_SUFFIX[f.half])] : [])];
+      return [...parts.flatMap(p => readings(p).map(r => gloss(r))), ...(f.half ? [fixed(L(language, ...HALF_SUFFIX[f.half]), ...HALF_SUFFIX[f.half])] : [])];
     }
     const b = f.base;
     if (f.prefix === 'un') return [fixed(L(language, ...FORMATION_TEXT.un), ...FORMATION_TEXT.un), gloss(b)];
     if (f.suffix === 'erei') { const t = FORMATION_TEXT.erei[b.pos === 'Verb' ? 'Verb' : 'Nomen']; return [gloss(b), fixed(L(language, ...t), ...t)]; }
     if (FORMATION_TEXT[f.suffix]) return [gloss(b), fixed(L(language, ...FORMATION_TEXT[f.suffix]), ...FORMATION_TEXT[f.suffix])];
+    // a noun from a present participle (der/die Mitarbeitende): «От mitarbeiten — …», as the card of a noun from a verb
+    if (f.participle) { const g = gloss(b); return [{...g, text:fromText(formationName(b), formationMeaning(b, language).text, language)}]; }
     return [gloss(b, `${L(language, 'Возможно, от', 'Possibly from')} `)];
   }
   // A joined particle + verb that no dictionary has, explained by its parts as a compound is (formationCard)

@@ -116,7 +116,7 @@
   // Our own Russian words (06.12.2026, Alena + advisor; as lang/<code>/own-words of the packs): data/own-words-ru.json
   // {format_version: 1, words: [{word, pos, text} | {word, pos, skip}]} — our translation of a word of the external dictionary
   // (the word with that part of speech is in Kaikki: dev/lang/check-own-words-ru.cjs) the Russian Wiktionary does not know or
-  // translates badly. Display only — the resolver never reads it; asked before the Russian dictionary (lookup), so it also
+  // translates badly. Asked before the Russian dictionary (lookup) — also for a part of a compound (parsing), so it also
   // replaces a Wiktionary text. No source link. Read once; missing or broken — no own words (as before), asked again a minute later.
   const ownWordsUrl = new URL("data/own-words-ru.json?v=202612211310-ru-own10b", document.currentScript.src);
   let ownWordsFile = null, ownWordsFailedAt = -Infinity;

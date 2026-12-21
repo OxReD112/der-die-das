@@ -168,6 +168,35 @@
     }).catch(e=>{wordPartsPromise=null;throw e;});
     return wordPartsPromise;
   }
+  // The compound index (data/compound-index.json, dev/bibliothek/scripts/build-compound-index.cjs): the first parts with their linking
+  // element and the last parts of the external dictionary's compounds, by their etymologies, and its alternative-form pairs. It confirms
+  // a part — first(lemma, link, own) / head(lemma, own) — when a compound other than the word itself (own: the word's spellings) has it;
+  // one(lemma): the spelling that stands for every alternative form of a word (Zeh / Zehe). A failed load is not kept; the resolver then
+  // confirms nothing.
+  const compoundIndexUrl=new URL('data/compound-index.json?v=202612211810-split-part-readings',document.currentScript.src);
+  let compoundIndexPromise=null;
+  function compoundIndex() {
+    if(!compoundIndexPromise)compoundIndexPromise=dataFetch(compoundIndexUrl).then(r=>{if(!r.ok)throw Error('Compound index unavailable');return r.json();}).then(d=>{
+      if(d.format_version!==1||!d.first||!d.head||!Array.isArray(d.alt))throw Error('Invalid compound index');
+      // (a key keeps the number of its compounds, or its one compound: that one does not confirm a part of itself)
+      const has=(map,key,own)=>{const v=map[key];return typeof v==='number'?v>1:typeof v==='string'&&!own.has(v);};
+      const root=new Map();
+      for(const [a,b] of d.alt){const ra=root.get(a)||a,rb=root.get(b)||b,r=ra<rb?ra:rb;for(const x of [a,b,ra,rb])root.set(x,r);}
+      return Object.freeze({first:(lemma,link,own)=>has(d.first,`${lemma}|${link}`,own),head:(lemma,own)=>has(d.head,lemma,own),one:lemma=>root.get(lemma)||lemma});
+    }).catch(e=>{compoundIndexPromise=null;throw e;});
+    return compoundIndexPromise;
+  }
+  // The last parts of a compound before which a name is a reading of the part before it (data/name-compound-heads.json: Platz, Straße,
+  // Preis, Denkmal …) as a Set of lowercase spellings; a failed load is not kept, the resolver then reads no name.
+  const nameHeadsUrl=new URL('data/name-compound-heads.json?v=202612211810-split-part-readings',document.currentScript.src);
+  let nameHeadsPromise=null;
+  function nameHeads() {
+    if(!nameHeadsPromise)nameHeadsPromise=dataFetch(nameHeadsUrl).then(r=>{if(!r.ok)throw Error('Name heads unavailable');return r.json();}).then(d=>{
+      if(d.format_version!==1||!Array.isArray(d.heads))throw Error('Invalid name heads');
+      return new Set(d.heads.map(s=>String(s).normalize('NFC').toLowerCase()));
+    }).catch(e=>{nameHeadsPromise=null;throw e;});
+    return nameHeadsPromise;
+  }
   // Two grammatical classes of nouns — time and measure — complete by grammar, not by corpus
   // (data/noun-classes.json, dev/bibliothek/scripts/build-noun-classes.py): {time: Set, timeUnit: Set, timePoint: Set, period: Set, measure: Set, manner: Set}
   // of lowercase spellings (+ timeCompoundHead: the last parts of a time compound; timeSpan: unit, part_of_day, season, period — a span of
@@ -496,7 +525,9 @@
     const closed = (data?.senses || []).some(s => ["intj","pron","article","prep","conj","character","det","particle","postp","num"].includes(s[2]));
     const nominalized = (data?.senses || []).some(s => s[2] === "noun" && /^nominalization of\b/iu.test(String(s[3] || "")));
     const article = !adjectival && !closed && !nominalized && lower.length > 2 && gender ? {m:"der",f:"die",n:"das"}[gender] : null;
-    return article || singular.size || plural.size ? {article, singular:[...singular], plural:[...plural], ...(Object.keys(cases).length ? {cases} : {})} : null;
+    // (adjectival: a noun declined like an adjective — der Beamte, ein Beamter — whose article the determiner gives)
+    return article || singular.size || plural.size ? {article, singular:[...singular], plural:[...plural], ...(Object.keys(cases).length ? {cases} : {}),
+      ...(adjectival ? {adjectival:true} : {})} : null;
   }
   // Evidence belongs to the clicked spelling, not to permanent dictionary cards.
   function noteReferencesLemma(note,lemma) {
@@ -1098,5 +1129,5 @@
   function warmLargeData() {
     wordParts().catch(() => {}); mayBeVerb("");
   }
-  window.DeutschFallbackDictionary = {inflectionOnlyVerbGroups,warmData,warmLargeData,nounClasses,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,diminutiveBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
+  window.DeutschFallbackDictionary = {inflectionOnlyVerbGroups,warmData,warmLargeData,nounClasses,compoundIndex,nameHeads,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,diminutiveBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
 })();

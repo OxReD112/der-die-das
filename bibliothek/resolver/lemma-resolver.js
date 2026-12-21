@@ -1792,7 +1792,89 @@ function apostropheText(text) {
       for (const p of parts) if (p.source === 'main' || (await readings(norm(p.lemma), ['Nomen'], true)).some(x => x.source === 'main')) own.add(norm(p.lemma));
       return p => !own.has(norm(p.lemma)) && !(norm(p.text).includes('ß') && !norm(p.lemma).includes('ß'));
     }
+    // The readings of the parts of split c of w that the compound index of the external dictionary confirms
+    // (dict.compoundIndex): a first part with the linking element as the piece shows it, or a last part, of another compound of the
+    // dictionary; a plural or a form of another word also by the piece as written (Hühner- of Huhn); the alternative forms of a word are
+    // one reading (Zeh / Zehe). A part confirmed in exactly one reading — another one than the split chose, of the same kind (a verb stem
+    // stays a verb stem, a noun or an adjective stays one), with a Russian meaning — is read so: Mais + Ernte, not Mai(s); Falle(n) + Feder,
+    // not Fall(en); Rache + Akt(en), not Akte(n). Several confirmed readings or none: the part as the split chose it.
+    // Before a last part of the closed list (dict.nameHeads: Platz, Straße, Preis …) a name of the dictionary is a reading of the part
+    // before it: alone when no noun or adjective reads the piece (Schiller + Platz, not schillern), else after its readings (Ruhr ·
+    // Ruhr, the name).
+    async function confirmedParts(c, w, noun, ctx) {
+      if (c.shared) return c;
+      const [index, nameHeads] = await Promise.all([dict.compoundIndex ? dict.compoundIndex() : null, dict.nameHeads ? dict.nameHeads() : null]);
+      if (!index && !nameHeads) return c;
+      const neuter = NEUTER_DET.test(ctx.detForm || ''), dative = /em$/u.test(ctx.detForm || '');
+      const bounds = [0, ...c.at, w.length], n = c.parts.length, parts = [...c.parts];
+      // the readings of the last part, and the word itself in its base forms (Lehrerpulte — lehrerpult): a word never confirms its own parts
+      const before = norm(w.slice(0, c.at.at(-1))), heads = await head(norm(w.slice(c.at.at(-1))), noun, 3, neuter, dative);
+      const own = new Set([norm(w), ...[c.parts[n - 1], ...heads].map(h => before + norm(h.lemma || ''))]);
+      const kind = r => r.stem || r.pos === 'Verb' ? 'verb' : r.pos === 'Adjektiv' ? 'adjective' : 'noun';
+      // (a noun in -e and the same spelling in -er are one reading — the form does not tell a noun declined like an adjective, Beamte /
+      // Beamter, from two nouns, Witwe / Witwer)
+      const id = r => `${index.one(norm(r.lemma)).replace(/(?<=e)r$/u, '')}|${kind(r)}`;
+      const plain = s => s.replace(/ä/gu, 'a').replace(/ö/gu, 'o').replace(/ü/gu, 'u');
+      // the linking element of a first-part reading as the piece shows it (null: the piece is not the lemma with letters after it)
+      const linkOf = (r, piece) => {
+        const lemma = norm(r.lemma);
+        if (kind(r) === 'verb') return '';
+        if (plain(piece).startsWith(plain(lemma))) return piece.slice(lemma.length);
+        return lemma.endsWith('e') && plain(piece).startsWith(plain(lemma.slice(0, -1))) ? piece.slice(lemma.length - 1) : null;
+      };
+      const confirmed = (r, last, piece) => {
+        if (last) return index.head(norm(r.lemma), own);
+        const link = linkOf(r, piece);
+        return link !== null && index.first(norm(r.lemma), link, own) || (r.plural || r.form) && index.first(piece, '', own);
+      };
+      const headLemma = norm(c.parts[n - 1].lemma || '');
+      let changed = false;
+      for (let k = 0; k < n; k++) {
+        const p = c.parts[k], last = k === n - 1, piece = norm(w.slice(bounds[k], bounds[k + 1]));
+        // (not a bound part, a numeral, a half-suffix, a place before -er: Kreuzburg + -er)
+        if (p.bound || p.half || p.numeral || p.pos === 'Name') continue;
+        // (a last part declined like an adjective keeps its reading: Bündnis + Grüne, Kolonial + Beamte)
+        if (last && dict.adjectivalNoun && await dict.adjectivalNoun(norm(p.lemma))) continue;
+        const rs = last ? heads : await modifier(piece, k ? 4 : 3, !k && !!ctx.closedFirst);
+        if (nameHeads?.has(headLemma) && k === n - 2) {
+          let name = null;
+          for (const link of LINKS) {
+            const base = piece.slice(0, piece.length - link.length);
+            if (!piece.endsWith(link) || base.length < 3 || !await dict.name(base)) continue;
+            // (its meaning — «имя» / «name» — is the display's: FORMATION_TEXT.name)
+            name = {pos: 'Name', lemma: base.charAt(0).toUpperCase() + base.slice(1), source: 'name', form: false, text: base, link, ru: '', en: ''};
+            break;
+          }
+          if (name) {
+            const ordinary = [p, ...rs].find(r => kind(r) !== 'verb' && ['Nomen', 'Adjektiv'].includes(r.pos));
+            if (ordinary) await withRu([ordinary]);
+            // (the name after the readings the part has: Back — … · backen — … · Back — имя)
+            const withName = r => ({...r, alt: r.alt ? withName(r.alt) : name});
+            parts[k] = ordinary ? withName(ordinary) : name;
+            changed = true;
+            continue;
+          }
+        }
+        if (!index) continue;
+        const byId = new Map();
+        for (const r of [...rs, p]) if (!byId.has(id(r))) byId.set(id(r), r);
+        const sure = [...byId.values()].filter(r => confirmed(r, last, piece));
+        if (sure.length !== 1 || id(sure[0]) === id(p) || (kind(sure[0]) === 'verb') !== (kind(p) === 'verb')) continue;
+        await withRu(sure);
+        if (!sure[0].ru) continue;
+        // (a verb-stem reading the part had stays beside the new one: Warte · warten, not Warte alone)
+        parts[k] = last ? headPart(sure[0], piece) : p.alt ? {...sure[0], alt: p.alt} : sure[0];
+        changed = true;
+      }
+      return changed ? {...c, parts} : c;
+    }
+    // The split of w as the word formation reads it (splitOf), its parts read as the compound index confirms them (confirmedParts): the
+    // index changes the reading of a part, never whether and where the word is split.
     async function compound(w, noun, ctx) {
+      const r = await splitOf(w, noun, ctx);
+      return r?.parts && r.at ? confirmedParts(r, w, noun, ctx) : r;
+    }
+    async function splitOf(w, noun, ctx) {
       const found = await withPrefixFirst(await splitCompound(w, noun, ctx));
       // (a light record is no card: Deckzeug — Deck «палуба» · decken, Fangmaske — Fang · fangen, reviewer 13.12)
       // (so too a split without a Russian text in a part — found.noRu: Papp + Teile in the Russian reader as in the English one)
@@ -2129,6 +2211,19 @@ function apostropheText(text) {
       if (d.base && !d.base.ru) return null;
       return {...d, lemma: bare + 'in', number: plural ? 'plural' : null};
     }
+    // A noun from the present participle of a separable verb, declined like an adjective (die Mitarbeitenden, ein Mitreisender): the
+    // external dictionary names the participle the present participle of the verb (mitarbeitend — «present participle of mitarbeiten»).
+    // A verb our cards know is read before word formation (die Zuschauenden); a participle without a particle is not read so (die
+    // Reisenden, die Wartenden). Its gender and number are the determiner's (the resolver: adjectivalNoun).
+    async function participleNoun(w) {
+      const m = /^(\p{L}{4,}?end)(e|en|er|em|es)$/u.exec(w);
+      if (!m || !dict.separableParticle(m[1]) || !dict.presentParticiple) return null;
+      const verb = await dict.presentParticiple(m[1]);
+      const verbs = verb ? (await readings(norm(verb), ['Verb'], true)).sort(ownFirst) : [];
+      if (!verbs.length) return null;
+      const [base] = await withRu(verbs);
+      return {suffix: null, prefix: null, base: {...base, text: norm(verb)}, nounLemma: m[1] + 'e', ending: m[2]};
+    }
     // a numeral before an adjective: drei + Geschoss + -ig (dreigeschossig, sechszackig, vierstimmig — the base a noun of a dictionary), an
     // ordinal before a superlative (zweithöchste, viertgrößte — a form of an adjective of a dictionary)
     async function numeralAdjective(w) {
@@ -2165,6 +2260,13 @@ function apostropheText(text) {
       if (noun && !ctx.title && /(?:chen|lein)s?$/u.test(w)) {
         const dim = await diminutive(w, ctx);
         if (dim?.base) return {diminutive: dim};
+      }
+      // a noun from the present participle of a separable verb comes before a split into parts (die Mitarbeitenden: not Mit + Arbeitende);
+      // not before a capital word without a determiner — an attribute at the start of a sentence (Mitreisende Kinder zahlen weniger); after
+      // a determiner a capital word is never its attribute (Wir haben den Mitarbeitenden Geld gegeben)
+      if (noun && !ctx.title && !(ctx.nextCapital && !ctx.det && !ctx.contraction)) {
+        const p = await participleNoun(w);
+        if (p) return {derivation: p};
       }
       const c = await compound(w, noun, ctx);
       // a feminine in -in / -innen where no plain split is (Kommissarin is Kommissar + -in, not Kommis + Sarin; Gastwirtin stays Gast + Wirtin)
@@ -6214,8 +6316,26 @@ function apostropheText(text) {
         // an own card as the first part in the last try (createWordFormation modifier): closedFirstReadings
         closedFirst:closedFirstReadings,
         closedFirstOther,
+        // a spelling that begins with a particle of the separable verbs before three letters or more (mit-arbeitend)
+        separableParticle:s => SEPARABLE_START.test(s),
+        // the verb whose present participle the external dictionary names this spelling (mitarbeitend — mitarbeiten), else null
+        presentParticiple:async s => {
+          let groups = [];
+          try { groups = (await fallback.lookupFacts(s)).groups || []; } catch (_) { return null; }
+          const row = groups.flatMap(g => g.inflections || []).find(i => i.pos === "verb" && norm(String(i.form || "")) === s && (i.tags || []).includes("participle") && (i.tags || []).includes("present"));
+          return row ? String(row.lemma) : null;
+        },
+        // a noun declined like an adjective (der Beamte, der Grüne): our card (declinedAsAdjective) or a record of the external dictionary
+        adjectivalNoun:async s => {
+          if ((lemmas.get(s) || []).some(e => e.type === "Nomen" && declinedAsAdjective(e,{mixedOnly:true}))) return true;
+          try { return ((await fallback.lookupFacts(s)).groups || []).some(g => g.pos === "noun" && !g.kind && norm(String(g.word || "")) === s && g.noun?.adjectival); }
+          catch (_) { return false; }
+        },
         // the external dictionary has a name of this spelling (Schwarzwald, Goldstein)
         name:async s => { try { return ((await fallback.lookupFacts(s)).groups || []).some(g => g.pos === "name"); } catch (_) { return false; } },
+        // the compound index of the external dictionary and the last parts before which a name is read (null when not loaded)
+        compoundIndex:() => fallback.compoundIndex ? fallback.compoundIndex().catch(() => null) : Promise.resolve(null),
+        nameHeads:() => fallback.nameHeads ? fallback.nameHeads().catch(() => null) : Promise.resolve(null),
         // (19.12, batch 369) a light record «spelling-» with bound_first: the part, always and first (no free word of the same meaning)
         // (null at once when there is no such record — no wait for every part; modifier awaits only a record)
         boundFirst:s => lightRecord(s + "-", "prefix")?.bound_first === true ? prefixRecord(s) : null,
@@ -6371,6 +6491,19 @@ function apostropheText(text) {
         return [[p,["der","das"]],[b+"e",["die"]],[b+"en",["der"]],[b+"em",["der","das"]],[b+"er",["die"]],[b+"es",["der","das"]]]; }))};
     // The genders of a determiner, a contraction's by its article.
     const detGenders = d => DET_GENDERS[d] || contractionGenders(d);
+    // The gender and number of a noun declined like an adjective (der/die Mitarbeitende) by its ending and its determiner: -en after a
+    // plural determiner — plural; else the singular gender the determiner allows with that ending: -e after der / dieser / jeder — der,
+    // after die / eine — die; -er after ein / kein / mein — der (ein Mitarbeitender); -en after dem / des / einem — der. Undecided —
+    // no gender, no number: -er without a determiner (Mitarbeitender, a nominative or a genitive plural: die Zahl Mitarbeitender), -en
+    // after den / einen / diesen (the singular der or the dative plural) and after der (a feminine or a genitive plural).
+    function adjectivalNoun(ctx, ending) {
+      const d = ctx.det || ctx.contraction ? ctx.detForm || "" : "", g = (detGenders(d) || []).filter(x => x === "der" || x === "die");
+      if (ending === "en" && ctx.pluralDet && !ctx.singularDet) return {gender:null, number:"plural"};
+      if (ending === "er") return {gender:g.length === 1 && g[0] === "der" ? "der" : null, number:null};
+      if (ending === "e") return {gender:/r$/u.test(d) && g.includes("der") ? "der" : g.length === 1 ? g[0] : null, number:null};
+      if (ending === "en" && !/en$/u.test(d)) return {gender:g.length === 1 ? g[0] : null, number:null};
+      return {gender:null, number:null};
+    }
     // The card of a word no dictionary knows, by its parts: a compound, a derivation, a diminutive, a feminine, or a name read literally;
     // null when the word does not split or splits in several ways.
     async function wordFormationCandidate(word, context, options = {}) {
@@ -6642,7 +6775,9 @@ function apostropheText(text) {
         number = d.number || null;
         lemma = noun ? capitalise(w) : d.lemma;
         gender = noun ? (number ? "die" : d.gender) : null;
-        formation = {kind:"derivation",suffix:d.suffix || null,prefix:d.prefix || null,base:part(d.base)};
+        // (a noun from a present participle names its base form, its gender and number the determiner's: der/die Mitarbeitende)
+        if (d.nounLemma) { const g = adjectivalNoun(ctx, d.ending); lemma = capitalise(d.nounLemma); number = g.number; gender = g.gender || "der/die"; }
+        formation = {kind:"derivation",suffix:d.suffix || null,prefix:d.prefix || null,base:part(d.base),...(d.nounLemma ? {participle:true} : {})};
       }
       formation = {...formation,lemma,gender,number,pos:noun ? "Nomen" : "Adjektiv"};
       const item = {word:lemma,type:noun ? "Nomen" : "Adjektiv",...(gender && !number ? {article:gender} : {})};
@@ -10357,6 +10492,8 @@ function apostropheText(text) {
     // without als among the boundaries — a passive group only, and als right before a noun phrase.
     // The particles of separable verbs whose participle (auf-ge-stockt) closes a werden group after und.
 const SEPARABLE_PARTICIPLE_PARTICLES = "ab|an|auf|aus|bei|ein|fest|her|hin|mit|nach|vor|weg|zu|zurück|zusammen|weiter|heraus|herein|hinaus|hinein|los|dar|nieder|empor|fort";
+// A spelling that begins with a particle of the separable verbs before three letters or more (mit-arbeitend).
+const SEPARABLE_START = new RegExp(`^(?:${SEPARABLE_PARTICIPLE_PARTICLES})\\p{L}{3}`, "u");
 const WERDEN_BOUNDARIES_NO_ALS = Object.freeze({has: (w, ...at) => w !== "als" && clauseBoundaries.werden.has(w, ...at)});
 // A determiner / number that can stand without its noun (Wagen will er einen neuen, Kosten will er keine).
 const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|einen|einem|einer|eines|eins|zwei|drei|vier|fünf|sechs|zehn|viele|wenige|mehrere|einige|welche)$/u;
