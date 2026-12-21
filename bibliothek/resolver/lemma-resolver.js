@@ -1783,12 +1783,21 @@ function apostropheText(text) {
         return stem ? {...p, alt: shown(stem)} : p;
       }));
     }
+    // (advisor 21.12, class 4; was advisor 9.12, в — the last try only, so nearly always in the English reader: the reading hung on the
+    // language) which parts of a split keep the verb-stem reading, in every split and every language: a first part whose noun has no card
+    // of ours (Fließ · fließen, Hack · hacken, Papp · pappen — the outside noun is a rare sense; not Land, Holz, Wein — our card is the
+    // reading), not a noun read in the old spelling (Schloß- is Schloss)
+    async function takesVerbReading(parts) {
+      const own = new Set();
+      for (const p of parts) if (p.source === 'main' || (await readings(norm(p.lemma), ['Nomen'], true)).some(x => x.source === 'main')) own.add(norm(p.lemma));
+      return p => !own.has(norm(p.lemma)) && !(norm(p.text).includes('ß') && !norm(p.lemma).includes('ß'));
+    }
     async function compound(w, noun, ctx) {
       const found = await withPrefixFirst(await splitCompound(w, noun, ctx));
-      // (reviewer 13.12) a split found because an outside noun part has a light record (its own text) keeps the verb-stem reading the
-      // last try gave it before (Deckzeug: Deck «палуба» · decken; Fangmaske: Fang · fangen): the form does not choose, and a light record
-      // must not take a reading away
-      const r = found?.parts && found.at ? {...found, parts: await stemAlts(found, found.w || w, p => p.source === 'fallback' && p.ownText)} : found;
+      // (a light record is no card: Deckzeug — Deck «палуба» · decken, Fangmaske — Fang · fangen, reviewer 13.12)
+      // (so too a split without a Russian text in a part — found.noRu: Papp + Teile in the Russian reader as in the English one)
+      const withAlts = async x => ({...x, parts: await stemAlts(x, x.w || w, await takesVerbReading(x.parts))});
+      const r = found?.parts && found.at ? await withAlts(found) : found?.noRu?.parts && found.noRu.at ? {...found, noRu: await withAlts(found.noRu)} : found;
       // a numeral split that may be a name (Siebengebirge, Vierbach) is not read: the name stays
       if (r?.parts && r.maybeName && r.parts[0].numeral) return null;
       // (advisor 19.12) a bound first part of a light record with bound_first (modifier: boundFirst) does not split a derived word either —
@@ -1828,10 +1837,8 @@ function apostropheText(text) {
       // (advisor 9.12, б) two splits, both into known parts (Weih + Wasserbecken / Weihwasser + Becken) — unclear, as found.ambiguous: no
       // last-try split
       if (r.ways > 1) return {ambiguous: [c]};
-      // (advisor 9.12, в) a first part that is a noun and also a verb stem (Fließ- / fließen, Hack- / hacken): the form does not choose — the
-      // part keeps both readings (alt), never the noun alone. Not a noun reached by dropping its -e or by a linking letter (Erd- of Erde,
-      // Schul- of Schule: the verb erden, schulen is a chance likeness)
-      const parts = await stemAlts({...c, parts: c.parts.map(guessed)}, w, () => true, guessed);
+      // (the verb-stem reading as for every split: takesVerbReading)
+      const parts = await stemAlts({...c, parts: c.parts.map(guessed)}, w, await takesVerbReading(c.parts), guessed);
       // (its label «Name / Nomen» or «Nomen» is the context's, as for any split — a translation of a part in this or that language
       // decides nothing: advisor 8.12, principle 4; englishOnly keeps the reading where it was the last try — a joined stub, the ss
       // spelling — as before)
