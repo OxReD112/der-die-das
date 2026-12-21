@@ -13748,7 +13748,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // clause and not after a time sign (Bald darauf …, ein paar Tage darauf — «после этого»; timeDistanceBeforeDaForm).
       // wo(r)- too (Wofür hältst du mich?, Worauf bestehst du?); first in the clause only not darauf (Darauf ging sie … «потом»).
       const DA_PREP = PRONOMINAL_ADVERB;
-      const daPreps = words.filter(x => DA_PREP.test(x.w) && !(x.i === start && x.w === "darauf") && !(x.i > start && /^\p{Lu}/u.test(tokens[x.i-1]?.[0] ?? "")) && !timeDistanceBeforeDaForm(tokens, x.i))
+      const daPreps = words.filter(x => DA_PREP.test(x.w) && !(x.i === start && x.w === "darauf") && !(x.i > start && /^\p{Lu}/u.test(tokens[x.i-1]?.[0] ?? "")) && !daFormAdverbAt(sentence, tokens, x.i))
         .map(x => x.w.match(DA_PREP)[1]);
       const clauseWords = new Set([...prepWords.map(x => x.w), ...daPreps]);
       // a haben card whose preposition takes the accusative object along (hielt ihn für einen Spitzbuben «считать»,
@@ -14071,8 +14071,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           }
           return true;
         })();
-      // (any pronominal adverb: Darauf bestand er nicht — the complement, or «потом»).
-      const unmatchedDa = words.some(x => /^(?:da|wo)r?(?:an|auf|aus|für|gegen|in|von|über|unter|vor|neben|hinter|zwischen|um|mit|bei|nach|zu)$/u.test(x.w));
+      // (any pronominal adverb: Darauf bestand er nicht — the complement, or «потом»; not one that is an adverb of its own — Eine davon hält
+      // am Bahnhof, Kurz darauf hielt der Zug: daFormAdverbAt, advisor 21.12)
+      const unmatchedDa = words.some(x => /^(?:da|wo)r?(?:an|auf|aus|für|gegen|in|von|über|unter|vor|neben|hinter|zwischen|um|mit|bei|nach|zu)$/u.test(x.w) &&
+        !daFormAdverbAt(sentence, tokens, x.i));
       if (subjectOnly && !after.some(x => nominal(x) || indefPronoun(x)) && closed && !nominativeAfter && !wFirst && !unmatchedDa && !(heads.length === 1 && heads[0].w === "es" && !inPhrase.size)) {
         const c = intransitiveCard(); return c ? {candidate:c,evidence:'no-object'} : null;
       }
@@ -24567,6 +24569,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const head = group[0] ?? "";
       return wordClass("time-distance-determiner").test(head) || /^\d/u.test(head) || PREPOSITION_TOKEN.test(head);
     };
+    // A word of quantity with no noun right before a da(r)- form makes it the whole the part is taken of — «из них»: Nur eine davon hält am
+    // Bahnhof, Keiner davon hält sein Wort, zwei / 3 davon, die meisten davon. Not viel / wenig / nichts / etwas — the object of the pair:
+    // Er hält viel / wenig / nichts davon (advisor 21.12).
+    const QUANTITY_BEFORE_DA_FORM = /^(?:ein|eine|einer|eines|einem|einen|kein|keine|keiner|keines|keinem|keinen|jede|jeder|jedes|jedem|jeden|manche|mancher|manches|viele|vielen|einige|einigen|wenige|wenigen|beide|beiden|meisten|mehrere|etliche)$/u;
+    // Is the da(r)- form at k an adverb of its own, not the group of a pair's preposition? After a time sign (Kurz / Gleich darauf hörten
+    // sie …, am Tag darauf: timeDistanceBeforeDaForm), right after und / oder / aber — the connecting adverb «тем самым» (… und damit auch
+    // die Bühne; not right before the finite verb, where it is the fronted object of the pair: …, aber darauf bestehe ich, aber davon hält
+    // er nichts — reviewer 21.12), damit opening its part — the conjunction (Er schlug zu, damit …), right after a word of quantity — the
+    // part of a whole (eine davon). One test for the card choice, the pair's meaning first and the meanings that only go with their
+    // preposition (advisor 21.12, class 1).
+    const daFormAdverbAt = (sentence, tokens, k) => timeDistanceBeforeDaForm(tokens, k) ||
+      k > 0 && [...COORDINATORS_WITHOUT_COMMA, "aber"].includes(norm(tokens[k-1][0])) &&
+        !(k+1 < tokens.length && /^\p{Ll}/u.test(tokens[k+1][0]) && verbRowsAt(tokens, k+1).some(a => a.kind === "finite")) ||
+      norm(tokens[k][0]) === "damit" && damitOpensPart(sentence, tokens, k) ||
+      k > 0 && /^\s+$/u.test(tokenGap(sentence, tokens, k-1, k)) && (QUANTITY_BEFORE_DA_FORM.test(norm(tokens[k-1][0])) || CARDINAL_WORD.test(norm(tokens[k-1][0]))) ||
+      /\d\s+$/u.test(String(sentence).slice(k > 0 ? tokens[k-1].index + tokens[k-1][0].length : 0, tokens[k].index));
     // the forms of verbs with a pair of a light record that no card of ours has: per sentence, the lowercase words of the part
     // that are no form of ours, whose first letters may be such a verb's (its word, or the base after its separable particle) — the
     // dictionary's inflection rows give the lemma and the kind (finite / infinitive / participle)
@@ -33704,8 +33722,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // not right after und / oder / aber, where it is the connecting adverb — und damit einen Rekord gebrochen «тем самым»; not after a
         // time sign, where it is the adverb of time — Kurz darauf hörten sie einen Schrei, am Tag darauf; not damit opening its clause, the
         // conjunction — Er schlug zu, damit er ihm nicht die Nase brach)
-        else if (!gov.noDaForm && preps.includes(pronominalPreposition(w)) && !(k > 0 && [...COORDINATORS_WITHOUT_COMMA, "aber"].includes(norm(tokens[k-1][0])) || timeDistanceBeforeDaForm(tokens, k)) &&
-          !(w === "damit" && damitOpensPart(sentence, tokens, k))) {
+        else if (!gov.noDaForm && preps.includes(pronominalPreposition(w)) && !daFormAdverbAt(sentence, tokens, k)) {
           // (the da(r)- form is the whole group: it may close the part — Er freut sich seit Tagen darauf —, and a time noun before it is
           // the duration, not a noun it belongs to — die ganze Zeit damit gerechnet)
           p = pronominalPreposition(w); c = kase; daForm = true; }
@@ -33897,8 +33914,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const present = new Set(tokens.map(t => basePreposition(t[0])));
       // (damit opening its clause is the conjunction, no da(r)- form of mit)
       const sentence = String(context?.sentence || "");
+      // (a da(r)- form that is an adverb of its own — kurz darauf, und damit, eine davon — is no such preposition: daFormAdverbAt)
       const prepAt = (prep, daForm = true) => present.has(prep) || tokens.some((t, i) => daForm && pronominalPreposition(t[0]) === prep &&
-        !(norm(t[0]) === "damit" && damitOpensPart(sentence, tokens, i)) || norm(t[0]) === `${prep}einander`);
+        !daFormAdverbAt(sentence, tokens, i) || norm(t[0]) === `${prep}einander`);
       const facts = complementFacts(item.complements);
       const down = (text, key, raised) => {
         const parts = String(text || "").split(";").map(x => x.trim()).filter(Boolean);
