@@ -5414,7 +5414,7 @@ function apostropheText(text) {
       const finite = k => !!tokens[k] && /^\p{Ll}/u.test(tokens[k][0]) && (verbAnalyses.get(norm(tokens[k][0])) || []).some(a => a.kind === "finite");
       return tokens.length > 1 && joinedTokens(sentence,tokens,0,1) && finite(1) && !(tokens[2] && joinedTokens(sentence,tokens,1,2) && finite(2));
     }
-    function nominalSlot(word, context, consumer, {headModifiers, sentenceFirst = false}) {
+    function nominalSlot(word, context, consumer, {headModifiers, sentenceFirst = false, afterComma = false}) {
       if (!context || !Number.isInteger(context.tokenOffset)) return null;
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,consumer);
       const index = clickedTokenIndex(tokens,context.tokenOffset,word,true);
@@ -5422,7 +5422,9 @@ function apostropheText(text) {
       const joined = (a, b) => joinedTokens(sentence,tokens, a, b);
       // (sentenceFirst: the first word of the sentence that is the whole first field — firstFieldAlone)
       if (sentenceFirst && index === 0 && firstFieldAlone(sentence,tokens)) return {sentence,tokens,index,joined,marker:"",separateHead:false};
-      if (index < 1 || !joined(index-1,index)) return null;
+      // (afterComma: a comma between the word before and this one — Wir müssen, sagte er, Öffnen üben; comma:true in the result)
+      const comma = afterComma && index >= 1 && /^\s*,\s+$/u.test(tokenGap(sentence,tokens,index-1,index));
+      if (index < 1 || !joined(index-1,index) && !comma) return null;
       const next = tokens[index+1];
       // A separate noun head is capitalised (das Lesen macht: macht is no head).
       // A second attribute before the head: a lower-case word with the same adjective ending as the tapped one and a capital word right after
@@ -5436,7 +5438,7 @@ function apostropheText(text) {
         tokens[index+2] && joined(index+1,index+2) && /^\p{Lu}/u.test(tokens[index+2][0]);
       const separateHead = !!next && joined(index,index+1) &&
         (/^[A-ZÄÖÜ]/u.test(next[0]) && (forms.get(norm(next[0])) || []).some(e => e.type === "Nomen") || headModifiers && modifiers.has(norm(next[0])) || !!second);
-      return {sentence,tokens,index,joined,marker:norm(tokens[index-1][0]),separateHead};
+      return {sentence,tokens,index,joined,marker:comma ? "," : norm(tokens[index-1][0]),separateHead,...(comma ? {comma:true} : {})};
     }
     // Reviewed action nouns have their own identity; never borrow a verb ID.
     const infinitiveNouns = {
@@ -5598,30 +5600,35 @@ function apostropheText(text) {
       // noun from the infinitive is a neuter singular; advisor 19.12)
       if (candidates.some(c => canonicalPos(c.pos) === "Nomen" && c.formFeatures?.number === "plural") && pluralDeterminerBefore(word,context)) return null;
       if (pairChoice && sameNoun.some(c => c.source === "main") && !verbs.some(c => c.source === "main")) return null;
-      const slot = nominalSlot(word,context,'generalInfinitiveNoun',{headModifiers:false});
-      if (!slot || slot.separateHead) return null;
+      const slot = nominalSlot(word,context,'generalInfinitiveNoun',{headModifiers:false,afterComma:true});
+      // (a capital noun right after it is a head of its own only when a noun with this very form as its headword is there — dem Wagen Rad;
+      // a bare infinitive is no attribute of the next noun: …, dass beim Öffnen Luft eindringt — Luft is the subject; advisor 21.12)
+      if (!slot || slot.separateHead && sameNoun.length) return null;
       const {sentence,tokens,index,joined} = slot;
       let d = index-1;
       // (a declined comparative too — nach längerem Kramen; advisor 19.12)
-      while (d > 0 && index-d <= 3 && /^[a-zäöüß]/u.test(tokens[d][0]) && joined(d-1,d) &&
+      while (!slot.comma && d > 0 && index-d <= 3 && /^[a-zäöüß]/u.test(tokens[d][0]) && joined(d-1,d) &&
         (modifiers.has(norm(tokens[d][0])) || (forms.get(norm(tokens[d][0])) || []).some(e => e.type === "Adjektiv") || declinedComparative(norm(tokens[d][0])))) d--;
       // a bare preposition right before it — vor Lachen, ohne Zögern, nach Belieben, an Durchgehen war nicht zu denken — when no dictionary has
       // a noun reading of this form at all (vor Sorgen, von Bäumen — plurals)
-      const barePreposition = d === index-1 && prepositions.has(norm(tokens[d][0])) && !contractionArticle(norm(tokens[d][0])) &&
+      const barePreposition = !slot.comma && d === index-1 && prepositions.has(norm(tokens[d][0])) && !contractionArticle(norm(tokens[d][0])) &&
         !candidates.some(c => ["Nomen","name"].includes(canonicalPos(c.pos)));
       // a capital inside the utterance right after a lower-case word, no determiner — Beim Bremsen und Stoppen …, Er hasst Warten —, when no
       // dictionary has a noun reading of this form: the capital is the noun's (advisor 6.12, «Астронавт» D12). Not a word in capitals (rule
       // 2.12), not after «:» or a quote mark (no joined word before it — nominalSlot), not after a determiner or a contraction — mit der
       // Linken, zu seiner Linken, zur Linken: the nominalized adjective's (the Mac run 6.12). Only the infinitive (-en / -ern / -eln) gives
-      // the noun from the verb; a personal form with its own outside verb entry (Glaub — glaub, Sach — sach) does not (advisor 6.12)
-      const bareCapital = d === index-1 && /(?:en|ern|eln)$/u.test(base) && /^\p{Ll}/u.test(tokens[d][0]) && !DETERMINER_WORD.test(norm(tokens[d][0])) && !contractionArticle(norm(tokens[d][0])) && !allCapsWord(word) && !allCapsWord(tokens[d][0]) &&
+      // the noun from the verb; a personal form with its own outside verb entry (Glaub — glaub, Sach — sach) does not (advisor 6.12). Right
+      // after a comma inside the sentence too, whatever word stands before the comma — Wir müssen, sagte er, Öffnen üben: no infinitive is
+      // written with a capital there (advisor 21.12); the first word of the sentence keeps its capital (Öffnen musst du es selbst)
+      const bareCapital = d === index-1 && /(?:en|ern|eln)$/u.test(base) && !allCapsWord(word) && !allCapsWord(tokens[d][0]) && (slot.comma ||
+        /^\p{Ll}/u.test(tokens[d][0]) && !DETERMINER_WORD.test(norm(tokens[d][0])) && !contractionArticle(norm(tokens[d][0]))) &&
         !candidates.some(c => ["Nomen","name"].includes(canonicalPos(c.pos)));
       // a preposition before a declined adjective whose ending is that of the neuter singular (-em, -es: nach längerem Kramen, mit lautem
       // Rufen) — the infinitive form, when no dictionary has a noun reading of this form (mit großen Augen, bei starkem Regen: the nouns)
       // (advisor 19.12)
-      const prepositionAdjective = d < index-1 && prepositions.has(norm(tokens[d][0])) && !contractionArticle(norm(tokens[d][0])) &&
+      const prepositionAdjective = !slot.comma && d < index-1 && prepositions.has(norm(tokens[d][0])) && !contractionArticle(norm(tokens[d][0])) &&
         /(?:em|es)$/u.test(norm(tokens[index-1][0])) && /(?:en|ern|eln)$/u.test(base) && !candidates.some(c => ["Nomen","name"].includes(canonicalPos(c.pos)));
-      if (!barePreposition && !bareCapital && !prepositionAdjective && !neuterDeterminer(norm(tokens[d][0]))) return null;
+      if (!barePreposition && !bareCapital && !prepositionAdjective && (slot.comma || !neuterDeterminer(norm(tokens[d][0])))) return null;
       if (sameNoun.length) {
         const dn = contractionArticle(norm(tokens[d][0])) || norm(tokens[d][0]);
         const strongEs = d < index-1 && /es$/u.test(norm(tokens[index-1][0]));
