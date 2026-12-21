@@ -3851,16 +3851,19 @@ function apostropheText(text) {
     // decisions.
     // ellipsisSecondPart: a lowercase word right after «und / oder / sowie + hyphen», with or without a space — the second part of a compound
     // noun (Personaleinsatz und - aufwand, Arbeitgeber und -nehmer) — is no verb form. Not «Ein- und Ausgang» (the hyphen after the first
-    // part) and not a dash (– —), which stays a boundary.
+    // part) and not a dash (– —), which stays a boundary (only the closing-particle test of the separable scan takes – — flush before a
+    // coordinator as a cut word: ellipsisFirstPart with dashes).
     function ellipsisSecondPart(sentence, tokens, i) {
       if (i < 1 || !tokens[i] || !/^\p{Ll}/u.test(tokens[i][0]) || !/^(?:und|oder|sowie)$/u.test(norm(tokens[i-1][0]))) return false;
       return /^\s*[-‐‑]\s*$/u.test(String(sentence).slice(tokens[i-1].index + tokens[i-1][0].length, tokens[i].index));
     }
-    // the first part cut off by a hyphen right before und / oder / sowie / bzw. (sang- und klanglos, Wohn- und Geschäftshaus) is no verb of
-    // its part either — the separable scan does not take it as the host of a particle
-    function ellipsisFirstPart(sentence, tokens, i) {
-      if (!tokens[i] || !tokens[i+1] || !/^(?:und|oder|sowie|bzw)$/u.test(norm(tokens[i+1][0]))) return false;
-      return /^[-‐‑]\s+$/u.test(String(sentence).slice(tokens[i].index + tokens[i][0].length, tokens[i+1].index));
+    // the first part cut off by a hyphen right before a coordinator of a shortened repetition (sang- und klanglos, Wohn- und Geschäftshaus,
+    // ab- bis aufzudecken) is no verb of its part either — the separable scan does not take it as the host of a particle. With `dashes` an
+    // en / em dash flush to the word counts too (aus– und aufzubauen, aus— und aufzubauen: the particle is cut, it closes no pair — links
+    // 21.12, advisor); a dash with a space before it or none after it is a dash (auf – und …, auf–und ging).
+    function ellipsisFirstPart(sentence, tokens, i, dashes = false) {
+      if (!tokens[i] || !tokens[i+1] || !SHORTENED_REPETITION_AFTER.test(norm(tokens[i+1][0]))) return false;
+      return (dashes ? /^[-‐‑–—]\s+$/u : /^[-‐‑]\s+$/u).test(String(sentence).slice(tokens[i].index + tokens[i][0].length, tokens[i+1].index));
     }
     // The verb analyses of every token of a sentence, with the homographs inside a noun phrase (meine, Buch) kept as determiners / nouns
     // and one finite verb per part.
@@ -7501,8 +7504,9 @@ function apostropheText(text) {
           if (stops(j-1,j)) break;
           // (a comma only — a dash insertion stays crossed: Er kommt – endlich – an)
           if (soft(j-1,j) && j-1 !== joined) { if (/^\s*,[^–—-]*$/u.test(gap(j-1,j)) && verblessToEnd(j, possible)) listCrossed = true; else crossedReal = true; }
-          // (a hyphen right after the word — aus - und wieder aufzubauen, aus- und abzubauen — makes it a cut word, not the closing particle)
-          const crossed = crossedReal || listCrossed && !(j === tokens.length-1 || hard(j,j+1) && !/^\s*-/u.test(gap(j,j+1)));
+          // (a hyphen right after the word — aus - und wieder aufzubauen, aus- und abzubauen — makes it a cut word, not the closing particle;
+          // so does ‐ ‑ – — flush to the word before a coordinator — aus‑ und abzubauen, aus— und aufzubauen: ellipsisFirstPart. Advisor 21.12)
+          const crossed = crossedReal || listCrossed && !(j === tokens.length-1 || hard(j,j+1) && !(/^\s*-/u.test(gap(j,j+1)) || ellipsisFirstPart(sentence,tokens,j,true)));
           { const k = numeralGroupAfterEin(j, possible); if (k > 0) { j = k; continue; } }
           // A particle must close its local segment; otherwise it may be a preposition.
           // A number, #, % or an opening quote right after the word is its prepositional object (stieg auf 219, ab 1. Januar, mit 6:4, kam auf über
