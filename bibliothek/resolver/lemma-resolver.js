@@ -8913,6 +8913,17 @@ function apostropheText(text) {
       if (a < 1 || start <= a || start > first) return -1;
       return verbPairJoinAt(sentence, tokens, a) && pairJoinEnd(tokens, a, 0) === first-1 ? a : -1;
     }
+    // The word joined to the verb form at `at` by und / oder or by noch / als auch of weder … noch / sowohl … als auch right before it,
+    // in the part from start, spaces only between (gefragt und kritisiert werden, weder gelobt noch kritisiert); -1 for none. The caller
+    // checks what the word is.
+    function joinedWordBefore(sentence, tokens, at, start) {
+      const plain = (a, b) => /^\s+$/u.test(tokenGap(sentence, tokens, a, b));
+      const join = at >= 1 && ["und","oder"].includes(norm(tokens[at-1][0])) ? at-1 :
+        at >= 2 && norm(tokens[at-1][0]) === "auch" && norm(tokens[at-2][0]) === "als" && pairJoinEnd(tokens, at-2, start) === at-1 ? at-2 :
+        at >= 1 && pairJoinEnd(tokens, at-1, start) === at-1 ? at-1 : -1;
+      if (join < start+1 || indexRange(join-1, at-1).some(k => !plain(k, k+1))) return -1;
+      return join-1;
+    }
     // Is und / oder at k inside one noun phrase (see above)? true / false.
     function nounPhrasePair(sentence, tokens, k, limit = tokens.length - 1) {
       const p = k - 1;
@@ -9653,13 +9664,9 @@ function apostropheText(text) {
           const lastParticiple = w2 > k && ownParticiple(w2);
           const finiteInside = tokens.slice(k+1,w2).some(t => /^\p{Ll}/u.test(t[0]) && (verbAnalyses.get(norm(t[0])) || []).some(a => a.kind === "finite") &&
             !(verbAnalyses.get(norm(t[0])) || []).some(a => a.kind === "participle"));
-          // (not with two werden forms — würde / wird … gelobt und bewundert werden, gelobt und bewundert werden würde: Futur I / Konjunktiv II of
-          // the passive keep their own reading)
-          const chain = tokens.slice(w2+1,e+1).map(t => norm(t[0]));
-          let back = p; while (back > 0 && connected(back-1,back)) back--;
-          const finiteWerdenBefore = tokens.slice(back,p).some(t => /^(?:wird|würde|würden|werde|wirst|werdet|wurde|wurden)$/u.test(norm(t[0])));
-          const twoWerden = chain.filter(x => WERDEN_FORM.test(x)).length > 1 || chain.includes("werden") && finiteWerdenBefore;
-          if (closesWithWerden && lastParticiple && !finiteInside && !twoWerden) return true;
+          // (with two werden forms too — wird … gelobt und bewundert werden, gelobt und bewundert werden würde: the Futur I / Konjunktiv II of
+          // the passive names both participles, futurePassive in werdenGroupIn)
+          if (closesWithWerden && lastParticiple && !finiteInside) return true;
         }
         // An -ieren infinitive / form of a verb only the external dictionary knows (fungieren und …) is a predicate too.
         if (!verbish(p) && /^\p{Ll}[\p{L}]*ier(?:en|t|te|ten)$/u.test(tokens[p][0])) return false;
@@ -10755,6 +10762,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // wird verrückt werden «сойдёт с ума», not verrücken) — named exceptions.
       const becomeAdjectives = new Set(BECOME_NAMED_ADJECTIVES);
       // The rows without their sich-twin when no reflexive pronoun stands in the clause (and the word is no named «become» adjective).
+      // The verbs of participle rows, without sich (gelobt: loben, geloben).
+      const passiveBases = rows => [...new Set(rows.map(e=>norm(e.word).replace(/^sich\s+/u,"")))];
+      // The participle rows of the word at i joined to the closing participle of a passive (joinedWordBefore): read as the closing one —
+      // own, or only the external dictionary's (eingekesselt, modernisiert); not a «become» adjective (bekannt, berühmt) or after a degree
+      // word; twins of one form kept both (gelobt: loben / geloben). [] when it is no such participle.
+      const joinedParticipleRows = async i => {
+        if (!/^\p{Ll}/u.test(tokens[i][0]) || becomeAdjectives.has(norm(tokens[i][0])) || degreeBecome(i) || becomeAt(i)) return [];
+        const rows = untwin(participles(i).length ? participles(i) : !verbs(i).length ? await externalParticiple(tokens[i][0]) : [], i);
+        return rows.length && rows.every(e => e.type === "Verb") ? rows : [];
+      };
       const untwin = (rows, i = null) => reflexiveInClause || i !== null && becomeAdjectives.has(norm(tokens[i][0])) ? rows :
         (rows.some(e=>!/^sich\s/u.test(norm(e.word))) ? rows.filter(e=>!/^sich\s/u.test(norm(e.word))) : rows);
       // (c) «become»: a passive: "none" adjective is no participle of a werden group (Sie wollte berühmt werden,
@@ -10869,19 +10886,26 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         let main = participles(part);
         if (!main.length && !verbs(part).length && !becomeAt(part)) main = await externalParticiple(tokens[part][0]);
         main = untwin(main,part);
-        if (!main.length || new Set(main.map(e=>norm(e.word).replace(/^sich\s+/u,""))).size !== 1) continue;
+        // (twins of one form — gelobt: loben / geloben — name both, as the werden passive does: «loben / geloben»)
+        if (!main.length || passiveBases(main).length !== 1 && !main.every(e => e.type === "Verb")) continue;
         futurePassive.push({head,aux,part,mood,main});
       }
       const futurePassiveAux = new Set(futurePassive.map(f=>f.aux));
       for (const {head,aux,part,mood,main} of futurePassive) {
-        const linked = [head.i,part,aux];
+        // (a participle joined to it by und / oder / weder … noch / sowohl … als auch shares the chain — wird gefragt und kritisiert
+        // werden; a tap on the head or werden names both, «mit fragen und kritisieren»)
+        const c = joinedWordBefore(clause.sentence, tokens, part, start);
+        const joinedRows = c >= start && c !== head.i ? await joinedParticipleRows(c) : [];
+        const joined = joinedRows.length ? c : -1;
+        const linked = [head.i,...(joined >= 0 ? [joined] : []),part,aux];
         if (!linked.includes(selected)) continue;
         if (indices.some(i=>!linked.includes(i) && clause.competing(i) && !possessiveBeforeNoun(i) && !clause.nounToken(i))) continue;
         const werden = verbs(aux).filter(e=>e.word === "werden");
-        const lemma = reflexiveInClause ? main[0].word : String(main[0].word).replace(/^sich\s+/u,"");
+        const lemma = passiveBases(main).length > 1 ? passiveBases(main).join(" / ") : reflexiveInClause ? main[0].word : String(main[0].word).replace(/^sich\s+/u,"");
+        const named = joined >= 0 && selected !== part && selected !== joined ? {coordinatedLemma:`${passiveBases(joinedRows).join(" / ")} ${COORDINATED_LINE_JOINER} ${lemma}`,coordinated:lemma} : {};
         const clickedRole = selected === aux ? "passive" : selected === head.i ? (mood === "Konjunktiv II" ? "conditionalPassive" : "auxiliary") : null;
-        result.push({id:"werden-future-passive",label:mood,tense:mood,clickedRole,
-          note:{en:`${mood} · Passiv`,ru:`${mood} · Passiv`},lemma,roles:[head.e,...main,...werden],
+        result.push({id:"werden-future-passive",label:mood,tense:mood,clickedRole,...named,
+          note:{en:`${mood} · Passiv`,ru:`${mood} · Passiv`},lemma,roles:[head.e,...joinedRows.slice(0, joined >= 0 ? joinedRows.length : 0),...main,...werden],
           spans:[...linked].sort((a,b)=>a-b).map(clause.span)});
       }
       if (futurePassive.length) return result.length === 1 ? result[0] : null;
@@ -11412,17 +11436,28 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
         // (a participle joined by und / oder to it shares the frame — sollen bald begonnen und … abgeschlossen werden;
         // tapped, it names its own verb)
+        // (also by weder … noch / sowohl … als auch — joinedWordBefore)
+        const joinedAt = !fronted ? joinedWordBefore(clause.sentence, tokens, part, start) : -1;
         const coordinated = indices.filter(i => !linked.includes(i) && /^\p{Ll}/u.test(tokens[i][0]) && participles(i).length &&
-          ["und","oder"].includes(norm(tokens[i+1]?.[0] ?? "")) && i < part);
+          (["und","oder"].includes(norm(tokens[i+1]?.[0] ?? "")) || i === joinedAt) && i < part);
         if (coordinated.includes(selected)) { const own = participles(selected); if (new Set(own.map(e=>norm(e.word))).size === 1) { main = own; linked = [head.i,selected,aux,...(chainModal !== null ? [chainModal] : [])].sort((a,b)=>a-b); } }
-        if (werden.length === 1 && main.length && new Set(main.map(e=>norm(e.word))).size === 1 && linked.includes(selected) &&
-            !indices.some(i=>!linked.includes(i) && !coordinated.includes(i) && i !== part && clause.competing(i) && !possessiveBeforeNoun(i) && !clause.nounToken(i)))
+        // (tapped on the modal or werden, the participle joined right before the closing one is named too — muss gefragt und kritisiert
+        // werden: «Passiv mit fragen und kritisieren»; twins of one form name both — gelobt: «loben / geloben», as the werden passive)
+        const joinedRows = joinedAt < 0 || coordinated.includes(selected) || selected === part || linked.includes(joinedAt) ? [] : await joinedParticipleRows(joinedAt);
+        if (joinedRows.length) linked = [...linked, joinedAt].sort((a,b)=>a-b);
+        const bases = [...new Set(main.map(e=>norm(e.word).replace(/^sich\s+/u,"")))];
+        if (werden.length === 1 && main.length && (new Set(main.map(e=>norm(e.word))).size === 1 || bases.length > 1 && main.every(e => e.type === "Verb")) && linked.includes(selected) &&
+            !indices.some(i=>!linked.includes(i) && !coordinated.includes(i) && i !== part && clause.competing(i) && !possessiveBeforeNoun(i) && !clause.nounToken(i))) {
+          const lemma = bases.length > 1 ? bases.join(" / ") : indices.some(i => norm(tokens[i][0]) === "sich") ? main[0].word : String(main[0].word).replace(/^sich\s+/u,"");
+          const joinedBases = [...new Set(joinedRows.map(e=>norm(e.word).replace(/^sich\s+/u,"")))];
           // The modal frame is the whole chain; a werden-passive reading of the same words gives way.
           return {id:"modal-passive",modal:head.e.word,note:{en:`Passiv mit ${head.e.word}`,ru:`Passiv mit ${head.e.word}`},
             meaning:selected === aux ? {en:"passive auxiliary",ru:"вспомогательный глагол пассива"} : null,
+            ...(joinedBases.length ? {coordinatedLemma:`${joinedBases.join(" / ")} ${COORDINATED_LINE_JOINER} ${lemma}`,coordinated:lemma} : {}),
             // (an own card that is only «sich X» names the passive «X» when no sich stands in the part —
             // müssen angemeldet werden: Passiv mit anmelden, as the plain werden-passive does)
-            lemma:indices.some(i => norm(tokens[i][0]) === "sich") ? main[0].word : String(main[0].word).replace(/^sich\s+/u,""),roles:[head.e,...main,...werden,...(chainModal !== null ? modalAt(chainModal).slice(0,1) : []),...(partnerModal ? [partnerModal.e] : [])],spans:linked.map(clause.span)};
+            lemma,roles:[head.e,...joinedRows,...main,...werden,...(chainModal !== null ? modalAt(chainModal).slice(0,1) : []),...(partnerModal ? [partnerModal.e] : [])],spans:linked.map(clause.span)};
+        }
       }
       // (two participles joined by und / oder share the passive perfect infinitive under a modal — soll …
       // eingekerkert und gegeißelt worden sein, dass er eingesperrt und geschlagen worden sein soll — as ist eingesperrt und geschlagen
