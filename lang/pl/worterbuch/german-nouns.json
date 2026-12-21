@@ -1423,10 +1423,10 @@
  },
  "noun-211": {
   "plural_note_pl": "W znaczeniu „pogoda” występuje bez liczby mnogiej; die Wetter — burze, niepogoda.",
-  "translation_pl": "pogoda",
+  "translation_pl": "pogoda; (górn., lm) gazy kopalniane, powietrze kopalniane",
   "example_pl": "Jaka jest dziś pogoda?",
-  "_src": "0d889bb6",
-  "_src_reader": "f63379b1"
+  "_src": "bd4e6673",
+  "_src_reader": "7d55808e"
  },
  "noun-212": {
   "translation_pl": "słońce",
@@ -2018,10 +2018,10 @@
  },
  "noun-293": {
   "plural_note_pl": "W języku handlowym w liczbie mnogiej występuje także forma Läger.",
-  "translation_pl": "magazyn; obóz",
+  "translation_pl": "magazyn; obóz; (przestarz.) łoże, posłanie",
   "example_pl": "Niestety tego produktu nie ma już w magazynie.",
-  "_src": "2940eb72",
-  "_src_reader": "32906a44"
+  "_src": "0e5f70d7",
+  "_src_reader": "42b6050d"
  },
  "noun-294": {
   "plural_note_pl": "W znaczeniach „konkurencja” i „konkurenci” występuje bez liczby mnogiej; Konkurrenzen — zawody sportowe.",
@@ -4819,11 +4819,11 @@
   "_src_reader": "c1a42cfc"
  },
  "noun-715": {
-  "translation_pl": "folder reklamowy, broszura",
+  "translation_pl": "folder reklamowy, broszura; (muz.) prospekt organowy",
   "example_pl": "W biurze podróży są foldery o Włoszech.",
   "usage_note_pl": "W Austrii także: das Prospekt.",
-  "_src": "55fa7145",
-  "_src_reader": "795cf701"
+  "_src": "e596d2ac",
+  "_src_reader": "162bb408"
  },
  "noun-716": {
   "translation_pl": "recepcja",
@@ -5603,10 +5603,10 @@
   "_src_reader": "c17e8482"
  },
  "noun-836": {
-  "translation_pl": "chłop, rolnik; pionek (w szachach)",
+  "translation_pl": "chłop, rolnik; pionek (w szachach); budowniczy, wytwórca (w złożeniach: Maschinenbauer)",
   "example_pl": "Rolnik sprzedaje jajka i mleko bezpośrednio w gospodarstwie.",
-  "_src": "cb7af55a",
-  "_src_reader": "7cf1df16"
+  "_src": "90c941fd",
+  "_src_reader": "ffa03ec1"
  },
  "noun-837": {
   "translation_pl": "gospodarstwo rolne, zagroda",
@@ -23549,11 +23549,11 @@
   "_src_reader": "b55f6f98"
  },
  "noun-3477": {
-  "translation_pl": "rasa (zwierząt)",
+  "translation_pl": "rasa (zwierząt); rasa (o ludziach)",
   "example_pl": "Labrador jest szczególnie popularną rasą.",
   "usage_note_pl": "W odniesieniu do ludzi słowo uważa się za dyskryminujące i naukowo nieuzasadnione; mówi się Volksgruppe, Ethnie itp.",
-  "_src": "21253753",
-  "_src_reader": "ecb6901e"
+  "_src": "eeaa8892",
+  "_src_reader": "e86b4c3f"
  },
  "noun-3478": {
   "translation_pl": "racjonalność, rozumność",
@@ -36101,7 +36101,7 @@
   "_src_reader": "66c2aab7"
  },
  "noun-5373": {
-  "translation_pl": "kość łokciowa",
+  "translation_pl": "kość łokciowa; łokieć (dawna miara długości)",
   "example_pl": "Przy upadku złamała sobie kość łokciową.",
   "usage_note_pl": "Por. die Speiche — kość promieniowa. Dawniej: zwanzig Ellen lang — długi na dwadzieścia łokci; etwas mit der Elle messen — mierzyć coś łokciem.",
   "extra_meanings": [
@@ -36114,8 +36114,8 @@
     "example_pl": "Krawiec położył miarę na materiale."
    }
   ],
-  "_src": "99ce175a",
-  "_src_reader": "58288a88"
+  "_src": "c988b9f7",
+  "_src_reader": "9f1fdbf9"
  },
  "noun-5374": {
   "translation_pl": "porost; (med.) liszaj",
@@ -36323,5 +36323,19 @@
   "example_pl": "Nie wolno ci zdradzić tego sekretu nikomu postronnemu.",
   "_src": "742adbe1",
   "_src_reader": "f94bf8f0"
+ },
+ "noun-5402": {
+  "translation_pl": "(podn.) pola, grunty, niwa",
+  "example_pl": "Za wsią zaczynają się szerokie pola.",
+  "note_pl": "Nie mylić z der Flur — korytarz, przedpokój (noun-1061).",
+  "_src": "9d4f7897",
+  "_src_reader": "e2ece847"
+ },
+ "noun-5403": {
+  "translation_pl": "tarcza; daszek (czapki)",
+  "example_pl": "Rycerz podniósł swoją tarczę.",
+  "note_pl": "Nie mylić z das Schild — tabliczka, szyld, znak (noun-525), lm Schilder.",
+  "_src": "83c6ad3d",
+  "_src_reader": "b1f3549f"
  }
 }

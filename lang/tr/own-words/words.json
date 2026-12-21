@@ -43115,6 +43115,116 @@
    "word": "anbindung",
    "pos": "noun",
    "text": "bağlantı (ulaşım, ağ vb.); bağlama, bağlanma, bağ"
+  },
+  {
+   "word": "montagvormittag",
+   "pos": "noun",
+   "text": "pazartesi sabahı (öğleden önce)"
+  },
+  {
+   "word": "montagmittag",
+   "pos": "noun",
+   "text": "pazartesi öğlesi, pazartesi öğle vakti"
+  },
+  {
+   "word": "montagnachmittag",
+   "pos": "noun",
+   "text": "pazartesi öğleden sonrası"
+  },
+  {
+   "word": "montagabend",
+   "pos": "noun",
+   "text": "pazartesi akşamı"
+  },
+  {
+   "word": "dienstagvormittag",
+   "pos": "noun",
+   "text": "salı sabahı (öğleden önce)"
+  },
+  {
+   "word": "dienstagmittag",
+   "pos": "noun",
+   "text": "salı öğlesi, salı öğle vakti"
+  },
+  {
+   "word": "dienstagnachmittag",
+   "pos": "noun",
+   "text": "salı öğleden sonrası"
+  },
+  {
+   "word": "mittwochvormittag",
+   "pos": "noun",
+   "text": "çarşamba sabahı (öğleden önce)"
+  },
+  {
+   "word": "mittwochmittag",
+   "pos": "noun",
+   "text": "çarşamba öğlesi, çarşamba öğle vakti"
+  },
+  {
+   "word": "mittwochnachmittag",
+   "pos": "noun",
+   "text": "çarşamba öğleden sonrası"
+  },
+  {
+   "word": "mittwochabend",
+   "pos": "noun",
+   "text": "çarşamba akşamı"
+  },
+  {
+   "word": "donnerstagvormittag",
+   "pos": "noun",
+   "text": "perşembe sabahı (öğleden önce)"
+  },
+  {
+   "word": "donnerstagmittag",
+   "pos": "noun",
+   "text": "perşembe öğlesi, perşembe öğle vakti"
+  },
+  {
+   "word": "donnerstagnachmittag",
+   "pos": "noun",
+   "text": "perşembe öğleden sonrası"
+  },
+  {
+   "word": "freitagvormittag",
+   "pos": "noun",
+   "text": "cuma sabahı (öğleden önce)"
+  },
+  {
+   "word": "freitagmittag",
+   "pos": "noun",
+   "text": "cuma öğlesi, cuma öğle vakti"
+  },
+  {
+   "word": "freitagnachmittag",
+   "pos": "noun",
+   "text": "cuma öğleden sonrası"
+  },
+  {
+   "word": "samstagvormittag",
+   "pos": "noun",
+   "text": "cumartesi sabahı (öğleden önce)"
+  },
+  {
+   "word": "samstagmittag",
+   "pos": "noun",
+   "text": "cumartesi öğlesi, cumartesi öğle vakti"
+  },
+  {
+   "word": "samstagnachmittag",
+   "pos": "noun",
+   "text": "cumartesi öğleden sonrası"
+  },
+  {
+   "word": "sonntagvormittag",
+   "pos": "noun",
+   "text": "pazar sabahı (öğleden önce)"
+  },
+  {
+   "word": "sonntagmittag",
+   "pos": "noun",
+   "text": "pazar öğlesi, pazar öğle vakti"
   }
  ]
 }

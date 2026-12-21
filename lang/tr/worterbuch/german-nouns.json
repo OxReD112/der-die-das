@@ -1423,10 +1423,10 @@
  },
  "noun-211": {
   "plural_note_tr": "“Hava” anlamında çoğulu kullanılmaz; die Wetter — fırtınalar, kötü hava.",
-  "translation_tr": "hava",
+  "translation_tr": "hava; maden gazı, maden havası (madencilikte, çoğulda)",
   "example_tr": "Bugün hava nasıl?",
-  "_src": "0d889bb6",
-  "_src_reader": "f63379b1"
+  "_src": "bd4e6673",
+  "_src_reader": "7d55808e"
  },
  "noun-212": {
   "translation_tr": "güneş",
@@ -2018,10 +2018,10 @@
  },
  "noun-293": {
   "plural_note_tr": "Ticaret dilinde çoğulda Läger de görülür.",
-  "translation_tr": "depo; kamp",
+  "translation_tr": "depo; kamp; (esk.) yatak, döşek",
   "example_tr": "Ürün maalesef depoda kalmadı.",
-  "_src": "2940eb72",
-  "_src_reader": "32906a44"
+  "_src": "0e5f70d7",
+  "_src_reader": "42b6050d"
  },
  "noun-294": {
   "plural_note_tr": "“Rekabet” ve “rakipler” anlamlarında çoğulu kullanılmaz; Konkurrenzen — spor yarışmaları.",
@@ -4819,11 +4819,11 @@
   "_src_reader": "c1a42cfc"
  },
  "noun-715": {
-  "translation_tr": "tanıtım broşürü, broşür",
+  "translation_tr": "tanıtım broşürü, broşür; (müz.) org cephesi",
   "example_tr": "Seyahat acentesinde İtalya hakkında broşürler var.",
   "usage_note_tr": "Avusturya'da ayrıca: das Prospekt.",
-  "_src": "55fa7145",
-  "_src_reader": "795cf701"
+  "_src": "e596d2ac",
+  "_src_reader": "162bb408"
  },
  "noun-716": {
   "translation_tr": "resepsiyon masası; resepsiyon (bölüm)",
@@ -5603,10 +5603,10 @@
   "_src_reader": "c17e8482"
  },
  "noun-836": {
-  "translation_tr": "köylü, çiftçi; piyon (satrançta)",
+  "translation_tr": "köylü, çiftçi; piyon (satrançta); yapımcı, imalatçı (bileşik sözcüklerde: Maschinenbauer)",
   "example_tr": "Çiftçi yumurta ve sütü doğrudan çiftlikte satıyor.",
-  "_src": "cb7af55a",
-  "_src_reader": "7cf1df16"
+  "_src": "90c941fd",
+  "_src_reader": "ffa03ec1"
  },
  "noun-837": {
   "translation_tr": "çiftlik, çiftlik evi",
@@ -23550,11 +23550,11 @@
   "_src_reader": "b55f6f98"
  },
  "noun-3477": {
-  "translation_tr": "cins, ırk (hayvanlarda)",
+  "translation_tr": "cins (hayvanlarda); ırk (insanlarda)",
   "example_tr": "Labrador özellikle sevilen bir cinstir.",
   "usage_note_tr": "İnsanlar için kullanıldığında ayrımcı ve bilimsel açıdan geçersiz sayılır; Volksgruppe, Ethnie vb. denir.",
-  "_src": "21253753",
-  "_src_reader": "ecb6901e"
+  "_src": "eeaa8892",
+  "_src_reader": "e86b4c3f"
  },
  "noun-3478": {
   "translation_tr": "akılcılık, makullük",
@@ -36102,7 +36102,7 @@
   "_src_reader": "66c2aab7"
  },
  "noun-5373": {
-  "translation_tr": "dirsek kemiği",
+  "translation_tr": "dirsek kemiği; arşın, zira (eski uzunluk ölçüsü)",
   "example_tr": "Düştüğünde dirsek kemiğini kırdı.",
   "usage_note_tr": "Krş. die Speiche — döner kemik. Eski: zwanzig Ellen lang — yirmi arşın uzunluğunda; etwas mit der Elle messen — bir şeyi arşınla ölçmek.",
   "extra_meanings": [
@@ -36115,8 +36115,8 @@
     "example_tr": "Terzi arşını kumaşın üzerine koydu."
    }
   ],
-  "_src": "99ce175a",
-  "_src_reader": "58288a88"
+  "_src": "c988b9f7",
+  "_src_reader": "9f1fdbf9"
  },
  "noun-5374": {
   "translation_tr": "liken; (tıp) temriye, deri döküntüsü",
@@ -36324,5 +36324,19 @@
   "example_tr": "Bu sırrı hiçbir yabancıya anlatmamalısın.",
   "_src": "742adbe1",
   "_src_reader": "f94bf8f0"
+ },
+ "noun-5402": {
+  "translation_tr": "(edebî) tarla, kır, ekili alan",
+  "example_tr": "Köyün arkasında geniş tarlalar başlıyor.",
+  "note_tr": "der Flur — koridor, antre (noun-1061) ile karıştırmayın.",
+  "_src": "9d4f7897",
+  "_src_reader": "e2ece847"
+ },
+ "noun-5403": {
+  "translation_tr": "kalkan; siper, güneşlik (kasketin)",
+  "example_tr": "Şövalye kalkanını kaldırdı.",
+  "note_tr": "das Schild — levha, tabela, işaret (noun-525) ile karıştırmayın; çoğulu Schilder.",
+  "_src": "83c6ad3d",
+  "_src_reader": "b1f3549f"
  }
 }

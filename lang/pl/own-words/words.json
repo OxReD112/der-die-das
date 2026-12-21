@@ -5307,6 +5307,156 @@
    "word": "anbindung",
    "pos": "noun",
    "text": "połączenie (komunikacyjne, z siecią), dostęp; powiązanie, wiązanie, uwiązanie"
+  },
+  {
+   "word": "montagmorgen",
+   "pos": "noun",
+   "text": "poniedziałkowy ranek, poniedziałek rano"
+  },
+  {
+   "word": "montagvormittag",
+   "pos": "noun",
+   "text": "poniedziałkowe przedpołudnie, poniedziałek przed południem"
+  },
+  {
+   "word": "montagmittag",
+   "pos": "noun",
+   "text": "poniedziałkowe południe, poniedziałek w południe"
+  },
+  {
+   "word": "montagnachmittag",
+   "pos": "noun",
+   "text": "poniedziałkowe popołudnie, poniedziałek po południu"
+  },
+  {
+   "word": "dienstagmorgen",
+   "pos": "noun",
+   "text": "wtorkowy ranek, wtorek rano"
+  },
+  {
+   "word": "dienstagvormittag",
+   "pos": "noun",
+   "text": "wtorkowe przedpołudnie, wtorek przed południem"
+  },
+  {
+   "word": "dienstagmittag",
+   "pos": "noun",
+   "text": "wtorkowe południe, wtorek w południe"
+  },
+  {
+   "word": "dienstagnachmittag",
+   "pos": "noun",
+   "text": "wtorkowe popołudnie, wtorek po południu"
+  },
+  {
+   "word": "mittwochmorgen",
+   "pos": "noun",
+   "text": "środowy ranek, środa rano"
+  },
+  {
+   "word": "mittwochvormittag",
+   "pos": "noun",
+   "text": "środowe przedpołudnie, środa przed południem"
+  },
+  {
+   "word": "mittwochmittag",
+   "pos": "noun",
+   "text": "środowe południe, środa w południe"
+  },
+  {
+   "word": "mittwochnachmittag",
+   "pos": "noun",
+   "text": "środowe popołudnie, środa po południu"
+  },
+  {
+   "word": "donnerstagmorgen",
+   "pos": "noun",
+   "text": "czwartkowy ranek, czwartek rano"
+  },
+  {
+   "word": "donnerstagvormittag",
+   "pos": "noun",
+   "text": "czwartkowe przedpołudnie, czwartek przed południem"
+  },
+  {
+   "word": "donnerstagmittag",
+   "pos": "noun",
+   "text": "czwartkowe południe, czwartek w południe"
+  },
+  {
+   "word": "donnerstagnachmittag",
+   "pos": "noun",
+   "text": "czwartkowe popołudnie, czwartek po południu"
+  },
+  {
+   "word": "freitagvormittag",
+   "pos": "noun",
+   "text": "piątkowe przedpołudnie, piątek przed południem"
+  },
+  {
+   "word": "freitagmittag",
+   "pos": "noun",
+   "text": "piątkowe południe, piątek w południe"
+  },
+  {
+   "word": "freitagnachmittag",
+   "pos": "noun",
+   "text": "piątkowe popołudnie, piątek po południu"
+  },
+  {
+   "word": "samstagmorgen",
+   "pos": "noun",
+   "text": "sobotni ranek, sobota rano"
+  },
+  {
+   "word": "samstagvormittag",
+   "pos": "noun",
+   "text": "sobotnie przedpołudnie, sobota przed południem"
+  },
+  {
+   "word": "samstagmittag",
+   "pos": "noun",
+   "text": "sobotnie południe, sobota w południe"
+  },
+  {
+   "word": "samstagnachmittag",
+   "pos": "noun",
+   "text": "sobotnie popołudnie, sobota po południu"
+  },
+  {
+   "word": "sonntagmorgen",
+   "pos": "noun",
+   "text": "niedzielny ranek, niedziela rano"
+  },
+  {
+   "word": "sonntagvormittag",
+   "pos": "noun",
+   "text": "niedzielne przedpołudnie, niedziela przed południem"
+  },
+  {
+   "word": "sonntagmittag",
+   "pos": "noun",
+   "text": "niedzielne południe, niedziela w południe"
+  },
+  {
+   "word": "sonntagnachmittag",
+   "pos": "noun",
+   "text": "niedzielne popołudnie, niedziela po południu"
+  },
+  {
+   "word": "heraustragen",
+   "pos": "verb",
+   "text": "wynosić, wynieść (na zewnątrz)"
+  },
+  {
+   "word": "hinauftragen",
+   "pos": "verb",
+   "text": "wnosić, wnieść (na górę)"
+  },
+  {
+   "word": "heruntertragen",
+   "pos": "verb",
+   "text": "znosić, znieść (na dół)"
   }
  ]
 }
