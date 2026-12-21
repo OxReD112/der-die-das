@@ -9045,14 +9045,31 @@ function apostropheText(text) {
         };
         // «, wie (bereits …) participle,» inside a part: an insertion for the chains and the reflexive search alike — not after so / ebenso /
         // genauso of the same part (the comparison so … wie)
+        // (a word of ours of one of these types with no verb reading — immer, so; genau: an adjective too)
+        const adverbWord = (k, types = ["Adverb"]) => /^\p{Ll}/u.test(tokens[k][0]) && !rowsOf(k).length &&
+          (forms.get(norm(tokens[k][0])) || []).some(e => types.includes(e.type));
+        // (a verb form of the insertion — not a determiner before more words of its group: wie sein Vater)
+        const verbFormAt = (k, b) => (lowFinite(k) || chainVerb(k)) && !(k < b && DETERMINER_WORD.test(norm(tokens[k][0])));
         for (let a = 0; a+2 < tokens.length; a++) {
-          if (!commaOnlyAfter(sentence,tokens,a) || norm(tokens[a+1][0]) !== "wie") continue;
-          let b = a+1; while (b+1 < tokens.length && b-a <= 4 && !partStopsAfter(sentence,tokens,b)) b++;
-          if (!commaOnlyAfter(sentence,tokens,b) || b+1 >= tokens.length) continue;
+          // (wie may follow one adverb or bare adjective — so wie, genau wie sein Vater; advisor 21.12)
+          const w = norm(tokens[a+1][0]) === "wie" ? a+1 : a+2 < tokens.length && norm(tokens[a+2][0]) === "wie" && adverbWord(a+1, ["Adverb","Adjektiv"]) ? a+2 : -1;
+          if (!commaOnlyAfter(sentence,tokens,a) || w < 0) continue;
+          let b = w; while (b+1 < tokens.length && !partStopsAfter(sentence,tokens,b)) b++;
+          if (b === w || !commaOnlyAfter(sentence,tokens,b) || b+1 >= tokens.length) continue;
           // (or «wie + one or two adverbs of ours» with no verb — wie immer, wie so oft; advisor 18.12, class 2)
-          const wieAdverbs = b-a >= 2 && b-a <= 3 && indexRange(a+2, b).every(k => /^\p{Ll}/u.test(tokens[k][0]) && !rowsOf(k).length &&
-            (forms.get(norm(tokens[k][0])) || []).some(e => e.type === "Adverb"));
-          if (!wieAdverbs && !wieParticipleWords(tokens.slice(a+1,b+1).map(t => t[0]), () => rowsOf(b).some(r => r.kind === "participle"))) continue;
+          const wieAdverbs = w === a+1 && b-a >= 2 && b-a <= 3 && indexRange(a+2, b).every(k => adverbWord(k));
+          // (or «wie + a group with no verb form» up to the closing comma — a comparison: Er hat, wie sein Vater, viel vor; Er hat, so wie
+          // sein Vater, viel vor; wie etwa das eines Föhns: the particle belongs to the verb of the part; advisor 21.12, class 2)
+          // The rest of the part after the closing comma closes the outer part: it runs to a stop that is no comma (not «wie dieser Freund, mit
+          // …, vor Jahren … ging»: the wie clause goes on), opens no clause (wie Wasser, das … war), does not end in a finite form (wie er …,
+          // mal dorthin schlug — the verb of the wie clause) and has a lowercase word besides und / oder / sowie (not a list going on — wie etwa
+          // in Kerkyra, Perachora oder Korinth).
+          const restCloses = () => { const e = partEndAfter(b);
+            return (e+1 >= tokens.length || !commaOnlyAfter(sentence,tokens,e)) && !insertedClauseOpenerAt(sentence,tokens,b+1) && !lowFinite(e) &&
+              indexRange(b+1, e).some(k => /^\p{Ll}/u.test(tokens[k][0]) && !SERIES_COORDINATOR.test(norm(tokens[k][0]))); };
+          const wieGroup = indexRange(w+1, b).every(k => !verbFormAt(k, b)) && restCloses();
+          if (!wieAdverbs && !wieGroup && !(w === a+1 && b-a <= 4 &&
+            wieParticipleWords(tokens.slice(a+1,b+1).map(t => t[0]), () => rowsOf(b).some(r => r.kind === "participle")))) continue;
           let h = a; while (h > 0 && !partStopsAfter(sentence,tokens,h-1)) h--;
           if (tokens.slice(h,a+1).some(t => /^(?:so|ebenso|genauso|gleich|doppelt)$/u.test(norm(t[0])))) continue;
           out.push([a,b]);
