@@ -8674,14 +8674,19 @@ function apostropheText(text) {
     // own subject before the end and a finite verb of its part before it, no relative word after that verb (finiteBefore, as a question
     // word) — Er hatte gewartet bis es dunkel war; not Er bleibt da stehen, Er bleibt bis morgen liegen, Er geht seit Jahren schwimmen,
     // Situationen mit denen sie während ihrer Reisen konfrontiert werden; reviewer 8.12)
-    const partBoundaryWord = (w, sentence, tokens, j) => PART_BOUNDARY_FIXED.has(w) || isPureSubordinator(w) ||
+    // (als of als auch after sowohl is the pair, not als «as» / «when»: it ends a part only as the pair does — verbPairJoinAt)
+    const pairAls = (w, sentence, tokens, j) => w === "als" && typeof sentence === "string" && !!tokens?.[j] && pairJoinEnd(tokens, j, 0) >= 0;
+    const partBoundaryWord = (w, sentence, tokens, j, pairParticiples = true) => pairAls(w, sentence, tokens, j) ? verbPairJoinAt(sentence, tokens, j, pairParticiples) :
+      PART_BOUNDARY_FIXED.has(w) || isPureSubordinator(w) ||
+      typeof sentence === "string" && !!tokens?.[j] && verbPairJoinAt(sentence, tokens, j, pairParticiples) ||
       typeof sentence === "string" && !!tokens?.[j] && (isQuestionOrWelchWord(w) ? questionWordOpensAt(sentence,tokens,j) :
         subordinatorKind(w) === "sign" && subordinatorOpensAt(sentence,tokens,j) &&
         (subordinatorOtherReadings.has(w) || ownSubjectBeforeEnd(sentence,tokens,j) &&
           damitOpensPart(sentence,tokens,j,{finiteBefore:true,finiteOnly:true})));
     const PART_BOUNDARY_WORDS = Object.freeze({has: partBoundaryWord});
     // (während and damit end a werden / zu / Futur II group by themselves too; um / ohne / statt / anstatt … zu a zu group)
-    const WERDEN_BOUNDARIES = Object.freeze({has: (w, ...at) => PART_BOUNDARY_WORDS.has(w, ...at) || w === "während" || w === "damit"});
+    // (noch / als auch between two participles stays inside the werden part, as und does there: weder gebaut noch verkauft wurde)
+    const WERDEN_BOUNDARIES = Object.freeze({has: (w, sentence, tokens, j) => partBoundaryWord(w, sentence, tokens, j, false) || w === "während" || w === "damit"});
     const ZU_BOUNDARIES = new Set(["um","ohne","statt","anstatt"]);
     const clauseBoundaries = Object.freeze({verbGroup:PART_BOUNDARY_WORDS, werden:WERDEN_BOUNDARIES, futurePerfect:WERDEN_BOUNDARIES,
       zu:Object.freeze({has: (w, ...at) => WERDEN_BOUNDARIES.has(w, ...at) || ZU_BOUNDARIES.has(w)})});
@@ -8744,7 +8749,35 @@ function apostropheText(text) {
     // Nutzung, sowohl durch die Luft als auch durch das Erdreich, weder … noch, entweder … oder: the second half opens no new part. The
     // opener earlier in the same part, no verb form, mark or other coordinator between, and after the joining word a noun phrase start (a
     // determiner, a number, a preposition, a declined modifier or a capital noun).
+    // The joining word of the grammar line «mit A und B» of two coordinated verbs: always und, whatever joins them in the text
+    // (oder, noch, als auch); the first half of a pair (weder, sowohl, entweder) is not named (Alena 21.12, WORK_RULES).
+    const COORDINATED_LINE_JOINER = "und";
     const PAIR_OPENERS = {und:"zwischen", als:"sowohl", noch:"weder", oder:"entweder"};
+    // Is the word at i the second half of weder … noch / sowohl … als auch, its opener between token from and i? The index of the last word of
+    // the joining words (noch; auch of als auch), else -1. With two bare infinitives it joins them as und / oder do: Er kann weder lesen noch
+    // schreiben, sowohl lesen als auch schreiben (advisor 21.12, C1_v04 class 1).
+    const pairJoinEnd = (tokens, i, from) => { const w = norm(tokens[i]?.[0] ?? "");
+      if (!["noch","als"].includes(w) || w === "als" && norm(tokens[i+1]?.[0] ?? "") !== "auch") return -1;
+      return tokens.slice(Math.max(0, from), i).some(t => norm(t[0]) === PAIR_OPENERS[w]) ? (w === "als" ? i+1 : i) : -1; };
+    // Does such a pair word at j join two bare infinitives or two participles — a bare infinitive / participle right before it, its opener
+    // earlier in the part (no mark between)? Then it ends the part of the first one as und does (the part boundary words): weder lesen noch
+    // schreiben kann, hat weder gelesen noch geschrieben (advisor 21.12).
+    // (participles: false — infinitives only, for the werden part, where two participles stay in one part as with und: werdenGroupIn)
+    function verbPairJoinAt(sentence, tokens, j, participles = true) {
+      if (j < 2 || !/^\s+$/u.test(tokenGap(sentence, tokens, j-1, j)) || !/^\p{Ll}/u.test(tokens[j-1][0])) return false;
+      // (an infinitive reading — the plural finite form of the same spelling does not count against it: lesen)
+      if (!verbRowsAt(tokens, j-1).some(r => r.kind === "infinitive" && !r.zu || participles && r.kind === "participle")) return false;
+      let from = j-1; while (from > 0 && /^\s+$/u.test(tokenGap(sentence, tokens, from-1, from))) from--;
+      return pairJoinEnd(tokens, j, from) >= 0;
+    }
+    // The first joining word of weder … noch / sowohl … als auch right before the verb form at first that opens its part (noch, or als of als
+    // auch — the part then starts at auch or at first), joining it to the infinitive / participle before (verbPairJoinAt); -1 for none.
+    function pairJoinBeforePart(sentence, tokens, first, start) {
+      if (first < 2) return -1;
+      const a = norm(tokens[first-1][0]) === "auch" && norm(tokens[first-2][0]) === "als" ? first-2 : first-1;
+      if (a < 1 || start <= a || start > first) return -1;
+      return verbPairJoinAt(sentence, tokens, a) && pairJoinEnd(tokens, a, 0) === first-1 ? a : -1;
+    }
     // Is und / oder at k inside one noun phrase (see above)? true / false.
     function nounPhrasePair(sentence, tokens, k, limit = tokens.length - 1) {
       const p = k - 1;
@@ -11127,9 +11160,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // auxiliary and geworden («Perfekt mit werden»); the adjective keeps its own card without a tense.
           linked = [head.i,tail-1,tail]; roles = [head.e,...main,...werden];
         }
-        // (a coordinated participle may be the tapped word)
+        // (a coordinated participle may be the tapped word; joined by und / oder, or by noch / als auch of weder … noch / sowohl … als auch —
+        // dass das Haus weder gebaut noch verkauft wurde: pairJoinEnd)
         const coordinatedAt = i => ["werden-passive","werden-passive-perfect","werden-future-or-passive"].includes(id) && !linked.includes(i) &&
-          /^\p{Ll}/u.test(tokens[i]?.[0] ?? "") && participles(i).length && ["und","oder"].includes(norm(tokens[i+1]?.[0] ?? "")) && i+1 < Math.max(...linked);
+          /^\p{Ll}/u.test(tokens[i]?.[0] ?? "") && participles(i).length &&
+          (["und","oder"].includes(norm(tokens[i+1]?.[0] ?? "")) || pairJoinEnd(tokens, i+1, start) >= 0) && i+1 < Math.max(...linked);
         // Twins of one form (gelobt: loben / geloben, geleitet: leiten / geleiten): the passive chain is the same
         // for both; the group names both («loben / geloben») and each card of the choice keeps its own chain, as the perfect does.
         // (a twin whose card names its complements and none takes an accusative — zustehen «Dativ», gehören — has
@@ -11163,7 +11198,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           const commaBefore = c > 0 && /,/u.test(tokenGap(clause.sentence,tokens,c-1,c));
           if (bases.length === 1 && c < ownParticipleAt && !participles(selected).length && !adjectivalForm(tokens[c][0]) && !commaBefore) {
             linked = [...linked,c];
-            coordinatedLemma = `${bases[0]} ${norm(tokens[c+1][0])} ${String(main[0].word).replace(/^sich\s+/u,"")}`;
+            coordinatedLemma = `${bases[0]} ${COORDINATED_LINE_JOINER} ${String(main[0].word).replace(/^sich\s+/u,"")}`;
           }
         }
         // A passive is never reflexive: without sich in the clause a reflexive-only card names the plain verb
@@ -11276,7 +11311,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             const hearsay = head.word === "sollen" && ["soll","sollen"].includes(norm(tokens[m][0])) && !indices.some(i => ["ich","wir","du","ihr","bis","spätestens"].includes(norm(tokens[i][0])));
             return {id:"modal-perfect-infinitive",label:"Perfekt",lemma:vb(main[0]),modal:head.word,passive:true,
               clickedRole:selected === seinAt ? "perfectHave" : selected === wordenAt ? "passive" : null,...(hearsay ? {hearsay:true} : {}),
-              ...(selected !== p1 ? {coordinatedLemma:`${vb(first[0])} ${norm(tokens[joiner][0])} ${vb(second[0])}`,coordinated:vb(second[0])} : {}),
+              ...(selected !== p1 ? {coordinatedLemma:`${vb(first[0])} ${COORDINATED_LINE_JOINER} ${vb(second[0])}`,coordinated:vb(second[0])} : {}),
               roles:[head,...main,werden[0],sein[0]],spans:[...linked].sort((a,b)=>a-b).map(clause.span)};
           }
         }
@@ -11501,15 +11536,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         for(let k=i+1;k+1<tokens.length;k++){if(!connected(k-1,k))return false;if(norm(tokens[k][0])==='zu'&&/^\p{Ll}/u.test(tokens[k+1][0])&&connected(k,k+1)&&verbWord(k+1))return k>i+1;if((isPureSubordinator(norm(tokens[k][0])) || ['und','oder','aber'].includes(norm(tokens[k][0])))&&!(['und','oder'].includes(norm(tokens[k][0]))&&/^\p{Lu}/u.test(tokens[k-1][0])&&/^\p{Lu}/u.test(tokens[k+1][0])))return false;}
         return false;};
       // Does a part boundary of the lassen group stand at token i (um … zu, a boundary word not used inside the part, a clause als)?
-      const boundary=i=>umZu(i) || boundaries.has(norm(tokens[i]?.[0])) && !midClauseDoch(sentence,tokens,i) && !nounCoordination(i) && !infinitivePair(i) && !memberCoordination(i) && !adverbDamit(i) || norm(tokens[i]?.[0])==='als'&&!nominalAls(i)&&!roleAls(i);
+      // (noch / als auch of weder … noch / sowohl … als auch between two bare infinitives ends the part as und — verbPairJoinAt)
+      const boundary=i=>umZu(i) || boundaries.has(norm(tokens[i]?.[0])) && !midClauseDoch(sentence,tokens,i) && !nounCoordination(i) && !infinitivePair(i) && !memberCoordination(i) && !adverbDamit(i) || norm(tokens[i]?.[0])==='als'&&!nominalAls(i)&&!roleAls(i) ||
+        !!tokens[i] && verbPairJoinAt(sentence,tokens,i);
       let start=clicked,end=clicked;
       while(start>0&&connected(start-1,start)&&!boundary(start-1))start--;
       while(end+1<tokens.length&&connected(end,end+1)&&!boundary(end+1))end++;
       // (a tap on the second infinitive of a pair — ließ das Bild aufheben und in seine Schlafkammer stellen — takes the
       // group of the lassen before und, when that group names the tapped word)
-      if(!context.lassenSecondProbe&&start>1&&norm(tokens[start-1][0])==='und'&&clicked===end&&/^\p{Ll}/u.test(tokens[clicked][0])&&connected(start-1,start)&&connected(start-2,start-1)){
-        let j=start-2;while(j>0&&connected(j-1,j)&&!boundary(j-1))j--;
-        for(let k=start-2;k>=j;k--){
+      // (or the noch / als auch of weder … noch / sowohl … als auch right before it — Sie ließ sich weder überreden noch zwingen; joinAt the
+      // first joining word: reviewer 21.12)
+      // (als is a boundary of its own here: the part may start with the auch of als auch)
+      const joinAt=start>1&&norm(tokens[start-1][0])==='und'?start-1:(()=>{const a=[start-1,start-2].find(x=>x>0&&norm(tokens[x][0])==='als')??start-1;
+        return a>0&&verbPairJoinAt(sentence,tokens,a)&&[start-1,start].includes(pairJoinEnd(tokens,a,0))?a:-1;})();
+      if(!context.lassenSecondProbe&&joinAt>0&&clicked===end&&/^\p{Ll}/u.test(tokens[clicked][0])&&connected(start-1,start)&&connected(joinAt-1,joinAt)){
+        let j=joinAt-1;while(j>0&&connected(j-1,j)&&!boundary(j-1))j--;
+        for(let k=joinAt-1;k>=j;k--){
           if(!(forms.get(norm(lassenForm(tokens[k][0])))||[]).some(e=>e.type==='Verb'&&heads.has(e.word)))continue;
           const g=await lassenGroup(tokens[k][0],{...context,tokenOffset:tokens[k].index,lassenSecondProbe:true},[{pos:'Verb'}],heads);
           if(g?.coordinated&&g.spans.some(x=>x.start===tokens[clicked].index))return g;
@@ -11735,9 +11777,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if(competing)continue;
         let second=null;
         // (a comma before und closes the clause — grüßen läßt, und die Dir … schreiben wird)
-        if(COORDINATORS_WITHOUT_COMMA.includes(words(end+1))&&connected(end,end+1)) {
+        // (or weder … noch / sowohl … als auch joining a second bare infinitive — ließ sich weder riechen noch vergleichen: pairEnd, the last
+        // joining word; only the second-infinitive step below takes it, as und)
+        const pairEnd=tokens[end+1]&&verbPairJoinAt(sentence,tokens,end+1)?pairJoinEnd(tokens,end+1,0):-1;
+        if((COORDINATORS_WITHOUT_COMMA.includes(words(end+1))||pairEnd>=0)&&connected(end,end+1)) {
           let independent=words(end+2)==='zwar';
-          const next=end+2,subject=words(next);
+          const next=pairEnd>=0?pairEnd+1:end+2,subject=words(next);
           if(!independent && next<tokens.length) {
             let headIndex=next+1,persons=subjectPersons[subject];
             if(!persons && ['der','die','das','ein','eine'].includes(subject) && tokens[headIndex] &&
@@ -11785,7 +11830,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           }
           // (und + words that are no verbs + a bare infinitive — ließ das Bild aufheben und in seine Schlafkammer … stellen — is a
           // second infinitive of the same lassen: both are linked)
-          if(!independent && next<tokens.length && words(end+1)==='und' && outer===null && l<part) {
+          if(!independent && next<tokens.length && (words(end+1)==='und'||pairEnd>=0) && outer===null && l<part) {
             let tail=next;
             while(tail+1<tokens.length&&connected(tail,tail+1)&&!boundary(tail+1))tail++;
             const tailRows=await Promise.all(Array.from({length:tail-next+1},(_,k)=>tokenAnalyses(lassenForm(tokens[next+k][0]),lassenLexicalLookup, 'lassenGroup')));
@@ -11955,7 +12000,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if(sense&&sense!=='letUs')linked.push(reflexiveIndex);
         // (the reading of sich follows the verb's — «можно» and the double «можно / позволить (себя)»)
         if(sichTap&&!(['canBeDone','canOrAllow'].includes(sense)&&reflexiveIndex===clicked))continue;
-        groups.push({id:'lassen-infinitive',...(H!=='lassen'?{head:H}:{}),...(conditionalReplacement?{conditionalPerfect:true}:{}),...(sense?{sense}:{}),...(outer!==null&&modalLemmas.has(head.base)?{outerModal:true}:{}),...(coordinated?{coordinated:coordinated.rows[0].base}:{}),label:replacement?tense+' · '+H:tense==='Futur I'||tense==='Konjunktiv II'?tense+' · '+H:H+' + Infinitiv',tense,lemma:coordinated?(secondBefore?`${coordinated.rows[0].base} und ${inner[0].base}`:`${inner[0].base} und ${coordinated.rows[0].base}`):inner[0].base,roles:[...lassen,...lexical,...helpers,...(sense==='letUs'?(forms.get(LASSEN_LET_US_PRONOUN)||[]).filter(e=>e.type==='Pronomen'&&e.word===LASSEN_LET_US_CARD):[])],
+        groups.push({id:'lassen-infinitive',...(H!=='lassen'?{head:H}:{}),...(conditionalReplacement?{conditionalPerfect:true}:{}),...(sense?{sense}:{}),...(outer!==null&&modalLemmas.has(head.base)?{outerModal:true}:{}),...(coordinated?{coordinated:coordinated.rows[0].base}:{}),label:replacement?tense+' · '+H:tense==='Futur I'||tense==='Konjunktiv II'?tense+' · '+H:H+' + Infinitiv',tense,lemma:coordinated?(secondBefore?`${coordinated.rows[0].base} ${COORDINATED_LINE_JOINER} ${inner[0].base}`:`${inner[0].base} ${COORDINATED_LINE_JOINER} ${coordinated.rows[0].base}`):inner[0].base,roles:[...lassen,...lexical,...helpers,...(sense==='letUs'?(forms.get(LASSEN_LET_US_PRONOUN)||[]).filter(e=>e.type==='Pronomen'&&e.word===LASSEN_LET_US_CARD):[])],
           note:{ru:(replacement?tense+' · haben + Infinitiv + '+H:outer!==null?tense+' · ':'')+(replacement?'':H+' + инфинитив')+(H==='lassen'?' · значение определяется контекстом':'')+(moechteHead?' · möchte: форма Konjunktiv II от mögen; отдельная карточка möchten':''),en:(replacement?tense+' · haben + infinitive + '+H:outer!==null?tense+' · ':'')+(replacement?'':H+' + infinitive')+(H==='lassen'?' · meaning depends on context':'')+(moechteHead?' · möchte: Konjunktiv II form of mögen; separate möchten card':'')},
           spans:[...new Set(linked)].sort((a,b)=>a-b).map(i=>({text:tokens[i][0],start:tokens[i].index,end:tokens[i].index+tokens[i][0].length}))});
       }
@@ -12335,8 +12380,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (h < 0 || t <= h || ![h,t].includes(tokenAtOffset(tokens,context.tokenOffset))) return group;
       // (an auxiliary group: only the tap on the auxiliary — the first word of the pair — names both)
       if (aux && tokenAtOffset(tokens,context.tokenOffset) !== h) return group;
-      const u = t+1;
-      if (!tokens[u+1] || !MODAL_SECOND_INFINITIVE_JOINERS.has(norm(tokens[u][0])) || /[^\s]/u.test(tokenGap(sentence,tokens,t,u))) return group;
+      // (or noch / als auch of weder … noch / sowohl … als auch opened after the head — pairJoinEnd; u then the last joining word)
+      const u0 = t+1, u = MODAL_SECOND_INFINITIVE_JOINERS.has(norm(tokens[u0]?.[0] ?? "")) ? u0 : pairJoinEnd(tokens, u0, h+1);
+      if (u < 0 || !tokens[u+1] || /[^\s]/u.test(tokenGap(sentence,tokens,t,u0)) || u > u0 && /[^\s]/u.test(tokenGap(sentence,tokens,u0,u))) return group;
       // (a subject pronoun right after und opens a clause of its own — und sie tanzen)
       if (SUBJECT_PRONOUNS.has(norm(tokens[u+1][0]))) return {clause:"strong"};
       let p2 = u+1;
@@ -12401,7 +12447,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const roles = [...(group.roles || []),...(second.roles || []).filter(e => !(group.roles || []).some(r => r === e || r.id && r.id === e.id || r.word === e.word))];
       // (lemma stays the first infinitive — expressions written apart, kann es nicht ungeschehen machen und …, are found by it;
       // the grammar line names both through coordinatedLemma)
-      const copy = {...group,spans,roles,coordinatedLemma:`${group.lemma} ${norm(tokens[u][0])} ${second.lemma}`,coordinated:second.lemma};
+      const copy = {...group,spans,roles,coordinatedLemma:`${group.lemma} ${COORDINATED_LINE_JOINER} ${second.lemma}`,coordinated:second.lemma};
       if (group.lexical) Object.defineProperty(copy,'lexical',{value:group.lexical,enumerable:false});
       return copy;
     }
@@ -12417,11 +12463,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'modalSecondInfinitive');
       const [h,t] = group.spans.map(span => tokenAtOffset(tokens,span.start));
       if (h < 0 || t !== tokenAtOffset(tokens,context.tokenOffset) || t <= h+2) return group;
-      let u = t-1; while (u > h+1 && !MODAL_SECOND_INFINITIVE_JOINERS.has(norm(tokens[u][0])) && !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_GUILLEMETS_HIGH_HIGHCLOSE_STRAIGHT.test(tokenGap(sentence,tokens,u,u+1))) u--;
-      if (u <= h+1 || !MODAL_SECOND_INFINITIVE_JOINERS.has(norm(tokens[u][0])) || /[^\s]/u.test(tokenGap(sentence,tokens,u-1,u))) return group;
-      const firstContext = {...context,tokenOffset:tokens[u-1].index};
-      const first = await runConstructionProducers(tokens[u-1][0],firstContext,candidates,constructionProducers);
-      if (first?.id !== "modal-group" || (first.spans || []).length !== 2 || first.spans[0].start !== tokens[h].index || first.spans[1].start !== tokens[u-1].index) return group;
+      // (the first joining word whose last word is at x — und / oder, or noch / als auch of weder … noch / sowohl … als auch: pairJoinEnd;
+      // -1 for none)
+      const joinStart = x => { if (MODAL_SECOND_INFINITIVE_JOINERS.has(norm(tokens[x][0]))) return x;
+        const a = norm(tokens[x][0]) === "auch" && norm(tokens[x-1]?.[0] ?? "") === "als" ? x-1 : x;
+        return verbPairJoinAt(sentence,tokens,a) && pairJoinEnd(tokens,a,0) === x ? a : -1; };
+      let u = t-1; while (u > h+1 && joinStart(u) < 0 && !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_GUILLEMETS_HIGH_HIGHCLOSE_STRAIGHT.test(tokenGap(sentence,tokens,u,u+1))) u--;
+      const j = u > h+1 ? joinStart(u) : -1;
+      if (j <= h+1 || /[^\s]/u.test(tokenGap(sentence,tokens,j-1,j))) return group;
+      const firstContext = {...context,tokenOffset:tokens[j-1].index};
+      const first = await runConstructionProducers(tokens[j-1][0],firstContext,candidates,constructionProducers);
+      if (first?.id !== "modal-group" || (first.spans || []).length !== 2 || first.spans[0].start !== tokens[h].index || first.spans[1].start !== tokens[j-1].index) return group;
       const joined = await modalSecondExtend(first,firstContext,candidates);
       if (joined?.clause) return group;
       if (!joined || joined === first || !(joined.spans || []).some(span => span.start === tokens[t].index)) return group;
@@ -14333,13 +14385,19 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (plain || context?.coordinatedFirst != null) return plain;
       // the first of two infinitives joined by und / oder before the closing modal (… befreien und fliehen kann) —
       // the group of the modal, named after the tapped infinitive.
-      const tokens = sharedTokens(String(context?.sentence || ""),'verbGroup'), at = Number.isInteger(context?.tokenOffset) ? clickedTokenIndex(tokens,context.tokenOffset,word) : -1;
-      if (at < 0 || !["und","oder"].includes(norm(tokens[at+1]?.[0] ?? "")) || !tokens[at+2]) return null;
+      // (or by noch / als auch of weder … noch / sowohl … als auch — weder lesen noch schreiben kann: verbPairJoinAt; join the last
+      // joining word)
+      const sentenceText = String(context?.sentence || "");
+      const tokens = sharedTokens(sentenceText,'verbGroup'), at = Number.isInteger(context?.tokenOffset) ? clickedTokenIndex(tokens,context.tokenOffset,word) : -1;
+      if (at < 0) return null;
+      const andJoin = ["und","oder"].includes(norm(tokens[at+1]?.[0] ?? ""));
+      const join = andJoin ? at+1 : tokens[at+1] && verbPairJoinAt(sentenceText,tokens,at+1) ? pairJoinEnd(tokens,at+1,0) : -1;
+      if (join < 0 || !tokens[join+1]) return null;
       // a finite modal joined by und / oder to the next one shares its infinitive (könne und müsse handeln, Müssen und
       // können wir …); the second modal's group proves finiteness and the infinitive.
       const modalAt = i => (forms.get(norm(tokens[i][0])) || []).some(e => e.type === "Verb" && MODAL_VERB_SET.has(e.word)) &&
         (/^\p{Ll}/u.test(tokens[i][0]) || i === 0);
-      if (modalAt(at) && modalAt(at+2) && /^\p{Ll}/u.test(tokens[at+2][0])) {
+      if (andJoin && modalAt(at) && modalAt(at+2) && /^\p{Ll}/u.test(tokens[at+2][0])) {
         const g2 = verbGroupIn(tokens[at+2][0], {...context,tokenOffset:tokens[at+2].index,coordinatedFirst:at});
         // An auxiliary infinitive (… könne und müsse konzentriert werden, müssen und sollen diskutiert werden) is a passive /
         // perfect of the second modal, not a shared plain infinitive: not here — the passive chain is shared in werdenGroup.
@@ -14348,10 +14406,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (the passive chain of the next modal names this one too — könne und müsse … konzentriert werden)
         if (g2 && g2.id === "modal-passive" && g2.spans.some(sp => sp.start === tokens[at].index)) return g2;
       }
-      if (!tokens[at+3] || !/^\p{Ll}/u.test(tokens[at][0])) return null;
+      const close = join+2;
+      if (!tokens[close] || !/^\p{Ll}/u.test(tokens[at][0])) return null;
       // (the same for a participle before a closing haben / sein — gelesen und geschrieben hatte)
-      if (!(forms.get(norm(tokens[at+3][0])) || []).some(e => e.type === "Verb" && (MODAL_VERB_SET.has(e.word) || PERFECT_AUXILIARIES.includes(e.word)))) return null;
-      const g = verbGroupIn(tokens[at+3][0], {...context,tokenOffset:tokens[at+3].index,coordinatedFirst:at});
+      if (!(forms.get(norm(tokens[close][0])) || []).some(e => e.type === "Verb" && (MODAL_VERB_SET.has(e.word) || PERFECT_AUXILIARIES.includes(e.word)))) return null;
+      const g = verbGroupIn(tokens[close][0], {...context,tokenOffset:tokens[close].index,coordinatedFirst:at});
       return g && ["modal-group","perfect-group"].includes(g.id) && g.spans.some(sp => sp.start === tokens[at].index) ? g : null;
     }
     // (one function for the lassen chain and the modal group — particle + an own verb's infinitive
@@ -14471,7 +14530,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (the closing infinitive may open its part after und / oder — … befreien und fliehen kann)
         // (so also the closing auxiliary — weil er gelesen und geschrieben hatte: the participle before it
         // opens its part after und / oder; the pair geschrieben hatte stands, as dass … gebaut und eröffnet wurde for werden)
-        const afterAnd = (modals.has(head.e.word) || PERFECT_AUXILIARIES.includes(head.e.word)) && head.i === end && tail === start && start >= 2 && ["und","oder"].includes(norm(tokens[start-1][0]));
+        // (also after noch / als auch of weder … noch / sowohl … als auch, which end the part before them as und does — weder lesen
+        // noch schreiben kann, verbPairJoinAt; joinBefore: the first joining word right before the part, -1 for none)
+        const sentenceText = String(context.sentence || "");
+        const joinBefore = tail === start && start >= 2 && ["und","oder"].includes(norm(tokens[start-1][0])) ? start-1 : pairJoinBeforePart(sentenceText, tokens, tail, start);
+        const afterAnd = (modals.has(head.e.word) || PERFECT_AUXILIARIES.includes(head.e.word)) && head.i === end && joinBefore >= 1;
         if (!frontedInfinitive && frontedParticiple === null && !afterAnd && (tail <= start || tail === head.i)) continue;
         // (sein-state draft, external-perfect-qa: a personal subject pronoun and a noun phrase with an article between sein and the
         // participle — Er ist das Bild betrachtet — is no state: the state's subject is the participle's object, there is no second one)
@@ -14624,15 +14687,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if ((id === "modal-group" || id === "perfect-group" && head.i === end || coordinatedErsatz) && main.length) {
           const perfect = id === "perfect-group";
           // (und / oder are clause boundaries here: the first infinitive stands right before the clause — tail === start)
-          // (noch only after weder in the part — weder lesen noch schreiben kann; a werden of Futur / Konjunktiv II before the
-          // pair makes the closing modal an infinitive of its cluster — wird kommen und helfen können: no shared modal)
-          const wederBefore = indices.some(i => i < tail-2 && norm(tokens[i][0]) === "weder") || norm(tokens[start-1]?.[0] ?? "") === "weder" ||
-            tokens.slice(0,tail-2).some((t,i) => norm(t[0]) === "weder" && !GAP_SENTENCE.test(String(context.sentence || "").slice(t.index, tokens[tail-2].index)));
+          // (a werden of Futur / Konjunktiv II before the pair makes the closing modal an infinitive of its cluster — wird kommen und helfen
+          // können: no shared modal)
           const ersatzFirst = coordinatedErsatz ? (() => { for (let j = mainIndex-1; j > head.i+1; j--)
             if (["und","oder"].includes(norm(tokens[j][0])) && infinitives(j-1).length) return j-1; return null; })() : null;
+          // (the joining words right before the part — joinBefore above; or noch inside the part after weder, where noch is no part boundary —
+          // two participles, weder gelesen noch geschrieben hatte)
+          const wederBefore = indices.some(i => i < tail-2 && norm(tokens[i][0]) === "weder") || norm(tokens[start-1]?.[0] ?? "") === "weder" ||
+            tokens.slice(0,tail-2).some(t => norm(t[0]) === "weder" && !GAP_SENTENCE.test(sentenceText.slice(t.index, tokens[tail-2].index)));
           const firstAt = coordinatedErsatz ? ersatzFirst : head.i === end && tail-2 > start && norm(tokens[tail-1]?.[0] ?? "") === "noch" && wederBefore ? tail-2 :
-            head.i === end && tail === start && start >= 2 && ["und","oder"].includes(norm(tokens[start-1][0])) &&
-            !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(String(context.sentence || "").slice(tokens[start-2].index + tokens[start-2][0].length, tokens[start].index)) ? start-2 : null;
+            head.i === end && joinBefore >= 1 &&
+            !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(sentenceText.slice(tokens[joinBefore-1].index + tokens[joinBefore-1][0].length, tokens[start].index)) ? joinBefore-1 : null;
           const werdenClusterBefore = firstAt !== null && !perfect && (() => { const text = String(context.sentence || "");
             for (let i = firstAt-1; i >= 0; i--) { if (GAP_SENTENCE.test(tokenGap(text,tokens,i,i+1))) return false;
               if ((forms.get(norm(tokens[i][0])) || []).some(e => e.word === "werden") && /^(?:werde|wirst|wird|werden|werdet|würde|würdest|würden|würdet)$/u.test(norm(tokens[i][0]))) return true; }
@@ -14654,7 +14719,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
                 /,/u.test(String(context.sentence || "").slice(tokens[firstAt-1].index + tokens[firstAt-1][0].length, tokens[firstAt].index)))) {
                 linked = [...linked,firstAt];
                 // (a tap on the modal or on the closing infinitive names both, «mit befreien und fliehen»)
-                coordinatedNames = {first:base(firstRows[0]),joiner:norm(tokens[firstAt+1][0])};
+                coordinatedNames = {first:base(firstRows[0]),joiner:COORDINATED_LINE_JOINER};
               }
             }
           }
@@ -15051,6 +15116,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (COORDINATORS_WITHOUT_COMMA.includes(norm(tokens[i][0])) && i > 0 && /^\p{Lu}/u.test(tokens[i-1][0]) && i+1 < p2 &&
             (/^\p{Lu}/u.test(tokens[i+1][0]) || DETERMINER_WORD.test(norm(tokens[i+1][0])) && /^\p{Lu}/u.test(tokens[i+2]?.[0] ?? ""))) continue;
         if (COORDINATORS_WITHOUT_COMMA.includes(norm(tokens[i][0]))) { u = i; break; }
+        // (noch / als auch of weder … noch / sowohl … als auch joining two bare infinitives — weder lesen noch schreiben: verbPairJoinAt)
+        const pairStart = norm(tokens[i][0]) === "auch" && norm(tokens[i-1]?.[0] ?? "") === "als" ? i-1 : i;
+        if (verbPairJoinAt(sentence, tokens, pairStart) && pairJoinEnd(tokens, pairStart, 0) === i) { u = pairStart; break; }
         if (/^\p{Ll}/u.test(tokens[i][0]) && verbRowsAt(tokens,i).some(a => a.kind === "finite")) return null;
       }
       if (u < 2) return null;
