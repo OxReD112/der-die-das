@@ -1622,9 +1622,10 @@
   "translation_tr": "ağzını açmamak; susmak (konuş. çenesini kapamak)",
   "example_tr": "Kapa artık çeneni!",
   "notes_tr": [
-   "Ayrıca: über etwas den Mund halten — bir şey hakkında ağzını açmamak. Karıştırılmamalı: sich die Hand vor den Mund halten — elini ağzına kapamak; jdm. den Mund zuhalten — birinin ağzını kapamak."
+   "Ayrıca: über etwas den Mund halten — bir şey hakkında ağzını açmamak. Karıştırılmamalı: sich die Hand vor den Mund halten — elini ağzına kapamak; jdm. den Mund zuhalten — birinin ağzını kapamak.",
+   "Ayrıca: seinen Mund halten — sır vermemek, hiçbir şey anlatmamak (Er hat seinen Mund gehalten.). Kaba: das Maul halten; teklifsiz: die Klappe halten."
   ],
-  "_src": "2d9d7d89",
+  "_src": "a7cdee3c",
   "_src_reader": "11c49426"
  },
  "expression-165": {
@@ -5313,5 +5314,23 @@
   ],
   "_src": "48cb9e4f",
   "_src_reader": "fe84dde7"
+ },
+ "expression-568": {
+  "translation_tr": "susmak, çenesini kapamak (kaba)",
+  "example_tr": "Kapa artık o çeneni!",
+  "notes_tr": [
+   "Kaba — den Mund halten ile aynı. Karıştırılmamalı: jemandem das Maul zuhalten — (bir hayvanın) ağzını eliyle kapalı tutmak; ein großes Maul haben — böbürlenmek, çok konuşmak (kaba)."
+  ],
+  "_src": "7f519e01",
+  "_src_reader": "cfda2219"
+ },
+ "expression-569": {
+  "translation_tr": "susmak, sesini çıkarmamak, çenesini kapamak (konuş., teklifsiz)",
+  "example_tr": "Beş dakika olsun susamaz mısın?",
+  "notes_tr": [
+   "Ayrıca: seine Klappe halten. Teklifsiz — den Mund halten ile aynı. Karıştırılmamalı: die Klappe des Ofens halten — sobanın kapağını tutmak; eine große Klappe haben — böbürlenmek, çok konuşmak."
+  ],
+  "_src": "c55c5978",
+  "_src_reader": "f9eb703b"
  }
 }

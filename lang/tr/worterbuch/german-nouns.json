@@ -2291,11 +2291,11 @@
   "_src_reader": "a77ab20b"
  },
  "noun-333": {
-  "translation_tr": "demiryolu; tren; tramvay; yörünge, gidiş yolu (gök cismi, mermi için)",
+  "translation_tr": "demiryolu; tren; tramvay; yörünge, hareket yolu (gök cismi, mermi için); yol, güzergâh; pist, kulvar, şerit (koşu pisti, havuz kulvarı, bovling pisti, otoyol şeridi)",
   "example_tr": "Arabayla gitmektense trenle gitmeyi tercih ederim.",
-  "usage_note_tr": "“yörünge, izlediği yol (gök cismi, mermi için)”: Der Satellit hat seine Bahn verlassen. — Uydu yörüngesinden çıktı.",
-  "_src": "6fbe19b1",
-  "_src_reader": "f706383b"
+  "usage_note_tr": "“yörünge, hareket yolu (gök cismi, mermi için)”: Der Satellit hat seine Bahn verlassen. — Uydu yörüngesinden çıktı.",
+  "_src": "4863fc46",
+  "_src_reader": "3203db24"
  },
  "noun-334": {
   "translation_tr": "ağaç",
