@@ -2076,7 +2076,9 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 1
+        "anchor": 1,
+        "list_commas": "no_finite",
+        "two_groups_window": true
       },
       {
         "parts": [
@@ -2158,7 +2160,9 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 1
+        "anchor": 1,
+        "list_commas": "no_finite",
+        "two_groups_window": true
       },
       {
         "parts": [
@@ -2851,7 +2855,8 @@
         "Es soll morgen Regen geben.",
         "Es wird Ärger geben.",
         "Wie's nun Tag war, gab's großen Lärm, der Kaufmann lag tot im Bett.",
-        "Da es bei mir nur wenig albernes Zauberstabgefuchtel gibt, werden viele von euch kaum glauben, dass es sich um Zauberei handelt."
+        "Da es bei mir nur wenig albernes Zauberstabgefuchtel gibt, werden viele von euch kaum glauben, dass es sich um Zauberei handelt.",
+        "Weil es dort Musik, Essen und kleine Stände gibt, kommen viele."
       ],
       "negative": [
         "Er gibt es mir morgen.",

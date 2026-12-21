@@ -21766,6 +21766,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return /e$/u.test(n) && d === n + "n" && g === n + "r";
       }));
     }
+    // The numbers of a noun spelling by our cards — the headword: singular; a form of its plural: plural; a plural_only card (Leute,
+    // Eltern, Kosten): plural only (its headword is its plural); dativeToo — the Dativ plural too: the plural with -n when it ends in neither
+    // -n nor -s (Kindern, Leuten — as nounNumberGender; reviewer 21.12), not for a Nominativ. Shared: subjectNumberAt and the expressions
+    // (EXPR_OPEN 69, advisor 21.12).
+    function cardNounNumbers(w, {dativeToo = true} = {}) {
+      const cards = (forms.get(w) || []).filter(e => e.type === "Nomen");
+      return new Set(cards.flatMap(e => {
+        const plurals = [...String(e.plural || "").split(/\s*,\s*/u).map(norm).filter(p => p && p !== "—"), ...(e.plural_only ? [norm(e.word)] : [])];
+        return [...(norm(e.word) === w && !e.plural_only ? ["singular"] : []),
+          ...(plurals.includes(w) || dativeToo && plurals.some(p => !/[ns]$/u.test(p) && p + "n" === w) ? ["plural"] : [])];
+      }));
+    }
     function subjectNumberAt(sentence, tokens, index) {
       if (!tokens[index] || !/^\p{Lu}\p{Ll}/u.test(tokens[index][0])) return null;
       const start = partStartAt(sentence,tokens,index,SUBJECT_NUMBER_PART), end = partEndAt(sentence,tokens,index,SUBJECT_NUMBER_PART);
@@ -21861,7 +21873,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (!/^\p{Lu}/u.test(tokens[n][0])) return null;
           let d = n - 1; while (d >= 0 && /^\p{Ll}/u.test(tokens[d][0]) && !determinerFeatures(tokens[d][0])) d--;
           if (d > 0 && determinerFeatures(tokens[d][0]) && /^\p{Lu}/u.test(tokens[d-1][0])) return null;
-          const sg = cards.some(e => norm(e.word) === low(n)), pl = cards.some(e => String(e.plural || "").split(/\s*,\s*/u).map(norm).includes(low(n)));
+          const numbers = cardNounNumbers(low(n)), sg = numbers.has("singular"), pl = numbers.has("plural");
           if (sg === pl) return null;
           const nominative = (determinerFeatures(tokens[opener][0]) || []).some(f => f.case === "nominative" && (f.number === "plural") === pl);
           if (nominative && (pl ? "pl" : "sg") === verbNumber(end)) return null;
@@ -21941,9 +21953,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (k > start && (/^\d/u.test(tokens[k-1][0]) || (forms.get(low(k-1)) || []).some(e => e.type === "numeral" || e.type === "Zahlwort"))) return true;
         const cards = (forms.get(low(k)) || []).filter(e => e.type === "Nomen");
         if (!cards.length || cards.some(e => adjectivalNounStem(e))) return true;
-        const w = low(k);
-        return cards.some(e => number === "sg" ? norm(e.word) === w :
-          String(e.plural || "").split(/\s*,\s*/u).map(norm).includes(w));
+        return cardNounNumbers(low(k), {dativeToo:false}).has(number === "sg" ? "singular" : "plural");
       };
       // (a part that ends on a comma, dash, bracket or colon, not on . ! ? — the subject may stand past the mark: after an insertion (Die
       // Herde bewacht, wie immer, der Hund; …, so viel ich weiß, der Nachbar) or as a row that goes on (Die Herde hüteten Vater, Mutter und
@@ -28405,6 +28415,30 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             continue;
           }
           if (ACCUSATIVE_OBJECT_PRONOUN_WORD.test(keys[k])) return "no";
+          // (EXPR_OPEN 69, advisor 21.12: a pronoun with no noun of its own after it — not a personal one — by its cases in the tables of our
+          // cards (the shared caseReadings, as nominativeSubject): no Nominativ — the object (Den / Diesen trifft die Entscheidung); Nominativ and
+          // Akkusativ — the window (Das / Was trifft die Entscheidung?))
+          if (relativeOpening(k)) { if (relativeSubject(k)) continue; if (caseReadings(keys[k]).some(r => r.case === "accusative")) return "no"; continue; }
+          if ((/^\p{Ll}/u.test(tokens[k][0]) || opening[k]) && !PERSONAL_PRONOUN_WORD.test(keys[k]) && !beforeItsNoun(k)) {
+            const cases = new Set(caseReadings(keys[k]).map(r => r.case));
+            if (cases.has("accusative") && !cases.has("nominative")) return "no";
+            // (no table of ours: a word of the shared NOMINATIVE_PRONOUN_WORD (nichts, etwas, dies) or a pronoun by Kaikki with no card of ours
+            // (jedermann — pronounAt, asked in the rounds of the search) — its cases not known in full: as Nominativ and Akkusativ; reviewer 21.12)
+            const unknown = !cases.size && (NOMINATIVE_PRONOUN_WORD.test(keys[k]) || !(forms.get(keys[k]) || []).length &&
+              (pronounAt.has(k) ? pronounAt.get(k) : (pronounNeed.add(k), false)));
+            // (not when the pattern's own noun can be no subject of the pattern's finite verb by number — Alle treffen die Entscheidung: treffen
+            // plural, die Entscheidung singular; the number of the noun by our card — its headword or its plural)
+            // (a subject pronoun of the part — NOMINATIVE_PRONOUNS, man — is the subject: the word is no window then; Die Initiative ergreift er
+            // selbst)
+            const subjectPronoun = indexRange(from, to).some(j => !flat.includes(j) && (NOMINATIVE_PRONOUNS.includes(keys[j]) || keys[j] === "man"));
+            if ((cases.has("accusative") && cases.has("nominative") || unknown) && subjectPronoun) continue;
+            if (cases.has("accusative") && cases.has("nominative") || unknown) {
+              const nouns = flat.filter(n => nounNumbers(n).size), verbNumbers = new Set(flat.flatMap(n => [...finiteNumbers(n)]));
+              const groupMayBeSubject = !nouns.length || !verbNumbers.size || nouns.some(n => [...nounNumbers(n)].some(x => verbNumbers.has(x)));
+              if (groupMayBeSubject) result = "window";
+              continue;
+            }
+          }
           if (/^\p{Lu}/u.test(tokens[k][0]) && k > from && !accusativeOfTime(k) && ((cs => cs.size > 0 && cs.has("accusative") && cs.size === 1)(determinerCasesAt(k)) ||
               (j => j >= from && PHRASE_EN_DET.test(keys[j]) && enDeterminerCase(tokens, k) === "Akkusativ")(
                 (j => { while (j >= from && /^\p{Ll}/u.test(tokens[j][0]) && !determinerFeatures(tokens[j][0]) && !PHRASE_EN_DET.test(keys[j])) j--; return j; })(k - 1))))
@@ -28444,7 +28478,29 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a determiner before its noun — over lower-case words with an adjective ending (no finite verb, pronoun, preposition, or a card
       // of NO_SUBJECT_WORD_TYPES: oder, wieder, immer) and
       // determiners of the same group: eine wichtige Frage, alle diese Fragen)
+      // (determiners do not stand one on another: a word before another determiner is of that group only when its table is a «Plural» one
+      // (caseReadings pluralTable — alle, beide) and the other has a plural reading of the same case: alle diese Leute; not den die Entscheidung,
+      // das / die / was die … (reviewer 21.12, EXPR_OPEN 69))
+      // (the numbers of the noun at n by our card — its headword singular, a form of its plural plural; of a finite verb at n by its person rows)
+      // (the numbers of the noun at n by our cards — the shared cardNounNumbers)
+      const nounNumbers = n => n < 0 || !tokens[n] || !/^\p{Lu}/u.test(tokens[n][0]) ? new Set() : cardNounNumbers(keys[n]);
+      const finiteNumbers = n => new Set(verbRowsAt(tokens, n).filter(r => r.kind === "finite").map(r => /^(?:wir|ihr|sie|Sie)$/u.test(r.person) ? "plural" : "singular"));
+      // (a relative word opening its part (the shared RELATIVE_WORDS) — the subject when it may be one: a Nominativ in its tables and the number
+      // of the noun before the comma one of a finite verb of its part — of two groups equal by form the first is the subject (advisor 21.12):
+      // Die Sorgen, die die Kinder los sind; Das Problem, das die Entscheidung trifft; not Der Mann, den …; Die Kinder, die die Entscheidung
+      // trifft (plural / singular); reviewer 21.12)
+      const relativeOpening = k => RELATIVE_WORDS.has(keys[k]) && /^\p{Ll}/u.test(tokens[k][0]) && k > 0 && clause[k-1] !== clause[k];
+      const relativeSubject = k => relativeOpening(k) && caseReadings(keys[k]).some(r => r.case === "nominative") && (() => {
+        const before = nounNumbers(k - 1), verbs = indexRange(k + 1, tokens.length - 1).filter(n => clause[n] === clause[k]).flatMap(n => [...finiteNumbers(n)]);
+        return !before.size || !verbs.length || verbs.some(x => before.has(x)); })();
+      const determinersAgree = (k, j) => { const rb = caseReadings(keys[j]);
+        return caseReadings(keys[k]).some(a => a.pluralTable && rb.some(b => a.case === b.case && b.number === "plural")); };
       const beforeItsNoun = k => { let j = k + 1;
+        // (a relative word opening its part keeps the group after it as before: the first of two groups equal by form is the subject — Die
+        // Sorgen, die die Kinder los sind; Das Problem, das die Entscheidung trifft; advisor 21.12)
+        // (a relative word opening its part is never a determiner of the group after it — relativeSubject reads it)
+        if (relativeOpening(k)) return false;
+        if (j < tokens.length && DETERMINER_WORD.test(keys[j]) && caseReadings(keys[k]).length && !determinersAgree(k, j)) return false;
         while (j < tokens.length && clause[j] === clause[k] && /^\p{Ll}/u.test(tokens[j][0]) &&
           (DETERMINER_WORD.test(keys[j]) || /(?:e|en|er|es|em)$/u.test(keys[j]) && !verbRowsAt(tokens, j).some(r => r.kind === "finite") &&
             !NOMINATIVE_PRONOUN_WORD.test(keys[j]) && !prepositions.has(basePreposition(tokens[j][0])) &&
@@ -28497,6 +28553,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             let j = k + 1; while (j < tokens.length && !/^\p{Lu}/u.test(tokens[j][0])) j++;
             const cs = DETERMINER_WORD.test(keys[k+1] ?? "") ? determinerCasesAt(j) : new Set();
             return !(cs.size && [...cs].every(c => c === "genitive")); };
+          // (a relative word opening its part — skipped here as before (EXPR_OPEN 48 / 61: Die Sorgen, die die Kinder los sind — no 217)
+          if (relativeOpening(k)) continue;
           if ((/^\p{Ll}/u.test(tokens[k][0]) || opening[k]) && !ownNoun(k)) {
             const cases = new Set(caseReadings(keys[k]).map(r => r.case));
             if (cases.size) {
@@ -29098,6 +29156,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (slotLemmas(m).size || m.tail_choice) await ensureReaderParticle();
         // Are tokens a and b in the expression's scope (the sentence, or one part)?
         // `list_commas: true` (advisor 6.12, C1 В2; 398 ob … oder): the parts may stand in parts of the sentence parted only by commas — a list
+        // ("no_finite" — the same, with no person form between the parts then: see below; 009 es gibt)
         // (Ob Montag, Dienstag oder Mittwoch, …); no_finite_between then reads every piece between them (a finite verb in a piece — ob er kommt,
         // ob sie bleibt oder nicht — is no list).
         const listCommas = (a,b) => { const [x,y] = a < b ? [a,b] : [b,a];
@@ -29165,6 +29224,28 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             if (m.dative_subject_choice) { const choice = dativeSubjectChoice(flat); if (choice === "no") return; if (choice === "window") subjectWindow = true; }
             if (m.other_accusative) { const other = otherAccusative(flat); if (other === "no") return; if (other === "window") subjectWindow = true; }
             if (m.nominative_subject) { const subject = nominativeSubject(flat); if (subject === "no") return; if (subject === "window") subjectWindow = true; }
+            // `two_groups_window: true` (reviewer 21.12, EXPR_OPEN 70; 009 es … gibt): two groups next to each other between the parts — the
+            // noun of one and the next capital word with no comma, und / oder between (outside a prepositional group, not a noun of time) — may be
+            // a dative and an accusative object of geben with es its subject: Weil es Anna, Tom und Max Geld gibt / Weil es Tom Geld gibt — the
+            // window; one group or a list stays the expression (Weil es dort Musik, Essen und Stände gibt; heute Abend Musik)
+            if (m.two_groups_window) {
+              // (a name — its case not seen (bareNameAt) — and right after it a group of its own: no determiner or one not in the Genitiv, adjectives,
+              // a capital noun; the name the last of a list joined by commas / und / oder or alone: Tom Geld, Tom das Geld, Anna, Tom und Max Geld;
+              // not a compound written apart (Paintball Unternehmen — no name), X - Chromosom, a genitive (Regionen der Slowakei etliche Varianten))
+              for (let k = flat[0] + 1; k < flat.at(-1) - 1 && !subjectWindow; k++) {
+                if (flat.includes(k) || !bareNameAt(k) || (forms.get(keys[k]) || []).length || !/^\s+$/u.test(tokenGap(sentence, tokens, k, k+1))) continue;
+                // (the name opens a group: no preposition, determiner or adjective right before it — in Berlin Musik, anderes Paintball Unternehmen)
+                const before = k - 1;
+                if (!flat.includes(before) && !/^(?:und|oder|sowie)$/u.test(keys[before]) && /^\s+$/u.test(tokenGap(sentence, tokens, before, k)) &&
+                  (prepositions.has(basePreposition(tokens[before][0])) || determinerFeatures(tokens[before][0]) ||
+                   /^\p{Ll}/u.test(tokens[before][0]) && /(?:e|en|er|es|em)$/u.test(keys[before]) && !verbRowsAt(tokens, before).some(r => r.kind === "finite"))) continue;
+                let j = k + 1;
+                if (determinerFeatures(tokens[j][0]) && !(determinerFeatures(tokens[j][0]) || []).some(f => f.case === "genitive")) j++;
+                while (j < flat.at(-1) && /^\p{Ll}/u.test(tokens[j][0]) && /(?:e|en|er|es|em)$/u.test(keys[j]) && !determinerFeatures(tokens[j][0]) &&
+                  !prepositions.has(basePreposition(tokens[j][0])) && !verbRowsAt(tokens, j).some(r => r.kind === "finite")) j++;
+                if (j < flat.at(-1) && !flat.includes(j) && /^\p{Lu}/u.test(tokens[j][0]) && !bareNameAt(j) && !nounClassSets?.time?.has(keys[j])) subjectWindow = true;
+              }
+            }
             // `group_is_subject: true` (advisor 19.12; es stellt sich die Frage) — the pattern's noun is the subject of its part: it agrees in
             // number with the finite verb of the part (our noun card: the headword singular, its plural; the verb's person er/sie/es or sie),
             // and the shared nominativeSubject finds no other subject (an opening es is the placeholder) — "window" keeps the window.
@@ -29307,6 +29388,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             if (m.no_finite_between) for (let k = flat[0] + 1; k < flat.at(-1); k++) {
               if (!flat.includes(k) && (clause[k] === clause[flat[0]] || m.list_commas) && personalHere(k)) return;
             }
+            // (`list_commas: "no_finite"` — EXPR_OPEN 70, advisor 21.12, 009 es gibt: only when the parts do stand in different parts of the
+            // sentence, the commas between are a list — no person form of a verb between the parts: Weil es dort Musik, Essen und Stände gibt;
+            // not Weil es regnet, gibt er auf; within one part the verbs of the chain may stand between: Es soll dort Krawalle gegeben haben)
+            if (m.list_commas === "no_finite" && clause[flat[0]] !== clause[flat.at(-1)]) for (let k = flat[0] + 1; k < flat.at(-1); k++)
+              if (!flat.includes(k) && personalHere(k)) return;
             // `no_finite_after: true` — no person form of a verb after the last part up to the
             // end of its part of the sentence by the resolver's shared finitePlace (up to the next , ; : . ! ? – —, quotes and
             // brackets do not end it): ob … oder as an enumeration has no verb of its own (Ob jung oder alt – alle machen mit), an indirect
@@ -29598,8 +29684,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         };
         // a pattern with no_finite_between / no_finite_after: the first search notes the words its keys need; they are asked
         // (in one go), and the search of this pattern is run again with the answers — until nothing new is needed.
-        // (nominative_subject the same way: a lower-case word with no card of ours is asked whether it is a pronoun by Kaikki — pronounNeed)
-        if (m.no_finite_between || m.no_finite_after || m.nominative_subject) {
+        // (nominative_subject and other_accusative the same way: a lower-case word with no card of ours is asked whether it is a pronoun by
+        // Kaikki — pronounNeed)
+        if (m.no_finite_between || m.no_finite_after || m.nominative_subject || m.other_accusative || m.list_commas === "no_finite") {
           const before = best, rivalBefore = sureRival;
           // (two rounds are enough — the first notes every word a candidate's keys check; after the last
           // answers the search always runs once more, so a pattern is never dropped by the bound)
