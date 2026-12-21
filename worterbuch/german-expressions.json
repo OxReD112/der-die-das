@@ -42343,9 +42343,14 @@
         "Hier ist den ganzen Tag was los.",
         "Was ist mit dir los?",
         "Da ist die Hölle los.",
-        "Was ist das los?",
         "Hier ist nichts los.",
         "Ist es schon los?"
+      ],
+      "window": [
+        {
+          "text": "Was ist das los?",
+          "note_ru": "окно: was может быть и подлежащим, и дополнением (Was bist du los?) — по форме не решается (советник 21.12, п. 68)"
+        }
       ]
     }
   },

@@ -28456,6 +28456,27 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (ownGroupSubject && !/^(?:sie|es)$/u.test(keys[k]) && (/^\p{Ll}/u.test(tokens[k][0]) || opening[k]) &&
             (NOMINATIVE_PRONOUN_WORD.test(keys[k]) || DETERMINER_WORD.test(keys[k])) && !beforeItsNoun(k)) { yes = true; continue; }
           if (/^(?:sie|es)$/u.test(keys[k])) { if (opening[k] && subjectNumberAt(sentence, tokens, k)) yes = true; else window = true; continue; }
+          // (EXPR_OPEN 68, advisor 21.12: a pronoun with no noun of its group after it — its cases in the tables of our cards (the shared
+          // caseReadings: der, jeder, kein-, ein-, wer, jemand, alle …): no Akkusativ — the subject (Die Entscheidung trifft jeder / keiner /
+          // der / wer); Nominativ and Akkusativ — the window (das, jemand, niemand, alle); no Nominativ — the object (jeden, keinen); a word of
+          // the shared NOMINATIVE_PRONOUN_WORD with no table (nichts, etwas, dies) — the window; a genitive group after it is no noun of its own:
+          // keiner der Kollegen, jeder dieser Leute — the noun whose determiner shows the Genitiv only, determinerCasesAt)
+          const ownNoun = k => { if (!beforeItsNoun(k)) return false;
+            let j = k + 1; while (j < tokens.length && !/^\p{Lu}/u.test(tokens[j][0])) j++;
+            const cs = DETERMINER_WORD.test(keys[k+1] ?? "") ? determinerCasesAt(j) : new Set();
+            return !(cs.size && [...cs].every(c => c === "genitive")); };
+          if ((/^\p{Ll}/u.test(tokens[k][0]) || opening[k]) && !ownNoun(k)) {
+            const cases = new Set(caseReadings(keys[k]).map(r => r.case));
+            if (cases.size) {
+              if (cases.has("accusative") && !cases.has("nominative")) return "no";
+              if (cases.has("nominative")) { if (cases.has("accusative")) window = true; else yes = true; continue; }
+            } else if (NOMINATIVE_PRONOUN_WORD.test(keys[k])) { window = true; continue; }
+            // (no table of ours and no card of ours: a pronoun by Kaikki — its cases not known in full (jedermann: only jedermanns) — the window,
+            // never the object; advisor 21.12)
+            else if (/^\p{Ll}/u.test(tokens[k][0]) && !(forms.get(keys[k]) || []).length) {
+              if (!pronounAt.has(k)) pronounNeed.add(k); else if (pronounAt.get(k)) { window = true; continue; }
+            }
+          }
           // (a name opening the sentence — a capital word with no own card of any kind: the nominative or the accusative by its form —
           // Peter ist seine Sorgen los; advisor 15.12)
           if (opening[k] && /^\p{Lu}/u.test(tokens[k][0]) && !(forms.get(keys[k]) || []).length) { window = true; continue; }
@@ -29019,6 +29040,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         }
       }
       let best = null, personalAt = new Map(), personalNeed = new Set();
+      // (pronounAt — a lower-case word with no card of ours: is it a pronoun by Kaikki — asked like personalAt, for nominativeSubject; EXPR_OPEN 68)
+      let pronounAt = new Map(), pronounNeed = new Set();
+      // (sureRival — the best expression the form makes sure, kept beside a best one that is only a window: shown in that window too —
+      // Was ist das los?: 217 by the form a window, 493 «etwas ist los» sure; reviewer 21.12, EXPR_OPEN 68)
+      let sureRival = null;
       // (a tapped ordinal without a form of its own finds the records with an `ordinal` part — zum dreiundzwanzigsten Mal)
       // (a tapped separable particle finds the records of the verb the reader joins it to — readerParticle, read here only for such a word)
       if (separableParticleSet?.has(keys[index])) await ensureReaderParticle();
@@ -29488,6 +29514,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             const words = flat.length, byWords = best && entry.type === "Ausdruck" && best.entry.type === "Ausdruck" && words !== best.words;
             if (!best || parts > best.parts || parts === best.parts && (byWords ? words > best.words : width < best.width))
               best = {entry, m, tokens:flat, width, parts, words, choice, afterFrame};
+            if (entry.type === "Ausdruck" && !choice && (!sureRival || parts > sureRival.parts || parts === sureRival.parts && words > sureRival.words))
+              sureRival = {entry, tokens:flat, parts, words};
             return;
           }
           const part = m.parts[p];
@@ -29538,18 +29566,23 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         };
         // a pattern with no_finite_between / no_finite_after: the first search notes the words its keys need; they are asked
         // (in one go), and the search of this pattern is run again with the answers — until nothing new is needed.
-        if (m.no_finite_between || m.no_finite_after) {
-          const before = best;
+        // (nominative_subject the same way: a lower-case word with no card of ours is asked whether it is a pronoun by Kaikki — pronounNeed)
+        if (m.no_finite_between || m.no_finite_after || m.nominative_subject) {
+          const before = best, rivalBefore = sureRival;
           // (two rounds are enough — the first notes every word a candidate's keys check; after the last
           // answers the search always runs once more, so a pattern is never dropped by the bound)
           for (let round = 0; ; round++) {
-            personalNeed = new Set();
+            personalNeed = new Set(); pronounNeed = new Set();
             search(0, null, []);
-            if (!personalNeed.size || round === 4) break;
+            if (!personalNeed.size && !pronounNeed.size || round === 4) break;
             const need = [...personalNeed];
             const answers = await Promise.all(need.map(k => personalVerbFormExternal(tokens[k][0], tokens, k).catch(() => false)));
             need.forEach((k,j) => personalAt.set(k, answers[j]));
-            best = before;
+            const pronounWords = [...pronounNeed];
+            const pronouns = await Promise.all(pronounWords.map(async k => (((await lexicalLookup(tokens[k][0], 'constructionAt').catch(() => [])) || [])
+              .some(g => !g.unresolved && canonicalPos(g.pos) === "Pronomen"))));
+            pronounWords.forEach((k,j) => pronounAt.set(k, pronouns[j]));
+            best = before; sureRival = rivalBefore;
           }
         } else search(0, null, []);
       }
@@ -29738,7 +29771,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const samePart = (k, j) => clause[k] === clause[j] || indexRange(Math.min(k,j)+1, Math.max(k,j)-1).every(i => clause[i] === clause[k] || insertedWords.has(i));
         const auxAt = !werdenExpression ? undefined : best.tokens.find(k => finiteWerdenAt(k) && tokens.some((t,j) => j > lastAt && samePart(k, j) && keys[j] === "werden")) ??
           (keys[lastAt] === "werden" ? tokens.findIndex((t,k) => k < firstAt && samePart(k, lastAt) && finiteWerdenAt(k)) : -1);
-        return {entry:best.entry, id:"recorded-construction", spans:shown.sort((a,b) => a-b).map(span), literalWindow:!!best.m.literal_window,
+        const rival = best.choice === "own-or-expression" && best.entry.type === "Ausdruck" && sureRival && sureRival.entry.id !== best.entry.id &&
+          sureRival.parts === best.parts && sureRival.words === best.words && sureRival.tokens.includes(index) ?
+          {alsoExpression:{entry:sureRival.entry, spans:[...sureRival.tokens].sort((a,b) => a-b).map(span)}} : {};
+        return {entry:best.entry, id:"recorded-construction", spans:shown.sort((a,b) => a-b).map(span), literalWindow:!!best.m.literal_window, ...rival,
           ...(auxAt !== undefined && auxAt >= 0 ? {auxStart:span(auxAt).start} : {}), ...(choice ? {choice} : best.choice === true ? {choice:true} : best.choice ? {choice:best.choice} : {})};
       }
       // Komparativ + als in one part of the sentence (kleiner als, einen Kopf kleiner als, mehr Zeit als).
@@ -30594,8 +30630,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (found.choice === "own-or-expression" && rest.length && ["perfect-group","werden-future","modal-group"].includes(rest[0].construction?.id) &&
           ["haben","sein","werden",...MODAL_VERBS].includes(norm(String(rest[0].lemma || ""))))
         return resolution;
+      // (an expression the form makes sure on the same words beside it — found.alsoExpression: in the window too, before it)
+      const also = found.alsoExpression ? [{...mainCandidate(found.alsoExpression.entry), construction:{id:"recorded-construction",
+        label:found.alsoExpression.entry.word, spans:found.alsoExpression.spans},
+        ...expressionGrammar(found.alsoExpression.entry, found.alsoExpression.spans, String(context?.sentence || ""))}] : [];
+      for (const c of also) if (c.expressionExtraSpans) { c.construction = {...c.construction, spans:[...c.construction.spans, ...c.expressionExtraSpans].sort((a,b) => a.start - b.start)}; delete c.expressionExtraSpans; }
       if (found.choice === "own-or-expression" && rest.length)
-        return {...resolution, preferred:rest[0], selected:null, status:"ambiguous", evidence:"expression-or-verb", candidates:[rest[0], candidate]};
+        return {...resolution, preferred:rest[0], selected:null, status:"ambiguous", evidence:"expression-or-verb", candidates:[rest[0], ...also, candidate]};
       const candidates = [candidate, ...rest];
       // (a separable verb of the expression's own verb word whose particle may be a postposition — tentativeBy "postposition": Er hält den
       // Mund meiner Meinung nach, halten … nach as nachhalten or meiner Meinung nach as the postposition — keeps the window of the expression
