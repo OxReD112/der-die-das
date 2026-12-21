@@ -2096,6 +2096,13 @@
    "Kimi / neyi — Akkusativ: Ich bin ihn los. Nesnesiz — los “bir şey oluyor”: Was ist los? (bu, o ifade değil).",
    "Konuşma dilinde: para, eşya için — kaybetmek, bir şeyden olmak: Jetzt bin ich 50 Euro los. — 50 avrom gitti."
   ],
+  "tests": {
+   "window": [
+    {
+     "note_tr": "pencere: was hem özne hem nesne olabilir (Was bist du los?) — biçime bakarak karar verilemez (danışman 21.12, madde 68)"
+    }
+   ]
+  },
   "_src": "b9cd64f8",
   "_src_reader": "4552b41c"
  },
