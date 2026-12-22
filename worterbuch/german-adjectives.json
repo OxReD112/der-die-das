@@ -99,7 +99,7 @@
     "comparative": "kränker",
     "superlative": "am kränksten",
     "example_de": "Paul ist krank und bleibt heute zu Hause.",
-    "example_ru": "Пауль заболел и сегодня остаётся дома.",
+    "example_ru": "Пауль болен и сегодня остаётся дома.",
     "example_en": "Paul is ill and is staying home today.",
     "example_cloze": "Paul ist {{c1::krank}} und bleibt heute zu Hause."
   },

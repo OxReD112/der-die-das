@@ -1091,7 +1091,7 @@
   {
     "id": "verb-023",
     "infinitive": "anfangen",
-    "translation_ru": "начинать; делать (что-либо) с (чем-либо), находить применение",
+    "translation_ru": "начинать, начинаться; делать (что-либо) с (чем-либо), находить применение",
     "translation_en": "to begin, to start; to do (something) with, to make of",
     "auxiliary": "haben",
     "example_de": "Der Film fängt um acht Uhr an.",
@@ -17364,7 +17364,7 @@
       }
     },
     "reflexive": {
-      "translation_ru": "избавить себя от, не утруждать себя; копить, откладывать (себе)",
+      "translation_ru": "избавить себя (от чего-либо), не утруждать себя; копить, откладывать (себе)",
       "translation_en": "to spare oneself, not to bother with; to save (up) (for oneself)",
       "example_de": "Das kannst du dir sparen.",
       "example_ru": "Можешь не утруждать себя.",
@@ -36608,7 +36608,7 @@
   {
     "id": "verb-702",
     "infinitive": "verlangen",
-    "translation_ru": "требовать; просить (цену); (высок.) звать (кого-либо), просить (чего-либо), тосковать, жаждать (чего-либо)",
+    "translation_ru": "требовать; просить (цену); (высок.) звать (кого-либо), просить (чего-либо), тосковать (по кому-, чему-либо), жаждать (чего-либо)",
     "translation_en": "to demand; to ask (a price); (elevated) to call for, to ask for, to long for (something)",
     "auxiliary": "haben",
     "example_de": "Der Kunde verlangt sein Geld zurück.",
@@ -36627,7 +36627,7 @@
         "pattern": "nach + Dativ",
         "note_ru": "(высок.) звать кого-либо, просить чего-либо, тосковать по чему-либо: Das Kind verlangte nach seiner Mutter. Требовать чего-либо — без предлога: Er verlangt sofort eine Antwort.",
         "note_en": "(elevated) to call for, to ask for, to long for someone or something: Das Kind verlangte nach seiner Mutter. To demand something takes no preposition: Er verlangt sofort eine Antwort.",
-        "meaning_ru": "(высок.) звать (кого-либо), просить (чего-либо), тосковать, жаждать (чего-либо)",
+        "meaning_ru": "(высок.) звать (кого-либо), просить (чего-либо), тосковать (по кому-, чему-либо), жаждать (чего-либо)",
         "meaning_en": "(elevated) to call for, to ask for, to long for (something)",
         "source": "Duden (verlangen 6.1–6.3, gehoben): nach einem Arzt verlangen; nach Brot, einer Zigarette verlangen; sich nach jemandem, etwas sehnen; DWDS (4, 5): ⟨jmd. verlangt nach jmdm., etw.⟩",
         "source_kind": "duden",
@@ -37556,8 +37556,8 @@
     "translation_ru": "ожидать (чего-либо от чего-либо), надеяться (на что-либо)",
     "translation_en": "to expect (something from something), to hope for (something)",
     "auxiliary": "haben",
-    "usage_note_ru": "Возвратное местоимение в Dativ: Ich verspreche mir viel davon. — Я многого от этого жду. Оговориться (sich в Akkusativ). Без sich: versprechen — обещать.",
-    "usage_note_en": "The reflexive pronoun is Dativ: Ich verspreche mir viel davon. — I expect a lot from it. To misspeak (Akkusativ sich). Without sich: versprechen — to promise.",
+    "usage_note_ru": "Возвратное местоимение в Dativ: Ich verspreche mir viel davon. — Я многого от этого жду. Оговориться — sich (Akkusativ) versprechen. Без sich: versprechen — обещать.",
+    "usage_note_en": "The reflexive pronoun is Dativ: Ich verspreche mir viel davon. — I expect a lot from it. To misspeak — sich (Akkusativ) versprechen. Without sich: versprechen — to promise.",
     "example_de": "Von dem neuen Kurs verspreche ich mir sehr viel.",
     "example_cloze": "Von dem neuen Kurs {{c1::verspreche}} ich mir sehr viel.",
     "example_ru": "От нового курса я жду очень многого.",
@@ -37609,7 +37609,11 @@
       },
       {
         "id": "verb-719",
-        "text": "versprechen"
+        "text": "versprechen",
+        "at": {
+          "ru": 2,
+          "en": 2
+        }
       }
     ]
   },
@@ -52635,8 +52639,8 @@
           "pattern": "gegen + Akkusativ",
           "meaning_ru": "защищаться",
           "meaning_en": "to defend oneself",
-          "note_ru": "защищать от кого-, чего-либо: Sie verteidigt ihren Bruder gegen die anderen. С sich: Er verteidigt sich gegen den Hund.",
-          "note_en": "to defend against: Sie verteidigt ihren Bruder gegen die anderen. With sich: Er verteidigt sich gegen den Hund.",
+          "note_ru": "защищаться от кого-, чего-либо: Er verteidigt sich gegen den Hund.",
+          "note_en": "to defend oneself against someone or something: Er verteidigt sich gegen den Hund.",
           "source": "Duden 1: „sie verteidigte sich gegen die Angreifer mit bloßen Fäusten“; 2: „jemandes Meinung gegen Angriffe … verteidigen“",
           "source_kind": "duden"
         }
@@ -98709,7 +98713,7 @@
     "usage_note_en": "Forms as for ziehen: zog hoch, hat hochgezogen. die Augenbrauen hochziehen — to raise one's eyebrows. (jargon) Am Stadtrand wurden in kürzester Zeit mehrere Bürotürme hochgezogen — several office towers were thrown up on the outskirts in no time. sich hochziehen — to pull oneself up (on a bar).",
     "example_de": "Mit einem Seil zogen die Bauarbeiter den Eimer mit Mörtel in den dritten Stock hoch.",
     "example_cloze": "Mit einem Seil {{c1::zogen}} die Bauarbeiter den Eimer mit Mörtel in den dritten Stock {{c1::hoch}}.",
-    "example_ru": "Строители подняли ведро с раствором на верёвке на третий этаж.",
+    "example_ru": "Строители подняли ведро с раствором на верёвке на четвёртый этаж.",
     "example_en": "The builders hauled the bucket of mortar up to the third floor with a rope.",
     "perfect_form": "haben hochgezogen",
     "forms": {

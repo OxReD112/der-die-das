@@ -93,9 +93,9 @@
 
   // The data files; a new batch of cards changes the version here (and this file's ?v= in index.html).
   const FILES = Object.freeze([
-    { file: "german-nouns.json", version: "202612221921-wn-z393-uk-review-fixes-1", type: "noun" },
-    { file: "german-verbs.json", version: "202612222108-wn-z390-ausschlagen-durchgehen-fuer-1", type: "verb" },
-    { file: "german-adjectives.json", version: "202612162209-wn-z362-gewachsen-dativ-1", type: "adjective" },
+    { file: "german-nouns.json", version: "202612222155-wn-z394-uk-review-fixes2-1", type: "noun" },
+    { file: "german-verbs.json", version: "202612222155-wn-z394-uk-review-fixes2-1", type: "verb" },
+    { file: "german-adjectives.json", version: "202612222155-wn-z394-uk-review-fixes2-1", type: "adjective" },
     { file: "german-adverbs.json", version: "202612221921-wn-z393-uk-review-fixes-1", type: "adverb" },
     { file: "german-conjunctions.json", version: "202612221921-wn-z393-uk-review-fixes-1", type: "conjunction" },
     { file: "german-pronouns.json", version: "202612132006-wn-z346-setzen-ausser-es-1", type: "pronoun" },

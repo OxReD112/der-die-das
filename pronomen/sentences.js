@@ -745,7 +745,7 @@ window.PRONOUN_EXERCISES = [
     "sentence": "Das Büro ___ Chefs ist im dritten Stock.",
     "answer": "seines",
     "translation": {
-      "ru": "Кабинет его начальника на третьем этаже.",
+      "ru": "Кабинет его начальника на четвёртом этаже.",
       "en": "His boss's office is on the third floor."
     },
     "gender": "Maskulin"
