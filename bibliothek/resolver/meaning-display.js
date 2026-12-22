@@ -1147,8 +1147,10 @@
     // a separated particle (eilte … hinaus) — the joined word is in no dictionary, so it is not the
     // heading: the parts only, «hinaus- + eilen», the meanings of the parts from their cards, the grammar of the verb.
     const split = candidate.construction?.id === 'directional-split';
-    // (the grammar line as for the other separable verbs — «Trennbares Verb · Präteritum»)
-    if (split && typeof rest.grammar === 'string') rest.grammar = rest.grammar.replace(/^Verb\b/u, 'Trennbares Verb');
+    // (the grammar line as for the other separable verbs — «Trennbares Verb · Präteritum»: the split, and a joined form the resolver finds
+    // separable (formation.joinedSeparable — herabgefallen, sich durchgekämpft; not a joined finite durch- / über- … form), whatever the
+    // language shown; tests chat 22.12)
+    if ((split || f.joinedSeparable) && typeof rest.grammar === 'string') rest.grammar = rest.grammar.replace(/^Verb\b/u, 'Trennbares Verb');
     // (a pack language: the lines are English unless a verb line has the pack's text — the popup's lang attribute)
     const linesLanguage = isPack(language) && !particleVerbLines(f, language).some(l => l.shown === language) ? 'en' : language;
     // (the reflexive card of the rest names its sich: hindurchschlängeln = hindurch + sich schlängeln, advisor 15.12)

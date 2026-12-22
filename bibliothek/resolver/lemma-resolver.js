@@ -27436,10 +27436,19 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return null;
     }
     // A verb only the external dictionary knows is a separable verb when the
-    // separable index lists it with its particle (aufschreien, auf): daß sie aufschrie — «Trennbares Verb». Particles
-    // that also make inseparable verbs (über-, um-, durch-, unter-, hinter-, wider-, wieder-, voll-) are left out
-    // (übersetzen, umfahren), as are derived particle + verb entries.
+    // separable index lists it with its particle (aufschreien, auf; einritzen, ein — derived particle + verb entries too): daß sie
+    // aufschrie, einritzte — «Trennbares Verb». Particles that also make inseparable verbs (über-, um-, durch-, unter-, hinter-, wider-,
+    // wieder-, voll-) mark only a participle with ge after the particle (durchgestrichen, umgefahren); the joined finite form and the
+    // participle without ge stay a plain Verb (durchstrich, durchschwommen, übersetzt). A stem that itself begins with ge needs a second
+    // ge (übergegangen; übergeben stays).
     const DOUBLE_PARTICLES = new Set(["über","um","durch","unter","hinter","wider","wieder","voll"]);
+    // Does this joined form show a separable verb (particle + rest of the lemma)? An always-separable particle — yes; a particle that also
+    // makes inseparable verbs — only a participle with ge right after it (durchgestrichen; a ge-stem needs a second ge: übergegangen).
+    function joinedSeparable(particle, form, lemmaRest) {
+      if (!DOUBLE_PARTICLES.has(particle)) return true;
+      const rest = form.startsWith(particle) ? form.slice(particle.length) : "";
+      return rest.startsWith("ge") && (!lemmaRest.startsWith("ge") || rest.startsWith("gege"));
+    }
     // inside a verb group (durfte … aufwecken, ward aufgetan, wäre aufgegangen) the
     // mark stays when the clicked form itself begins with the particle — the joined spelling shows the verb.
     function externalSeparable(c, word) {
@@ -27447,9 +27456,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const lemma = norm(c.lemma);
       for (let n = 2; n < lemma.length - 2; n++) {
         const prefix = lemma.slice(0, n);
-        if (DOUBLE_PARTICLES.has(prefix)) continue;
-        if (c.construction && !norm(word || "").startsWith(prefix)) continue;
-        if ((separableBases.get(lemma.slice(n)) || []).some(row => norm(row.prefix) === prefix && norm(row.entry.word) === lemma && !row.entry.derivedSeparable)) return true;
+        const form = norm(word || "");
+        if (!joinedSeparable(prefix, form, lemma.slice(n))) continue;
+        if (c.construction && !form.startsWith(prefix)) continue;
+        if ((separableBases.get(lemma.slice(n)) || []).some(row => norm(row.prefix) === prefix && norm(row.entry.word) === lemma && !row.entry.nominalSpelling)) return true;
       }
       return false;
     }
@@ -31930,7 +31940,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const bare = c => { const v = {...c}; if (!reflexiveParts.length || !reflexive(c)) delete v.construction; delete v.formFeatures; return v; };
         // (the reflexive link of the rest goes with each own card of it — bewegen «двигать» / «побуждать»: weiter + sich bewegen)
         const verbList = cards.map(c => bare(reflexiveParts.length && reflexive(chosen) && !c.construction ? {...c, construction:chosen.construction} : c)), verb = verbList[0];
-        const formation = {kind:"particle-verb", particle:{form:particle, ru, en}, verb, verbs:verbList, lemma:whole, pos:"Verb", ...(restWithoutSich ? {restWithoutSich:true} : {})};
+        // (joinedSeparable: the card's grammar line says «Trennbares Verb» for this joined form — meaning-display particleVerbCard)
+        const formation = {kind:"particle-verb", particle:{form:particle, ru, en}, verb, verbs:verbList, lemma:whole, pos:"Verb", ...(restWithoutSich ? {restWithoutSich:true} : {}),
+          ...(joinedSeparable(particle, norm(w), norm(whole.slice(particle.length))) ? {joinedSeparable:true} : {})};
         // The meaning stored with a saved word (Wortschatz): the parts with their meanings, as on the card.
         const translation = {en:window.BibliothekMeaningDisplay?.formationText?.(formation,"en") || "", ru:window.BibliothekMeaningDisplay?.formationText?.(formation,"ru") || ""};
         const simple = {source:"fallback", lemma:whole, pos:"verb", posLabel:"Verb", translation, formation,
