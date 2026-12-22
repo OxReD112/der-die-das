@@ -826,8 +826,8 @@
  "adverb-129": {
   "translation_tr": "bu sırada, bunu yaparken; yanında; yanı başında",
   "example_tr": "Yanında kalem var mı?",
-  "usage_note_tr": "dabei = da + bei (bu sırada). dabei haben — yanında bulundurmak; dabei sein — katılmak. bei + şey yerine kullanılır: Hilfst du mir bei der Arbeit? → Hilfst du mir dabei?",
-  "_src": "9ded0489",
+  "usage_note_tr": "dabei = da + bei (bu sırada). dabeihaben (bitişik) — yanında bulundurmak; dabei sein — katılmak. bei + şey yerine kullanılır: Hilfst du mir bei der Arbeit? → Hilfst du mir dabei?",
+  "_src": "dae3e69a",
   "_src_reader": "b3542c42"
  },
  "adverb-130": {

@@ -425,10 +425,10 @@
   "reflexive": {
    "translation_tr": "bulunmak; (bir yerde / bir durumda) kendini bulmak",
    "example_tr": "Merak etme, anahtar bulunur.",
-   "note_tr": "Sie fand sich plötzlich allein im Wald wieder. — Birden kendini ormanda yalnız buldu. das wird sich finden — bakarız, zamanla belli olur."
+   "note_tr": "Sie fand sich plötzlich allein im Wald wieder. — Birden kendini ormanda yalnız buldu (bu sich wiederfinden). das wird sich finden — bakarız, zamanla belli olur."
   },
-  "_src": "e1d809a8",
-  "_src_reader": "3ed5bd12"
+  "_src": "66a44af6",
+  "_src_reader": "a4b995e4"
  },
  "verb-042": {
   "translation_tr": "sormak",
@@ -6926,10 +6926,14 @@
    {
     "meaning_tr": "uzatmak (vermek)",
     "note_tr": "birine bir şeyi"
+   },
+   {
+    "meaning_tr": "ulaşmak, uzanmak (bis an, bis in, bis zu)",
+    "note_tr": "bir şeye kadar ulaşmak (yer için): Der Wald reicht bis zum Fluss. — Orman nehre kadar uzanır."
    }
   ],
-  "_src": "00f2e120",
-  "_src_reader": "3d14728f"
+  "_src": "32a46643",
+  "_src_reader": "d13c616c"
  },
  "verb-616": {
   "translation_tr": "koşmak; hızla gitmek",
@@ -28927,8 +28931,8 @@
    "example_tr": "İşini kaybettiğinden beri kendini tamamen bıraktı.",
    "note_tr": "Zamir Akkusativ hâlinde: ich lasse mich hängen. Häng dich rein! — tam tersi, “işe var gücünle asıl” (başka bir fiil)."
   },
-  "_src": "5d8c4c7e",
-  "_src_reader": "e1eec987"
+  "_src": "f971b96e",
+  "_src_reader": "fa583583"
  },
  "verb-2740": {
   "translation_tr": "(konuş.) (bir şeyin üzerinde) yazılı olmak; (bir şeyin üzerinde) durmak",
