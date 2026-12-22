@@ -2,7 +2,7 @@
  "lang": "pl",
  "name": "Polski",
  "format_version": 1,
- "version": "64591b71e7e9",
+ "version": "d35fd032d5f1",
  "source_commit": "cb3b6449b2b1c4ba35cd3c7f4e438d956b21943e",
  "exercise_files": {
   "partikeln__sentences": {
@@ -263,8 +263,8 @@
    "done": 58
   },
   "worterbuch/german-expressions.json": {
-   "items": 570,
-   "texts": 1906,
+   "items": 571,
+   "texts": 1909,
    "done": 569
   },
   "worterbuch/german-function-words.json": {
@@ -299,15 +299,15 @@
   },
   "worterbuch/german-verbs.json": {
    "items": 2806,
-   "texts": 10770,
+   "texts": 10776,
    "done": 2806
   },
   "ui.json": {
-   "items": 359,
-   "done": 358
+   "items": 360,
+   "done": 359
   },
   "reader.json": {
-   "items": 306,
+   "items": 322,
    "done": 322
   }
  },
