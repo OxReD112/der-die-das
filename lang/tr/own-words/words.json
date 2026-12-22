@@ -86235,6 +86235,4803 @@
    "word": "wintersonnenwende",
    "pos": "noun",
    "text": "kış gündönümü"
+  },
+  {
+   "word": "atmosphärendruck",
+   "pos": "noun",
+   "text": "atmosfer basıncı, hava basıncı"
+  },
+  {
+   "word": "hellbraun",
+   "pos": "noun",
+   "text": "açık kahverengi"
+  },
+  {
+   "text": "bronzlaşmış, güneşten yanmış, esmerleşmiş",
+   "word": "braungebrannt",
+   "pos": "adj"
+  },
+  {
+   "text": "(konuş.) kazık gibi, dimdik ve kaskatı; (konuş., mec.) çok resmî, soğuk",
+   "word": "stocksteif",
+   "pos": "adj"
+  },
+  {
+   "text": "tütün mamulleri (çoğulda); tabaklanmış kürk, kürk ürünleri (kürkçülükte)",
+   "word": "rauchware",
+   "pos": "noun"
+  },
+  {
+   "word": "säuseln",
+   "pos": "noun",
+   "text": "hışırtı, hışıltı (rüzgâr, yaprak); tatlı tatlı, yapmacık bir sesle konuşma"
+  },
+  {
+   "word": "französischlehrer",
+   "pos": "noun",
+   "text": "Fransızca öğretmeni (erkek)"
+  },
+  {
+   "word": "westberliner",
+   "pos": "noun",
+   "text": "Batı Berlinli (erkek)"
+  },
+  {
+   "word": "verschleißen",
+   "pos": "verb",
+   "text": "aşınmak, yıpranmak; aşındırmak, yıpratmak; (insanı, gücünü) tüketmek"
+  },
+  {
+   "word": "verschmolzen",
+   "pos": "adj",
+   "text": "kaynaşmış, birleşmiş, bütünleşmiş; eritilip birleştirilmiş"
+  },
+  {
+   "word": "träufeln",
+   "pos": "noun",
+   "text": "damlatma, damla damla akıtma"
+  },
+  {
+   "word": "entlüften",
+   "pos": "verb",
+   "text": "havalandırmak; (bir şeyin) havasını almak (radyatör, fren vb.)"
+  },
+  {
+   "word": "glücksgriff",
+   "pos": "noun",
+   "text": "isabetli seçim, yerinde karar; şans eseri bulunan iyi şey"
+  },
+  {
+   "word": "kartographieren",
+   "pos": "verb",
+   "text": "(bir yerin) haritasını çıkarmak"
+  },
+  {
+   "word": "begatten",
+   "pos": "verb",
+   "text": "(dişiyle) çiftleşmek, (dişiyi) aşmak; (sich begatten) çiftleşmek"
+  },
+  {
+   "word": "gelähmter",
+   "pos": "noun",
+   "text": "felçli (erkek), kötürüm"
+  },
+  {
+   "word": "einbalsamierung",
+   "pos": "noun",
+   "text": "mumyalama, tahnit"
+  },
+  {
+   "word": "maßnehmen",
+   "pos": "verb",
+   "text": "ölçü almak (terzi vb.)"
+  },
+  {
+   "word": "auskurieren",
+   "pos": "verb",
+   "text": "(konuş.) (hastalığı) tamamen iyileştirmek; (konuş.) (sich auskurieren) tamamen iyileşmek"
+  },
+  {
+   "text": "(sich schnäuzen) sümkürmek, burnunu sümkürmek",
+   "word": "schnäuzen",
+   "pos": "verb"
+  },
+  {
+   "word": "lammfromm",
+   "pos": "adj",
+   "text": "kuzu gibi uysal, yumuşak başlı, itaatkâr"
+  },
+  {
+   "word": "flügelspannweite",
+   "pos": "noun",
+   "text": "kanat açıklığı"
+  },
+  {
+   "word": "melodiös",
+   "pos": "adj",
+   "text": "melodik, ahenkli, kulağa hoş gelen"
+  },
+  {
+   "word": "elfeinhalb",
+   "pos": "num",
+   "text": "on bir buçuk"
+  },
+  {
+   "text": "sağlam, dayanıklı; esaslı, güvenilir; ağırbaşlı, düzgün, oturaklı (kişi)",
+   "word": "solid",
+   "pos": "adj"
+  },
+  {
+   "word": "treusorgend",
+   "pos": "adj",
+   "text": "(ailesini) özenle gözeten, sadık ve şefkatli"
+  },
+  {
+   "word": "proppenvoll",
+   "pos": "adj",
+   "text": "(konuş.) tıklım tıklım, ağzına kadar dolu"
+  },
+  {
+   "word": "bohnern",
+   "pos": "verb",
+   "text": "(zemini) cilalamak, mumla ovup parlatmak"
+  },
+  {
+   "word": "papageientaucher",
+   "pos": "noun",
+   "text": "deniz papağanı (kuş)"
+  },
+  {
+   "word": "alkoholtest",
+   "pos": "noun",
+   "text": "alkol testi, alkolmetre testi"
+  },
+  {
+   "word": "pornodarstellerin",
+   "pos": "noun",
+   "text": "porno oyuncusu (kadın), porno yıldızı"
+  },
+  {
+   "word": "kulturlos",
+   "pos": "adj",
+   "text": "kültürsüz, görgüsüz"
+  },
+  {
+   "word": "hochdosiert",
+   "pos": "adj",
+   "text": "yüksek dozlu"
+  },
+  {
+   "word": "kühlerfigur",
+   "pos": "noun",
+   "text": "kaput maskotu, radyatör amblemi (otomobilde)"
+  },
+  {
+   "text": "çikolatalı şekerleme, çikolatalı şeker",
+   "word": "schokoladenbonbon",
+   "pos": "noun"
+  },
+  {
+   "word": "bestsellerautor",
+   "pos": "noun",
+   "text": "çok satan kitap yazarı (erkek)"
+  },
+  {
+   "word": "schieflachen",
+   "pos": "verb",
+   "text": "(konuş.) (sich schieflachen) gülmekten kırılmak, katıla katıla gülmek"
+  },
+  {
+   "word": "überdies",
+   "pos": "adv",
+   "text": "üstelik, ayrıca, bundan başka"
+  },
+  {
+   "word": "implizit",
+   "pos": "adj",
+   "text": "örtük, üstü kapalı, dolaylı olarak içerilen"
+  },
+  {
+   "word": "marxismus",
+   "pos": "noun",
+   "text": "Marksizm"
+  },
+  {
+   "word": "landesregierung",
+   "pos": "noun",
+   "text": "eyalet hükümeti"
+  },
+  {
+   "word": "prager",
+   "pos": "noun",
+   "text": "Praglı (erkek)"
+  },
+  {
+   "word": "außenpolitisch",
+   "pos": "adj",
+   "text": "dış politikaya ilişkin, dış politika açısından"
+  },
+  {
+   "text": "sorunun ortaya konması, sorunun tanımlanması; ele alınan sorun",
+   "word": "problemstellung",
+   "pos": "noun"
+  },
+  {
+   "word": "speicherung",
+   "pos": "noun",
+   "text": "depolama, saklama; kaydetme, belleğe alma (veri)"
+  },
+  {
+   "word": "sittlichkeit",
+   "pos": "noun",
+   "text": "ahlak, ahlakilik; ahlak anlayışı, ahlak kuralları"
+  },
+  {
+   "word": "harmonisierung",
+   "pos": "noun",
+   "text": "uyumlaştırma, ahenkleştirme; (müz.) armonize etme"
+  },
+  {
+   "word": "inkrafttreten",
+   "pos": "noun",
+   "text": "yürürlüğe girme, yürürlüğe giriş"
+  },
+  {
+   "word": "evident",
+   "pos": "adj",
+   "text": "(yaz.) bariz, besbelli, açıkça görülen; (yaz.) apaçık, kanıt gerektirmeyen"
+  },
+  {
+   "word": "wegfall",
+   "pos": "noun",
+   "text": "ortadan kalkma, kaldırılma, son bulma; çıkarılma, atlanma"
+  },
+  {
+   "word": "basler",
+   "pos": "noun",
+   "text": "Baselli (erkek)"
+  },
+  {
+   "word": "risikomanagement",
+   "pos": "noun",
+   "text": "risk yönetimi"
+  },
+  {
+   "text": "yasa, kural, ilke (doğada, gelişmede); düzenlilik, iç yasaya uygunluk",
+   "word": "gesetzmäßigkeit",
+   "pos": "noun"
+  },
+  {
+   "text": "kent devleti, site devlet (antik Yunan'da)",
+   "word": "polis",
+   "pos": "noun"
+  },
+  {
+   "word": "datenerhebung",
+   "pos": "noun",
+   "text": "veri toplama"
+  },
+  {
+   "word": "steuerrecht",
+   "pos": "noun",
+   "text": "vergi hukuku"
+  },
+  {
+   "word": "hauptversammlung",
+   "pos": "noun",
+   "text": "genel kurul (anonim şirkette)"
+  },
+  {
+   "word": "paradigmenwechsel",
+   "pos": "noun",
+   "text": "paradigma değişimi"
+  },
+  {
+   "text": "(yaz.) maddî olmayan, cisimsiz, manevî, gayrimaddî (zarar, varlık vb.)",
+   "word": "immateriell",
+   "pos": "adj"
+  },
+  {
+   "word": "urheberrechtlich",
+   "pos": "adj",
+   "text": "telif hakkına ilişkin, telif hakkı açısından"
+  },
+  {
+   "word": "jahresbericht",
+   "pos": "noun",
+   "text": "yıllık rapor, faaliyet raporu"
+  },
+  {
+   "text": "(olumsuz) refah devleti",
+   "word": "wohlfahrtsstaat",
+   "pos": "noun"
+  },
+  {
+   "word": "funktionsfähigkeit",
+   "pos": "noun",
+   "text": "işlerlik, çalışır durumda olma, işlevsellik"
+  },
+  {
+   "word": "deregulierung",
+   "pos": "noun",
+   "text": "deregülasyon, kuralsızlaştırma (ekonomide)"
+  },
+  {
+   "word": "abwanderung",
+   "pos": "noun",
+   "text": "göç, başka yere taşınma (nüfus, firma vb.); kayma, kaçış (sermaye, seçmen, çalışan vb.)"
+  },
+  {
+   "word": "eigenverantwortung",
+   "pos": "noun",
+   "text": "kendi sorumluluğu, öz sorumluluk"
+  },
+  {
+   "word": "anteilseigner",
+   "pos": "noun",
+   "text": "hissedar, pay sahibi"
+  },
+  {
+   "word": "einheitlichkeit",
+   "pos": "noun",
+   "text": "birlik, bütünlük; tek tiplik, aynılık"
+  },
+  {
+   "text": "başlı başına amaç, kendi başına amaç",
+   "word": "selbstzweck",
+   "pos": "noun"
+  },
+  {
+   "word": "rückführung",
+   "pos": "noun",
+   "text": "geri götürme, geri getirme; ülkesine geri gönderme, iade (esirler, mülteciler)"
+  },
+  {
+   "word": "forstwirtschaft",
+   "pos": "noun",
+   "text": "ormancılık"
+  },
+  {
+   "word": "entscheider",
+   "pos": "noun",
+   "text": "karar verici, karar veren kişi (erkek)"
+  },
+  {
+   "word": "augsburger",
+   "pos": "noun",
+   "gender": [
+    "m"
+   ],
+   "text": "Augsburglu (erkek)"
+  },
+  {
+   "word": "augsburger",
+   "pos": "noun",
+   "gender": [
+    "f"
+   ],
+   "text": "(Avusturya) Augsburg sosisi (bir tür haşlama sosis)"
+  },
+  {
+   "word": "augsburger",
+   "pos": "noun",
+   "text": "Augsburglu (erkek); (Avusturya) Augsburg sosisi (bir sosis türü)"
+  },
+  {
+   "word": "umland",
+   "pos": "noun",
+   "text": "çevre bölge, civar, hinterlant (bir şehrin)"
+  },
+  {
+   "word": "entrichten",
+   "pos": "verb",
+   "text": "(resmî) (bir ücreti, vergiyi) ödemek"
+  },
+  {
+   "word": "optional",
+   "pos": "adj",
+   "text": "isteğe bağlı, seçmeli, zorunlu olmayan"
+  },
+  {
+   "word": "knappheit",
+   "pos": "noun",
+   "text": "kıtlık, darlık, yetersizlik; kısalık, özlülük (anlatımda)"
+  },
+  {
+   "text": "(yaz.) tümevarım; indüksiyon (elektroteknikte)",
+   "word": "induktion",
+   "pos": "noun"
+  },
+  {
+   "word": "wettbewerbsvorteil",
+   "pos": "noun",
+   "text": "rekabet avantajı"
+  },
+  {
+   "word": "vielerorts",
+   "pos": "adv",
+   "text": "birçok yerde, pek çok yerde"
+  },
+  {
+   "word": "durchsicht",
+   "pos": "noun",
+   "text": "gözden geçirme, inceleme, kontrol"
+  },
+  {
+   "word": "leserschaft",
+   "pos": "noun",
+   "text": "okur kitlesi, okuyucular"
+  },
+  {
+   "word": "konformität",
+   "pos": "noun",
+   "text": "(yaz.) uyum, başkalarına uyma, uyumculuk; uygunluk (ölçü aletinin yasal normlara)"
+  },
+  {
+   "text": "(Genitiv ile) aracılığıyla, vasıtasıyla, yardımıyla",
+   "word": "vermittels",
+   "pos": "prep"
+  },
+  {
+   "word": "wahrhaftigkeit",
+   "pos": "noun",
+   "text": "(edebî) doğruluk, dürüstlük, içtenlik"
+  },
+  {
+   "word": "mancherlei",
+   "pos": "adj",
+   "text": "çeşitli, türlü türlü; birçok şey"
+  },
+  {
+   "word": "bundeskanzleramt",
+   "pos": "noun",
+   "text": "Federal Şansölyelik Dairesi (Almanya'da); Federal Başbakanlık (Avusturya'da)"
+  },
+  {
+   "word": "vorstufe",
+   "pos": "noun",
+   "text": "ön aşama, ilk aşama, ön basamak"
+  },
+  {
+   "word": "diametral",
+   "pos": "adj",
+   "text": "(yaz.) taban tabana zıt, tamamen karşıt; çap üzerinde bulunan, tam karşı yönde (geometride)"
+  },
+  {
+   "text": "kumanda öğesi, kontrol elemanı (teknikte, bilgisayar arayüzünde)",
+   "word": "steuerelement",
+   "pos": "noun"
+  },
+  {
+   "word": "auslagerung",
+   "pos": "noun",
+   "text": "dışarıya devretme, dış kaynak kullanımı (şirket işleri); güvenli yere taşıma (sanat eseri vb.); depodan çıkarma"
+  },
+  {
+   "word": "kindergeld",
+   "pos": "noun",
+   "text": "çocuk parası, çocuk yardımı (devletin ödediği)"
+  },
+  {
+   "word": "andernorts",
+   "pos": "adv",
+   "text": "(edebî) başka yerde, başka bir yerde"
+  },
+  {
+   "word": "doppelklick",
+   "pos": "noun",
+   "text": "çift tıklama"
+  },
+  {
+   "word": "abhandeln",
+   "pos": "verb",
+   "text": "(bir konuyu) ele almak, incelemek, işlemek; (birinden bir şeyi) pazarlıkla satın almak; (fiyatı) pazarlıkla indirmek"
+  },
+  {
+   "word": "abklärung",
+   "pos": "noun",
+   "text": "açıklığa kavuşturma, netleştirme; inceleme, araştırma, tetkik (özellikle İsviçre'de)"
+  },
+  {
+   "word": "entwertung",
+   "pos": "noun",
+   "text": "değer kaybı, değerini düşürme, değersizleşme; (bilet, pul) geçersiz kılma, iptal etme"
+  },
+  {
+   "word": "unentgeltlich",
+   "pos": "adj",
+   "text": "ücretsiz, parasız, karşılıksız, bedava"
+  },
+  {
+   "word": "antagonismus",
+   "pos": "noun",
+   "text": "karşıtlık, uzlaşmazlık, çatışma; (tıp) antagonizma (kaslar, ilaçlar arasında)"
+  },
+  {
+   "word": "initiierung",
+   "pos": "noun",
+   "text": "başlatma, harekete geçirme, öncülük etme; (bir topluluğa) törenle kabul, erginleme"
+  },
+  {
+   "text": "(yaz.) anlamlı söz, özlü söz, vecize; (yaz., esk.) karar, emir, buyruk",
+   "word": "diktum",
+   "pos": "noun"
+  },
+  {
+   "text": "(edebî) âlimlik, bilginlik, engin bilgi",
+   "word": "gelehrsamkeit",
+   "pos": "noun"
+  },
+  {
+   "word": "rechtsextrem",
+   "pos": "adj",
+   "text": "aşırı sağcı"
+  },
+  {
+   "word": "geschäftsbereich",
+   "pos": "noun",
+   "text": "iş alanı, faaliyet alanı; (bir bakanın) görev alanı, sorumluluk alanı"
+  },
+  {
+   "word": "andersartigkeit",
+   "pos": "noun",
+   "text": "farklılık, başkalık, ayrı bir yapıda olma"
+  },
+  {
+   "word": "amtsantritt",
+   "pos": "noun",
+   "text": "göreve başlama, makama gelme"
+  },
+  {
+   "word": "volkspolizei",
+   "pos": "noun",
+   "text": "Halk Polisi (Doğu Almanya'nın polis teşkilatı)"
+  },
+  {
+   "word": "rechtspflege",
+   "pos": "noun",
+   "text": "yargı, adalet hizmetleri, adaletin yerine getirilmesi"
+  },
+  {
+   "text": "sırtüstü yatış, sırtüstü pozisyon; ağırlığı geriye vererek duruş (kayak sporunda)",
+   "word": "rückenlage",
+   "pos": "noun"
+  },
+  {
+   "word": "mündigkeit",
+   "pos": "noun",
+   "text": "reşit olma, erginlik; olgunluk, kendi kararını verebilme"
+  },
+  {
+   "word": "preisgabe",
+   "pos": "noun",
+   "text": "(sır, bilgi) açığa vurma, ifşa etme; terk etme, vazgeçme, feda etme; (bir şeye) maruz bırakma"
+  },
+  {
+   "word": "nahrungsaufnahme",
+   "pos": "noun",
+   "text": "besin alımı, yemek yeme, beslenme"
+  },
+  {
+   "word": "darstellbar",
+   "pos": "adj",
+   "text": "gösterilebilir, betimlenebilir, tasvir edilebilir; canlandırılabilir (sahnede)"
+  },
+  {
+   "word": "anrufung",
+   "pos": "noun",
+   "text": "(Tanrı'ya, azizlere) yakarma, yalvarma; (mahkemeye, bir makama) başvurma"
+  },
+  {
+   "word": "sortierung",
+   "pos": "noun",
+   "text": "sıralama, ayırma, ayıklama, tasnif"
+  },
+  {
+   "word": "erstarrung",
+   "pos": "noun",
+   "text": "katılaşma, donma; kaskatı kesilme, uyuşma; durgunluk, canlılığını yitirme"
+  },
+  {
+   "word": "fehlen",
+   "pos": "noun",
+   "text": "yokluk, eksiklik; (okula, işe) gelmeme, devamsızlık"
+  },
+  {
+   "word": "aussparen",
+   "pos": "verb",
+   "text": "(bir yeri) boş bırakmak; (bir konuyu) dışarıda bırakmak, değinmemek, atlamak"
+  },
+  {
+   "word": "stigma",
+   "pos": "noun",
+   "text": "(yaz.) damga, leke, alamet; İsa'nın yara izleri (Katolik Kilisesi'nde); kölelere vurulan dağlama izi (eskiden)"
+  },
+  {
+   "word": "entwerten",
+   "pos": "verb",
+   "text": "(bilet, pul) geçersiz kılmak, iptal etmek; değerini düşürmek, değersizleştirmek"
+  },
+  {
+   "word": "stromerzeugung",
+   "pos": "noun",
+   "text": "elektrik üretimi"
+  },
+  {
+   "word": "redeweise",
+   "pos": "noun",
+   "text": "konuşma tarzı, konuşma biçimi, üslup; deyiş, ifade"
+  },
+  {
+   "word": "staatswesen",
+   "pos": "noun",
+   "text": "devlet, devlet yapısı, devlet düzeni"
+  },
+  {
+   "word": "unternehmertum",
+   "pos": "noun",
+   "text": "girişimcilik; girişimciler, işverenler (topluca)"
+  },
+  {
+   "word": "nichtbeachtung",
+   "pos": "noun",
+   "text": "uymama, dikkate almama, göz ardı etme, önemsememe"
+  },
+  {
+   "word": "denunziation",
+   "pos": "noun",
+   "text": "(olumsuz) ihbar, jurnal, gammazlama"
+  },
+  {
+   "word": "landesverteidigung",
+   "pos": "noun",
+   "text": "ülke savunması, millî savunma"
+  },
+  {
+   "word": "verjährungsfrist",
+   "pos": "noun",
+   "text": "zamanaşımı süresi"
+  },
+  {
+   "word": "mitsprache",
+   "pos": "noun",
+   "text": "söz hakkı, kararlara katılma hakkı"
+  },
+  {
+   "word": "umrechnung",
+   "pos": "noun",
+   "text": "çevirme, dönüştürme, hesaplama (bir birimden, para biriminden ötekine)"
+  },
+  {
+   "word": "gedankenwelt",
+   "pos": "noun",
+   "text": "düşünce dünyası, fikir dünyası"
+  },
+  {
+   "word": "durchwegs",
+   "pos": "adv",
+   "text": "(Avusturya, İsviçre) istisnasız, tamamen, baştan sona, hep (Almanya'da konuşma dilinde)"
+  },
+  {
+   "word": "ernüchterung",
+   "pos": "noun",
+   "text": "hayal kırıklığı, gözünün açılması, gerçeklerle yüzleşme; ayılma"
+  },
+  {
+   "text": "(yaz.) tersine çevirme, ters dönme; devrik söz dizimi (dilbilim); sıcaklık terselmesi, inversiyon (meteoroloji)",
+   "word": "inversion",
+   "pos": "noun"
+  },
+  {
+   "word": "lebensplanung",
+   "pos": "noun",
+   "text": "yaşam planlaması, hayatını planlama"
+  },
+  {
+   "word": "desweiteren",
+   "pos": "adv",
+   "text": "ayrıca, bundan başka, bunun yanı sıra (doğru yazılışı: des Weiteren)"
+  },
+  {
+   "word": "dämpfung",
+   "pos": "noun",
+   "text": "hafifletme, azaltma, yumuşatma (ses, darbe, etki); sönüm, sönümleme (fizik, teknik)"
+  },
+  {
+   "word": "frauenpolitik",
+   "pos": "noun",
+   "text": "kadın politikası, kadınlara yönelik politika"
+  },
+  {
+   "word": "anreicherung",
+   "pos": "noun",
+   "text": "zenginleştirme; birikme, birikim (vücutta, toprakta)"
+  },
+  {
+   "word": "sachgerecht",
+   "pos": "adj",
+   "text": "amaca uygun, işin gereğine uygun, usulüne uygun"
+  },
+  {
+   "word": "namensgebung",
+   "pos": "noun",
+   "text": "ad verme, adlandırma"
+  },
+  {
+   "word": "arbeitsaufwand",
+   "pos": "noun",
+   "text": "harcanan emek, iş yükü, emek ve zaman"
+  },
+  {
+   "word": "kulturrevolution",
+   "pos": "noun",
+   "text": "kültür devrimi; Kültür Devrimi (Çin'de, 1966-1976)"
+  },
+  {
+   "word": "mittelmeerraum",
+   "pos": "noun",
+   "text": "Akdeniz bölgesi, Akdeniz havzası"
+  },
+  {
+   "word": "herzinsuffizienz",
+   "pos": "noun",
+   "text": "(tıp) kalp yetmezliği"
+  },
+  {
+   "word": "kinderwunsch",
+   "pos": "noun",
+   "text": "çocuk sahibi olma isteği"
+  },
+  {
+   "word": "konsumgesellschaft",
+   "pos": "noun",
+   "text": "tüketim toplumu"
+  },
+  {
+   "word": "judikative",
+   "pos": "noun",
+   "text": "yargı, yargı erki"
+  },
+  {
+   "word": "landesrecht",
+   "pos": "noun",
+   "text": "eyalet hukuku, eyalet mevzuatı"
+  },
+  {
+   "word": "volksmund",
+   "pos": "noun",
+   "text": "halk ağzı, halk dili"
+  },
+  {
+   "text": "resmedilmiş, tasvir edilmiş; resimde, şekilde gösterilen",
+   "word": "abgebildet",
+   "pos": "adj"
+  },
+  {
+   "word": "befriedung",
+   "pos": "noun",
+   "text": "barışın sağlanması, barış getirme; yatıştırma, (anlaşmazlığın) giderilmesi"
+  },
+  {
+   "word": "handlungsfähig",
+   "pos": "adj",
+   "text": "harekete geçebilen, iş görebilir durumda; (huk.) fiil ehliyetine sahip"
+  },
+  {
+   "word": "reziprok",
+   "pos": "adj",
+   "text": "karşılıklı, iki taraflı; ters (matematikte, ters değer); işteş (dilbilgisinde)"
+  },
+  {
+   "word": "protestbewegung",
+   "pos": "noun",
+   "text": "protesto hareketi"
+  },
+  {
+   "word": "ratifikation",
+   "pos": "noun",
+   "text": "onaylama, onay (uluslararası antlaşmalar için)"
+  },
+  {
+   "word": "reizung",
+   "pos": "noun",
+   "text": "uyarma, uyarım, tahriş; (tıp) hafif iltihap, tahriş (bronş, mukoza vb.)"
+  },
+  {
+   "word": "umweltfaktor",
+   "pos": "noun",
+   "text": "çevresel etken, çevre faktörü"
+  },
+  {
+   "word": "verfremdung",
+   "pos": "noun",
+   "text": "yabancılaştırma, alışılmadık biçimde sunma (sanatta, Brecht tiyatrosunda); yabancılaştırılmış sunum"
+  },
+  {
+   "word": "weltöffentlichkeit",
+   "pos": "noun",
+   "text": "dünya kamuoyu"
+  },
+  {
+   "word": "fortdauer",
+   "pos": "noun",
+   "text": "devam, süregelme, sürüp gitme"
+  },
+  {
+   "word": "textverarbeitung",
+   "pos": "noun",
+   "text": "kelime işlem, metin işleme"
+  },
+  {
+   "word": "frühsommer",
+   "pos": "noun",
+   "text": "yaz başı, erken yaz"
+  },
+  {
+   "word": "unterdurchschnittlich",
+   "pos": "adj",
+   "text": "ortalamanın altında"
+  },
+  {
+   "text": "ortak büro, meslekî ortaklık (avukat, müşavir vb.); (yaz.) topluluk, cemiyet; hayvan topluluğu (davranış biliminde)",
+   "word": "sozietät",
+   "pos": "noun"
+  },
+  {
+   "word": "erfahrungswert",
+   "pos": "noun",
+   "text": "deneyime dayalı değer, deneyim verisi, ampirik değer"
+  },
+  {
+   "text": "cezalandırma, ceza verme, yaptırım uygulama",
+   "word": "ahndung",
+   "pos": "noun"
+  },
+  {
+   "text": "yaşam vasiyeti, ön talimat (ileride uygulanacak tıbbî tedaviye dair yazılı irade beyanı)",
+   "word": "patientenverfügung",
+   "pos": "noun"
+  },
+  {
+   "text": "kırgınlık, küskünlük, gerginlik, keyifsizlik; akortsuzluk (çalgılarda); mide bozukluğu",
+   "word": "verstimmung",
+   "pos": "noun"
+  },
+  {
+   "word": "leibeigenschaft",
+   "pos": "noun",
+   "text": "serflik, toprak köleliği (feodal dönemde)"
+  },
+  {
+   "text": "(yaz.) stilize etmek, üsluplaştırmak (sanatta); (yaz.) (birini bir şey olarak) göstermek, idealize etmek",
+   "word": "stilisieren",
+   "pos": "verb"
+  },
+  {
+   "word": "oligarchie",
+   "pos": "noun",
+   "text": "oligarşi"
+  },
+  {
+   "text": "(yaz.) emel, hırs, ulaşılmak istenen hedef; soluklu sesletim, aspirasyon (ses biliminde)",
+   "word": "aspiration",
+   "pos": "noun"
+  },
+  {
+   "word": "zahlungsfähigkeit",
+   "pos": "noun",
+   "text": "ödeme gücü, borç ödeme yeterliliği"
+  },
+  {
+   "word": "ritterschaft",
+   "pos": "noun",
+   "text": "şövalyelik (unvanı); şövalyeler, şövalye sınıfı"
+  },
+  {
+   "word": "unterzeichner",
+   "pos": "noun",
+   "text": "imzalayan, imza sahibi (erkek); imzacı ülke, taraf (antlaşmada)"
+  },
+  {
+   "word": "pflegekraft",
+   "pos": "noun",
+   "text": "bakım personeli, bakım elemanı, hemşire, hasta bakıcı"
+  },
+  {
+   "word": "dominikaner",
+   "pos": "noun",
+   "text": "Dominikli (erkek); Dominiken keşişi, Dominiken tarikatı üyesi"
+  },
+  {
+   "text": "başkan (dernek, komisyon vb.); temsilci, sözcü (bir grubun); (Avusturya) parti veya kuruluş başkanı; (spor) hakem kurulu başkanı",
+   "word": "obmann",
+   "pos": "noun"
+  },
+  {
+   "word": "mahnmal",
+   "pos": "noun",
+   "text": "anıt, ibret anıtı (bir felaketi, suçu unutturmamak için)"
+  },
+  {
+   "word": "marktanalyse",
+   "pos": "noun",
+   "text": "pazar analizi, piyasa analizi"
+  },
+  {
+   "word": "wählbar",
+   "pos": "adj",
+   "text": "seçilme hakkı olan; seçilebilir, seçenekler arasında olan"
+  },
+  {
+   "word": "zuführung",
+   "pos": "noun",
+   "text": "verme, sağlama, iletme (akım, yakıt, para vb.); besleme hattı, giriş borusu"
+  },
+  {
+   "word": "mächtigkeit",
+   "pos": "noun",
+   "text": "güç, kudret, nüfuz; büyüklük, heybet; kalınlık (katmanlar için, jeolojide); kardinalite (kümelerde, matematikte)"
+  },
+  {
+   "word": "kelte",
+   "pos": "noun",
+   "text": "Kelt (erkek)"
+  },
+  {
+   "word": "exaktheit",
+   "pos": "noun",
+   "text": "kesinlik, doğruluk, titizlik"
+  },
+  {
+   "word": "altersrente",
+   "pos": "noun",
+   "text": "yaşlılık aylığı, emekli aylığı"
+  },
+  {
+   "text": "kendini sevme; kendine düşkünlük, bencillik",
+   "word": "selbstliebe",
+   "pos": "noun"
+  },
+  {
+   "word": "aktienoption",
+   "pos": "noun",
+   "text": "hisse senedi opsiyonu"
+  },
+  {
+   "word": "vierteljahrhundert",
+   "pos": "noun",
+   "text": "çeyrek yüzyıl"
+  },
+  {
+   "word": "schlick",
+   "pos": "noun",
+   "text": "balçık, mil, dip çamuru (deniz, göl dibinde)"
+  },
+  {
+   "word": "gewinnausschüttung",
+   "pos": "noun",
+   "text": "kâr dağıtımı, kâr payı ödemesi"
+  },
+  {
+   "text": "gerekli bilgi ve beceri, birikim (bir iş için); teçhizat, alet edevat",
+   "word": "rüstzeug",
+   "pos": "noun"
+  },
+  {
+   "word": "endzeit",
+   "pos": "noun",
+   "text": "ahir zaman, kıyametten önceki son dönem"
+  },
+  {
+   "word": "ablieferung",
+   "pos": "noun",
+   "text": "teslim, teslimat, teslim etme"
+  },
+  {
+   "text": "üstinsan (felsefede, Nietzsche); (konuş.) süper insan, olağanüstü yetenekli kimse",
+   "word": "übermensch",
+   "pos": "noun"
+  },
+  {
+   "text": "(mec.) dayanak, gelir kaynağı, şube (şirket için); (spor) destek bacağı; ağırlığı taşıyan bacak (heykelde)",
+   "word": "standbein",
+   "pos": "noun"
+  },
+  {
+   "word": "konkordat",
+   "pos": "noun",
+   "text": "Vatikan ile bir devlet arasındaki antlaşma; (İsviçre) kantonlar arası antlaşma"
+  },
+  {
+   "word": "korrosion",
+   "pos": "noun",
+   "text": "korozyon, paslanma, aşınma (metal vb.); aşınma, ayrışma (kayaçlarda); (tıp) doku yıkımı"
+  },
+  {
+   "word": "richtigerweise",
+   "pos": "adv",
+   "text": "haklı olarak, doğru olarak, yerinde olarak"
+  },
+  {
+   "word": "kultisch",
+   "pos": "adj",
+   "text": "kültle ilgili, ayinsel, tapınmaya ilişkin"
+  },
+  {
+   "word": "emittieren",
+   "pos": "verb",
+   "text": "salmak, yaymak (gaz, zararlı madde); yaymak, salmak (ışın, elektron); ihraç etmek, piyasaya sürmek (hisse senedi, tahvil)"
+  },
+  {
+   "word": "entscheidungsbefugnis",
+   "pos": "noun",
+   "text": "karar yetkisi"
+  },
+  {
+   "word": "staatenbund",
+   "pos": "noun",
+   "text": "devletler birliği, konfederasyon"
+  },
+  {
+   "word": "anhänglichkeit",
+   "pos": "noun",
+   "text": "bağlılık, sadakat"
+  },
+  {
+   "text": "tahttan çekilme, tahttan feragat; istifa, görevden çekilme; (esk.) görevden alınma; (İsviçre, yöresel) cenaze töreni",
+   "word": "abdankung",
+   "pos": "noun"
+  },
+  {
+   "word": "flüchtigkeit",
+   "pos": "noun",
+   "text": "geçicilik, kalıcı olmama; dikkatsizlik, üstünkörülük; uçuculuk (kimyada)"
+  },
+  {
+   "word": "geburtenrückgang",
+   "pos": "noun",
+   "text": "doğum oranındaki düşüş, doğumların azalması"
+  },
+  {
+   "word": "erfreulicherweise",
+   "pos": "adv",
+   "text": "sevindirici bir şekilde, neyse ki, çok şükür"
+  },
+  {
+   "word": "nötigenfalls",
+   "pos": "adv",
+   "text": "gerekirse, gerektiğinde, icabında"
+  },
+  {
+   "word": "parteigänger",
+   "pos": "noun",
+   "text": "(olumsuz) yandaş, taraftar, destekçi (parti, akım ya da kişi)"
+  },
+  {
+   "word": "weltbühne",
+   "pos": "noun",
+   "text": "dünya sahnesi, uluslararası arena"
+  },
+  {
+   "word": "kernwaffe",
+   "pos": "noun",
+   "text": "nükleer silah"
+  },
+  {
+   "word": "deklarieren",
+   "pos": "verb",
+   "text": "ilan etmek, açıklamak; beyan etmek, bildirmek (gümrüğe, vergi dairesine); (birini, bir şeyi bir şey olarak) nitelendirmek"
+  },
+  {
+   "word": "beglaubigung",
+   "pos": "noun",
+   "text": "onay, tasdik (resmî makamca); tasdik şerhi; itimatname verme, akreditasyon (elçi için)"
+  },
+  {
+   "word": "harnblase",
+   "pos": "noun",
+   "text": "idrar kesesi, mesane"
+  },
+  {
+   "word": "behelfen",
+   "pos": "verb",
+   "text": "(sich behelfen) idare etmek, geçinip gitmek; (sich mit etwas behelfen) bir şeyle yetinmek, bir şeyle idare etmek"
+  },
+  {
+   "word": "beredsamkeit",
+   "pos": "noun",
+   "text": "belagat, hitabet, konuşma yeteneği"
+  },
+  {
+   "word": "alleinherrschaft",
+   "pos": "noun",
+   "text": "tek başına iktidar, mutlak egemenlik; otokrasi, tek adam yönetimi"
+  },
+  {
+   "word": "verformung",
+   "pos": "noun",
+   "text": "biçim bozulması, şekil değişikliği, deformasyon"
+  },
+  {
+   "word": "thrombose",
+   "pos": "noun",
+   "text": "(tıp) tromboz, damar içinde pıhtılaşma"
+  },
+  {
+   "word": "schiffbau",
+   "pos": "noun",
+   "text": "gemi inşaatı, gemi yapımı"
+  },
+  {
+   "word": "aktienfonds",
+   "pos": "noun",
+   "text": "hisse senedi fonu"
+  },
+  {
+   "word": "einkommenssteuer",
+   "pos": "noun",
+   "text": "gelir vergisi"
+  },
+  {
+   "word": "sparer",
+   "pos": "noun",
+   "text": "tasarruf sahibi, tasarrufçu; mudi (bankada)"
+  },
+  {
+   "word": "gradient",
+   "pos": "noun",
+   "text": "gradyan, eğim (matematikte, fizikte); basınç ya da sıcaklık farkı (meteorolojide)"
+  },
+  {
+   "text": "(yaz.) hediye, armağan (genellikle küçük)",
+   "word": "präsent",
+   "pos": "noun"
+  },
+  {
+   "word": "heimarbeit",
+   "pos": "noun",
+   "text": "evde ücretli iş, evde parça başı çalışma; evden çalışma"
+  },
+  {
+   "word": "ausgleichszahlung",
+   "pos": "noun",
+   "text": "tazminat ödemesi, telafi ödemesi, denkleştirme ödemesi"
+  },
+  {
+   "text": "ardışık, sıralı (özellikle bilişimde)",
+   "word": "sequentiell",
+   "pos": "adj"
+  },
+  {
+   "word": "vereinsmitglied",
+   "pos": "noun",
+   "text": "dernek üyesi, kulüp üyesi"
+  },
+  {
+   "word": "bedenkenlos",
+   "pos": "adj",
+   "text": "tereddütsüz, çekinmeden, gönül rahatlığıyla; pervasız, düşüncesiz, hiç kaygı duymadan"
+  },
+  {
+   "text": "doku reddi, organ reddi (nakilde); itme (mıknatıs, elektrik yükü); itici etki, tiksindirme; elden çıkarma (hisse)",
+   "word": "abstoßung",
+   "pos": "noun"
+  },
+  {
+   "word": "arteriosklerose",
+   "pos": "noun",
+   "text": "(tıp) arteriyoskleroz, damar sertliği"
+  },
+  {
+   "word": "bai",
+   "pos": "noun",
+   "text": "koy, körfez"
+  },
+  {
+   "word": "winzer",
+   "pos": "noun",
+   "text": "bağcı, şarap üreticisi"
+  },
+  {
+   "word": "zeitgeschehen",
+   "pos": "noun",
+   "text": "güncel olaylar, günün olayları"
+  },
+  {
+   "text": "(yaz.) yüceltme, inceltme, süblimasyon (psikolojide, dürtülerin); süblimleşme (kimyada)",
+   "word": "sublimierung",
+   "pos": "noun"
+  },
+  {
+   "word": "heidentum",
+   "pos": "noun",
+   "text": "putperestlik, paganizm; putperestler, pagan dünyası"
+  },
+  {
+   "text": "teorem; önerme, ilke (bir öğretinin)",
+   "word": "lehrsatz",
+   "pos": "noun"
+  },
+  {
+   "word": "einsatzgebiet",
+   "pos": "noun",
+   "text": "kullanım alanı, uygulama alanı; görev bölgesi, harekât bölgesi (askerî, kurtarma vb.)"
+  },
+  {
+   "word": "sicherheitsanforderung",
+   "pos": "noun",
+   "text": "güvenlik gereksinimi, güvenlik şartı"
+  },
+  {
+   "word": "märkisch",
+   "pos": "adj",
+   "text": "Mark bölgesine (özellikle Mark Brandenburg'a) ait, oradan gelen"
+  },
+  {
+   "word": "kristallisieren",
+   "pos": "verb",
+   "text": "kristalleşmek, kristal oluşturmak; (sich kristallisieren) kristalleşmek, belirginleşmek"
+  },
+  {
+   "word": "oberhoheit",
+   "pos": "noun",
+   "text": "egemenlik, hâkimiyet, üst egemenlik (bir devletin başka bir ülke üzerinde)"
+  },
+  {
+   "word": "kriegsfall",
+   "pos": "noun",
+   "text": "savaş hâli, savaş durumu (im Kriegsfall: savaş çıkarsa)"
+  },
+  {
+   "word": "anfechtbar",
+   "pos": "adj",
+   "text": "tartışılabilir, itiraz edilebilir, çürütülebilir; iptali istenebilir (hukukta)"
+  },
+  {
+   "word": "diskussionsforum",
+   "pos": "noun",
+   "text": "tartışma forumu (internette); tartışma platformu, tartışma ortamı"
+  },
+  {
+   "word": "rückwärtig",
+   "pos": "adj",
+   "text": "arka, arkadaki, arkada bulunan; cephe gerisindeki (askerî)"
+  },
+  {
+   "word": "versinnbildlichen",
+   "pos": "verb",
+   "text": "simgelemek, sembolize etmek, simgeyle anlatmak"
+  },
+  {
+   "word": "verlassenheit",
+   "pos": "noun",
+   "text": "kimsesizlik, yalnızlık, terk edilmişlik; ıssızlık"
+  },
+  {
+   "word": "unfehlbarkeit",
+   "pos": "noun",
+   "text": "yanılmazlık, hatasızlık; Papa'nın yanılmazlığı (Katolik inancında)"
+  },
+  {
+   "word": "friedensprozess",
+   "pos": "noun",
+   "text": "barış süreci"
+  },
+  {
+   "word": "stringent",
+   "pos": "adj",
+   "text": "(yaz.) mantıklı, tutarlı, ikna edici, sıkı mantığa dayanan"
+  },
+  {
+   "word": "therapieren",
+   "pos": "verb",
+   "text": "tedavi etmek, terapi uygulamak"
+  },
+  {
+   "word": "staatsbesuch",
+   "pos": "noun",
+   "text": "devlet ziyareti, resmî ziyaret (devlet ya da hükûmet başkanının)"
+  },
+  {
+   "word": "vorraum",
+   "pos": "noun",
+   "text": "giriş, antre, hol; ön oda, bekleme odası"
+  },
+  {
+   "word": "freiheitsentzug",
+   "pos": "noun",
+   "text": "özgürlükten yoksun bırakma; hapis cezası"
+  },
+  {
+   "word": "kopfschütteln",
+   "pos": "noun",
+   "text": "başını iki yana sallama (olumsuzluk, şaşkınlık, onaylamama belirtisi)"
+  },
+  {
+   "word": "unterbeschäftigung",
+   "pos": "noun",
+   "text": "eksik istihdam, iş gücünün tam kullanılmaması"
+  },
+  {
+   "word": "vertrauensfrage",
+   "pos": "noun",
+   "text": "güven meselesi, güvene bağlı konu; güven oylaması (hükûmetin meclisten istediği)"
+  },
+  {
+   "word": "kautschuk",
+   "pos": "noun",
+   "text": "kauçuk"
+  },
+  {
+   "word": "papyrus",
+   "pos": "noun",
+   "text": "papirüs (bitki); papirüs (yazı malzemesi); papirüs belge, papirüs yazma"
+  },
+  {
+   "word": "ausbildungsplatz",
+   "pos": "noun",
+   "text": "meslek eğitimi yeri, çıraklık yeri (işyerinde)"
+  },
+  {
+   "word": "basisdaten",
+   "pos": "noun",
+   "text": "temel veriler"
+  },
+  {
+   "word": "daseinsberechtigung",
+   "pos": "noun",
+   "text": "var olma hakkı, varlık nedeni"
+  },
+  {
+   "word": "rohdaten",
+   "pos": "noun",
+   "text": "ham veriler"
+  },
+  {
+   "text": "(edebî, esk.) (einer Sache teilhaftig werden) bir şeye nail olmak, erişmek; (einer Sache teilhaftig sein) bir şeye sahip olmak",
+   "word": "teilhaftig",
+   "pos": "adj"
+  },
+  {
+   "word": "satzbau",
+   "pos": "noun",
+   "text": "cümle yapısı, sözdizimi"
+  },
+  {
+   "word": "ombudsmann",
+   "pos": "noun",
+   "text": "ombudsman, kamu denetçisi; şikâyet temsilcisi (bir kurumda)"
+  },
+  {
+   "word": "pragmatiker",
+   "pos": "noun",
+   "text": "pragmatist, pragmatik kimse, faydacı"
+  },
+  {
+   "word": "logiker",
+   "pos": "noun",
+   "text": "mantıkçı, mantık bilimci"
+  },
+  {
+   "word": "ordnungswidrigkeit",
+   "pos": "noun",
+   "text": "(huk.) kabahat, idarî para cezası gerektiren ihlal"
+  },
+  {
+   "word": "wertfrei",
+   "pos": "adj",
+   "text": "değer yargısı içermeyen, yansız, tarafsız"
+  },
+  {
+   "word": "überhang",
+   "pos": "noun",
+   "text": "çıkıntı, taşkın kısım (binada, özellikle üst katın); sarkık kaya, kaya çıkıntısı; sarkan dallar (komşu araziye); fazlalık, arz fazlası"
+  },
+  {
+   "word": "kriminalroman",
+   "pos": "noun",
+   "text": "polisiye roman, cinayet romanı"
+  },
+  {
+   "word": "auftragslage",
+   "pos": "noun",
+   "text": "sipariş durumu, sipariş düzeyi"
+  },
+  {
+   "word": "zerrbild",
+   "pos": "noun",
+   "text": "çarpık görüntü, çarpıtılmış tablo; karikatür"
+  },
+  {
+   "word": "versender",
+   "pos": "noun",
+   "text": "gönderen, gönderici; sevkiyatçı, gönderici firma"
+  },
+  {
+   "word": "asynchron",
+   "pos": "adj",
+   "text": "eşzamansız, asenkron"
+  },
+  {
+   "word": "masochismus",
+   "pos": "noun",
+   "text": "mazoşizm"
+  },
+  {
+   "word": "machart",
+   "pos": "noun",
+   "text": "yapılış biçimi, yapım tarzı, işçilik; kesim, dikim biçimi (giysi)"
+  },
+  {
+   "word": "workstation",
+   "pos": "noun",
+   "text": "iş istasyonu (bilgisayar)"
+  },
+  {
+   "word": "versorger",
+   "pos": "noun",
+   "text": "tedarikçi, sağlayıcı (enerji, su vb.); geçimi sağlayan kimse, aileyi geçindiren"
+  },
+  {
+   "text": "(edebî) iç muhasebe, kendi içine dönme, tefekkür; yolda bir lokantaya, hana uğrama, mola",
+   "word": "einkehr",
+   "pos": "noun"
+  },
+  {
+   "word": "autark",
+   "pos": "adj",
+   "text": "kendi kendine yeten, kendine yeterli, otarşik (ekonomide)"
+  },
+  {
+   "word": "weltkarte",
+   "pos": "noun",
+   "text": "dünya haritası"
+  },
+  {
+   "word": "ausklang",
+   "pos": "noun",
+   "text": "(edebî) son, kapanış, bitiş (gün, şenlik vb.); final, bitiş bölümü (müzik parçasında)"
+  },
+  {
+   "word": "buchbinder",
+   "pos": "noun",
+   "text": "ciltçi (erkek)"
+  },
+  {
+   "text": "geri döndürülebilir, tersine çevrilebilir, tersinir",
+   "word": "reversibel",
+   "pos": "adj"
+  },
+  {
+   "word": "aussaat",
+   "pos": "noun",
+   "text": "ekim, tohum ekme; ekilecek tohum"
+  },
+  {
+   "word": "letztendlich",
+   "pos": "adj",
+   "text": "nihai, son, sonunda varılan"
+  },
+  {
+   "text": "(edebî) sert, haşin, kaba (söz, eleştiri); sert, dondurucu (rüzgâr); buzlanmış, kabuk bağlamış (kar)",
+   "word": "harsch",
+   "pos": "adj"
+  },
+  {
+   "word": "einsatzbereich",
+   "pos": "noun",
+   "text": "kullanım alanı, uygulama alanı; görev bölgesi (polis, ordu, kurtarma ekibi vb.)"
+  },
+  {
+   "word": "geflissentlich",
+   "pos": "adj",
+   "text": "kasıtlı, bile bile, bilerek (görmezden gelme, duymazdan gelme vb.)"
+  },
+  {
+   "word": "ursprungsland",
+   "pos": "noun",
+   "text": "menşe ülkesi, köken ülkesi"
+  },
+  {
+   "word": "generalität",
+   "pos": "noun",
+   "text": "generaller (bir ülkenin generallerinin tümü)"
+  },
+  {
+   "word": "gegenliebe",
+   "pos": "noun",
+   "text": "karşılık bulan sevgi, karşılıklı sevgi; (auf Gegenliebe stoßen) kabul görmek, beğeni ve onay bulmak"
+  },
+  {
+   "word": "abwertung",
+   "pos": "noun",
+   "text": "devalüasyon, değer düşürme (para); küçümseme, değerini düşürme, aşağılama"
+  },
+  {
+   "word": "prüfungsvorbereitung",
+   "pos": "noun",
+   "text": "sınava hazırlık"
+  },
+  {
+   "text": "(müz.) ahenksizlik, uyumsuz ses; renk, biçim uyumsuzluğu; (yaz.) anlaşmazlık, uyuşmazlık, geçimsizlik",
+   "word": "disharmonie",
+   "pos": "noun"
+  },
+  {
+   "word": "komplizenschaft",
+   "pos": "noun",
+   "text": "suç ortaklığı"
+  },
+  {
+   "word": "waffenlieferung",
+   "pos": "noun",
+   "text": "silah sevkiyatı, silah teslimatı"
+  },
+  {
+   "word": "unbesehen",
+   "pos": "adj",
+   "text": "incelemeden, bakmadan, sorgulamadan; tereddütsüz (inanmak, kabul etmek vb.)"
+  },
+  {
+   "text": "bırakma, koyma (çelenk, silah); görevden çekilme, istifa; iş bırakma (grev); yazıya geçirme; yıkma (bina)",
+   "word": "niederlegung",
+   "pos": "noun"
+  },
+  {
+   "word": "militärmacht",
+   "pos": "noun",
+   "text": "askerî güç; askerî güç sahibi devlet"
+  },
+  {
+   "word": "rechtswesen",
+   "pos": "noun",
+   "text": "hukuk sistemi, adalet sistemi"
+  },
+  {
+   "word": "weltstadt",
+   "pos": "noun",
+   "text": "dünya kenti, metropol (uluslararası öneme sahip büyük şehir)"
+  },
+  {
+   "text": "ödünç veren, kiraya veren kimse (erkek)",
+   "word": "verleiher",
+   "pos": "noun"
+  },
+  {
+   "word": "berufskrankheit",
+   "pos": "noun",
+   "text": "meslek hastalığı"
+  },
+  {
+   "text": "Büyük Alman, Büyük Almanya ile ilgili (19. yüzyılda Avusturya dâhil birlik yanlısı, Nazi döneminde tüm Almanları birleştirme amaçlı)",
+   "word": "großdeutsch",
+   "pos": "adj"
+  },
+  {
+   "text": "düşük olasılık, ihtimal dışı olma, olası olmama",
+   "word": "unwahrscheinlichkeit",
+   "pos": "noun"
+  },
+  {
+   "word": "gottesfurcht",
+   "pos": "noun",
+   "text": "Allah korkusu, Tanrı korkusu; dindarlık, takva"
+  },
+  {
+   "word": "ungleichmäßig",
+   "pos": "adj",
+   "text": "düzensiz, eşit olmayan, dengesiz, inişli çıkışlı"
+  },
+  {
+   "word": "gehöft",
+   "pos": "noun",
+   "text": "çiftlik, çiftlik evi (konut, ahır ve ambarlarıyla)"
+  },
+  {
+   "word": "widerschein",
+   "pos": "noun",
+   "text": "yansıma, yansıyan ışık, ışıltı; (mec.) yansıma (mutluluğun yüzde yansıması vb.)"
+  },
+  {
+   "word": "richtigstellung",
+   "pos": "noun",
+   "text": "düzeltme, tashih, yanlışı düzeltme (açıklama ile)"
+  },
+  {
+   "word": "schlusspunkt",
+   "pos": "noun",
+   "text": "cümle sonundaki nokta; son, bitiş, kapanış (bir sürecin)"
+  },
+  {
+   "word": "klappentext",
+   "pos": "noun",
+   "text": "tanıtım yazısı (kitabın kapak kanadında veya arka kapağında)"
+  },
+  {
+   "word": "gegenpart",
+   "pos": "noun",
+   "text": "rakip (oyunda, yarışmada); karşılık, muadil, karşıt (kişi ya da şey)"
+  },
+  {
+   "word": "subkontinent",
+   "pos": "noun",
+   "text": "alt kıta"
+  },
+  {
+   "word": "abkopplung",
+   "pos": "noun",
+   "text": "ayırma, çözme, bağlantıyı kesme (araç, vagon, uzay aracı); ayrılma, bağımsızlaşma (ekonomi, ücretler vb.)"
+  },
+  {
+   "word": "sozialabbau",
+   "pos": "noun",
+   "text": "sosyal hakların kısılması, sosyal harcamalarda kesinti"
+  },
+  {
+   "word": "bewirtung",
+   "pos": "noun",
+   "text": "ağırlama, ikram, misafir etme; ikram edilen yiyecek ve içecek"
+  },
+  {
+   "word": "datenspeicher",
+   "pos": "noun",
+   "text": "veri belleği, veri depolama birimi"
+  },
+  {
+   "word": "papsttum",
+   "pos": "noun",
+   "text": "papalık (kurum, makam)"
+  },
+  {
+   "word": "fastenzeit",
+   "pos": "noun",
+   "text": "oruç dönemi, perhiz dönemi; Büyük Perhiz (Hristiyanlıkta Paskalya öncesi)"
+  },
+  {
+   "word": "hufnagel",
+   "pos": "noun",
+   "text": "nal çivisi, mıh"
+  },
+  {
+   "text": "ana bölüm; Luther'in katekizminin beş bölümünden biri",
+   "word": "hauptstück",
+   "pos": "noun"
+  },
+  {
+   "word": "münzen",
+   "pos": "verb",
+   "text": "(metal) para basmak, sikke basmak; (auf jmdn., etw. gemünzt sein) (birine, bir şeye) yönelik olmak, (birini) hedef almak"
+  },
+  {
+   "word": "fachgerecht",
+   "pos": "adj",
+   "text": "usulüne uygun, kurallara uygun, uzmanca, profesyonelce"
+  },
+  {
+   "word": "mineralöl",
+   "pos": "noun",
+   "text": "mineral yağ, petrol ve petrol ürünleri"
+  },
+  {
+   "word": "hinderungsgrund",
+   "pos": "noun",
+   "text": "engel, engel teşkil eden neden"
+  },
+  {
+   "word": "zellstoff",
+   "pos": "noun",
+   "text": "selüloz, kâğıt hamuru (kâğıt ve sargı malzemesi yapımında)"
+  },
+  {
+   "word": "atemfrequenz",
+   "pos": "noun",
+   "text": "solunum hızı, solunum sayısı (dakikadaki nefes sayısı)"
+  },
+  {
+   "word": "bezugsquelle",
+   "pos": "noun",
+   "text": "tedarik kaynağı, bir malın alınabileceği yer"
+  },
+  {
+   "word": "färber",
+   "pos": "noun",
+   "text": "boyacı (kumaş, iplik vb. boyayan zanaatkâr)"
+  },
+  {
+   "word": "allgemeinwissen",
+   "pos": "noun",
+   "text": "genel kültür, genel bilgi"
+  },
+  {
+   "text": "karların, buzların eridiği ılık hava; (mec.) yumuşama, gerginliğin azalması (siyasette)",
+   "word": "tauwetter",
+   "pos": "noun"
+  },
+  {
+   "word": "kocher",
+   "pos": "noun",
+   "text": "ocak, küçük pişirme ocağı (kamp ocağı, ispirto ocağı vb.)"
+  },
+  {
+   "word": "quart",
+   "pos": "noun",
+   "gender": [
+    "n"
+   ],
+   "text": "kuart (büyüklüğü yöreye göre değişen eski Alman sıvı ölçüsü); dörtte bir tabaka boyutunda kitap formatı (yayıncılıkta)"
+  },
+  {
+   "word": "quart",
+   "pos": "noun",
+   "gender": [
+    "f"
+   ],
+   "text": "(müz.) dörtlü aralık; (müz.) gamın dördüncü derecesi"
+  },
+  {
+   "word": "quart",
+   "pos": "noun",
+   "text": "kuart (eski sıvı ölçüsü); dörtte bir tabaka kitap formatı; (müz.) dörtlü aralık"
+  },
+  {
+   "text": "mideye dokunan, hazmı zor, iyi gelmeyen (yiyecek, ilaç); geçimsiz, kavgacı; bağdaşmaz, birbirine uymayan (ilaç, kan grubu vb.)",
+   "word": "unverträglich",
+   "pos": "adj"
+  },
+  {
+   "word": "pervertieren",
+   "pos": "verb",
+   "text": "(yaz.) (bir şeyi) bozmak, saptırmak, tersine çevirmek; (yaz.) bozulmak, yozlaşmak, kötüye dönüşmek"
+  },
+  {
+   "text": "borsada fiyatların düşmesi, düşüş; düşüş dönemi, ayı piyasası",
+   "word": "baisse",
+   "pos": "noun"
+  },
+  {
+   "word": "asket",
+   "pos": "noun",
+   "text": "çileci, zahit, münzevi"
+  },
+  {
+   "word": "mindestalter",
+   "pos": "noun",
+   "text": "asgari yaş, alt yaş sınırı"
+  },
+  {
+   "text": "(yaz.) mistisizm, gizemcilik, akıl dışı, hayalci inanç eğilimi; (yaz.) mistik düşünce, mistik fikir",
+   "word": "mystizismus",
+   "pos": "noun"
+  },
+  {
+   "text": "Anglosakson (erkek), anadili İngilizce olan İngiliz kökenli kimse; (tar.) İngiltere'ye göç etmiş Angıl, Sakson, Jüt kavimlerinin üyesi",
+   "word": "angelsachse",
+   "pos": "noun"
+  },
+  {
+   "word": "ausgeschrieben",
+   "pos": "adj",
+   "text": "oturmuş, belirgin (el yazısı); kısaltmasız, tam yazılmış; ilan edilmiş (kadro, ihale, yarışma)"
+  },
+  {
+   "word": "düngemittel",
+   "pos": "noun",
+   "text": "gübre"
+  },
+  {
+   "word": "flame",
+   "pos": "noun",
+   "text": "Flaman (erkek)"
+  },
+  {
+   "text": "(yaz.) göze sokarcasına, bilerek gösterilen, kasıtlı, meydan okurcasına",
+   "word": "ostentativ",
+   "pos": "adj"
+  },
+  {
+   "word": "druckluft",
+   "pos": "noun",
+   "text": "basınçlı hava"
+  },
+  {
+   "word": "devisenmarkt",
+   "pos": "noun",
+   "text": "döviz piyasası"
+  },
+  {
+   "text": "lif, ağaç kabuğu lifi (bağlamak, örmek için); yeni oluşan geyik boynuzunu saran tüylü deri (avcılık dilinde)",
+   "word": "bast",
+   "pos": "noun"
+  },
+  {
+   "word": "bautechnik",
+   "pos": "noun",
+   "text": "inşaat tekniği, yapı tekniği"
+  },
+  {
+   "word": "lesefähigkeit",
+   "pos": "noun",
+   "text": "okuma becerisi, okuma yeteneği"
+  },
+  {
+   "word": "kochsalz",
+   "pos": "noun",
+   "text": "sofra tuzu, yemek tuzu"
+  },
+  {
+   "text": "aşağı insan, alt insan (Nazi ırkçı ideolojisinde Ari olmayan insan)",
+   "word": "untermensch",
+   "pos": "noun"
+  },
+  {
+   "text": "(tar.) süvari komutanı; (tar.) süvari yüzbaşısı, süvari bölüğü komutanı (Alman ordusunda 1945'e kadar)",
+   "word": "rittmeister",
+   "pos": "noun"
+  },
+  {
+   "word": "rentenfonds",
+   "pos": "noun",
+   "text": "tahvil fonu, sabit getirili menkul kıymet fonu"
+  },
+  {
+   "word": "großhirn",
+   "pos": "noun",
+   "text": "büyük beyin, serebrum"
+  },
+  {
+   "word": "virtuose",
+   "pos": "noun",
+   "text": "virtüöz (erkek), usta sanatçı, usta çalgıcı"
+  },
+  {
+   "word": "zweckdienlich",
+   "pos": "adj",
+   "text": "amaca uygun, yararlı, işe yarar"
+  },
+  {
+   "text": "(tar.) halk mahkemesi (eski Germen hukukunda yargının halkça yapıldığı mahkeme); (tar.) siyasî suçlar için olağanüstü mahkeme",
+   "word": "volksgericht",
+   "pos": "noun"
+  },
+  {
+   "word": "betriebsversammlung",
+   "pos": "noun",
+   "text": "işyeri çalışanları toplantısı, işyeri genel toplantısı"
+  },
+  {
+   "word": "zugfestigkeit",
+   "pos": "noun",
+   "text": "çekme dayanımı, çekme mukavemeti"
+  },
+  {
+   "word": "einstufig",
+   "pos": "adj",
+   "text": "tek kademeli, tek aşamalı"
+  },
+  {
+   "word": "anaerob",
+   "pos": "adj",
+   "text": "anaerobik, oksijensiz ortamda yaşayan (mikroorganizma vb.); oksijensiz gerçekleşen"
+  },
+  {
+   "word": "weltansicht",
+   "pos": "noun",
+   "text": "dünya görüşü, dünyaya bakış"
+  },
+  {
+   "word": "metallverarbeitung",
+   "pos": "noun",
+   "text": "metal işleme"
+  },
+  {
+   "word": "börsenkurs",
+   "pos": "noun",
+   "text": "borsa fiyatı, borsa kuru, hisse senedi fiyatı"
+  },
+  {
+   "word": "energieaufwand",
+   "pos": "noun",
+   "text": "enerji harcaması, harcanan enerji"
+  },
+  {
+   "word": "abscheidung",
+   "pos": "noun",
+   "text": "ayırma, ayrıştırma; çökelme, birikme (kimya, teknikte bir maddenin ayrılması); salgı, salgılama (vücutta)"
+  },
+  {
+   "word": "asymptotisch",
+   "pos": "adj",
+   "text": "asimptotik (matematikte)"
+  },
+  {
+   "word": "vernichtungslager",
+   "pos": "noun",
+   "text": "imha kampı, ölüm kampı (Nazi döneminde)"
+  },
+  {
+   "text": "(resmî) (belge) düzenlemek, vermek (pasaport vb.); (resmî) (sözleşme) hazırlamak; (resmî) (yasayı) imzalamak; (Avusturya) (ürünü) bitirmek",
+   "word": "ausfertigen",
+   "pos": "verb"
+  },
+  {
+   "word": "charakterlich",
+   "pos": "adj",
+   "text": "karakterle ilgili, karakter bakımından"
+  },
+  {
+   "word": "venezianer",
+   "pos": "noun",
+   "text": "Venedikli (erkek)"
+  },
+  {
+   "text": "(edebî) ziyafet, misafirlere verilen şölen",
+   "word": "gastmahl",
+   "pos": "noun"
+  },
+  {
+   "word": "hauseigen",
+   "pos": "adj",
+   "text": "kuruma ait, şirkete, otele vb. ait, kendi bünyesindeki"
+  },
+  {
+   "text": "(edebî) ev, ev düzeni, hane; (huk.) hane halkı, hanedeki aile bireyleri; ev eşyası",
+   "word": "hausstand",
+   "pos": "noun"
+  },
+  {
+   "word": "keramisch",
+   "pos": "adj",
+   "text": "seramik, seramikten yapılmış; seramikle ilgili, çömlekçilikle ilgili"
+  },
+  {
+   "word": "umweltministerium",
+   "pos": "noun",
+   "text": "Çevre Bakanlığı"
+  },
+  {
+   "word": "unrentabel",
+   "pos": "adj",
+   "text": "kârlı olmayan, kâr getirmeyen, kazançsız"
+  },
+  {
+   "word": "fehlleistung",
+   "pos": "noun",
+   "text": "sürçme, dil ya da kalem sürçmesi (psikolojide, Freud sürçmesi); yanlış adım, hatalı uygulama, hata"
+  },
+  {
+   "text": "program dizisi, yayın dizisi (radyo, televizyon)",
+   "word": "sendereihe",
+   "pos": "noun"
+  },
+  {
+   "word": "zerreißprobe",
+   "pos": "noun",
+   "text": "ağır sınav, büyük zorlanma, dayanıklılık sınavı; kopma deneyi, çekme deneyi (teknikte)"
+  },
+  {
+   "word": "steuergerät",
+   "pos": "noun",
+   "text": "kontrol ünitesi, kumanda cihazı, elektronik kontrol ünitesi; amplifikatörlü radyo alıcısı, receiver (radyo tekniğinde)"
+  },
+  {
+   "text": "saçmalık, kabul edilemez şey, olmayacak iş (ein Unding sein: saçma, yersiz olmak); biçimsiz, ürkütücü nesne (seyrek)",
+   "word": "unding",
+   "pos": "noun"
+  },
+  {
+   "word": "verkehrsminister",
+   "pos": "noun",
+   "text": "Ulaştırma Bakanı (erkek)"
+  },
+  {
+   "text": "radyasyona maruz kalma, radyasyon yükü, alınan radyasyon dozu",
+   "word": "strahlenbelastung",
+   "pos": "noun"
+  },
+  {
+   "word": "fachjargon",
+   "pos": "noun",
+   "text": "meslek jargonu, uzmanlık dili, teknik dil"
+  },
+  {
+   "word": "gesamtlage",
+   "pos": "noun",
+   "text": "genel durum, genel tablo"
+  },
+  {
+   "word": "ausmerzung",
+   "pos": "noun",
+   "text": "kökünü kazıma, yok etme, ortadan kaldırma; ayıklama, giderme (hata vb.); damızlığa elverişsiz hayvanları ayırma"
+  },
+  {
+   "word": "zufriedengeben",
+   "pos": "verb",
+   "text": "(sich mit etwas zufriedengeben) yetinmek, razı olmak, kanaat etmek"
+  },
+  {
+   "text": "karbon monoksit",
+   "word": "kohlenmonoxid",
+   "pos": "noun"
+  },
+  {
+   "word": "zimmertür",
+   "pos": "noun",
+   "text": "oda kapısı"
+  },
+  {
+   "word": "blutgerinnung",
+   "pos": "noun",
+   "text": "kan pıhtılaşması"
+  },
+  {
+   "text": "şirket ortağı, hissedar (kadın); hoş sohbet kadın, iyi sohbet arkadaşı; refakatçi hanım (özellikle eskiden); eskort kadın (örtmeceli)",
+   "word": "gesellschafterin",
+   "pos": "noun"
+  },
+  {
+   "word": "haftentlassung",
+   "pos": "noun",
+   "text": "tahliye, cezaevinden salıverilme, tutukluluğun sona ermesi"
+  },
+  {
+   "text": "(edebî) tevekkül, boyun eğme, teslimiyet",
+   "word": "ergebung",
+   "pos": "noun"
+  },
+  {
+   "word": "erbschaftssteuer",
+   "pos": "noun",
+   "text": "veraset vergisi, miras vergisi"
+  },
+  {
+   "word": "aktienkapital",
+   "pos": "noun",
+   "text": "hisse senedi sermayesi, esas sermaye (anonim şirkette)"
+  },
+  {
+   "word": "veterinärmedizin",
+   "pos": "noun",
+   "text": "veteriner hekimlik, veterinerlik"
+  },
+  {
+   "word": "meditativ",
+   "pos": "adj",
+   "text": "meditasyonla ilgili, meditatif; derin düşünceli, düşünceye dalmış"
+  },
+  {
+   "text": "Federal Sınır Muhafaza Teşkilatı (Almanya'da 2005'e kadar federal polis teşkilatının adı)",
+   "word": "bundesgrenzschutz",
+   "pos": "noun"
+  },
+  {
+   "word": "versteifung",
+   "pos": "noun",
+   "text": "sertleşme, katılaşma, tutulma (eklem vb.); takviye, destekleme; takviye parçası, payanda; diretme, ısrar (bir şeyde)"
+  },
+  {
+   "word": "euphemistisch",
+   "pos": "adj",
+   "text": "örtmeceli, hüsnütabirli, yumuşatılmış (ifade)"
+  },
+  {
+   "word": "subventionieren",
+   "pos": "verb",
+   "text": "sübvanse etmek, devlet desteği vermek, malî destek sağlamak"
+  },
+  {
+   "word": "unbekümmertheit",
+   "pos": "noun",
+   "text": "kaygısızlık, tasasızlık, gamsızlık, umursamazlık"
+  },
+  {
+   "word": "trockenzeit",
+   "pos": "noun",
+   "text": "kurak mevsim"
+  },
+  {
+   "word": "systematisieren",
+   "pos": "verb",
+   "text": "sistemleştirmek, sistematik hâle getirmek, düzene koymak"
+  },
+  {
+   "word": "zartheit",
+   "pos": "noun",
+   "text": "incelik, narinlik, yumuşaklık; nezaket, şefkat, hassasiyet"
+  },
+  {
+   "word": "sommerpause",
+   "pos": "noun",
+   "text": "yaz tatili, yaz arası (meclis, tiyatro, lig vb.)"
+  },
+  {
+   "word": "prüfungsangst",
+   "pos": "noun",
+   "text": "sınav kaygısı, sınav korkusu"
+  },
+  {
+   "word": "fron",
+   "pos": "noun",
+   "text": "(tar.) angarya, köylünün derebeyine zorunlu hizmeti; (edebî) angarya, zorla yapılan ağır iş"
+  },
+  {
+   "text": "güçlerin etkileşimi, kuvvetlerin ortak etkisi; güç ilişkileri, güçler arası çekişme (siyasette)",
+   "word": "kräftespiel",
+   "pos": "noun"
+  },
+  {
+   "word": "landeswährung",
+   "pos": "noun",
+   "text": "ulusal para, ülke parası, yerel para birimi"
+  },
+  {
+   "word": "dunstkreis",
+   "pos": "noun",
+   "text": "(edebî) çevre, ortam, atmosfer, etki alanı; (edebî) dumanlı, buharlı çevre (seyrek)"
+  },
+  {
+   "text": "cephanelik, silah ve erzak deposu (özellikle eskiden, askeriyede); itfaiye malzeme binası (özellikle Avusturya'da)",
+   "word": "zeughaus",
+   "pos": "noun"
+  },
+  {
+   "text": "makine imalatçısı; makine mühendisi (erkek); makine yapım teknisyeni (erkek)",
+   "word": "maschinenbauer",
+   "pos": "noun"
+  },
+  {
+   "word": "minderwertigkeitsgefühl",
+   "pos": "noun",
+   "text": "aşağılık duygusu, aşağılık hissi"
+  },
+  {
+   "word": "urbild",
+   "pos": "noun",
+   "text": "bir esere model olan gerçek kişi ya da şey, asıl örnek; ideal örnek, timsal, arketip"
+  },
+  {
+   "word": "vorhofflimmern",
+   "pos": "noun",
+   "text": "atriyal fibrilasyon, kulakçık titremesi (kalp ritim bozukluğu)"
+  },
+  {
+   "word": "gewinnerwartung",
+   "pos": "noun",
+   "text": "kâr beklentisi"
+  },
+  {
+   "word": "gebrechlichkeit",
+   "pos": "noun",
+   "text": "düşkünlük, elden ayaktan düşmüşlük, güçsüzlük, kırılganlık (yaşlılıkta)"
+  },
+  {
+   "word": "nichtssagend",
+   "pos": "adj",
+   "text": "boş, anlamsız, içi boş, sıradan, renksiz; ifadesiz (yüz)"
+  },
+  {
+   "word": "stadtkern",
+   "pos": "noun",
+   "text": "şehir merkezi, kent merkezi, tarihî şehir çekirdeği"
+  },
+  {
+   "word": "stauung",
+   "pos": "noun",
+   "text": "tıkanma, birikme (su, sıvı vb.); trafik sıkışıklığı; (tıp) kan birikimi, konjesyon"
+  },
+  {
+   "text": "(konuş.) jetle uçmak, uçakla hızla gitmek; (konuş.) (birini, bir şeyi) jetle bir yere götürmek; (konuş.) uçmak (jet uçağı için)",
+   "word": "jetten",
+   "pos": "verb"
+  },
+  {
+   "word": "existenzrecht",
+   "pos": "noun",
+   "text": "var olma hakkı, yaşama hakkı"
+  },
+  {
+   "word": "beziehungslos",
+   "pos": "adj",
+   "text": "ilişkisiz, bağlantısız, ilgisiz"
+  },
+  {
+   "word": "theoretisieren",
+   "pos": "noun",
+   "text": "teori üretme, kuram yürütme; salt teorik düşünme"
+  },
+  {
+   "word": "spitzenplatz",
+   "pos": "noun",
+   "text": "en üst sıra, ilk sıra, zirvedeki yer"
+  },
+  {
+   "word": "agrarisch",
+   "pos": "adj",
+   "text": "tarımsal, tarıma ilişkin; tarıma dayalı (ülke, toplum vb.)"
+  },
+  {
+   "word": "traktieren",
+   "pos": "verb",
+   "text": "(birini bir şeyle) bunaltmak, rahat vermemek, eziyet etmek; (birini) dövmek, hırpalamak; (esk.) (birine bir şeyi) bol bol ikram etmek"
+  },
+  {
+   "word": "gasaustausch",
+   "pos": "noun",
+   "text": "gaz alışverişi, gaz değişimi"
+  },
+  {
+   "word": "bierbrauer",
+   "pos": "noun",
+   "text": "bira üreticisi, bira ustası (erkek)"
+  },
+  {
+   "word": "schuldentilgung",
+   "pos": "noun",
+   "text": "borç ödemesi, borçların itfası"
+  },
+  {
+   "word": "spalier",
+   "pos": "noun",
+   "text": "bitki kafesi, espalye (meyve ağacı, asma için); iki yanda sıralanmış insanların oluşturduğu koridor, onur kordonu"
+  },
+  {
+   "text": "asıl suç, kusurun büyük kısmı, en büyük kabahat",
+   "word": "hauptschuld",
+   "pos": "noun"
+  },
+  {
+   "word": "gegenoffensive",
+   "pos": "noun",
+   "text": "karşı taarruz"
+  },
+  {
+   "word": "vorabdruck",
+   "pos": "noun",
+   "text": "ön yayım, kitaptan önceden yayımlanan bölüm (gazete, dergide)"
+  },
+  {
+   "word": "tabulator",
+   "pos": "noun",
+   "text": "sekme tuşu, tab tuşu (daktilo, klavye); sekme durağı"
+  },
+  {
+   "word": "medienwissenschaft",
+   "pos": "noun",
+   "text": "medya bilimi, medya çalışmaları, iletişim bilimleri"
+  },
+  {
+   "word": "hausratversicherung",
+   "pos": "noun",
+   "text": "ev eşyası sigortası"
+  },
+  {
+   "text": "(tar.) park biçiminde düzenlenmiş gezinti bahçesi (saray vb.)",
+   "word": "lustgarten",
+   "pos": "noun"
+  },
+  {
+   "word": "stanzen",
+   "pos": "verb",
+   "text": "preste biçimlendirmek, preslemek; (bir şeye desen, yazı) basmak, kabartmak; zımbalamak, delik açmak"
+  },
+  {
+   "word": "verlustreich",
+   "pos": "adj",
+   "text": "çok kayıp verilen, kanlı (savaş vb.); çok zarar eden, zararlı (iş, şirket vb.)"
+  },
+  {
+   "word": "immatrikulation",
+   "pos": "noun",
+   "text": "üniversiteye kayıt, öğrenci kaydı; (İsviçre) araç tescili"
+  },
+  {
+   "word": "luftqualität",
+   "pos": "noun",
+   "text": "hava kalitesi"
+  },
+  {
+   "word": "allzuoft",
+   "pos": "adv",
+   "text": "pek sık, gereğinden sık"
+  },
+  {
+   "text": "renk düzeni, renklendirme (resim); (müz.) ses rengi, tını; kendine özgü hava, atmosfer",
+   "word": "kolorit",
+   "pos": "noun"
+  },
+  {
+   "word": "erlahmen",
+   "pos": "verb",
+   "text": "güçten düşmek, yorulmak (kol, bacak vb.); azalmak, zayıflamak, gevşemek (ilgi, çaba vb.)"
+  },
+  {
+   "text": "(Avusturya, yöresel) ahşap tekne, büyük leğen (yıkanmak, çamaşır için)",
+   "word": "zuber",
+   "pos": "noun"
+  },
+  {
+   "word": "auswachsen",
+   "pos": "verb",
+   "text": "(konuş.) (zum Auswachsen) çekilmez, çıldırtıcı; (sich zu etw. auswachsen) dönüşmek; (sich auswachsen) büyüyünce düzelmek; başakta çimlenmek"
+  },
+  {
+   "text": "dizginsizlik, ölçüsüzlük, taşkınlık; ahlakî başıboşluk, sefahat",
+   "word": "zügellosigkeit",
+   "pos": "noun"
+  },
+  {
+   "word": "rohheit",
+   "pos": "noun",
+   "text": "kabalık, hoyratlık; vahşet, gaddarlık; kaba, vahşice davranış"
+  },
+  {
+   "word": "gewinnspiel",
+   "pos": "noun",
+   "text": "ödüllü yarışma, çekiliş"
+  },
+  {
+   "word": "broterwerb",
+   "pos": "noun",
+   "text": "geçim, ekmek parası, geçim kaynağı"
+  },
+  {
+   "word": "Wirrungen",
+   "pos": "noun",
+   "text": "(edebî) karışıklık, çapraşıklık, içinden çıkılmaz durum; (Irrungen und Wirrungen) hatalar ve karmaşalar, iniş çıkışlar"
+  },
+  {
+   "word": "paukenschlag",
+   "pos": "noun",
+   "text": "timpani vuruşu, davul vuruşu; bomba etkisi yaratan olay, büyük sürpriz"
+  },
+  {
+   "word": "gegenwirkung",
+   "pos": "noun",
+   "text": "karşı etki, tepki"
+  },
+  {
+   "word": "beschwerdefrei",
+   "pos": "adj",
+   "text": "şikâyeti olmayan, ağrısız sızısız, rahatsızlığı geçmiş (hasta)"
+  },
+  {
+   "word": "küstenregion",
+   "pos": "noun",
+   "text": "kıyı bölgesi, sahil bölgesi"
+  },
+  {
+   "word": "unterkategorie",
+   "pos": "noun",
+   "text": "alt kategori, alt sınıf"
+  },
+  {
+   "word": "vorleser",
+   "pos": "noun",
+   "text": "sesli okuyan kişi, okuyucu (erkek)"
+  },
+  {
+   "word": "proteinsynthese",
+   "pos": "noun",
+   "text": "protein sentezi"
+  },
+  {
+   "word": "egozentrik",
+   "pos": "noun",
+   "text": "benmerkezcilik"
+  },
+  {
+   "word": "widerwille",
+   "pos": "noun",
+   "text": "tiksinti, iğrenme, şiddetli hoşnutsuzluk; isteksizlik, gönülsüzlük"
+  },
+  {
+   "word": "marktnische",
+   "pos": "noun",
+   "text": "pazar boşluğu, niş pazar"
+  },
+  {
+   "text": "(olumsuz) (auf Neudeutsch) yeni moda deyişle, günümüz Almancasıyla; günümüz Almancasına özgü; Almanya'daki yeni yaşam tarzına özgü",
+   "word": "neudeutsch",
+   "pos": "adj"
+  },
+  {
+   "word": "korrigierbar",
+   "pos": "adj",
+   "text": "düzeltilebilir"
+  },
+  {
+   "word": "arzthelferin",
+   "pos": "noun",
+   "text": "muayenehane asistanı, doktor yardımcısı (kadın)"
+  },
+  {
+   "word": "straßenbeleuchtung",
+   "pos": "noun",
+   "text": "sokak aydınlatması"
+  },
+  {
+   "text": "grev; (esk.) (Ausstände) tahsil edilmemiş alacaklar; (yöresel, Avusturya, esk.) işten, okuldan ayrılış; (yöresel, Avusturya) veda partisi",
+   "word": "ausstand",
+   "pos": "noun"
+  },
+  {
+   "word": "gesamtmasse",
+   "pos": "noun",
+   "text": "toplam kütle, toplam ağırlık; bütün, toplam miktar"
+  },
+  {
+   "word": "einschreibung",
+   "pos": "noun",
+   "text": "kayıt, kaydolma (okul, kurs vb.); üniversiteye kayıt; (listeye, deftere) yazma, kaydetme"
+  },
+  {
+   "text": "(edebî) bolluk içinde yaşam, refah içinde rahat ve lüks hayat",
+   "word": "wohlleben",
+   "pos": "noun"
+  },
+  {
+   "word": "telegraphie",
+   "pos": "noun",
+   "text": "telgrafçılık, telgrafla haberleşme"
+  },
+  {
+   "word": "wassertiefe",
+   "pos": "noun",
+   "text": "su derinliği"
+  },
+  {
+   "word": "gesundheitsschädlich",
+   "pos": "adj",
+   "text": "sağlığa zararlı"
+  },
+  {
+   "word": "blocksatz",
+   "pos": "noun",
+   "text": "iki yana yaslı dizgi, blok dizgi (matbaacılık, metin düzeni)"
+  },
+  {
+   "word": "ruhelosigkeit",
+   "pos": "noun",
+   "text": "huzursuzluk, tedirginlik, yerinde duramama"
+  },
+  {
+   "word": "unnachgiebigkeit",
+   "pos": "noun",
+   "text": "boyun eğmezlik, taviz vermezlik, uzlaşmazlık, katılık"
+  },
+  {
+   "text": "küçük dişli çark, pinyon dişlisi (teknik, bisiklet vb.)",
+   "word": "ritzel",
+   "pos": "noun"
+  },
+  {
+   "word": "ehrendoktor",
+   "pos": "noun",
+   "text": "fahrî doktora unvanı; fahrî doktor (unvan sahibi)"
+  },
+  {
+   "text": "(bir zamanı) geçirmek; (konuş.) (parayı) geçimi için harcamak, yiyip bitirmek",
+   "word": "verleben",
+   "pos": "verb"
+  },
+  {
+   "word": "sonderzug",
+   "pos": "noun",
+   "text": "özel tren, ek sefer treni"
+  },
+  {
+   "text": "noktalarla işaretlemek, nokta nokta doldurmak, noktalı yapmak; (tıp) ponksiyon yapmak; (müz.) (notayı) noktalı yapmak",
+   "word": "punktieren",
+   "pos": "verb"
+  },
+  {
+   "word": "pflichtlektüre",
+   "pos": "noun",
+   "text": "okunması zorunlu kitap, zorunlu okuma; mutlaka okunması gereken eser"
+  },
+  {
+   "word": "aufnahmefähig",
+   "pos": "adj",
+   "text": "algılamaya, öğrenmeye hazır, kafası alacak durumda; (bir şeyi) alabilecek, kabul edebilecek durumda (pazar vb.)"
+  },
+  {
+   "word": "neueinsteiger",
+   "pos": "noun",
+   "text": "bir alana, mesleğe, piyasaya yeni giren kimse, yeni başlayan (erkek)"
+  },
+  {
+   "word": "zugluft",
+   "pos": "noun",
+   "text": "hava cereyanı, cereyan"
+  },
+  {
+   "text": "(tıp) cenin, ana karnındaki bebek, fetüs",
+   "word": "leibesfrucht",
+   "pos": "noun"
+  },
+  {
+   "text": "kalabalık, izdiham, kargaşa; (olumsuz) durmadan eşeleme, karıştırma",
+   "word": "gewühl",
+   "pos": "noun"
+  },
+  {
+   "word": "vierjähriger",
+   "pos": "noun",
+   "text": "dört yaşında çocuk (erkek); dört yaşında hayvan (at vb.)"
+  },
+  {
+   "text": "(konuş.) uzun süre popülerliğini koruyan şey (film, şarkı vb.), gündemden düşmeyen konu; sürekli yanan soba; (esk., şaka yollu) uzun öpüşme",
+   "word": "dauerbrenner",
+   "pos": "noun"
+  },
+  {
+   "word": "gefühllosigkeit",
+   "pos": "noun",
+   "text": "duygusuzluk, duyarsızlık, katı yüreklilik; hissizlik, uyuşukluk (el, ayak vb.)"
+  },
+  {
+   "text": "aşırı germek, fazla esnetmek (kas, bağ, lastik vb.); aşırı zorlamak (kural, kavram vb.)",
+   "word": "überdehnen",
+   "pos": "verb"
+  },
+  {
+   "word": "luftlinie",
+   "pos": "noun",
+   "text": "kuş uçuşu mesafe, iki nokta arasındaki düz çizgi"
+  },
+  {
+   "text": "sakin, huzurlu, dingin (yaşam, yer); düşünceli, tefekküre dalmış; tefekküre dayalı (din)",
+   "word": "beschaulich",
+   "pos": "adj"
+  },
+  {
+   "word": "flächeninhalt",
+   "pos": "noun",
+   "text": "alan, yüzölçümü"
+  },
+  {
+   "word": "innensenator",
+   "pos": "noun",
+   "text": "içişleri senatörü (Berlin, Hamburg ve Bremen eyaletlerinde içişleri bakanı) (erkek)"
+  },
+  {
+   "text": "hiçbir şey yapmadan beklemek, sabırla beklemek",
+   "word": "zuwarten",
+   "pos": "verb"
+  },
+  {
+   "text": "iç, içteki, içerideki; (konuş.) (in- und auswendig kennen) en ince ayrıntısına kadar bilmek",
+   "word": "inwendig",
+   "pos": "adj"
+  },
+  {
+   "text": "odaların yerleşimi, mekânın bölümlere ayrılması (konut, bina); alanın kullanımı (top oyunlarında, sahada)",
+   "word": "raumaufteilung",
+   "pos": "noun"
+  },
+  {
+   "word": "glaubensartikel",
+   "pos": "noun",
+   "text": "inanç esası, iman maddesi (bir dinin inanç ilkelerinden her biri)"
+  },
+  {
+   "text": "takım (mobilya, iç çamaşırı vb.), set; garnitür, süsleme (yemek, giysi); (die erste Garnitur) en iyiler, birinci kadro",
+   "word": "garnitur",
+   "pos": "noun"
+  },
+  {
+   "text": "(tar.) dragon, hafif süvari askeri; (esk., konuş., olumsuz) kaba saba, sert kadın; ceket, palto sırtındaki kemer (özellikle Avusturya'da)",
+   "word": "dragoner",
+   "pos": "noun"
+  },
+  {
+   "word": "hautpflege",
+   "pos": "noun",
+   "text": "cilt bakımı"
+  },
+  {
+   "word": "existenzangst",
+   "pos": "noun",
+   "text": "geçim kaygısı, maddî varlığını yitirme korkusu; varoluş kaygısı"
+  },
+  {
+   "word": "dampfkessel",
+   "pos": "noun",
+   "text": "buhar kazanı"
+  },
+  {
+   "word": "provinzhauptstadt",
+   "pos": "noun",
+   "text": "il merkezi, eyalet merkezi"
+  },
+  {
+   "text": "pürüzsüzlük, düzgünlük; kayganlık, buzlanma (yolda); (olumsuz) yapmacık kibarlık, yağcılık (davranış, söz)",
+   "word": "glätte",
+   "pos": "noun"
+  },
+  {
+   "word": "zweckentfremden",
+   "pos": "verb",
+   "text": "(bir şeyi) amacı dışında kullanmak"
+  },
+  {
+   "word": "nachbarstaat",
+   "pos": "noun",
+   "text": "komşu devlet, komşu ülke"
+  },
+  {
+   "word": "rollstuhlfahrer",
+   "pos": "noun",
+   "text": "tekerlekli sandalye kullanan kimse (erkek)"
+  },
+  {
+   "text": "alışılmışın dışında düşünen kimse, aykırı düşünür; Querdenken hareketi taraftarı (korona önlemleri ve aşı karşıtı)",
+   "word": "querdenker",
+   "pos": "noun"
+  },
+  {
+   "word": "unauffälligkeit",
+   "pos": "noun",
+   "text": "göze batmama, dikkat çekmeme, sadelik"
+  },
+  {
+   "word": "inselgruppe",
+   "pos": "noun",
+   "text": "takımada, adalar grubu"
+  },
+  {
+   "word": "stichprobenartig",
+   "pos": "adj",
+   "text": "örnekleme yoluyla yapılan, rastgele seçilerek (denetim vb.)"
+  },
+  {
+   "text": "kaza, hasar (gemi, uçak); avarya (gemi, yük); arıza, hasar (büyük makine, tesis); (Avusturya) trafik kazası",
+   "word": "havarie",
+   "pos": "noun"
+  },
+  {
+   "word": "hitliste",
+   "pos": "noun",
+   "text": "hit listesi, en popüler şarkılar listesi; en çok tutulanlar listesi"
+  },
+  {
+   "word": "immunreaktion",
+   "pos": "noun",
+   "text": "bağışıklık tepkisi, immün yanıt"
+  },
+  {
+   "word": "grenzstadt",
+   "pos": "noun",
+   "text": "sınır kenti, sınır şehri"
+  },
+  {
+   "word": "buchautor",
+   "pos": "noun",
+   "text": "kitap yazarı (erkek)"
+  },
+  {
+   "word": "solarzelle",
+   "pos": "noun",
+   "text": "güneş pili, güneş hücresi"
+  },
+  {
+   "word": "gesamtpaket",
+   "pos": "noun",
+   "text": "paketin bütünü, toplu paket (önlemler, teklifler, hizmetler vb.)"
+  },
+  {
+   "word": "atemrhythmus",
+   "pos": "noun",
+   "text": "solunum ritmi, nefes ritmi"
+  },
+  {
+   "word": "beklagter",
+   "pos": "noun",
+   "text": "(huk.) davalı (erkek)"
+  },
+  {
+   "text": "(bir yeri) yürüyerek baştan başa dolaşmak, yürüyüşle katetmek; ara vermeden yürümek",
+   "word": "durchwandern",
+   "pos": "verb"
+  },
+  {
+   "word": "kunstraub",
+   "pos": "noun",
+   "text": "sanat eseri hırsızlığı"
+  },
+  {
+   "word": "freigelegt",
+   "pos": "adj",
+   "text": "(freigelegt) açığa çıkarılmış, ortaya çıkarılmış (kazıda, toprak altından vb.); üstü açılmış"
+  },
+  {
+   "word": "verwandtschaftsgrad",
+   "pos": "noun",
+   "text": "akrabalık derecesi"
+  },
+  {
+   "word": "berufsaussicht",
+   "pos": "noun",
+   "text": "meslekî gelecek, bir meslekte iş bulma ve ilerleme olanağı"
+  },
+  {
+   "text": "(edebî) ince su akıntısı, küçük dere; (edebî) ince ince akan sıvı (kan, ter, gözyaşı vb.)",
+   "word": "rinnsal",
+   "pos": "noun"
+  },
+  {
+   "text": "maden yatağı, yatak (yer biliminde); (edebî) yatacak yer, döşek; depolama yeri (atık vb.)",
+   "word": "lagerstätte",
+   "pos": "noun"
+  },
+  {
+   "text": "şimdilik hayal, ancak uzak gelecekte gerçekleşebilecek şey",
+   "word": "zukunftsmusik",
+   "pos": "noun"
+  },
+  {
+   "word": "spielsucht",
+   "pos": "noun",
+   "text": "kumar bağımlılığı, oyun bağımlılığı"
+  },
+  {
+   "word": "verkrusten",
+   "pos": "verb",
+   "text": "kabuk bağlamak, kabuklaşmak; (mec.) katılaşmak, esnekliğini yitirmek (yapılar, düşünceler vb.)"
+  },
+  {
+   "word": "arbeitseinstellung",
+   "pos": "noun",
+   "text": "işe karşı tutum, çalışma anlayışı; işi bırakma, iş durdurma, grev"
+  },
+  {
+   "word": "gleichmütig",
+   "pos": "adj",
+   "text": "soğukkanlı, sakin, istifini bozmayan, kayıtsız"
+  },
+  {
+   "word": "stadtleben",
+   "pos": "noun",
+   "text": "şehir hayatı, kent yaşamı"
+  },
+  {
+   "word": "kopfarbeit",
+   "pos": "noun",
+   "text": "kafa işi, zihinsel çalışma, fikir işi"
+  },
+  {
+   "word": "schweißdrüse",
+   "pos": "noun",
+   "text": "ter bezi"
+  },
+  {
+   "text": "kumanda merkezi, kontrol merkezi (teknik); (mec.) bir şeyin yönetildiği merkez, karar merkezi",
+   "word": "schaltzentrale",
+   "pos": "noun"
+  },
+  {
+   "text": "(tar.) \"ırkı lekeleme\" (Nazi döneminde \"Ari\" kişilerle Yahudiler vb. arasındaki cinsel ilişki için suç terimi)",
+   "word": "rassenschande",
+   "pos": "noun"
+  },
+  {
+   "word": "mittelhirn",
+   "pos": "noun",
+   "text": "orta beyin"
+  },
+  {
+   "word": "küstenlinie",
+   "pos": "noun",
+   "text": "kıyı şeridi, sahil çizgisi"
+  },
+  {
+   "text": "emekli (erkek), emekli memur; (İsviçre) pansiyoner, pansiyonda kalan kişi",
+   "word": "pensionär",
+   "pos": "noun"
+  },
+  {
+   "text": "(esk.) korkuluk, öcü; (olumsuz) gözdağı için şişirilmiş tehdit, öcü; (olumsuz) kukla, iradesiz kişi",
+   "word": "popanz",
+   "pos": "noun"
+  },
+  {
+   "word": "sportartikel",
+   "pos": "noun",
+   "text": "spor malzemesi, spor ürünü"
+  },
+  {
+   "word": "durststrecke",
+   "pos": "noun",
+   "text": "zor dönem, sıkıntılı dönem (para, başarı vb. yokluğu)"
+  },
+  {
+   "word": "hitlergruß",
+   "pos": "noun",
+   "text": "Hitler selamı, Nazi selamı"
+  },
+  {
+   "word": "bildergeschichte",
+   "pos": "noun",
+   "text": "resimli öykü, resimli hikâye"
+  },
+  {
+   "text": "sahnede partnerine replik veren, espriye zemin hazırlayan oyuncu; fikir veren, tartışmaya konu ve ipucu sağlayan kişi (mecazi)",
+   "word": "stichwortgeber",
+   "pos": "noun"
+  },
+  {
+   "word": "datenautobahn",
+   "pos": "noun",
+   "text": "bilgi otoyolu (hızlı veri ağı, internet)"
+  },
+  {
+   "word": "lichtwelle",
+   "pos": "noun",
+   "text": "ışık dalgası"
+  },
+  {
+   "word": "hebelarm",
+   "pos": "noun",
+   "text": "kaldıraç kolu, moment kolu (fizikte)"
+  },
+  {
+   "word": "nebelschwaden",
+   "pos": "noun",
+   "text": "sis bulutu, sis kümesi"
+  },
+  {
+   "word": "mattigkeit",
+   "pos": "noun",
+   "text": "bitkinlik, halsizlik, yorgunluk"
+  },
+  {
+   "word": "judenhass",
+   "pos": "noun",
+   "text": "Yahudi düşmanlığı, Yahudilere karşı nefret"
+  },
+  {
+   "word": "herdplatte",
+   "pos": "noun",
+   "text": "ocak gözü, ocak plakası"
+  },
+  {
+   "text": "itici güç, harekete geçiren güç; tahrik gücü (teknikte); kabarma gücü (maya, hamur için)",
+   "word": "triebkraft",
+   "pos": "noun"
+  },
+  {
+   "word": "holistisch",
+   "pos": "adj",
+   "text": "bütüncül, holistik"
+  },
+  {
+   "word": "antifaschist",
+   "pos": "noun",
+   "text": "antifaşist (erkek), faşizm karşıtı"
+  },
+  {
+   "word": "bezuschussen",
+   "pos": "verb",
+   "text": "(bir şeyi, birini) sübvanse etmek, maddî destek vermek, ödenek vermek"
+  },
+  {
+   "word": "magenbeschwerde",
+   "pos": "noun",
+   "text": "mide rahatsızlığı, mide şikâyeti"
+  },
+  {
+   "word": "haushaltsausschuss",
+   "pos": "noun",
+   "text": "bütçe komisyonu (parlamentoda)"
+  },
+  {
+   "word": "alkali",
+   "pos": "noun",
+   "text": "alkali"
+  },
+  {
+   "text": "gözyaşı vadisi, acılarla dolu dünya; sefalet ve sıkıntı yeri",
+   "word": "jammertal",
+   "pos": "noun"
+  },
+  {
+   "word": "winterzeit",
+   "pos": "noun",
+   "text": "kış mevsimi, kış zamanı; kış saati (yaz saatinin karşıtı)"
+  },
+  {
+   "word": "faxnummer",
+   "pos": "noun",
+   "text": "faks numarası"
+  },
+  {
+   "text": "kötüye kullanım niteliğinde, amacı dışında (kullanım); usulsüz, haksız",
+   "word": "missbräuchlich",
+   "pos": "adj"
+  },
+  {
+   "text": "tam sahiplik, bir şeye tümüyle sahip olma; (im Vollbesitz seiner Kräfte) tüm gücü, sağlığı yerinde olma",
+   "word": "vollbesitz",
+   "pos": "noun"
+  },
+  {
+   "text": "ekili arazi, işlenmiş toprak; köklü ve zengin kültürü olan ülke",
+   "word": "kulturland",
+   "pos": "noun"
+  },
+  {
+   "text": "finans direktörü, malî işlerden sorumlu yönetim kurulu üyesi",
+   "word": "finanzvorstand",
+   "pos": "noun"
+  },
+  {
+   "word": "studierzimmer",
+   "pos": "noun",
+   "text": "çalışma odası (okuma, araştırma için)"
+  },
+  {
+   "word": "kühlwasser",
+   "pos": "noun",
+   "text": "soğutma suyu (motor, reaktör vb.)"
+  },
+  {
+   "word": "konfiszierung",
+   "pos": "noun",
+   "text": "el koyma, müsadere"
+  },
+  {
+   "text": "(birine, bir şeye bir şeyi) yüklemek, üstüne çok eşya yüklemek",
+   "word": "bepacken",
+   "pos": "verb"
+  },
+  {
+   "word": "aufflackern",
+   "pos": "verb",
+   "text": "birden parlamak, alevlenmek (ateş, ışık); yeniden alevlenmek, baş göstermek (çatışma, duygu vb.)"
+  },
+  {
+   "word": "abfallstoff",
+   "pos": "noun",
+   "text": "atık madde"
+  },
+  {
+   "word": "inserent",
+   "pos": "noun",
+   "text": "ilan veren, reklam veren (gazete, dergide)"
+  },
+  {
+   "text": "kötü koku, ter ve beden kokusu, buğu; buhar, koku ya da gaz salma (beden, madde)",
+   "word": "ausdünstung",
+   "pos": "noun"
+  },
+  {
+   "word": "arbeitseifer",
+   "pos": "noun",
+   "text": "çalışma şevki, iş aşkı, çalışkanlık"
+  },
+  {
+   "text": "(müz.) (bir şarkıyı) söylemeye, çalmaya başlamak; (müz.) tonu vermek, sesi belirli biçimde çıkarmak; belirli bir tonlamayla söylemek",
+   "word": "intonieren",
+   "pos": "verb"
+  },
+  {
+   "word": "menschenrechtsorganisation",
+   "pos": "noun",
+   "text": "insan hakları örgütü"
+  },
+  {
+   "word": "mutterboden",
+   "pos": "noun",
+   "text": "üst toprak, verimli toprak tabakası"
+  },
+  {
+   "word": "ordnungsliebe",
+   "pos": "noun",
+   "text": "düzen sevgisi, düzenlilik"
+  },
+  {
+   "word": "computerbildschirm",
+   "pos": "noun",
+   "text": "bilgisayar ekranı"
+  },
+  {
+   "word": "verscheiden",
+   "pos": "verb",
+   "text": "(edebî) ölmek, vefat etmek, son nefesini vermek"
+  },
+  {
+   "word": "einwärts",
+   "pos": "adv",
+   "text": "içeriye doğru, içe doğru"
+  },
+  {
+   "word": "restaurator",
+   "pos": "noun",
+   "text": "restoratör, restorasyon uzmanı (erkek)"
+  },
+  {
+   "word": "nationalflagge",
+   "pos": "noun",
+   "text": "ulusal bayrak"
+  },
+  {
+   "text": "kalabalık, küme, yığın (insan, hayvan, araç); ana grup, peloton (yarışta); askerî araç ya da savaş uçağı birliği",
+   "word": "pulk",
+   "pos": "noun"
+  },
+  {
+   "word": "rechenfehler",
+   "pos": "noun",
+   "text": "hesap hatası"
+  },
+  {
+   "text": "muhabir (kadın); ticarî yazışma görevlisi (kadın)",
+   "word": "korrespondentin",
+   "pos": "noun"
+  },
+  {
+   "text": "atıcılık şenliği, atış yarışmalı geleneksel halk şenliği; (spor) çok gollü maç",
+   "word": "schützenfest",
+   "pos": "noun"
+  },
+  {
+   "word": "knochengewebe",
+   "pos": "noun",
+   "text": "kemik dokusu"
+  },
+  {
+   "word": "altsteinzeit",
+   "pos": "noun",
+   "text": "Eski Taş Çağı, Paleolitik Çağ"
+  },
+  {
+   "word": "betriebsanleitung",
+   "pos": "noun",
+   "text": "kullanma kılavuzu, işletme talimatı"
+  },
+  {
+   "word": "gerötet",
+   "pos": "adj",
+   "text": "kızarmış, kızarık (göz, yüz, cilt)"
+  },
+  {
+   "word": "fernsehturm",
+   "pos": "noun",
+   "text": "televizyon kulesi"
+  },
+  {
+   "word": "menschenschlag",
+   "pos": "noun",
+   "text": "insan tipi, (belirli bir yörenin) insanları, soy"
+  },
+  {
+   "word": "gesellschaftsspiel",
+   "pos": "noun",
+   "text": "grup oyunu, kutu oyunu (birkaç kişiyle oynanan oyun)"
+  },
+  {
+   "text": "(konuş.) bir şeyle uzun uzun uğraşıp kurcalayan, ince işlerle uğraşmayı seven kimse (erkek)",
+   "word": "tüftler",
+   "pos": "noun"
+  },
+  {
+   "word": "verzögerungstaktik",
+   "pos": "noun",
+   "text": "oyalama taktiği, geciktirme taktiği"
+  },
+  {
+   "word": "freihafen",
+   "pos": "noun",
+   "text": "serbest liman"
+  },
+  {
+   "word": "tierquälerei",
+   "pos": "noun",
+   "text": "hayvanlara eziyet, hayvan işkencesi"
+  },
+  {
+   "text": "(olumsuz) göstermelik dava, gösteri davası (siyasî, propaganda amaçlı)",
+   "word": "schauprozess",
+   "pos": "noun"
+  },
+  {
+   "word": "eismeer",
+   "pos": "noun",
+   "text": "kutup denizi, buz denizi (Arktik, Antarktik)"
+  },
+  {
+   "word": "bezüglich",
+   "pos": "adj",
+   "text": "(auf etwas bezüglich) (bir şeyle) ilgili, (bir şeye) ilişkin; ilgi bildiren (dil bilgisinde: ilgi zamiri)"
+  },
+  {
+   "word": "oberdeck",
+   "pos": "noun",
+   "text": "üst güverte; üst kat (çift katlı otobüste)"
+  },
+  {
+   "word": "militärjunta",
+   "pos": "noun",
+   "text": "askerî cunta"
+  },
+  {
+   "word": "abhärtung",
+   "pos": "noun",
+   "text": "dayanıklı hale getirme, güçlendirme (soğuğa, hastalığa karşı); dayanıklılık"
+  },
+  {
+   "text": "her şeyi ceza görmeden söyleyip yapabilme serbestliği (soytarı gibi)",
+   "word": "narrenfreiheit",
+   "pos": "noun"
+  },
+  {
+   "word": "schutzimpfung",
+   "pos": "noun",
+   "text": "koruyucu aşı, aşılama"
+  },
+  {
+   "word": "flächenbrand",
+   "pos": "noun",
+   "text": "geniş alana yayılan yangın; hızla yayılan çatışma, kriz (savaş vb.)"
+  },
+  {
+   "text": "(olumsuz) sinsilik, kurnazlık, hilekârlık; sinsice davranış, hile",
+   "word": "verschlagenheit",
+   "pos": "noun"
+  },
+  {
+   "word": "algorithmisch",
+   "pos": "adj",
+   "text": "algoritmik, algoritmaya dayalı"
+  },
+  {
+   "word": "akkordarbeit",
+   "pos": "noun",
+   "text": "parça başı iş, götürü iş"
+  },
+  {
+   "word": "lähmungserscheinung",
+   "pos": "noun",
+   "text": "felç belirtisi, felç bulgusu"
+  },
+  {
+   "text": "(edebî) ahlakî düşkünlük, ahlaksızlık, alçaklık",
+   "word": "verworfenheit",
+   "pos": "noun"
+  },
+  {
+   "word": "kameradschaftlich",
+   "pos": "adj",
+   "text": "arkadaşça, dostça, yoldaşça"
+  },
+  {
+   "word": "bruttogewinn",
+   "pos": "noun",
+   "text": "brüt kâr"
+  },
+  {
+   "word": "klimakatastrophe",
+   "pos": "noun",
+   "text": "iklim felaketi"
+  },
+  {
+   "word": "wutentbrannt",
+   "pos": "adj",
+   "text": "öfkeden kudurmuş, hiddetten köpürmüş; öfkeyle, hiddetle"
+  },
+  {
+   "word": "mikrometer",
+   "pos": "noun",
+   "text": "mikrometre (metrenin milyonda biri); mikrometre (hassas ölçü aleti)"
+  },
+  {
+   "word": "glückauf",
+   "pos": "intj",
+   "text": "uğurlu olsun!, sağ salim çık! (madencilerin geleneksel selamı)"
+  },
+  {
+   "word": "fehldiagnose",
+   "pos": "noun",
+   "text": "yanlış teşhis, hatalı tanı"
+  },
+  {
+   "text": "kenar süsü, şerit, dantel ya da kürk (giyside); bir alandaki av hayvanı, çiftlik hayvanı ya da balık sayısı",
+   "word": "besatz",
+   "pos": "noun"
+  },
+  {
+   "word": "schutzbehauptung",
+   "pos": "noun",
+   "text": "kendini aklamak için öne sürülen (çoğu zaman asılsız) iddia, savunma amaçlı yalan"
+  },
+  {
+   "word": "landmasse",
+   "pos": "noun",
+   "text": "kara kütlesi"
+  },
+  {
+   "word": "stahlkonstruktion",
+   "pos": "noun",
+   "text": "çelik konstrüksiyon, çelik yapı"
+  },
+  {
+   "word": "stumpfheit",
+   "pos": "noun",
+   "text": "körlük (bıçak vb.); donukluk, matlık; ilgisizlik, duygusuzluk, uyuşukluk"
+  },
+  {
+   "word": "rieseln",
+   "pos": "verb",
+   "text": "(su, kum vb.) ince ince akmak, süzülmek; (kar) ince ince yağmak; (ürperti) sırttan aşağı inmek"
+  },
+  {
+   "text": "(huk., esk.) istinaf mahkemesi (bugün daha çok İsviçre ve başka ülkelerin mahkemeleri için)",
+   "word": "appellationsgericht",
+   "pos": "noun"
+  },
+  {
+   "word": "einzelunterricht",
+   "pos": "noun",
+   "text": "özel ders, birebir ders"
+  },
+  {
+   "word": "geschmacklich",
+   "pos": "adj",
+   "text": "tat bakımından, tatla ilgili; zevk bakımından, estetik zevkle ilgili"
+  },
+  {
+   "word": "feuerschein",
+   "pos": "noun",
+   "text": "ateşin ışığı, ateş parıltısı; yangın kızıllığı (gökyüzünde)"
+  },
+  {
+   "word": "wundertäter",
+   "pos": "noun",
+   "text": "mucize gösteren kişi, keramet sahibi (erkek)"
+  },
+  {
+   "text": "(yöresel, esk.) halat yapılan uzun düz alan, halat imalathanesi; Hamburg'da ünlü eğlence caddesi (özel ad)",
+   "word": "reeperbahn",
+   "pos": "noun"
+  },
+  {
+   "word": "lebensfeindlich",
+   "pos": "adj",
+   "text": "yaşama elverişsiz, canlılara düşman (ortam); hayata düşman, yaşamı reddeden (görüş vb.)"
+  },
+  {
+   "word": "theaterbühne",
+   "pos": "noun",
+   "text": "tiyatro sahnesi"
+  },
+  {
+   "word": "schaffensphase",
+   "pos": "noun",
+   "text": "yaratıcı dönem, üretken dönem (sanatçının)"
+  },
+  {
+   "word": "belagerer",
+   "pos": "noun",
+   "text": "kuşatan, muhasara eden (asker, ordu)"
+  },
+  {
+   "word": "bestreitbar",
+   "pos": "adj",
+   "text": "tartışılabilir, itiraz edilebilir, karşı çıkılabilir"
+  },
+  {
+   "word": "tilde",
+   "pos": "noun",
+   "text": "tilde (ñ gibi harflerin üstündeki ~ işareti); sözlüklerde yineleme işareti (~)"
+  },
+  {
+   "word": "mechanisieren",
+   "pos": "verb",
+   "text": "makineleştirmek, mekanize etmek"
+  },
+  {
+   "word": "tragikomödie",
+   "pos": "noun",
+   "text": "trajikomedi"
+  },
+  {
+   "word": "stellenvermittlung",
+   "pos": "noun",
+   "text": "iş bulma, işe yerleştirme; iş bulma kurumu, istihdam bürosu"
+  },
+  {
+   "word": "wartefrist",
+   "pos": "noun",
+   "text": "bekleme süresi"
+  },
+  {
+   "word": "parteilos",
+   "pos": "adj",
+   "text": "partisiz, hiçbir partiye üye olmayan, bağımsız"
+  },
+  {
+   "word": "ackerboden",
+   "pos": "noun",
+   "text": "tarım toprağı, ekilebilir toprak; tarla"
+  },
+  {
+   "text": "düzenini bozmak, dağıtmak, çözülmesine yol açmak",
+   "word": "desorganisieren",
+   "pos": "verb"
+  },
+  {
+   "word": "kreuzchen",
+   "pos": "noun",
+   "text": "küçük haç; çarpı işareti (oy pusulasında vb.)"
+  },
+  {
+   "word": "sehnsüchtig",
+   "pos": "adj",
+   "text": "özlem dolu, hasret dolu; özlemle, hasretle"
+  },
+  {
+   "text": "konsolos yardımcısı (erkek)",
+   "word": "vizekonsul",
+   "pos": "noun"
+  },
+  {
+   "text": "perakende satış, tek tek satış; tek nüsha satışı (gazete vb.)",
+   "word": "einzelverkauf",
+   "pos": "noun"
+  },
+  {
+   "text": "hami, akıl hocası; (Avusturya, yöresel) koruyucu baba, çocuğu yetiştiren baba",
+   "word": "ziehvater",
+   "pos": "noun"
+  },
+  {
+   "word": "hemdkragen",
+   "pos": "noun",
+   "text": "gömlek yakası"
+  },
+  {
+   "text": "(edebî) keder, hüzün, üzüntü",
+   "word": "betrübnis",
+   "pos": "noun"
+  },
+  {
+   "word": "druckbehälter",
+   "pos": "noun",
+   "text": "basınçlı kap, basınçlı tank"
+  },
+  {
+   "word": "beelzebub",
+   "pos": "noun",
+   "text": "şeytan, şeytanların başı; (den Teufel mit dem Beelzebub austreiben) bir kötülüğü daha büyüğüyle gidermek"
+  },
+  {
+   "word": "bürohaus",
+   "pos": "noun",
+   "text": "büro binası, ofis binası, iş hanı"
+  },
+  {
+   "text": "(bir suçtan, sırdan) haberdar olma, sırra ortak olma",
+   "word": "mitwisserschaft",
+   "pos": "noun"
+  },
+  {
+   "text": "(edebî) sevinci gölgeleyen şey, işin acı yanı, tatsız nokta",
+   "word": "wermutstropfen",
+   "pos": "noun"
+  },
+  {
+   "text": "(olumsuz) (birini) ideolojik olarak şartlandırmak, beynini yıkamak, telkinle yönlendirmek",
+   "word": "indoktrinieren",
+   "pos": "verb"
+  },
+  {
+   "word": "fliehkraft",
+   "pos": "noun",
+   "text": "merkezkaç kuvveti"
+  },
+  {
+   "word": "morgenstunde",
+   "pos": "noun",
+   "text": "sabah saati; sabahın erken saatleri (çoğulda)"
+  },
+  {
+   "word": "vorauseilen",
+   "pos": "verb",
+   "text": "önden koşmak, aceleyle önden gitmek; (mec.) (birinden, bir şeyden) önce yayılmak, önüne geçmek (ün, söylenti vb.)"
+  },
+  {
+   "word": "abendgebet",
+   "pos": "noun",
+   "text": "akşam duası"
+  },
+  {
+   "word": "jähren",
+   "pos": "verb",
+   "text": "(sich jähren) yıl dönümü olmak, (bir olayın) üzerinden bir yıl ya da birkaç yıl geçmek"
+  },
+  {
+   "word": "kunsthandwerker",
+   "pos": "noun",
+   "text": "el sanatları ustası, zanaatkâr (erkek)"
+  },
+  {
+   "word": "doppeladler",
+   "pos": "noun",
+   "text": "çift başlı kartal (armada)"
+  },
+  {
+   "word": "luftweg",
+   "pos": "noun",
+   "text": "hava yolu, havadan ulaşım; (auf dem Luftweg) hava yoluyla, uçakla; solunum yolları (çoğulda)"
+  },
+  {
+   "text": "(bir şeyi) dönüştürmek, başka bir amaca ya da sisteme uyarlamak (makine, araç vb.); yeni silah ve teçhizatla donatmak (askerî birlik)",
+   "word": "umrüsten",
+   "pos": "verb"
+  },
+  {
+   "text": "(edebî, esk.) yapışkan, koyu kıvamlı sıvı; koyu tatlı özsu, ham bal",
+   "word": "seim",
+   "pos": "noun"
+  },
+  {
+   "text": "parçalamak, dağıtmak, bütünlüğünü bozmak; (yaz.) bütünleşmeyi engellemek; (sich desintegrieren) dağılmak, çözülmek",
+   "word": "desintegrieren",
+   "pos": "verb"
+  },
+  {
+   "text": "(edebî) köpürerek kabarmak, çarpıp kırılmak (dalgalar); (edebî, mec.) gürlemek, dalga dalga yükselmek (alkış vb.); markalamak",
+   "word": "branden",
+   "pos": "verb"
+  },
+  {
+   "word": "wellblech",
+   "pos": "noun",
+   "text": "oluklu sac, dalgalı sac"
+  },
+  {
+   "word": "zwölftel",
+   "pos": "noun",
+   "text": "on ikide bir"
+  },
+  {
+   "word": "hochrot",
+   "pos": "adj",
+   "text": "kıpkırmızı, koyu kırmızı (yüz vb.)"
+  },
+  {
+   "word": "Aussiedlungen",
+   "pos": "noun",
+   "text": "yerinden etme, zorla göç ettirme, başka yere iskân"
+  },
+  {
+   "text": "ayartıcı, baştan çıkaran kişi (erkek); şeytan (Hristiyanlıkta)",
+   "word": "versucher",
+   "pos": "noun"
+  },
+  {
+   "word": "tierkreis",
+   "pos": "noun",
+   "text": "burçlar kuşağı, zodyak"
+  },
+  {
+   "word": "umorganisieren",
+   "pos": "verb",
+   "text": "yeniden düzenlemek, yeniden örgütlemek, yapısını değiştirmek"
+  },
+  {
+   "word": "zinserhöhung",
+   "pos": "noun",
+   "text": "faiz artışı, faiz oranının yükseltilmesi"
+  },
+  {
+   "word": "unverständlicherweise",
+   "pos": "adv",
+   "text": "anlaşılmaz bir şekilde, akıl almaz biçimde, nedense"
+  },
+  {
+   "text": "sert tedavi, ağır ilaçlarla tedavi; (konuş.) köklü çare, radikal önlem",
+   "word": "radikalkur",
+   "pos": "noun"
+  },
+  {
+   "word": "metallbearbeitung",
+   "pos": "noun",
+   "text": "metal işleme"
+  },
+  {
+   "word": "durchorganisieren",
+   "pos": "verb",
+   "text": "(bir şeyi) baştan sona, en ince ayrıntısına kadar örgütlemek, düzenlemek"
+  },
+  {
+   "text": "oyun tahtası (dama, satranç vb.); panya, pota tahtası (basketbolda)",
+   "word": "spielbrett",
+   "pos": "noun"
+  },
+  {
+   "word": "schreibwaren",
+   "pos": "noun",
+   "text": "kırtasiye, kırtasiye malzemesi"
+  },
+  {
+   "word": "entrechten",
+   "pos": "verb",
+   "text": "(birini) haklarından yoksun bırakmak, hakkını elinden almak"
+  },
+  {
+   "word": "mittelohrentzündung",
+   "pos": "noun",
+   "text": "orta kulak iltihabı"
+  },
+  {
+   "text": "(tar.) baş papaz, bir piskoposluk kilisesinin en kıdemli rahibi; protopapas (bugün Ortodoks kilisesinde unvan)",
+   "word": "erzpriester",
+   "pos": "noun"
+  },
+  {
+   "word": "wasserbehälter",
+   "pos": "noun",
+   "text": "su kabı, su deposu, su tankı"
+  },
+  {
+   "word": "verfinstern",
+   "pos": "verb",
+   "text": "karartmak, karanlığa boğmak; (sich verfinstern) kararmak; tutulmak (Güneş, Ay); (mec.) asılmak, kararmak (yüz, bakış)"
+  },
+  {
+   "word": "erstrangig",
+   "pos": "adj",
+   "text": "birinci derecede önemli, öncelikli; birinci sınıf, üstün nitelikli"
+  },
+  {
+   "word": "ermutigend",
+   "pos": "adj",
+   "text": "cesaret verici, yüreklendirici, umut verici"
+  },
+  {
+   "text": "(olumsuz) maceraperest, şansına güvenen fırsatçı",
+   "word": "glücksritter",
+   "pos": "noun"
+  },
+  {
+   "text": "aile dostu; (şaka yollu) evli kadının sevgilisi",
+   "word": "hausfreund",
+   "pos": "noun"
+  },
+  {
+   "word": "ungesühnt",
+   "pos": "adj",
+   "text": "cezasız kalmış, kefareti ödenmemiş (suç)"
+  },
+  {
+   "word": "statiker",
+   "pos": "noun",
+   "text": "statik mühendisi, yapı statiği uzmanı (erkek)"
+  },
+  {
+   "word": "einkaufszettel",
+   "pos": "noun",
+   "text": "alışveriş listesi"
+  },
+  {
+   "word": "gegenstoß",
+   "pos": "noun",
+   "text": "karşı saldırı, karşı hücum; (spor) kontra atak"
+  },
+  {
+   "word": "brautwerbung",
+   "pos": "noun",
+   "text": "kız isteme, evlenmek için bir kıza talip olma"
+  },
+  {
+   "text": "kapı boşluğu, kapı yeri (duvarda)",
+   "word": "türöffnung",
+   "pos": "noun"
+  },
+  {
+   "text": "(olumsuz) yama işi, derme çatma iş, yamalı bohça",
+   "word": "flickwerk",
+   "pos": "noun"
+  },
+  {
+   "word": "luftströmung",
+   "pos": "noun",
+   "text": "hava akımı"
+  },
+  {
+   "word": "verdattert",
+   "pos": "adj",
+   "text": "(konuş.) şaşkın, afallamış, şaşkına dönmüş"
+  },
+  {
+   "word": "staatsbegräbnis",
+   "pos": "noun",
+   "text": "devlet töreniyle cenaze, resmî cenaze töreni"
+  },
+  {
+   "word": "stahlträger",
+   "pos": "noun",
+   "text": "çelik kiriş, çelik putrel"
+  },
+  {
+   "text": "boğaz, dar deniz geçidi (özellikle İskandinavya'da)",
+   "word": "sund",
+   "pos": "noun"
+  },
+  {
+   "text": "(Avusturya, yöresel) akşam yemeği",
+   "word": "nachtmahl",
+   "pos": "noun"
+  },
+  {
+   "text": "konuşma tarzı, ağız, aksan; (ein falscher Zungenschlag) yanlış ifade; dilin hızlı hareketi; (müz.) dil vuruşu (nefesli çalgılarda)",
+   "word": "zungenschlag",
+   "pos": "noun"
+  },
+  {
+   "word": "fühlbar",
+   "pos": "adj",
+   "text": "hissedilir, belirgin, açıkça fark edilen; elle hissedilebilen"
+  },
+  {
+   "text": "(yaz.) (birini) tahta çıkarmak; (yaz.) (bir din adamını) törenle makamına oturtmak (başrahip, piskopos, papa)",
+   "word": "inthronisieren",
+   "pos": "verb"
+  },
+  {
+   "text": "yassı çörek, ince tatlı gözleme; yayılmış yumuşak kütle; inek tezeği; (yöresel) büyük ekmek ya da kek parçası",
+   "word": "fladen",
+   "pos": "noun"
+  },
+  {
+   "word": "kernmaterial",
+   "pos": "noun",
+   "text": "nükleer madde, bölünebilir madde"
+  },
+  {
+   "text": "kuzey ülkesi (özellikle İskandinav ülkeleri), kuzey bölgesi",
+   "word": "nordland",
+   "pos": "noun"
+  },
+  {
+   "word": "begradigen",
+   "pos": "verb",
+   "text": "(bir şeyi) düzleştirmek, düz bir hatta getirmek (nehir yatağı, yol, sınır vb.)"
+  },
+  {
+   "word": "viehherde",
+   "pos": "noun",
+   "text": "sığır sürüsü, hayvan sürüsü"
+  },
+  {
+   "text": "bulutlar, bulut kümesi",
+   "word": "gewölk",
+   "pos": "noun"
+  },
+  {
+   "word": "hundebesitzer",
+   "pos": "noun",
+   "text": "köpek sahibi (erkek)"
+  },
+  {
+   "word": "koranschule",
+   "pos": "noun",
+   "text": "Kuran kursu, Kuran okulu"
+  },
+  {
+   "word": "seenot",
+   "pos": "noun",
+   "text": "denizde tehlike, denizde zor durum; (in Seenot geraten) denizde tehlikeye düşmek"
+  },
+  {
+   "word": "weinlese",
+   "pos": "noun",
+   "text": "bağ bozumu"
+  },
+  {
+   "word": "wirbellos",
+   "pos": "adj",
+   "text": "omurgasız (hayvanlar)"
+  },
+  {
+   "text": "biletsiz yolculuk etmek, kaçak binmek (toplu taşımada); ehliyetsiz araç kullanmak",
+   "word": "schwarzfahren",
+   "pos": "verb"
+  },
+  {
+   "text": "(birini) kısıtlamak, vesayet altına almak (mahkeme kararıyla); (mec.) (birini) kendi kararını vermekten yoksun bırakmak",
+   "word": "entmündigen",
+   "pos": "verb"
+  },
+  {
+   "word": "sopranistin",
+   "pos": "noun",
+   "text": "soprano (kadın şarkıcı)"
+  },
+  {
+   "word": "fehlbesetzung",
+   "pos": "noun",
+   "text": "bir role yanlış oyuncu seçilmesi; bir göreve yanlış kişinin getirilmesi, yanlış atama"
+  },
+  {
+   "text": "(edebî) süs, süsleme, süs eşyası",
+   "word": "zierrat",
+   "pos": "noun"
+  },
+  {
+   "text": "(edebî) yiğit, cesur, mert, erkekçe",
+   "word": "mannhaft",
+   "pos": "adj"
+  },
+  {
+   "word": "lungengewebe",
+   "pos": "noun",
+   "text": "akciğer dokusu"
+  },
+  {
+   "word": "titandioxid",
+   "pos": "noun",
+   "text": "titanyum dioksit"
+  },
+  {
+   "text": "yeniden başlatma (bilgisayar); yeniden çevrim, baştan uyarlama (film, dizi)",
+   "word": "reboot",
+   "pos": "noun"
+  },
+  {
+   "word": "myrrhe",
+   "pos": "noun",
+   "text": "mür, mürrüsafi (reçine)"
+  },
+  {
+   "text": "zither (kanuna benzer telli çalgı)",
+   "word": "zither",
+   "pos": "noun"
+  },
+  {
+   "word": "erfindergeist",
+   "pos": "noun",
+   "text": "buluş yeteneği, yaratıcılık, mucit ruhu"
+  },
+  {
+   "word": "knäckebrot",
+   "pos": "noun",
+   "text": "gevrek ekmek, kıtır ekmek (ince ve kuru, genellikle çavdardan)"
+  },
+  {
+   "text": "(olumsuz) ahlak dersi vermek, vaaz vermek; (yaz.) ahlak açısından değerlendirmek, ahlak üzerine düşünmek",
+   "word": "moralisieren",
+   "pos": "verb"
+  },
+  {
+   "text": "mağduriyet durumu, ağır durum (özel yardım gerektiren); (konuş.) mağdur kişi, zor durumdaki kişi",
+   "word": "härtefall",
+   "pos": "noun"
+  },
+  {
+   "text": "(şaka yollu) en iyisi, en mükemmeli, doruk noktası",
+   "word": "nonplusultra",
+   "pos": "noun"
+  },
+  {
+   "word": "nährstoffzufuhr",
+   "pos": "noun",
+   "text": "besin maddesi alımı, besin maddesi sağlanması"
+  },
+  {
+   "word": "zählerstand",
+   "pos": "noun",
+   "text": "sayaç değeri, sayacın gösterdiği rakam (elektrik, su vb.)"
+  },
+  {
+   "word": "fleckig",
+   "pos": "adj",
+   "text": "lekeli; benekli, alacalı (cilt vb.)"
+  },
+  {
+   "word": "kalenderblatt",
+   "pos": "noun",
+   "text": "takvim yaprağı"
+  },
+  {
+   "word": "keimdrüse",
+   "pos": "noun",
+   "text": "eşey bezi, gonad"
+  },
+  {
+   "text": "(edebî) küçük katkı, küçük bağış; (sein Scherflein beitragen) payına düşen küçük katkıyı yapmak",
+   "word": "scherflein",
+   "pos": "noun"
+  },
+  {
+   "text": "(bir şeyi) uzun uzun konuşarak sulandırmak, konuşa konuşa önemini ve tadını kaçırmak",
+   "word": "zerreden",
+   "pos": "verb"
+  },
+  {
+   "word": "anzeigenkampagne",
+   "pos": "noun",
+   "text": "ilan kampanyası, reklam kampanyası"
+  },
+  {
+   "text": "(tıp) karaciğer yağlanması, yağlı karaciğer",
+   "word": "fettleber",
+   "pos": "noun"
+  },
+  {
+   "word": "hauptfeld",
+   "pos": "noun",
+   "text": "(spor) ana grup, peloton (bisiklet ve koşu yarışlarında)"
+  },
+  {
+   "text": "mühürlü yüzük, mühür yüzüğü",
+   "word": "siegelring",
+   "pos": "noun"
+  },
+  {
+   "text": "sağlamlık, kaliteli işçilik; zevklilik, ağırbaşlı şıklık; saflık (maden)",
+   "word": "gediegenheit",
+   "pos": "noun"
+  },
+  {
+   "word": "eröffnungskurs",
+   "pos": "noun",
+   "text": "açılış fiyatı, açılış kuru (borsada)"
+  },
+  {
+   "text": "sıkıntılı durum, müşkül durum, bela; zararlı, dolu, fırtına vb. yüzünden bitkilerde ağır hasar (biyoloji)",
+   "word": "kalamität",
+   "pos": "noun"
+  },
+  {
+   "word": "lichtbrechung",
+   "pos": "noun",
+   "text": "ışığın kırılması, kırılma"
+  },
+  {
+   "word": "siegessicher",
+   "pos": "adj",
+   "text": "zaferden emin, kazanacağından emin"
+  },
+  {
+   "word": "arglosigkeit",
+   "pos": "noun",
+   "text": "art niyetsizlik, saflık; kuşkusuzluk, hiçbir şeyden habersizlik"
+  },
+  {
+   "word": "zauderer",
+   "pos": "noun",
+   "text": "kararsız kimse, tereddüt eden, işi ağırdan alan kimse (erkek)"
+  },
+  {
+   "text": "(tar.) angarya, köylünün derebeyine zorunlu hizmeti",
+   "word": "frondienst",
+   "pos": "noun"
+  },
+  {
+   "word": "laienhaft",
+   "pos": "adj",
+   "text": "amatörce, acemice; uzman olmayan, ehil olmayan"
+  },
+  {
+   "text": "(durchwachsen) yağlı-etli (domuz eti, domuz pastırması); (konuş., şaka yollu) iyi-kötü karışık, şöyle böyle; içinden büyüyüp geçmek (bitki)",
+   "word": "durchwachsen",
+   "pos": "verb"
+  },
+  {
+   "word": "werbeprospekt",
+   "pos": "noun",
+   "text": "reklam broşürü, tanıtım broşürü"
+  },
+  {
+   "gender": [
+    "n",
+    "m"
+   ],
+   "text": "on altıda bir",
+   "word": "sechzehntel",
+   "pos": "noun"
+  },
+  {
+   "gender": [
+    "f"
+   ],
+   "text": "(müz.) on altılık nota",
+   "word": "sechzehntel",
+   "pos": "noun"
+  },
+  {
+   "text": "on altıda bir; (müz.) on altılık nota",
+   "word": "sechzehntel",
+   "pos": "noun"
+  },
+  {
+   "word": "herrenvolk",
+   "pos": "noun",
+   "text": "efendi millet, üstün ırk (özellikle Nazi ideolojisinde)"
+  },
+  {
+   "word": "kleinlichkeit",
+   "pos": "noun",
+   "text": "dar görüşlülük, ufak şeyleri büyütme, aşırı titizlik; eli sıkılık, küçük hesaplı davranış"
+  },
+  {
+   "word": "vergoldung",
+   "pos": "noun",
+   "text": "yaldızlama, altın kaplama; yaldız"
+  },
+  {
+   "word": "staubsaugen",
+   "pos": "noun",
+   "text": "elektrik süpürgesiyle temizleme, süpürme"
+  },
+  {
+   "word": "strandgut",
+   "pos": "noun",
+   "text": "denizin kıyıya attığı eşya, kıyıya vuran enkaz"
+  },
+  {
+   "word": "überrunden",
+   "pos": "verb",
+   "text": "(spor) (birine) tur bindirmek; (birini) geçmek, geride bırakmak"
+  },
+  {
+   "word": "berauschung",
+   "pos": "noun",
+   "text": "sarhoş olma, sarhoşluk; kendinden geçme, coşku"
+  },
+  {
+   "word": "radrennen",
+   "pos": "noun",
+   "text": "bisiklet yarışı"
+  },
+  {
+   "word": "hauptplatine",
+   "pos": "noun",
+   "text": "anakart (bilgisayar)"
+  },
+  {
+   "text": "ıhlamur ağacı",
+   "word": "lindenbaum",
+   "pos": "noun"
+  },
+  {
+   "word": "hustenanfall",
+   "pos": "noun",
+   "text": "öksürük nöbeti"
+  },
+  {
+   "word": "durchlauferhitzer",
+   "pos": "noun",
+   "text": "şofben, anında su ısıtıcısı"
+  },
+  {
+   "word": "einkaufskorb",
+   "pos": "noun",
+   "text": "alışveriş sepeti"
+  },
+  {
+   "word": "barschaft",
+   "pos": "noun",
+   "text": "eldeki nakit para, üstündeki bütün para"
+  },
+  {
+   "word": "scharfkantig",
+   "pos": "adj",
+   "text": "keskin kenarlı"
+  },
+  {
+   "word": "pickelhaube",
+   "pos": "noun",
+   "text": "sivri tepeli miğfer (eskiden özellikle Prusya ordusunda)"
+  },
+  {
+   "text": "akrobatik, sirk sanatına ilişkin; son derece ustalıklı, büyük beceri gösteren; biçimce ustalıklı, teknik bakımdan kusursuz (sanatta)",
+   "word": "artistisch",
+   "pos": "adj"
+  },
+  {
+   "word": "hauptsaison",
+   "pos": "noun",
+   "text": "yüksek sezon, sezonun en yoğun dönemi"
+  },
+  {
+   "word": "spätdienst",
+   "pos": "noun",
+   "text": "geç vardiya, akşam vardiyası"
+  },
+  {
+   "text": "ağır sıkıntı, içi daraltan duygu, bunaltı; karabasan, kâbus",
+   "word": "alpdruck",
+   "pos": "noun"
+  },
+  {
+   "word": "zellwachstum",
+   "pos": "noun",
+   "text": "hücre büyümesi, hücre çoğalması"
+  },
+  {
+   "word": "verlosen",
+   "pos": "verb",
+   "text": "(bir şeyi) kurayla dağıtmak, çekilişle vermek"
+  },
+  {
+   "word": "emmentaler",
+   "pos": "noun",
+   "text": "Emmental peyniri; Emmentallı (erkek)"
+  },
+  {
+   "text": "(edebî) değerli mücevher, kıymetli takı",
+   "word": "geschmeide",
+   "pos": "noun"
+  },
+  {
+   "word": "amerikanisieren",
+   "pos": "verb",
+   "text": "Amerikanlaştırmak, Amerikan tarzına uydurmak"
+  },
+  {
+   "text": "itaatkârlık, söz dinleme, itaat",
+   "word": "gehorsamkeit",
+   "pos": "noun"
+  },
+  {
+   "word": "schweinezucht",
+   "pos": "noun",
+   "text": "domuz yetiştiriciliği; domuz çiftliği"
+  },
+  {
+   "word": "maschendraht",
+   "pos": "noun",
+   "text": "tel örgü, kafes teli"
+  },
+  {
+   "word": "platzregen",
+   "pos": "noun",
+   "text": "sağanak, ani şiddetli yağmur"
+  },
+  {
+   "text": "parabolik, parabol biçiminde (matematik); (yaz.) mesel niteliğinde, temsilî",
+   "word": "parabolisch",
+   "pos": "adj"
+  },
+  {
+   "word": "schindel",
+   "pos": "noun",
+   "text": "padavra, ince tahta kiremit (çatı ve duvar kaplaması için)"
+  },
+  {
+   "word": "dumpingpreis",
+   "pos": "noun",
+   "text": "damping fiyatı, maliyetin altında fiyat"
+  },
+  {
+   "word": "gebirgskette",
+   "pos": "noun",
+   "text": "sıradağlar, dağ silsilesi"
+  },
+  {
+   "word": "gummiknüppel",
+   "pos": "noun",
+   "text": "lastik cop"
+  },
+  {
+   "text": "bir tanem, tatlım (sevgi sözü); altın hazinesi",
+   "word": "goldschatz",
+   "pos": "noun"
+  },
+  {
+   "word": "aufspaltung",
+   "pos": "noun",
+   "text": "bölünme, ayrılma, parçalanma; ayrışma (kimya)"
+  },
+  {
+   "word": "schaumwein",
+   "pos": "noun",
+   "text": "köpüklü şarap"
+  },
+  {
+   "word": "taufpate",
+   "pos": "noun",
+   "text": "vaftiz babası"
+  },
+  {
+   "word": "abgewetzt",
+   "pos": "adj",
+   "text": "aşınmış, yıpranmış, eskimiş (giysi, deri vb.)"
+  },
+  {
+   "word": "hartholz",
+   "pos": "noun",
+   "text": "sert ağaç, sert odun"
+  },
+  {
+   "text": "(tıp, esk.) histerik kadın, histeri belirtileri gösteren kadın; kolayca sinir krizine giren kadın",
+   "word": "hysterikerin",
+   "pos": "noun"
+  },
+  {
+   "word": "mischkonzern",
+   "pos": "noun",
+   "text": "konglomera, farklı sektörlerde faaliyet gösteren holding"
+  },
+  {
+   "word": "verheerung",
+   "pos": "noun",
+   "text": "yıkım, tahribat, büyük hasar"
+  },
+  {
+   "word": "unausgereift",
+   "pos": "adj",
+   "text": "olgunlaşmamış, yeterince geliştirilmemiş, iyi düşünülmemiş (plan, ürün, teknik vb.)"
+  },
+  {
+   "text": "konsertmayster, orkestranın başkemancısı",
+   "word": "konzertmeister",
+   "pos": "noun"
+  },
+  {
+   "text": "aşk uğruna ölüm, sevgililerin birlikte ölümü (edebiyatta, operada)",
+   "word": "liebestod",
+   "pos": "noun"
+  },
+  {
+   "text": "temizlikçi (erkek); sıvacı, alçı ustası; emir eri (subayın hizmetinde, eskiden)",
+   "word": "putzer",
+   "pos": "noun"
+  },
+  {
+   "word": "tollkühnheit",
+   "pos": "noun",
+   "text": "gözü karalık, ölümüne cesaret, pervasızlık"
+  },
+  {
+   "word": "wehrpflichtig",
+   "pos": "adj",
+   "text": "askerlik yükümlüsü, askerlik çağında"
+  },
+  {
+   "word": "staatseigen",
+   "pos": "adj",
+   "text": "devlete ait, devlet mülkiyetinde"
+  },
+  {
+   "word": "fensterflügel",
+   "pos": "noun",
+   "text": "pencere kanadı"
+  },
+  {
+   "word": "hölzchen",
+   "pos": "noun",
+   "text": "küçük tahta parçası, çöp, çubuk; kibrit çöpü"
+  },
+  {
+   "word": "rinderwahnsinn",
+   "pos": "noun",
+   "text": "deli dana hastalığı, BSE"
+  },
+  {
+   "word": "dauerlösung",
+   "pos": "noun",
+   "text": "kalıcı çözüm"
+  },
+  {
+   "word": "freudentaumel",
+   "pos": "noun",
+   "text": "sevinç sarhoşluğu, coşku, büyük sevinç"
+  },
+  {
+   "text": "(tar.) ikona kırıcı, ikonoklast; (mec.) gelenek yıkıcı, yerleşik değerlere saldıran kişi",
+   "word": "bilderstürmer",
+   "pos": "noun"
+  },
+  {
+   "text": "evin avlu kapısı, ev girişindeki büyük dış kapı (araç girişinde)",
+   "word": "haustor",
+   "pos": "noun"
+  },
+  {
+   "word": "knetmasse",
+   "pos": "noun",
+   "text": "oyun hamuru, plastilin"
+  },
+  {
+   "word": "akrobatisch",
+   "pos": "adj",
+   "text": "akrobatik"
+  },
+  {
+   "word": "phasenraum",
+   "pos": "noun",
+   "text": "faz uzayı (fizikte)"
+  },
+  {
+   "word": "feuerrot",
+   "pos": "adj",
+   "text": "ateş kırmızısı, kıpkırmızı"
+  },
+  {
+   "word": "vergittern",
+   "pos": "verb",
+   "text": "(bir şeyi) parmaklıkla kapatmak, demir parmaklık takmak"
+  },
+  {
+   "word": "fieberthermometer",
+   "pos": "noun",
+   "text": "ateş ölçer, termometre, derece"
+  },
+  {
+   "word": "umhängetasche",
+   "pos": "noun",
+   "text": "omuz çantası, askılı çanta"
+  },
+  {
+   "word": "musiklehrerin",
+   "pos": "noun",
+   "text": "müzik öğretmeni (kadın)"
+  },
+  {
+   "word": "ratskeller",
+   "pos": "noun",
+   "text": "belediye binasının bodrum katındaki lokanta, birahane"
+  },
+  {
+   "text": "üslup bozukluğu, üslup birliğinin bozulması, birbirine uymayan üslupların karışımı",
+   "word": "stilbruch",
+   "pos": "noun"
+  },
+  {
+   "word": "blitzartig",
+   "pos": "adj",
+   "text": "yıldırım gibi, şimşek hızıyla, ani"
+  },
+  {
+   "text": "yan, yanda yer alan (bilim dilinde, ör. botanikte); (kollaterale Schäden) istenmeyen yan zarar, ikincil hasar",
+   "word": "kollateral",
+   "pos": "adj"
+  },
+  {
+   "word": "tischgespräch",
+   "pos": "noun",
+   "text": "sofra sohbeti, yemekte yapılan konuşma"
+  },
+  {
+   "word": "nachtfalter",
+   "pos": "noun",
+   "text": "gece kelebeği, pervane"
+  },
+  {
+   "text": "yapı oyuncağı seti, oyuncak blok kutusu",
+   "word": "baukasten",
+   "pos": "noun"
+  },
+  {
+   "text": "(spor) kros kayağı, kayaklı koşu; (spor, konuş.) uzun mesafe koşusu",
+   "word": "langlauf",
+   "pos": "noun"
+  },
+  {
+   "word": "erntehelfer",
+   "pos": "noun",
+   "text": "hasat işçisi, hasatta çalışan mevsimlik işçi (erkek)"
+  },
+  {
+   "text": "(konuş.) (mit jemandem, etwas Schindluder treiben) (birine, bir şeye) kötü davranmak, hor kullanmak, istismar etmek; (esk.) hayvan leşi",
+   "word": "schindluder",
+   "pos": "noun"
+  },
+  {
+   "text": "gençlik hastalığı, distemper (hayvanlarda, özellikle köpeklerde); (tar.) herkesin önünde kırbaçlama cezası; teşhir direği",
+   "word": "staupe",
+   "pos": "noun"
+  },
+  {
+   "word": "höhlenbewohner",
+   "pos": "noun",
+   "text": "mağara sakini, mağara adamı; mağarada yaşayan hayvan"
+  },
+  {
+   "text": "(konuş., olumsuz) yaygara, şamata, gösteriş, abartılı reklam; tamtam, büyük gong (çalgı)",
+   "word": "tamtam",
+   "pos": "noun"
+  },
+  {
+   "word": "teestube",
+   "pos": "noun",
+   "text": "çay salonu, çayevi"
+  },
+  {
+   "text": "(bir şeyi) makaradan çözmek, makaradan boşaltmak; (konuş.) (bir şeyi) makine gibi tekrarlamak, ezbere okuyup geçmek",
+   "word": "abspulen",
+   "pos": "verb"
+  },
+  {
+   "text": "anlaşmış, uzlaşmış (pazarlıkta, alışverişte); (handelseinig werden) anlaşmaya varmak",
+   "word": "handelseinig",
+   "pos": "adj"
+  },
+  {
+   "word": "demobilisieren",
+   "pos": "verb",
+   "text": "(birlikleri) terhis etmek, seferberliğe son vermek; terhis olmak"
+  },
+  {
+   "word": "einstöckig",
+   "pos": "adj",
+   "text": "tek katlı"
+  },
+  {
+   "word": "fleischbrühe",
+   "pos": "noun",
+   "text": "et suyu"
+  },
+  {
+   "word": "kiefernwald",
+   "pos": "noun",
+   "text": "çam ormanı"
+  },
+  {
+   "word": "frühlingssonne",
+   "pos": "noun",
+   "text": "bahar güneşi"
+  },
+  {
+   "word": "bauchladen",
+   "pos": "noun",
+   "text": "seyyar satıcının boynuna asılı satış tablası"
+  },
+  {
+   "word": "großstädtisch",
+   "pos": "adj",
+   "text": "büyük şehre özgü, büyükşehir havasında, kentli"
+  },
+  {
+   "text": "Elizabeth dönemine ait, Elizabeth devrine özgü (İngiltere Kraliçesi I. Elizabeth dönemi)",
+   "word": "elisabethanisch",
+   "pos": "adj"
+  },
+  {
+   "text": "alçaklık, adilik, kötü niyetlilik; alçakça davranış, adice hareket",
+   "word": "niederträchtigkeit",
+   "pos": "noun"
+  },
+  {
+   "word": "weißblech",
+   "pos": "noun",
+   "text": "teneke, kalaylı sac"
+  },
+  {
+   "gender": [
+    "f"
+   ],
+   "text": "ısırgan (otu); (sich in die Nesseln setzen) (konuş.) başını belaya sokmak",
+   "word": "nessel",
+   "pos": "noun"
+  },
+  {
+   "gender": [
+    "m"
+   ],
+   "text": "ham pamuklu bez, kaba dokuma pamuklu kumaş",
+   "word": "nessel",
+   "pos": "noun"
+  },
+  {
+   "text": "ısırgan (otu); ham pamuklu bez (kumaş); (sich in die Nesseln setzen) (konuş.) başını belaya sokmak",
+   "word": "nessel",
+   "pos": "noun"
+  },
+  {
+   "text": "(olumsuz) sinsice işlenen cinayet, pusu kurularak öldürme, kalleşçe suikast",
+   "word": "meuchelmord",
+   "pos": "noun"
+  },
+  {
+   "text": "(konuş., olumsuz) kalıplaşmış düşünce, basmakalıp düşünme, insanları ve şeyleri kalıplara sokma",
+   "word": "schubladendenken",
+   "pos": "noun"
+  },
+  {
+   "word": "eisblume",
+   "pos": "noun",
+   "text": "buz çiçeği (soğukta pencere camında oluşan buz deseni)"
+  },
+  {
+   "word": "fußgängerbrücke",
+   "pos": "noun",
+   "text": "yaya köprüsü"
+  },
+  {
+   "text": "(spor) maç sonucu, son skor, son durum",
+   "word": "endstand",
+   "pos": "noun"
+  },
+  {
+   "text": "(bir şeye) ekli olmak, ilişikte bulunmak (mektup, paket vb.); (edebî) (biriyle) birlikte olmak, cinsel ilişkiye girmek",
+   "word": "beiliegen",
+   "pos": "verb"
+  },
+  {
+   "text": "siyah nokta, komedon (ciltte); (konuş., şaka yollu) sofraya ortak olan, birlikte yiyen kişi",
+   "word": "mitesser",
+   "pos": "noun"
+  },
+  {
+   "word": "trauerflor",
+   "pos": "noun",
+   "text": "yas bandı, siyah yas kurdelesi (kolda, bayrakta)"
+  },
+  {
+   "word": "staatsflagge",
+   "pos": "noun",
+   "text": "devlet bayrağı, ulusal bayrak"
+  },
+  {
+   "word": "wochenmarkt",
+   "pos": "noun",
+   "text": "haftalık pazar, semt pazarı"
+  },
+  {
+   "word": "teeküche",
+   "pos": "noun",
+   "text": "çay ocağı, küçük mutfak (işyerinde, yurtta)"
+  },
+  {
+   "word": "übernächtigt",
+   "pos": "adj",
+   "text": "uykusuzluktan yorgun düşmüş, uykusuz, bitkin"
+  },
+  {
+   "word": "hühnerfleisch",
+   "pos": "noun",
+   "text": "tavuk eti"
+  },
+  {
+   "text": "pamuklu bez, basma (sık dokunmuş sağlam pamuklu kumaş)",
+   "word": "kattun",
+   "pos": "noun"
+  },
+  {
+   "gender": [
+    "m"
+   ],
+   "text": "çekirdek spini (fizikte)",
+   "word": "kernspin",
+   "pos": "noun"
+  },
+  {
+   "gender": [
+    "n"
+   ],
+   "text": "MR (çekimi), manyetik rezonans görüntüsü",
+   "word": "kernspin",
+   "pos": "noun"
+  },
+  {
+   "text": "MR (çekimi), manyetik rezonans görüntüsü; çekirdek spini (fizikte)",
+   "word": "kernspin",
+   "pos": "noun"
+  },
+  {
+   "word": "kofferradio",
+   "pos": "noun",
+   "text": "portatif radyo, taşınabilir radyo"
+  },
+  {
+   "word": "zipfelmütze",
+   "pos": "noun",
+   "text": "ucu sarkık sivri bere, cüce külahı"
+  },
+  {
+   "word": "kopiergerät",
+   "pos": "noun",
+   "text": "fotokopi makinesi"
+  },
+  {
+   "text": "azık torbası, erzak çantası (eskiden asker ve yürüyüşçülerin); ekmek torbası (ekmek saklamak için)",
+   "word": "brotbeutel",
+   "pos": "noun"
+  },
+  {
+   "word": "heilpflanze",
+   "pos": "noun",
+   "text": "şifalı bitki, tıbbî bitki"
+  },
+  {
+   "word": "neutronenbombe",
+   "pos": "noun",
+   "text": "nötron bombası"
+  },
+  {
+   "text": "(in aller Herrgottsfrühe) (konuş.) sabahın köründe, sabahın çok erken saatinde",
+   "word": "herrgottsfrühe",
+   "pos": "noun"
+  },
+  {
+   "text": "aşkın, dünyanın ötesinde olan, doğaüstü (felsefede, dinde)",
+   "word": "außerweltlich",
+   "pos": "adj"
+  },
+  {
+   "text": "primadonna, operanın baş kadın şarkıcısı; (olumsuz) şımarık, kaprisli, ayrıcalık bekleyen kişi",
+   "word": "primadonna",
+   "pos": "noun"
+  },
+  {
+   "word": "jahresrückblick",
+   "pos": "noun",
+   "text": "yılın değerlendirmesi, yıla genel bakış (yıl sonu programı, yazısı)"
+  },
+  {
+   "word": "rechtsseitig",
+   "pos": "adj",
+   "text": "sağ taraftaki, sağ taraflı; sağ tarafta"
+  },
+  {
+   "text": "kalın domuz derisi, domuz pastırmasının derisi; (konuş., olumsuz) kalın eski kitap; (teklifsiz) deri (insanın)",
+   "word": "schwarte",
+   "pos": "noun"
+  },
+  {
+   "text": "hayat ipliği (mitolojide), (edebî) ömür; (jemandem den Lebensfaden abschneiden) (edebî) (birini) öldürmek, en değerli şeyini elinden almak",
+   "word": "lebensfaden",
+   "pos": "noun"
+  },
+  {
+   "word": "ermunternd",
+   "pos": "adj",
+   "text": "cesaret verici, yüreklendirici, teşvik edici"
+  },
+  {
+   "text": "(Avusturya, yöresel) evlatlık, yanında büyütülen erkek çocuk; himaye edilen kişi, gözde, (birinin) yetiştirmesi",
+   "word": "ziehsohn",
+   "pos": "noun"
+  },
+  {
+   "text": "(şaka yollu) evlenmek üzere olan erkek, damat adayı; (şaka yollu) evlenmeye niyetli bekâr genç erkek",
+   "word": "heiratskandidat",
+   "pos": "noun"
+  },
+  {
+   "word": "polizeiaufgebot",
+   "pos": "noun",
+   "text": "polis gücü, bir yere sevk edilmiş polis kuvveti, polis ekipleri"
+  },
+  {
+   "word": "aufnähen",
+   "pos": "verb",
+   "text": "(bir şeyi bir şeyin üstüne) dikmek (yama, arma vb.)"
+  },
+  {
+   "word": "seebeben",
+   "pos": "noun",
+   "text": "deniz depremi, denizaltı depremi"
+  },
+  {
+   "text": "emanet hesabı, yediemin hesabı",
+   "word": "treuhandkonto",
+   "pos": "noun"
+  },
+  {
+   "word": "silbernitrat",
+   "pos": "noun",
+   "text": "gümüş nitrat"
+  },
+  {
+   "text": "tropikal ağaç kerestesi, tropik ağaç ahşabı",
+   "word": "tropenholz",
+   "pos": "noun"
+  },
+  {
+   "word": "muskatnuss",
+   "pos": "noun",
+   "text": "muskat, küçük hindistancevizi"
+  },
+  {
+   "text": "gez (nişangâhtaki çentik); (teklifsiz) kıç yarığı; çentik, oluk (fıçı tahtasında)",
+   "word": "kimme",
+   "pos": "noun"
+  },
+  {
+   "word": "miesmacher",
+   "pos": "noun",
+   "text": "(konuş., olumsuz) karamsar, moral bozan, oyunbozan kişi"
+  },
+  {
+   "word": "erzrivale",
+   "pos": "noun",
+   "text": "ezelî rakip, baş rakip"
+  },
+  {
+   "word": "seevogel",
+   "pos": "noun",
+   "text": "deniz kuşu"
+  },
+  {
+   "text": "(birini bir şey için) teselli edip (acısını) unutturmak; (sich über etwas hinwegtrösten) teselli bulmak, (acısını) unutmak",
+   "word": "hinwegtrösten",
+   "pos": "verb"
+  },
+  {
+   "word": "schulschwänzer",
+   "pos": "noun",
+   "text": "okul kaçağı, okulu kıran öğrenci (erkek)"
+  },
+  {
+   "word": "trinkbecher",
+   "pos": "noun",
+   "text": "bardak, içme kabı (kulpsuz)"
+  },
+  {
+   "text": "(konuş.) (bir işe) karışmak, burnunu sokmak, akıl vermek; (konuş.) (konuşmaya) karışmak, (birinin) sözünü kesmek",
+   "word": "dreinreden",
+   "pos": "verb"
+  },
+  {
+   "word": "kreislaufversagen",
+   "pos": "noun",
+   "text": "dolaşım yetmezliği"
+  },
+  {
+   "word": "zugbegleiter",
+   "pos": "noun",
+   "text": "kondüktör, tren görevlisi (erkek)"
+  },
+  {
+   "text": "lakap, takma ad (dilbilimde)",
+   "word": "übername",
+   "pos": "noun"
+  },
+  {
+   "text": "ayın başı, aybaşı",
+   "word": "monatsanfang",
+   "pos": "noun"
+  },
+  {
+   "word": "zeitansage",
+   "pos": "noun",
+   "text": "saat anonsu, saati bildirme (telefonda, radyoda)"
+  },
+  {
+   "text": "özel sigortalı hasta, masrafını kendisi ödeyen hasta (erkek)",
+   "word": "privatpatient",
+   "pos": "noun"
+  },
+  {
+   "word": "unanständigkeit",
+   "pos": "noun",
+   "text": "edepsizlik, terbiyesizlik, ahlaksızlık; edepsiz söz veya davranış"
+  },
+  {
+   "word": "filmausschnitt",
+   "pos": "noun",
+   "text": "film kesiti, filmden bir parça, filmden bir sahne"
+  },
+  {
+   "word": "modeschmuck",
+   "pos": "noun",
+   "text": "bijuteri, imitasyon takı"
+  },
+  {
+   "word": "ofenrohr",
+   "pos": "noun",
+   "text": "soba borusu"
+  },
+  {
+   "word": "orgelpfeife",
+   "pos": "noun",
+   "text": "org borusu"
+  },
+  {
+   "text": "en yüksek gelgit, sizigi gelgiti (yeni ay ve dolunayda)",
+   "word": "springflut",
+   "pos": "noun"
+  },
+  {
+   "text": "(birini, bir şeyi) zamanla sevmek, sevmeye başlamak, (birine, bir şeye) ısınmak",
+   "word": "liebgewinnen",
+   "pos": "verb"
+  },
+  {
+   "word": "telefonauskunft",
+   "pos": "noun",
+   "text": "bilinmeyen numaralar servisi, telefon bilgi servisi"
+  },
+  {
+   "word": "empfangszimmer",
+   "pos": "noun",
+   "text": "kabul odası, misafir salonu"
+  },
+  {
+   "text": "Buluşma Çadırı, kutsal çadır (Kutsal Kitap'ta İsraillilerin taşınabilir tapınağı)",
+   "word": "stiftshütte",
+   "pos": "noun"
+  },
+  {
+   "word": "schmierseife",
+   "pos": "noun",
+   "text": "arap sabunu, yumuşak sabun"
+  },
+  {
+   "word": "wiederverwerten",
+   "pos": "verb",
+   "text": "geri dönüştürmek, yeniden değerlendirmek"
+  },
+  {
+   "word": "buchenholz",
+   "pos": "noun",
+   "text": "kayın odunu, kayın ağacı kerestesi"
+  },
+  {
+   "text": "ani ve şiddetli kanama (ağız, burun, anüs ya da vajinadan); ağızdan ve burundan birden şiddetli kan gelmesi (halk dilinde)",
+   "word": "blutsturz",
+   "pos": "noun"
+  },
+  {
+   "gender": [
+    "m"
+   ],
+   "text": "kaşmir (kumaş), kaşmir yünü",
+   "word": "kaschmir",
+   "pos": "noun"
+  },
+  {
+   "gender": [
+    "n"
+   ],
+   "text": "Keşmir (bölge)",
+   "word": "kaschmir",
+   "pos": "noun"
+  },
+  {
+   "text": "kaşmir (kumaş), kaşmir yünü; Keşmir (bölge)",
+   "word": "kaschmir",
+   "pos": "noun"
+  },
+  {
+   "text": "(olumsuz) dalkavukça övgü, yağcılık, abartılı övgü",
+   "word": "lobhudelei",
+   "pos": "noun"
+  },
+  {
+   "word": "dänin",
+   "pos": "noun",
+   "text": "Danimarkalı (kadın)"
+  },
+  {
+   "text": "(teklifsiz) ağır iş, angarya, iş",
+   "word": "maloche",
+   "pos": "noun"
+  },
+  {
+   "word": "hausstaub",
+   "pos": "noun",
+   "text": "ev tozu"
+  },
+  {
+   "text": "tombul, şişmanca, iyi beslenmiş (çoğunlukla alaycı)",
+   "word": "wohlgenährt",
+   "pos": "adj"
+  },
+  {
+   "word": "stupsnase",
+   "pos": "noun",
+   "text": "kalkık burun, küçük kalkık burun"
+  },
+  {
+   "word": "narrenkappe",
+   "pos": "noun",
+   "text": "soytarı külahı (çıngıraklı)"
+  },
+  {
+   "text": "ırk (insanlarda)",
+   "word": "menschenrasse",
+   "pos": "noun"
+  },
+  {
+   "text": "Duden sözlüğü (Almancanın standart yazım kılavuzu ve sözlüğü)",
+   "word": "duden",
+   "pos": "noun"
   }
  ]
 }
