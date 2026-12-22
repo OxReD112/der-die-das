@@ -10024,11 +10024,30 @@ function apostropheText(text) {
       const mannerWords = new Set(["leicht","schwer","einfach","gut","schlecht","kaum","unmöglich",
         // Degree and sentence adverbs that are adjectives in the dictionary (Das ist wirklich zu empfehlen).
         "wirklich","echt","absolut","durchaus","eigentlich","ganz","besonders","bestens","wärmstens","weiter","sehr"]);
+      // (the zu-infinitive in the first field with the head right after it — Zu klären ist vielmehr, ob er kommt; Zu prüfen ist zunächst die
+      // Frage; Zu tun hat er viel — whatever follows the head; only adverbs before zu (Noch zu klären ist …). Not when the part closes with
+      // another verb form — the zu-infinitive is its object (Zu arbeiten hat er aufgehört) — or with an adjective, which governs it (Zu helfen
+      // war er immer bereit); a word of indefinite quantity is no such adjective (Zu tun hat er viel, Zu sehen war nichts). After zu only an
+      // infinitive (zu offen, zu verschieden — «too»: the main check below))
+      const frontedInfinitiveAt = head => {
+        const k = head.i - 2;
+        if (k < start || head.i === end || norm(tokens[k][0]) !== "zu" || !/^\p{Ll}/u.test(tokens[k+1][0])) return null;
+        if (indexRange(start, k-1).some(j => !/^\p{Ll}/u.test(tokens[j][0]) && j !== start || !matches(j).some(e => e.type === "Adverb") || verbs(j).length)) return null;
+        const last = norm(tokens[end][0]);
+        if (/^\p{Ll}/u.test(tokens[end][0]) && !indefiniteQuantity?.has(last) &&
+            (verbs(end).length || matches(end).some(e => e.type === "Adjektiv"))) return null;
+        // (with sein, a quantity word after the head while the part closes with another word governs the infinitive — the part closes with
+        // sein's own predicate: Zu essen ist genug da, as Es ist genug zu essen da; closing with a quantity word stays sein + zu — Zu tun ist
+        // viel, Zu sehen war nichts mehr)
+        if (head.e.word === "sein" && !indefiniteQuantity?.has(last) && indexRange(head.i+1, end-1).some(j => indefiniteQuantity?.has(norm(tokens[j][0])))) return null;
+        return k + 1;
+      };
       const result = [];
       for (const head of heads) {
-        let tail = head.i === end ? end-1 : end;
+        const fronted = frontedInfinitiveAt(head);
+        let tail = fronted !== null ? fronted : head.i === end ? end-1 : end;
         let lexical = head.e, participleIndex = null;
-        const past = verbs(tail).filter(e=>PERFECT_AUXILIARIES.includes(e.word) && auxiliariesOf(e).includes(head.e.word) && norm(String(e.perfect_form || "").split(/\s+/).pop()) === norm(tokens[tail][0]));
+        const past = fronted !== null ? [] : verbs(tail).filter(e=>PERFECT_AUXILIARIES.includes(e.word) && auxiliariesOf(e).includes(head.e.word) && norm(String(e.perfect_form || "").split(/\s+/).pop()) === norm(tokens[tail][0]));
         if (past.length === 1) {
           // Conditional past is not labelled as ordinary Perfekt.
           if (!["Präsens","Präteritum"].some(t=>finiteIn(head.e,head.i,t))) continue;
@@ -10127,10 +10146,13 @@ function apostropheText(text) {
         // sagen: «есть что / нечего»)
         const beforeNoun = i => i + 1 <= end && /^\p{Lu}/u.test(tokens[i+1][0]) && !POLITE_ADDRESS_WORD.test(tokens[i+1][0]) &&
           !(/^(?:etwas|was|nichts|nix|viel|wenig|allerhand|manches|einiges|mehr|weniger)$/u.test(norm(tokens[i][0])) && /^\p{Lu}\p{Ll}+es$/u.test(tokens[i+1][0]) && (forms.get(norm(tokens[i+1][0])) || []).every(e => e.type !== "Nomen"));
+        // Is token i in the field of the infinitive's objects — before it, or after the head when the zu-infinitive is in the first field (Zu
+        // tun hat er viel, Zu schreiben hat er einen Brief)?
+        const objectField = i => i < tail || fronted !== null && i > head.i;
         // Is token i a word of indefinite quantity (not a part-opening was)?
-        const quantityWord = i => indefiniteQuantity?.has(norm(tokens[i][0])) && i < tail && !(norm(tokens[i][0]) === "was" && i === start);
+        const quantityWord = i => indefiniteQuantity?.has(norm(tokens[i][0])) && objectField(i) && !(norm(tokens[i][0]) === "was" && i === start);
         const quantity = modal ? other.find(i => quantityWord(i) && !beforeNoun(i)) : undefined;
-        const quantityNoun = modal && quantity === undefined ? other.find(i => (quantityWord(i) || /^kein(?:e|en|em|er)?$/u.test(norm(tokens[i][0])) && i < tail) && beforeNoun(i)) : undefined;
+        const quantityNoun = modal && quantity === undefined ? other.find(i => (quantityWord(i) || /^kein(?:e|en|em|er)?$/u.test(norm(tokens[i][0])) && objectField(i)) && beforeNoun(i)) : undefined;
         // (the safeguard by form for a noun object of haben that is no noun of ours with «zu + Infinitiv»: the infinitive only intransitive — Er
         // hat Hemmungen zu fallen — or with its own object besides the noun — hat Hemmungen den Brief zu schreiben —: the noun's infinitive, no
         // group; transitive with no object of its own — Ich habe einen Brief zu schreiben — «должен»; transitivity not known — the window
@@ -10143,7 +10165,7 @@ function apostropheText(text) {
           // / attribute — a bare name is the subject (hatte auch Buarcos …))
           const knownNoun = i => { const n = norm(tokens[i][0]);
             return [n, ...["es","s","en","n","e"].filter(x => n.endsWith(x) && n.length - x.length >= 3).map(x => n.slice(0, -x.length))].some(st => (forms.get(st) || []).some(e => e.type === "Nomen")); };
-          const nouns = other.filter(i => i < tail && (head.i < tail ? i > head.i : true) && /^\p{Lu}/u.test(tokens[i][0]) && !POLITE_ADDRESS_WORD.test(tokens[i][0]) && i !== start &&
+          const nouns = other.filter(i => objectField(i) && (head.i < tail ? i > head.i : true) && /^\p{Lu}/u.test(tokens[i][0]) && !POLITE_ADDRESS_WORD.test(tokens[i][0]) && i !== start &&
             !inPhrase(i) && !dativeLike(i, false) && (groupFirst(i) < i || knownNoun(i)));
           if (nouns.length) {
             // («its own object» is a second noun group right before the infinitive, right after the first — hat Hemmungen den Brief zu schreiben, hat
