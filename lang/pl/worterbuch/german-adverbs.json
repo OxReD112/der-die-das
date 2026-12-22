@@ -824,10 +824,10 @@
   "_src_reader": "e1a52158"
  },
  "adverb-129": {
-  "translation_pl": "przy tym; przy sobie; obok",
+  "translation_pl": "przy tym; przy sobie; jednocześnie; obok, na miejscu",
   "example_pl": "Masz przy sobie długopis?",
-  "usage_note_pl": "dabei = da + bei (przy tym). dabei haben — mieć przy sobie; dabei sein — uczestniczyć. Wstawia się zamiast bei + rzecz: Hilfst du mir bei der Arbeit? → Hilfst du mir dabei?",
-  "_src": "9ded0489",
+  "usage_note_pl": "dabei = da + bei (przy tym). dabeihaben (łącznie) — mieć przy sobie; dabei sein — być obecnym, uczestniczyć. Wstawia się zamiast bei + rzecz: Hilfst du mir bei der Arbeit? → Hilfst du mir dabei?",
+  "_src": "dae3e69a",
   "_src_reader": "b3542c42"
  },
  "adverb-130": {

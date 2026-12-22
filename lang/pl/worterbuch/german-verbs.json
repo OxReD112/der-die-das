@@ -425,10 +425,10 @@
   "reflexive": {
    "translation_pl": "odnaleźć się; znaleźć się (gdzieś, w jakiejś sytuacji)",
    "example_pl": "Nie martw się, klucz na pewno się znajdzie.",
-   "note_pl": "Sie fand sich plötzlich allein im Wald wieder. — Nagle znalazła się sama w lesie. das wird sich finden — zobaczy się."
+   "note_pl": "Sie fand sich plötzlich allein im Wald wieder. — Nagle znalazła się sama w lesie (to jest sich wiederfinden). das wird sich finden — zobaczy się."
   },
-  "_src": "e1d809a8",
-  "_src_reader": "3ed5bd12"
+  "_src": "66a44af6",
+  "_src_reader": "a4b995e4"
  },
  "verb-042": {
   "translation_pl": "pytać",
@@ -1897,7 +1897,7 @@
   "_src_reader": "ded12ee8"
  },
  "verb-158": {
-  "translation_pl": "biegać, biec; iść (pieszo), iść (o sprawach, filmie); działać (o urządzeniu), obowiązywać (o terminie, umowie); lecieć, płynąć (o wodzie)",
+  "translation_pl": "biegać, biec; iść (pieszo), iść (o sprawach, filmie); działać (o urządzeniu), obowiązywać (o umowie); lecieć, płynąć (o wodzie)",
   "example_pl": "Każdego ranka biegam pięć kilometrów.",
   "usage_note_pl": "O sprawach: Wie läuft's? — Jak leci?; Die ersten Minuten liefen gut. — Pierwsze minuty poszły dobrze. Was läuft heute im Kino? — Co dziś grają w kinie? Der Vertrag läuft drei Jahre. — Umowa obowiązuje trzy lata. Das Wasser läuft. — Woda leci. Czasownik mocny: läuft, lief, ist gelaufen.",
   "_src": "b559d393",
@@ -6926,10 +6926,14 @@
    {
     "meaning_pl": "podawać",
     "note_pl": "komuś coś"
+   },
+   {
+    "meaning_pl": "sięgać, rozciągać się (bis an, bis in, bis zu)",
+    "note_pl": "sięgać do czegoś (o miejscu): Der Wald reicht bis zum Fluss. — Las sięga aż do rzeki."
    }
   ],
-  "_src": "00f2e120",
-  "_src_reader": "3d14728f"
+  "_src": "32a46643",
+  "_src_reader": "d13c616c"
  },
  "verb-616": {
   "translation_pl": "biec; pędzić",
@@ -9651,17 +9655,21 @@
   "_src_reader": "c8c87640"
  },
  "verb-841": {
-  "translation_pl": "przeglądać, omawiać (punkt po punkcie); przechodzić (przez coś)",
+  "translation_pl": "przeglądać, omawiać (punkt po punkcie); przechodzić (przez coś); przejść, zostać przyjętym (o ustawie, wniosku); ponieść (o koniu); jechać bez przesiadki; trwać bez przerwy; uchodzić (za kogoś, coś)",
   "usage_note_pl": "Perfekt z sein także przy dopełnieniu bliższym: Wir sind den Text gemeinsam durchgegangen. jemandem etwas durchgehen lassen — puszczać komuś coś płazem. Die Pferde gingen durch. — Konie poniosły.",
   "example_pl": "Przejrzyjmy jutro jeszcze raz prezentację.",
   "complements": [
    {
     "meaning_pl": "przeglądać, omawiać (punkt po punkcie)",
     "note_pl": "coś"
+   },
+   {
+    "meaning_pl": "uchodzić (za kogoś, coś)",
+    "note_pl": "für jemanden, etwas durchgehen — uchodzić za kogoś, coś: Mit dem Bart geht er glatt für vierzig durch."
    }
   ],
-  "_src": "84a7e84b",
-  "_src_reader": "40b6f8a2"
+  "_src": "3157dbc9",
+  "_src_reader": "8f960628"
  },
  "verb-842": {
   "translation_pl": "przeszukiwać",
@@ -17822,11 +17830,17 @@
   "_src_reader": "f82e0fbd"
  },
  "verb-1643": {
-  "translation_pl": "odrzucać (propozycję, zaproszenie)",
+  "translation_pl": "odrzucać (propozycję, zaproszenie); (z sein) wyjść, obrócić się (na dobre, na czyjąś niekorzyść)",
   "usage_note_pl": "das Erbe ausschlagen — odrzucić spadek. jemandem einen Zahn ausschlagen — wybić komuś ząb. Wierzgać (o koniu). Z haben lub sein — wychylać się (o wskazówce przyrządu), wypuszczać liście (o drzewach). zum Guten / zu jemandes Nachteil ausschlagen — wyjść na dobre / wyjść komuś na złe.",
   "example_pl": "Odrzucił ofertę pracy z Monachium, bo chciał zostać z rodziną.",
-  "_src": "5b32de52",
-  "_src_reader": "79696734"
+  "complements": [
+   {
+    "meaning_pl": "(z sein) wyjść, obrócić się (na dobre, na czyjąś niekorzyść)",
+    "note_pl": "zum Guten / zu jemandes Nachteil ausschlagen — wyjść na dobre / wyjść komuś na złe: Die Sache ist zu ihrem Vorteil ausgeschlagen."
+   }
+  ],
+  "_src": "1fd40866",
+  "_src_reader": "c04c7168"
  },
  "verb-1644": {
   "translation_pl": "rozbiegać się, rozchodzić się (o grupie ludzi); wylatywać rojem (o pszczołach)",
@@ -28933,8 +28947,8 @@
    "example_pl": "Odkąd stracił pracę, opuścił ręce.",
    "note_pl": "Zaimek w Akkusativie: ich lasse mich hängen. Häng dich rein! — odwrotnie, „przyłóż się porządnie” (inny czasownik)."
   },
-  "_src": "5d8c4c7e",
-  "_src_reader": "e1eec987"
+  "_src": "f971b96e",
+  "_src_reader": "fa583583"
  },
  "verb-2740": {
   "translation_pl": "(pot.) być napisanym (na czymś); stać (na czymś)",
