@@ -7634,8 +7634,9 @@ function apostropheText(text) {
         // Mach es kurz — machen, stehen; adverbs stay: Mach weiter!, Mach das Fenster zu!).
         // (the opening is the start of the text, a punctuation mark or a dash – —, not a hyphen — 11 - mal … an, Villa - Romana - Preis und …; a
         // lowercase spelling that is also an own word of another kind — mal, schnell — is that word)
-        // (the stub before und / oder hosts no particle — sang- und klanglos ab)
-        if (ellipsisFirstPart(sentence,tokens,i)) continue;
+        // (the stub before und / oder hosts no particle — sang- und klanglos ab; nor a word separableScope found nominal — an attribute right
+        // before its noun: mit feuchten Augen … an)
+        if (ellipsisFirstPart(sentence,tokens,i) || context.separableNominalOffsets?.has(tokens[i].index)) continue;
         const gapBefore = i > 0 ? tokenGap(sentence,tokens,i-1,i) : "";
         const ownOther = /^\p{Ll}/u.test(tokens[i][0]) && (forms.get(norm(tokens[i][0])) || []).some(e => !["Verb","Nomen"].includes(e.type));
         // (also after one opening adverb — Nun komm nur mit, Nun hör mal zu, So gib ihn her, Nun zieh mich … hinauf)
@@ -8844,6 +8845,26 @@ function apostropheText(text) {
           const groups=await lexicalLookup(scoped[j][0],'separableScope');
           if (groups.some(g=>!g.kind&&!g.unresolved&&canonicalPos(g.pos)==='Nomen')) {nominal.add(t.index);break;}
         }
+      }
+      // A lowercase declined word right after a preposition, or after a determiner inside the part, and right before a noun is an attribute
+      // of that noun (mit feuchten Augen … an, von den feuchten Wänden … ab): no finite verb of the bracket stands there — not the stem of
+      // anfeuchten. A determiner opening the part (after a mark or und / oder / aber …) is left out: it may be the demonstrative subject (Die feuchten
+      // die Tücher an, Und die feuchten Tücher an).
+      const plainGap=(a,b)=>/^\s+$/u.test(sentence.slice(scoped[a].index+scoped[a][0].length,scoped[b].index));
+      for(let i=1;i+1<scoped.length;i++) {
+        const t=scoped[i], key=norm(t[0]);
+        if(nominal.has(t.index) || !LOWERCASE_DECLINED_WORD.test(t[0]) || !/^\p{Lu}/u.test(scoped[i+1][0]) || !plainGap(i-1,i) || !plainGap(i,i+1)) continue;
+        if(!separatedForms.has(key) && !(forms.get(key)||[]).some(e=>e.type==='Verb')) continue;
+        const previous=norm(scoped[i-1][0]);
+        const afterPreposition=prepositions.has(basePreposition(previous)) || !!contractionPrepositionOf(previous);
+        // (only a determiner that cannot be a subject — den, dem, des, -em / -en / -es: sah sie mit den feuchten Augen an; a nominative one
+        // may be a pronoun subject before its verb — Er sagt jeder probierte Kleider an, Sie alle leeren Eimer aus; a determiner right after
+        // und / oder / aber … opens its part: Und die feuchten die Tücher an)
+        const afterDeterminer=DETERMINER_WORD.test(previous) && /^(?:den|dem|des)$|(?:em|en|es)$/u.test(previous) && !/^(?:all|beide)/u.test(previous) && i>=2 && plainGap(i-2,i-1) &&
+          !PART_BOUNDARY_WORDS.has(norm(scoped[i-2][0]),sentence,scoped,i-2) && !['aber','denn','sondern'].includes(norm(scoped[i-2][0]));
+        if(!afterPreposition && !afterDeterminer) continue;
+        const groups=await lexicalLookup(scoped[i+1][0],'separableScope');
+        if(groups.some(g=>!g.kind&&!g.unresolved&&canonicalPos(g.pos)==='Nomen')) nominal.add(t.index);
       }
       // A lowercase word of infinitive shape after zu that is a verb of the external dictionary (EN or RU) — for the zu-infinitive checks of
       // the separable scan (zuInfinitiveWord); own verbs are known there already.
