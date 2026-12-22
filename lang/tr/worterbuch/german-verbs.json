@@ -773,8 +773,23 @@
  "verb-069": {
   "translation_tr": "açıklamak",
   "example_tr": "Öğretmen alıştırmayı açıklıyor.",
-  "_src": "f1a760ec",
-  "_src_reader": "c97dac4b"
+  "reflexive": {
+   "translation_tr": "kendini (bir durumda) ilan etmek, (bir şey) olduğunu bildirmek (einverstanden, bereit); açıklanmak (von selbst, aus etwas); tavır almak (lehte — für, aleyhte — gegen)",
+   "example_tr": "Taşınırken bize yardım etmeye gönüllü oldu.",
+   "note_tr": "Sıfatla: sich einverstanden erklären — razı olmak, sich bereit erklären — hazır olduğunu bildirmek, gönüllü olmak. Ama sich (Dativ) etwas erklären — kendi kendine açıklamak: Wie erklärst du dir das?",
+   "complements": [
+    {
+     "meaning_tr": "tavır almak (lehte — für, aleyhte — gegen)",
+     "note_tr": "(birinin, bir şeyin) lehinde tavır almak: Der Rat hat sich für den Plan erklärt."
+    },
+    {
+     "meaning_tr": "tavır almak (lehte — für, aleyhte — gegen)",
+     "note_tr": "(birinin, bir şeyin) aleyhinde tavır almak: Sie erklärten sich gegen den Krieg."
+    }
+   ]
+  },
+  "_src": "7062ae23",
+  "_src_reader": "bd7fcd38"
  },
  "verb-070": {
   "translation_tr": "anlatmak",

@@ -348,5 +348,180 @@
   "usage_note_tr": "Kısaltma, açılımı: der Millimeter. Krş. cm — santimetre.",
   "_src": "d05b089d",
   "_src_reader": "a9eb0dfc"
+ },
+ "function-051": {
+  "translation_tr": "numara, No. (die Nummer)",
+  "example_tr": "Goethestraße No. 12'de oturuyoruz.",
+  "usage_note_tr": "die Nummer kelimesinin kısaltması; sayıdan önce gelir. Çoğulu — Nrn.",
+  "_src": "9a5836b1",
+  "_src_reader": "aba7c200"
+ },
+ "function-052": {
+  "translation_tr": "profesör (der Professor, die Professorin)",
+  "example_tr": "Dersi bugün Profesör Lange veriyor.",
+  "usage_note_tr": "der Professor ve die Professorin kelimelerinin kısaltması; soyadından önce yazılır: Frau Prof. Dr. Klein.",
+  "_src": "0076edbe",
+  "_src_reader": "b975c907"
+ },
+ "function-053": {
+  "translation_tr": "veya, ya da; sırasıyla (beziehungsweise)",
+  "example_tr": "Lütfen pazartesi veya salı günü uğrayın.",
+  "usage_note_tr": "beziehungsweise kelimesinin kısaltması.",
+  "_src": "1598c62e",
+  "_src_reader": "6bff7223"
+ },
+ "function-054": {
+  "translation_tr": "krş., karşılaştırınız (vergleiche)",
+  "example_tr": "Bu konuyla ilgili olarak krş. üçüncü bölüm.",
+  "usage_note_tr": "vergleiche kelimesinin kısaltması; metin içinde gönderme. Cümle başında — Vgl.",
+  "_src": "aeef9ecc",
+  "_src_reader": "b0db2980"
+ },
+ "function-055": {
+  "translation_tr": "dâhil (inklusive)",
+  "example_tr": "Kitap, kargo dâhil 20 avro.",
+  "usage_note_tr": "inklusive kelimesinin kısaltması.",
+  "_src": "7c19a2b7",
+  "_src_reader": "bf41f905"
+ },
+ "function-056": {
+  "translation_tr": "artı, hariç (zuzüglich)",
+  "example_tr": "Daire 700 avro, artı yan giderler.",
+  "usage_note_tr": "zuzüglich kelimesinin kısaltması. Karşıtı — abzgl. (abzüglich).",
+  "_src": "591b55d9",
+  "_src_reader": "6a7fae5d"
+ },
+ "function-057": {
+  "translation_tr": "KDV, katma değer vergisi (die Mehrwertsteuer)",
+  "example_tr": "Tüm fiyatlara KDV dâhildir.",
+  "usage_note_tr": "die Mehrwertsteuer kelimesinin kısaltması. Mw.-St. diye de yazılır, İsviçre'de MWST.",
+  "_src": "1d9350f9",
+  "_src_reader": "f2351cf7"
+ },
+ "function-058": {
+  "translation_tr": "cadde, sokak (die Straße)",
+  "example_tr": "Muayenehane Berliner Straße 5 numarada.",
+  "usage_note_tr": "die Straße kelimesinin kısaltması; adreslerde. Çoğu zaman adla bitişik yazılır: Hauptstr.",
+  "_src": "cf26c262",
+  "_src_reader": "d1aa78ce"
+ },
+ "function-059": {
+  "translation_tr": "tel., telefon (das Telefon)",
+  "example_tr": "Sorularınız için bize tel. 030 123456 numarasından ulaşabilirsiniz.",
+  "usage_note_tr": "das Telefon kelimesinin kısaltması; numaradan önce.",
+  "_src": "07c8b78b",
+  "_src_reader": "0db4b9e8"
+ },
+ "function-060": {
+  "translation_tr": "ana istasyon, merkez garı (der Hauptbahnhof)",
+  "example_tr": "Otobüs doğrudan ana istasyona gidiyor.",
+  "usage_note_tr": "der Hauptbahnhof kelimesinin kısaltması; noktasız da yazılır: Hbf. İsviçre'de — HB.",
+  "_src": "1bdc7efa",
+  "_src_reader": "13a6d551"
+ },
+ "function-061": {
+  "translation_tr": "yy., yüzyıl (das Jahrhundert)",
+  "example_tr": "Kilise 13. yüzyılda yapılmıştır.",
+  "usage_note_tr": "das Jahrhundert kelimesinin kısaltması; sıra sayısından sonra gelir.",
+  "_src": "f5700113",
+  "_src_reader": "34839a6c"
+ },
+ "function-062": {
+  "translation_tr": "öldü, öl. (gestorben)",
+  "example_tr": "Thomas Mann (öl. 1955) son yıllarını İsviçre'de geçirdi.",
+  "usage_note_tr": "gestorben kelimesinin kısaltması; simgesi — †.",
+  "_src": "59a75b9e",
+  "_src_reader": "5c2d0913"
+ },
+ "function-063": {
+  "translation_tr": "eski; eskiden (ehemalig, ehemals)",
+  "example_tr": "Müze eski belediye binasında bulunuyor.",
+  "usage_note_tr": "ehemalig ve ehemals kelimelerinin kısaltması.",
+  "_src": "04b8331f",
+  "_src_reader": "e359f231"
+ },
+ "function-064": {
+  "translation_tr": "göre, uyarınca (laut)",
+  "example_tr": "Tarifeye göre tren saat dokuzda geliyor.",
+  "usage_note_tr": "laut edatının kısaltması. Lt. ile karıştırılmamalı — Leutnant.",
+  "_src": "732e0949",
+  "_src_reader": "68abe911"
+ },
+ "function-065": {
+  "translation_tr": "örneğin (beispielsweise)",
+  "example_tr": "Bazı meyveler, örneğin elma ve armut, uzun süre saklanabilir.",
+  "usage_note_tr": "beispielsweise kelimesinin kısaltması. Krş. z. B. — zum Beispiel.",
+  "_src": "189823d6",
+  "_src_reader": "fe0de6dc"
+ },
+ "function-066": {
+  "translation_tr": "c., cilt (der Band)",
+  "example_tr": "Alıntı, toplu eserlerin ikinci cildinde yer alıyor.",
+  "usage_note_tr": "der Band kelimesinin kısaltması; çoğulu — Bde.",
+  "_src": "d9fc33c3",
+  "_src_reader": "11e296e6"
+ },
+ "function-067": {
+  "translation_tr": "bs., baskı (die Auflage)",
+  "example_tr": "Ders kitabı beşinci baskısını yaptı.",
+  "usage_note_tr": "die Auflage kelimesinin kısaltması.",
+  "_src": "ec284327",
+  "_src_reader": "5635bdb4"
+ },
+ "function-068": {
+  "translation_tr": "not, açıklama (die Anmerkung)",
+  "example_tr": "Diğer kaynakları 4 numaralı notta bulabilirsiniz.",
+  "usage_note_tr": "die Anmerkung kelimesinin kısaltması — not, dipnot.",
+  "_src": "70595ab7",
+  "_src_reader": "4cf5ebf6"
+ },
+ "function-069": {
+  "translation_tr": "şek., şekil, resim (die Abbildung)",
+  "example_tr": "Şek. 3'te görüldüğü gibi fiyatlar yükseldi.",
+  "usage_note_tr": "die Abbildung kelimesinin kısaltması.",
+  "_src": "842adfa1",
+  "_src_reader": "e0e67faa"
+ },
+ "function-070": {
+  "translation_tr": "aynı yerde (ebenda)",
+  "example_tr": "1900'de Viyana'da doğdu ve 1980'de aynı yerde öldü.",
+  "usage_note_tr": "ebenda kelimesinin kısaltması; çoğu zaman kaynak göndermelerinde. Cümle başında — Ebd.",
+  "_src": "fefc9298",
+  "_src_reader": "a9483fb0"
+ },
+ "function-071": {
+  "translation_tr": "Şub., şubat (der Februar)",
+  "example_tr": "Fuar 3-7 Şubat tarihleri arasında yapılıyor.",
+  "usage_note_tr": "Almancadaki der Februar kelimesinin kısaltması. Sık sık Feb. biçiminde de yazılır.",
+  "_src": "22c33e04",
+  "_src_reader": "5722e86a"
+ },
+ "function-072": {
+  "translation_tr": "Nis., nisan (der April)",
+  "example_tr": "Sergi 30 Nisan'a kadar açık.",
+  "usage_note_tr": "der April kelimesinin kısaltması.",
+  "_src": "74521d3f",
+  "_src_reader": "69283afb"
+ },
+ "function-073": {
+  "translation_tr": "Eyl., eylül (der September)",
+  "example_tr": "Yarıyıl 1 Eylül'de başlıyor.",
+  "usage_note_tr": "der September kelimesinin kısaltması.",
+  "_src": "65e7a5bd",
+  "_src_reader": "75b1d668"
+ },
+ "function-074": {
+  "translation_tr": "Eki., ekim (der Oktober)",
+  "example_tr": "Kurs 15 Ekim'de başlıyor.",
+  "usage_note_tr": "der Oktober kelimesinin kısaltması.",
+  "_src": "f093bb06",
+  "_src_reader": "3480a26a"
+ },
+ "function-075": {
+  "translation_tr": "Kas., kasım (der November)",
+  "example_tr": "Faturanın 10 Kasım'a kadar ödenmesi gerekiyor.",
+  "usage_note_tr": "der November kelimesinin kısaltması.",
+  "_src": "58bb7a90",
+  "_src_reader": "b6ccf931"
  }
 }

@@ -5346,5 +5346,25 @@
   ],
   "_src": "c55c5978",
   "_src_reader": "f9eb703b"
+ },
+ "expression-570": {
+  "translation_tr": "deniyor, yazıyor; (edebî, esk.) derler, söyleniyor",
+  "example_tr": "Tutanakta toplantının ertelendiği yazıyor.",
+  "notes_tr": [
+   "Ayrıca: Es heißt, er sei krank. — Hasta olduğunu söylüyorlar. Wie es heißt, kommt er morgen. — Söylendiğine göre yarın geliyor.",
+   "Karıştırmayın: Wie heißt du? — adın ne; Es heißt Max. — adı Max; das heißt — yani; Was soll das heißen? — bu ne demek oluyor?; Jetzt heißt es aufpassen. — şimdi dikkatli olmak gerekiyor (başka anlam)."
+  ],
+  "tests": {
+   "window": [
+    {
+     "note_tr": "pencere: wie es heißt — hem «söylendiğine göre», hem «adı ne» (Ich weiß nicht, wie es heißt) — danışman 21.12"
+    },
+    {
+     "note_tr": "pencere: kısımda so kelimesinden sonra devam gelmiyorsa heißen fiili de yüklem olabilir: «buna böyle denir» — danışman 21.12"
+    }
+   ]
+  },
+  "_src": "d4c6faa5",
+  "_src_reader": "ee623c8b"
  }
 }
