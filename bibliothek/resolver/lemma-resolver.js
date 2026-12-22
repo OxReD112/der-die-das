@@ -30028,12 +30028,60 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             };
             if (m.not_particle_at_end && particleAtEnd(m.not_particle_at_end)) return;
             // `not_adjective_at_end: true` (advisor 12.12; 556 einen Vorschlag machen) — the part of the sentence does not end, after the
-            // expression, with a bare adjective: machen + an object + an adjective is «make it so» (Er macht den Vorschlag lächerlich)
-            if (m.not_adjective_at_end) {
+            // expression, with a bare adjective: machen + an object + an adjective is «make it so» (Er macht den Vorschlag lächerlich).
+            // `not_infinitive_at_end: true` (advisor 21.12; 570 es heißt) — nor with an infinitive: Jetzt heißt es aufpassen («нужно» —
+            // another sense). The last word of the part after the expression: lower-case, by its verb rows.
+            if (m.not_adjective_at_end || m.not_infinitive_at_end) {
               let end = flat.at(-1);
               while (end + 1 < tokens.length && clause[end+1] === clause[flat[0]] && !CLAUSE_COORDINATORS.includes(keys[end+1])) end++;
-              if (end > flat.at(-1) && !upper(tokens[end][0]) && !verbRowsAt(tokens, end).length &&
+              if (m.not_adjective_at_end && end > flat.at(-1) && !upper(tokens[end][0]) && !verbRowsAt(tokens, end).length &&
                   (forms.get(keys[end]) || []).some(e => e.type === "Adjektiv")) return;
+              if (m.not_infinitive_at_end && end > flat.at(-1) && !upper(tokens[end][0]) && verbRowsAt(tokens, end).some(r => r.kind === "infinitive")) return;
+            }
+            // `not_predicate_after: true` (570 es heißt; count 21.12, reviewer 21.12) — es is the subject of heißen «говорится» only when the
+            // part holds no other filling of heißen after it:
+            //  - a group of its own past lower-case words of no verb, determiner or preposition (nur, damals) and past preposition groups (im
+            //    Volksmund): a determiner or a capital word — a Nominativ of heißen «зваться» (… hieß es nur das Rotkäppchen; Es heißt im
+            //    Volksmund Kalle);
+            //  - the last word of the part making with the verb a verb card of ours (gut + heißen — gutheißen, willkommen heißen: Peter heißt es
+            //    nicht gut; Die Stadt heißt es willkommen);
+            //  - the next part, after a comma, a zu-infinitive with no finite verb of its own (Es hieße, die Wahrheit zu leugnen — «значило бы»).
+            if (m.not_predicate_after) {
+              const verb = flat[m.anchor ?? 0], same = j => j < tokens.length && clause[j] === clause[flat[0]];
+              let last = flat.at(-1); while (same(last + 1)) last++;
+              const bases = verbRowsAt(tokens, verb).map(r => norm(r.base || "")).filter(Boolean);
+              if (last > flat.at(-1) && !upper(tokens[last][0]) && bases.some(b => [keys[last] + b, `${keys[last]} ${b}`].some(w =>
+                (lemmas.get(w) || []).some(e => e.type === "Verb")))) return;
+              let j = flat.at(-1) + 1;
+              for (;;) {
+                while (same(j) && !upper(tokens[j][0]) && !determinerFeatures(tokens[j][0]) && !prepositions.has(basePreposition(tokens[j][0])) &&
+                  !verbRowsAt(tokens, j).length) {
+                  // (a pronoun or a word of quantity standing alone — the shared NOMINATIVE_PRONOUN_WORD and the class indefinite-quantity — may be
+                  // the object of heißen «означать»: Es heißt nichts; Es heißt nicht viel, dass … — the window; reviewer 21.12)
+                  if ((NOMINATIVE_PRONOUN_WORD.test(keys[j]) || indefiniteQuantity?.has(keys[j])) && !upper(tokens[j+1]?.[0] ?? "")) subjectWindow = true;
+                  j++;
+                }
+                if (!same(j) || !prepositions.has(basePreposition(tokens[j][0]))) break;
+                j++; while (same(j) && !upper(tokens[j][0]) && (determinerFeatures(tokens[j][0]) || LOWERCASE_DECLINED_WORD.test(keys[j]))) j++;
+                if (same(j) && upper(tokens[j][0])) j++;
+              }
+              if (same(j) && (upper(tokens[j][0]) || determinerFeatures(tokens[j][0]))) return;
+              let n = flat.at(-1) + 1; while (same(n)) n++;
+              if (n < tokens.length && /^\s*,/u.test(tokenGap(sentence, tokens, n - 1, n))) {
+                let end = n; while (end + 1 < tokens.length && clause[end+1] === clause[n]) end++;
+                if (end > n && keys[end-1] === "zu" && verbRowsAt(tokens, end).some(r => r.kind === "infinitive") &&
+                  !indexRange(n, end - 2).some(x => verbRowsAt(tokens, x).some(r => r.kind === "finite") && !upper(tokens[x][0]))) return;
+              }
+            }
+            // `predicate_window` (570 es heißt; advisor 21.12) — the part holds besides the expression only these words, or ends with one of
+            // them: so / anders may be the Nominativ of heißen too (So heißt es. — «так говорят» or «так это называется»; Es hieß damals anders),
+            // nicht closing the part (Es heißt nicht, dass er geht — «не значит») — the window.
+            if (m.predicate_window) {
+              const list = new Set([].concat(m.predicate_window).map(norm)), same = j => j >= 0 && j < tokens.length && clause[j] === clause[flat[0]];
+              let a0 = flat[0]; while (same(a0 - 1)) a0--;
+              let end = flat.at(-1); while (same(end + 1)) end++;
+              const rest = indexRange(a0, end).filter(j => !flat.includes(j));
+              if (rest.length && (rest.every(j => list.has(keys[j])) || end > flat.at(-1) && list.has(keys[end]))) subjectWindow = true;
             }
             // `choice_particle_at_end` — a particle at the end that may be either reading
             // (Morgen gibt es frei «выходной» / Die Polizei gibt es frei — freigeben; Das Bild gibt es gut wieder — wiedergeben):

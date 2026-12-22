@@ -3534,8 +3534,8 @@
   {
     "id": "verb-069",
     "infinitive": "erklären",
-    "translation_ru": "объяснять",
-    "translation_en": "to explain",
+    "translation_ru": "объяснять; заявлять, объявлять (официально: den Rücktritt, den Krieg erklären); объявлять, признавать (каким-либо: für tot, für ungültig, zum Sieger erklären)",
+    "translation_en": "to explain; to declare, to announce (officially); to declare, to pronounce (für tot, für ungültig, zum Sieger erklären)",
     "auxiliary": "haben",
     "example_de": "Der Lehrer erklärt die Aufgabe.",
     "example_cloze": "Der Lehrer {{c1::erklärt}} die Aufgabe.",
@@ -3568,6 +3568,35 @@
         "ihr": "erklärtet",
         "sie": "erklärten"
       }
+    },
+    "reflexive": {
+      "translation_ru": "объявлять себя (каким-либо: einverstanden, bereit); объясняться (von selbst, aus etwas); высказываться (за — für, против — gegen)",
+      "translation_en": "to declare oneself (einverstanden, bereit); to be explained (von selbst, aus etwas); to come out (for — für, against — gegen)",
+      "example_de": "Sie erklärte sich bereit, uns beim Umzug zu helfen.",
+      "example_ru": "Она вызвалась помочь нам с переездом.",
+      "example_en": "She offered to help us with the move.",
+      "note_ru": "С прилагательным: sich einverstanden erklären — согласиться, sich bereit erklären — выразить готовность, вызваться. Но sich (Dativ) etwas erklären — объяснять себе: Wie erklärst du dir das?",
+      "note_en": "With an adjective: sich einverstanden erklären — to agree, sich bereit erklären — to declare oneself willing, to offer. But sich (Dativ) etwas erklären — to explain to oneself: Wie erklärst du dir das?",
+      "complements": [
+        {
+          "pattern": "für + Akkusativ",
+          "meaning_ru": "высказываться (за — für, против — gegen)",
+          "meaning_en": "to come out (for — für, against — gegen)",
+          "note_ru": "высказаться за кого-, что-либо: Der Rat hat sich für den Plan erklärt.",
+          "note_en": "to come out in favour of someone, something: Der Rat hat sich für den Plan erklärt.",
+          "source": "Duden erklären 2b: sich für, gegen jemanden, etwas erklären (Stellung nehmen)",
+          "source_kind": "duden"
+        },
+        {
+          "pattern": "gegen + Akkusativ",
+          "meaning_ru": "высказываться (за — für, против — gegen)",
+          "meaning_en": "to come out (for — für, against — gegen)",
+          "note_ru": "высказаться против кого-, чего-либо: Sie erklärten sich gegen den Krieg.",
+          "note_en": "to come out against someone, something: Sie erklärten sich gegen den Krieg.",
+          "source": "Duden erklären 2b: sich für, gegen jemanden, etwas erklären (Stellung nehmen)",
+          "source_kind": "duden"
+        }
+      ]
     }
   },
   {

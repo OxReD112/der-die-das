@@ -87845,5 +87845,151 @@
         "Er hält die Klappe auf."
       ]
     }
+  },
+  {
+    "id": "expression-570",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "es heißt",
+    "translation_ru": "говорится, сказано; говорят (высок., устарев.)",
+    "translation_en": "it says; it is said (formal, dated)",
+    "example_de": "Im Protokoll heißt es, dass die Sitzung verschoben wird.",
+    "example_ru": "В протоколе сказано, что заседание переносится.",
+    "example_en": "The minutes say that the meeting is being postponed.",
+    "notes_ru": [
+      "Также: Es heißt, er sei krank. — Говорят, что он болен. Wie es heißt, kommt er morgen. — Как говорят, он приедет завтра.",
+      "Не путать: Wie heißt du? — как тебя зовут; Es heißt Max. — его зовут Макс; das heißt — то есть; Was soll das heißen? — что это значит?; Jetzt heißt es aufpassen. — теперь нужно быть внимательным (другое значение)."
+    ],
+    "notes_en": [
+      "Also: Es heißt, er sei krank. — They say he is ill. Wie es heißt, kommt er morgen. — Reportedly, he is coming tomorrow.",
+      "Do not confuse: Wie heißt du? — what's your name; Es heißt Max. — its name is Max; das heißt — that is; Was soll das heißen? — what is that supposed to mean?; Jetzt heißt es aufpassen. — now we have to pay attention (another meaning)."
+    ],
+    "related_ids": [
+      "expression-149",
+      "expression-212",
+      "verb-149"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/heiszen_mit_Namen",
+    "source": "Duden heißen 6.1 «(als Vermutung, Behauptung o. Ä.) gesagt werden» (gehoben veraltend, unpersönlich): «es heißt, er sei ins Ausland gegangen»; 6.2 «(an einer bestimmten Stelle) zu lesen sein, geschrieben stehen»: «in dem Abkommen heißt es ausdrücklich, dass …». DWDS heißen 5 «<es heißt> es wird gesagt» — без пометы.",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "heißt",
+              "hieß",
+              "hieße",
+              "heiße"
+            ],
+            "not_after": [
+              "wie",
+              "was"
+            ]
+          },
+          {
+            "form": "es",
+            "not_next_capital": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0,
+        "not_question": true,
+        "not_infinitive_at_end": true,
+        "not_predicate_after": true,
+        "predicate_window": [
+          "so",
+          "anders",
+          "nicht"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "es",
+            "not_after": [
+              "wie",
+              "was"
+            ]
+          },
+          {
+            "form": [
+              "heißt",
+              "hieß",
+              "hieße",
+              "heiße"
+            ],
+            "not_next_capital": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1,
+        "not_question": true,
+        "not_infinitive_at_end": true,
+        "not_predicate_after": true,
+        "predicate_window": [
+          "so",
+          "anders",
+          "nicht"
+        ]
+      },
+      {
+        "parts": [
+          {
+            "form": "wie"
+          },
+          {
+            "form": "es"
+          },
+          {
+            "form": [
+              "heißt",
+              "hieß",
+              "hieße",
+              "heiße"
+            ],
+            "next_mark": [
+              ",",
+              ".",
+              ";",
+              ":"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "not_question": true,
+        "literal_window": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "So hieß es im Protokoll.",
+        "Im Brief heißt es, dass er kommt.",
+        "Es heißt, er sei krank.",
+        "Er sei krank, heißt es.",
+        "So heißt es im Gesetz."
+      ],
+      "negative": [
+        "Wie heißt du?",
+        "Es heißt Max.",
+        "Jetzt heißt es aufpassen.",
+        "Peter heißt es nicht gut.",
+        "Es heißt im Volksmund Kalle."
+      ],
+      "window": [
+        {
+          "text": "Wie es heißt, kommt er morgen.",
+          "note_ru": "окно: wie es heißt — и «как говорят», и «как это называется» (Ich weiß nicht, wie es heißt) — советник 21.12"
+        },
+        {
+          "text": "So heißt es.",
+          "note_ru": "окно: so без продолжения в части может быть и сказуемым heißen «так это называется» — советник 21.12"
+        }
+      ]
+    }
   }
 ]
