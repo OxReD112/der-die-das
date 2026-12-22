@@ -1037,13 +1037,15 @@ function updateBack() {
         ".library-screen .library-actions .storage-info{right:var(--dock-edge)!important}" +
         ".library-screen .library-actions .library-add-toggle{right:calc(50vw - 22px)!important}" +
         ".library-screen .library-actions .library-view-toggle{right:calc(var(--dock-edge) + 54px)!important}" +
-        ".library-screen .library-actions .library-add-menu{position:fixed!important;left:auto!important;right:calc(50vw - 136px)!important;bottom:calc(env(safe-area-inset-bottom) + 78px)!important}" +
+        ".library-screen .library-actions .library-add-menu:not(.is-anchored){position:fixed!important;left:50vw!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(env(safe-area-inset-bottom) + 78px)!important}" +
+        // 22.12.2026: the menu over ＋ — its middle on ＋'s middle, whatever its width (phone 272, iPad 320); a menu the Bibliothek
+        // opened at «Dein Leseraum» (.is-anchored, bibliothek.js places it) is left alone
         // wide Home: the capsule (104 wide, centre of the screen, 24 from the bottom, 56 high) — ＋ 12 px right of it,
         // all the buttons on the capsule's middle line; the menu opens above ＋
         // 15.11: ＋ in the middle again (as on the phone); list view and ⓘ under the right edge of Home's block
         ".deutsch-home-wide .library-screen .library-actions .storage-info,.deutsch-home-wide .library-screen .library-actions .library-add-toggle,.deutsch-home-wide .library-screen .library-actions .library-view-toggle{bottom:calc(env(safe-area-inset-bottom) + 30px)!important}" +
         ".deutsch-home-wide .library-screen .library-actions .library-add-toggle{right:calc(50vw - 22px)!important}" +
-        ".deutsch-home-wide .library-screen .library-actions .library-add-menu{right:calc(50vw - 136px)!important;bottom:calc(env(safe-area-inset-bottom) + 86px)!important}" +
+        ".deutsch-home-wide .library-screen .library-actions .library-add-menu:not(.is-anchored){bottom:calc(env(safe-area-inset-bottom) + 86px)!important}" +
         ".deutsch-home-wide .library-screen .library-actions .storage-info{right:calc(var(--wide-row-right, 24px) - 14px)!important}" +
         ".deutsch-home-wide .library-screen .library-actions .library-view-toggle{right:calc(var(--wide-row-right, 24px) + 30px)!important}" +
         "@media (max-height:700px){.empty-mark{height:clamp(110px,20dvh,230px)!important}.empty-library{padding-top:28px!important}}" +
