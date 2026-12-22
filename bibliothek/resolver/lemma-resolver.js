@@ -503,6 +503,15 @@
   const DECLINED_PRESENT_PARTICIPLE = /^\p{Ll}+(?:e|[lr])nd(?:e|en|em|er|es)$/u;
   // A lowercase word with an adjective ending: an attributive word before a noun.
   const LOWERCASE_DECLINED_WORD = /^\p{Ll}[\p{L}]*(?:e|en|em|er|es)$/u;
+  // A lowercase declined word at i right before a capital word, with plain spaces between — the form of an attribute before its noun
+  // (mit feuchten Augen; bis in Grundwasser führende Schichten): no finite verb of a bracket (separableScope), no end of a group of its
+  // own (the bis group of a pair, verbPrepositionLink).
+  // The prepositions and place adverbs after bis that make the group of a verb's «bis …» row (verbPrepositionLink; advisor 22.12).
+  const BIS_GROUP_PREPOSITIONS = new Set(["zu","an","in","über","nach"]);
+  // (only adverbs of place alone: not hierher — bis hierher is also «so far» —, not dahin / daher — «until then», «therefore»; reviewer 22.12)
+  const BIS_PLACE_ADVERB = /^(?:hierhin|dorthin|dorther)$/u;
+  const declinedBeforeCapital = (sentence, tokens, i) => !!tokens[i+1] && LOWERCASE_DECLINED_WORD.test(tokens[i][0]) && /^\p{Lu}/u.test(tokens[i+1][0]) &&
+    /^\s+$/u.test(sentence.slice(tokens[i].index+tokens[i][0].length,tokens[i+1].index));
   // Verbs whose accusative is the subject of a bare infinitive (Er sah ihn fahren, hörte sie kommen, ließ ihn ziehen) — beside them an
   // accusative tells nothing of the infinitive's own object.
   const INFINITIVE_SUBJECT_VERBS = new Set(["sehen","hören","fühlen","spüren","lassen","heißen"]);
@@ -8906,7 +8915,7 @@ function apostropheText(text) {
       const plainGap=(a,b)=>/^\s+$/u.test(sentence.slice(scoped[a].index+scoped[a][0].length,scoped[b].index));
       for(let i=1;i+1<scoped.length;i++) {
         const t=scoped[i], key=norm(t[0]);
-        if(nominal.has(t.index) || !LOWERCASE_DECLINED_WORD.test(t[0]) || !/^\p{Lu}/u.test(scoped[i+1][0]) || !plainGap(i-1,i) || !plainGap(i,i+1)) continue;
+        if(nominal.has(t.index) || !declinedBeforeCapital(sentence,scoped,i) || !plainGap(i-1,i)) continue;
         if(!separatedForms.has(key) && !(forms.get(key)||[]).some(e=>e.type==='Verb')) continue;
         const previous=norm(scoped[i-1][0]);
         const afterPreposition=prepositions.has(basePreposition(previous)) || !!contractionPrepositionOf(previous);
@@ -25630,7 +25639,25 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (a participle our cards do not have — zugehumpelt, angerannt —: its form, ge- … -t / -en, and no other card of the word)
         !verbAnalyses.has(norm(tokens[clause.end][0])) && /^\p{Ll}*ge\p{Ll}{2,}(?:t|en)$/u.test(norm(tokens[clause.end][0])) &&
           !(forms.get(norm(tokens[clause.end][0])) || []).some(e => e.type !== 'Verb'));
+      // (bis + a preposition or a place adverb — bis zum Fluss, bis an den Fluss, bis in die Stadt, bis über die Knie, bis nach Vorarlberg,
+      // bis hierher — is the group of a verb's «bis …» row whichever of them the row names (reichen «bis zu + Dativ» «доходить», vordringen,
+      // zurückverfolgen): never a pair of the preposition after bis; the bis pair itself only where bisGroupHolds. Advisor 22.12, batch 378.
+      const bisGroupAt = p => p > clause.start && norm(tokens[p-1][0]) === 'bis' && indices.includes(p-1) &&
+        /^\s+$/u.test(tokenGap(clause.sentence,tokens,p-1,p)) && (BIS_GROUP_PREPOSITIONS.has(prepositionAt(p)) || BIS_PLACE_ADVERB.test(norm(tokens[p][0])));
+      const bisPairs = (verbBase, v, p) => [...new Set(rowsOf(verbBase).map(r => r[1]).filter(x => /^bis\s/u.test(x)))].flatMap(x => pairs(verbBase, x, v, p));
+      // (not with es as the subject next to the verb — Es reicht bis zur Grenze: es may be impersonal, «хватит»; advisor 22.12)
+      const esSubjectAt = v => [v-1, v+1].some(k => indices.includes(k) && norm(tokens[k][0]) === 'es');
+      // (the pair only where the group shows a place by its form — bis nach + a name without article (bis nach Vorarlberg) or a place
+      // adverb (bis dorthin, bis hierhin); a noun after bis zu / an / in / über may be a place, a time or an event — bis zum Fluss, bis
+      // zum Monatsende, bis zur Hochzeit — and the classes hold no places: no pair, the card as on main. Not a time (bis nach Ostern), not
+      // with es next to the verb. Advisor and Alena 22.12, variant 1)
+      const bisGroupHolds = (p, v) => { if (esSubjectAt(v)) return false; if (BIS_PLACE_ADVERB.test(norm(tokens[p][0]))) return true;
+        return prepositionAt(p) === 'nach' && p + 1 <= clause.end && /^\p{Lu}/u.test(tokens[p+1][0]) && /^\s+$/u.test(tokenGap(clause.sentence,tokens,p,p+1)) &&
+          !nounClasses.time.has(norm(tokens[p+1][0])) && !declinedBeforeCapital(clause.sentence, tokens, p+2); };
+      // The preposition a link names — bis + the word after it for a bis group (bis an, bis hierher).
+      const linkPreposition = l => l.bis ? `bis ${BIS_PLACE_ADVERB.test(norm(tokens[l.p][0])) ? norm(tokens[l.p][0]) : prepositionAt(l.p)}` : prepositionAt(l.p);
       for (const v of indices) for (const verbBase of new Set(verbBasesAt(v))) for (const p of indices) {
+        if (p !== v && bisGroupAt(p)) { const rows = bisPairs(verbBase, v, p); if (rows.length) { if (bisGroupHolds(p, v)) links.push({v,p,verbBase,rows,bis:true}); continue; } }
         // (als only for the «regard as» rows — ansehen als + Akkusativ; arbeiten als stays as it was)
         const alsPair = norm(tokens[p][0]) === 'als' && pairs(verbBase,'als').some(r => r[2] === 'Akkusativ');
         if (p === v || zuParticle(p) || adverbialForm(p) || partitiveVon(p) || comingParticiple(v, verbBase) || !pairs(verbBase,prepositionAt(p),v,p).length || !(prepositions.has(norm(tokens[p][0])) || contractionCaseOf(norm(tokens[p][0])) || alsPair)) continue;
@@ -25816,6 +25843,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const {start, end} = partSpanAt(clause.sentence, tokens, l.v, FINITE_ALONE_PART); await warmExternalNounReadings(tokens, start, end); }
       // Does the pair of the link agree with the case its group shows (one case pairs, two-way prepositions, the preposition twice)?
       const pairCase = (link) => { const {v,p,rows,verbBase} = link;
+        // (a bis group: the row's case, written only when the group is the row's own — bis zu + Dativ; bis an, bis hierher — the preposition)
+        if (link.bis) { link.caseShown = linkPreposition(link) === rows[0][1]; return rows[0][2]; }
         // (the preposition twice in the part — the link goes to the one whose shown case agrees with the pair, when every other one
         // shows another case: Er wartete auf dem Bahnsteig auf den Zug / auf dich; mit dem Mann mit dem Hut — no link)
         // (the verb's own infinitive particle zu right before it is no preposition — sich zum Marktführer zu entwickeln, advisor 2.12)
@@ -26138,11 +26167,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const span = (i) => tokenSpan(tokens,i);
       // (a reflexive pair — «sich X + preposition» — lights its reflexive pronoun too: the same group as on the verb)
       const sichAt = /^sich\s/u.test(norm(verbName)) ? indices.find(i => reflexivePronouns.has(norm(tokens[i][0])) && !prepositionOf(i)) : undefined;
-      const link = {verb:verbName,preposition:prepositionAt(p),case:cases[0],pattern:chosen[0].caseShown === false ? prepositionAt(p) : `${prepositionAt(p)} + ${cases[0]}`,
-        spans:[v,p,...(nounRow ? [nounAt(nounRow[0])] : []),...(sichAt !== undefined ? [sichAt] : [])].sort((a,b) => a-b).map(span)};
+      const link = {verb:verbName,preposition:linkPreposition(chosen[0]),case:cases[0],pattern:chosen[0].caseShown === false ? linkPreposition(chosen[0]) : `${linkPreposition(chosen[0])} + ${cases[0]}`,
+        spans:[v,p,...(chosen[0].bis ? [p-1] : []),...(nounRow ? [nounAt(nounRow[0])] : []),...(sichAt !== undefined ? [sichAt] : [])].sort((a,b) => a-b).map(span)};
       // (both pairs on the verb: «mit + Dativ · über + Akkusativ», the verb and both prepositions lit)
-      if (chosen.length === 2) Object.assign(link,{pattern:chosen.map((l,n) => l.caseShown === false ? prepositionAt(l.p) : `${prepositionAt(l.p)} + ${caseOf[n]}`).join(' · '),
-        pairs:chosen.map((l,n) => ({preposition:prepositionAt(l.p),case:caseOf[n]})),spans:[v,...chosen.map(l => l.p)].sort((a,b) => a-b).map(span)});
+      if (chosen.length === 2) Object.assign(link,{pattern:chosen.map((l,n) => l.caseShown === false ? linkPreposition(l) : `${linkPreposition(l)} + ${caseOf[n]}`).join(' · '),
+        pairs:chosen.map((l,n) => ({preposition:linkPreposition(l),case:caseOf[n]})),spans:[v,...chosen.flatMap(l => l.bis ? [l.p-1, l.p] : [l.p])].sort((a,b) => a-b).map(span)});
       // the meaning of the noun's or the adjective's pair first, as governedSenseFirst does for a verb; the English line only when it
       // has as many meanings (an adjective — a participle's too — by its own card's pairs on the lit preposition and case: zur … berechtigt)
       const adjectivePairs = !nounLink && !isVerb && !isPreposition && v === selected && canonicalPos(card.pos) === 'Adjektiv'
@@ -34414,6 +34443,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       for (const [n, k] of part.entries()) {
         // (the word before it in the part — before an insertion, the word before the insertion)
         const w = norm(tokens[k][0]), prev = n > 0 ? part[n-1] : -1;
+        // (a «bis …» row: its group is the bis group the pair lights, whichever preposition follows bis — bis an den Fluss; verbPrepositionLink)
+        if (w === 'bis' && lit?.has(tokens[k].index) && preps.some(x => /^bis\s/u.test(x))) return true;
         let p = null, c = null, daForm = false;
         if (contractionArticle(w)) [p, c] = [contractionPrepositionOf(w), contractionCaseOf(w)];
         else if (preps.includes(w)) { p = w; c = TWO_WAY_PREPOSITION.test(w) ? prepositionPhraseCase(tokens, k, b) : GOV_FIXED[w] || null;

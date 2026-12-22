@@ -31687,6 +31687,16 @@
         "meaning_en": "to pass",
         "note_ru": "кому-либо что-либо",
         "note_en": "something to someone"
+      },
+      {
+        "pattern": "bis zu + Dativ",
+        "meaning_ru": "доходить, простираться (bis an, bis in, bis zu)",
+        "meaning_en": "to reach, to extend (as far as)",
+        "note_ru": "доходить до чего-либо (о месте): Der Wald reicht bis zum Fluss. — Лес доходит до реки.",
+        "note_en": "to reach as far as something (of a place): Der Wald reicht bis zum Fluss. — The forest reaches as far as the river.",
+        "source": "Duden reichen 3: «sich bis zu einem bestimmten Punkt erstrecken» — «er reicht mit dem Kopf fast bis zur Decke»",
+        "source_kind": "duden",
+        "no_object": "Akkusativ"
       }
     ]
   },
