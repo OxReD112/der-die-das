@@ -1779,12 +1779,8 @@
               "man"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -1836,7 +1832,9 @@
         "choice_particle_at_end": [
           "frei",
           "wieder"
-        ]
+        ],
+        "dative_object": true,
+        "two_groups_window": true
       },
       {
         "parts": [
@@ -1861,12 +1859,8 @@
           {
             "form": "s",
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -1918,7 +1912,9 @@
         "choice_particle_at_end": [
           "frei",
           "wieder"
-        ]
+        ],
+        "dative_object": true,
+        "two_groups_window": true
       },
       {
         "parts": [
@@ -1937,12 +1933,8 @@
               "man"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -1994,7 +1986,9 @@
         "choice_particle_at_end": [
           "frei",
           "wieder"
-        ]
+        ],
+        "dative_object": true,
+        "two_groups_window": true
       },
       {
         "parts": [
@@ -2010,12 +2004,8 @@
               "man"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2049,12 +2039,8 @@
               "gebe"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2078,7 +2064,8 @@
         "scope": "clause",
         "anchor": 1,
         "list_commas": "no_finite",
-        "two_groups_window": true
+        "two_groups_window": true,
+        "dative_object": true
       },
       {
         "parts": [
@@ -2094,12 +2081,8 @@
               "man"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2133,12 +2116,8 @@
               "gebe"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2162,7 +2141,8 @@
         "scope": "clause",
         "anchor": 1,
         "list_commas": "no_finite",
-        "two_groups_window": true
+        "two_groups_window": true,
+        "dative_object": true
       },
       {
         "parts": [
@@ -2185,12 +2165,8 @@
               "sei"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2261,12 +2237,8 @@
               "wolle"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2291,7 +2263,9 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 2
+        "anchor": 2,
+        "dative_object": true,
+        "two_groups_window": true
       },
       {
         "parts": [
@@ -2361,12 +2335,8 @@
               "sei"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2405,7 +2375,9 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 2
+        "anchor": 2,
+        "dative_object": true,
+        "two_groups_window": true
       },
       {
         "parts": [
@@ -2428,12 +2400,8 @@
               "sei"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2510,7 +2478,9 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 1
+        "anchor": 1,
+        "dative_object": true,
+        "two_groups_window": true
       },
       {
         "parts": [
@@ -2564,12 +2534,8 @@
           {
             "form": "s",
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2601,7 +2567,9 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 2
+        "anchor": 2,
+        "dative_object": true,
+        "two_groups_window": true
       },
       {
         "parts": [
@@ -2617,12 +2585,8 @@
               "man"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2657,12 +2621,8 @@
               "haben"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2687,7 +2647,9 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 2
+        "anchor": 2,
+        "dative_object": true,
+        "two_groups_window": true
       },
       {
         "parts": [
@@ -2703,12 +2665,8 @@
               "man"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2749,7 +2707,9 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 1
+        "anchor": 1,
+        "dative_object": true,
+        "two_groups_window": true
       },
       {
         "parts": [
@@ -2783,12 +2743,8 @@
               "man"
             ],
             "not_next": [
-              "mir",
-              "dir",
               "ihm",
               "ihr",
-              "uns",
-              "euch",
               "ihnen",
               "Ihnen",
               "dem",
@@ -2820,7 +2776,9 @@
         ],
         "order": "fixed",
         "scope": "clause",
-        "anchor": 2
+        "anchor": 2,
+        "dative_object": true,
+        "two_groups_window": true
       }
     ],
     "tests": {
@@ -2871,7 +2829,6 @@
         "Die Zauberin gab dem Kinde den Namen Rapunzel und nahm es mit sich fort.",
         "Du hast einmal das Versprechen gegeben und du mußt es halten.",
         "Er gab es auf.",
-        "Der gibt es dir nie im Leben.",
         "Es ist ihm nicht gegeben, Gefühle zu zeigen.",
         "Es wurde ein großes Fest gegeben.",
         "Viele geben es nicht zu.",
@@ -2885,6 +2842,12 @@
         "Es hat ihm nichts gegeben.",
         "Sie gab es jedem Kind.",
         "Der Wirt gab's einem Mädchen, das sollt's in den Schrank stellen."
+      ],
+      "window": [
+        {
+          "text": "Der gibt es dir nie im Leben.",
+          "note_ru": "окно: dir при es gibt — этический дательный по форме не отличить (советник 21.12, п. 75)"
+        }
       ]
     }
   },

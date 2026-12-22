@@ -18371,6 +18371,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (end === index+1 && verbLike(end) && ['wie','als'].includes(norm(tokens[end+1]?.[0] || '')) && /^\s*[»«"„“]?\s*$/u.test(after)) return 'relative';
       return null;
     }
+    // A declined form of an own adjective card (shared: adjectiveRowToNoun, the expressions): its stem without the ending is the card's word —
+    // kühle, kühlen → kühl; Armen → arm (also der / den Armen, a noun made of the adjective).
+    const declinedAdjectiveForm = w => [w.replace(/(?:es|en|em|er)$/u,""), w.replace(/e$/u,"")].some(x => x !== w &&
+      (lemmas.get(x) || []).some(e => e.type === "Adjektiv"));
     // the word after der / die / das / den / dem is an adjective-like word with the weak ending that fits the article
     // (der / die / das + -e; der / die / den / dem + -en; andern), no capital word comes right after it, and it is no verb form (die
     // meinen, die reichen — the relative + a verb) and no strong-only determiner (die alle, die keine, die beide — the relative too).
@@ -18379,10 +18383,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // capital noun after white space? die kühle, blitzblank schimmernde Küche; die warme, frisch gebackene Torte. true / false.
     function adjectiveRowToNoun(sentence, tokens, i) {
       const k1 = norm(tokens[i]?.[0] ?? "");
-      // (a declined form of an own adjective card: its stem without the ending is the card's word — kühle, kühlen → kühl)
-      const declinedAdjective = w => [w.replace(/(?:es|en|em|er)$/u,""), w.replace(/e$/u,"")].some(x => x !== w &&
-        (lemmas.get(x) || []).some(e => e.type === "Adjektiv"));
-      if (!/^\p{Ll}/u.test(tokens[i]?.[0] ?? "") || !declinedAdjective(k1)) return false;
+      if (!/^\p{Ll}/u.test(tokens[i]?.[0] ?? "") || !declinedAdjectiveForm(k1)) return false;
       let comma = false;
       for (let j = i + 1; j < tokens.length && j <= i + 5; j++) {
         const gap = tokenGap(sentence,tokens,j-1,j), w = norm(tokens[j][0]);
@@ -18390,7 +18391,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (/^\p{Lu}/u.test(tokens[j][0])) return comma && /^\s+$/u.test(gap);
         const cards = forms.get(w) || [];
         // (a word of no card of ours that is no verb form of ours either — blitzblank, an outside adjective — counts too)
-        if (!(cards.some(e => e.type === "Adjektiv" || e.type === "Adverb") || declinedAdjective(w) || /end(?:e|en|er|es|em)?$/u.test(w) ||
+        if (!(cards.some(e => e.type === "Adjektiv" || e.type === "Adverb") || declinedAdjectiveForm(w) || /end(?:e|en|er|es|em)?$/u.test(w) ||
           !cards.length && !(verbAnalyses.get(w) || []).some(r => r.kind === "finite" || r.kind === "infinitive"))) return false;
       }
       return false;
@@ -28423,6 +28424,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // its first word a word of an expression of adjacent words (der Reihe nach, dem Anschein nach — the shared adjacentExpressionAt).
       const adverbialGroupAt = (k, g) => !!nounClasses?.time?.has(keys[g]) ||
         !!adjacentExpressionAt(tokens, k, (x,y) => tokenGap(sentence,tokens,x,y), (x,y) => clause[x] !== clause[y]);
+      // A preposition or a contraction at k (shared: thirdDativeInPart, dativeObjectIn).
+      const prepositionWordAt = k => prepositions.has(basePreposition(tokens[k][0])) || !!contractionPrepositionOf(keys[k]);
       const postpositionAt = k => k < tokens.length && /^\p{Ll}/u.test(tokens[k][0]) &&
         (forms.get(keys[k]) || []).some(e => (e.government || []).some(g => g.position === "after" && g.status !== "colloquial"));
       // `third_dative_before` (a part key; advisor 16.12, EXPR_OPEN 54; 164 Sie hält ihm den Mund, Dem Kind hält sie den Mund): a Dativ of the
@@ -28484,7 +28487,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       };
       const thirdDativeInPart = async (from, last) => {
         const [a, b] = partBounds(from, last), c = clause[from];
-        const isPreposition = k => prepositions.has(basePreposition(tokens[k][0])) || !!contractionPrepositionOf(keys[k]);
+        const isPreposition = prepositionWordAt;
         const governed = k => k > a && clause[k-1] === c && (isPreposition(k-1) || /^\p{Lu}/u.test(tokens[k-1][0]) && (forms.get(keys[k-1]) || []).some(e => e.type === "Nomen"));
         for (let k = a; k <= b; k++) {
           if (k >= from && k <= last) continue;
@@ -28524,6 +28527,117 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           return true;
         }
         return false;
+      };
+      // `dative_object` and `two_groups_window` (009 es gibt; advisor 21.12, EXPR_OPEN 70, 75): es gibt «there is» takes no Dativ — a Dativ by
+      // form in its part makes es the subject of geben. The part: the clause of the match (partBounds), and between its parts the words of a
+      // list parted by commas (list_commas), not an inserted clause with its own finite verb; the part ends at und / oder / aber / sondern /
+      // denn with a finite verb of its own after it (or before it): Es gibt Kuchen und den Kindern schmeckt er. Outside a prepositional group,
+      // not before a postposition (den Kindern zuliebe, Kindern gegenüber), not a group of time.
+      // "no" (dative_object) — a Dativ seen by form: a pronoun only a Dativ — ihm / ihnen / denen (the shared DATIVE_ONLY_PRONOUN_WORD), ihr
+      // not before its noun, and a pronoun not before its noun whose cases in the tables of our cards (the shared caseReadings, as
+      // nominativeSubject) are the Dativ only (wem, beiden); a noun only a Dativ by our card (the plural with -n — Kindern, Leuten: the shared
+      // cardNounNumbers), a noun whose determiner shows only the Dativ with it (den Frauen, seinen Kindern: the shared determinerCasesAt) — but
+      // den + a masculine noun of the weak declension (den Menschen, den Studenten) or a declined form of our adjective (den Armen — der Arme:
+      // the shared declinedAdjectiveForm) is also the Akkusativ singular;
+      // "window" — mir / dir / uns / euch (dative_object; the ethical dative too: Da gibt es dir Leute …), a pronoun with the Dativ among its
+      // cases and a group after it (keinen eine Chance); a first group whose case is not seen
+      // and right after it a group of its own (two_groups_window): a name (Tom Geld, Anna, Tom und Max Geld), a bare plural that may be the
+      // Dativ (-n / -s: Frauen Geld, Autos Benzin), den + the weak noun (den Menschen Hoffnung). One group stays the expression (Es gibt Frauen).
+      const dativeObjectIn = (flat, m) => {
+        const first = flat[0], last = flat.at(-1);
+        let a = partBounds(first, first)[0], b = partBounds(last, last)[1];
+        const finiteAt = j => !flat.includes(j) && (/^\p{Ll}/u.test(tokens[j][0]) || opening[j]) && verbRowsAt(tokens, j).some(r => r.kind === "finite");
+        const finiteIn = c => tokens.some((t,j) => clause[j] === c && finiteAt(j));
+        // (a coordinated clause of its own — und / oder / aber / sondern / denn and a finite verb on its side: the part ends there; reviewer 21.12)
+        const joiner = j => /^(?:und|oder|aber|sondern|denn)$/u.test(keys[j]);
+        for (let j = last + 1; j <= b; j++) if (joiner(j) && indexRange(j + 1, b).some(n => clause[n] === clause[last] && finiteAt(n))) { b = j - 1; break; }
+        for (let j = first - 1; j >= a; j--) if (joiner(j) && indexRange(a, j - 1).some(n => clause[n] === clause[first] && finiteAt(n))) { a = j + 1; break; }
+        const inPart = k => !flat.includes(k) && (k < first ? clause[k] === clause[first] : k > last ? clause[k] === clause[last] :
+          clause[k] === clause[first] || clause[k] === clause[last] || m.list_commas && !finiteIn(clause[k]));
+        const isPreposition = prepositionWordAt;
+        // (the start of the group of k: over lower-case declined words and a determiner before it; a preposition right before the start —
+        // the group is governed by it)
+        const groupStart = k => { let s = k; while (s - 1 >= a && inPart(s - 1) && /^\p{Ll}/u.test(tokens[s-1][0]) && !isPreposition(s - 1) &&
+            (determinerFeatures(tokens[s-1][0]) || LOWERCASE_DECLINED_WORD.test(keys[s-1])) && k - s < 3) s--; return s; };
+        const governed = s => s - 1 >= a && inPart(s - 1) && isPreposition(s - 1);
+        const spaced = (x, y) => /^\s+$/u.test(tokenGap(sentence, tokens, x, y));
+        // (a group of its own right after g: no determiner or one not in the Genitiv, adjectives (not a conjunction of our cards: Originalton
+        // oder Untertitel), a capital noun — not a name; a group of time between is passed over: den Menschen jeden Tag Hoffnung)
+        const groupAfter = g => { if (g + 1 > b || !inPart(g + 1) || !spaced(g, g + 1)) return false; let j = g + 1;
+          if (j <= b && inPart(j) && determinerFeatures(tokens[j][0]) && !determinerFeatures(tokens[j][0]).some(f => f.case === "genitive")) j++;
+          while (j <= b && inPart(j) && /^\p{Ll}/u.test(tokens[j][0]) && /(?:e|en|er|es|em)$/u.test(keys[j]) && !determinerFeatures(tokens[j][0]) &&
+            !isPreposition(j) && !(forms.get(keys[j]) || []).some(e => e.type === "Konjunktion") && !verbRowsAt(tokens, j).some(r => r.kind === "finite")) j++;
+          if (j <= b && inPart(j) && nounClasses?.time?.has(keys[j])) return groupAfter(j);
+          return j <= b && inPart(j) && /^\p{Lu}/u.test(tokens[j][0]) && !bareNameAt(j); };
+        const weakAt = k => (forms.get(keys[k]) || []).some(e => e.type === "Nomen" && e.article === "der" && !e.plural_only &&
+          String(e.plural || "").split(/\s*,\s*/u).map(norm).includes(keys[k]) && [norm(e.word) + "n", norm(e.word) + "en"].includes(keys[k]));
+        let undecided = false;
+        for (let k = a; k <= b; k++) {
+          if (!inPart(k)) continue;
+          const key = keys[k], lower = /^\p{Ll}/u.test(tokens[k][0]) || opening[k];
+          // (a pronoun by its form, a capital one too — the polite Ihnen, Dir / Euch of a letter; ihr only lower-case and not before its noun)
+          if (m.dative_object && !governed(k) && !postpositionAt(k + 1) && (lower || key in REFLEXIVE_PERSONS || DATIVE_ONLY_PRONOUN_WORD.test(key))) {
+            if (key in REFLEXIVE_PERSONS) { if (caseReadings(key).some(r => r.case === "dative") || /^(?:mir|dir|uns|euch)$/u.test(key)) undecided = true; continue; }
+            if (DATIVE_ONLY_PRONOUN_WORD.test(key)) return "no";
+            if (key === "ihr") { if (lower && !/^\p{Lu}/u.test(tokens[k+1]?.[0] ?? "") && !finiteIn(clause[k])) return "no"; continue; }
+            // (the readings of the word standing alone — its «Ohne Nomen» / «Form» tables; the article tables only when it has none: den alone is
+            // the Akkusativ, its Dativ plural alone is denen)
+            // (not a word inside a group — after its determiner: zwischen den beiden; not a determiner whose noun comes after adverbs: dieser
+            // einstmals weit verbreiteten Gruppe; count 21.12)
+            const inGroup = k - 1 >= a && inPart(k - 1) && !!determinerFeatures(tokens[k-1][0]);
+            // (a plural word after its determiner with no noun — den beiden, den vielen: the determiner's plural cases decide; reviewer 21.12)
+            if (inGroup && lower && !beforeItsNoun(k) && !governed(groupStart(k)) && caseReadings(key).length &&
+              caseReadings(key).every(r => r.pluralTable || r.number === "plural")) {
+              const plural = new Set(determinerFeatures(tokens[k-1][0]).filter(f => f.number === "plural").map(f => f.case));
+              if (plural.size === 1 && plural.has("dative")) return "no";
+            }
+            let n = k + 1; while (n <= b && inPart(n) && /^\p{Ll}/u.test(tokens[n][0]) && !isPreposition(n) && !determinerFeatures(tokens[n][0]) &&
+              !(forms.get(keys[n]) || []).some(e => e.type === "Konjunktion") && n - k <= 4) n++;
+            const laterNoun = !!determinerFeatures(tokens[k][0]) && n <= b && inPart(n) && /^\p{Lu}/u.test(tokens[n][0]);
+            if (lower && !inGroup && !laterNoun && !governed(groupStart(k)) && !beforeItsNoun(k)) {
+              const readings = caseReadings(key), alone = readings.filter(r => r.use !== "noun");
+              const cases = new Set((alone.length ? alone : readings).map(r => r.case));
+              // (the Dativ among other cases — keinen: Akkusativ singular or Dativ plural — the window only with a group of its own after it, as
+              // den Menschen: es gebe keinen — 009)
+              if (cases.has("dative")) { if (cases.size === 1) return "no"; if (groupAfter(k)) undecided = true; }
+              continue;
+            }
+          }
+          // (a capital preposition or contraction opening the sentence — Im Haus gab es … — is no name)
+          if (!/^\p{Lu}/u.test(tokens[k][0]) || isPreposition(k) || opening[k] && !(forms.get(key) || []).some(e => e.type === "Nomen") && !bareNameAt(k)) continue;
+          const s = groupStart(k);
+          if (governed(s) || postpositionAt(k + 1) || nounClasses?.time?.has(key) || adverbialGroupAt(s, k)) continue;
+          const nouns = (forms.get(key) || []).filter(e => e.type === "Nomen");
+          // (a capital declined form of our adjective with no noun card — den Alten, dem Alten: a noun made of the adjective; its determiner's
+          // cases decide — only the Dativ: geben; the Dativ among others with a group after it: the window; reviewer 21.12)
+          if (!nouns.length && s < k && declinedAdjectiveForm(key)) {
+            const cs = new Set((determinerFeatures(tokens[s][0]) || []).map(f => f.case));
+            if (m.dative_object && cs.size === 1 && cs.has("dative")) return "no";
+            if (m.two_groups_window && cs.has("dative") && groupAfter(k)) undecided = true;
+            continue;
+          }
+          if (nouns.length) {
+            const numbers = cardNounNumbers(key), plain = cardNounNumbers(key, {dativeToo: false});
+            const cases = s < k ? determinerCasesAt(k) : new Set();
+            const weak = s < k && (weakAt(k) || declinedAdjectiveForm(key) || nouns.some(e => adjectivalNounStem(e))) &&
+              (determinerFeatures(tokens[s][0]) || []).some(f => f.case === "accusative" && f.number === "singular" && f.gender === "masculine");
+            if (m.dative_object && numbers.has("plural") && !plain.size && !(s < k && weak)) return "no";
+            if (m.dative_object && cases.size && [...cases].every(c => c === "dative") && !weak) return "no";
+            // (a determiner of the Genitiv or the Dativ — dieser Gruppe: of the group or to it — another group after it: the window)
+            const genitiveOrDative = cases.size > 1 && [...cases].every(c => c === "dative" || c === "genitive");
+            if (m.two_groups_window && (weak || genitiveOrDative || s === k && plain.has("plural") && !plain.has("singular") && /[ns]$/u.test(key)) && groupAfter(k)) undecided = true;
+            continue;
+          }
+          // (a name — its case not seen — opening its group: no preposition, determiner, adjective or a capital word of our cards right before it
+          // (a noun: der Stadt Wels Betriebe; a name before it is one name of more words: Peter Müller Geld), not a Saxon genitive (the shared
+          // saxonGenitiveAt: Peters Geld, Bertie Botts Bohnen — one group), the last of a list joined by
+          // commas / und / oder or alone; not the word opening the sentence (Eigene Unternehmen …: its capital shows no name); not a compound written
+          // apart (Paintball Unternehmen), X - Chromosom)
+          const opensGroup = !(k - 1 >= a && inPart(k - 1) && spaced(k - 1, k) && !/^(?:und|oder|sowie)$/u.test(keys[k-1]) &&
+            (/^\p{Lu}/u.test(tokens[k-1][0]) && !(bareNameAt(k - 1) && !(forms.get(keys[k-1]) || []).length) || /^\p{Ll}/u.test(tokens[k-1][0]) && /(?:e|en|er|es|em)$/u.test(keys[k-1]) && !verbRowsAt(tokens, k - 1).some(r => r.kind === "finite")));
+          if (m.two_groups_window && s === k && !opening[k] && bareNameAt(k) && !(forms.get(key) || []).length && opensGroup && groupAfter(k) && !saxonGenitiveAt(sentence, tokens, k)) undecided = true;
+        }
+        return undecided ? "window" : null;
       };
       const directionOrPredicateAfter = async (last, keeps = [], ownVerbs = []) => {
         const c = clause[last];
@@ -29491,28 +29605,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             if (m.dative_subject_choice) { const choice = dativeSubjectChoice(flat); if (choice === "no") return; if (choice === "window") subjectWindow = true; }
             if (m.other_accusative) { const other = otherAccusative(flat); if (other === "no") return; if (other === "window") subjectWindow = true; }
             if (m.nominative_subject) { const subject = nominativeSubject(flat); if (subject === "no") return; if (subject === "window") subjectWindow = true; }
-            // `two_groups_window: true` (reviewer 21.12, EXPR_OPEN 70; 009 es … gibt): two groups next to each other between the parts — the
-            // noun of one and the next capital word with no comma, und / oder between (outside a prepositional group, not a noun of time) — may be
-            // a dative and an accusative object of geben with es its subject: Weil es Anna, Tom und Max Geld gibt / Weil es Tom Geld gibt — the
-            // window; one group or a list stays the expression (Weil es dort Musik, Essen und Stände gibt; heute Abend Musik)
-            if (m.two_groups_window) {
-              // (a name — its case not seen (bareNameAt) — and right after it a group of its own: no determiner or one not in the Genitiv, adjectives,
-              // a capital noun; the name the last of a list joined by commas / und / oder or alone: Tom Geld, Tom das Geld, Anna, Tom und Max Geld;
-              // not a compound written apart (Paintball Unternehmen — no name), X - Chromosom, a genitive (Regionen der Slowakei etliche Varianten))
-              for (let k = flat[0] + 1; k < flat.at(-1) - 1 && !subjectWindow; k++) {
-                if (flat.includes(k) || !bareNameAt(k) || (forms.get(keys[k]) || []).length || !/^\s+$/u.test(tokenGap(sentence, tokens, k, k+1))) continue;
-                // (the name opens a group: no preposition, determiner or adjective right before it — in Berlin Musik, anderes Paintball Unternehmen)
-                const before = k - 1;
-                if (!flat.includes(before) && !/^(?:und|oder|sowie)$/u.test(keys[before]) && /^\s+$/u.test(tokenGap(sentence, tokens, before, k)) &&
-                  (prepositions.has(basePreposition(tokens[before][0])) || determinerFeatures(tokens[before][0]) ||
-                   /^\p{Ll}/u.test(tokens[before][0]) && /(?:e|en|er|es|em)$/u.test(keys[before]) && !verbRowsAt(tokens, before).some(r => r.kind === "finite"))) continue;
-                let j = k + 1;
-                if (determinerFeatures(tokens[j][0]) && !(determinerFeatures(tokens[j][0]) || []).some(f => f.case === "genitive")) j++;
-                while (j < flat.at(-1) && /^\p{Ll}/u.test(tokens[j][0]) && /(?:e|en|er|es|em)$/u.test(keys[j]) && !determinerFeatures(tokens[j][0]) &&
-                  !prepositions.has(basePreposition(tokens[j][0])) && !verbRowsAt(tokens, j).some(r => r.kind === "finite")) j++;
-                if (j < flat.at(-1) && !flat.includes(j) && /^\p{Lu}/u.test(tokens[j][0]) && !bareNameAt(j) && !nounClassSets?.time?.has(keys[j])) subjectWindow = true;
-              }
-            }
+            // `dative_object`, `two_groups_window` (EXPR_OPEN 70, 75; 009 es gibt): a Dativ by form in the part — geben; a first group of a case not
+            // seen with another group after it, mir / dir / uns / euch — the window (dativeObjectIn above)
+            if (m.dative_object || m.two_groups_window) { const dative = dativeObjectIn(flat, m); if (dative === "no") return; if (dative === "window") subjectWindow = true; }
             // `group_is_subject: true` (advisor 19.12; es stellt sich die Frage) — the pattern's noun is the subject of its part: it agrees in
             // number with the finite verb of the part (our noun card: the headword singular, its plural; the verb's person er/sie/es or sie),
             // and the shared nominativeSubject finds no other subject (an opening es is the placeholder) — "window" keeps the window.
