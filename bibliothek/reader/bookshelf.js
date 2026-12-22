@@ -69,7 +69,7 @@
           const el=document.createElement('button');el.type='button';el.className='book is-placeholder';el.setAttribute('aria-label',b.title);
           el.style.setProperty('--thickness',thicknesses[i]+'px');el.style.setProperty('--half-thickness',thicknesses[i]/2+'px');
           el.innerHTML='<div class="volume"><div class="spine"></div><div class="front"><span class="placeholder-mark" aria-hidden="true">Aa</span><span class="empty-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></div>';
-          listen(el,'click',()=>{if(dragged||performance.now()<suppressClickUntil)return;if(i===selected&&motion===null&&settleTimer===null)onAdd();else choose(i);});
+          listen(el,'click',()=>{if(dragged||performance.now()<suppressClickUntil)return;if(i===selected&&motion===null&&settleTimer===null)onAdd(el.querySelector('.empty-plus'));else choose(i);});
           stage.append(el);return el;
         }
         const started=!b.completed&&Boolean(b.readingStarted||Number(b.position)>0||Number(b.chapterIndex)>0);
@@ -233,7 +233,7 @@
       },160);
     },{passive:false});
 
-      listen(root.querySelector('.shelf-title'),'click',()=>books[selected].placeholder?onAdd():onOpen(books[selected]));
+      listen(root.querySelector('.shelf-title'),'click',()=>books[selected].placeholder?onAdd(nodes[selected].querySelector('.empty-plus')):onOpen(books[selected]));
       listen(root.querySelector('.book-delete'),'click',e=>onDelete(books[selected],e.currentTarget));listen(root.querySelector('.book-reset'),'click',e=>onReset(books[selected],e.currentTarget));
       function scrub(value) {
         wheelPosition=Math.max(0,Math.min(books.length-1,value));

@@ -2936,9 +2936,10 @@ body.library-screen .reader .library-add-menu button { border-radius: 12px; }
 .storage-note p { margin: 0; }
 .storage-note strong { display: block; margin-bottom: 2px; color: var(--text); font-weight: 600; }
 
-/* 08.11 (Alena): the «+» menu as a small card of the app — stands right above «+» (its right edge on the button's
-   right edge), each choice with its icon (line 1.2), a title and one line under it, a thin line between them. */
-.library-actions .library-add-menu { left: auto; right: var(--dock-right, 0px); bottom: 60px; }
+/* 08.11 (Alena): the «+» menu as a small card of the app — stands right above «+», each choice with its icon (line 1.2),
+   a title and one line under it, a thin line between them. 22.12.2026 (Alena): centred over «+» (it is in the middle since
+   16.11; the menu kept the old right edge of the row). */
+.library-actions .library-add-menu { left: 50%; right: auto; bottom: 60px; transform: translateX(-50%); }
 .library-add-menu { width: 272px; padding: 6px; border: 0; border-radius: 18px; background: var(--tile-surface); box-shadow: var(--lift-highlight), var(--lift-shadow), 0 12px 32px rgba(0, 0, 0, 0.18); }
 .empty-library .library-add-menu { margin: 12px auto 0; }
 body.library-screen .reader .library-add-menu button { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 12px; border-radius: 12px; font: 600 16px/1.25 var(--font); }
@@ -3192,3 +3193,8 @@ html.library-editing .library-invite { display: none; }
 .vocabulary-dialog .vocabulary-list { padding-bottom: 12px; scroll-padding-bottom: 12px; }
 .vocabulary-dialog:has(#vocabulary-empty:not([hidden])) :is(.vocabulary-controls, .vocabulary-list) { display: none; }
 .vocabulary-dialog .vocabulary-empty:not([hidden]) { flex: 1; display: grid; place-content: center; margin: 0; font-size: 14px; }
+
+/* 22.12.2026 (Alena; the native chat): the «+» menu opened from «Dein Leseraum» stands where it was tapped — under the empty
+   book's «+» (12) or under the invitation row (8); bibliothek.js sets left / top */
+.library-actions .library-add-menu.is-anchored,
+.library-add-menu.is-anchored { position: fixed; right: auto; bottom: auto; margin: 0; transform: none; }

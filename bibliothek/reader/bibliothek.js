@@ -380,11 +380,29 @@
 
   const shelfRoot=$("library-bookshelf"), viewToggle=$("library-view-toggle");
   const addToggle=$("library-add-toggle"),addMenu=$("library-add-menu"),pasteDialog=$("paste-dialog");
-  function closeAddMenu(focus=false){addMenu.hidden=true;addToggle.setAttribute('aria-expanded','false');if(focus)addToggle.focus();}
+  function closeAddMenu(focus=false){addMenu.hidden=true;unplaceAddMenu();addToggle.setAttribute('aria-expanded','false');if(focus)addToggle.focus();}
   addToggle.addEventListener('click',()=>{
     const opening=addMenu.hidden;addMenu.hidden=!opening;addToggle.setAttribute('aria-expanded',String(opening));
-    if(opening)$("add-book").focus();
+    unplaceAddMenu();
+    if(opening)$("add-book").focus({preventScroll:true});
   });
+  // 22.12.2026 (Alena; the native chat): a tap on «Dein Leseraum» — the empty book on the shelf, the invitation row in the list —
+  // opens the «+» menu where it was tapped, centred on it: on the shelf under the shelf's line, 12 below (Alena: not over the
+  // book); in the list under the row, 8 below (above, when there is no room below). The «+» at the bottom opens it over itself,
+  // centred; the empty library keeps its menu under the big book.
+  const MENU_EDGE=16;
+  function placeAddMenu(anchor,gap,under=anchor.getBoundingClientRect().bottom){
+    addMenu.classList.add('is-anchored');
+    const a=anchor.getBoundingClientRect(),m=addMenu.getBoundingClientRect();
+    const left=Math.max(MENU_EDGE,Math.min(a.left+a.width/2-m.width/2,innerWidth-MENU_EDGE-m.width));
+    const below=under+gap,top=below+m.height<=innerHeight-MENU_EDGE?below:Math.max(MENU_EDGE,a.top-gap-m.height);
+    addMenu.style.left=`${left}px`;addMenu.style.top=`${top}px`;
+  }
+  function unplaceAddMenu(){addMenu.classList.remove('is-anchored');addMenu.style.left=addMenu.style.top='';}
+  // a menu by the book stays by it: a scroll or a new size closes it
+  const closeAnchoredMenu=()=>{if(addMenu.classList.contains('is-anchored'))closeAddMenu();};
+  document.addEventListener('scroll',closeAnchoredMenu,true);
+  window.addEventListener('resize',closeAnchoredMenu);
   document.addEventListener('click',event=>{if(!addMenu.contains(event.target)&&!addToggle.contains(event.target))closeAddMenu();});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!addMenu.hidden){event.preventDefault();closeAddMenu(true);}});
   pasteDialog.addEventListener('windowclose',()=>addToggle.focus({preventScroll:true}));
@@ -469,9 +487,11 @@
   }
   // 16.11 (Alena): the empty book (shelf and list) opens the same menu as «+»; after this click has finished, so the
   // «tap outside closes the menu» listener does not close it again at once.
-  function openAddMenu(){setTimeout(()=>{if(addMenu.hidden)addToggle.click();});}
+  function openAddMenu(anchor,gap,under){setTimeout(()=>{if(!addMenu.hidden)return;addToggle.click();if(anchor?.isConnected)placeAddMenu(anchor,gap,under?.());});}
+  // the shelf's line (bookshelf.css: .shelf-stage::after, its bottom inside the stage)
+  const shelfLine=()=>{const stage=shelfRoot.querySelector('.shelf-stage');return stage.getBoundingClientRect().bottom-parseFloat(getComputedStyle(stage,'::after').bottom||0);};
   $("empty-mark").addEventListener("click",openAddMenu);
-  const bookshelf=window.BibliothekBookshelf.create({root:shelfRoot,onOpen:openLibraryBook,onAdd:openAddMenu,onDelete:requestBookDelete,onReset:(book,trigger)=>requestBookAction('reset',[book],trigger),describe:describeLibraryBook,getPreferredId:()=>shelfFocusId||lastOpenedBookId});
+  const bookshelf=window.BibliothekBookshelf.create({root:shelfRoot,onOpen:openLibraryBook,onAdd:plus=>openAddMenu(plus,12,shelfLine),onDelete:requestBookDelete,onReset:(book,trigger)=>requestBookAction('reset',[book],trigger),describe:describeLibraryBook,getPreferredId:()=>shelfFocusId||lastOpenedBookId});
   // 14.11 (Alena): after adding, the shelf turns to the new book and stays on it until a book is opened
   let shelfFocusId=null;
   async function showAddedBook(book) {
@@ -584,7 +604,7 @@
       button.type = "button";
       button.setAttribute("aria-label", "Buch hinzufügen");
       button.innerHTML = '<span class="book-icon invite-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="book-meta"><span class="book-title">Dein Leseraum</span><span class="book-subtitle">Buch oder Text hinzufügen</span></span><span aria-hidden="true"></span>';
-      button.addEventListener("click", openAddMenu);
+      button.addEventListener("click", () => openAddMenu(row, 8));
       row.append(button);
       $bookList.prepend(row);
     }
