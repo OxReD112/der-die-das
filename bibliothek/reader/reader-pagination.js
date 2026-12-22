@@ -56,19 +56,23 @@
       const rect = node?.getClientRects()[0];
       return rect ? Math.max(0, Math.floor((rect.left - viewport.getBoundingClientRect().left + viewport.scrollLeft + 1) / stride)) : 0;
     }
-    function show(value, notify = true) {
+    // 22.12.2026 (Alena; the native chat): the reading place (anchor) is the reader's word, not the first word of the page. It
+    // moves only when the reader moves — a page turn, the page of a focused word, «Im Text zeigen» (moved: the first word of the
+    // new page). A layout (opening the book, size, spacing, font, rotation) keeps the saved word and shows its page; so the place
+    // no longer drifts back through the text. A saved word not in the text, or the last page of the previous chapter (end) — the
+    // first word of the page, as before.
+    function show(value, moved = true) {
       resetMotion();
       page = Math.max(0, Math.min(value, count - 1));
       viewport.scrollLeft = page * stride;
       viewport.scrollTop = 0;
       words.forEach((word, i) => { word.tabIndex = wordPages[i] === page ? 0 : -1; });
       controls.forEach(node => { node.tabIndex = pageFor(node) === page ? 0 : -1; });
-      const first = words.find((word, i) => wordPages[i] === page);
-      anchor = location(first) || anchor;
+      if (moved) anchor = location(words.find((word, i) => wordPages[i] === page)) || anchor;
       status.textContent = `${page + 1} / ${count}`;
       previous.disabled = page === 0 && !onBoundary(-1, true);
       next.disabled = page === count - 1 && !onBoundary(1, true);
-      if (notify) onChange(anchor, page, count);
+      onChange(anchor, page, count);
     }
     function layout(saved = anchor) {
       if (!active() || !viewport.clientWidth || !viewport.clientHeight) return;
@@ -92,9 +96,10 @@
       wordPages = words.map(pageFor);
       controls = [...flow.querySelectorAll('button')];
       const paragraph = flow.querySelector(`[data-paragraph="${saved?.paragraph || 0}"]`);
-      const target = paragraph?.querySelector(`[data-token-offset="${saved?.tokenOffset || 0}"]`) || paragraph;
+      const word = paragraph?.querySelector(`[data-token-offset="${saved?.tokenOffset || 0}"]`);
+      const target = word || paragraph;
       const targetPage = saved?.end ? count - 1 : target ? pageFor(target) : 0;
-      show(targetPage);
+      show(targetPage, !word || !!saved?.end);
       if (boundaryEntry) {
         boundaryEntry = false;
         if (!reducedMotion.matches) flow.animate([{opacity:.45},{opacity:1}], {duration:180,easing:'ease-out'});

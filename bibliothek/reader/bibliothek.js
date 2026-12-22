@@ -213,19 +213,17 @@
   function refreshHighlights() {
     vocabularyHighlights.update(currentBook).catch(error => console.warn("Vocabulary highlights unavailable", error));
   }
-  // Text settings re-flow the pages around the place where the reader was when the panel opened,
+  // Text settings re-flow the pages around the reading place (reader-pagination.js keeps it through a layout — 22.12.2026),
   // so trying several sizes in a row does not drift backwards through the text.
-  let textSettingsAnchor = null;
   window.BibliothekTextSettings.create({
     target: $("page-flow"), dialog: $("text-settings"), toggle: $("text-settings-toggle"),
-    onBeforeOpen: () => { closePopups(); textSettingsAnchor = pagination.location; },
+    onBeforeOpen: closePopups,
     onChange: () => {
       if ($reading.hidden || !currentBook) return;
       closePopups();
-      pagination.layout(textSettingsAnchor || pagination.location);
+      pagination.layout(pagination.location);
     }
   });
-  $("text-settings").addEventListener("close", () => { textSettingsAnchor = null; });
 
   function vocabularyRange() {
     if (!hasChapters(currentBook)) return null;
