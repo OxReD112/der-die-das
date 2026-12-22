@@ -263,18 +263,18 @@
    "done": 58
   },
   "worterbuch/german-expressions.json": {
-   "items": 569,
-   "texts": 1900,
+   "items": 570,
+   "texts": 1906,
    "done": 569
   },
   "worterbuch/german-function-words.json": {
-   "items": 50,
-   "texts": 150,
+   "items": 75,
+   "texts": 225,
    "done": 50
   },
   "worterbuch/german-light.json": {
-   "items": 634,
-   "texts": 1168,
+   "items": 676,
+   "texts": 1210,
    "done": 634
   },
   "worterbuch/german-nouns.json": {
@@ -299,7 +299,7 @@
   },
   "worterbuch/german-verbs.json": {
    "items": 2806,
-   "texts": 10763,
+   "texts": 10770,
    "done": 2806
   },
   "ui.json": {

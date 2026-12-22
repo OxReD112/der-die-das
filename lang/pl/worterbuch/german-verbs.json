@@ -771,10 +771,25 @@
   "_src_reader": "c1fa50b0"
  },
  "verb-069": {
-  "translation_pl": "wyjaśniać",
+  "translation_pl": "wyjaśniać, objaśniać; oświadczać, ogłaszać (oficjalnie: den Rücktritt, den Krieg erklären); uznawać (za jakiegoś: für tot, für ungültig, zum Sieger erklären)",
   "example_pl": "Nauczyciel wyjaśnia zadanie.",
-  "_src": "f1a760ec",
-  "_src_reader": "c97dac4b"
+  "reflexive": {
+   "translation_pl": "deklarować (zgodę, gotowość: einverstanden, bereit); tłumaczyć się, wynikać (von selbst, aus etwas); opowiadać się (za — für, przeciw — gegen)",
+   "example_pl": "Zaofiarowała się, że pomoże nam przy przeprowadzce.",
+   "note_pl": "Z przymiotnikiem: sich einverstanden erklären — zgodzić się, sich bereit erklären — wyrazić gotowość, zaofiarować się. Ale sich (Dativ) etwas erklären — wyjaśniać sobie: Wie erklärst du dir das?",
+   "complements": [
+    {
+     "meaning_pl": "opowiadać się (za — für, przeciw — gegen)",
+     "note_pl": "opowiedzieć się za kimś, czymś: Der Rat hat sich für den Plan erklärt."
+    },
+    {
+     "meaning_pl": "opowiadać się (za — für, przeciw — gegen)",
+     "note_pl": "opowiedzieć się przeciw komuś, czemuś: Sie erklärten sich gegen den Krieg."
+    }
+   ]
+  },
+  "_src": "7062ae23",
+  "_src_reader": "bd7fcd38"
  },
  "verb-070": {
   "translation_pl": "opowiadać",
@@ -6896,7 +6911,7 @@
   "_src_reader": "4f50ddd0"
  },
  "verb-615": {
-  "translation_pl": "wystarczać; podawać",
+  "translation_pl": "wystarczać; podawać; sięgać, rozciągać się (bis an, bis in, bis zu)",
   "usage_note_pl": "Kannst du mir das Salz reichen? — Podasz mi sól? Es reicht! — Dość!",
   "example_pl": "Pieniądze nie wystarczą do końca miesiąca.",
   "complements": [
@@ -6913,8 +6928,8 @@
     "note_pl": "komuś coś"
    }
   ],
-  "_src": "90648e02",
-  "_src_reader": "ba0a9ac3"
+  "_src": "00f2e120",
+  "_src_reader": "3d14728f"
  },
  "verb-616": {
   "translation_pl": "biec; pędzić",
