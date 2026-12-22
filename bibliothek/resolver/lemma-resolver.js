@@ -28552,9 +28552,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (п. 9а: with the record m that decides its particles itself, also the particle verb of a particle not in its lists, written as one
       // word — hineinwarf for {werfen} in 393; freeJoined below)
       // (whether m is a free-particle record is asked once per call, not once per row)
-      const verbFormOf = (k, lemma, kinds, m = null) => { const free = !!m && freeParticleRecord(m); return [...verbRowsAt(tokens, k), ...(imperativeAnalyses.get(keys[k]) || []),
+      // (speed 22.12: asked for every token by every verb slot of every part of every record found — the verb rows of a token, whether its
+      // imperative stands here and whether a record is a free-particle record are read once per call; the record's entry is part of the check, as freeParticleRecord reads it)
+      const rowsAtMemo = [], imperativeHereMemo = [], freeRecordMemo = new Map();
+      const rowsHere = k => rowsAtMemo[k] ??= verbRowsAt(tokens, k);
+      const freeRecordHere = m => { const entry = matchEntry.get(m), hit = freeRecordMemo.get(m);
+        if (hit && hit.entry === entry) return hit.value;
+        const value = freeParticleRecord(m); freeRecordMemo.set(m, {entry, value}); return value; };
+      const verbFormOf = (k, lemma, kinds, m = null) => { const free = !!m && freeRecordHere(m); return [...rowsHere(k), ...(imperativeAnalyses.get(keys[k]) || []),
         ...(free ? joinedRows.get(k) || [] : [])].some(r =>
-        (r.kind !== "imperative" || imperativeHere(k) || verbRowsAt(tokens, k).some(x => x.kind !== "imperative" && x.base === r.base)) &&
+        (r.kind !== "imperative" || (imperativeHereMemo[k] ??= imperativeHere(k)) || rowsHere(k).some(x => x.kind !== "imperative" && x.base === r.base)) &&
         (r.base === lemma || lemma === "*" || m && lemma !== "*" && free && freeJoined(m, r.base, lemma)) &&
         !r.detached && !(r.compound || []).length && (!kinds || [].concat(kinds).includes(r.kind))) ||
         // ({*} after zu: zu + a lower-case word is the zu-infinitive by the shared zuInfinitiveTokenAt — a verb only another dictionary
