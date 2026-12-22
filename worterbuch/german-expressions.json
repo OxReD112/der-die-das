@@ -87991,5 +87991,156 @@
         }
       ]
     }
+  },
+  {
+    "id": "expression-571",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "jdm. am Herzen liegen",
+    "translation_ru": "быть очень важным, дорогим (кому-либо); быть близким к сердцу",
+    "translation_en": "to be close to someone's heart, to matter a great deal to someone",
+    "example_de": "Der Schutz der Umwelt liegt ihr sehr am Herzen.",
+    "example_ru": "Защита природы для неё очень важна.",
+    "example_en": "Protecting the environment is very close to her heart.",
+    "notes_ru": [
+      "Кому — Dativ. Часто: Es liegt mir am Herzen, dass … — для меня очень важно, чтобы … Близко: jdm. zu Herzen gehen — тронуть; sich (D) etw. zu Herzen nehmen — принять близко к сердцу; jdm. liegt viel an etw. — кому-либо очень важно что-либо."
+    ],
+    "notes_en": [
+      "Whom — Dativ. Often: Es liegt mir am Herzen, dass … — it matters a great deal to me that … Similar: jdm. zu Herzen gehen — to move someone; sich (D) etw. zu Herzen nehmen — to take something to heart; jdm. liegt viel an etw. — something matters a lot to someone."
+    ],
+    "related_ids": [
+      "expression-220",
+      "expression-221"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Herz",
+    "source": "Duden, Herz, Wendungen: «jemandem am Herzen liegen (für jemanden ganz persönlich von großer Wichtigkeit sein: die Kinder und ihre Erziehung liegen ihm besonders am Herzen)».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{liegen}"
+            ]
+          },
+          {
+            "form": "am Herzen",
+            "not_next_genitive": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ],
+        "dative_in_part": {
+          "words": [
+            "uns",
+            "euch",
+            "ihr"
+          ],
+          "else": "no"
+        }
+      },
+      {
+        "parts": [
+          {
+            "form": "am Herzen",
+            "not_next_genitive": true
+          },
+          {
+            "form": [
+              "{liegen}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "not_particle_at_end": [
+          "ab",
+          "an",
+          "auf",
+          "aus",
+          "bei",
+          "dar",
+          "ein",
+          "fest",
+          "fort",
+          "her",
+          "hin",
+          "los",
+          "mit",
+          "nach",
+          "vor",
+          "weg",
+          "zu",
+          "zurück",
+          "zusammen",
+          "um",
+          "statt",
+          "teil",
+          "heraus",
+          "herein",
+          "hinaus",
+          "hinein",
+          "vorbei",
+          "weiter",
+          "hinzu",
+          "entgegen"
+        ],
+        "dative_in_part": {
+          "words": [
+            "uns",
+            "euch",
+            "ihr"
+          ],
+          "else": "no"
+        }
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Das liegt mir sehr am Herzen.",
+        "Was liegt dir am Herzen?",
+        "Ein Anliegen, das uns am Herzen liegt."
+      ],
+      "negative": [
+        "Sie hat es am Herzen.",
+        "Er lag an ihrem Herzen.",
+        "Das Kind lag am Herzen der Mutter.",
+        "Der Tumor liegt am Herzen."
+      ]
+    }
   }
 ]
