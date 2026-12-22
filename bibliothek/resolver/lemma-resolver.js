@@ -2629,12 +2629,28 @@ function apostropheText(text) {
       const regender = groups => Array.isArray(groups) ? groups.map(g => {
         const a = g?.pos === "noun" && g.noun ? genders.get(norm(String(g.word || ""))) : null;
         return a ? {...g, noun:{...g.noun, article:a.length === 1 ? a[0] : null, articles:a}} : g; }) : groups;
-      if (aux.size || preps.length || seps.length || genders.size || fallback.verbPrepositions) {
+      // (R2 п. 11 (б), advisor 21.12) the participle record of an external verb the external dictionary has no headword for — verarztet:
+      // adj + «past participle of verarzten», no verarzten — gets the verb group of the light record of that verb (its text is laid over
+      // it as over any external reading, lightOver); the record is then read as every participle record (haben / werden — the verb, sein — the
+      // window, an attribute or a lone participle — as the class)
+      const lightVerbs = new Map(verbs.map(e => [norm(e.word), e]));
+      const participleVerbs = groups => {
+        if (!Array.isArray(groups)) return groups;
+        const extra = [];
+        for (const g of groups) if (g?.kind === "form-note" && g.pos === "verb") for (const lemma of g.lemmas || []) {
+          const e = lightVerbs.get(norm(String(lemma)));
+          if (!e || groups.some(x => !x.kind && x.pos === "verb" && norm(String(x.word || "")) === norm(String(lemma))) ||
+            extra.some(x => x.word === e.word) || !(g.meanings || []).some(m => /^past participle of /iu.test(String(m)))) continue;
+          extra.push({word:e.word, pos:"verb", meanings:String(e.translation_en || "").split(/;\s*/u).filter(Boolean)});
+        }
+        return extra.length ? [...extra, ...groups] : groups; };
+      const withLight = groups => participleVerbs(regender(groups));
+      if (aux.size || preps.length || seps.length || genders.size || lightVerbs.size || fallback.verbPrepositions) {
         const base = fallback;
         fallback = Object.assign({}, base, {
           ...(genders.size && base.nounGender ? {nounGender:async word => { const a = genders.get(norm(String(word))); return a ? (a.length === 1 ? a[0] : "?") : base.nounGender(word); }} : {}),
-          ...(genders.size && base.lookup ? {lookup:async (word, issues) => regender(await base.lookup(word, issues))} : {}),
-          ...(genders.size && base.lookupFacts ? {lookupFacts:async word => { const r = await base.lookupFacts(word); return r ? {...r, groups:regender(r.groups)} : r; }} : {}),
+          ...((genders.size || lightVerbs.size) && base.lookup ? {lookup:async (word, issues) => withLight(await base.lookup(word, issues))} : {}),
+          ...((genders.size || lightVerbs.size) && base.lookupFacts ? {lookupFacts:async word => { const r = await base.lookupFacts(word); return r ? {...r, groups:withLight(r.groups)} : r; }} : {}),
           ...(aux.size && base.perfectAuxiliaries ? {perfectAuxiliaries:async lemma => aux.get(norm(String(lemma))) || base.perfectAuxiliaries(lemma)} : {}),
           ...(base.verbPrepositions ? {verbPrepositions:(() => { let rows = null; return async () => {
             if (rows) return rows;

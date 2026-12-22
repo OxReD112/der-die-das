@@ -8117,5 +8117,903 @@
   "translation_en": "back, rear, hind",
   "bound_first": true,
   "id": "light-0562"
+ },
+ {
+  "word": "bewalden",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "bewaldet"
+  ],
+  "translation_ru": "засаживать лесом",
+  "translation_en": "to afforest",
+  "reflexive": {
+   "translation_ru": "покрываться лесом",
+   "translation_en": "to become wooded"
+  },
+  "id": "light-0563"
+ },
+ {
+  "word": "stielen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "gestielt"
+  ],
+  "translation_ru": "снабжать черенком, рукояткой",
+  "translation_en": "to provide with a stalk, a handle",
+  "id": "light-0564"
+ },
+ {
+  "word": "vergesellschaften",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "vergesellschaftet"
+  ],
+  "translation_ru": "обобществлять, передавать в общественную собственность",
+  "translation_en": "to socialize, to transfer to public ownership",
+  "reflexive": {
+   "translation_ru": "(биол., мед.) образовывать сообщество, встречаться вместе",
+   "translation_en": "(biology, medicine) to form a community, to occur together"
+  },
+  "id": "light-0565"
+ },
+ {
+  "word": "verzücken",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "verzückt"
+  ],
+  "translation_ru": "приводить в восторг, восхищать",
+  "translation_en": "to enrapture, to delight",
+  "id": "light-0566"
+ },
+ {
+  "word": "abaissieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "abaissiert"
+  ],
+  "translation_ru": "(кулин.) раскатывать (тесто)",
+  "translation_en": "(cooking) to roll out (dough)",
+  "id": "light-0567"
+ },
+ {
+  "word": "abgreifen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "abgegriffen"
+  ],
+  "translation_ru": "затирать, истрёпывать (частым касанием); ощупывать; измерять (циркулем); (электр.) снимать (напряжение, сигнал)",
+  "translation_en": "to wear (by frequent handling); to feel, to palpate; to measure (with dividers); (electronics) to pick up (a voltage, a signal)",
+  "separable_prefix": "ab",
+  "reflexive": {
+   "translation_ru": "затираться, истрёпываться",
+   "translation_en": "to wear (from handling)"
+  },
+  "id": "light-0568"
+ },
+ {
+  "word": "abhalftern",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "abgehalftert"
+  ],
+  "translation_ru": "(разг.) снимать с должности, отстранять; снимать недоуздок",
+  "translation_en": "(colloquial) to oust, to sack; to remove the halter",
+  "separable_prefix": "ab",
+  "id": "light-0569"
+ },
+ {
+  "word": "abkämpfen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "abgekämpft"
+  ],
+  "translation_ru": "(устарев.) с трудом добиваться (чего-либо от кого-либо)",
+  "translation_en": "(dated) to wrest (something from someone)",
+  "separable_prefix": "ab",
+  "reflexive": {
+   "translation_ru": "выбиваться из сил, изматываться",
+   "translation_en": "to wear oneself out"
+  },
+  "id": "light-0570"
+ },
+ {
+  "word": "abpacken",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "abgepackt"
+  ],
+  "translation_ru": "фасовать, расфасовывать",
+  "translation_en": "to pack, to prepack",
+  "separable_prefix": "ab",
+  "id": "light-0571"
+ },
+ {
+  "word": "abschrägen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "abgeschrägt"
+  ],
+  "translation_ru": "скашивать, делать скос",
+  "translation_en": "to bevel, to slope",
+  "separable_prefix": "ab",
+  "id": "light-0572"
+ },
+ {
+  "word": "abstrahlen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "abgestrahlt"
+  ],
+  "translation_ru": "излучать; обрабатывать пескоструем; переходить, распространяться (на кого-, что-либо)",
+  "translation_en": "to radiate, to emit; to sandblast; to rub off (on someone, something)",
+  "separable_prefix": "ab",
+  "id": "light-0573"
+ },
+ {
+  "word": "alkoholisieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "alkoholisiert"
+  ],
+  "translation_ru": "добавлять спирт; спаивать, напоить",
+  "translation_en": "to add alcohol to; to get (someone) drunk",
+  "id": "light-0574"
+ },
+ {
+  "word": "amalgamieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "amalgamiert"
+  ],
+  "translation_ru": "(техн.) амальгамировать; (книжн.) сплавлять, объединять",
+  "translation_en": "(technical) to amalgamate; (formal) to merge, to unite",
+  "reflexive": {
+   "translation_ru": "(техн.) образовывать сплав",
+   "translation_en": "(technical) to form an alloy"
+  },
+  "id": "light-0575"
+ },
+ {
+  "word": "anfeuchten",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "angefeuchtet"
+  ],
+  "translation_ru": "смачивать, увлажнять",
+  "translation_en": "to moisten, to wet",
+  "separable_prefix": "an",
+  "id": "light-0576"
+ },
+ {
+  "word": "anflanschen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "angeflanscht"
+  ],
+  "translation_ru": "(техн.) присоединять фланцем",
+  "translation_en": "(technical) to flange on",
+  "separable_prefix": "an",
+  "id": "light-0577"
+ },
+ {
+  "word": "ausmergeln",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "ausgemergelt"
+  ],
+  "translation_ru": "истощать, изнурять",
+  "translation_en": "to emaciate, to exhaust",
+  "separable_prefix": "aus",
+  "id": "light-0578"
+ },
+ {
+  "word": "ausroden",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "ausgerodet"
+  ],
+  "translation_ru": "выкорчёвывать",
+  "translation_en": "to grub up, to uproot",
+  "separable_prefix": "aus",
+  "id": "light-0579"
+ },
+ {
+  "word": "auszehren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "ausgezehrt"
+  ],
+  "translation_ru": "(высок.) истощать, изнурять",
+  "translation_en": "(formal) to emaciate, to waste away",
+  "separable_prefix": "aus",
+  "id": "light-0580"
+ },
+ {
+  "word": "auskristallisieren",
+  "pos": "verb",
+  "auxiliary": [
+   "haben",
+   "sein"
+  ],
+  "forms": [
+   "auskristallisiert"
+  ],
+  "translation_ru": "выделять кристаллизацией; (с sein) выкристаллизовываться",
+  "translation_en": "to crystallize out; (with sein) to crystallize",
+  "separable_prefix": "aus",
+  "reflexive": {
+   "translation_ru": "выкристаллизовываться",
+   "translation_en": "to crystallize"
+  },
+  "id": "light-0581"
+ },
+ {
+  "word": "bedampfen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "bedampft"
+  ],
+  "translation_ru": "(техн.) напылять металл (на что-либо)",
+  "translation_en": "(technical) to vapour-coat",
+  "id": "light-0582"
+ },
+ {
+  "word": "beschickern",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "beschickert"
+  ],
+  "translation_ru": "(разг.) слегка напиваться, захмелеть (sich)",
+  "translation_en": "(colloquial) to get tipsy (sich)",
+  "reflexive": {
+   "translation_ru": "(разг.) слегка напиваться, захмелеть",
+   "translation_en": "(colloquial) to get tipsy"
+  },
+  "id": "light-0583"
+ },
+ {
+  "word": "beschwipsen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "beschwipst"
+  ],
+  "translation_ru": "(разг.) слегка опьянять, подпаивать",
+  "translation_en": "(colloquial) to make tipsy",
+  "id": "light-0584"
+ },
+ {
+  "word": "chlorieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "chloriert"
+  ],
+  "translation_ru": "хлорировать",
+  "translation_en": "to chlorinate",
+  "id": "light-0585"
+ },
+ {
+  "word": "durchbraten",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "durchgebraten"
+  ],
+  "translation_ru": "прожаривать (насквозь)",
+  "translation_en": "to cook through, to roast (well done)",
+  "separable_prefix": "durch",
+  "id": "light-0586"
+ },
+ {
+  "word": "entgasen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "entgast"
+  ],
+  "translation_ru": "дегазировать, удалять газы",
+  "translation_en": "to degas",
+  "id": "light-0587"
+ },
+ {
+  "word": "entgraten",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "entgratet"
+  ],
+  "translation_ru": "(техн.) снимать заусенцы",
+  "translation_en": "(technical) to deburr",
+  "id": "light-0588"
+ },
+ {
+  "word": "entkoffeinieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "entkoffeiniert"
+  ],
+  "translation_ru": "удалять кофеин",
+  "translation_en": "to decaffeinate",
+  "id": "light-0589"
+ },
+ {
+  "word": "ermäßigen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "ermäßigt"
+  ],
+  "translation_ru": "снижать, уменьшать (цену, плату)",
+  "translation_en": "to reduce, to lower (a price, a fee)",
+  "reflexive": {
+   "translation_ru": "снижаться, уменьшаться",
+   "translation_en": "to be reduced"
+  },
+  "id": "light-0590"
+ },
+ {
+  "word": "exaltieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "exaltiert"
+  ],
+  "translation_ru": "(книжн.) возбуждаться сверх меры, впадать в экзальтацию (sich)",
+  "translation_en": "(formal) to get overexcited (sich)",
+  "reflexive": {
+   "translation_ru": "(книжн.) возбуждаться сверх меры, впадать в экзальтацию",
+   "translation_en": "(formal) to get overexcited"
+  },
+  "id": "light-0591"
+ },
+ {
+  "word": "fraktionieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "fraktioniert"
+  ],
+  "translation_ru": "(книжн.) раздроблять на группы; (хим.) фракционировать",
+  "translation_en": "(formal) to split into factions; (chemistry) to fractionate",
+  "id": "light-0592"
+ },
+ {
+  "word": "buckeln",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "gebuckelt"
+  ],
+  "translation_ru": "(разг.) горбиться, выгибать спину; (неодобр.) угодничать; тащить на спине",
+  "translation_en": "(colloquial) to arch one's back; (pejorative) to kowtow, to toady; to carry on one's back",
+  "id": "light-0593"
+ },
+ {
+  "word": "bändern",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "gebändert"
+  ],
+  "translation_ru": "снабжать полосами, лентами; разрезать на ленты",
+  "translation_en": "to band, to stripe; to cut into strips",
+  "id": "light-0594"
+ },
+ {
+  "word": "honen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "gehont"
+  ],
+  "translation_ru": "(техн.) хонинговать",
+  "translation_en": "(technical) to hone",
+  "id": "light-0595"
+ },
+ {
+  "word": "kanten",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "gekantet"
+  ],
+  "translation_ru": "ставить на ребро, кантовать; (лыжн.) ставить лыжи на кант",
+  "translation_en": "to set on edge, to tilt; (skiing) to edge (the skis)",
+  "id": "light-0596"
+ },
+ {
+  "word": "perlen",
+  "pos": "verb",
+  "auxiliary": [
+   "sein",
+   "haben"
+  ],
+  "forms": [
+   "geperlt"
+  ],
+  "translation_ru": "стекать, выступать каплями (с sein); покрываться каплями, искриться пузырьками (с haben)",
+  "translation_en": "to trickle, to form beads (with sein); to be beaded, to sparkle (with haben)",
+  "id": "light-0597"
+ },
+ {
+  "word": "puffern",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "gepuffert"
+  ],
+  "translation_ru": "смягчать, ослаблять; (техн.) буферизовать",
+  "translation_en": "to cushion, to soften; (technical) to buffer",
+  "id": "light-0598"
+ },
+ {
+  "word": "stelzen",
+  "pos": "verb",
+  "auxiliary": "sein",
+  "forms": [
+   "gestelzt"
+  ],
+  "translation_ru": "ходить на ходулях; вышагивать (высоко поднимая ноги)",
+  "translation_en": "to walk on stilts; to stalk, to strut",
+  "id": "light-0599"
+ },
+ {
+  "word": "winkeln",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "gewinkelt"
+  ],
+  "translation_ru": "сгибать под углом",
+  "translation_en": "to bend (at an angle)",
+  "id": "light-0600"
+ },
+ {
+  "word": "hydratisieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "hydratisiert"
+  ],
+  "translation_ru": "(хим.) гидратировать",
+  "translation_en": "(chemistry) to hydrate",
+  "id": "light-0601"
+ },
+ {
+  "word": "kalzinieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "kalziniert"
+  ],
+  "translation_ru": "(хим.) прокаливать, кальцинировать",
+  "translation_en": "(chemistry) to calcine",
+  "id": "light-0602"
+ },
+ {
+  "word": "missgestalten",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "missgestaltet"
+  ],
+  "translation_ru": "уродовать, искажать (форму)",
+  "translation_en": "to misshape, to deform",
+  "id": "light-0603"
+ },
+ {
+  "word": "mitmeinen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "mitgemeint"
+  ],
+  "translation_ru": "подразумевать (тоже), включать в сказанное",
+  "translation_en": "to include implicitly, to mean as well",
+  "separable_prefix": "mit",
+  "id": "light-0604"
+ },
+ {
+  "word": "nachliefern",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "nachgeliefert"
+  ],
+  "translation_ru": "доставлять позже; допоставлять",
+  "translation_en": "to deliver later; to deliver in addition",
+  "separable_prefix": "nach",
+  "id": "light-0605"
+ },
+ {
+  "word": "nachschalten",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "nachgeschaltet"
+  ],
+  "translation_ru": "(электр.) включать после (чего-либо)",
+  "translation_en": "(electrical) to connect downstream",
+  "separable_prefix": "nach",
+  "id": "light-0606"
+ },
+ {
+  "word": "outrieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "outriert"
+  ],
+  "translation_ru": "(книжн., устарев.) преувеличивать",
+  "translation_en": "(formal, dated) to exaggerate",
+  "id": "light-0607"
+ },
+ {
+  "word": "platinieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "platiniert"
+  ],
+  "translation_ru": "покрывать платиной",
+  "translation_en": "to platinize",
+  "id": "light-0608"
+ },
+ {
+  "word": "radizieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "radiziert"
+  ],
+  "translation_ru": "(мат.) извлекать корень",
+  "translation_en": "(mathematics) to extract the root",
+  "id": "light-0609"
+ },
+ {
+  "word": "silikonisieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "silikonisiert"
+  ],
+  "translation_ru": "заделывать силиконом; покрывать силиконом",
+  "translation_en": "to seal with silicone; to coat with silicone",
+  "id": "light-0610"
+ },
+ {
+  "word": "situieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "situiert"
+  ],
+  "translation_ru": "размещать, располагать; помещать в контекст; (высок.) обеспечивать (gut situiert — обеспеченный)",
+  "translation_en": "to place, to site; to situate (in a context); (formal) to provide for (gut situiert — well-off)",
+  "id": "light-0611"
+ },
+ {
+  "word": "strichlieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "strichliert"
+  ],
+  "translation_ru": "(австр.) штриховать",
+  "translation_en": "(Austrian) to hatch, to mark with dashes",
+  "id": "light-0612"
+ },
+ {
+  "word": "tomatieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "tomatiert"
+  ],
+  "translation_ru": "(кулин.) добавлять томат",
+  "translation_en": "(cooking) to add tomato (paste, sauce)",
+  "id": "light-0613"
+ },
+ {
+  "word": "umnachten",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "umnachtet"
+  ],
+  "translation_ru": "(высок.) омрачать, затемнять (рассудок)",
+  "translation_en": "(formal) to cloud, to derange (the mind)",
+  "id": "light-0614"
+ },
+ {
+  "word": "umwölken",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "umwölkt"
+  ],
+  "translation_ru": "окутывать (облаком)",
+  "translation_en": "to envelop (like a cloud)",
+  "reflexive": {
+   "translation_ru": "заволакиваться тучами",
+   "translation_en": "to cloud over"
+  },
+  "id": "light-0615"
+ },
+ {
+  "word": "unterkühlen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "unterkühlt"
+  ],
+  "translation_ru": "переохлаждать",
+  "translation_en": "to chill (below normal), to supercool",
+  "id": "light-0616"
+ },
+ {
+  "word": "verarzten",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "verarztet"
+  ],
+  "translation_ru": "(разг.) оказывать первую помощь, перевязывать, подлечивать",
+  "translation_en": "(colloquial) to patch up, to treat",
+  "id": "light-0617"
+ },
+ {
+  "word": "verfrühen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "verfrüht"
+  ],
+  "translation_ru": "приходить раньше времени (sich)",
+  "translation_en": "to come too early (sich)",
+  "reflexive": {
+   "translation_ru": "приходить раньше времени",
+   "translation_en": "to come too early"
+  },
+  "id": "light-0618"
+ },
+ {
+  "word": "verketten",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "verkettet"
+  ],
+  "translation_ru": "скреплять цепью; связывать, сцеплять",
+  "translation_en": "to chain together; to link, to concatenate",
+  "reflexive": {
+   "translation_ru": "сцепляться, переплетаться",
+   "translation_en": "to link up, to combine"
+  },
+  "id": "light-0619"
+ },
+ {
+  "word": "verklausulieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "verklausuliert"
+  ],
+  "translation_ru": "обставлять оговорками; запутанно формулировать",
+  "translation_en": "to hedge with clauses; to phrase obscurely",
+  "id": "light-0620"
+ },
+ {
+  "word": "verlausen",
+  "pos": "verb",
+  "auxiliary": [
+   "sein",
+   "haben"
+  ],
+  "forms": [
+   "verlaust"
+  ],
+  "translation_ru": "завшиветь; (реже, с haben) заражать вшами",
+  "translation_en": "to become infested with lice; (rarer, with haben) to infest with lice",
+  "id": "light-0621"
+ },
+ {
+  "word": "verpesten",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "verpestet"
+  ],
+  "translation_ru": "(неодобр.) отравлять (воздух), наполнять зловонием",
+  "translation_en": "(pejorative) to pollute, to foul (the air)",
+  "id": "light-0622"
+ },
+ {
+  "word": "verqualmen",
+  "pos": "verb",
+  "auxiliary": [
+   "sein",
+   "haben"
+  ],
+  "forms": [
+   "verqualmt"
+  ],
+  "translation_ru": "тлеть, догорать (о сигарете); (разг., с haben) задымлять, прокуривать",
+  "translation_en": "to smoulder away (of a cigarette); (colloquial, with haben) to fill with smoke",
+  "id": "light-0623"
+ },
+ {
+  "word": "verrußen",
+  "pos": "verb",
+  "auxiliary": [
+   "sein",
+   "haben"
+  ],
+  "forms": [
+   "verrußt"
+  ],
+  "translation_ru": "покрываться копотью; (реже, с haben) закоптить",
+  "translation_en": "to become sooty; (rarer, with haben) to soot up",
+  "id": "light-0624"
+ },
+ {
+  "word": "verschwistern",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "verschwistert"
+  ],
+  "translation_ru": "тесно связывать",
+  "translation_en": "to link closely",
+  "reflexive": {
+   "translation_ru": "сродниться, побрататься",
+   "translation_en": "to unite like siblings"
+  },
+  "id": "light-0625"
+ },
+ {
+  "word": "verspiegeln",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "verspiegelt"
+  ],
+  "translation_ru": "облицовывать зеркалами; покрывать зеркальным слоем",
+  "translation_en": "to fit with mirrors; to give a mirror coating",
+  "id": "light-0626"
+ },
+ {
+  "word": "vorausbezahlen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "vorausbezahlt"
+  ],
+  "translation_ru": "оплачивать заранее",
+  "translation_en": "to prepay",
+  "separable_prefix": "voraus",
+  "id": "light-0627"
+ },
+ {
+  "word": "vorfertigen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "vorgefertigt"
+  ],
+  "translation_ru": "изготавливать заранее (на заводе)",
+  "translation_en": "to prefabricate",
+  "separable_prefix": "vor",
+  "id": "light-0628"
+ },
+ {
+  "word": "vorwärmen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "vorgewärmt"
+  ],
+  "translation_ru": "предварительно подогревать",
+  "translation_en": "to preheat, to warm beforehand",
+  "separable_prefix": "vor",
+  "id": "light-0629"
+ },
+ {
+  "word": "überaltern",
+  "pos": "verb",
+  "auxiliary": "sein",
+  "forms": [
+   "überaltert"
+  ],
+  "translation_ru": "стареть (о населении, группе); устаревать (о технике)",
+  "translation_en": "to age (of a population, a group); to become outdated (of equipment)",
+  "id": "light-0630"
+ },
+ {
+  "word": "überbelegen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "überbelegt"
+  ],
+  "translation_ru": "переполнять (размещать слишком много людей)",
+  "translation_en": "to overcrowd, to overbook",
+  "id": "light-0631"
+ },
+ {
+  "word": "überdimensionieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "überdimensioniert"
+  ],
+  "translation_ru": "(техн.) делать сверх меры большим",
+  "translation_en": "(technical) to oversize",
+  "id": "light-0632"
+ },
+ {
+  "word": "überhitzen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "forms": [
+   "überhitzt"
+  ],
+  "translation_ru": "перегревать",
+  "translation_en": "to overheat",
+  "reflexive": {
+   "translation_ru": "перегреваться",
+   "translation_en": "to overheat"
+  },
+  "id": "light-0633"
+ },
+ {
+  "word": "Durchgang",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Durchgänge",
+  "translation_ru": "проход; тур, раунд, этап (голосования, соревнования, испытаний)",
+  "translation_en": "passage, passageway; round, stage (of a vote, competition, test series)",
+  "id": "light-0634"
+ },
+ {
+  "word": "Faksimile",
+  "pos": "noun",
+  "gender": "n",
+  "plural": "Faksimiles",
+  "translation_ru": "факсимиле, точная копия (оригинала)",
+  "translation_en": "facsimile, exact copy (of an original)",
+  "id": "light-0635"
+ },
+ {
+  "word": "Edition",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Editionen",
+  "translation_ru": "издание (особенно научное, критическое); (редко) издательство (в названиях)",
+  "translation_en": "edition (especially scholarly, critical); (rare) publishing house (in names)",
+  "id": "light-0636"
  }
 ]
