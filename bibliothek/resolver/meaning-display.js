@@ -194,7 +194,8 @@
     const gerund = pos(candidate) === 'Nomen' && /^gerund of /i.test(candidate.translation?.en || '');
     // a noun or a name is always capitalised, also from the external
     // dictionary, whose keys are lowercase (brunnen -> Brunnen); the article of external nouns is a later step.
-    const capital = gerund || candidate.source === 'fallback' && ['noun','name'].includes(candidate.pos);
+    // (a word written with a capital after its first letter — our record kW «kilowatt» — keeps its own case, not «KW»; advisor 22.12)
+    const capital = gerund || candidate.source === 'fallback' && ['noun','name'].includes(candidate.pos) && !/^.[^]*\p{Lu}/u.test(String(candidate.lemma || ''));
     // an external noun with one gender of its meanings takes its article (die Schnecke, der Brunnen).
     // only the first letter is raised; the rest as the dictionary writes it (EU-Kommission, DNA-Test, SUV)
     const written = capital && typeof candidate.written === 'string' && candidate.written.toLowerCase() === String(candidate.lemma).toLowerCase() ? candidate.written : candidate.lemma;

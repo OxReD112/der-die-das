@@ -904,5 +904,431 @@
     "usage_note_ru": "Сокращение от der Millimeter. Ср. cm — сантиметр.",
     "usage_note_en": "Abbreviation of der Millimeter. Cf. cm — centimetre.",
     "worterbuch_hidden": true
+  },
+  {
+    "id": "function-051",
+    "type": "Abkürzung",
+    "word": "Nr.",
+    "translation_ru": "номер, № (die Nummer)",
+    "translation_en": "number, No. (Nummer)",
+    "example_de": "Wir wohnen in der Goethestraße Nr. 12.",
+    "example_ru": "Мы живём на Гётештрассе, дом № 12.",
+    "example_en": "We live at No. 12 Goethestraße.",
+    "search_forms": [
+      "Nr"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от die Nummer; стоит перед числом. Мн. ч. — Nrn.",
+    "usage_note_en": "Abbreviation of die Nummer; placed before a number. Plural — Nrn.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-052",
+    "type": "Abkürzung",
+    "word": "Prof.",
+    "translation_ru": "профессор (der Professor, die Professorin)",
+    "translation_en": "professor, Prof. (Professor, Professorin)",
+    "example_de": "Die Vorlesung hält heute Prof. Lange.",
+    "example_ru": "Лекцию сегодня читает профессор Ланге.",
+    "example_en": "Today the lecture is given by Prof. Lange.",
+    "search_forms": [
+      "Prof"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от der Professor и die Professorin; пишется перед фамилией: Frau Prof. Dr. Klein.",
+    "usage_note_en": "Abbreviation of der Professor and die Professorin; written before the surname: Frau Prof. Dr. Klein.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-053",
+    "type": "Abkürzung",
+    "word": "bzw.",
+    "translation_ru": "или, или же; соответственно (beziehungsweise)",
+    "translation_en": "or, or rather; respectively (beziehungsweise)",
+    "example_de": "Bitte kommen Sie am Montag bzw. Dienstag vorbei.",
+    "example_ru": "Пожалуйста, зайдите в понедельник или во вторник.",
+    "example_en": "Please drop by on Monday or Tuesday.",
+    "search_forms": [
+      "bzw"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от beziehungsweise.",
+    "usage_note_en": "Abbreviation of beziehungsweise.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-054",
+    "type": "Abkürzung",
+    "word": "vgl.",
+    "translation_ru": "ср., сравни (vergleiche)",
+    "translation_en": "cf., compare (vergleiche)",
+    "example_de": "Zu dieser Frage vgl. das dritte Kapitel.",
+    "example_ru": "По этому вопросу ср. третью главу.",
+    "example_en": "On this question, cf. the third chapter.",
+    "search_forms": [
+      "vgl"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от vergleiche; ссылка в тексте. В начале предложения — Vgl.",
+    "usage_note_en": "Abbreviation of vergleiche; a reference in a text. At the start of a sentence — Vgl.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-055",
+    "type": "Abkürzung",
+    "word": "inkl.",
+    "translation_ru": "включая (inklusive)",
+    "translation_en": "incl., including (inklusive)",
+    "example_de": "Das Buch kostet 20 Euro inkl. Versand.",
+    "example_ru": "Книга стоит 20 евро с учётом доставки.",
+    "example_en": "The book costs 20 euros including shipping.",
+    "search_forms": [
+      "inkl"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от inklusive.",
+    "usage_note_en": "Abbreviation of inklusive.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-056",
+    "type": "Abkürzung",
+    "word": "zzgl.",
+    "translation_ru": "плюс, не считая (zuzüglich)",
+    "translation_en": "plus, excluding (zuzüglich)",
+    "example_de": "Die Wohnung kostet 700 Euro zzgl. Nebenkosten.",
+    "example_ru": "Квартира стоит 700 евро плюс коммунальные расходы.",
+    "example_en": "The flat costs 700 euros plus utilities.",
+    "search_forms": [
+      "zzgl"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от zuzüglich. Противоположное — abzgl. (abzüglich).",
+    "usage_note_en": "Abbreviation of zuzüglich. Opposite — abzgl. (abzüglich).",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-057",
+    "type": "Abkürzung",
+    "word": "MwSt.",
+    "translation_ru": "НДС, налог на добавленную стоимость (die Mehrwertsteuer)",
+    "translation_en": "VAT (Mehrwertsteuer)",
+    "example_de": "Alle Preise verstehen sich inkl. MwSt.",
+    "example_ru": "Все цены указаны с НДС.",
+    "example_en": "All prices include VAT.",
+    "search_forms": [
+      "MwSt"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от die Mehrwertsteuer. Также пишут Mw.-St., в Швейцарии MWST.",
+    "usage_note_en": "Abbreviation of die Mehrwertsteuer. Also written Mw.-St., in Switzerland MWST.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-058",
+    "type": "Abkürzung",
+    "word": "Str.",
+    "translation_ru": "улица (die Straße)",
+    "translation_en": "St., street (Straße)",
+    "example_de": "Die Praxis liegt in der Berliner Str. 5.",
+    "example_ru": "Кабинет врача находится на Берлинской улице, дом 5.",
+    "example_en": "The practice is at 5 Berliner Straße.",
+    "search_forms": [
+      "Str"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от die Straße; в адресах. Часто слитно с названием: Hauptstr.",
+    "usage_note_en": "Abbreviation of die Straße; used in addresses. Often joined to the name: Hauptstr.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-059",
+    "type": "Abkürzung",
+    "word": "Tel.",
+    "translation_ru": "тел., телефон (das Telefon)",
+    "translation_en": "tel., telephone (Telefon)",
+    "example_de": "Bei Fragen erreichen Sie uns unter Tel. 030 123456.",
+    "example_ru": "По вопросам звоните нам по тел. 030 123456.",
+    "example_en": "For questions, call us at tel. 030 123456.",
+    "search_forms": [
+      "Tel"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от das Telefon; перед номером.",
+    "usage_note_en": "Abbreviation of das Telefon; placed before a number.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-060",
+    "type": "Abkürzung",
+    "word": "Hbf.",
+    "translation_ru": "главный вокзал (der Hauptbahnhof)",
+    "translation_en": "main station (Hauptbahnhof)",
+    "example_de": "Der Bus fährt direkt zum Hbf.",
+    "example_ru": "Автобус идёт прямо до главного вокзала.",
+    "example_en": "The bus goes straight to the main station.",
+    "search_forms": [
+      "Hbf"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от der Hauptbahnhof; пишут и без точки: Hbf. В Швейцарии — HB.",
+    "usage_note_en": "Abbreviation of der Hauptbahnhof; also written without a dot: Hbf. In Switzerland — HB.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-061",
+    "type": "Abkürzung",
+    "word": "Jh.",
+    "translation_ru": "в., век (das Jahrhundert)",
+    "translation_en": "c., century (Jahrhundert)",
+    "example_de": "Die Kirche stammt aus dem 13. Jh.",
+    "example_ru": "Церковь построена в XIII веке.",
+    "example_en": "The church dates from the 13th century.",
+    "search_forms": [
+      "Jh"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от das Jahrhundert; после порядкового числа.",
+    "usage_note_en": "Abbreviation of das Jahrhundert; placed after an ordinal number.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-062",
+    "type": "Abkürzung",
+    "word": "gest.",
+    "translation_ru": "умер, ум. (gestorben)",
+    "translation_en": "died, d. (gestorben)",
+    "example_de": "Thomas Mann (gest. 1955) lebte zuletzt in der Schweiz.",
+    "example_ru": "Томас Манн (ум. в 1955 г.) последние годы жил в Швейцарии.",
+    "example_en": "Thomas Mann (d. 1955) lived in Switzerland at the end of his life.",
+    "search_forms": [
+      "gest"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от gestorben; знак — †.",
+    "usage_note_en": "Abbreviation of gestorben; the symbol is †.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-063",
+    "type": "Abkürzung",
+    "word": "ehem.",
+    "translation_ru": "бывший; прежде (ehemalig, ehemals)",
+    "translation_en": "former; formerly (ehemalig, ehemals)",
+    "example_de": "Das Museum befindet sich im ehem. Rathaus.",
+    "example_ru": "Музей находится в бывшей ратуше.",
+    "example_en": "The museum is in the former town hall.",
+    "search_forms": [
+      "ehem"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от ehemalig и ehemals.",
+    "usage_note_en": "Abbreviation of ehemalig and ehemals.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-064",
+    "type": "Abkürzung",
+    "word": "lt.",
+    "translation_ru": "согласно, по (laut)",
+    "translation_en": "according to (laut)",
+    "example_de": "Lt. Fahrplan kommt der Zug um neun Uhr an.",
+    "example_ru": "По расписанию поезд прибывает в девять часов.",
+    "example_en": "According to the timetable, the train arrives at nine o'clock.",
+    "search_forms": [
+      "lt"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от предлога laut. Не путать с Lt. — Leutnant.",
+    "usage_note_en": "Abbreviation of the preposition laut. Not to be confused with Lt. — Leutnant.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-065",
+    "type": "Abkürzung",
+    "word": "bspw.",
+    "translation_ru": "например (beispielsweise)",
+    "translation_en": "e.g., for example (beispielsweise)",
+    "example_de": "Manche Obstsorten, bspw. Äpfel und Birnen, kann man lange lagern.",
+    "example_ru": "Некоторые фрукты, например яблоки и груши, можно долго хранить.",
+    "example_en": "Some fruits, for example apples and pears, can be stored for a long time.",
+    "search_forms": [
+      "bspw"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от beispielsweise. Ср. z. B. — zum Beispiel.",
+    "usage_note_en": "Abbreviation of beispielsweise. Cf. z. B. — zum Beispiel.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-066",
+    "type": "Abkürzung",
+    "word": "Bd.",
+    "translation_ru": "т., том (der Band)",
+    "translation_en": "vol., volume (Band)",
+    "example_de": "Das Zitat steht in Bd. 2 der Werkausgabe.",
+    "example_ru": "Цитата находится во втором томе собрания сочинений.",
+    "example_en": "The quotation is in vol. 2 of the collected works.",
+    "search_forms": [
+      "Bd"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от der Band; мн. ч. — Bde.",
+    "usage_note_en": "Abbreviation of der Band; plural — Bde.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-067",
+    "type": "Abkürzung",
+    "word": "Aufl.",
+    "translation_ru": "изд., издание (die Auflage)",
+    "translation_en": "ed., edition (Auflage)",
+    "example_de": "Das Lehrbuch ist in der 5. Aufl. erschienen.",
+    "example_ru": "Учебник вышел пятым изданием.",
+    "example_en": "The textbook has appeared in its 5th edition.",
+    "search_forms": [
+      "Aufl"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от die Auflage.",
+    "usage_note_en": "Abbreviation of die Auflage.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-068",
+    "type": "Abkürzung",
+    "word": "Anm.",
+    "translation_ru": "прим., примечание (die Anmerkung)",
+    "translation_en": "note (Anmerkung)",
+    "example_de": "Weitere Quellen finden Sie in Anm. 4.",
+    "example_ru": "Другие источники вы найдёте в примечании 4.",
+    "example_en": "You will find further sources in note 4.",
+    "search_forms": [
+      "Anm"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от die Anmerkung — примечание, сноска.",
+    "usage_note_en": "Abbreviation of die Anmerkung — a note, footnote.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-069",
+    "type": "Abkürzung",
+    "word": "Abb.",
+    "translation_ru": "рис., рисунок, иллюстрация (die Abbildung)",
+    "translation_en": "fig., figure (Abbildung)",
+    "example_de": "Wie Abb. 3 zeigt, sind die Preise gestiegen.",
+    "example_ru": "Как видно на рис. 3, цены выросли.",
+    "example_en": "As fig. 3 shows, prices have risen.",
+    "search_forms": [
+      "Abb"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от die Abbildung.",
+    "usage_note_en": "Abbreviation of die Abbildung.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-070",
+    "type": "Abkürzung",
+    "word": "ebd.",
+    "translation_ru": "там же (ebenda)",
+    "translation_en": "ibid., in the same place (ebenda)",
+    "example_de": "Sie wurde 1900 in Wien geboren und starb 1980 ebd.",
+    "example_ru": "Она родилась в 1900 году в Вене и умерла там же в 1980 году.",
+    "example_en": "She was born in Vienna in 1900 and died there in 1980.",
+    "search_forms": [
+      "ebd"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от ebenda; часто в ссылках на источник. В начале предложения — Ebd.",
+    "usage_note_en": "Abbreviation of ebenda; often in source references. At the start of a sentence — Ebd.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-071",
+    "type": "Abkürzung",
+    "word": "Febr.",
+    "translation_ru": "февр., февраль (der Februar)",
+    "translation_en": "Feb., February (Februar)",
+    "example_de": "Die Messe findet vom 3. bis 7. Febr. statt.",
+    "example_ru": "Ярмарка проходит с 3 по 7 февраля.",
+    "example_en": "The fair takes place from 3 to 7 Feb.",
+    "search_forms": [
+      "Febr",
+      "Feb"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от der Februar. Часто пишут и Feb.",
+    "usage_note_en": "Abbreviation of der Februar. Often also written Feb.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-072",
+    "type": "Abkürzung",
+    "word": "Apr.",
+    "translation_ru": "апр., апрель (der April)",
+    "translation_en": "Apr., April (April)",
+    "example_de": "Die Ausstellung ist bis zum 30. Apr. geöffnet.",
+    "example_ru": "Выставка открыта до 30 апреля.",
+    "example_en": "The exhibition is open until 30 Apr.",
+    "search_forms": [
+      "Apr"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от der April.",
+    "usage_note_en": "Abbreviation of der April.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-073",
+    "type": "Abkürzung",
+    "word": "Sept.",
+    "translation_ru": "сент., сентябрь (der September)",
+    "translation_en": "Sept., September (September)",
+    "example_de": "Das Semester beginnt am 1. Sept.",
+    "example_ru": "Семестр начинается 1 сентября.",
+    "example_en": "The semester starts on 1 Sept.",
+    "search_forms": [
+      "Sept"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от der September.",
+    "usage_note_en": "Abbreviation of der September.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-074",
+    "type": "Abkürzung",
+    "word": "Okt.",
+    "translation_ru": "окт., октябрь (der Oktober)",
+    "translation_en": "Oct., October (Oktober)",
+    "example_de": "Der Kurs beginnt am 15. Okt.",
+    "example_ru": "Курс начинается 15 октября.",
+    "example_en": "The course starts on 15 Oct.",
+    "search_forms": [
+      "Okt"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от der Oktober.",
+    "usage_note_en": "Abbreviation of der Oktober.",
+    "worterbuch_hidden": true
+  },
+  {
+    "id": "function-075",
+    "type": "Abkürzung",
+    "word": "Nov.",
+    "translation_ru": "нояб., ноябрь (der November)",
+    "translation_en": "Nov., November (November)",
+    "example_de": "Die Rechnung ist bis zum 10. Nov. zu bezahlen.",
+    "example_ru": "Счёт нужно оплатить до 10 ноября.",
+    "example_en": "The invoice must be paid by 10 Nov.",
+    "search_forms": [
+      "Nov"
+    ],
+    "wortschatz_excluded": true,
+    "usage_note_ru": "Сокращение от der November.",
+    "usage_note_en": "Abbreviation of der November.",
+    "worterbuch_hidden": true
   }
 ]

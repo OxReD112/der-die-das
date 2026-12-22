@@ -2566,6 +2566,11 @@ function apostropheText(text) {
     const lightByForm = new Map();
     // The light record of a word and part of speech, or undefined; its own texts for a part of a split ({en, guessEn, ru, ownText}), or null.
     const lightRecord = (word, pos) => lightByWordPos.get(`${norm(word)}|${pos}`);
+    // (R2 abbreviations, advisor 22.12) A record written as an abbreviation — a capital after its first letter: SPD, GmbH, kW — is that word
+    // only in its own case (kW «киловатт», not KW «Kalenderwoche»); any other record — in any case, as before.
+    const abbreviationForm = w => /^.[^]*\p{Lu}/u.test(String(w || ""));
+    const abbreviationSpelling = (e, word) => !abbreviationForm(e.word) || [e.word, ...(Array.isArray(e.forms) ? e.forms : []),
+      ...String(e.plural || "").split(/\s*,\s*/u)].map(f => String(typeof f === "string" ? f : f?.form || "")).includes(String(word || ""));
     const lightText = (word, pos) => { const e = lightRecord(word, pos);
       return e?.translation_en ? {en:String(e.translation_en), guessEn:String(e.translation_en), ...(e.translation_ru ? {ru:String(e.translation_ru)} : {}), ownText:true} : null; };
     // (a separable verb with no forms of its own: its joined participle is the particle + a participle of its base by the verb rows —
@@ -2693,6 +2698,9 @@ function apostropheText(text) {
       const pos = String(e.pos), c = {source:"fallback", lemma:e.word, pos, posLabel:canonicalPos(pos) || pos, translation:{}, meanings:[]};
       const gender = Array.isArray(e.gender) ? (e.gender.length === 1 ? e.gender[0] : null) : e.gender;
       if (pos === "noun" && gender) c.nounArticle = {m:"der", f:"die", n:"das"}[gender] || undefined;
+      // (a record with no gender whose plural is its own word — USA, plural USA — is a plural word: «die USA», Plural; advisor 22.12)
+      const pluralWord = pos === "noun" && e.gender == null && String(e.plural || "").split(/\s*,\s*/u).map(norm).includes(norm(e.word));
+      if (pluralWord) { c.nounArticle = "die"; c.number = "plural"; }
       // (the plural of the record, or its dative with -n — von Fließgewässern, plural Fließgewässer: «Plural» as for an external plural;
       // advisor 13.12)
       // (not a masculine whose plural is its word + -(e)n — the weak and the adjectival nouns, einem Kontrabassisten, mit 'nem Fremden: the
@@ -25366,7 +25374,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // without it is the whole word's. With the pair's preposition in the text its meaning comes first and the pair is in the grammar;
       // the other meanings stay on the card — our cards and the light records alike)
       // (the light record's text is the one shown — presentResolution puts it over the external reading)
-      const lightRecord = card.source === 'fallback' && card.light !== false ? lightByWordPos.get(`${norm(card.lemma || '')}|${card.pos}`) : null;
+      const lightRecord = card.source === 'fallback' && card.light !== false && !card.lightRefused ? lightByWordPos.get(`${norm(card.lemma || '')}|${card.pos}`) : null;
       const nounMeanings = String(card.item?.translation_ru || lightRecord?.translation_ru || card.translation?.ru || '').split(';').map(x => x.trim()).filter(Boolean);
       // The meaning numbers of the noun a pair names (none when a row has no meaning).
       const pairSenses = own => own.some(([,, meaning]) => !meaning) ? [] : [...new Set(own.map(([,, meaning]) => nounMeanings.indexOf(meaning)))].filter(i => i >= 0).sort((a,b) => a-b);
@@ -27573,7 +27581,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // text and fields; (3) a word no dictionary reads — the record is the spare reading (create: lightOver / lightCandidate)
       if (lightRecords.length) {
         for (const c of resolution.candidates) if (c.source === "fallback" && !c.explanation && c.light == null) {
-          const e = lightByWordPos.get(`${norm(c.lemma)}|${c.pos}`); if (e) lightOver(c, e); }
+          const e = lightByWordPos.get(`${norm(c.lemma)}|${c.pos}`);
+          // (a record written as an abbreviation — kW — is not the same letters in another case: KW «Kalenderwoche» stays the external
+          // reading, marked lightRefused; R2 abbreviations, advisor 22.12)
+          if (e && !abbreviationSpelling(e, word)) c.lightRefused = true; else if (e) lightOver(c, e); }
         // (Geschworenengericht) a reading built only from parts — a compound, a word formation — is no
         // dictionary's reading: the record stands before it an empty answer
         // The form decides over an abbreviation: a reading of the external dictionary written in capitals
@@ -27598,7 +27609,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if (cards.includes(resolution.selected)) { resolution.selected = record; resolution.preferred = record; }
           else if (cards.includes(resolution.preferred)) resolution.preferred = record;
         }
-        const records = !resolution.candidates.length || guessed ? lightByForm.get(norm(word)) || joinedLightParticiple(norm(word)) : [];
+        // (a record written as an abbreviation only in its own case: Kw, Eu, Kz are not kW, EU, KZ)
+        const byForm = lightByForm.get(norm(word));
+        const records = !resolution.candidates.length || guessed ? (byForm ? byForm.filter(e => abbreviationSpelling(e, word)) : joinedLightParticiple(norm(word))) : [];
         if (records.length) {
           const list = records.map(e => lightCandidate(e, word));
           resolution.candidates = list; resolution.selected = list.length === 1 ? list[0] : null; resolution.preferred = resolution.selected;
@@ -33425,7 +33438,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Release the sentence's shared context (and the partial sources when none is left).
       const release=()=>{if(--active.references===0)activeContexts.delete(sentence);if(!activeContexts.size)clearPartialSources();};
       // The pipeline of one tap: the resolution and every step after the card choice, in order (see above).
-      const pipeline=(w,c)=>warmOldMal(c).then(()=>resolveWithDiagnostics(w,c)).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>presentOverKonj2(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>oldMalParts(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>c?.noMirror?result:mirrorReflexiveParts(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>rarePluralSecond(w,c,result)).then(result=>pluralOnlyCard(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>particleVerbRow(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>requiredDativeJoined(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>attributeRow(w,c,result)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>ellipticAdjectiveOrVerb(w,c,result)).then(result=>englishByParts(result));
+      const pipeline=(w,c)=>warmOldMal(c).then(()=>resolveWithDiagnostics(w,c)).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>presentOverKonj2(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>oldMalParts(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>c?.noMirror?result:mirrorReflexiveParts(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>rarePluralSecond(w,c,result)).then(result=>pluralOnlyCard(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>particleVerbRow(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>requiredDativeJoined(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>attributeRow(w,c,result)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>ellipticAdjectiveOrVerb(w,c,result)).then(result=>abbreviationReadings(w,c,result)).then(result=>englishByParts(result));
       // the first variant of a hyphen stub whose whole word is known; else «part of a word» for a function word, else.
       const known=r=>r&&r.status!=='unresolved'&&r.selected;
       // (E-Mail- und Telefonkontakt → E-Mail-Kontakt) a whole word with a hyphen that no dictionary lists is
@@ -35278,6 +35291,73 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const rest = (result.candidates || []).filter(c => !/\.$/u.test(String(c.lemma || "")));
       return keepDecision(result,{...result,candidates:rest,selected:null,preferred:null,status:rest.length ? 'ambiguous' : 'unresolved',evidence:'broken-off-word'},
         {outcome:rest.length ? 'window' : 'unresolved',rule:'broken-off-word',reason:'ellipsis'});
+    }
+    // Abbreviations (R2, Alena / advisor 22.12): the form decides, the readings are those of our dictionary and of the external one.
+    // (1) our light record of the very spelling (SPD, DDR, EU, GmbH, kW) takes the place of every external reading of that spelling that
+    // reads as a noun or a name — the name (SPD «initialism of Sozialdemokratische Partei», FDP) and the noun (EU «initialism of
+    // Erwerbsunfähigkeit») alike —, its heading the record's word in its own case (kW); a record of an abbreviation only (a capital after its
+    // first letter), so not the name of a record of an ordinary noun (die Ruhr, Brocken, Vogt);
+    // (2) our abbreviation card with its point (Nr., Prof.) when the point follows in the text takes the place of the external reading of
+    // the same letters (Nr «Nichtraucher», Prof «clipping of Professor»); (3) an abbreviation the external dictionary alone reads (DKG,
+    // ABS, WM) is the window with that reading, not a card (variant 1 — Alena 22.12).
+    // (a meaning that is an abbreviation: it starts with «abbreviation / initialism / acronym of», after at most a label with a colon —
+    // «SPD: initialism of …», «DCT (…): abbreviation of …», «alternative form of Mo.: abbreviation of …» — or the word itself with a
+    // semicolon — «EU; initialism of …»; not a translation with a note — «MRI (abbreviation of …)», «including; abbreviation of
+    // inklusive» —, not a syllabic abbreviation — Trafo, Kripo, Kulli are words of their own)
+    const ABBREVIATION_SENSE = /^(?:abbreviation|initialism|acronym) of\b/iu;
+    const abbreviationOnly = (meanings, word) => (meanings || []).length > 0 && meanings.every(m => {
+      const t = String(m).trim(), colon = t.indexOf(": "), semicolon = /^([^\s;]+);\s*/u.exec(t);
+      return ABBREVIATION_SENSE.test(t) || colon > 0 && ABBREVIATION_SENSE.test(t.slice(colon + 2)) ||
+        !!semicolon && norm(semicolon[1]) === norm(word) && ABBREVIATION_SENSE.test(t.slice(semicolon[0].length)); });
+    async function abbreviationReadings(word, context, result) {
+      const w = String(word || "");
+      if (!result || !w || !(result.candidates || []).length) return result;
+      const candidates = result.candidates;
+      const sameLetters = c => c.source === "fallback" && !c.formation && !c.compound && !c.construction && norm(c.lemma || "") === norm(w);
+      // (2) the point after the word in the text
+      const after = context && Number.isInteger(context.tokenOffset) ? String(context.sentence || "").slice(context.tokenOffset + w.length) : "";
+      const dotted = /^\./u.test(after) ? candidates.find(c => c.source === "main" && c.item?.type === "Abkürzung" && String(c.item.word || "") === w + ".") : null;
+      // (our card of the full word that reaches these letters by its search form — beziehungsweise for bzw. — is the same word written out:
+      // the abbreviation card alone; advisor 22.12)
+      const fullWord = c => c.source === "main" && c !== dotted && ![norm(w), norm(w) + "."].includes(norm(c.lemma || ""));
+      if (dotted && candidates.some(c => sameLetters(c) || fullWord(c))) {
+        const list = [dotted, ...candidates.filter(c => c !== dotted && !sameLetters(c) && !fullWord(c))];
+        return keepDecision(result, {...result, candidates:list, selected:dotted, preferred:dotted, status:"resolved", evidence:"abbreviation-point"},
+          {outcome:"selected", rule:"abbreviation-point", reason:"own-card-with-point"});
+      }
+      // (2а) our abbreviation card with its point is that word only with the point in the text — the full stop of the sentence too (zum
+      // Hbf., bis Ende Sept.); without it (Die Sept klingt hart, in Tel Aviv, Michael Wertmüller (dr)) the card is not offered and the word
+      // goes the usual way; a unit right after a number keeps its own rule (800 Mio Dollar; advisor 22.12)
+      const pointless = c => c.source === "main" && c.item?.type === "Abkürzung" && /\.$/u.test(String(c.item.word || "")) && !/^\./u.test(after) &&
+        result.evidence !== "unit-after-number";
+      if (context && Number.isInteger(context.tokenOffset) && candidates.some(pointless)) {
+        const list = candidates.filter(c => !pointless(c));
+        const selected = list.includes(result.selected) ? result.selected : list.length === 1 ? list[0] : null;
+        const preferred = list.includes(result.preferred) ? result.preferred : selected;
+        return abbreviationReadings(word, context, keepDecision(result, {...result, candidates:list, selected, preferred,
+          status:selected ? "resolved" : list.length ? "ambiguous" : "unresolved", evidence:"abbreviation-no-point"},
+          {outcome:selected ? "selected" : list.length ? "window" : "unresolved", rule:"abbreviation-no-point", reason:"no-point"}));
+      }
+      // (1) every external noun or name of the same letters (a record written as an abbreviation is that word in its own case only)
+      const externalAbbreviation = c => sameLetters(c) && ["noun", "name"].includes(c.pos);
+      const records = (lightByForm.get(norm(w)) || []).filter(e => e.pos === "noun" && abbreviationForm(e.word) && abbreviationSpelling(e, w));
+      if (records.length === 1 && candidates.some(externalAbbreviation)) {
+        const record = lightCandidate(records[0], w);
+        const rest = candidates.filter(c => !externalAbbreviation(c) && c.light !== records[0].id);
+        const list = [record, ...rest];
+        const selected = list.length === 1 ? record : rest.includes(result.selected) ? result.selected : null;
+        return keepDecision(result, {...result, candidates:list, selected, preferred:selected || (rest.includes(result.preferred) ? result.preferred : null),
+          status:selected ? "resolved" : "ambiguous", evidence:"abbreviation-record"},
+          {outcome:selected ? "selected" : "window", rule:"abbreviation-record", reason:"own-record"});
+      }
+      // (3) the chosen reading is an external abbreviation with no record of ours over it
+      const sel = result.selected;
+      if (sel?.source === "fallback" && sel.light == null) {
+        if (!sel.formation && !sel.compound && !sel.construction && abbreviationOnly(sel.meanings, w))
+          return keepDecision(result, {...result, selected:null, preferred:null, status:"ambiguous", evidence:"abbreviation-external"},
+            {outcome:"window", rule:"abbreviation-external", reason:"external-only"});
+      }
+      return result;
     }
     // A single capital letter with a point inside a name (an initial) or a letter in an expression (das A und O): no abbreviation card.
     async function letterAbbreviation(word, context, result) {

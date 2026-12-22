@@ -9015,5 +9015,347 @@
   "translation_ru": "издание (особенно научное, критическое); (редко) издательство (в названиях)",
   "translation_en": "edition (especially scholarly, critical); (rare) publishing house (in names)",
   "id": "light-0636"
+ },
+ {
+  "word": "SPD",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "СДПГ, Социал-демократическая партия Германии",
+  "translation_en": "SPD, Social Democratic Party of Germany",
+  "id": "light-0637"
+ },
+ {
+  "word": "USA",
+  "pos": "noun",
+  "plural": "USA",
+  "translation_ru": "США, Соединённые Штаты Америки",
+  "translation_en": "USA, United States of America",
+  "id": "light-0638"
+ },
+ {
+  "word": "DDR",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "ГДР, Германская Демократическая Республика (1949–1990)",
+  "translation_en": "GDR, German Democratic Republic (1949–1990)",
+  "id": "light-0639"
+ },
+ {
+  "word": "CDU",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "ХДС, Христианско-демократический союз (Германии)",
+  "translation_en": "CDU, Christian Democratic Union (of Germany)",
+  "id": "light-0640"
+ },
+ {
+  "word": "GmbH",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "GmbHs",
+  "translation_ru": "ООО, общество с ограниченной ответственностью",
+  "translation_en": "limited liability company, Ltd.",
+  "id": "light-0641"
+ },
+ {
+  "word": "EU",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "ЕС, Европейский союз",
+  "translation_en": "EU, European Union",
+  "id": "light-0642"
+ },
+ {
+  "word": "CSU",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "ХСС, Христианско-социальный союз (Бавария)",
+  "translation_en": "CSU, Christian Social Union (Bavaria)",
+  "id": "light-0643"
+ },
+ {
+  "word": "DFB",
+  "pos": "noun",
+  "gender": "m",
+  "translation_ru": "Германский футбольный союз",
+  "translation_en": "German Football Association",
+  "id": "light-0644"
+ },
+ {
+  "word": "KPD",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "КПГ, Коммунистическая партия Германии",
+  "translation_en": "KPD, Communist Party of Germany",
+  "id": "light-0645"
+ },
+ {
+  "word": "ARD",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "АРД, объединение общественных телерадиокомпаний Германии",
+  "translation_en": "ARD, consortium of German public broadcasters",
+  "id": "light-0646"
+ },
+ {
+  "word": "KZ",
+  "pos": "noun",
+  "gender": "n",
+  "plural": "KZs",
+  "translation_ru": "концлагерь, концентрационный лагерь",
+  "translation_en": "concentration camp",
+  "id": "light-0647"
+ },
+ {
+  "word": "ZDF",
+  "pos": "noun",
+  "gender": "n",
+  "translation_ru": "ЦДФ, Второе германское телевидение",
+  "translation_en": "ZDF, Second German Television",
+  "forms": [
+   "ZDFs"
+  ],
+  "id": "light-0648"
+ },
+ {
+  "word": "NSDAP",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "НСДАП, Национал-социалистическая рабочая партия Германии",
+  "translation_en": "NSDAP, Nazi Party",
+  "id": "light-0649"
+ },
+ {
+  "word": "kW",
+  "pos": "noun",
+  "gender": "n",
+  "plural": "kW",
+  "translation_ru": "кВт, киловатт",
+  "translation_en": "kW, kilowatt",
+  "id": "light-0650"
+ },
+ {
+  "word": "BRD",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "ФРГ, Федеративная Республика Германия",
+  "translation_en": "FRG, Federal Republic of Germany",
+  "id": "light-0651"
+ },
+ {
+  "word": "FDP",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "СвДП, Свободная демократическая партия (Германия); либеральная партия (Швейцария)",
+  "translation_en": "FDP, Free Democratic Party (Germany); liberal party (Switzerland)",
+  "id": "light-0652"
+ },
+ {
+  "word": "WDR",
+  "pos": "noun",
+  "gender": "m",
+  "translation_ru": "WDR, Западногерманское радио (Кёльн)",
+  "translation_en": "WDR, West German Broadcasting (Cologne)",
+  "id": "light-0653"
+ },
+ {
+  "word": "ORF",
+  "pos": "noun",
+  "gender": "m",
+  "translation_ru": "ORF, Австрийское радио и телевидение",
+  "translation_en": "ORF, Austrian Broadcasting Corporation",
+  "id": "light-0654"
+ },
+ {
+  "word": "GUS",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "(ист.) СНГ, Содружество Независимых Государств",
+  "translation_en": "(historical) CIS, Commonwealth of Independent States",
+  "id": "light-0655"
+ },
+ {
+  "word": "ZK",
+  "pos": "noun",
+  "gender": "n",
+  "translation_ru": "ЦК, Центральный комитет",
+  "translation_en": "Central Committee",
+  "id": "light-0656"
+ },
+ {
+  "word": "EM",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "чемпионат Европы",
+  "translation_en": "European Championship",
+  "id": "light-0657"
+ },
+ {
+  "word": "OG",
+  "pos": "noun",
+  "gender": "n",
+  "translation_ru": "этаж (выше первого), верхний этаж",
+  "translation_en": "upper floor (above the ground floor)",
+  "id": "light-0658"
+ },
+ {
+  "word": "StGB",
+  "pos": "noun",
+  "gender": "n",
+  "translation_ru": "Уголовный кодекс (Германии)",
+  "translation_en": "German Criminal Code",
+  "id": "light-0659"
+ },
+ {
+  "word": "BGB",
+  "pos": "noun",
+  "gender": "n",
+  "translation_ru": "Гражданский кодекс (Германии)",
+  "translation_en": "German Civil Code",
+  "id": "light-0660"
+ },
+ {
+  "word": "DGB",
+  "pos": "noun",
+  "gender": "m",
+  "translation_ru": "Объединение немецких профсоюзов",
+  "translation_en": "German Trade Union Confederation",
+  "id": "light-0661"
+ },
+ {
+  "word": "SED",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "СЕПГ, Социалистическая единая партия Германии (ГДР)",
+  "translation_en": "SED, Socialist Unity Party of Germany (GDR)",
+  "id": "light-0662"
+ },
+ {
+  "word": "FDJ",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "ССНМ, Союз свободной немецкой молодёжи (ГДР)",
+  "translation_en": "FDJ, Free German Youth (GDR)",
+  "id": "light-0663"
+ },
+ {
+  "word": "MfS",
+  "pos": "noun",
+  "translation_ru": "Министерство государственной безопасности (ГДР), Штази",
+  "translation_en": "Ministry for State Security (GDR), Stasi",
+  "id": "light-0664"
+ },
+ {
+  "word": "NPD",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "НДПГ, Национал-демократическая партия Германии",
+  "translation_en": "NPD, National Democratic Party of Germany",
+  "id": "light-0665"
+ },
+ {
+  "word": "EDV",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "электронная обработка данных",
+  "translation_en": "electronic data processing",
+  "id": "light-0666"
+ },
+ {
+  "word": "ÖPNV",
+  "pos": "noun",
+  "gender": "m",
+  "translation_ru": "общественный транспорт (местный)",
+  "translation_en": "local public transport",
+  "id": "light-0667"
+ },
+ {
+  "word": "PR",
+  "pos": "noun",
+  "translation_ru": "связи с общественностью, пиар",
+  "translation_en": "PR, public relations",
+  "id": "light-0668"
+ },
+ {
+  "word": "HNO",
+  "pos": "noun",
+  "translation_ru": "ухо-горло-нос",
+  "translation_en": "ENT, ear, nose and throat",
+  "id": "light-0669"
+ },
+ {
+  "word": "NGO",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "NGOs",
+  "translation_ru": "НКО, неправительственная организация",
+  "translation_en": "NGO, non-governmental organization",
+  "id": "light-0670"
+ },
+ {
+  "word": "EKD",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "Евангелическая церковь в Германии",
+  "translation_en": "EKD, Evangelical Church in Germany",
+  "id": "light-0671"
+ },
+ {
+  "word": "LSD",
+  "pos": "noun",
+  "gender": "n",
+  "translation_ru": "ЛСД",
+  "translation_en": "LSD",
+  "id": "light-0672"
+ },
+ {
+  "word": "AStA",
+  "pos": "noun",
+  "gender": "m",
+  "translation_ru": "студенческий комитет (вуза)",
+  "translation_en": "student union committee",
+  "id": "light-0673"
+ },
+ {
+  "word": "ABS",
+  "pos": "noun",
+  "gender": "n",
+  "translation_ru": "АБС, антиблокировочная система",
+  "translation_en": "ABS, anti-lock braking system",
+  "id": "light-0674"
+ },
+ {
+  "word": "ICE",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "ICEs",
+  "translation_ru": "ICE, скоростной поезд",
+  "translation_en": "ICE, high-speed train",
+  "id": "light-0675"
+ },
+ {
+  "word": "NRW",
+  "pos": "noun",
+  "translation_ru": "Северный Рейн — Вестфалия",
+  "translation_en": "North Rhine-Westphalia",
+  "id": "light-0676"
+ },
+ {
+  "id": "light-0677",
+  "word": "BIP",
+  "pos": "noun",
+  "gender": "n",
+  "forms": [
+   "BIPs"
+  ],
+  "translation_ru": "ВВП, валовой внутренний продукт",
+  "translation_en": "GDP, gross domestic product"
+ },
+ {
+  "id": "light-0678",
+  "word": "THW",
+  "pos": "noun",
+  "translation_ru": "Федеральное агентство технической помощи (Германия, помощь при катастрофах)",
+  "translation_en": "Federal Agency for Technical Relief (Germany, disaster relief)"
  }
 ]
