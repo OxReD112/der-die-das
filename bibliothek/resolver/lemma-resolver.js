@@ -818,6 +818,18 @@
     if (i >= w.length || i >= b.length || !/[äöü]/u.test(w[i]) || withoutLastUmlaut(w[i]) !== b[i]) return [];
     return cards.filter(e => String(e?.plural || "").split(/\s*,\s*/u).some(p => p.normalize("NFC").toLowerCase().slice(0, i + 1) === w.slice(0, i + 1)));
   }
+  // The twin cards a diminutive names: those whose plural has the umlaut the diminutive adds (Bänkchen → die Bank «скамейка»; Bändlein →
+  // der Band, das Band), else all (Leiterchen → der Leiter, die Leiter).
+  function diminutiveTwins(word, base, cards) {
+    const fit = umlautPluralCards(word, base, cards);
+    return fit.length ? fit : cards;
+  }
+  // The line of twin cards the form does not tell apart, each with its article and the first sense of its text key (translation_ru,
+  // translation_en): «der Band: том; das Band: лента» — a part of a split, a diminutive of twins (pack-translations.js genderLine matches it).
+  function twinCardsLine(cards, key) {
+    return cards.map(e => `${e.article} ${e.word}: ${String(e[key] || "").split(/;\s*/u)[0]}`).join("; ");
+  }
+
   // Is the value a plain object or an array (not a class instance)?
   function isPlainValue(value) {
     return value && typeof value === "object" &&
@@ -1424,6 +1436,17 @@ function apostropheText(text) {
       return ADJ_END.filter(e => s.endsWith(e) && s.length - e.length >= min).map(e => s.slice(0, s.length - e.length))
         .filter(b => !BAD_HEADS.has(b) && !HALF.has(b));
     }
+    // Does a noun a take the linking -e-? Only when its plural is a + e, an umlaut aside (Hund(e)- of Hunde, Maus(e)- of Mäuse, Tag(e)-):
+    // the plural of our card (Land: Länder, so Landesamt is no Land(e) + Samt; the outside dictionary also has the old plural Lande),
+    // without one the plural forms of the English dictionary. A verb stem with -e- (Lande-bahn) is asked apart (stemVerbReadings).
+    async function pluralInE(a) {
+      const umlaut = a.replace(/(au|a|o|u)([^aeiouäöüy]*)$/u, (m, v, rest) => ({au: 'äu', a: 'ä', o: 'ö', u: 'ü'}[v] + rest));
+      const fits = new Set([a + 'e', umlaut + 'e']);
+      const own = (await readings(a, ['Nomen'], true)).filter(r => r.source === 'main' && r.entry?.plural);
+      if (own.length) return own.some(r => String(r.entry.plural).split(/\s*,\s*/u).some(p => fits.has(norm(p))));
+      for (const p of fits) if ((await readings(p, ['Nomen'])).some(r => r.form && r.number === 'plural' && norm(r.lemma) === a)) return true;
+      return false;
+    }
     // Verb stems of a first part: lern-, wart-e- (warten), les-e-, rechen- (rechnen), zeichen- (zeichnen).
     function stemVerbs(a) {
       return [a + 'en', ...(/[lr]$/u.test(a) ? [a + 'n'] : []), ...(/en$/u.test(a) ? [a.slice(0, -2) + 'nen'] : [])].map(v => ({v, nen: !v.startsWith(a)}));
@@ -1496,7 +1519,7 @@ function apostropheText(text) {
         if (!s.endsWith(link)) continue;
         const a = s.slice(0, s.length - link.length);
         if (a.length < Math.min(min, 3) || dict.blocked(a) || !linkFits(a, link)) continue;
-        if (a.length >= min) for (const r of await readings(a, link ? ['Nomen'] : ['Nomen', 'Adjektiv'], true))
+        if (a.length >= min && (link !== 'e' || await pluralInE(a))) for (const r of await readings(a, link ? ['Nomen'] : ['Nomen', 'Adjektiv'], true))
           out.push({...r, text: a, link, rank: !link ? (r.source === 'main' ? 0 : r.pos === 'Adjektiv' ? 0.4 : formsOfWhole.size ? 1 : 0.3) : formsOfWhole.has(norm(r.lemma)) ? 0.5 : 2});
         // With -e- an own noun keeps its place (Tag(e)- of Tag, not tagen); otherwise the own verb stem comes early.
         // Without a linking letter an external noun keeps its place (Zauber-, not zaubern); rechen- of rechnen, zeichen-
@@ -1626,14 +1649,22 @@ function apostropheText(text) {
       !/^(?:.{4,}ung|.{3,}(?:heit|keit|schaft|tät|ling))$/u.test(norm(p.text)));
     // The length of a part's linking letters.
     const linkLen = p => p.link.length + (p.drop ? 1 : 0) + (p.plural ? 1 : 0);
-    // Several two-part splits: parts with a Russian meaning; a noun or adjective before a verb stem; the fewest linking
+    const WEAK_EN = /clipping of|abbreviation|initialism|alternative (?:form|spelling)|formerly standard spelling|apocopic form|plural of|obsolete/iu;
+    // A weak part k of the parts all: a case form before the last part (the last part in the genitive — Festsaal(e)s — is no weak part), a
+    // clipping or another spelling (WEAK_EN), a noun with no meaning and no gender.
+    const weakPart = async (p, k, all) => k < all.length - 1 && p.form && p.number !== 'plural' || WEAK_EN.test(String(p.en || '')) || p.pos === 'Nomen' && !p.ru && !(await dict.gender(p.lemma));
+    // Several two-part splits: parts with a Russian meaning; a noun or adjective before a verb stem (at another cut only a split with no weak
+    // part pushes the stem out); the fewest linking
     // letters (Gold + Sachen, not Gold(s) + achen); then the longer first part only when the piece between the two
     // boundaries is a word itself (Backstein + Mauer / Back + Steinmauer, Kokosnuss + -artig). Otherwise no split
     // (Stau + Becken / Staub + Ecken, Fisch + Erzeugnisse / Fischer + Zeugnisse).
     async function choose(splits) {
       let s = splits;
       if (s.some(x => x.parts.every(p => p.ru))) s = s.filter(x => x.parts.every(p => p.ru));
-      if (s.some(x => !x.parts[0].stem)) s = s.filter(x => !x.parts[0].stem);
+      // (at another cut only a split without a weak part: Bad(es) + Tube — Tube «alternative form of Tuba» — does not push out baden + Stube,
+      // the two cuts stay)
+      const strong = new Map(await Promise.all(s.map(async x => [x, !(await Promise.all(x.parts.map(weakPart))).some(Boolean)])));
+      s = s.filter(x => !x.parts[0].stem || !s.some(y => !y.parts[0].stem && (y.at[0] === x.at[0] || strong.get(y))));
       // Two cuts at different places are two ways — no split (Lebensmittel + Punkt / Leben(s) + Mittelpunkt); the fewest linking letters
       // decide only between readings of one cut. A cut into own words only beats a cut with a part only the external dictionary knows
       // (Bad + Straße, not Bad(s) + Trasse); between two cuts into own words nothing decides.
@@ -1649,7 +1680,6 @@ function apostropheText(text) {
     // two splits that differ only by where one linking letter goes (Kreis + Sport / Kreis(s) + Port, Wetter + Stein / Wetter(s) + Tein,
     // Gewerbe + Steuer / Gewerbe(s) + teuer): the one without a case form or a clipping, with a meaning in every part, with more own cards
     // (only between these two) and a noun rather than an adjective after the first part; otherwise no split
-    const WEAK_EN = /clipping of|abbreviation|initialism|alternative (?:form|spelling)|formerly standard spelling|apocopic form|plural of|obsolete/iu;
     // Two splits that differ only by where one linking letter goes: the better one by score, or null when nothing decides.
     async function linkShift(list) {
       const byAt = new Map();
@@ -1668,11 +1698,9 @@ function apostropheText(text) {
         return win.parts.every(p => p.ru) ? win : null;
       }
       if (norm(pa.lemma) !== norm(pb.lemma) || pa.pos !== pb.pos || pa.source !== pb.source || Math.abs(a.at[k] - b.at[k]) !== Math.abs(linkLen(pa) - linkLen(pb))) return null;
-      // (the last part in the genitive — Festsaal(e)s — is no weak part)
-      const weak = async (p, k, all) => k < all.length - 1 && p.form && p.number !== 'plural' || WEAK_EN.test(String(p.en || '')) || p.pos === 'Nomen' && !p.ru && !(await dict.gender(p.lemma));
       // Rank of a split: the fewest weak parts (a case form, a clipping, no meaning), then the most own parts, then the fewest adjectives
       // after the first part.
-      const score = async x => [(await Promise.all(x.parts.map(weak))).filter(Boolean).length,
+      const score = async x => [(await Promise.all(x.parts.map(weakPart))).filter(Boolean).length,
         -x.parts.filter(p => p.source === 'main' || p.source === 'bound').length, x.parts.slice(1).filter(p => p.pos === 'Adjektiv').length];
       const [sa, sb] = [await score(a), await score(b)];
       const cmp = sa.map((v, i) => v - sb[i]).find(v => v !== 0) || 0;
@@ -1708,8 +1736,8 @@ function apostropheText(text) {
     };
     // An adjective first part with a bare head is the pattern of surnames and brands (Kaltwasser, Süßmilch, Graufreiheit).
     const bareOk = async (h, parts, ctx) => !!ctx.bare && !ctx.title && parts[0].pos !== 'Adjektiv' && await uncounted(h);
-    // May the head stand where the word stands: a common noun needs a sign before it; without one the result is 'maybe' (a name or a
-    // noun); false where a name stands for sure.
+    // May the head stand where the word stands: a common noun needs a sign before it; without one the result is 'name' for a place-name /
+    // surname head (a name or a noun, the head a name's), false where a name stands for sure.
     function nameOk(h, parts, ctx) {
       // A name (ctx.nameMode): read literally; the place-name / surname heads keep their rule (no split).
       if (ctx.nameMode) return !NAME_HEADS.has(norm(h.lemma)) && h.number !== 'plural';
@@ -1724,7 +1752,7 @@ function apostropheText(text) {
       // (a plural head after a singular contraction is no plural at all — im Staubecken is Stau + Becken, not Staub + Ecken)
       if (h.number === 'plural' && ctx.contraction) return false;
       // a contraction is a sign too (am Arbeitsleben, im Schlosshof); its gender is checked against the last part later
-      if (!(ctx.det || ctx.adj || ctx.lowerAttr || ctx.contraction || ctx.numberBefore && h.number === 'plural')) return ctx.name || ctx.nameSlot ? false : 'maybe';
+      if (!(ctx.det || ctx.adj || ctx.lowerAttr || ctx.contraction || ctx.numberBefore && h.number === 'plural')) return ctx.name || ctx.nameSlot ? false : 'name';
       return lemma !== 'mann' || h.number === 'plural' || !!parts.at(-2)?.link;
     }
     // A split into known parts is a common noun without a sign before it as well (Fluggerät, Bundesarchiv, Heizkissen) — not where a name
@@ -1738,8 +1766,11 @@ function apostropheText(text) {
       const named = nameOk(h, parts, ctx);
       if (!named) return false;
       if (ctx.nameMode || h.number === 'plural' && !ctx.title || commonSign(ctx) || ctx.lowerAttr || await bareOk(h, parts, ctx)) return named;
-      return ctx.title || ctx.name || ctx.nameSlot ? false : 'maybe';
+      return ctx.title || ctx.name || ctx.nameSlot ? false : named === 'name' ? 'name' : 'maybe';
     };
+    // The marks of a split by the answer of nounOk: «maybe a name» without a sign of a common noun ('maybe', 'name'); nameHead when its head
+    // is a place-name / surname head ('name').
+    const maybeNameOf = ok => ok === 'name' ? {maybeName: true, nameHead: true} : ok === 'maybe' ? {maybeName: true} : {};
     // A head part as written in the text (its surface), with its ending.
     const headPart = (h, surface) => ({...h, text: h.ending !== undefined ? h.text : surface, surface});
     // An adjective head with an ending stands before a noun; one without an ending does not (Zwergenreich Moria is a name). The first head
@@ -1928,7 +1959,11 @@ function apostropheText(text) {
         const r = await readSplit(x, w);
         if (!r?.parts) continue;
         const c = await confirmedParts(r, w, noun, ctx), id = splitId(c.parts);
-        if (!ids.has(id)) { ids.add(id); ways.push(c); }
+        // (a split is «maybe a name» in the window only where a part may be one — a place-name / surname head (nameHead) or a name part:
+        // Leben(s) + Mittelpunkt / Lebensmittel + Punkt without an article are two common nouns, not «Name / Nomen»; still no sign of a
+        // common noun before it — noSign: no article is linked)
+        const way = c.maybeName && !c.nameHead && !c.parts.some(p => p.pos === 'Name') ? (({maybeName, ...rest}) => ({...rest, noSign: true}))(c) : c;
+        if (!ids.has(id)) { ids.add(id); ways.push(way); }
       }
       return ways;
     }
@@ -2026,7 +2061,7 @@ function apostropheText(text) {
             // without a sign of a noun the last part -reich is the half-suffix «богатый (чем-то)» (Goldreich — the word could be the adjective
             // goldreich); das Reich only with a sign of a noun (das Königreich, im Goldreich der Zwerge)
             if (ok === 'maybe' && norm(parts[1].lemma) === 'reich') parts[1] = {pos: 'Adjektiv', lemma: 'reich', source: 'main', form: false, text: 'reich', ending: '', half: true, ru: 'reich', en: 'reich', surface: parts[1].surface};
-            if (ok) splits.push({w, at: [h0], parts, ...(ok === 'maybe' ? {maybeName: true} : {}), ...(shared ? {shared: true} : {})});
+            if (ok) splits.push({w, at: [h0], parts, ...maybeNameOf(ok), ...(shared ? {shared: true} : {})});
             else blocked.push({w, at: [h0], parts, ...(shared ? {shared: true} : {})});
           }
         }
@@ -2078,7 +2113,7 @@ function apostropheText(text) {
         if (!m2.length) continue;
         const parts = [m1[0], m2[0], headPart(hs[0], w.slice(j))];
         const ok = linkOk(parts) && await nounOk(parts[2], parts, ctx);
-        if (ok) three.push({w, at: [i, j], parts, ...(ok === 'maybe' ? {maybeName: true} : {})});
+        if (ok) three.push({w, at: [i, j], parts, ...maybeNameOf(ok)});
       }
       // (advisor 13.12) a two-part split whose parts are all known words — our cards, light records, whole words of the English dictionary —
       // stays before a three-part one, even when only the three parts all have a Russian text (Spitzbogen + Arkaden, not spitz + Bogen +
@@ -6612,6 +6647,9 @@ function apostropheText(text) {
       // (no answer from the dictionary: the record keeps the word, as before)
       } catch (_) { return true; }
     }
+    // A split read without a sign of a common noun before it — «maybe a name», or a split of the window labelled a common noun (noSign):
+    // no article is linked to it.
+    const withoutSign = c => !!(c.formation?.maybeName || c.formation?.noSign);
     // The card of a word no dictionary knows, by its parts: a compound, a derivation, a diminutive, a feminine, or a name read literally;
     // null when the word does not split or splits in several ways.
     async function wordFormationCandidate(word, context, options = {}) {
@@ -6767,6 +6805,36 @@ function apostropheText(text) {
         if (found?.ambiguous || found && !found.compound) found = null;
       }
       if (!found) return null;
+      // Twin own cards of a part's word (der / das / die Band, der Strom «ток» / «поток») that its form does not tell apart; null for a word
+      // of one card. A part written as a plural (not as its singular) keeps the cards of that plural — a head (dative) its dative too (Kirchenbänke
+      // — die Bank «скамейка»; Stimmbändern — das Band; Kiefer(n)- — die Kiefer «сосна», not the dative of der Kiefer; not Steuer- — das Steuer
+      // has the plural Steuer), and of them the ones whose plural is no rare one (Kunde(n)- — der Kunde; the plural of die Kunde is rare).
+      const twinCards = (p, written, dative = false) => {
+        const cards = (lemmas.get(norm(p.lemma)) || []).filter(e => e.type === "Nomen" && e.article && norm(e.word) === norm(p.lemma));
+        if (cards.length < 2) return null;
+        if (written === norm(p.lemma)) return cards;
+        const plurals = e => String(e.plural || "").split(/\s*,\s*/u).map(norm).flatMap(x => dative && !/[ns]$/u.test(x) ? [x, x + "n"] : [x]);
+        const byForm = cards.filter(e => plurals(e).includes(written)), common = byForm.filter(e => !TWIN_RARE_PLURAL.test(String(e.plural_note_en || "")));
+        return common.length ? common : byForm.length ? byForm : cards;
+      };
+      // The masculine and the feminine card of one nominalized adjective or participle (der / die Kranke, der / die Angestellte — every card
+      // derived from the same word) are no twins as a first part: the masculine names both (Kranke(n)- — der Kranke). Weise is two words
+      // (die Weise «способ», der Weise of weise): its twins stay.
+      const firstPartTwins = (p, written) => {
+        const cards = twinCards(p, written), from = cards?.[0]?.derived_from;
+        const one = cards && NOMINALIZED_FROM.has(from?.type) && cards.every(e => e.derived_from?.type === from.type && e.derived_from?.word === from.word);
+        return one ? [cards.find(e => e.article === "der") || cards[0]] : cards;
+      };
+      // A part read as one own card.
+      const cardOfPart = (p, e) => { Object.assign(p, {entry:e, lemma:e.word, ru:String(e.translation_ru || ""), en:String(e.translation_en || ""), source:"main"});
+        delete p.ruLabels; delete p.genderCards; };
+      // A part of twin cards its form does not tell apart: each card named with its article and its first sense; genderCards — the cards'
+      // ids for the language packs (their own text of the same line).
+      const nameTwins = (p, cards) => {
+        Object.assign(p, {entry:null, source:"main", genderCards:cards.map(e => ({article:e.article, word:e.word, id:e.id})),
+          ru:twinCardsLine(cards, "translation_ru"), en:twinCardsLine(cards, "translation_en")});
+        delete p.ruLabels;
+      };
       // One part of a split as the card shows it (text, link, lemma, part of speech, source, meanings).
       const part = p => ({text:p.text,link:p.link || "",drop:!!p.drop,plural:!!p.plural,stem:!!p.stem,surface:p.surface || p.text,lemma:p.lemma,pos:p.pos,
         source:p.source,dictionaryId:p.entry?.id || null,ru:p.ru || "",...(p.ruLabels ? {ruLabels:p.ruLabels} : {}),en:p.en || (p.entry ? String(p.entry.translation_en || "") : ""),
@@ -6820,19 +6888,18 @@ function apostropheText(text) {
             }
             if (fit.length === 1) {
               const e = fit[0];
-              Object.assign(head, {entry:e, lemma:e.word, ru:String(e.translation_ru || ""), en:String(e.translation_en || ""), source:"main"});
-              delete head.ruLabels;
+              cardOfPart(head, e);
               headGender = e.article;
             } else {
-              const both = cards.filter((e, k) => cards.findIndex(x => x.article === e.article) === k);
-              if (both.length < 2) return null;
-              // (20.12, languages chat) genderCards: the cards' ids for the language packs (their own text of the same line)
-              Object.assign(head, {entry:null, source:"main", twoGenders:both.map(e => e.article),
-                genderCards:both.map(e => ({article:e.article, word:e.word, id:e.id})),
-                ru:both.map(e => `${e.article} ${e.word}: ${String(e.translation_ru || "").split(/;\s*/u)[0]}`).join("; "),
-                en:both.map(e => `${e.article} ${e.word}: ${String(e.translation_en || "").split(/;\s*/u)[0]}`).join("; ")});
-              delete head.ruLabels;
+              // (the plural as written may name one card: Stimmbändern — das Band)
+              const byForm = twinCards(head, w.slice(at), true) || cards, both = byForm.filter((e, k) => byForm.findIndex(x => x.article === e.article) === k);
+              if (both.length === 1) { cardOfPart(head, both[0]); headGender = both[0].article; }
+              else nameTwins(head, both);
             }
+          } else {
+            // twin cards of one gender (der Strom «ток» / «поток», die Bank «банк» / «скамейка»): the plural as written may name one (Kirchenbänke)
+            const twins = head.source === "main" ? twinCards(head, w.slice(at), true) : null;
+            if (twins) twins.length === 1 ? cardOfPart(head, twins[0]) : nameTwins(head, twins);
           }
           const surface = w.slice(at), base = norm(head.lemma);
           // A weak noun after a determiner (den Prinzen, dem Jungen) is plural only when the determiner is plural (die Prinzen);
@@ -6872,7 +6939,15 @@ function apostropheText(text) {
           lemma = capitalise(w.slice(0,at) + headText);
           gender = number ? "die" : headGender;
         } else lemma = w.slice(0,at) + head.text;
-        formation = {kind:"compound",parts:parts.map(part),half:(!noun || found.compound.maybeName) && head.half ? head.text : null,...(found.compound.maybeName ? {maybeName:true} : {}),
+        // a first part with twin cards (Band- «том» / «лента» / «группа», See- «озеро» / «море»): the plural as written may name one
+        // (Kiefer(n)- — die Kiefer, Kiefern; Bänder- — das Band); else each card is named
+        for (const p of parts.slice(0,-1)) {
+          // (a linking -s / -es is no plural: Band(s)- names every twin)
+          const written = /^e?s$/u.test(p.link || "") ? norm(p.lemma) : norm(p.text + (p.link || ""));
+          const twins = p.source === "main" && p.pos === "Nomen" && !p.stem ? firstPartTwins(p, written) : null;
+          if (twins) twins.length === 1 ? cardOfPart(p, twins[0]) : nameTwins(p, twins);
+        }
+        formation = {kind:"compound",parts:parts.map(part),half:(!noun || found.compound.maybeName) && head.half ? head.text : null,...(found.compound.maybeName ? {maybeName:true} : {}),...(found.compound.noSign ? {noSign:true} : {}),
           ...(found.compound.englishOnly ? {englishOnly:true} : {})};
         // «maybe a name»: no article of its own (a place or a person — not «das Dorf» of the sentence)
         // (a contraction as the only sign must agree with the gender of the last part: zur Rosenwald (zu der, Wald is der) is no common noun —
@@ -6893,6 +6968,10 @@ function apostropheText(text) {
         number = d.number;
         lemma = capitalise(d.lemma);
         gender = number ? "die" : "das";
+        // (twin cards of the base the diminutive's umlaut does not tell apart — Bändlein: der Band «том», das Band «лента», both with an
+        // umlaut plural; Leiterchen: no umlaut — each card named)
+        const twins = d.base?.source === "main" ? firstPartTwins(d.base, norm(d.base.lemma)) : null, named = twins && diminutiveTwins(d.lemma, d.base.lemma, twins);
+        if (named?.length > 1) nameTwins(d.base, named);
         formation = {kind:"diminutive",suffix:d.suffix,baseLemma:d.baseLemma,parts:(d.parts || [d.base]).map(part)};
       } else {
         const d = found.derivation;
@@ -23262,6 +23341,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // with -e (frohe Kunde) — feminine; a bare singular after sein / werden / als (Bin … Kunde, als Kunde) — the counted masculine;
     // der not after a preposition (in erster Linie der Kunde) — masculine nominative. Otherwise the window stays.
     const TWIN_RARE_PLURAL = /^(?:The plural is rare\.|The plural is rarely used\.|Usually singular\.|Usually used in the singular\.)/u;
+    // The parts of speech a noun card is nominalized from when it declines as an adjective (der / die Kranke, Angestellte, Vorsitzende).
+    const NOMINALIZED_FROM = new Set(["Adjektiv", "Partizip I", "Partizip II"]);
     // der before a singular at tokens[at] is the masculine nominative (twin-der-predicate / twin-der-nominative) or nothing decided —
     // der is the feminine genitive / dative as well. Shared by the twin cards (Der Kunde zahlt) and the compounds with a twin head
     // (Der Großkunde zahlt).
@@ -27920,12 +28001,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // popup without the record's own English — not in English; the form-of link asks the Russian dictionary outside English only
       const englishPopup = (window.DeutschTranslation?.getLang?.() || 'en') === 'en';
       // The base's card of a form-of link. Twin cards of one spelling are told apart by the form: a diminutive — by its umlaut
-      // (umlautPluralCards: Bänkchen → Bank «скамейка»); a feminine (Leiterin) — the card with der. One fitting card — it; else the first
-      // card of the type.
+      // (diminutiveTwins: Bänkchen → Bank «скамейка»), several left — {twins} (Bändlein); a feminine (Leiterin) — the card with der, one
+      // fitting card — it, else the first card of the type.
       const formOfCard = (word, link, type) => {
         const cards = (lemmas.get(norm(link.base)) || []).filter(e => e.type === type);
         if (cards.length < 2) return cards[0] || null;
-        const fit = link.kind === "diminutive" ? umlautPluralCards(word, link.base, cards) : link.kind === "feminine" ? cards.filter(e => e.article === "der") : [];
+        if (link.kind === "diminutive") { const named = diminutiveTwins(word, link.base, cards); return named.length === 1 ? named[0] : {twins:named}; }
+        const fit = link.kind === "feminine" ? cards.filter(e => e.article === "der") : [];
         return fit.length === 1 ? fit[0] : cards[0];
       };
       if (fallback.formOfLink) await Promise.all(resolution.candidates.filter(c => c.source === "fallback" && !c.explanation && !c.formation).map(async c => {
@@ -27937,7 +28019,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const link = await fallback.formOfLink(c.lemma,c.pos);
         if (!link) { if (englishPopup) return; await sameWordText(c); if (!c.formOf) await otherLabelText(c); if (!c.formOf) await participleVerbText(c); return; }
         const type = {noun:"Nomen",verb:"Verb",adj:"Adjektiv",adv:"Adverb"}[c.pos] || null;
-        const own = type ? formOfCard(c.lemma, link, type) : null;
+        const found = type ? formOfCard(c.lemma, link, type) : null, twins = found?.twins || null, own = twins ? null : found;
+        if (twins) { c.formOf = {kind:link.kind, base:link.base, pos:c.pos, dictionaryId:null, text:{ru:twinCardsLine(twins, "translation_ru"), en:twinCardsLine(twins, "translation_en")}}; return; }
         let ru = own ? String(own.translation_ru || "") : "";
         if (!ru && !englishPopup && window.BibliothekRussianTranslations?.lookup) {
           try { const r = await window.BibliothekRussianTranslations.lookup(link.base,c.pos); const names = new Set(r?.names || []);
@@ -27958,7 +28041,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const unlinked = resolution.candidates;
       resolution.candidates = await Promise.all(unlinked.map(async c => {
         // (a «maybe a name» split has no article — Das berichtete Morgenpost: das is the pronoun)
-        if (c.formation?.maybeName) return c;
+        if (withoutSign(c)) return c;
         const link = await externalNounArticleLink(word,context,c,unlinked);
         return link ? {...c,nounArticleLink:link} : c;
       }));
@@ -28006,7 +28089,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             ? {...c,construction:{...c.construction,spans:pair.spans}} :
             c.nounPhrase || c.nounArticleLink || c.construction ? c :
             pair.clicked === 'article' ? c.pos === 'article' && c.source === 'main' ? {...c,nounArticleLink:pair} : c :
-            canonicalPos(c.pos) === 'Nomen' && !c.formation?.maybeName ? {...c,nounArticleLink:pair} : c);
+            canonicalPos(c.pos) === 'Nomen' && !withoutSign(c) ? {...c,nounArticleLink:pair} : c);
           repoint();
           // the window article / pronoun before a nominalization (Sie half der Kleinen, Er sah die Abgeordneten): the
           // article any noun (der Frau) — the word after it is its noun (the noun's own pair above); Sie half der, die … — no pair

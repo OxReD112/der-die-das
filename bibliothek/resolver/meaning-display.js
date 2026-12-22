@@ -994,7 +994,8 @@
     // A wiki template left in an external Russian meaning («:Шаблон:Дрозд») is no meaning.
     // (a «meaning» that is only a label — Arsch «вульг.» — is no meaning)
     const own = list(language === 'ru' ? p.ru : p.en).filter(m => !/Шаблон:|^:/u.test(m) && !onlyLabels(m)), en = list(p.en);
-    const n = shownCount(Infinity);
+    // (a part of twin cards its form does not tell apart — Band: der «том», das «лента», die «группа» — names every card: genderCards)
+    const n = Array.isArray(p.genderCards) ? Infinity : shownCount(Infinity);
     // (each part in the pack) a pack language: the part's text in the pack
     // (p.pack[code], filled by pack-translations.js — its own card or the pack's dictionary), else its English with the pack's mark
     // «English: » (none when the pack's phrases are not loaded — the plain English card). language: the line's language.
