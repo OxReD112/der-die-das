@@ -285,10 +285,10 @@
   "_src_reader": "76a53009"
  },
  "noun-047": {
-  "translation_tr": "renk; boya, iskambil rengi",
+  "translation_tr": "renk; boya; iskambil rengi",
   "example_tr": "Bisikletin ne renk?",
-  "_src": "0c161dff",
-  "_src_reader": "e8faa190"
+  "_src": "c16b2c3c",
+  "_src_reader": "02dc8ceb"
  },
  "noun-048": {
   "translation_tr": "pencere",
@@ -937,15 +937,15 @@
   "_src_reader": "7b8dc797"
  },
  "noun-151": {
-  "translation_tr": "ziyaret, misafirlik; (bir yere) gitme, (okula, kursa) devam",
+  "translation_tr": "ziyaret; ziyaret etme; misafir, misafirler",
   "example_tr": "Pazar günü bize misafir gelecek.",
   "complements": [
    {
     "note_tr": "birine yapılan ziyaret: ein Besuch bei den Großeltern"
    }
   ],
-  "_src": "71f1f5c4",
-  "_src_reader": "87c4b3aa"
+  "_src": "99d1e974",
+  "_src_reader": "50c188ce"
  },
  "noun-152": {
   "translation_tr": "davet",
@@ -1490,11 +1490,11 @@
   "_src_reader": "b56932ed"
  },
  "noun-222": {
-  "translation_tr": "ayak; dağ eteği, fit (uzunluk ölçüsü)",
+  "translation_tr": "ayak; dağ eteği; fit (uzunluk ölçüsü)",
   "example_tr": "Eve yürüyerek gidiyoruz.",
   "plural_note_tr": "Uzunluk ölçüsü olarak sayıdan sonra Fuß: drei Fuß hoch.",
-  "_src": "67b2e7a2",
-  "_src_reader": "fb8c4ac3"
+  "_src": "457e47c9",
+  "_src_reader": "92f9e4d0"
  },
  "noun-223": {
   "plural_note_tr": "Baştaki saçlar genellikle çoğul biçimle belirtilir: die Haare; “saç (bütün olarak)” anlamında tekil de mümkündür: Sie hat schönes Haar.",
@@ -3466,10 +3466,10 @@
  "noun-511": {
   "plural_note_tr": "Çoğulda artikelsiz — Jugendliche: zwei Jugendliche, viele Jugendliche.",
   "translation_tr": "genç; ergen",
-  "declension_note_tr": "Bu, adlaşmış bir sıfattır, bu yüzden eki sıfattaki gibi değişir. İpucu: kelimeden sonra görünmeyen bir “Mann” ya da “Mensch” olduğunu düşün ve sıfatın alacağı eki koy: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+  "declension_note_tr": "Bu, adlaşmış bir sıfattır, bu yüzden eki sıfattaki gibi değişir. İpucu: kelimeden sonra görünmeyen bir “Mann” ya da “Mensch” olduğunu düşün ve sıfatın alacağı eki koy: der jugendliche Mann → der Jugendliche, ein jugendlicher Mann → ein Jugendlicher.",
   "example_tr": "Genç, mesleki eğitim için bir yer arıyor.",
-  "_src": "5ac201a5",
-  "_src_reader": "8550bacd"
+  "_src": "ed67c1ad",
+  "_src_reader": "5a3e2095"
  },
  "noun-512": {
   "plural_note_tr": "Çoğulda artikelsiz — Verwandte: zwei Verwandte, viele Verwandte.",
@@ -10672,11 +10672,11 @@
   "_src_reader": "eb653389"
  },
  "noun-1592": {
-  "translation_tr": "taş; meyve çekirdeği, pul (oyunda)",
+  "translation_tr": "taş; meyve çekirdeği; pul (oyunda)",
   "example_tr": "Ayakkabımda küçük bir taş var.",
   "plural_note_tr": "Olağan çoğul Steine. Stein biçimi bazı ölçü ya da miktar adlarında değişmeden kalır. Malzeme olarak taşın çoğulu yok.",
-  "_src": "f1ecb218",
-  "_src_reader": "93fd2c6c"
+  "_src": "8fb72fbf",
+  "_src_reader": "a2bde70b"
  },
  "noun-1593": {
   "translation_tr": "damga; mühür; damga izi",

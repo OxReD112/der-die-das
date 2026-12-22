@@ -8258,7 +8258,7 @@
  },
  "verb-2579": {
   "translation_tr": "(bir şeyden bir şey) beklemek, (bir şeyi) ummak",
-  "usage_note_tr": "Dönüşlü zamir Dativ hâlinde: Ich verspreche mir viel davon. — Bundan çok şey bekliyorum. Dili sürçmek (sich Akkusativ hâlinde). sich olmadan: versprechen — söz vermek.",
+  "usage_note_tr": "Dönüşlü zamir Dativ hâlinde: Ich verspreche mir viel davon. — Bundan çok şey bekliyorum. Dili sürçmek — sich (Akkusativ) versprechen. sich olmadan: versprechen — söz vermek.",
   "example_tr": "Yeni kurstan çok şey bekliyorum.",
   "complements": [
    {
@@ -8268,8 +8268,14 @@
     "note_tr": "bir şeyi"
    }
   ],
-  "_src": "40d86579",
-  "_src_reader": "0b40a434"
+  "_src": "8e2f931e",
+  "_src_reader": "0b40a434",
+  "see_also_tr": [
+   {
+    "id": "verb-719",
+    "at": 2
+   }
+  ]
  },
  "verb-720": {
   "translation_tr": "güvenmek",
@@ -9655,17 +9661,21 @@
   "_src_reader": "c8c87640"
  },
  "verb-841": {
-  "translation_tr": "gözden geçirmek, üzerinden geçmek (madde madde); içinden geçmek",
+  "translation_tr": "gözden geçirmek, üzerinden geçmek (madde madde); içinden geçmek; kabul edilmek, onaylanmak (yasa, başvuru için); gem azıya almak (at için); aktarmasız gitmek; ara vermeden sürmek; (biri, bir şey) sanılmak, (biri, bir şey) gibi görünmek",
   "usage_note_tr": "Doğrudan nesneyle de Perfekt sein ile: Wir sind den Text gemeinsam durchgegangen. jemandem etwas durchgehen lassen — birinin bir şeyine göz yummak. Die Pferde gingen durch. — Atlar gem azıya aldı.",
   "example_tr": "Sunumun üzerinden yarın bir kez daha geçelim.",
   "complements": [
    {
     "meaning_tr": "gözden geçirmek, üzerinden geçmek (madde madde)",
     "note_tr": "bir şeyi"
+   },
+   {
+    "meaning_tr": "(biri, bir şey) sanılmak, (biri, bir şey) gibi görünmek",
+    "note_tr": "für jemanden, etwas durchgehen — biri, bir şey sanılmak: Mit dem Bart geht er glatt für vierzig durch."
    }
   ],
-  "_src": "84a7e84b",
-  "_src_reader": "40b6f8a2"
+  "_src": "3157dbc9",
+  "_src_reader": "8f960628"
  },
  "verb-842": {
   "translation_tr": "aramak, arama yapmak",
@@ -11591,12 +11601,12 @@
    "complements": [
     {
      "meaning_tr": "kendini savunmak",
-     "note_tr": "birine / bir şeye karşı savunmak: Sie verteidigt ihren Bruder gegen die anderen. sich ile: Er verteidigt sich gegen den Hund."
+     "note_tr": "birine / bir şeye karşı kendini savunmak: Er verteidigt sich gegen den Hund."
     }
    ]
   },
-  "_src": "4ec9c4a4",
-  "_src_reader": "a52796e7"
+  "_src": "997c02bf",
+  "_src_reader": "e99d08b6"
  },
  "verb-1018": {
   "translation_tr": "(sıcağı, ilacı) kaldırmak, (sıcağa, ilaca) dayanmak; (konuş.) (eleştiriye, şakaya) tahammül etmek",
@@ -17820,11 +17830,17 @@
   "_src_reader": "f82e0fbd"
  },
  "verb-1643": {
-  "translation_tr": "(teklifi, daveti) geri çevirmek, reddetmek",
+  "translation_tr": "geri çevirmek, reddetmek (teklif, davet); (sein ile) dönmek, sonuçlanmak (iyiye, birinin aleyhine)",
   "usage_note_tr": "das Erbe ausschlagen — mirası reddetmek. jemandem einen Zahn ausschlagen — birinin dişini kırmak. Çifte atmak (at için). haben veya sein ile — sapmak (ölçü aletinin ibresi için), yapraklanmak (ağaçlar için). zum Guten / zu jemandes Nachteil ausschlagen — iyiye / birinin aleyhine dönmek.",
   "example_tr": "Ailesinin yanında kalmak istediği için Münih'ten gelen iş teklifini geri çevirdi.",
-  "_src": "5b32de52",
-  "_src_reader": "79696734"
+  "complements": [
+   {
+    "meaning_tr": "(sein ile) dönmek, sonuçlanmak (iyiye, birinin aleyhine)",
+    "note_tr": "zum Guten / zu jemandes Nachteil ausschlagen — iyiye / birinin aleyhine dönmek: Die Sache ist zu ihrem Vorteil ausgeschlagen."
+   }
+  ],
+  "_src": "1fd40866",
+  "_src_reader": "c04c7168"
  },
  "verb-1644": {
   "translation_tr": "dağılmak, her yöne yayılmak (insan grubu için); oğul vermek (arılar için)",
