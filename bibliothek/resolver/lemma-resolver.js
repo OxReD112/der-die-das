@@ -34632,7 +34632,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (the pairs' marks of a light record — our dictionary — too, by the same path as the cards' meaning marks;
       // Kaikki has no pairs by meaning — nothing for it)
       const item = ourPairSource(c);
-      if (!c || !item || canonicalPos(c.pos) !== "Verb" || Number.isInteger(c.senseFirst) || !Number.isInteger(context?.tokenOffset)) return result;
+      // (a meaning raised only because the card's required object is missing — senseMark mode "free": durchgehen without its Akkusativ →
+      // «проходить (сквозь)» — gives way to the meaning of a pair in the part: Mit dem Bart geht er glatt für vierzig durch «сойти за»;
+      // batch 390)
+      if (!c || !item || canonicalPos(c.pos) !== "Verb" || Number.isInteger(c.senseFirst) && c.senseMark?.mode !== "free" || !Number.isInteger(context?.tokenOffset)) return result;
       await loadImpersonalPairs();
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'governedSenseFirst');
       const at = clickedTokenIndex(tokens, context.tokenOffset, word);

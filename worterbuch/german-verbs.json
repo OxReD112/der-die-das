@@ -43749,8 +43749,8 @@
   {
     "id": "verb-841",
     "infinitive": "durchgehen",
-    "translation_ru": "просматривать, проходить (по пунктам); проходить (сквозь)",
-    "translation_en": "to go through (a text, a list); to go through, to pass through",
+    "translation_ru": "просматривать, проходить (по пунктам); проходить (сквозь); пройти, быть принятым (о законе, заявлении); понести (о лошади); идти без пересадки; продолжаться без перерыва; сойти (за кого-, что-либо)",
+    "translation_en": "to go through (a text, a list); to go through, to pass through; to be passed, to go through (of a law, an application); to bolt (of a horse); to go through without changing; to go on without a break; to pass (for someone, something)",
     "auxiliary": "sein",
     "usage_note_ru": "Perfekt с sein и при прямом дополнении: Wir sind den Text gemeinsam durchgegangen. jemandem etwas durchgehen lassen — спускать кому-либо что-либо. Die Pferde gingen durch. — Лошади понесли.",
     "usage_note_en": "Takes sein even with a direct object: Wir sind den Text gemeinsam durchgegangen. jemandem etwas durchgehen lassen — to let someone get away with something. Die Pferde gingen durch. — The horses bolted.",
@@ -43796,6 +43796,16 @@
         "meaning_en": "to go through (a text, a list)",
         "note_ru": "что-либо",
         "note_en": "something"
+      },
+      {
+        "pattern": "für + Akkusativ",
+        "meaning_ru": "сойти (за кого-, что-либо)",
+        "meaning_en": "to pass (for someone, something)",
+        "no_object": "Akkusativ",
+        "note_ru": "für jemanden, etwas durchgehen — сойти за кого-, что-либо: Mit dem Bart geht er glatt für vierzig durch.",
+        "note_en": "für jemanden, etwas durchgehen — to pass for someone or something: Mit dem Bart geht er glatt für vierzig durch.",
+        "source": "Duden durchgehen 4c: «für besser, jünger, neuer, etwas anderes gehalten werden, als es der Wirklichkeit entspricht»; sie geht glatt für 30 durch",
+        "source_kind": "duden"
       }
     ]
   },
@@ -82106,8 +82116,8 @@
   {
     "id": "verb-1643",
     "infinitive": "ausschlagen",
-    "translation_ru": "отклонять, отвергать (предложение, приглашение)",
-    "translation_en": "to turn down, to decline",
+    "translation_ru": "отклонять, отвергать (предложение, приглашение); (с sein) обернуться, закончиться (к добру, во вред)",
+    "translation_en": "to turn down, to decline; (with sein) to turn out (for the better, to someone's disadvantage)",
     "auxiliary": "haben",
     "usage_note_ru": "das Erbe ausschlagen — отказаться от наследства. jemandem einen Zahn ausschlagen — выбить зуб. Лягаться (о лошади). С haben или sein — отклоняться (о стрелке прибора), распускаться (о деревьях). zum Guten / zu jemandes Nachteil ausschlagen — обернуться к добру / во вред кому-либо.",
     "usage_note_en": "das Erbe ausschlagen — to renounce an inheritance. jemandem einen Zahn ausschlagen — to knock out someone's tooth. To kick (a horse). With haben or sein — to swing (a needle), to come into leaf (trees). zum Guten / zu jemandes Nachteil ausschlagen — to turn out for the better / to someone's disadvantage.",
@@ -82149,7 +82159,20 @@
         "ihr": "schlagt aus",
         "Sie": "schlagen Sie aus"
       }
-    }
+    },
+    "complements": [
+      {
+        "pattern": "zu + Dativ",
+        "meaning_ru": "(с sein) обернуться, закончиться (к добру, во вред)",
+        "meaning_en": "(with sein) to turn out (for the better, to someone's disadvantage)",
+        "no_object": "Akkusativ",
+        "auxiliary": "sein",
+        "note_ru": "zum Guten / zu jemandes Nachteil ausschlagen — обернуться к добру / во вред кому-либо: Die Sache ist zu ihrem Vorteil ausgeschlagen.",
+        "note_en": "zum Guten / zu jemandes Nachteil ausschlagen — to turn out for the better / to someone's disadvantage: Die Sache ist zu ihrem Vorteil ausgeschlagen.",
+        "source": "Duden ausschlagen 11: «sich entwickeln, zu etwas werden»; Perfektbildung mit «ist»; die Sache ist gut, günstig, zu ihrem Nachteil ausgeschlagen",
+        "source_kind": "duden"
+      }
+    ]
   },
   {
     "id": "verb-1644",
