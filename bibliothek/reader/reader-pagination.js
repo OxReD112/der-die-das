@@ -199,6 +199,14 @@
     return {
       layout,
       reveal(node) { closePopups(); show(pageFor(node)); },
+      // 22.12.2026 (the native chat): focus for the shown page without turning it — the node when it is on this page, else the
+      // first word of the page (a focus elsewhere would turn to its page and move the reading place: Inhalt → a chapter's heading)
+      focusOnPage(node) {
+        const target = node && pageFor(node) === page ? node : words.find((word, i) => wordPages[i] === page);
+        if (!target) return;
+        if (target === node) node.tabIndex = -1;
+        target.focus({preventScroll:true});
+      },
       get location() { return anchor; },
       get page() { return page; },
       get count() { return count; }

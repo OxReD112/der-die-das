@@ -752,7 +752,7 @@
       book.tokenOffset = restore ? Number(book.contentsOffsets?.[entryKey(entry)]) || 0 : 0;
       renderBookText(book);
       const heading = $("book-headline").hidden ? $text.firstElementChild : $("book-headline");
-      if (focus && heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+      if (focus) pagination.focusOnPage(heading);
       await updateProgress(book, book.position);
     } finally { switchingChapter = false; }
   }
@@ -822,8 +822,8 @@
         row.addEventListener("click", async () => {
           if (contentsClosing) return;
           await closeContents(() => navigateTo(entry, true, false));
-          const heading = $("book-headline").hidden ? $text.firstElementChild : $("book-headline");
-          if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
+          // the chapter opens where the reader stopped in it (§18.2.7): the heading gets the focus only when it is on that page
+          pagination.focusOnPage($("book-headline").hidden ? $text.firstElementChild : $("book-headline"));
         });
       } else row.classList.add("contents-group");
       list.append(row);
