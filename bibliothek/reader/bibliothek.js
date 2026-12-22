@@ -191,7 +191,8 @@
     "This EPUB is DRM-protected. Choose a DRM-free book.": "Этот EPUB защищён (DRM). Выбери книгу без защиты.",
     "This EPUB references a missing chapter.": "В этом EPUB не хватает главы.",
     "This EPUB contains an unsupported chapter format.": "В этом EPUB главы в неподдерживаемом формате.",
-    "This EPUB contains no readable text.": "В этом EPUB нет текста для чтения."
+    "This EPUB contains no readable text.": "В этом EPUB нет текста для чтения.",
+    "This is a different book. Choose the file you added before.": "Это другая книга. Выбери тот же файл, что и в прошлый раз." // 22.12 «Datei neu laden»: another file chosen
   };
   const say = message => T(message, MESSAGES_RU[message] || message);
   function applyLibraryTexts() {
@@ -347,7 +348,7 @@
     }
   }
   async function importBook(book) {
-    if(reloadBookId && book.id !== reloadBookId) throw new window.BibliothekImport.ImportError('different','This is a different book. Choose the original file.');
+    if(reloadBookId && book.id !== reloadBookId) throw new window.BibliothekImport.ImportError('different','This is a different book. Choose the file you added before.');
     const state=await window.BibliothekReadingData.get(book.id);
     if(state) Object.assign(book,state);
     await saveBook(book,true);
