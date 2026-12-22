@@ -43225,6 +43225,21 @@
    "word": "sonntagmittag",
    "pos": "noun",
    "text": "pazar öğlesi, pazar öğle vakti"
+  },
+  {
+   "word": "heraustragen",
+   "pos": "verb",
+   "text": "dışarı taşımak, taşıyarak dışarı çıkarmak"
+  },
+  {
+   "word": "hinauftragen",
+   "pos": "verb",
+   "text": "yukarı taşımak, taşıyarak yukarı çıkarmak"
+  },
+  {
+   "word": "heruntertragen",
+   "pos": "verb",
+   "text": "aşağı taşımak, taşıyarak aşağı indirmek"
   }
  ]
 }

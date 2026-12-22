@@ -2,7 +2,7 @@
  "lang": "tr",
  "name": "Türkçe",
  "format_version": 1,
- "version": "cb9650686a43",
+ "version": "3278aa5bca41",
  "source_commit": "dc73eb0623e4b3efa638752fb2ec583a55f492a2",
  "exercise_files": {
   "partikeln__sentences": {
@@ -264,7 +264,7 @@
   },
   "worterbuch/german-expressions.json": {
    "items": 569,
-   "texts": 1899,
+   "texts": 1900,
    "done": 569
   },
   "worterbuch/german-function-words.json": {
@@ -308,7 +308,7 @@
   },
   "reader.json": {
    "items": 306,
-   "done": 322
+   "done": 323
   }
  },
  "dictionary": {

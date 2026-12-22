@@ -104,6 +104,13 @@
    "Was gibt's? — Ne oldu? Ne var? Was gibt es heute zum Essen? — Bugün yemekte ne var?",
    "Das gibt's doch nicht! — Olamaz!"
   ],
+  "tests": {
+   "window": [
+    {
+     "note_tr": "pencere: es gibt yanındaki dir — ethischer Dativ olup olmadığı biçime bakarak ayırt edilemez (danışman 21.12, madde 75)"
+    }
+   ]
+  },
   "_src": "1a468c89",
   "_src_reader": "e69fbea9"
  },

@@ -1311,6 +1311,11 @@
    "tr": "ses tekrarı (ikilemenin parçası)"
   },
   {
+   "en": "name",
+   "ru": "имя",
+   "tr": "kişi adı"
+  },
+  {
    "en": "here: for",
    "ru": "здесь: в течение",
    "tr": "burada: … boyunca"
