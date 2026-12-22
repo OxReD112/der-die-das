@@ -2179,15 +2179,17 @@ function apostropheText(text) {
     // Kamin, Medizin, Vitamin, Delfin, Rubin, Berlin. Two different masculine words — no card.
     const FEMININE_PERSON = /(?:er|or|ant|ent|ist|at|ar|är|eur|ier|iker|oge|ograf|ograph|soph|ot|it|et)$/u;
     // The feminine card of w (-in / -innen): its masculine noun (or a compound with such a head) and «weibliche Form von …».
+    // (the masculine the external dictionary's row names — dict.feminineBase — needs no person ending, but its gender: der Parfümeur;
+    // not die Wende for Wendin, a word of both genders, die / der Oblate)
     async function feminine(w, ctx) {
       const m = /^(.{3,}?)(innen|in)$/u.exec(w);
       // (after a given name it is a surname: Maria Elisabetha Hügelin)
       if (!m || ctx.name) return null;
-      const bare = m[1], plural = m[2] === 'innen';
+      const bare = m[1], plural = m[2] === 'innen', named = dict.feminineBase ? norm(await dict.feminineBase(bare + 'in') || '') : '';
       const spellings = [...new Set([bare, withoutLastUmlaut(bare), bare + 'e', withoutLastUmlaut(bare) + 'e'])];
       await warm(spellings);
       // (our own card without a person ending only when the spelling changed — Ärzt-in → Arzt, Kolleg-in → Kollege; not Hügel-in, a surname)
-      const person = (r, s) => FEMININE_PERSON.test(norm(r.lemma)) || r.source === 'main' && s !== bare;
+      const person = (r, s) => FEMININE_PERSON.test(norm(r.lemma)) || r.source === 'main' && s !== bare || norm(r.lemma) === named;
       // Is the reading masculine (own card article der, else the external gender)?
       const masculine = async r => (r.source === 'main' ? String(r.entry?.article || '') === 'der' : (await dict.gender(r.lemma)) === 'der');
       const found = new Map();
@@ -2267,6 +2269,12 @@ function apostropheText(text) {
       if (noun && !ctx.title && !(ctx.nextCapital && !ctx.det && !ctx.contraction)) {
         const p = await participleNoun(w);
         if (p) return {derivation: p};
+      }
+      // a feminine the external dictionary's row names (Parfümeurin — Parfümeur, Novizin — Novize) comes before a split into parts (not
+      // Parfüm(e) + Urin)
+      if (noun && !ctx.title && /in(?:nen)?$/u.test(w) && dict.feminineBase && await dict.feminineBase(w.replace(/innen$/u, 'in'))) {
+        const fem = await feminine(w, ctx);
+        if (fem && !fem.ambiguous) return {feminine: fem};
       }
       const c = await compound(w, noun, ctx);
       // a feminine in -in / -innen where no plain split is (Kommissarin is Kommissar + -in, not Kommis + Sarin; Gastwirtin stays Gast + Wirtin)
@@ -6331,6 +6339,8 @@ function apostropheText(text) {
           try { return ((await fallback.lookupFacts(s)).groups || []).some(g => g.pos === "noun" && !g.kind && norm(String(g.word || "")) === s && g.noun?.adjectival); }
           catch (_) { return false; }
         },
+        // the masculine whose feminine the external dictionary's row names this spelling (novizin — novize), else null
+        feminineBase:s => fallback.feminineBase ? fallback.feminineBase(s) : Promise.resolve(null),
         // the external dictionary has a name of this spelling (Schwarzwald, Goldstein)
         name:async s => { try { return ((await fallback.lookupFacts(s)).groups || []).some(g => g.pos === "name"); } catch (_) { return false; } },
         // the compound index of the external dictionary and the last parts before which a name is read (null when not loaded)
@@ -6504,6 +6514,20 @@ function apostropheText(text) {
       if (ending === "en" && !/en$/u.test(d)) return {gender:g.length === 1 ? g[0] : null, number:null};
       return {gender:null, number:null};
     }
+    // Does the external dictionary keep this spelling from its parts as a noun — a noun or a name of its own, or a form of another word
+    // (Finnlands — genitive of Finnland)? Not a record of another part of speech only (sommerfest), a pointer to the feminine of another
+    // word (Restauratorin), or an alternative form of another word read as a diminutive (Spätzchen — Spatzerl: Spatz + -chen); an
+    // alternative spelling of another word keeps it (Kommißbrot — Kommissbrot).
+    async function nounRecord(w) {
+      try {
+        const groups = (await fallback.lookupFacts(w)).groups || [];
+        if (groups.some(g => ["noun","name"].includes(g.pos))) return true;
+        if (groups.length) return false;
+        const kinds = fallback.pointerKinds ? await fallback.pointerKinds(w) : null;
+        return !kinds || kinds.includes("alternative") && !/(?:chen|lein)$/u.test(w);
+      // (no answer from the dictionary: the record keeps the word, as before)
+      } catch (_) { return true; }
+    }
     // The card of a word no dictionary knows, by its parts: a compound, a derivation, a diminutive, a feminine, or a name read literally;
     // null when the word does not split or splits in several ways.
     async function wordFormationCandidate(word, context, options = {}) {
@@ -6595,7 +6619,9 @@ function apostropheText(text) {
       const indexJoinedOnly = capital && midSentenceCapital(spelling, context) && (forms.get(w) || []).every(e => e.importedSeparable && norm(e.word) !== w);
       if (!options.ignoreRecord && (lemmas.has(w) || forms.has(w) && !indexJoinedOnly)) return null;
       // the record of the word is known — only its parts are wanted for the line «состав»
-      if (!options.ignoreRecord && fallback.hasRecord && await fallback.hasRecord(w)) {
+      // (a capital word inside the sentence is a noun: a record that is no noun — only another part of speech, Sommerfest «that remains
+      // firm throughout the summer», or a pointer to another word, Restauratorin — does not read it: nounRecord)
+      if (!options.ignoreRecord && fallback.hasRecord && await fallback.hasRecord(w) && !(capital && midSentenceCapital(spelling, context) && !await nounRecord(w))) {
         dimBase = fallback.diminutiveBase ? await fallback.diminutiveBase(w) : null;
         if (!dimBase) return null;
       }
@@ -24539,6 +24565,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         else if (/^\p{Lu}/u.test(word) && Number.isInteger(context?.tokenOffset)) {
           try { const c = wordFormationContext(word,context); if (c && (c.name || c.nameSlot || c.title)) resolution.nameSign = true; } catch (_) { /* optional */ }
         }
+      }
+      // a capital word inside the sentence that the external dictionary knows only as an adjective in its bare form (das Sommerfest —
+      // sommerfest «that remains firm throughout the summer») is no adjective: an adjective used as a noun has its ending (das Gute, ein
+      // Gutes). Its parts read it, when they do (Sommer + Fest); else the record stays.
+      // (only with a sign of a noun before it — a determiner, an attribute, a contraction: a capital at the start of a line of verse is
+      // no noun, Himmelhoch jauchzend)
+      if (resolution.candidates.length && /^\p{Lu}/u.test(word) && midSentenceCapital(word,context) && commonNounSign(word,context) && !resolution.selected?.formation &&
+          resolution.candidates.every(c => c.source === "fallback" && canonicalPos(c.pos) === "Adjektiv" && norm(c.lemma || "") === norm(word))) {
+        const formed = await wordFormationCandidate(word,context).catch(() => null);
+        if (formed?.formation && !formed.formation.maybeName && canonicalPos(formed.pos) === "Nomen") selection.override(resolution,'word-formation',{selected:formed,candidates:[formed],evidence:'word-formation-bare-adjective'});
       }
       // (in every path of the noun group): an attributive form chosen as an
       // external adjective with no translation in the interface language, while our own card of its verb is there and no own adjective

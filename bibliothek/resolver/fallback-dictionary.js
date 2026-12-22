@@ -64,9 +64,9 @@
   const verbFormsBase = new URL("data/fallback-verb-forms/", document.currentScript.src);
   // Versions in the data addresses: the reader's data cache (bibliothek/dictionary-cache-sw.js) keeps a
   // versioned file for good — a changed data file needs a new version here (dev/bibliothek/tools/data-versions.json).
-  const verbFormsVersion = "1024-3";   // membership filter format bloom-fnv1a-v2 (high-bit step): a page that hashes another way rejects the
+  const verbFormsVersion = "1024-6";   // membership filter format bloom-fnv1a-v2 (high-bit step): a page that hashes another way rejects the
   // file and answers «maybe», as without a filter.
-  const separableUrl = new URL("data/separable-index.json?v=20261216-ru-supplement-1", document.currentScript.src);
+  const separableUrl = new URL("data/separable-index.json?v=20261221-links-separable-rebuild", document.currentScript.src);
   let separablePromise = null, verbMembershipPromise = null;
   // The separable index (data/separable-index.json), loaded once: particle + verb rows.
   function separableEntries() {
@@ -117,7 +117,7 @@
   function verbPrepositions() { return verbPrepositionFile().then(d => d.entries); }
   function wordClasses() { return verbPrepositionFile().then(d => d.classes); }
   function wordClassPolarity() { return verbPrepositionFile().then(d => d.polarity); }
-  const superlativeUrl=new URL('data/superlative-index.json?v=20261008-l07-1',document.currentScript.src);
+  const superlativeUrl=new URL('data/superlative-index.json?v=20261221-kaikki-supplement-2',document.currentScript.src);
   let superlativePromise=null;
   // The superlative index (data/superlative-index.json) row of a word, loaded once.
   async function superlativeEntries(word) {
@@ -156,7 +156,7 @@
   // Spellings that may be a part of a compound or the base of a derived word (Bloom
   // filter, dev/bibliothek/scripts/build-word-formation-parts.cjs; same hashing as the verb membership). Missing or
   // invalid filter: no word formation at all (never a download per letter position).
-  const wordPartsUrl=new URL('data/word-formation-parts.json?v=20261206-r2-c1-plural-1',document.currentScript.src);
+  const wordPartsUrl=new URL('data/word-formation-parts.json?v=20261221-kaikki-supplement-3',document.currentScript.src);
   let wordPartsPromise=null;
   // The word-formation filter, loaded once: may a spelling be a part of a compound (mayBePart)?
   function wordParts() {
@@ -173,7 +173,7 @@
   // a part — first(lemma, link, own) / head(lemma, own) — when a compound other than the word itself (own: the word's spellings) has it;
   // one(lemma): the spelling that stands for every alternative form of a word (Zeh / Zehe). A failed load is not kept; the resolver then
   // confirms nothing.
-  const compoundIndexUrl=new URL('data/compound-index.json?v=202612211810-split-part-readings',document.currentScript.src);
+  const compoundIndexUrl=new URL('data/compound-index.json?v=202612212330-kaikki-forms',document.currentScript.src);
   let compoundIndexPromise=null;
   function compoundIndex() {
     if(!compoundIndexPromise)compoundIndexPromise=dataFetch(compoundIndexUrl).then(r=>{if(!r.ok)throw Error('Compound index unavailable');return r.json();}).then(d=>{
@@ -370,7 +370,7 @@
   function dictionaryPart(index) {
     if (cache.has(index)) return keepDictionaryPart(index,cache.get(index));
     let bytes = 0;
-    const promise = Promise.all([dataFetch(new URL(`parts/${String(index).padStart(4, "0")}.json?v=32768-1`, base))
+    const promise = Promise.all([dataFetch(new URL(`parts/${String(index).padStart(4, "0")}.json?v=32768-6`, base))
       .then(response => {
         if (!response.ok) throw new Error("Fallback dictionary unavailable");
         // The text length bounds the cache; a response without text() (test stand-ins) counts as an average part.
@@ -1049,6 +1049,20 @@
   // Any record of the spelling, also one with only a variant note (beileibe = bei Leibe) — a whole word
   // known to the dictionary is never explained by its parts.
   async function hasRecord(word) { try { return !!(await record(String(word || "").normalize("NFC").toLowerCase())); } catch (_) { return false; } }
+  // The record's own rows that name another word ([word, base, tags]: novizin — novize, feminine), with the record (null: no record).
+  async function ownRows(word) {
+    const key = String(word || "").normalize("NFC").toLowerCase(), data = await record(key);
+    return data ? {data, rows:(data.inflections || []).filter(row => row[0] === key && row[1] && row[1] !== key)} : null;
+  }
+  // The kinds of the rows of a record that is only a pointer to another word — no meanings, every row of its own a feminine or an
+  // alternative form of another word (restauratorin — restaurator: [feminine]; spätzchen — spatzerl: [alternative]); null for any other
+  // record, a case or a number of a word among them (finnlands — genitive of finnland).
+  async function pointerKinds(word) {
+    try {
+      const own = await ownRows(word), kinds = (own?.rows || []).map(row => String(row[2] || ""));
+      return own && !(own.data.senses || []).length && kinds.length && kinds.every(k => k === "feminine" || k === "alternative") ? [...new Set(kinds)] : null;
+    } catch (_) { return null; }
+  }
   // A record that only says «diminutive of X» (täschchen — tasche, geisslein — geiss) shows no meaning of its own;
   // the base it names, for the diminutive card of the resolver (word formation).
   async function diminutiveBase(word) {
@@ -1056,6 +1070,13 @@
       const data = await record(String(word || "").normalize("NFC").toLowerCase());
       const rows = (data?.inflections || []).filter(row => String(row[2] || "").split(",").includes("diminutive"));
       const bases = [...new Set(rows.map(row => row[1]))];
+      return bases.length === 1 ? bases[0] : null;
+    } catch (_) { return null; }
+  }
+  // The masculine word whose feminine the record's own row names (novizin — [novizin, novize, feminine]), or null.
+  async function feminineBase(word) {
+    try {
+      const bases = [...new Set(((await ownRows(word))?.rows || []).filter(row => String(row[2] || "") === "feminine").map(row => row[1]))];
       return bases.length === 1 ? bases[0] : null;
     } catch (_) { return null; }
   }
@@ -1147,5 +1168,5 @@
   function warmLargeData() {
     wordParts().catch(() => {}); mayBeVerb("");
   }
-  window.DeutschFallbackDictionary = {inflectionOnlyVerbGroups,warmData,warmLargeData,nounClasses,compoundIndex,nameHeads,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,diminutiveBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
+  window.DeutschFallbackDictionary = {inflectionOnlyVerbGroups,warmData,warmLargeData,nounClasses,compoundIndex,nameHeads,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,pointerKinds,diminutiveBase,feminineBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
 })();

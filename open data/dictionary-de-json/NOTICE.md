@@ -19,3 +19,7 @@ https://ru.wiktionary.org/
 Reflexive marks (converter 2.1.0, 2026-10-27): senses.reflexive from English Wiktionary sense tags (Kaikki.org).
 
 Kaikki fields (converter 2.2.0, 2026-10-31): entries.aux, senses.transitivity, senses.reading, senses.topics from English Wiktionary (Kaikki.org).
+
+Kaikki supplement (converter 2.5.0, 2026-12-21): inflection rows [feminine form, masculine noun, "feminine"] missing in the Lector dataset and 1204 one-word nouns and verbs missing in the Lector dataset, with their forms, from the Kaikki.org export of English Wiktionary (release External-dic); new keys of noun forms with the form line «<cases> <number> of <Lemma>». Glosses without service lines and wiki markup (tools/clean_glosses.py).
+
+Gloss cleanup (2026-12-21): service lines and wiki-markup remnants taken out of 1 glosses, 0 glosses that were only a service line or markup dropped; every change with its source text in gloss-cleanup.json.

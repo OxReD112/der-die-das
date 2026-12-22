@@ -25,11 +25,11 @@
   // hasWhole(word, language) -> Promise<boolean>: «maybe» — the Russian record may then be asked (lookup); false — surely
   // not. Only the Russian interface: for another language false, and nothing is downloaded. The file (~73 KB gzip) is read
   // once, at the first question. No reader code asks it yet (the second resolver chat decides where).
-  const wholeWordsUrl = new URL("data/ru-whole-words.json?v=20261216-ru-supplement-1", document.currentScript.src);
+  const wholeWordsUrl = new URL("data/ru-whole-words.json?v=20261221-ru-gloss-cleanup-1", document.currentScript.src);
   let wholeWords = null;
   // Version in the data addresses (26.10.2026): the reader's data cache (bibliothek/dictionary-cache-sw.js) keeps a
   // versioned file for good — a changed part or manifest needs a new version here (dev/bibliothek/tools/data-versions.json).
-  const version = "1024-4";
+  const version = "1024-5";
   // D19 (16.10.2026): bounded like the parts in fallback-dictionary.js; an
   // evicted part is requested again when needed (same file, same result).
   const partLimit = 60;
