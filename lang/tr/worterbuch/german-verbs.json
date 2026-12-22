@@ -6896,7 +6896,7 @@
   "_src_reader": "4f50ddd0"
  },
  "verb-615": {
-  "translation_tr": "yetmek; uzatmak (vermek)",
+  "translation_tr": "yetmek; uzatmak (vermek); ulaşmak, uzanmak (bis an, bis in, bis zu)",
   "usage_note_tr": "Kannst du mir das Salz reichen? — Tuzu uzatır mısın? Es reicht! — Yeter!",
   "example_tr": "Para ay sonuna kadar yetmez.",
   "complements": [
@@ -6913,8 +6913,8 @@
     "note_tr": "birine bir şeyi"
    }
   ],
-  "_src": "90648e02",
-  "_src_reader": "ba0a9ac3"
+  "_src": "00f2e120",
+  "_src_reader": "3d14728f"
  },
  "verb-616": {
   "translation_tr": "koşmak; hızla gitmek",

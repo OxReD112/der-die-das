@@ -4556,5 +4556,417 @@
   "translation_tr": "arka",
   "_src": "d8ddf709",
   "_src_reader": "d8ddf709"
+ },
+ "light-0563": {
+  "translation_tr": "ağaçlandırmak",
+  "reflexive": {
+   "translation_tr": "ormanla kaplanmak"
+  },
+  "_src": "316f8720",
+  "_src_reader": "316f8720"
+ },
+ "light-0564": {
+  "translation_tr": "sap, tutamak takmak",
+  "_src": "ae16cf7e",
+  "_src_reader": "ae16cf7e"
+ },
+ "light-0565": {
+  "translation_tr": "toplumsallaştırmak, kamu mülkiyetine geçirmek",
+  "reflexive": {
+   "translation_tr": "(tıp) topluluk oluşturmak, bir arada bulunmak (biyolojide de)"
+  },
+  "_src": "c728f140",
+  "_src_reader": "c728f140"
+ },
+ "light-0566": {
+  "translation_tr": "kendinden geçirmek, büyülemek",
+  "_src": "c3f414e2",
+  "_src_reader": "c3f414e2"
+ },
+ "light-0567": {
+  "translation_tr": "açmak (hamuru) (mutfakta)",
+  "_src": "44a6f0c8",
+  "_src_reader": "44a6f0c8"
+ },
+ "light-0568": {
+  "translation_tr": "aşındırmak, yıpratmak (sık dokunmakla); yoklamak, elle muayene etmek; ölçmek (pergelle); almak (gerilim, sinyal) (elektronikte)",
+  "reflexive": {
+   "translation_tr": "aşınmak, yıpranmak"
+  },
+  "_src": "cc656032",
+  "_src_reader": "cc656032"
+ },
+ "light-0569": {
+  "translation_tr": "(konuş.) görevden almak, uzaklaştırmak; yularını çıkarmak",
+  "_src": "6e8bd521",
+  "_src_reader": "6e8bd521"
+ },
+ "light-0570": {
+  "translation_tr": "(esk.) güçlükle elde etmek (birinden bir şeyi)",
+  "reflexive": {
+   "translation_tr": "bitkin düşmek, takatten düşmek"
+  },
+  "_src": "eab65757",
+  "_src_reader": "eab65757"
+ },
+ "light-0571": {
+  "translation_tr": "paketlemek, ambalajlamak",
+  "_src": "5a770e32",
+  "_src_reader": "5a770e32"
+ },
+ "light-0572": {
+  "translation_tr": "pahlamak, eğim vermek",
+  "_src": "675f57cc",
+  "_src_reader": "675f57cc"
+ },
+ "light-0573": {
+  "translation_tr": "yaymak, saçmak (ışın); kumlamak; geçmek, yansımak (birine, bir şeye)",
+  "_src": "09e4f402",
+  "_src_reader": "09e4f402"
+ },
+ "light-0574": {
+  "translation_tr": "alkol katmak; sarhoş etmek, içirmek",
+  "_src": "fd574e21",
+  "_src_reader": "fd574e21"
+ },
+ "light-0575": {
+  "translation_tr": "amalgamlamak (teknikte); (yaz.) kaynaştırmak, birleştirmek",
+  "reflexive": {
+   "translation_tr": "alaşım oluşturmak (teknikte)"
+  },
+  "_src": "a601759f",
+  "_src_reader": "a601759f"
+ },
+ "light-0576": {
+  "translation_tr": "ıslatmak, nemlendirmek",
+  "_src": "a4e84420",
+  "_src_reader": "a4e84420"
+ },
+ "light-0577": {
+  "translation_tr": "flanşla bağlamak (teknikte)",
+  "_src": "7dd4589e",
+  "_src_reader": "7dd4589e"
+ },
+ "light-0578": {
+  "translation_tr": "tüketmek, bitkin düşürmek",
+  "_src": "ac380eba",
+  "_src_reader": "ac380eba"
+ },
+ "light-0579": {
+  "translation_tr": "kökünden sökmek",
+  "_src": "6c40841f",
+  "_src_reader": "6c40841f"
+ },
+ "light-0580": {
+  "translation_tr": "(edebî) tüketmek, bitkin düşürmek",
+  "_src": "59238164",
+  "_src_reader": "59238164"
+ },
+ "light-0581": {
+  "translation_tr": "kristalleştirerek ayırmak; (sein ile) kristalleşmek",
+  "reflexive": {
+   "translation_tr": "kristalleşmek"
+  },
+  "_src": "10c84a9d",
+  "_src_reader": "10c84a9d"
+ },
+ "light-0582": {
+  "translation_tr": "metal buharıyla kaplamak (bir şeyi) (teknikte)",
+  "_src": "e4a4a613",
+  "_src_reader": "e4a4a613"
+ },
+ "light-0583": {
+  "translation_tr": "(konuş.) çakırkeyif olmak, hafifçe sarhoş olmak (sich)",
+  "reflexive": {
+   "translation_tr": "(konuş.) çakırkeyif olmak, hafifçe sarhoş olmak"
+  },
+  "_src": "3f17948f",
+  "_src_reader": "3f17948f"
+ },
+ "light-0584": {
+  "translation_tr": "(konuş.) çakırkeyif etmek, hafifçe sarhoş etmek",
+  "_src": "bb920671",
+  "_src_reader": "bb920671"
+ },
+ "light-0585": {
+  "translation_tr": "klorlamak",
+  "_src": "41982d45",
+  "_src_reader": "41982d45"
+ },
+ "light-0586": {
+  "translation_tr": "iyice pişirmek (içine kadar)",
+  "_src": "03b4e030",
+  "_src_reader": "03b4e030"
+ },
+ "light-0587": {
+  "translation_tr": "gazını almak, gazlardan arındırmak",
+  "_src": "e97170ee",
+  "_src_reader": "e97170ee"
+ },
+ "light-0588": {
+  "translation_tr": "çapak almak (teknikte)",
+  "_src": "f676b9fa",
+  "_src_reader": "f676b9fa"
+ },
+ "light-0589": {
+  "translation_tr": "kafeinini almak",
+  "_src": "91da0143",
+  "_src_reader": "91da0143"
+ },
+ "light-0590": {
+  "translation_tr": "indirmek, azaltmak (fiyat, ücret)",
+  "reflexive": {
+   "translation_tr": "inmek, azalmak"
+  },
+  "_src": "2e123cdc",
+  "_src_reader": "2e123cdc"
+ },
+ "light-0591": {
+  "translation_tr": "(yaz.) aşırı coşmak, kendinden geçmek (sich)",
+  "reflexive": {
+   "translation_tr": "(yaz.) aşırı coşmak, kendinden geçmek"
+  },
+  "_src": "a54390ef",
+  "_src_reader": "a54390ef"
+ },
+ "light-0592": {
+  "translation_tr": "(yaz.) gruplara bölmek; fraksiyonlara ayırmak (kimyada)",
+  "_src": "a4af55b2",
+  "_src_reader": "a4af55b2"
+ },
+ "light-0593": {
+  "translation_tr": "(konuş.) kamburlaşmak, sırtını kamburlaştırmak; (olumsuz) yaltaklanmak; sırtında taşımak",
+  "_src": "7040c087",
+  "_src_reader": "7040c087"
+ },
+ "light-0594": {
+  "translation_tr": "çizgilerle, şeritlerle donatmak; şerit şerit kesmek",
+  "_src": "557724fa",
+  "_src_reader": "557724fa"
+ },
+ "light-0595": {
+  "translation_tr": "honlamak (teknikte)",
+  "_src": "b11cdf2c",
+  "_src_reader": "b11cdf2c"
+ },
+ "light-0596": {
+  "translation_tr": "kenarı üstüne koymak, devirmek; kayakları kenarlarına bastırmak (kayakta)",
+  "_src": "8e6df07d",
+  "_src_reader": "8e6df07d"
+ },
+ "light-0597": {
+  "translation_tr": "süzülmek, damla damla çıkmak (sein ile); damlacıklarla kaplanmak, kabarcıklarla parıldamak (haben ile)",
+  "_src": "353c1316",
+  "_src_reader": "353c1316"
+ },
+ "light-0598": {
+  "translation_tr": "yumuşatmak, hafifletmek; tamponlamak (teknikte)",
+  "_src": "988224fd",
+  "_src_reader": "988224fd"
+ },
+ "light-0599": {
+  "translation_tr": "ayaklıkla yürümek; kurumla yürümek (ayaklarını yüksek kaldırarak)",
+  "_src": "49524ed3",
+  "_src_reader": "49524ed3"
+ },
+ "light-0600": {
+  "translation_tr": "açılı bükmek",
+  "_src": "b89860d1",
+  "_src_reader": "b89860d1"
+ },
+ "light-0601": {
+  "translation_tr": "hidratlamak (kimyada)",
+  "_src": "c6df4a3a",
+  "_src_reader": "c6df4a3a"
+ },
+ "light-0602": {
+  "translation_tr": "kızdırmak, kalsine etmek (kimyada)",
+  "_src": "72c98dc4",
+  "_src_reader": "72c98dc4"
+ },
+ "light-0603": {
+  "translation_tr": "çirkinleştirmek, bozmak (biçimini)",
+  "_src": "fb323fe0",
+  "_src_reader": "fb323fe0"
+ },
+ "light-0604": {
+  "translation_tr": "(onu da) kastetmek, söylenene dahil etmek",
+  "_src": "fce3d918",
+  "_src_reader": "fce3d918"
+ },
+ "light-0605": {
+  "translation_tr": "sonradan teslim etmek; ek teslimat yapmak",
+  "_src": "b948fae9",
+  "_src_reader": "b948fae9"
+ },
+ "light-0606": {
+  "translation_tr": "(bir şeyden) sonra bağlamak (elektrikte)",
+  "_src": "670563d5",
+  "_src_reader": "670563d5"
+ },
+ "light-0607": {
+  "translation_tr": "(yaz., esk.) abartmak",
+  "_src": "641f2353",
+  "_src_reader": "641f2353"
+ },
+ "light-0608": {
+  "translation_tr": "platinle kaplamak",
+  "_src": "9df4b27e",
+  "_src_reader": "9df4b27e"
+ },
+ "light-0609": {
+  "translation_tr": "kök almak (matematikte)",
+  "_src": "e98351af",
+  "_src_reader": "e98351af"
+ },
+ "light-0610": {
+  "translation_tr": "silikon çekmek; silikonla kaplamak",
+  "_src": "158bde64",
+  "_src_reader": "158bde64"
+ },
+ "light-0611": {
+  "translation_tr": "yerleştirmek, konumlandırmak; bağlama oturtmak; (edebî) geçimini sağlamak (gut situiert — hâli vakti yerinde)",
+  "_src": "494bc8aa",
+  "_src_reader": "494bc8aa"
+ },
+ "light-0612": {
+  "translation_tr": "(Avusturya) çizgilerle taramak",
+  "_src": "f3aa7396",
+  "_src_reader": "f3aa7396"
+ },
+ "light-0613": {
+  "translation_tr": "domates (salçası) eklemek (mutfakta)",
+  "_src": "d39c1425",
+  "_src_reader": "d39c1425"
+ },
+ "light-0614": {
+  "translation_tr": "(edebî) karartmak, bulandırmak (aklı)",
+  "_src": "bff85a96",
+  "_src_reader": "bff85a96"
+ },
+ "light-0615": {
+  "translation_tr": "(bulut gibi) sarmak",
+  "reflexive": {
+   "translation_tr": "bulutlanmak"
+  },
+  "_src": "a859d7b1",
+  "_src_reader": "a859d7b1"
+ },
+ "light-0616": {
+  "translation_tr": "aşırı soğutmak",
+  "_src": "5c9f5b78",
+  "_src_reader": "5c9f5b78"
+ },
+ "light-0617": {
+  "translation_tr": "(konuş.) ilk yardımda bulunmak, pansuman yapmak, tedavi etmek",
+  "_src": "596dc24e",
+  "_src_reader": "596dc24e"
+ },
+ "light-0618": {
+  "translation_tr": "vaktinden önce gelmek (sich)",
+  "reflexive": {
+   "translation_tr": "vaktinden önce gelmek"
+  },
+  "_src": "6a88a4bf",
+  "_src_reader": "6a88a4bf"
+ },
+ "light-0619": {
+  "translation_tr": "zincirle bağlamak; birbirine bağlamak, zincirlemek",
+  "reflexive": {
+   "translation_tr": "birbirine bağlanmak, iç içe geçmek"
+  },
+  "_src": "46c66c9b",
+  "_src_reader": "46c66c9b"
+ },
+ "light-0620": {
+  "translation_tr": "kayıt ve şartlara bağlamak; karmaşık biçimde ifade etmek",
+  "_src": "41516aca",
+  "_src_reader": "41516aca"
+ },
+ "light-0621": {
+  "translation_tr": "bitlenmek; (daha seyrek, haben ile) bitlendirmek",
+  "_src": "bd42e2d5",
+  "_src_reader": "bd42e2d5"
+ },
+ "light-0622": {
+  "translation_tr": "(olumsuz) zehirlemek (havayı), pis kokuyla doldurmak",
+  "_src": "f6e7f904",
+  "_src_reader": "f6e7f904"
+ },
+ "light-0623": {
+  "translation_tr": "için için yanmak, yanıp bitmek (sigara için); (konuş., haben ile) dumanla doldurmak, sigara dumanına boğmak",
+  "_src": "84e60e98",
+  "_src_reader": "84e60e98"
+ },
+ "light-0624": {
+  "translation_tr": "isle kaplanmak; (daha seyrek, haben ile) isle kaplamak",
+  "_src": "9ba261ac",
+  "_src_reader": "9ba261ac"
+ },
+ "light-0625": {
+  "translation_tr": "sıkıca bağlamak",
+  "reflexive": {
+   "translation_tr": "kaynaşmak, kardeş olmak"
+  },
+  "_src": "cd285b33",
+  "_src_reader": "cd285b33"
+ },
+ "light-0626": {
+  "translation_tr": "aynalarla kaplamak; ayna tabakasıyla kaplamak",
+  "_src": "a11b5f67",
+  "_src_reader": "a11b5f67"
+ },
+ "light-0627": {
+  "translation_tr": "önceden ödemek",
+  "_src": "41b49b89",
+  "_src_reader": "41b49b89"
+ },
+ "light-0628": {
+  "translation_tr": "önceden üretmek (fabrikada)",
+  "_src": "1dacc30a",
+  "_src_reader": "1dacc30a"
+ },
+ "light-0629": {
+  "translation_tr": "önceden ısıtmak",
+  "_src": "8af726b7",
+  "_src_reader": "8af726b7"
+ },
+ "light-0630": {
+  "translation_tr": "yaşlanmak (nüfus, grup için); eskimek (teknik donanım için)",
+  "_src": "59d49f7c",
+  "_src_reader": "59d49f7c"
+ },
+ "light-0631": {
+  "translation_tr": "aşırı doldurmak (bir yere çok fazla insan yerleştirmek)",
+  "_src": "688da0a1",
+  "_src_reader": "688da0a1"
+ },
+ "light-0632": {
+  "translation_tr": "aşırı büyük boyutlandırmak (teknikte)",
+  "_src": "93ec4d69",
+  "_src_reader": "93ec4d69"
+ },
+ "light-0633": {
+  "translation_tr": "aşırı ısıtmak",
+  "reflexive": {
+   "translation_tr": "aşırı ısınmak"
+  },
+  "_src": "613cdeff",
+  "_src_reader": "613cdeff"
+ },
+ "light-0634": {
+  "translation_tr": "geçit, geçiş yeri; tur, raunt, aşama (oylama, yarışma, deneme dizisi)",
+  "_src": "46a7ca9e",
+  "_src_reader": "46a7ca9e"
+ },
+ "light-0635": {
+  "translation_tr": "faksimile, tıpatıp kopya (aslının)",
+  "_src": "b9af817c",
+  "_src_reader": "b9af817c"
+ },
+ "light-0636": {
+  "translation_tr": "basım (özellikle bilimsel, eleştirel); (nadiren) yayınevi (adlarda)",
+  "_src": "451b7a0c",
+  "_src_reader": "451b7a0c"
  }
 }
