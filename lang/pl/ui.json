@@ -1510,6 +1510,11 @@
   "pl": "<p><strong>Obsługiwane pliki</strong> EPUB bez zabezpieczenia przed kopiowaniem (DRM) i TXT. Książki ze sklepów — Kindle, Apple Books, Kobo — są zwykle zabezpieczone i nie dadzą się otworzyć. PDF nie jest obsługiwany.</p><p><strong>Gdzie są przechowywane książki</strong> Tylko na tym urządzeniu. Pamięć przeglądarki może zostać wyczyszczona, dlatego zachowaj oryginalne pliki.</p>"
  },
  {
+  "en": "<p><strong>Which files work</strong> EPUB without copy protection (DRM) and TXT. Books bought in shops such as Kindle, Apple Books or Kobo are usually protected and won’t open. PDF isn’t supported.</p><p><strong>Where books are kept</strong> Only on this device, inside the app. If you delete the app, the books go with it, so hold on to your book files.</p>",
+  "ru": "<p><strong>Какие файлы подходят</strong> EPUB без защиты от копирования (DRM) и TXT. Книги из магазинов — Kindle, Apple Books, Kobo — обычно защищены и не откроются. PDF не поддерживается.</p><p><strong>Где хранятся книги</strong> Только на этом устройстве, внутри приложения. Если удалить приложение, книги удалятся вместе с ним, поэтому не выбрасывай файлы книг.</p>",
+  "pl": "<p><strong>Obsługiwane pliki</strong> EPUB bez zabezpieczenia przed kopiowaniem (DRM) i TXT. Książki ze sklepów — Kindle, Apple Books, Kobo — są zwykle zabezpieczone i nie dadzą się otworzyć. PDF nie jest obsługiwany.</p><p><strong>Gdzie są przechowywane książki</strong> Tylko na tym urządzeniu, w aplikacji. Jeśli usuniesz aplikację, książki znikną razem z nią, więc nie wyrzucaj plików z książkami.</p>"
+ },
+ {
   "en": "Add a TXT or unencrypted EPUB file, or paste a German text to get started.",
   "ru": "Добавь файл TXT или EPUB без защиты или вставь немецкий текст, чтобы начать.",
   "pl": "Dodaj plik TXT lub EPUB bez zabezpieczeń albo wklej niemiecki tekst, żeby zacząć."
@@ -1545,9 +1550,19 @@
   "pl": "Nie udało się zapisać książki. Sprawdź, ile wolnej pamięci ma przeglądarka."
  },
  {
+  "en": "Couldn't save the book. Your device may be running low on storage.",
+  "ru": "Не получилось сохранить книгу. Похоже, на устройстве мало места.",
+  "pl": "Nie udało się zapisać książki. Chyba na urządzeniu jest mało miejsca."
+ },
+ {
   "en": "The text could not be saved. Check available browser storage.",
   "ru": "Не удалось сохранить текст. Проверь свободное место в браузере.",
   "pl": "Nie udało się zapisać tekstu. Sprawdź, ile wolnej pamięci ma przeglądarka."
+ },
+ {
+  "en": "Couldn't save the text. Your device may be running low on storage.",
+  "ru": "Не получилось сохранить текст. Похоже, на устройстве мало места.",
+  "pl": "Nie udało się zapisać tekstu. Chyba na urządzeniu jest mało miejsca."
  },
  {
   "en": "Local book storage is unavailable in this browser.",
@@ -1648,6 +1663,11 @@
   "en": "This EPUB contains no readable text.",
   "ru": "В этом EPUB нет текста для чтения.",
   "pl": "W tym pliku EPUB nie ma tekstu do czytania."
+ },
+ {
+  "en": "This is a different book. Choose the file you added before.",
+  "ru": "Это другая книга. Выбери тот же файл, что и в прошлый раз.",
+  "pl": "To inna książka. Wybierz ten sam plik co poprzednio."
  },
  {
   "en": "Nominalization · person",

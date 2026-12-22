@@ -2,7 +2,7 @@
  "lang": "pl",
  "name": "Polski",
  "format_version": 1,
- "version": "4f50d8b6ffdf",
+ "version": "64591b71e7e9",
  "source_commit": "cb3b6449b2b1c4ba35cd3c7f4e438d956b21943e",
  "exercise_files": {
   "partikeln__sentences": {
@@ -303,8 +303,8 @@
    "done": 2806
   },
   "ui.json": {
-   "items": 355,
-   "done": 354
+   "items": 359,
+   "done": 358
   },
   "reader.json": {
    "items": 306,
