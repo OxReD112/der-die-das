@@ -800,6 +800,15 @@
   function withoutLastUmlaut(st) {
     return st.replace(/äu(?!.*[äöü])/u, 'au').replace(/ä(?!.*[äöü])/u, 'a').replace(/ö(?!.*[äöü])/u, 'o').replace(/ü(?!.*[äöü])/u, 'u');
   }
+  // Twin cards of one spelling told apart by a diminutive's umlaut: the cards whose plural has the umlaut the diminutive word adds to
+  // the base (Bänkchen, Bänklein → Bank: Bänke «скамейка», not Banken «банк»). [] when the word adds no umlaut (Bankchen).
+  function umlautPluralCards(word, base, cards) {
+    const w = String(word).normalize("NFC").toLowerCase(), b = String(base).normalize("NFC").toLowerCase();
+    let i = 0;
+    while (i < w.length && i < b.length && w[i] === b[i]) i++;
+    if (i >= w.length || i >= b.length || !/[äöü]/u.test(w[i]) || withoutLastUmlaut(w[i]) !== b[i]) return [];
+    return cards.filter(e => String(e?.plural || "").split(/\s*,\s*/u).some(p => p.normalize("NFC").toLowerCase().slice(0, i + 1) === w.slice(0, i + 1)));
+  }
   // Is the value a plain object or an array (not a class instance)?
   function isPlainValue(value) {
     return value && typeof value === "object" &&
@@ -1308,7 +1317,8 @@ function apostropheText(text) {
   //        number:'plural'|null, gerund:boolean, en, entry}]>  (lemma readings form:false, inflected forms form:true)
   //   dict.mayBe(spelling) -> boolean     cheap prefilter (false = surely in no dictionary)
   //   dict.blocked(spelling) -> boolean   an own function word / preposition / adverb card or a verb particle (never a part)
-  //   dict.ru(lemma, pos) -> Promise<string | {text, labels}>  the Russian meanings ('' when there is none); an external word
+  //   dict.ru(lemma, pos, entry) -> Promise<string | {text, labels}>  the Russian meanings ('' when there is none) — of the own card
+  //        entry when the reading has one (one of twin cards: Bank «банк» / Bank «скамейка»); an external word
   //        with usage labels gives them too: labels {shown meaning: [codes]} (rude meanings of a part). The split is chosen by them,
   //        so the German Wiktionary supplement of the Russian dictionary is not read (lookup {parsing:true}, advisor 16.12)
   //   dict.gender(lemma) -> Promise<'der'|'die'|'das'|null>  one singular gender of an external noun
@@ -1363,7 +1373,7 @@ function apostropheText(text) {
     async function withRu(rows) {
       await Promise.all(rows.map(r => {
         if (r.ru !== undefined) return null;
-        if (!ruPending.has(r)) ruPending.set(r, dict.ru(r.lemma, r.pos).then(value => {
+        if (!ruPending.has(r)) ruPending.set(r, dict.ru(r.lemma, r.pos, r.entry).then(value => {
           const ru = typeof value === 'object' && value ? String(value.text || '') : value;
           r.ru = ru;
           if (r.ru && value?.labels) r.ruLabels = value.labels;
@@ -2144,7 +2154,8 @@ function apostropheText(text) {
       const found = new Map();
       // The dictionary names the base (täschchen — tasche): that noun only.
       if (ctx.dimBase) {
-        const r = (await readings(norm(ctx.dimBase), ['Nomen'], true)).sort(ownFirst)[0];
+        const rows = (await readings(norm(ctx.dimBase), ['Nomen'], true)).sort(ownFirst), fit = umlautPluralCards(bare, ctx.dimBase, rows.filter(x => x.source === 'main').map(x => x.entry));
+        const r = fit.length === 1 ? rows.find(x => x.entry === fit[0]) : rows[0];
         if (!r) return null;
         await withRu([r]);
         return {suffix: /lein$/u.test(bare) ? 'lein' : 'chen', base: {...r, text: norm(r.lemma)}, baseLemma: r.lemma, lemma: bare, number: ctx.pluralDet ? 'plural' : null};
@@ -2153,7 +2164,10 @@ function apostropheText(text) {
         if (s.length < 3 || dict.blocked(s)) continue;
         // (not an outside nominalized infinitive: Falten, Scheren — Fältchen is Falte, Scherchen is Schere; our noun card stays:
         // der Graben, so Gräbelein has two bases — Grab, Graben — and no card)
-        for (const r of await readings(s, ['Nomen'], true)) if (!r.gerund && (r.source === 'main' || !(await readings(s, ['Verb'], true)).length) && !found.has('n:' + norm(r.lemma))) found.set('n:' + norm(r.lemma), {suffix, base: {...r, text: s}, baseLemma: r.lemma});
+        // (twin own cards of the base — the one the diminutive's umlaut names comes first: Bänklein → Bank «скамейка»)
+        const rows = await readings(s, ['Nomen'], true), own = rows.filter(r => r.source === 'main'), fit = own.length > 1 ? umlautPluralCards(bare, s, own.map(r => r.entry)) : [];
+        if (fit.length === 1) rows.sort((x, y) => Number(y.entry === fit[0]) - Number(x.entry === fit[0]));
+        for (const r of rows) if (!r.gerund && (r.source === 'main' || !(await readings(s, ['Verb'], true)).length) && !found.has('n:' + norm(r.lemma))) found.set('n:' + norm(r.lemma), {suffix, base: {...r, text: s}, baseLemma: r.lemma});
       }
       // A compound base only when no simple one (Rocktasche is no word of a dictionary; Rock + Tasche).
       if (!found.size) for (const {s, suffix} of spellings) {
@@ -6352,8 +6366,8 @@ function apostropheText(text) {
         // (advisor 13.12) a rude prefix meaning as a rude part meaning (RUDE_LABEL): scheiß- «(вульг.) Intensifies nouns and adjectives.»
         prefix:prefixRecord,
         gender:lemma => fallback.nounGender ? fallback.nounGender(lemma).catch(() => null) : Promise.resolve(null),
-        ru:async (lemma, pos) => {
-          const own = (lemmas.get(norm(lemma)) || []).find(e => e.type === pos);
+        ru:async (lemma, pos, entry) => {
+          const own = entry?.type === pos ? entry : (lemmas.get(norm(lemma)) || []).find(e => e.type === pos);
           if (own) return String(own.translation_ru || "");
           try {
             const r = await window.BibliothekRussianTranslations?.lookup(lemma,{Nomen:"noun",Adjektiv:"adj",Verb:"verb"}[pos],{parsing:true});
@@ -27721,6 +27735,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (russian-translations-qa: the English popup downloads no Russian partition) the same-word texts are for a
       // popup without the record's own English — not in English; the form-of link asks the Russian dictionary outside English only
       const englishPopup = (window.DeutschTranslation?.getLang?.() || 'en') === 'en';
+      // The base's card of a form-of link. Twin cards of one spelling are told apart by the form: a diminutive — by its umlaut
+      // (umlautPluralCards: Bänkchen → Bank «скамейка»); a feminine (Leiterin) — the card with der. One fitting card — it; else the first
+      // card of the type.
+      const formOfCard = (word, link, type) => {
+        const cards = (lemmas.get(norm(link.base)) || []).filter(e => e.type === type);
+        if (cards.length < 2) return cards[0] || null;
+        const fit = link.kind === "diminutive" ? umlautPluralCards(word, link.base, cards) : link.kind === "feminine" ? cards.filter(e => e.article === "der") : [];
+        return fit.length === 1 ? fit[0] : cards[0];
+      };
       if (fallback.formOfLink) await Promise.all(resolution.candidates.filter(c => c.source === "fallback" && !c.explanation && !c.formation).map(async c => {
         // a word made of a number: X-einhalb, X-mal, X-fach, X-minütig / -stündig / -tägig / -wöchig /
         // -monatig / -jährig — «2 с половиной», «20 раз», «в 10 000 раз», «20-минутный», «13-летний» (meaning-display, a phrase of
@@ -27730,7 +27753,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const link = await fallback.formOfLink(c.lemma,c.pos);
         if (!link) { if (englishPopup) return; await sameWordText(c); if (!c.formOf) await otherLabelText(c); if (!c.formOf) await participleVerbText(c); return; }
         const type = {noun:"Nomen",verb:"Verb",adj:"Adjektiv",adv:"Adverb"}[c.pos] || null;
-        const own = type ? (lemmas.get(norm(link.base)) || []).find(e => e.type === type) : null;
+        const own = type ? formOfCard(c.lemma, link, type) : null;
         let ru = own ? String(own.translation_ru || "") : "";
         if (!ru && !englishPopup && window.BibliothekRussianTranslations?.lookup) {
           try { const r = await window.BibliothekRussianTranslations.lookup(link.base,c.pos); const names = new Set(r?.names || []);
