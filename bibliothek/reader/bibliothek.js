@@ -1056,13 +1056,6 @@
     try { window.DeutschFallbackDictionary?.warmData?.(); if (popupLanguage() === "ru") window.BibliothekRussianTranslations?.warm?.(); } catch (_) {}
   }
   let lemmaResolver = null, selectedResolution = null;
-  const usageNote = candidate => candidate?.usage?.role === "nominalized"
-    ? `${candidate.usage.kind === "person"
-      ? T("Nominalization · person", "Субстантивация · обозначение человека")
-      : candidate.usage.kind === "adjective" ? T("Nominalized adjective", "Субстантивированное прилагательное")
-      : T("Nominalized infinitive", "Субстантивированный инфинитив")} · ${candidate.usage.base}${candidate.usage.number === "plural" ? ` · ${T("plural", "множественное число")}` : ""}`
-    : candidate?.usage?.role === "attributive"
-    ? `${candidate.usage.form} · ${window.BibliothekMeaningDisplay.participleName(candidate.usage) || T("adjective", "прилагательное")} (${candidate.usage.base}) · ${T("modifier of", "определение к")} ${candidate.usage.head}` : "";
   // Dictionary entry by id, or by word and reader type (help for am + Superlativ, contractions, "From …" lines).
   // (advisor 19.11) the light records (worterbuch/german-light.json) — by id only: a pack's text of a record (pack-translations.js)
   let lightRecords = [];
@@ -1557,24 +1550,18 @@
     }
     if (detailParts.length) { renderPartDetails(); return; }
     if(!activePronouns.length){if(selectedEntry)renderDictionaryCard(selectedEntry);return;}
-    const root=$("dictionary-card"),sections=[],seen=new Set();
-    for(const candidate of activePronouns){
-      const item=candidate.item,key=item.wortschatz_excluded ? window.BibliothekPronounReference.group(item) : item.id;
-      if(seen.has(key))continue;seen.add(key);
-      renderDictionaryCard(item);
-      const section=document.createElement('section');section.dataset.pronounGroup=key;
-      while(root.firstChild)section.append(root.firstChild);
-      if(sections.length)section.querySelector('#sheet-word')?.removeAttribute('id');
-      sections.push(section);
-    }
-    // 10.11 (Alena): one card for a form of two kinds (mir — personal and reflexive): the word once, its kinds on one line,
-    // then a part per kind under its own title — not two cards one under the other.
-    if(sections.length>1){
-      const kinds=[...new Set(sections.map(section=>section.querySelector('.dictionary-pos')?.textContent).filter(Boolean))];
-      sections.slice(1).forEach(section=>section.querySelectorAll(':scope > .dictionary-headword, :scope > .dictionary-pos').forEach(node=>node.remove()));
-      const first=sections[0].querySelector(':scope > .dictionary-pos');if(first)first.textContent=kinds.join(' · ');
-      sections.slice(1).forEach(section=>section.classList.add('pronoun-reference-more'));
-    }
+    // 10.11 (Alena): one card for a form of two kinds (mir — personal and reflexive) — reference-model.js pronouns()
+    const root=$("dictionary-card");
+    const cards=window.BibliothekReferenceModel.pronouns(activePronouns.map(candidate=>{ const item=withDetails(candidate.item);
+      return {card:referenceCard(item),group:item.wortschatz_excluded ? window.BibliothekPronounReference.group(item) : item.id,item}; }));
+    if(cards[0]?.card.lang)root.lang=cards[0].card.lang;else root.removeAttribute('lang');
+    const sections=cards.map(({card,group,item,more})=>{
+      const section=document.createElement('section');section.dataset.pronounGroup=group;
+      drawReference(section,card,{item});
+      section.removeAttribute('lang');delete section.dataset.pronounReference; // (the reference's lang is on the card, as before)
+      if(more)section.classList.add('pronoun-reference-more');
+      return section;
+    });
     root.replaceChildren(...sections);delete root.dataset.pronounReference;
   }
   // G57 step 2: the card of one part; with several parts a pager above it — the part, «1 / 2», ‹ ›.
@@ -1591,10 +1578,7 @@
       button.addEventListener("click", () => showPart(target, button.dataset.step)); return button;
     };
     const place = document.createElement("span"); place.className = "dictionary-pager-place";
-    // Two cards of one word (treten «ступать» / «пинать»): the first meaning tells them apart.
-    const twin = detailParts.some((other, i) => i !== detailIndex && other.word === item.word);
-    const meaning = twin ? String(translation(item) || "").split(";")[0].trim() : "";
-    place.textContent = `${item.word}${meaning ? ` (${meaning})` : ""} · ${detailIndex + 1} / ${detailParts.length}`;
+    place.textContent = window.BibliothekReferenceModel.pager(detailParts, detailIndex, translation).place;
     pager.append(step(-1, T("Previous part", "Предыдущая часть"), "‹"), place, step(1, T("Next part", "Следующая часть"), "›"));
     $("dictionary-card").prepend(pager);
     // Focus stays on the arrow just used (the other one at the end); a rebuild (language) keeps it too.
@@ -1610,204 +1594,27 @@
   }
   // 08.11 (Alena): Meine Wörter shows the same card on its second screen — `root` there, the word as it stood in the
   // book (its form is marked in the tables), no reading of the sentence and no «＋ Zum Wortschatz» (the list adds words).
+  // 22.12.2026 (the native chat, stage 6 part 5): what the reference shows is reference-model.js (the pronoun reference —
+  // pronoun-reference.js reference()); here it is only drawn, as before.
+  function referenceCard(item, list = null) {
+    // (Ч6б, 18.11.2026, advisor) a pack language: the card's texts from its pack card when it is of the English shown (packSheet)
+    // (19.11.2026) a pack language chosen: the reference is in it even when the card's texts are English (each one marked);
+    // (advisor 20.11) Russian: the same lang rules — the reference ru, German texts de
+    const pack = packSheet(item);
+    return window.BibliothekReferenceModel.card(item, { word: list ? list.form || "" : selectedWordNow(), candidate: list ? null : selectedResolutionNow(),
+      locale: locale(), chosen: sheetLanguage() || null, pack, langShown: sheetLanguage() || (popupLanguage() === "ru" ? "ru" : null), list: !!list, T });
+  }
   function renderDictionaryCard(item, list = null) {
     item = withDetails(item);
     const root = list?.root || $("dictionary-card");
-    const selectedWord = list ? list.form || "" : selectedWordNow(), selectedResolution = list ? null : selectedResolutionNow();
     root.replaceChildren();
     delete root.dataset.pronounReference;
-    // (Ч6б, 18.11.2026, advisor) a pack language: the card's texts from its pack card when it is of the English shown (packSheet),
-    // a text the pack has not → the English one with the mark «angielski: »; no pack texts (outdated, not read) → the English
-    // reference as a whole. RU / EN: as before (code null). The reference's language is its lang (tests chat, Ч6а).
-    const pack = packSheet(item), code = pack ? sheetLanguage() : null;
-    // (19.11.2026) a pack language chosen: the reference is in it (its frame, its notes) even when the card's texts are English —
-    // each English text carries the mark and lang="en" itself
-    // (advisor 20.11) Russian: the same lang rules (langShown) — the reference ru, German texts de; its texts and marks as before
-    const langShown = sheetLanguage() || (popupLanguage() === "ru" ? "ru" : null);
-    if (langShown) root.lang = code || langShown; else root.removeAttribute("lang");
-    // (19.11.2026, user: no English line without the mark) a pack language whose texts this card has not (outdated, not read, a card the
-    // resolver made — das Alte «nominalized adjective of “alt”»): the English reference, each English text with the mark as well
-    const chosen = sheetLanguage() || null, mark = chosen ? window.BibliothekMeaningDisplay?.englishMark?.(chosen) || "" : "", shownLang = code || chosen;
-    // [text, its language or null]: RU / EN the text as before; a pack language its own text, else the English one marked
-    const say = (english, own) => !chosen ? [english, null] : String(own || "").trim() ? [String(own), shownLang] : english ? [mark + english, "en"] : ["", null];
-    // The pronoun reference is only for Pronomen cards; other excluded
-    // function-word cards (articles, prepositions, numerals) render normally.
-    if(item.type==="Pronomen"&&window.BibliothekPronounReference.excluded(item)){
-      window.BibliothekPronounReference.render(root,item,code || chosen || locale(),selectedWord,pack);
-      return;
-    }
-    const addInfo = (tag, cls, text, language = null) => { if (!text) return; const el = document.createElement(tag); el.className = cls; el.textContent = text; if (language) el.lang = language; root.append(el); };
-    const addSaid = (tag, cls, [text, language]) => addInfo(tag, cls, text, language && language !== shownLang ? language : null);
-    const formKey = value => String(value || "").normalize("NFC").trim().toLowerCase();
-    const clickedForm = formKey(selectedWord);
-    const reflexiveGroup = selectedResolution?.construction?.id === "reflexive-verb" ? selectedResolution.construction : null;
-    const compoundTense = reflexiveGroup && ["Perfekt","Plusquamperfekt"].includes(reflexiveGroup.tense);
-    const construction = reflexiveGroup
-      ? compoundTense ? "" : reflexiveGroup.verb && reflexiveGroup.pronoun
-        ? [reflexiveGroup.verb,reflexiveGroup.pronoun,...(reflexiveGroup.prefix?[reflexiveGroup.prefix]:[])].map(span=>formKey(span.text)).join(" ")
-        : reflexiveGroup.spans.slice(0,2).map(span=>formKey(span.text)).join(" ")
-      : selectedResolution?.construction?.id === "separable-verb" ? selectedResolution.construction.spans.map(span=>formKey(span.text)).join(" ") : "";
-    const markForm = (element, value, whole = false) => {
-      const key = formKey(value);
-      const split = key.split(/\s+/u);
-      const joined = item.separable_prefix && split.length === 2 ? split[1] + split[0] : "";
-      if (whole && clickedForm && (construction ? key === construction : key === clickedForm || joined === clickedForm)) {
-        const mark = document.createElement("mark"); mark.className = "dictionary-form-match"; mark.textContent = value;
-        element.replaceChildren(mark); return;
-      }
-      // Match the clicked token within Perfekt and reflexive forms as well.
-      if (!clickedForm || whole && construction) { element.textContent = value; return; }
-      element.replaceChildren();
-      for (const part of String(value).split(/([\p{L}\p{M}]+)/gu)) {
-        if (formKey(part) === clickedForm) {
-          const mark = document.createElement("mark"); mark.className = "dictionary-form-match"; mark.textContent = part; element.append(mark);
-        } else element.append(document.createTextNode(part));
-      }
-    };
-    const head = document.createElement("h2"); head.className = "dictionary-headword"; if (!list) head.id = "sheet-word"; head.textContent = `${item.article ? item.article + " " : ""}${item.word}`; if (langShown) head.lang = "de"; root.append(head);
-    // 09.11 (Alena): the word of «Словарная справка» (in the book and on Meine Wörter's second screen) is read aloud on a
-    // tap, like the popover's; the list of Meine Wörter itself stays silent.
-    if (window.DeutschVoice?.available()) {
-      head.classList.add("can-speak");
-      head.addEventListener("click", () => window.DeutschVoice.speak(spokenHeading(head.textContent)));
-    }
-    // (19.11.2026) a pack language: the German headword and part of speech in German (lang), not in the reference's language
-    addInfo("p","dictionary-pos",item.parts_of_speech?.join(" / ") || ({article:"Artikel",preposition:"Präposition",numeral:"Zahlwort",particle:"Partikel"})[item.type] || item.type, langShown ? "de" : null);
-    const usageLine = selectedResolution?.dictionaryId === item.id ? usageNote(selectedResolution) : "";
-    addInfo("p","dictionary-detail",usageLine);
-    const forThis = selectedResolution?.dictionaryId === item.id;
-    addSaid("p","dictionary-translation",say(forThis ?
-      (locale() === "ru" ? selectedResolution.translation.ru || selectedResolution.translation.en : selectedResolution.translation.en || "") : translation(item),
-      // (19.11.2026) a card the resolver made (das Herumschleichen): its text in the pack language (pack-translations.js templates)
-      !code ? forThis && chosen && item.id == null ? selectedResolution.translation?.[chosen] : "" : (forThis ? selectedResolution.translation?.[code] ||
-        (String(selectedResolution.translation?.en || "").trim() === String(item.translation_en || "").trim() ? pack[`translation_${code}`] : "") : pack[`translation_${code}`])));
-    // G70 step 2: the `reflexive` field of a verb card — «sich X — …» under the translation, as in the Wörterbuch.
-    if (item.reflexive) { const [text, language] = say(locale() === "ru" ? item.reflexive.translation_ru || item.reflexive.translation_en : item.reflexive.translation_en || item.reflexive.translation_ru, code && pack.reflexive?.[`translation_${code}`]);
-      addInfo("p","dictionary-translation",`sich ${item.infinitive || item.word} — ${text}`, language && language !== shownLang ? language : null); }
-    if (item.plural) addInfo("p","dictionary-detail",`Plural: ${item.plural}`);
-    addSaid("p","dictionary-detail",say(locale() === "ru" ? item.plural_note_ru : item.plural_note_en, code && pack[`plural_note_${code}`]));
-    if (item.declension_forms) addInfo("p","dictionary-detail",`Deklination: ${item.declension_forms}`);
-    addSaid("p","dictionary-detail",say(locale() === "ru" ? item.declension_note_ru : item.declension_note_en, code && pack[`declension_note_${code}`]));
-    if (item.perfect_form) {
-      const perfect = document.createElement("p"); perfect.className = "dictionary-detail dictionary-perfect";
-      if (item.type === "Verb") markForm(perfect, `Perfekt: ${item.perfect_form}`);
-      else perfect.textContent = `Perfekt: ${item.perfect_form}`;
-      root.append(perfect);
-    }
-    if (item.comparative || item.superlative) addInfo("p","dictionary-detail",`Steigerung: ${[item.comparative,item.superlative].filter(Boolean).join(" · ")}`);
-    // A list of notes (conjunction cards) is one line per note.
-    const ownNotes = code ? [].concat((item.usage_note_en ? pack[`usage_note_${code}`] : pack[`notes_${code}`]) || []) : [];
-    // (19.11.2026, review B) a pack language, a card the resolver made (no id): its English usage note only repeats the line above
-    // («Bezokolicznik zsubstantywizowany · herumschleichen» — «Nominalized infinitive of herumschleichen.»)
-    if (!(chosen && !code && usageLine && item.id == null))
-      [].concat((locale() === "ru" ? item.usage_note_ru || item.notes_ru : item.usage_note_en || item.notes_en) || []).forEach((note, i) => addSaid("p","dictionary-detail",say(note, ownNotes[i])));
-    if (item.word_order_rule) addInfo("p","dictionary-detail",`Wortstellung: ${item.word_order_rule}`);
-    // One line per pattern line („\n“); „**Verb**“ is shown in bold, as in the Wörterbuch.
-    String(item.word_order_pattern || "").split("\n").filter(Boolean).forEach((line,index) => {
-      const el = document.createElement("p"); el.className = "dictionary-detail";
-      (index ? line : `Muster: ${line}`).split(/\*\*(.+?)\*\*/).forEach((part,i) => { if (part) el.append(i % 2 ? Object.assign(document.createElement("strong"),{textContent:part}) : document.createTextNode(part)); });
-      root.append(el);
-    });
-    if (Array.isArray(item.complements) && item.complements.length && !chosen) {
-      const parts = item.complements.map(value => `${value.pattern}${(locale() === "ru" ? value.note_ru : value.note_en) ? ` — ${locale() === "ru" ? value.note_ru : value.note_en}` : ""}`);
-      addInfo("p","dictionary-detail",`Ergänzungen: ${parts.join(" · ")}`);
-    } else if (Array.isArray(item.complements) && item.complements.length) {
-      // (Ч6б) a pack language: each note in its language (its own lang when it is the English one)
-      const line = document.createElement("p"); line.className = "dictionary-detail"; line.append("Ergänzungen: ");
-      item.complements.forEach((value, i) => {
-        if (i) line.append(" · ");
-        line.append(value.pattern);
-        const [text, language] = say(value.note_en, pack?.complements?.[i]?.[`note_${code}`]);
-        if (!text) return;
-        line.append(" — ");
-        if (language && language !== shownLang) line.append(Object.assign(document.createElement("span"), {textContent:text, lang:language}));
-        else line.append(text);
-      });
-      root.append(line);
-    }
-    if (item.type === "Pronomen" || item.type === "article" && Array.isArray(item.forms)) {
-      (item.forms || []).forEach(group => {
-        const section = document.createElement("section");
-        section.className = "dictionary-pronoun-forms";
-        const title = document.createElement("h3");
-        title.textContent = group.label;
-        section.append(title);
-        const scroll = document.createElement("div");
-        scroll.style.overflowX = "auto";
-        scroll.tabIndex = 0;
-        scroll.setAttribute("role", "region");
-        scroll.setAttribute("aria-label", group.label);
-        const table = document.createElement("table");
-        table.className = "dictionary-table";
-        const thead = document.createElement("thead");
-        const header = document.createElement("tr");
-        ["Kasus", ...group.columns].forEach(label => {
-          const cell = document.createElement("th"); cell.scope = "col"; cell.textContent = label; header.append(cell);
-        });
-        thead.append(header);
-        const tbody = document.createElement("tbody");
-        Object.entries(group.rows).forEach(([label, values]) => {
-          const row = document.createElement("tr");
-          const heading = document.createElement("th"); heading.scope = "row"; heading.textContent = label; row.append(heading);
-          // The clicked form is marked in every cell where it occurs; no single case is claimed.
-          values.forEach(value => {
-            const cell = document.createElement("td");
-            if (clickedForm && String(value).split(/\s*\/\s*/u).some(part => formKey(part) === clickedForm)) {
-              const mark = document.createElement("mark"); mark.className = "dictionary-form-match"; mark.textContent = value; cell.append(mark);
-            } else cell.textContent = value;
-            row.append(cell);
-          });
-          tbody.append(row);
-        });
-        table.append(thead, tbody); scroll.append(table); section.append(scroll); root.append(section);
-      });
-      addSaid("p","dictionary-detail",say(locale() === "ru" ? item.forms_note_ru : item.forms_note_en, code && pack[`forms_note_${code}`]));
-    } else if (item.type === "Verb" && (item.forms || item.lookup_forms)) {
-      const verbForms = {...(item.lookup_forms || {}), ...(item.forms || {})};
-      const columns = Object.entries(verbForms).filter(([tense, forms]) =>
-        tense !== "Imperativ" && forms && Object.values(forms).some(Boolean));
-      if (columns.length) {
-        const section = document.createElement("section"); section.className = "dictionary-verb-forms";
-        const title = document.createElement("h3"); title.textContent = "Formen"; section.append(title);
-        const scroll = document.createElement("div"); scroll.style.overflowX = "auto";
-        scroll.tabIndex = 0; scroll.setAttribute("role", "region"); scroll.setAttribute("aria-label", "Verbformen");
-        const table = document.createElement("table"); table.className = "dictionary-table";
-        const thead = document.createElement("thead"), header = document.createElement("tr");
-        ["", ...columns.map(([tense]) => tense)].forEach(label => {
-          const cell = document.createElement("th"); cell.scope = "col"; cell.textContent = label; header.append(cell);
-        });
-        thead.append(header);
-        const tbody = document.createElement("tbody");
-        ["ich", "du", "er/sie/es", "wir", "ihr", "sie"].forEach(person => {
-          const row = document.createElement("tr"), heading = document.createElement("th");
-          heading.scope = "row"; heading.textContent = person === "sie" ? "sie/Sie" : person; row.append(heading);
-          columns.forEach(([, forms]) => {
-            const cell = document.createElement("td"); markForm(cell, forms[person] || "", true); row.append(cell);
-          });
-          tbody.append(row);
-        });
-        table.append(thead, tbody); scroll.append(table); section.append(scroll); root.append(section);
-      }
-      const imperative = Object.entries(verbForms.Imperativ || {}).map(([person, form]) => `${person}: ${form}`).join(" · ");
-      if (imperative) {
-        const line = document.createElement("p"); line.className = "dictionary-detail"; markForm(line, `Imperativ: ${imperative}`); root.append(line);
-      }
-    }
-    [item,...(item.additional_examples || [])].forEach((example, i) => {
-      if (!example.example_de) return;
-      if (example.example_usage) addInfo("p","dictionary-label","Beispiel · " + example.example_usage);
-      const block = document.createElement("p"); block.className = "dictionary-example"; block.textContent = example.example_de;
-      const [text, language] = say(locale() === "ru" ? example.example_ru || example.example_en || "" : example.example_en || example.example_ru || "",
-        code && (i ? pack.additional_examples?.[i - 1] : pack)?.[`example_${code}`]);
-      const tr = document.createElement("span"); tr.className = "dictionary-example-translation"; tr.textContent = text;
-      if (langShown) { block.lang = "de"; tr.lang = language || shownLang || langShown; }
-      block.append(tr); root.append(block);
-    });
-    // Expressions are not added to Wortschatz (user 22.10): no button, as on the Wörterbuch page.
-    if (item.type === "Ausdruck" || list) return;
-    const button = document.createElement("button"); button.className = "dictionary-add"; button.type = "button"; button.textContent = "＋ Zum Wortschatz"; // German, as in Wörterbuch (user 27.10.2026)
-    if (langShown) button.lang = "de";
-    button.addEventListener("click", () => addToWortschatz(item)); root.append(button);
+    drawReference(root, referenceCard(item, list), {item, list});
+  }
+  // the blocks as elements — reference-view.js (the page adds the word read aloud and «＋ Zum Wortschatz»)
+  function drawReference(root, card, {item, list = null} = {}) {
+    window.BibliothekReferenceView.draw(root, card, { list: !!list, add: () => addToWortschatz(item),
+      speak: window.DeutschVoice?.available() ? head => window.DeutschVoice.speak(spokenHeading(head.textContent)) : null });
   }
   function selectedWordNow() { return selectedWord; }
   function selectedResolutionNow() { return selectedResolution; }
