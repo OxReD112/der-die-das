@@ -104,6 +104,13 @@
    "Was gibt's? — Co się stało? O co chodzi? Was gibt es heute zum Essen? — Co mamy dziś do jedzenia?",
    "Das gibt's doch nicht! — Niemożliwe!"
   ],
+  "tests": {
+   "window": [
+    {
+     "note_pl": "okno: dir przy es gibt — celownika etycznego po formie nie da się odróżnić (doradca 21.12, p. 75)"
+    }
+   ]
+  },
   "_src": "1a468c89",
   "_src_reader": "e69fbea9"
  },

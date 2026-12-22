@@ -5457,6 +5457,4436 @@
    "word": "heruntertragen",
    "pos": "verb",
    "text": "znosić, znieść (na dół)"
+  },
+  {
+   "word": "dattelpflaume",
+   "pos": "noun",
+   "text": "kaki, persymona; hebanowiec (drzewo)"
+  },
+  {
+   "word": "drauflosplappern",
+   "pos": "verb",
+   "text": "paplać bez namysłu, trajkotać (pot.)"
+  },
+  {
+   "word": "draufschlagen",
+   "pos": "verb",
+   "text": "uderzać, uderzyć, walić (pot.); doliczać, doliczyć (narzut, pot.)"
+  },
+  {
+   "word": "ebenholzbaum",
+   "pos": "noun",
+   "text": "hebanowiec (drzewo)"
+  },
+  {
+   "word": "etappensieg",
+   "pos": "noun",
+   "text": "zwycięstwo etapowe, częściowe zwycięstwo"
+  },
+  {
+   "word": "halbmarathon",
+   "pos": "noun",
+   "text": "półmaraton"
+  },
+  {
+   "word": "herabtragen",
+   "pos": "verb",
+   "text": "znosić, znieść (na dół)"
+  },
+  {
+   "word": "herschieben",
+   "pos": "verb",
+   "text": "przysuwać, przysunąć; pchać przed sobą"
+  },
+  {
+   "word": "kläffer",
+   "pos": "noun",
+   "text": "szczekacz, ujadający pies (pot., pejor.); pyskacz, zrzęda (pejor.)"
+  },
+  {
+   "word": "käsefondue",
+   "pos": "noun",
+   "text": "fondue serowe"
+  },
+  {
+   "word": "meistersinger",
+   "pos": "noun",
+   "text": "meistersinger (hist.)"
+  },
+  {
+   "word": "qualitätskontrolle",
+   "pos": "noun",
+   "text": "kontrola jakości"
+  },
+  {
+   "word": "rassenwahn",
+   "pos": "noun",
+   "text": "obłęd rasowy"
+  },
+  {
+   "word": "abdocken",
+   "pos": "verb",
+   "text": "odwijać, odwinąć (otok psa, łow.)"
+  },
+  {
+   "word": "abendschüler",
+   "pos": "noun",
+   "text": "uczeń szkoły wieczorowej"
+  },
+  {
+   "word": "abgeschlossenheit",
+   "pos": "noun",
+   "text": "odosobnienie, izolacja"
+  },
+  {
+   "word": "abkindern",
+   "pos": "verb",
+   "text": "spłacać pożyczkę urodzeniem dzieci (hist.)"
+  },
+  {
+   "word": "abspacken",
+   "pos": "verb",
+   "text": "świrować, wygłupiać się (pot.)"
+  },
+  {
+   "word": "abstauber",
+   "pos": "noun",
+   "text": "lis pola karnego (sport.); gol z dobitki (sport.)"
+  },
+  {
+   "word": "abstaubertor",
+   "pos": "noun",
+   "text": "gol z dobitki (sport.)"
+  },
+  {
+   "word": "acherner",
+   "pos": "noun",
+   "text": "mieszkaniec Achern"
+  },
+  {
+   "word": "achernerin",
+   "pos": "noun",
+   "text": "mieszkanka Achern"
+  },
+  {
+   "word": "ackerrettich",
+   "pos": "noun",
+   "text": "rzodkiew świrzepa (roślina)"
+  },
+  {
+   "word": "ackersenf",
+   "pos": "noun",
+   "text": "gorczyca polna (roślina)"
+  },
+  {
+   "word": "adhsler",
+   "pos": "noun",
+   "text": "osoba z ADHD (pot.)"
+  },
+  {
+   "word": "ahlener",
+   "pos": "noun",
+   "text": "mieszkaniec Ahlen"
+  },
+  {
+   "word": "ahlenerin",
+   "pos": "noun",
+   "text": "mieszkanka Ahlen"
+  },
+  {
+   "word": "akkadist",
+   "pos": "noun",
+   "text": "akadysta"
+  },
+  {
+   "word": "alkoholika",
+   "pos": "noun",
+   "text": "napoje alkoholowe"
+  },
+  {
+   "word": "alleinunterhalter",
+   "pos": "noun",
+   "text": "solowy artysta estradowy"
+  },
+  {
+   "word": "allstedter",
+   "pos": "noun",
+   "text": "mieszkaniec Allstedt"
+  },
+  {
+   "word": "allstedterin",
+   "pos": "noun",
+   "text": "mieszkanka Allstedt"
+  },
+  {
+   "word": "amca",
+   "pos": "noun",
+   "text": "policjant (pot.); policja (pot.)"
+  },
+  {
+   "word": "anbauküche",
+   "pos": "noun",
+   "text": "kuchnia modułowa"
+  },
+  {
+   "word": "andockmanöver",
+   "pos": "noun",
+   "text": "manewr dokowania"
+  },
+  {
+   "word": "andockstelle",
+   "pos": "noun",
+   "text": "miejsce dokowania"
+  },
+  {
+   "word": "aneuploidie",
+   "pos": "noun",
+   "text": "aneuploidia (biol.)"
+  },
+  {
+   "word": "anhidrose",
+   "pos": "noun",
+   "text": "anhydroza, brak pocenia się (med.)"
+  },
+  {
+   "word": "ankergebühr",
+   "pos": "noun",
+   "text": "opłata za kotwiczenie, opłata portowa (mor.)"
+  },
+  {
+   "word": "anrauchen",
+   "pos": "verb",
+   "text": "zapalać, zapalić (papierosa); dmuchać dymem (na kogoś)"
+  },
+  {
+   "word": "antitschen",
+   "pos": "verb",
+   "text": "trącać, trącić, lekko uderzać (pot., reg.)"
+  },
+  {
+   "word": "anwaltschaft",
+   "pos": "noun",
+   "text": "adwokatura, palestra"
+  },
+  {
+   "word": "apfelsinenmarmelade",
+   "pos": "noun",
+   "text": "marmolada pomarańczowa, dżem pomarańczowy"
+  },
+  {
+   "word": "apothekerpreis",
+   "pos": "noun",
+   "text": "wygórowana cena (pot., pejor.); zdzierstwo (pot.)"
+  },
+  {
+   "word": "aqal",
+   "pos": "noun",
+   "text": "agal (opaska na chustę arabską)"
+  },
+  {
+   "word": "aramaist",
+   "pos": "noun",
+   "text": "aramaista"
+  },
+  {
+   "word": "aramäer",
+   "pos": "noun",
+   "text": "Aramejczyk"
+  },
+  {
+   "word": "arbeitsmaschine",
+   "pos": "noun",
+   "text": "maszyna robocza (techn.)"
+  },
+  {
+   "word": "armenküche",
+   "pos": "noun",
+   "text": "jadłodajnia dla ubogich"
+  },
+  {
+   "word": "atmer",
+   "pos": "noun",
+   "text": "ten, kto oddycha; oddychający"
+  },
+  {
+   "word": "attraktivieren",
+   "pos": "verb",
+   "text": "uatrakcyjniać, uatrakcyjnić"
+  },
+  {
+   "word": "aufbleiber",
+   "pos": "noun",
+   "text": "niekładący się spać; nocny marek (pot.)"
+  },
+  {
+   "word": "aufleveln",
+   "pos": "verb",
+   "text": "awansować na wyższy poziom (w grze)"
+  },
+  {
+   "word": "auflockerung",
+   "pos": "noun",
+   "text": "rozluźnienie, odprężenie; rozproszenie"
+  },
+  {
+   "word": "aufrauchen",
+   "pos": "verb",
+   "text": "unosić się, pojawiać się; dymić"
+  },
+  {
+   "word": "aufspritzen",
+   "pos": "verb",
+   "text": "pryskać, tryskać; zrywać się, zerwać się na nogi (pot., przestarz.)"
+  },
+  {
+   "word": "augenschmeichler",
+   "pos": "noun",
+   "text": "uczta dla oczu"
+  },
+  {
+   "word": "ausdocken",
+   "pos": "verb",
+   "text": "wydokować, wyprowadzić z doku"
+  },
+  {
+   "word": "ausdünnen",
+   "pos": "verb",
+   "text": "przerzedzać, przerzedzić; cieniować (włosy)"
+  },
+  {
+   "word": "ausfüttern",
+   "pos": "verb",
+   "text": "obficie karmić, wykarmić (przestarz.)"
+  },
+  {
+   "word": "ausgeizen",
+   "pos": "verb",
+   "text": "usuwać pędy boczne, pasynkować (ogrod.)"
+  },
+  {
+   "word": "ausnahmetalent",
+   "pos": "noun",
+   "text": "wyjątkowy talent, fenomen"
+  },
+  {
+   "word": "auspichen",
+   "pos": "verb",
+   "text": "smołować, wysmołować"
+  },
+  {
+   "word": "ausrauchen",
+   "pos": "verb",
+   "text": "wykurzać, wykurzyć (przestarz.); dopalać, dopalić (reg.)"
+  },
+  {
+   "word": "ausschwenken",
+   "pos": "verb",
+   "text": "wypłukiwać, wypłukać"
+  },
+  {
+   "word": "ausspülung",
+   "pos": "noun",
+   "text": "płukanie, wypłukanie"
+  },
+  {
+   "word": "austragungsland",
+   "pos": "noun",
+   "text": "kraj gospodarz (zawodów)"
+  },
+  {
+   "word": "auswärtsniederlage",
+   "pos": "noun",
+   "text": "porażka na wyjeździe (sport.)"
+  },
+  {
+   "word": "auswärtssieg",
+   "pos": "noun",
+   "text": "zwycięstwo na wyjeździe (sport.)"
+  },
+  {
+   "word": "autoreparaturwerkstätte",
+   "pos": "noun",
+   "text": "warsztat samochodowy (reg.)"
+  },
+  {
+   "word": "autowerkstätte",
+   "pos": "noun",
+   "text": "warsztat samochodowy (reg.)"
+  },
+  {
+   "word": "außenring",
+   "pos": "noun",
+   "text": "obwodnica zewnętrzna; pierścień zewnętrzny"
+  },
+  {
+   "word": "badmintonschläger",
+   "pos": "noun",
+   "text": "rakieta do badmintona"
+  },
+  {
+   "word": "bahnschwelle",
+   "pos": "noun",
+   "text": "podkład kolejowy"
+  },
+  {
+   "word": "ballettomanie",
+   "pos": "noun",
+   "text": "baletomania"
+  },
+  {
+   "word": "ballettratte",
+   "pos": "noun",
+   "text": "adeptka baletu (pot., żart.)"
+  },
+  {
+   "word": "ballwechsel",
+   "pos": "noun",
+   "text": "wymiana piłek (sport.); zmiana piłki"
+  },
+  {
+   "word": "bardenchor",
+   "pos": "noun",
+   "text": "chór bardów"
+  },
+  {
+   "word": "bardengebrüll",
+   "pos": "noun",
+   "text": "kiepski śpiew, zawodzenie (żart.)"
+  },
+  {
+   "word": "baseballkappe",
+   "pos": "noun",
+   "text": "czapka z daszkiem, bejsbolówka"
+  },
+  {
+   "word": "basejumper",
+   "pos": "noun",
+   "text": "skoczek BASE"
+  },
+  {
+   "word": "bauernküche",
+   "pos": "noun",
+   "text": "wiejska kuchnia (pomieszczenie); kuchnia wiejska (potrawy)"
+  },
+  {
+   "word": "bauzaun",
+   "pos": "noun",
+   "text": "ogrodzenie placu budowy"
+  },
+  {
+   "word": "beackerung",
+   "pos": "noun",
+   "text": "uprawa roli, oranie"
+  },
+  {
+   "word": "beatmungsschlauch",
+   "pos": "noun",
+   "text": "przewód respiratora, rurka intubacyjna (med.)"
+  },
+  {
+   "word": "beautyfarm",
+   "pos": "noun",
+   "text": "spa, ośrodek odnowy biologicznej"
+  },
+  {
+   "word": "bedrücker",
+   "pos": "noun",
+   "text": "ciemiężyciel, gnębiciel (przestarz.)"
+  },
+  {
+   "word": "bedürfnislosigkeit",
+   "pos": "noun",
+   "text": "skromność, niewielkie potrzeby; wyrzeczenie się dóbr materialnych"
+  },
+  {
+   "word": "begaffen",
+   "pos": "verb",
+   "text": "gapić się (pot., pejor.)"
+  },
+  {
+   "word": "behexen",
+   "pos": "verb",
+   "text": "oczarowywać, oczarować; zaczarować, rzucić urok"
+  },
+  {
+   "word": "bekleidungsstück",
+   "pos": "noun",
+   "text": "część garderoby"
+  },
+  {
+   "word": "beleiben",
+   "pos": "verb",
+   "text": "ożywiać, ożywić (przestarz.); tuczyć, utuczyć (przestarz.)"
+  },
+  {
+   "word": "bellenzer",
+   "pos": "noun",
+   "text": "mieszkaniec Bellinzony"
+  },
+  {
+   "word": "bellenzerin",
+   "pos": "noun",
+   "text": "mieszkanka Bellinzony"
+  },
+  {
+   "word": "benutzerhandbuch",
+   "pos": "noun",
+   "text": "instrukcja obsługi, podręcznik użytkownika"
+  },
+  {
+   "word": "beschreiber",
+   "pos": "noun",
+   "text": "opisujący, autor opisu"
+  },
+  {
+   "word": "betreffzeile",
+   "pos": "noun",
+   "text": "temat (wiadomości), wiersz tematu"
+  },
+  {
+   "word": "betriebsküche",
+   "pos": "noun",
+   "text": "kuchnia zakładowa, stołówka zakładowa"
+  },
+  {
+   "word": "bettlade",
+   "pos": "noun",
+   "text": "rama łóżka (reg.)"
+  },
+  {
+   "word": "betäubungsmittelrezept",
+   "pos": "noun",
+   "text": "recepta na środki odurzające"
+  },
+  {
+   "word": "beugel",
+   "pos": "noun",
+   "text": "bajgiel (reg.); rogalik z nadzieniem (reg.)"
+  },
+  {
+   "word": "beziehungstat",
+   "pos": "noun",
+   "text": "przestępstwo w związku (na tle osobistym)"
+  },
+  {
+   "word": "biberli",
+   "pos": "noun",
+   "text": "piernik z marcepanem (reg.)"
+  },
+  {
+   "word": "bienenschleier",
+   "pos": "noun",
+   "text": "siatka pszczelarska"
+  },
+  {
+   "word": "bierkiste",
+   "pos": "noun",
+   "text": "skrzynka piwa (reg.)"
+  },
+  {
+   "word": "bildschirmtastatur",
+   "pos": "noun",
+   "text": "klawiatura ekranowa"
+  },
+  {
+   "word": "binks",
+   "pos": "noun",
+   "text": "dzielnia, osiedle (slang)"
+  },
+  {
+   "word": "biopause",
+   "pos": "noun",
+   "text": "przerwa na toaletę, przerwa na posiłek (pot.)"
+  },
+  {
+   "word": "blinddarmoperation",
+   "pos": "noun",
+   "text": "operacja wyrostka, wycięcie wyrostka"
+  },
+  {
+   "word": "blitztabelle",
+   "pos": "noun",
+   "text": "tabela na żywo (sport.)"
+  },
+  {
+   "word": "bluesbarde",
+   "pos": "noun",
+   "text": "pieśniarz bluesowy"
+  },
+  {
+   "word": "blutbahn",
+   "pos": "noun",
+   "text": "krwiobieg; krążenie krwi"
+  },
+  {
+   "word": "blödelbarde",
+   "pos": "noun",
+   "text": "wykonawca komicznych piosenek (pot.)"
+  },
+  {
+   "word": "bodenstromversorgung",
+   "pos": "noun",
+   "text": "zasilanie naziemne"
+  },
+  {
+   "word": "bogerl",
+   "pos": "noun",
+   "text": "łuczek, mały łuk (reg.); skręt z pługu (narciarstwo, reg.)"
+  },
+  {
+   "word": "boxerhandschuh",
+   "pos": "noun",
+   "text": "rękawica bokserska"
+  },
+  {
+   "word": "boxsack",
+   "pos": "noun",
+   "text": "worek treningowy (bokserski)"
+  },
+  {
+   "word": "boykottierung",
+   "pos": "noun",
+   "text": "bojkot, bojkotowanie"
+  },
+  {
+   "word": "bramarbas",
+   "pos": "noun",
+   "text": "fanfaron, samochwał (przestarz.)"
+  },
+  {
+   "word": "brandschneise",
+   "pos": "noun",
+   "text": "pas przeciwpożarowy"
+  },
+  {
+   "word": "brautpreis",
+   "pos": "noun",
+   "text": "okup za pannę młodą"
+  },
+  {
+   "word": "brautschleier",
+   "pos": "noun",
+   "text": "welon ślubny"
+  },
+  {
+   "word": "bremsschlauch",
+   "pos": "noun",
+   "text": "przewód hamulcowy"
+  },
+  {
+   "word": "bremszug",
+   "pos": "noun",
+   "text": "linka hamulca"
+  },
+  {
+   "word": "brettl",
+   "pos": "noun",
+   "text": "deseczka (reg.); narta, snowboard (reg.)"
+  },
+  {
+   "word": "brombeermarmelade",
+   "pos": "noun",
+   "text": "dżem jeżynowy"
+  },
+  {
+   "word": "brotschneidemaschine",
+   "pos": "noun",
+   "text": "krajalnica do chleba"
+  },
+  {
+   "word": "bruthabitat",
+   "pos": "noun",
+   "text": "siedlisko lęgowe"
+  },
+  {
+   "word": "btm-rezept",
+   "pos": "noun",
+   "text": "recepta na środki odurzające"
+  },
+  {
+   "word": "bulletpoint",
+   "pos": "noun",
+   "text": "punktor, wypunktowanie"
+  },
+  {
+   "word": "bumsbude",
+   "pos": "noun",
+   "text": "speluna (pejor.); podrzędna firma (pot., pejor.)"
+  },
+  {
+   "word": "businessclass",
+   "pos": "noun",
+   "text": "klasa biznes"
+  },
+  {
+   "word": "börsensturz",
+   "pos": "noun",
+   "text": "krach giełdowy"
+  },
+  {
+   "word": "carabide",
+   "pos": "noun",
+   "text": "chrząszcz biegaczowaty (zool.)"
+  },
+  {
+   "word": "chananäer",
+   "pos": "noun",
+   "text": "Kananejczyk"
+  },
+  {
+   "word": "charonspfennig",
+   "pos": "noun",
+   "text": "obol Charona"
+  },
+  {
+   "word": "chichi",
+   "pos": "noun",
+   "text": "afektacja, pozerstwo (książk.)"
+  },
+  {
+   "word": "chiemseer",
+   "pos": "noun",
+   "text": "mieszkaniec Chiemsee"
+  },
+  {
+   "word": "chiton",
+   "pos": "noun",
+   "text": "chiton (starogrecka szata)"
+  },
+  {
+   "word": "chromosomenaberration",
+   "pos": "noun",
+   "text": "aberracja chromosomowa"
+  },
+  {
+   "word": "computermonitor",
+   "pos": "noun",
+   "text": "monitor komputerowy"
+  },
+  {
+   "word": "craften",
+   "pos": "verb",
+   "text": "tworzyć, craftować (pot.)"
+  },
+  {
+   "word": "crashout",
+   "pos": "noun",
+   "text": "osoba tracąca panowanie nad sobą (slang); wybuch złości, utrata panowania nad sobą (slang)"
+  },
+  {
+   "word": "cross",
+   "pos": "noun",
+   "text": "uderzenie po przekątnej, kros (tenis)"
+  },
+  {
+   "word": "cüpli",
+   "pos": "noun",
+   "text": "kieliszek szampana (reg.)"
+  },
+  {
+   "word": "cüplisozialist",
+   "pos": "noun",
+   "text": "kawiorowy socjalista (pejor.)"
+  },
+  {
+   "word": "dacherl",
+   "pos": "noun",
+   "text": "daszek (reg.); cyrkumfleks (pot., reg.)"
+  },
+  {
+   "word": "dauerrezept",
+   "pos": "noun",
+   "text": "recepta długoterminowa"
+  },
+  {
+   "word": "delegierung",
+   "pos": "noun",
+   "text": "delegowanie"
+  },
+  {
+   "word": "delphinat",
+   "pos": "noun",
+   "text": "Delfinat (kraina)"
+  },
+  {
+   "word": "diatretglas",
+   "pos": "noun",
+   "text": "diatreta, puchar klatkowy"
+  },
+  {
+   "word": "diazepam",
+   "pos": "noun",
+   "text": "diazepam"
+  },
+  {
+   "word": "dichtungsmasse",
+   "pos": "noun",
+   "text": "masa uszczelniająca, uszczelniacz"
+  },
+  {
+   "word": "diet",
+   "pos": "noun",
+   "text": "lud (przestarz.)"
+  },
+  {
+   "word": "diff",
+   "pos": "noun",
+   "text": "dyferencjał (pot.)"
+  },
+  {
+   "word": "diffidenz",
+   "pos": "noun",
+   "text": "nieufność, nieśmiałość (przestarz.)"
+  },
+  {
+   "word": "disputieren",
+   "pos": "verb",
+   "text": "dyskutować, spierać się"
+  },
+  {
+   "word": "diätküche",
+   "pos": "noun",
+   "text": "kuchnia dietetyczna"
+  },
+  {
+   "word": "dkg",
+   "pos": "noun",
+   "text": "skrzynia dwusprzęgłowa"
+  },
+  {
+   "word": "dogenmütze",
+   "pos": "noun",
+   "text": "czapka doży"
+  },
+  {
+   "word": "dogenpalast",
+   "pos": "noun",
+   "text": "Pałac Dożów"
+  },
+  {
+   "word": "doppelpass",
+   "pos": "noun",
+   "text": "podwójne podanie, klepka (sport.)"
+  },
+  {
+   "word": "dormitorium",
+   "pos": "noun",
+   "text": "dormitorium (sypialnia klasztorna)"
+  },
+  {
+   "word": "draufhauen",
+   "pos": "verb",
+   "text": "walić, uderzyć, dołożyć komuś (pot.)"
+  },
+  {
+   "word": "draufscheißen",
+   "pos": "verb",
+   "text": "srać na coś, olewać, olać (wulg.)"
+  },
+  {
+   "word": "dressman",
+   "pos": "noun",
+   "text": "model (mężczyzna)"
+  },
+  {
+   "word": "drohnenabwehr",
+   "pos": "noun",
+   "text": "obrona przed dronami"
+  },
+  {
+   "word": "druckerpapier",
+   "pos": "noun",
+   "text": "papier do drukarki"
+  },
+  {
+   "word": "druckschlauch",
+   "pos": "noun",
+   "text": "wąż ciśnieniowy"
+  },
+  {
+   "word": "dsg",
+   "pos": "noun",
+   "text": "skrzynia biegów DSG (dwusprzęgłowa)"
+  },
+  {
+   "word": "duftkreation",
+   "pos": "noun",
+   "text": "kompozycja zapachowa"
+  },
+  {
+   "word": "duodezilliarde",
+   "pos": "noun",
+   "text": "duodecyliard (10^75)"
+  },
+  {
+   "word": "durchtragen",
+   "pos": "verb",
+   "text": "przenosić, przenieść (przez coś); przeprowadzać, przeprowadzić do końca"
+  },
+  {
+   "word": "durchzappen",
+   "pos": "verb",
+   "text": "skakać po kanałach (pot.)"
+  },
+  {
+   "word": "dyshidrose",
+   "pos": "noun",
+   "text": "wyprysk potnicowy (med.)"
+  },
+  {
+   "word": "dyshidrosis",
+   "pos": "noun",
+   "text": "wyprysk potnicowy (med.)"
+  },
+  {
+   "word": "dämmerschlaf",
+   "pos": "noun",
+   "text": "półsen"
+  },
+  {
+   "word": "düsenkraftstoff",
+   "pos": "noun",
+   "text": "paliwo lotnicze (do silników odrzutowych)"
+  },
+  {
+   "word": "düsentreibstoff",
+   "pos": "noun",
+   "text": "paliwo lotnicze (do silników odrzutowych)"
+  },
+  {
+   "word": "effigie",
+   "pos": "noun",
+   "text": "podobizna, kukła"
+  },
+  {
+   "word": "effilieren",
+   "pos": "verb",
+   "text": "cieniować (włosy)"
+  },
+  {
+   "word": "ehrgefühl",
+   "pos": "noun",
+   "text": "poczucie honoru"
+  },
+  {
+   "word": "eierschwamm",
+   "pos": "noun",
+   "text": "kurka (grzyb) (reg.)"
+  },
+  {
+   "word": "eiform",
+   "pos": "noun",
+   "text": "kształt jajowaty"
+  },
+  {
+   "word": "eigenkreation",
+   "pos": "noun",
+   "text": "własne dzieło"
+  },
+  {
+   "word": "eigenschöpfung",
+   "pos": "noun",
+   "text": "własne dzieło"
+  },
+  {
+   "word": "eindocken",
+   "pos": "verb",
+   "text": "dokować; ładować (w stacji dokującej)"
+  },
+  {
+   "word": "einkerkern",
+   "pos": "verb",
+   "text": "więzić, uwięzić (w lochu)"
+  },
+  {
+   "word": "einscharren",
+   "pos": "verb",
+   "text": "zakopywać, zakopać (byle jak)"
+  },
+  {
+   "word": "einzelbetrieb",
+   "pos": "noun",
+   "text": "pojedyncze przedsiębiorstwo, mała firma"
+  },
+  {
+   "word": "eisente",
+   "pos": "noun",
+   "text": "lodówka (kaczka)"
+  },
+  {
+   "word": "eisstaberl",
+   "pos": "noun",
+   "text": "patyczek od lodów (reg.)"
+  },
+  {
+   "word": "ekphrasis",
+   "pos": "noun",
+   "text": "ekfraza"
+  },
+  {
+   "word": "elsässertum",
+   "pos": "noun",
+   "text": "alzackość, tożsamość alzacka"
+  },
+  {
+   "word": "elternbeirat",
+   "pos": "noun",
+   "text": "rada rodziców"
+  },
+  {
+   "word": "endkappe",
+   "pos": "noun",
+   "text": "zaślepka, nasadka końcowa"
+  },
+  {
+   "word": "energieerhaltung",
+   "pos": "noun",
+   "text": "zachowanie energii"
+  },
+  {
+   "word": "energiemaschine",
+   "pos": "noun",
+   "text": "silnik pierwotny (techn.)"
+  },
+  {
+   "word": "engeraner",
+   "pos": "noun",
+   "text": "mieszkaniec Enger"
+  },
+  {
+   "word": "engine",
+   "pos": "noun",
+   "text": "silnik (oprogramowania)"
+  },
+  {
+   "word": "entgegentragen",
+   "pos": "verb",
+   "text": "wynosić, wynieść naprzeciw"
+  },
+  {
+   "word": "entreißer",
+   "pos": "noun",
+   "text": "ten, kto wyrywa, sprawca wyrwania (np. torebki)"
+  },
+  {
+   "word": "entweben",
+   "pos": "verb",
+   "text": "rozplatać, rozplątywać (przestarz.)"
+  },
+  {
+   "word": "episteme",
+   "pos": "noun",
+   "text": "episteme (filoz.)"
+  },
+  {
+   "word": "erbanlage",
+   "pos": "noun",
+   "text": "gen; skłonność dziedziczna"
+  },
+  {
+   "word": "erbfürst",
+   "pos": "noun",
+   "text": "książę dziedziczny"
+  },
+  {
+   "word": "erbgang",
+   "pos": "noun",
+   "text": "przejście spadku (praw.); dziedziczenie (cech)"
+  },
+  {
+   "word": "erbmerkmal",
+   "pos": "noun",
+   "text": "cecha dziedziczna"
+  },
+  {
+   "word": "erdrutschsieg",
+   "pos": "noun",
+   "text": "miażdżące zwycięstwo"
+  },
+  {
+   "word": "ergötzung",
+   "pos": "noun",
+   "text": "uciecha, rozrywka (książk.)"
+  },
+  {
+   "word": "erinnerungsloch",
+   "pos": "noun",
+   "text": "luka w pamięci; dziura pamięci (przen.)"
+  },
+  {
+   "word": "ernaschen",
+   "pos": "verb",
+   "text": "dorobić się podjadaniem (np. kilogramów)"
+  },
+  {
+   "word": "erspielen",
+   "pos": "verb",
+   "text": "zdobywać, zdobyć (grą)"
+  },
+  {
+   "word": "erteilung",
+   "pos": "noun",
+   "text": "udzielenie, wydanie, nadanie"
+  },
+  {
+   "word": "euploidie",
+   "pos": "noun",
+   "text": "euploidia"
+  },
+  {
+   "word": "europäität",
+   "pos": "noun",
+   "text": "europejskość"
+  },
+  {
+   "word": "exit",
+   "pos": "noun",
+   "text": "wyjście, wyjście awaryjne"
+  },
+  {
+   "word": "exkommunizieren",
+   "pos": "verb",
+   "text": "ekskomunikować"
+  },
+  {
+   "word": "extemporale",
+   "pos": "noun",
+   "text": "niezapowiedziana kartkówka (przestarz.)"
+  },
+  {
+   "word": "extraversion",
+   "pos": "noun",
+   "text": "ekstrawersja"
+  },
+  {
+   "word": "extroversion",
+   "pos": "noun",
+   "text": "ekstrawersja"
+  },
+  {
+   "word": "faltsessel",
+   "pos": "noun",
+   "text": "krzesło składane, fotel składany"
+  },
+  {
+   "word": "familiarität",
+   "pos": "noun",
+   "text": "zażyłość, poufałość (książk.)"
+  },
+  {
+   "word": "familienrezept",
+   "pos": "noun",
+   "text": "przepis rodzinny"
+  },
+  {
+   "word": "faustrecht",
+   "pos": "noun",
+   "text": "prawo pięści"
+  },
+  {
+   "word": "federballschläger",
+   "pos": "noun",
+   "text": "rakietka do badmintona"
+  },
+  {
+   "word": "fehlpass",
+   "pos": "noun",
+   "text": "niecelne podanie (sport.)"
+  },
+  {
+   "word": "feierabendbier",
+   "pos": "noun",
+   "text": "piwo po pracy"
+  },
+  {
+   "word": "feigenmarmelade",
+   "pos": "noun",
+   "text": "dżem figowy"
+  },
+  {
+   "word": "feldküche",
+   "pos": "noun",
+   "text": "kuchnia polowa"
+  },
+  {
+   "word": "ferialpraktikant",
+   "pos": "noun",
+   "text": "praktykant wakacyjny (reg.)"
+  },
+  {
+   "word": "ferienwohnung",
+   "pos": "noun",
+   "text": "kwatera wakacyjna, lokum wakacyjne; mieszkanie wakacyjne, apartament wakacyjny"
+  },
+  {
+   "word": "fernbahn",
+   "pos": "noun",
+   "text": "kolej dalekobieżna"
+  },
+  {
+   "word": "fernsehkanal",
+   "pos": "noun",
+   "text": "kanał telewizyjny"
+  },
+  {
+   "word": "festplatz",
+   "pos": "noun",
+   "text": "plac festynowy"
+  },
+  {
+   "word": "fetzentandler",
+   "pos": "noun",
+   "text": "szmaciarz, handlarz starzyzną (reg.); sklep z ciuchami, handlarz ciuchami (reg., pejor.)"
+  },
+  {
+   "word": "filmprojektor",
+   "pos": "noun",
+   "text": "projektor filmowy"
+  },
+  {
+   "word": "finanzinstrument",
+   "pos": "noun",
+   "text": "instrument finansowy"
+  },
+  {
+   "word": "fischbraterei",
+   "pos": "noun",
+   "text": "smażalnia ryb; bar ze smażoną rybą"
+  },
+  {
+   "word": "fischbratküche",
+   "pos": "noun",
+   "text": "smażalnia ryb; bar ze smażoną rybą"
+  },
+  {
+   "word": "fitti",
+   "pos": "noun",
+   "text": "siłownia (pot.)"
+  },
+  {
+   "word": "fleischlichkeit",
+   "pos": "noun",
+   "text": "cielesność, zmysłowość (książk.); mięsistość"
+  },
+  {
+   "word": "flipperautomat",
+   "pos": "noun",
+   "text": "flipper"
+  },
+  {
+   "word": "florilegium",
+   "pos": "noun",
+   "text": "antologia, florilegium (przestarz.)"
+  },
+  {
+   "word": "flugkraftstoff",
+   "pos": "noun",
+   "text": "paliwo lotnicze"
+  },
+  {
+   "word": "fluidum",
+   "pos": "noun",
+   "text": "aura, urok (książk.)"
+  },
+  {
+   "word": "flussdiagramm",
+   "pos": "noun",
+   "text": "schemat blokowy"
+  },
+  {
+   "word": "fortlassen",
+   "pos": "verb",
+   "text": "pomijać, pominąć"
+  },
+  {
+   "word": "forttragen",
+   "pos": "verb",
+   "text": "odnosić, odnieść"
+  },
+  {
+   "word": "fratzenkopf",
+   "pos": "noun",
+   "text": "maszkaron"
+  },
+  {
+   "word": "freigänger",
+   "pos": "noun",
+   "text": "więzień z przepustką; zwierzę wychodzące"
+  },
+  {
+   "word": "freiluft",
+   "pos": "noun",
+   "text": "wolne powietrze; plener"
+  },
+  {
+   "word": "freiluftküche",
+   "pos": "noun",
+   "text": "kuchnia plenerowa, kuchnia ogrodowa"
+  },
+  {
+   "word": "fressnapf",
+   "pos": "noun",
+   "text": "miska (dla zwierzęcia)"
+  },
+  {
+   "word": "fun",
+   "pos": "noun",
+   "text": "zabawa, frajda"
+  },
+  {
+   "word": "funsport",
+   "pos": "noun",
+   "text": "sport rekreacyjny"
+  },
+  {
+   "word": "futterküche",
+   "pos": "noun",
+   "text": "paszarnia (przygotowanie karmy)"
+  },
+  {
+   "word": "futternapf",
+   "pos": "noun",
+   "text": "miska (dla zwierzęcia)"
+  },
+  {
+   "word": "futurform",
+   "pos": "noun",
+   "text": "forma czasu przyszłego"
+  },
+  {
+   "word": "fußballpokalspiel",
+   "pos": "noun",
+   "text": "mecz pucharowy (piłka nożna)"
+  },
+  {
+   "word": "fünferl",
+   "pos": "noun",
+   "text": "piąteczka (reg.); piątka, piątak (reg.)"
+  },
+  {
+   "word": "gaberl",
+   "pos": "noun",
+   "text": "widelczyk (reg.); podbicie piłki (reg., sport.)"
+  },
+  {
+   "word": "gaberln",
+   "pos": "verb",
+   "text": "żonglować piłką (reg., sport.)"
+  },
+  {
+   "word": "galiläer",
+   "pos": "noun",
+   "text": "Galilejczyk"
+  },
+  {
+   "word": "gangmitglied",
+   "pos": "noun",
+   "text": "członek gangu"
+  },
+  {
+   "word": "gardelegener",
+   "pos": "noun",
+   "text": "mieszkaniec Gardelegen"
+  },
+  {
+   "word": "gardelegenerin",
+   "pos": "noun",
+   "text": "mieszkanka Gardelegen"
+  },
+  {
+   "word": "gassenküche",
+   "pos": "noun",
+   "text": "jadłodajnia dla ubogich (reg.)"
+  },
+  {
+   "word": "geburtenziffer",
+   "pos": "noun",
+   "text": "wskaźnik urodzeń"
+  },
+  {
+   "word": "gefrierfach",
+   "pos": "noun",
+   "text": "zamrażalnik"
+  },
+  {
+   "word": "gegenpressing",
+   "pos": "noun",
+   "text": "gegenpressing, kontrpressing (sport.)"
+  },
+  {
+   "word": "geheimrezept",
+   "pos": "noun",
+   "text": "tajny przepis; tajna recepta, sposób"
+  },
+  {
+   "word": "geheimsprache",
+   "pos": "noun",
+   "text": "tajny język; żargon, argot"
+  },
+  {
+   "word": "gehirnverweigerer",
+   "pos": "noun",
+   "text": "bezmózgowiec (pot., pejor.)"
+  },
+  {
+   "word": "gehtnichtmehr",
+   "pos": "noun",
+   "text": "do znudzenia, do upadłego (pot.)"
+  },
+  {
+   "word": "gemeinschaftlichkeit",
+   "pos": "noun",
+   "text": "wspólnotowość"
+  },
+  {
+   "word": "gemeinschaftsküche",
+   "pos": "noun",
+   "text": "kuchnia wspólna"
+  },
+  {
+   "word": "gemüsekuchen",
+   "pos": "noun",
+   "text": "tarta warzywna"
+  },
+  {
+   "word": "generalverdacht",
+   "pos": "noun",
+   "text": "ogólne podejrzenie, podejrzenie wobec wszystkich"
+  },
+  {
+   "word": "geolokalisieren",
+   "pos": "verb",
+   "text": "geolokalizować, zlokalizować"
+  },
+  {
+   "word": "geraer",
+   "pos": "noun",
+   "text": "mieszkaniec Gery"
+  },
+  {
+   "word": "geraerin",
+   "pos": "noun",
+   "text": "mieszkanka Gery"
+  },
+  {
+   "word": "gesichtsvorsprung",
+   "pos": "noun",
+   "text": "nos (żart.)"
+  },
+  {
+   "word": "gestalttherapie",
+   "pos": "noun",
+   "text": "terapia Gestalt (psych.)"
+  },
+  {
+   "word": "gesundheitsversicherung",
+   "pos": "noun",
+   "text": "ubezpieczenie zdrowotne"
+  },
+  {
+   "word": "getno",
+   "pos": "noun",
+   "text": "do upadłego (pot., bis zum Getno)"
+  },
+  {
+   "word": "gewaltherrscher",
+   "pos": "noun",
+   "text": "władca rządzący przemocą; dyktator, despota, tyran"
+  },
+  {
+   "word": "giftküche",
+   "pos": "noun",
+   "text": "laboratorium chemiczne (żart.); wylęgarnia intryg (pejor.)"
+  },
+  {
+   "word": "giftschleuder",
+   "pos": "noun",
+   "text": "truciciel środowiska (pot.); jadowita osoba (pot.)"
+  },
+  {
+   "word": "glast",
+   "pos": "noun",
+   "text": "blask, połysk (reg., poet.)"
+  },
+  {
+   "word": "gliedersucht",
+   "pos": "noun",
+   "text": "reumatyzm (przestarz., reg.)"
+  },
+  {
+   "word": "glossolalie",
+   "pos": "noun",
+   "text": "glosolalia"
+  },
+  {
+   "word": "glossospasmus",
+   "pos": "noun",
+   "text": "skurcz języka (med.)"
+  },
+  {
+   "word": "gothaer",
+   "pos": "noun",
+   "text": "mieszkaniec Gothy"
+  },
+  {
+   "word": "gothaerin",
+   "pos": "noun",
+   "text": "mieszkanka Gothy"
+  },
+  {
+   "word": "gottkönig",
+   "pos": "noun",
+   "text": "bóg-król"
+  },
+  {
+   "word": "graphologe",
+   "pos": "noun",
+   "text": "grafolog"
+  },
+  {
+   "word": "graumarkt",
+   "pos": "noun",
+   "text": "szary rynek"
+  },
+  {
+   "word": "grauschleier",
+   "pos": "noun",
+   "text": "szary nalot, szarawy odcień"
+  },
+  {
+   "word": "großküche",
+   "pos": "noun",
+   "text": "kuchnia zbiorowa"
+  },
+  {
+   "word": "grundrechtecharta",
+   "pos": "noun",
+   "text": "karta praw podstawowych"
+  },
+  {
+   "word": "grundrezept",
+   "pos": "noun",
+   "text": "przepis podstawowy; podstawowa formuła, podstawowa zasada"
+  },
+  {
+   "word": "grundsicherungsempfänger",
+   "pos": "noun",
+   "text": "beneficjent zasiłku podstawowego"
+  },
+  {
+   "word": "grundsicherungsgeld",
+   "pos": "noun",
+   "text": "zasiłek podstawowy (od 2026)"
+  },
+  {
+   "word": "grundstamm",
+   "pos": "noun",
+   "text": "temat podstawowy (czasownika semickiego)"
+  },
+  {
+   "word": "grundverordnung",
+   "pos": "noun",
+   "text": "rozporządzenie ogólne"
+  },
+  {
+   "word": "gummibärli",
+   "pos": "noun",
+   "text": "miś żelkowy, żelek (reg.); drink z wódką i Red Bullem (reg.)"
+  },
+  {
+   "word": "gängelchen",
+   "pos": "noun",
+   "text": "wąska uliczka, zaułek"
+  },
+  {
+   "word": "gänsehoden",
+   "pos": "noun",
+   "text": "gęsia skórka (żart.)"
+  },
+  {
+   "word": "habitatschutz",
+   "pos": "noun",
+   "text": "ochrona siedlisk"
+  },
+  {
+   "word": "hackentrick",
+   "pos": "noun",
+   "text": "zagranie piętą (sport.)"
+  },
+  {
+   "word": "hafenhandbuch",
+   "pos": "noun",
+   "text": "locja, przewodnik portowy (mor.)"
+  },
+  {
+   "word": "hairstylist",
+   "pos": "noun",
+   "text": "fryzjer, stylista fryzur"
+  },
+  {
+   "word": "halbhandschuh",
+   "pos": "noun",
+   "text": "rękawiczka bez palców, mitenka"
+  },
+  {
+   "word": "halbvolley",
+   "pos": "noun",
+   "text": "półwolej (sport.)"
+  },
+  {
+   "word": "halfvolley",
+   "pos": "noun",
+   "text": "półwolej (sport.)"
+  },
+  {
+   "word": "handschmeichler",
+   "pos": "noun",
+   "text": "kamyk do dłoni, kulka do dłoni (pot.)"
+  },
+  {
+   "word": "harnkanal",
+   "pos": "noun",
+   "text": "cewka moczowa (med.)"
+  },
+  {
+   "word": "harnkanälchen",
+   "pos": "noun",
+   "text": "mały kanał moczowy; kanalik nerkowy (med.)"
+  },
+  {
+   "word": "haserl",
+   "pos": "noun",
+   "text": "zajączek (reg.); króliczek (reg.)"
+  },
+  {
+   "word": "haubarkeit",
+   "pos": "noun",
+   "text": "dojrzałość rębna (leśn.)"
+  },
+  {
+   "word": "hauferl",
+   "pos": "noun",
+   "text": "kupka (reg.); psia kupa (reg., pot.)"
+  },
+  {
+   "word": "haumesser",
+   "pos": "noun",
+   "text": "maczeta"
+  },
+  {
+   "word": "hauptkommando",
+   "pos": "noun",
+   "text": "dowództwo główne"
+  },
+  {
+   "word": "hauptreiseziel",
+   "pos": "noun",
+   "text": "główny cel podróży"
+  },
+  {
+   "word": "haustausch",
+   "pos": "noun",
+   "text": "wymiana domów"
+  },
+  {
+   "word": "hauswirtschaftsraum",
+   "pos": "noun",
+   "text": "pomieszczenie gospodarcze"
+  },
+  {
+   "word": "headset",
+   "pos": "noun",
+   "text": "zestaw słuchawkowy"
+  },
+  {
+   "word": "hebraist",
+   "pos": "noun",
+   "text": "hebraista"
+  },
+  {
+   "word": "hebräologie",
+   "pos": "noun",
+   "text": "hebraistyka"
+  },
+  {
+   "word": "hederich",
+   "pos": "noun",
+   "text": "rzodkiew świrzepa (bot.)"
+  },
+  {
+   "word": "hefterl",
+   "pos": "noun",
+   "text": "zeszycik (reg.); brukowa broszurka (reg., pejor.)"
+  },
+  {
+   "word": "heimtücker",
+   "pos": "noun",
+   "text": "podstępny człowiek (pot., przestarz.)"
+  },
+  {
+   "word": "heinze",
+   "pos": "noun",
+   "text": "Hianz (Niemiec z Burgenlandu)"
+  },
+  {
+   "word": "heißluftofen",
+   "pos": "noun",
+   "text": "piekarnik z termoobiegiem"
+  },
+  {
+   "word": "hepatolith",
+   "pos": "noun",
+   "text": "kamień wątrobowy (med.)"
+  },
+  {
+   "word": "herauftragen",
+   "pos": "verb",
+   "text": "wnosić, wnieść (na górę)"
+  },
+  {
+   "word": "herbeizaubern",
+   "pos": "verb",
+   "text": "wyczarowywać, wyczarować"
+  },
+  {
+   "word": "herkogamie",
+   "pos": "noun",
+   "text": "herkogamia (bot.)"
+  },
+  {
+   "word": "hermsdorfer",
+   "pos": "noun",
+   "text": "mieszkaniec Hermsdorfu"
+  },
+  {
+   "word": "hermsdorferin",
+   "pos": "noun",
+   "text": "mieszkanka Hermsdorfu"
+  },
+  {
+   "word": "herrschaftszeichen",
+   "pos": "noun",
+   "text": "insygnia władzy"
+  },
+  {
+   "word": "herschleudern",
+   "pos": "verb",
+   "text": "ciskać, cisnąć (w tę stronę)"
+  },
+  {
+   "word": "hertragen",
+   "pos": "verb",
+   "text": "przynosić, przynieść"
+  },
+  {
+   "word": "herumopern",
+   "pos": "verb",
+   "text": "majstrować, grzebać (pot.)"
+  },
+  {
+   "word": "herumzappen",
+   "pos": "verb",
+   "text": "skakać po kanałach (pot.)"
+  },
+  {
+   "word": "herzenssache",
+   "pos": "noun",
+   "text": "sprawa serca"
+  },
+  {
+   "word": "herzerl",
+   "pos": "noun",
+   "text": "serduszko (reg.); słodziak (reg., pot.)"
+  },
+  {
+   "word": "heterogamie",
+   "pos": "noun",
+   "text": "heterogamia"
+  },
+  {
+   "word": "heureuter",
+   "pos": "noun",
+   "text": "kozioł do suszenia siana (reg.)"
+  },
+  {
+   "word": "hiddenseer",
+   "pos": "noun",
+   "text": "mieszkaniec Hiddensee"
+  },
+  {
+   "word": "hidrose",
+   "pos": "noun",
+   "text": "pocenie się (med.)"
+  },
+  {
+   "word": "hidrosis",
+   "pos": "noun",
+   "text": "pocenie się (med.)"
+  },
+  {
+   "word": "hiebsreife",
+   "pos": "noun",
+   "text": "dojrzałość rębna (drzewostanu)"
+  },
+  {
+   "word": "hilfsangebot",
+   "pos": "noun",
+   "text": "oferta pomocy"
+  },
+  {
+   "word": "himbeermarmelade",
+   "pos": "noun",
+   "text": "dżem malinowy"
+  },
+  {
+   "word": "hinabtragen",
+   "pos": "verb",
+   "text": "znosić, znieść (w dół)"
+  },
+  {
+   "word": "hinschleudern",
+   "pos": "verb",
+   "text": "ciskać, cisnąć"
+  },
+  {
+   "word": "hintergrundgeräusch",
+   "pos": "noun",
+   "text": "hałas w tle, szum tła"
+  },
+  {
+   "word": "hinterhertragen",
+   "pos": "verb",
+   "text": "nieść, zanieść (za kimś)"
+  },
+  {
+   "word": "hinwegtragen",
+   "pos": "verb",
+   "text": "przenosić, przenieść, unosić (książk.)"
+  },
+  {
+   "word": "hirnfrost",
+   "pos": "noun",
+   "text": "ból głowy od zimna (pot.)"
+  },
+  {
+   "word": "hitzeglocke",
+   "pos": "noun",
+   "text": "kopuła ciepła"
+  },
+  {
+   "word": "hochfinanz",
+   "pos": "noun",
+   "text": "wielka finansjera"
+  },
+  {
+   "word": "hochfrequenzhandel",
+   "pos": "noun",
+   "text": "handel wysokiej częstotliwości"
+  },
+  {
+   "word": "hochgeschwindigkeit",
+   "pos": "noun",
+   "text": "duża prędkość"
+  },
+  {
+   "word": "hochgeschwindigkeitsnetz",
+   "pos": "noun",
+   "text": "sieć kolei dużych prędkości"
+  },
+  {
+   "word": "hochgeschwindigkeitsverkehr",
+   "pos": "noun",
+   "text": "kolej dużych prędkości, ruch szybkobieżny"
+  },
+  {
+   "word": "hochheimer",
+   "pos": "noun",
+   "text": "mieszkaniec Hochheim"
+  },
+  {
+   "word": "hochheimerin",
+   "pos": "noun",
+   "text": "mieszkanka Hochheim"
+  },
+  {
+   "word": "hometrainer",
+   "pos": "noun",
+   "text": "rowerek stacjonarny, domowy przyrząd treningowy"
+  },
+  {
+   "word": "homogamie",
+   "pos": "noun",
+   "text": "homogamia"
+  },
+  {
+   "word": "homotoxin",
+   "pos": "noun",
+   "text": "homotoksyna, toksyna dla człowieka"
+  },
+  {
+   "word": "honigschleuder",
+   "pos": "noun",
+   "text": "miodarka"
+  },
+  {
+   "word": "hotelküche",
+   "pos": "noun",
+   "text": "kuchnia hotelowa (pomieszczenie); kuchnia hotelowa (jedzenie)"
+  },
+  {
+   "word": "hundeviech",
+   "pos": "noun",
+   "text": "psisko (pot., pejor.)"
+  },
+  {
+   "word": "hundevieh",
+   "pos": "noun",
+   "text": "psisko (pot., pejor.)"
+  },
+  {
+   "word": "hundsviech",
+   "pos": "noun",
+   "text": "psisko (pot., pejor.)"
+  },
+  {
+   "word": "hundsvieh",
+   "pos": "noun",
+   "text": "psisko (pot., pejor.)"
+  },
+  {
+   "word": "hunter",
+   "pos": "noun",
+   "text": "angielski pies myśliwski; koń myśliwski"
+  },
+  {
+   "word": "hustenreiz",
+   "pos": "noun",
+   "text": "drapanie w gardle, chęć kaszlu"
+  },
+  {
+   "word": "hyphidrose",
+   "pos": "noun",
+   "text": "niedopotliwość (med.)"
+  },
+  {
+   "word": "hähnchenbollen",
+   "pos": "noun",
+   "text": "udko kurczaka (reg.)"
+  },
+  {
+   "word": "hähnchenschenkel",
+   "pos": "noun",
+   "text": "udko kurczaka"
+  },
+  {
+   "word": "hämatologe",
+   "pos": "noun",
+   "text": "hematolog"
+  },
+  {
+   "word": "hämhidrose",
+   "pos": "noun",
+   "text": "krwawe poty (med.)"
+  },
+  {
+   "word": "hämhidrosis",
+   "pos": "noun",
+   "text": "krwawe poty (med.)"
+  },
+  {
+   "word": "hämopathie",
+   "pos": "noun",
+   "text": "choroba krwi (med.)"
+  },
+  {
+   "word": "höchstalter",
+   "pos": "noun",
+   "text": "maksymalny wiek, granica wieku"
+  },
+  {
+   "word": "höchstbeitrag",
+   "pos": "noun",
+   "text": "składka maksymalna"
+  },
+  {
+   "word": "höchstform",
+   "pos": "noun",
+   "text": "szczytowa forma"
+  },
+  {
+   "word": "höchstgebot",
+   "pos": "noun",
+   "text": "najwyższa oferta"
+  },
+  {
+   "word": "höchstgewicht",
+   "pos": "noun",
+   "text": "maksymalna waga, limit wagi; najwyższa waga (udział)"
+  },
+  {
+   "word": "höchststrafe",
+   "pos": "noun",
+   "text": "najwyższa kara, kara maksymalna"
+  },
+  {
+   "word": "hüttschlager",
+   "pos": "noun",
+   "text": "mieszkaniec Hüttschlag"
+  },
+  {
+   "word": "hüttschlagerin",
+   "pos": "noun",
+   "text": "mieszkanka Hüttschlag"
+  },
+  {
+   "word": "idumäer",
+   "pos": "noun",
+   "text": "Idumejczyk (hist.)"
+  },
+  {
+   "word": "immanenz",
+   "pos": "noun",
+   "text": "immanencja"
+  },
+  {
+   "word": "imperfektform",
+   "pos": "noun",
+   "text": "forma czasu przeszłego prostego"
+  },
+  {
+   "word": "infinitivgruppe",
+   "pos": "noun",
+   "text": "konstrukcja bezokolicznikowa"
+  },
+  {
+   "word": "informationsparadoxon",
+   "pos": "noun",
+   "text": "paradoks informacyjny czarnych dziur (fiz.); paradoks informacji Arrowa (ekon.)"
+  },
+  {
+   "word": "innenring",
+   "pos": "noun",
+   "text": "obwodnica śródmiejska, wewnętrzna obwodnica; pierścień wewnętrzny"
+  },
+  {
+   "word": "innenstadtring",
+   "pos": "noun",
+   "text": "obwodnica śródmiejska"
+  },
+  {
+   "word": "intimus",
+   "pos": "noun",
+   "text": "bliski przyjaciel, powiernik (książk., żart.)"
+  },
+  {
+   "word": "introversion",
+   "pos": "noun",
+   "text": "introwersja"
+  },
+  {
+   "word": "iranist",
+   "pos": "noun",
+   "text": "iranista"
+  },
+  {
+   "word": "ironisieren",
+   "pos": "verb",
+   "text": "ironizować"
+  },
+  {
+   "word": "italianist",
+   "pos": "noun",
+   "text": "italianista"
+  },
+  {
+   "word": "jenaer",
+   "pos": "noun",
+   "text": "mieszkaniec Jeny"
+  },
+  {
+   "word": "jenaerin",
+   "pos": "noun",
+   "text": "mieszkanka Jeny"
+  },
+  {
+   "word": "jibbit",
+   "pos": "noun",
+   "text": "skręt, joint (pot., reg.)"
+  },
+  {
+   "word": "jobticket",
+   "pos": "noun",
+   "text": "bilet pracowniczy"
+  },
+  {
+   "word": "judäer",
+   "pos": "noun",
+   "text": "Judejczyk, mieszkaniec Judei"
+  },
+  {
+   "word": "judäität",
+   "pos": "noun",
+   "text": "żydowskość"
+  },
+  {
+   "word": "jugendanwaltschaft",
+   "pos": "noun",
+   "text": "prokuratura dla nieletnich (reg.)"
+  },
+  {
+   "word": "jugendkriminalität",
+   "pos": "noun",
+   "text": "przestępczość nieletnich"
+  },
+  {
+   "word": "jumper",
+   "pos": "noun",
+   "text": "sweter, pulower"
+  },
+  {
+   "word": "jumpstyle",
+   "pos": "noun",
+   "text": "jumpstyle (taniec)"
+  },
+  {
+   "word": "juxtaponieren",
+   "pos": "verb",
+   "text": "zestawiać, zestawić (książk.)"
+  },
+  {
+   "word": "juxtaposition",
+   "pos": "noun",
+   "text": "zestawienie, jukstapozycja (książk.)"
+  },
+  {
+   "word": "kabelzug",
+   "pos": "noun",
+   "text": "linka wiązania narciarskiego, cięgno"
+  },
+  {
+   "word": "kacka",
+   "pos": "noun",
+   "text": "kupa, kupka (dziec.)"
+  },
+  {
+   "word": "kaffeesudlesen",
+   "pos": "noun",
+   "text": "tasseografia, wróżenie z fusów (reg.); wróżenie z fusów kawy (reg.)"
+  },
+  {
+   "word": "kakibaum",
+   "pos": "noun",
+   "text": "hurma wschodnia, drzewo kaki (bot.)"
+  },
+  {
+   "word": "kakidrose",
+   "pos": "noun",
+   "text": "cuchnące poty (med.)"
+  },
+  {
+   "word": "kakidrosis",
+   "pos": "noun",
+   "text": "cuchnące poty (med.)"
+  },
+  {
+   "word": "kakophoniker",
+   "pos": "noun",
+   "text": "kompozytor muzyki kakofonicznej"
+  },
+  {
+   "word": "kalibration",
+   "pos": "noun",
+   "text": "kalibracja"
+  },
+  {
+   "word": "kamelott",
+   "pos": "noun",
+   "text": "kamlot (tkanina)"
+  },
+  {
+   "word": "kantonalgericht",
+   "pos": "noun",
+   "text": "sąd kantonalny (reg.)"
+  },
+  {
+   "word": "kantonalmatch",
+   "pos": "noun",
+   "text": "zawody kantonalne (reg.)"
+  },
+  {
+   "word": "kantonalpartei",
+   "pos": "noun",
+   "text": "partia kantonalna"
+  },
+  {
+   "word": "kantonalverfassung",
+   "pos": "noun",
+   "text": "konstytucja kantonu"
+  },
+  {
+   "word": "kantonsgericht",
+   "pos": "noun",
+   "text": "sąd kantonalny (reg.)"
+  },
+  {
+   "word": "kettenrad",
+   "pos": "noun",
+   "text": "zębatka łańcuchowa, koło łańcuchowe (techn.)"
+  },
+  {
+   "word": "kindel",
+   "pos": "noun",
+   "text": "rozmnóżka, odrost (bot.)"
+  },
+  {
+   "word": "kirchenfabrik",
+   "pos": "noun",
+   "text": "fabryka kościelna"
+  },
+  {
+   "word": "kirschmarmelade",
+   "pos": "noun",
+   "text": "dżem wiśniowy"
+  },
+  {
+   "word": "klagseinbringung",
+   "pos": "noun",
+   "text": "wniesienie pozwu (praw., reg.)"
+  },
+  {
+   "word": "klappsessel",
+   "pos": "noun",
+   "text": "składany fotel, krzesło składane"
+  },
+  {
+   "word": "kleinküche",
+   "pos": "noun",
+   "text": "aneks kuchenny, mała kuchnia"
+  },
+  {
+   "word": "knallerbsenstrauch",
+   "pos": "noun",
+   "text": "śnieguliczka (bot.)"
+  },
+  {
+   "word": "kochbenzin",
+   "pos": "noun",
+   "text": "benzyna do kuchenek"
+  },
+  {
+   "word": "kocherbenzin",
+   "pos": "noun",
+   "text": "benzyna do kuchenek"
+  },
+  {
+   "word": "kohlensäureblase",
+   "pos": "noun",
+   "text": "bąbelek dwutlenku węgla"
+  },
+  {
+   "word": "kolonialisieren",
+   "pos": "verb",
+   "text": "kolonizować, skolonizować"
+  },
+  {
+   "word": "komparieren",
+   "pos": "verb",
+   "text": "porównywać, porównać (przestarz.)"
+  },
+  {
+   "word": "konjakpflanze",
+   "pos": "noun",
+   "text": "dziwidło Riviera, konjac (bot.)"
+  },
+  {
+   "word": "konjakwurzel",
+   "pos": "noun",
+   "text": "korzeń konjac"
+  },
+  {
+   "word": "konzerni",
+   "pos": "noun",
+   "text": "menedżer korporacyjny (pot., reg.)"
+  },
+  {
+   "word": "kopfballduell",
+   "pos": "noun",
+   "text": "pojedynek główkowy (sport.)"
+  },
+  {
+   "word": "kopierpapier",
+   "pos": "noun",
+   "text": "papier do kserokopiarki"
+  },
+  {
+   "word": "korallenbaum",
+   "pos": "noun",
+   "text": "drzewo koralowe, erytryna (bot.)"
+  },
+  {
+   "word": "krabbelviech",
+   "pos": "noun",
+   "text": "robal, robactwo (pot.)"
+  },
+  {
+   "word": "krabbelvieh",
+   "pos": "noun",
+   "text": "robal, robactwo (pot.)"
+  },
+  {
+   "word": "kracher",
+   "pos": "noun",
+   "text": "staruch (pot., pejor.); petarda (pot.)"
+  },
+  {
+   "word": "kraftmaschine",
+   "pos": "noun",
+   "text": "maszyna napędowa, silnik (techn.)"
+  },
+  {
+   "word": "krankenhausessen",
+   "pos": "noun",
+   "text": "jedzenie szpitalne"
+  },
+  {
+   "word": "kreatürlichkeit",
+   "pos": "noun",
+   "text": "bycie stworzeniem"
+  },
+  {
+   "word": "kreierung",
+   "pos": "noun",
+   "text": "kreowanie, stworzenie"
+  },
+  {
+   "word": "kreiswichs",
+   "pos": "noun",
+   "text": "wzajemna adoracja (wulg.)"
+  },
+  {
+   "word": "kryptologe",
+   "pos": "noun",
+   "text": "kryptolog"
+  },
+  {
+   "word": "kuchenrezept",
+   "pos": "noun",
+   "text": "przepis na ciasto"
+  },
+  {
+   "word": "kumpe",
+   "pos": "noun",
+   "text": "kumpel, kompan (przestarz.)"
+  },
+  {
+   "word": "kunsteislauf",
+   "pos": "noun",
+   "text": "łyżwiarstwo figurowe"
+  },
+  {
+   "word": "käfigkampf",
+   "pos": "noun",
+   "text": "walka w klatce"
+  },
+  {
+   "word": "käfigkämpfer",
+   "pos": "noun",
+   "text": "zawodnik walk w klatce"
+  },
+  {
+   "word": "kältekopfschmerz",
+   "pos": "noun",
+   "text": "ból głowy od zimna"
+  },
+  {
+   "word": "königswarthaer",
+   "pos": "noun",
+   "text": "mieszkaniec Königswarthy"
+  },
+  {
+   "word": "königswarthaerin",
+   "pos": "noun",
+   "text": "mieszkanka Königswarthy"
+  },
+  {
+   "word": "köpfler",
+   "pos": "noun",
+   "text": "główka, strzał głową (reg.)"
+  },
+  {
+   "word": "körberlgeld",
+   "pos": "noun",
+   "text": "dodatkowy zarobek, dochód na boku (reg.)"
+  },
+  {
+   "word": "körperschaftssteuer",
+   "pos": "noun",
+   "text": "podatek od osób prawnych"
+  },
+  {
+   "word": "künzelsauer",
+   "pos": "noun",
+   "text": "mieszkaniec Künzelsau"
+  },
+  {
+   "word": "künzelsauerin",
+   "pos": "noun",
+   "text": "mieszkanka Künzelsau"
+  },
+  {
+   "word": "labertasche",
+   "pos": "noun",
+   "text": "gaduła (pot., pejor.)"
+  },
+  {
+   "word": "ladenlokal",
+   "pos": "noun",
+   "text": "lokal handlowy; sklep"
+  },
+  {
+   "word": "landfahrer",
+   "pos": "noun",
+   "text": "włóczęga, wędrowiec (euf.)"
+  },
+  {
+   "word": "landküche",
+   "pos": "noun",
+   "text": "kuchnia wiejska"
+  },
+  {
+   "word": "lavash",
+   "pos": "noun",
+   "text": "lawasz"
+  },
+  {
+   "word": "lebensweisheit",
+   "pos": "noun",
+   "text": "mądrość życiowa"
+  },
+  {
+   "word": "leberleiden",
+   "pos": "noun",
+   "text": "przewlekła choroba wątroby"
+  },
+  {
+   "word": "leberstein",
+   "pos": "noun",
+   "text": "kamień wątrobowy (med.)"
+  },
+  {
+   "word": "leerrauchen",
+   "pos": "verb",
+   "text": "wypalać, wypalić (cały zapas)"
+  },
+  {
+   "word": "leerstehen",
+   "pos": "verb",
+   "text": "stać pustką, być niezamieszkanym"
+  },
+  {
+   "word": "lehrküche",
+   "pos": "noun",
+   "text": "kuchnia szkoleniowa"
+  },
+  {
+   "word": "leichtbenzin",
+   "pos": "noun",
+   "text": "benzyna lekka, eter naftowy"
+  },
+  {
+   "word": "lemberger",
+   "pos": "noun",
+   "text": "mieszkaniec Lwowa"
+  },
+  {
+   "word": "lembergerin",
+   "pos": "noun",
+   "text": "mieszkanka Lwowa"
+  },
+  {
+   "word": "lichtdom",
+   "pos": "noun",
+   "text": "katedra światła"
+  },
+  {
+   "word": "lidl",
+   "pos": "noun",
+   "text": "supermarket Lidl"
+  },
+  {
+   "word": "liebesdienst",
+   "pos": "noun",
+   "text": "przysługa (książk.)"
+  },
+  {
+   "word": "limnologe",
+   "pos": "noun",
+   "text": "limnolog"
+  },
+  {
+   "word": "longline",
+   "pos": "noun",
+   "text": "uderzenie wzdłuż linii (sport.)"
+  },
+  {
+   "word": "luftkampfkommando",
+   "pos": "noun",
+   "text": "dowództwo lotnictwa bojowego"
+  },
+  {
+   "word": "lynchmob",
+   "pos": "noun",
+   "text": "tłum linczujący"
+  },
+  {
+   "word": "lästermaul",
+   "pos": "noun",
+   "text": "obmawiacz, plotkarz (pot.)"
+  },
+  {
+   "word": "makartbouquet",
+   "pos": "noun",
+   "text": "bukiet z suszonych kwiatów"
+  },
+  {
+   "word": "mandäer",
+   "pos": "noun",
+   "text": "mandejczyk"
+  },
+  {
+   "word": "manichäer",
+   "pos": "noun",
+   "text": "manichejczyk"
+  },
+  {
+   "word": "markthalle",
+   "pos": "noun",
+   "text": "hala targowa"
+  },
+  {
+   "word": "markttag",
+   "pos": "noun",
+   "text": "dzień targowy"
+  },
+  {
+   "word": "massaliot",
+   "pos": "noun",
+   "text": "mieszkaniec Massalii (hist.)"
+  },
+  {
+   "word": "mathelehrer",
+   "pos": "noun",
+   "text": "nauczyciel matematyki (pot.)"
+  },
+  {
+   "word": "matutin",
+   "pos": "noun",
+   "text": "nocna modlitwa brewiarzowa"
+  },
+  {
+   "word": "mausrutschen",
+   "pos": "verb",
+   "text": "omsknąć się myszką, źle kliknąć (pot.)"
+  },
+  {
+   "word": "meldeamt",
+   "pos": "noun",
+   "text": "biuro meldunkowe"
+  },
+  {
+   "word": "menschenbild",
+   "pos": "noun",
+   "text": "obraz człowieka"
+  },
+  {
+   "word": "messrad",
+   "pos": "noun",
+   "text": "koło pomiarowe, drogomierz"
+  },
+  {
+   "word": "methämoglobin",
+   "pos": "noun",
+   "text": "methemoglobina (med.)"
+  },
+  {
+   "word": "methämoglobinämie",
+   "pos": "noun",
+   "text": "methemoglobinemia (med.)"
+  },
+  {
+   "word": "mietpreis",
+   "pos": "noun",
+   "text": "czynsz, cena najmu"
+  },
+  {
+   "word": "mietpreisbremse",
+   "pos": "noun",
+   "text": "limit podwyżek czynszów, hamulec czynszowy"
+  },
+  {
+   "word": "mietwucher",
+   "pos": "noun",
+   "text": "lichwa czynszowa (pejor.); lichwiarski czynsz (pejor.)"
+  },
+  {
+   "word": "mietwucherer",
+   "pos": "noun",
+   "text": "lichwiarz czynszowy (pejor.)"
+  },
+  {
+   "word": "milchschaum",
+   "pos": "noun",
+   "text": "pianka mleczna"
+  },
+  {
+   "word": "millionengeschäft",
+   "pos": "noun",
+   "text": "interes wart miliony"
+  },
+  {
+   "word": "miniküche",
+   "pos": "noun",
+   "text": "aneks kuchenny, minikuchnia"
+  },
+  {
+   "word": "mittelmacht",
+   "pos": "noun",
+   "text": "mocarstwo średnie; państwo centralne (hist.)"
+  },
+  {
+   "word": "mittelstaat",
+   "pos": "noun",
+   "text": "państwo średniej wielkości"
+  },
+  {
+   "word": "moggen",
+   "pos": "verb",
+   "text": "przyćmiewać urodą, deklasować (pot.)"
+  },
+  {
+   "word": "mohnbeugel",
+   "pos": "noun",
+   "text": "rogalik z makiem (reg.)"
+  },
+  {
+   "word": "mohnsamen",
+   "pos": "noun",
+   "text": "mak, ziarno maku"
+  },
+  {
+   "word": "mormonentulpe",
+   "pos": "noun",
+   "text": "kalochortus (bot.)"
+  },
+  {
+   "word": "movieren",
+   "pos": "verb",
+   "text": "tworzyć formę żeńską, odmieniać przez rodzaje (jęz.)"
+  },
+  {
+   "word": "mäusken",
+   "pos": "noun",
+   "text": "myszka (reg.); myszka, kochanie (reg.)"
+  },
+  {
+   "word": "möbelpolitur",
+   "pos": "noun",
+   "text": "politura do mebli"
+  },
+  {
+   "word": "nachbau",
+   "pos": "noun",
+   "text": "odtworzenie, rekonstrukcja; replika, kopia, imitacja"
+  },
+  {
+   "word": "nachbauer",
+   "pos": "noun",
+   "text": "odtwórca, naśladowca; twórca replik"
+  },
+  {
+   "word": "nachgang",
+   "pos": "noun",
+   "text": "uzupełnienie, dodatek (urz.)"
+  },
+  {
+   "word": "nachtreten",
+   "pos": "verb",
+   "text": "kopać przeciwnika po akcji (sport.); dokopywać, dokopać (pot.)"
+  },
+  {
+   "word": "naumburger",
+   "pos": "noun",
+   "text": "mieszkaniec Naumburga"
+  },
+  {
+   "word": "naumburgerin",
+   "pos": "noun",
+   "text": "mieszkanka Naumburga"
+  },
+  {
+   "word": "neonazistin",
+   "pos": "noun",
+   "text": "neonazistka"
+  },
+  {
+   "word": "netzwerker",
+   "pos": "noun",
+   "text": "networker, osoba nawiązująca kontakty"
+  },
+  {
+   "word": "nichtwähler",
+   "pos": "noun",
+   "text": "niegłosujący"
+  },
+  {
+   "word": "niederspritzen",
+   "pos": "verb",
+   "text": "powalać, powalić strumieniem; nadmiernie opryskiwać"
+  },
+  {
+   "word": "novemberpogrom",
+   "pos": "noun",
+   "text": "noc kryształowa (hist.)"
+  },
+  {
+   "word": "nuklidkarte",
+   "pos": "noun",
+   "text": "tablica nuklidów"
+  },
+  {
+   "word": "nussbeugel",
+   "pos": "noun",
+   "text": "rogalik z orzechami (reg.)"
+  },
+  {
+   "word": "nusserl",
+   "pos": "noun",
+   "text": "orzeszek (reg.); nalewka orzechowa (reg.)"
+  },
+  {
+   "word": "oberleitungsbus",
+   "pos": "noun",
+   "text": "trolejbus"
+  },
+  {
+   "word": "offensivfoul",
+   "pos": "noun",
+   "text": "faul w ataku (sport.)"
+  },
+  {
+   "word": "oktanzahl",
+   "pos": "noun",
+   "text": "liczba oktanowa"
+  },
+  {
+   "word": "oogamie",
+   "pos": "noun",
+   "text": "oogamia (biol.)"
+  },
+  {
+   "word": "oologie",
+   "pos": "noun",
+   "text": "oologia (zool.)"
+  },
+  {
+   "word": "opferthese",
+   "pos": "noun",
+   "text": "teza o Austrii jako ofierze (hist.)"
+  },
+  {
+   "word": "ophthalmologe",
+   "pos": "noun",
+   "text": "oftalmolog, okulista (med.)"
+  },
+  {
+   "word": "orangenmarmelade",
+   "pos": "noun",
+   "text": "dżem pomarańczowy, marmolada pomarańczowa"
+  },
+  {
+   "word": "organizer",
+   "pos": "noun",
+   "text": "terminarz, organizer; organizer elektroniczny"
+  },
+  {
+   "word": "outdoorbekleidung",
+   "pos": "noun",
+   "text": "odzież outdoorowa, odzież turystyczna"
+  },
+  {
+   "word": "panikkauf",
+   "pos": "noun",
+   "text": "zakupy w panice, panika zakupowa"
+  },
+  {
+   "word": "parahidrose",
+   "pos": "noun",
+   "text": "zaburzenie pocenia się (med.)"
+  },
+  {
+   "word": "parallelmarkt",
+   "pos": "noun",
+   "text": "rynek równoległy"
+  },
+  {
+   "word": "patschhand",
+   "pos": "noun",
+   "text": "łapka, rączka (pot.); rączka dziecka (pot.)"
+  },
+  {
+   "word": "pdk",
+   "pos": "noun",
+   "text": "skrzynia dwusprzęgłowa Porsche (techn.)"
+  },
+  {
+   "word": "pendelverkehr",
+   "pos": "noun",
+   "text": "komunikacja wahadłowa, kursy wahadłowe; dojazdy do pracy"
+  },
+  {
+   "word": "pendule",
+   "pos": "noun",
+   "text": "zegar wahadłowy"
+  },
+  {
+   "word": "penduluhr",
+   "pos": "noun",
+   "text": "zegar wahadłowy"
+  },
+  {
+   "word": "pendüle",
+   "pos": "noun",
+   "text": "zegar wahadłowy"
+  },
+  {
+   "word": "perfektform",
+   "pos": "noun",
+   "text": "forma czasu Perfekt"
+  },
+  {
+   "word": "persimone",
+   "pos": "noun",
+   "text": "hurma wirginijska; persymona"
+  },
+  {
+   "word": "pfarrwerfener",
+   "pos": "noun",
+   "text": "mieszkaniec Pfarrwerfen"
+  },
+  {
+   "word": "pfarrwerfenerin",
+   "pos": "noun",
+   "text": "mieszkanka Pfarrwerfen"
+  },
+  {
+   "word": "pferdedecke",
+   "pos": "noun",
+   "text": "derka, gruby koc"
+  },
+  {
+   "word": "pflaumenmarmelade",
+   "pos": "noun",
+   "text": "powidła śliwkowe, dżem śliwkowy"
+  },
+  {
+   "word": "phrasieren",
+   "pos": "verb",
+   "text": "frazować (muz.)"
+  },
+  {
+   "word": "phrasierung",
+   "pos": "noun",
+   "text": "frazowanie (muz.)"
+  },
+  {
+   "word": "pikkolo",
+   "pos": "noun",
+   "text": "pikolo, flet piccolo"
+  },
+  {
+   "word": "pinienzapfen",
+   "pos": "noun",
+   "text": "szyszka pinii"
+  },
+  {
+   "word": "piston",
+   "pos": "noun",
+   "text": "kornet"
+  },
+  {
+   "word": "placen",
+   "pos": "verb",
+   "text": "umieszczać, umieścić (pot.)"
+  },
+  {
+   "word": "plastid",
+   "pos": "noun",
+   "text": "plastyd (biol.)"
+  },
+  {
+   "word": "plexus",
+   "pos": "noun",
+   "text": "splot (med.)"
+  },
+  {
+   "word": "plusquamperfektform",
+   "pos": "noun",
+   "text": "forma czasu zaprzeszłego"
+  },
+  {
+   "word": "pofeln",
+   "pos": "verb",
+   "text": "kopcić, palić papierosy (pot., reg.)"
+  },
+  {
+   "word": "pogromnacht",
+   "pos": "noun",
+   "text": "noc pogromu, noc kryształowa"
+  },
+  {
+   "word": "pokalspiel",
+   "pos": "noun",
+   "text": "mecz pucharowy (sport.)"
+  },
+  {
+   "word": "polardorsch",
+   "pos": "noun",
+   "text": "dorsz arktyczny (zool.)"
+  },
+  {
+   "word": "poloch",
+   "pos": "noun",
+   "text": "dziurka w pupie, odbyt (pot.)"
+  },
+  {
+   "word": "polykrise",
+   "pos": "noun",
+   "text": "polikryzys"
+  },
+  {
+   "word": "polyploidie",
+   "pos": "noun",
+   "text": "poliploidalność (biol.)"
+  },
+  {
+   "word": "praktikumsplatz",
+   "pos": "noun",
+   "text": "miejsce praktyk, miejsce stażu"
+  },
+  {
+   "word": "praxishandbuch",
+   "pos": "noun",
+   "text": "podręcznik praktyczny"
+  },
+  {
+   "word": "preiselbeermarmelade",
+   "pos": "noun",
+   "text": "konfitura z borówek brusznic; sos z borówek"
+  },
+  {
+   "word": "pressing",
+   "pos": "noun",
+   "text": "pressing (sport.)"
+  },
+  {
+   "word": "privatrezept",
+   "pos": "noun",
+   "text": "recepta prywatna"
+  },
+  {
+   "word": "promovend",
+   "pos": "noun",
+   "text": "doktorant"
+  },
+  {
+   "word": "pronominaladjektiv",
+   "pos": "noun",
+   "text": "przymiotnik zaimkowy"
+  },
+  {
+   "word": "provisor",
+   "pos": "noun",
+   "text": "administrator parafii (reg.); farmaceuta, aptekarz (reg.)"
+  },
+  {
+   "word": "präsensform",
+   "pos": "noun",
+   "text": "forma czasu teraźniejszego"
+  },
+  {
+   "word": "präteritumform",
+   "pos": "noun",
+   "text": "forma czasu przeszłego, forma Präteritum"
+  },
+  {
+   "word": "psychokrimi",
+   "pos": "noun",
+   "text": "kryminał psychologiczny, thriller psychologiczny (pot.)"
+  },
+  {
+   "word": "psychopathologie",
+   "pos": "noun",
+   "text": "psychopatologia"
+  },
+  {
+   "word": "ptolemäer",
+   "pos": "noun",
+   "text": "Ptolemeida, Lagida (hist.)"
+  },
+  {
+   "word": "punktrechnung",
+   "pos": "noun",
+   "text": "mnożenie i dzielenie"
+  },
+  {
+   "word": "puppenküche",
+   "pos": "noun",
+   "text": "kuchnia dla lalek"
+  },
+  {
+   "word": "pupperl",
+   "pos": "noun",
+   "text": "laleczka (reg.); laleczka, ślicznotka (pot., reg.)"
+  },
+  {
+   "word": "qualitätsprüfung",
+   "pos": "noun",
+   "text": "kontrola jakości"
+  },
+  {
+   "word": "quatschkopf",
+   "pos": "noun",
+   "text": "gaduła, pleciuga (pot., pejor.)"
+  },
+  {
+   "word": "quittenbaum",
+   "pos": "noun",
+   "text": "pigwa (drzewo)"
+  },
+  {
+   "word": "quittenbrot",
+   "pos": "noun",
+   "text": "galaretka z pigwy, pasta z pigwy"
+  },
+  {
+   "word": "quittenmarmelade",
+   "pos": "noun",
+   "text": "dżem z pigwy"
+  },
+  {
+   "word": "radtour",
+   "pos": "noun",
+   "text": "wycieczka rowerowa"
+  },
+  {
+   "word": "rauchbarkeit",
+   "pos": "noun",
+   "text": "przydatność do palenia"
+  },
+  {
+   "word": "raucherei",
+   "pos": "noun",
+   "text": "ciągłe palenie (pejor.)"
+  },
+  {
+   "word": "rauftragen",
+   "pos": "verb",
+   "text": "wnosić, wnieść (pot.)"
+  },
+  {
+   "word": "raustragen",
+   "pos": "verb",
+   "text": "wynosić, wynieść (pot.)"
+  },
+  {
+   "word": "rechaud",
+   "pos": "noun",
+   "text": "podgrzewacz do potraw; kuchenka gazowa (reg.)"
+  },
+  {
+   "word": "rechtsmittel",
+   "pos": "noun",
+   "text": "środek odwoławczy (praw.)"
+  },
+  {
+   "word": "referee",
+   "pos": "noun",
+   "text": "sędzia, sędzia ringowy (sport.)"
+  },
+  {
+   "word": "regierungsumbildung",
+   "pos": "noun",
+   "text": "rekonstrukcja rządu"
+  },
+  {
+   "word": "regionalverkehr",
+   "pos": "noun",
+   "text": "komunikacja regionalna, ruch regionalny"
+  },
+  {
+   "word": "reichsanwaltschaft",
+   "pos": "noun",
+   "text": "prokuratura Rzeszy (hist.)"
+  },
+  {
+   "word": "reichskommissariat",
+   "pos": "noun",
+   "text": "urząd komisarza Rzeszy (hist.); komisariat Rzeszy (hist.)"
+  },
+  {
+   "word": "reinbenzin",
+   "pos": "noun",
+   "text": "benzyna ekstrakcyjna"
+  },
+  {
+   "word": "reinigungsbenzin",
+   "pos": "noun",
+   "text": "benzyna ekstrakcyjna"
+  },
+  {
+   "word": "reisehandbuch",
+   "pos": "noun",
+   "text": "przewodnik turystyczny"
+  },
+  {
+   "word": "reiskuchen",
+   "pos": "noun",
+   "text": "ciasto ryżowe"
+  },
+  {
+   "word": "reispflanze",
+   "pos": "noun",
+   "text": "ryż (roślina)"
+  },
+  {
+   "word": "reißfeder",
+   "pos": "noun",
+   "text": "grafion"
+  },
+  {
+   "word": "reparaturwerkstatt",
+   "pos": "noun",
+   "text": "warsztat naprawczy"
+  },
+  {
+   "word": "reparaturwerkstätte",
+   "pos": "noun",
+   "text": "warsztat naprawczy (książk.)"
+  },
+  {
+   "word": "rettungsmaßnahme",
+   "pos": "noun",
+   "text": "środek ratunkowy; akcja ratunkowa"
+  },
+  {
+   "word": "revolverschnauze",
+   "pos": "noun",
+   "text": "niewyparzony język (pot.); pyskacz (pot.)"
+  },
+  {
+   "word": "rheinhessen",
+   "pos": "noun",
+   "text": "Hesja Nadreńska"
+  },
+  {
+   "word": "richterlichkeit",
+   "pos": "noun",
+   "text": "sędziowski charakter"
+  },
+  {
+   "word": "ringbahn",
+   "pos": "noun",
+   "text": "kolej obwodowa"
+  },
+  {
+   "word": "ringstraße",
+   "pos": "noun",
+   "text": "ulica okrężna, obwodnica śródmiejska"
+  },
+  {
+   "word": "rockalbum",
+   "pos": "noun",
+   "text": "album rockowy"
+  },
+  {
+   "word": "rockbarde",
+   "pos": "noun",
+   "text": "bard rockowy"
+  },
+  {
+   "word": "rockfan",
+   "pos": "noun",
+   "text": "fan rocka"
+  },
+  {
+   "word": "rockfestival",
+   "pos": "noun",
+   "text": "festiwal rockowy"
+  },
+  {
+   "word": "rockformation",
+   "pos": "noun",
+   "text": "zespół rockowy"
+  },
+  {
+   "word": "rockhistorie",
+   "pos": "noun",
+   "text": "historia rocka"
+  },
+  {
+   "word": "rockikone",
+   "pos": "noun",
+   "text": "ikona rocka"
+  },
+  {
+   "word": "rockjazz",
+   "pos": "noun",
+   "text": "jazz-rock"
+  },
+  {
+   "word": "rockkonzert",
+   "pos": "noun",
+   "text": "koncert rockowy"
+  },
+  {
+   "word": "rockmusical",
+   "pos": "noun",
+   "text": "musical rockowy"
+  },
+  {
+   "word": "rockmusiker",
+   "pos": "noun",
+   "text": "muzyk rockowy"
+  },
+  {
+   "word": "rockoper",
+   "pos": "noun",
+   "text": "opera rockowa"
+  },
+  {
+   "word": "rockröhre",
+   "pos": "noun",
+   "text": "wokalistka rockowa z pazurem (pot.)"
+  },
+  {
+   "word": "rockspektakel",
+   "pos": "noun",
+   "text": "widowisko rockowe"
+  },
+  {
+   "word": "rockstar",
+   "pos": "noun",
+   "text": "gwiazda rocka"
+  },
+  {
+   "word": "rockszene",
+   "pos": "noun",
+   "text": "scena rockowa"
+  },
+  {
+   "word": "rocksänger",
+   "pos": "noun",
+   "text": "piosenkarz rockowy, wokalista rockowy"
+  },
+  {
+   "word": "rocktrio",
+   "pos": "noun",
+   "text": "trio rockowe"
+  },
+  {
+   "word": "romantisierung",
+   "pos": "noun",
+   "text": "romantyzowanie, idealizowanie"
+  },
+  {
+   "word": "rootkit",
+   "pos": "noun",
+   "text": "rootkit (inform.)"
+  },
+  {
+   "word": "ruheabteil",
+   "pos": "noun",
+   "text": "przedział ciszy"
+  },
+  {
+   "word": "runterhandeln",
+   "pos": "verb",
+   "text": "zbijać cenę, zbić cenę (pot.)"
+  },
+  {
+   "word": "runtertragen",
+   "pos": "verb",
+   "text": "znosić, znieść (pot.)"
+  },
+  {
+   "word": "rückenklinge",
+   "pos": "noun",
+   "text": "pałasz; szabla"
+  },
+  {
+   "word": "rückpass",
+   "pos": "noun",
+   "text": "podanie do tyłu (sport.)"
+  },
+  {
+   "word": "rückpassregel",
+   "pos": "noun",
+   "text": "zasada podania do bramkarza (sport.)"
+  },
+  {
+   "word": "rückraum",
+   "pos": "noun",
+   "text": "tyły, tył; strefa przed obroną (sport.)"
+  },
+  {
+   "word": "rückschlagspiel",
+   "pos": "noun",
+   "text": "gra z odbijaniem piłki (sport.); gem returnowy (sport.)"
+  },
+  {
+   "word": "saaltochter",
+   "pos": "noun",
+   "text": "kelnerka (reg., przestarz.)"
+  },
+  {
+   "word": "sabäer",
+   "pos": "noun",
+   "text": "Sabejczyk"
+  },
+  {
+   "word": "salonsozialist",
+   "pos": "noun",
+   "text": "salonowy socjalista (iron.)"
+  },
+  {
+   "word": "sandplatz",
+   "pos": "noun",
+   "text": "kort ziemny (sport.)"
+  },
+  {
+   "word": "satzpause",
+   "pos": "noun",
+   "text": "przerwa między setami (sport.)"
+  },
+  {
+   "word": "saunaaufguss",
+   "pos": "noun",
+   "text": "polewanie kamieni w saunie"
+  },
+  {
+   "word": "schaltzug",
+   "pos": "noun",
+   "text": "linka przerzutki (techn.)"
+  },
+  {
+   "word": "schellackpolitur",
+   "pos": "noun",
+   "text": "politura szelakowa"
+  },
+  {
+   "word": "schiffsküche",
+   "pos": "noun",
+   "text": "kuchnia okrętowa, kambuz"
+  },
+  {
+   "word": "schilderer",
+   "pos": "noun",
+   "text": "wytwórca tarcz (hist.); malarz szyldów (przestarz.)"
+  },
+  {
+   "word": "schlagerbarde",
+   "pos": "noun",
+   "text": "piosenkarz szlagierów (pejor.)"
+  },
+  {
+   "word": "schlagerl",
+   "pos": "noun",
+   "text": "lekkie uderzenie (reg.); udar mózgu (reg., pot.)"
+  },
+  {
+   "word": "schlagseite",
+   "pos": "noun",
+   "text": "przechył (mor.)"
+  },
+  {
+   "word": "schleppnetzfischerei",
+   "pos": "noun",
+   "text": "połów włokiem, trałowanie"
+  },
+  {
+   "word": "schmerzreiz",
+   "pos": "noun",
+   "text": "bodziec bólowy (med.)"
+  },
+  {
+   "word": "schmusebarde",
+   "pos": "noun",
+   "text": "wykonawca ckliwych piosenek (pejor.)"
+  },
+  {
+   "word": "schmusebär",
+   "pos": "noun",
+   "text": "misiaczek, przytulasek (pot.)"
+  },
+  {
+   "word": "schmusekater",
+   "pos": "noun",
+   "text": "pieszczoch, przytulasek (pot.)"
+  },
+  {
+   "word": "schmuser",
+   "pos": "noun",
+   "text": "pieszczoch (pot.); pochlebca (pot., pejor.)"
+  },
+  {
+   "word": "schnapperl",
+   "pos": "noun",
+   "text": "zatrzasek (reg.); zatrzask, zamek zatrzaskowy (reg.)"
+  },
+  {
+   "word": "schnellbahn",
+   "pos": "noun",
+   "text": "szybka kolej miejska"
+  },
+  {
+   "word": "schnellküche",
+   "pos": "noun",
+   "text": "szybkie gotowanie, szybkie danie; fast food"
+  },
+  {
+   "word": "scholaster",
+   "pos": "noun",
+   "text": "scholastyk (hist.)"
+  },
+  {
+   "word": "scholastiker",
+   "pos": "noun",
+   "text": "scholastyk (filoz.); pedant, kazuista (pejor.)"
+  },
+  {
+   "word": "schrankküche",
+   "pos": "noun",
+   "text": "kuchnia w szafie"
+  },
+  {
+   "word": "schulküche",
+   "pos": "noun",
+   "text": "kuchnia szkolna; pracownia kulinarna"
+  },
+  {
+   "word": "schusslinie",
+   "pos": "noun",
+   "text": "linia strzału"
+  },
+  {
+   "word": "schwanenlied",
+   "pos": "noun",
+   "text": "łabędzi śpiew (książk.)"
+  },
+  {
+   "word": "schwedenküche",
+   "pos": "noun",
+   "text": "kuchnia w standardzie szwedzkim"
+  },
+  {
+   "word": "sechzehner",
+   "pos": "noun",
+   "text": "szesnastka; pole karne (sport.)"
+  },
+  {
+   "word": "sechzehnmeterraum",
+   "pos": "noun",
+   "text": "pole karne (sport.)"
+  },
+  {
+   "word": "seebeine",
+   "pos": "noun",
+   "text": "oswojenie z kołysaniem statku (mor.)"
+  },
+  {
+   "word": "seehandbuch",
+   "pos": "noun",
+   "text": "locja (mor.)"
+  },
+  {
+   "word": "segenerteilung",
+   "pos": "noun",
+   "text": "udzielenie błogosławieństwa, błogosławieństwo"
+  },
+  {
+   "word": "sektglas",
+   "pos": "noun",
+   "text": "kieliszek do szampana"
+  },
+  {
+   "word": "sektkorken",
+   "pos": "noun",
+   "text": "korek od szampana"
+  },
+  {
+   "word": "semitist",
+   "pos": "noun",
+   "text": "semitysta"
+  },
+  {
+   "word": "sesseltanz",
+   "pos": "noun",
+   "text": "zabawa w krzesełka (reg.)"
+  },
+  {
+   "word": "sicherheitsgarantie",
+   "pos": "noun",
+   "text": "gwarancja bezpieczeństwa"
+  },
+  {
+   "word": "sichling",
+   "pos": "noun",
+   "text": "ciosa (zool.)"
+  },
+  {
+   "word": "sinzheimer",
+   "pos": "noun",
+   "text": "mieszkaniec Sinzheim"
+  },
+  {
+   "word": "sinzheimerin",
+   "pos": "noun",
+   "text": "mieszkanka Sinzheim"
+  },
+  {
+   "word": "smut",
+   "pos": "noun",
+   "text": "kucharz okrętowy, kok (mor.)"
+  },
+  {
+   "word": "socket",
+   "pos": "noun",
+   "text": "gniazdo sieciowe (techn.)"
+  },
+  {
+   "word": "sonnwendfeier",
+   "pos": "noun",
+   "text": "obchody przesilenia"
+  },
+  {
+   "word": "sopor",
+   "pos": "noun",
+   "text": "sopor, półśpiączka (med.)"
+  },
+  {
+   "word": "sorgeberechtigte",
+   "pos": "noun",
+   "text": "osoba sprawująca pieczę, opiekunka prawna (praw.)"
+  },
+  {
+   "word": "sorgeberechtigter",
+   "pos": "noun",
+   "text": "osoba sprawująca pieczę, opiekun prawny (praw.)"
+  },
+  {
+   "word": "sozialwohnung",
+   "pos": "noun",
+   "text": "mieszkanie socjalne"
+  },
+  {
+   "word": "spangenkrone",
+   "pos": "noun",
+   "text": "korona zamknięta"
+  },
+  {
+   "word": "spasmus",
+   "pos": "noun",
+   "text": "skurcz, spazm (med.)"
+  },
+  {
+   "word": "spatzerl",
+   "pos": "noun",
+   "text": "wróbelek (reg.); ptaszyna (reg.)"
+  },
+  {
+   "word": "spezialrezept",
+   "pos": "noun",
+   "text": "specjalny przepis"
+  },
+  {
+   "word": "splatterfilm",
+   "pos": "noun",
+   "text": "splatter, krwawy horror"
+  },
+  {
+   "word": "sprachcafé",
+   "pos": "noun",
+   "text": "kawiarnia językowa"
+  },
+  {
+   "word": "sprachenkontakt",
+   "pos": "noun",
+   "text": "kontakt językowy"
+  },
+  {
+   "word": "spritti",
+   "pos": "noun",
+   "text": "pijaczyna, moczymorda (pot., pejor., reg.)"
+  },
+  {
+   "word": "spritzbrett",
+   "pos": "noun",
+   "text": "osłona przeciwbłotna"
+  },
+  {
+   "word": "spritzwand",
+   "pos": "noun",
+   "text": "ściana czołowa, grodź (techn.)"
+  },
+  {
+   "word": "sprossenwand",
+   "pos": "noun",
+   "text": "drabinki gimnastyczne"
+  },
+  {
+   "word": "spurbreite",
+   "pos": "noun",
+   "text": "rozstaw szyn; rozstaw kół"
+  },
+  {
+   "word": "spurweite",
+   "pos": "noun",
+   "text": "rozstaw szyn; rozstaw kół"
+  },
+  {
+   "word": "stabelle",
+   "pos": "noun",
+   "text": "taboret (reg.)"
+  },
+  {
+   "word": "staberl",
+   "pos": "noun",
+   "text": "pałeczka, laseczka (reg.); Staberl (postać teatralna)"
+  },
+  {
+   "word": "stachelbeermarmelade",
+   "pos": "noun",
+   "text": "dżem agrestowy"
+  },
+  {
+   "word": "stadtküche",
+   "pos": "noun",
+   "text": "miejska kuchnia zbiorowa, jadłodajnia miejska"
+  },
+  {
+   "word": "stadtschnellbahn",
+   "pos": "noun",
+   "text": "szybka kolej miejska"
+  },
+  {
+   "word": "standardsituation",
+   "pos": "noun",
+   "text": "stały fragment gry (sport.)"
+  },
+  {
+   "word": "sternfahrt",
+   "pos": "noun",
+   "text": "rajd gwiaździsty"
+  },
+  {
+   "word": "strafmündigkeit",
+   "pos": "noun",
+   "text": "zdolność do odpowiedzialności karnej (praw.)"
+  },
+  {
+   "word": "strafmündigkeitsalter",
+   "pos": "noun",
+   "text": "wiek odpowiedzialności karnej"
+  },
+  {
+   "word": "straßenreinigung",
+   "pos": "noun",
+   "text": "oczyszczanie ulic"
+  },
+  {
+   "word": "streicheleinheit",
+   "pos": "noun",
+   "text": "pieszczota, przytulenie (pot., żart.); pochwała, połechtanie ego (pot., żart.)"
+  },
+  {
+   "word": "strichrechnung",
+   "pos": "noun",
+   "text": "dodawanie i odejmowanie"
+  },
+  {
+   "word": "strommast",
+   "pos": "noun",
+   "text": "słup wysokiego napięcia; słup energetyczny"
+  },
+  {
+   "word": "style",
+   "pos": "noun",
+   "text": "styl (żarg.)"
+  },
+  {
+   "word": "stylist",
+   "pos": "noun",
+   "text": "stylista"
+  },
+  {
+   "word": "stürmerfoul",
+   "pos": "noun",
+   "text": "faul w ataku (sport.)"
+  },
+  {
+   "word": "suppenrezept",
+   "pos": "noun",
+   "text": "przepis na zupę"
+  },
+  {
+   "word": "tagträumerei",
+   "pos": "noun",
+   "text": "marzenia na jawie, bujanie w obłokach"
+  },
+  {
+   "word": "tastenhandy",
+   "pos": "noun",
+   "text": "telefon z klawiaturą; prosty telefon"
+  },
+  {
+   "word": "telegraphist",
+   "pos": "noun",
+   "text": "telegrafista"
+  },
+  {
+   "word": "telemeter",
+   "pos": "noun",
+   "text": "dalmierz"
+  },
+  {
+   "word": "tellergericht",
+   "pos": "noun",
+   "text": "proste danie, danie na talerzu"
+  },
+  {
+   "word": "tempusform",
+   "pos": "noun",
+   "text": "forma czasu"
+  },
+  {
+   "word": "tender",
+   "pos": "noun",
+   "text": "tender"
+  },
+  {
+   "word": "teppichratte",
+   "pos": "noun",
+   "text": "mały piesek (pot., żart.); berbeć (pot., żart.)"
+  },
+  {
+   "word": "teufelsbraten",
+   "pos": "noun",
+   "text": "diablę, urwis (pot.)"
+  },
+  {
+   "word": "teufelszunge",
+   "pos": "noun",
+   "text": "dziwidło (bot.)"
+  },
+  {
+   "word": "texthandbuch",
+   "pos": "noun",
+   "text": "zbiór wzorów tekstów (inform.)"
+  },
+  {
+   "word": "thermophor",
+   "pos": "noun",
+   "text": "termofor"
+  },
+  {
+   "word": "tibetologe",
+   "pos": "noun",
+   "text": "tybetolog"
+  },
+  {
+   "word": "tiefkühler",
+   "pos": "noun",
+   "text": "zamrażarka (reg.)"
+  },
+  {
+   "word": "timbale",
+   "pos": "noun",
+   "text": "timbale, tymbalik (kulin.)"
+  },
+  {
+   "word": "tintenzeichnung",
+   "pos": "noun",
+   "text": "rysunek atramentem"
+  },
+  {
+   "word": "topfschnitt",
+   "pos": "noun",
+   "text": "fryzura na garnek"
+  },
+  {
+   "word": "tortenrezept",
+   "pos": "noun",
+   "text": "przepis na tort"
+  },
+  {
+   "word": "totalstau",
+   "pos": "noun",
+   "text": "całkowity korek, zator"
+  },
+  {
+   "word": "trapezoid",
+   "pos": "noun",
+   "text": "trapezoid"
+  },
+  {
+   "word": "trauerschleier",
+   "pos": "noun",
+   "text": "welon żałobny"
+  },
+  {
+   "word": "treibstoffkrise",
+   "pos": "noun",
+   "text": "kryzys paliwowy"
+  },
+  {
+   "word": "treibstoffmangel",
+   "pos": "noun",
+   "text": "niedobór paliwa"
+  },
+  {
+   "word": "trenchcoat",
+   "pos": "noun",
+   "text": "trencz"
+  },
+  {
+   "word": "triebwagen",
+   "pos": "noun",
+   "text": "wagon silnikowy, autobus szynowy; wagon silnikowy tramwaju"
+  },
+  {
+   "word": "trinkgelage",
+   "pos": "noun",
+   "text": "pijatyka, libacja"
+  },
+  {
+   "word": "trinkspiel",
+   "pos": "noun",
+   "text": "gra alkoholowa"
+  },
+  {
+   "word": "trockenschleuder",
+   "pos": "noun",
+   "text": "wirówka do bielizny"
+  },
+  {
+   "word": "trockenschleudern",
+   "pos": "noun",
+   "text": "wirowanie bielizny"
+  },
+  {
+   "word": "trockenschleudern",
+   "pos": "verb",
+   "text": "odwirowywać, odwirować"
+  },
+  {
+   "word": "tropenmediziner",
+   "pos": "noun",
+   "text": "lekarz medycyny tropikalnej"
+  },
+  {
+   "word": "trüsche",
+   "pos": "noun",
+   "text": "miętus (zool.)"
+  },
+  {
+   "word": "tschickautomat",
+   "pos": "noun",
+   "text": "automat z papierosami (pot., reg.)"
+  },
+  {
+   "word": "tschicken",
+   "pos": "verb",
+   "text": "palić papierosy (pot., reg.)"
+  },
+  {
+   "word": "tschicker",
+   "pos": "noun",
+   "text": "palacz (pot., reg.); palacz tytoniu (pot., reg.)"
+  },
+  {
+   "word": "tschickerei",
+   "pos": "noun",
+   "text": "palenie papierosów (pot., reg.)"
+  },
+  {
+   "word": "tschickstummel",
+   "pos": "noun",
+   "text": "niedopałek, pet (pot., reg.)"
+  },
+  {
+   "word": "turnüre",
+   "pos": "noun",
+   "text": "tiurniura; ogłada, obycie (przestarz., książk.)"
+  },
+  {
+   "word": "töpferarbeit",
+   "pos": "noun",
+   "text": "wyrób garncarski"
+  },
+  {
+   "word": "töpferofen",
+   "pos": "noun",
+   "text": "piec garncarski"
+  },
+  {
+   "word": "töpferwerkstatt",
+   "pos": "noun",
+   "text": "warsztat garncarski"
+  },
+  {
+   "word": "töpferwerkstätte",
+   "pos": "noun",
+   "text": "warsztat garncarski"
+  },
+  {
+   "word": "ubikation",
+   "pos": "noun",
+   "text": "kwatera wojskowa, koszary (przestarz., reg.)"
+  },
+  {
+   "word": "uferfiltrat",
+   "pos": "noun",
+   "text": "woda infiltracyjna, filtrat brzegowy"
+  },
+  {
+   "word": "umsasse",
+   "pos": "noun",
+   "text": "sąsiad (przestarz., reg.)"
+  },
+  {
+   "word": "umtragen",
+   "pos": "verb",
+   "text": "przepisywać, przepisać wpis (reg.); przenosić, przenieść dane"
+  },
+  {
+   "word": "unglücksursache",
+   "pos": "noun",
+   "text": "przyczyna wypadku"
+  },
+  {
+   "word": "universalie",
+   "pos": "noun",
+   "text": "powszechnik, uniwersalia (filoz.)"
+  },
+  {
+   "word": "unterdrücker",
+   "pos": "noun",
+   "text": "ciemiężca, gnębiciel (pejor.)"
+  },
+  {
+   "word": "unterleitung",
+   "pos": "noun",
+   "text": "przewód podziemny, zasilanie podziemne"
+  },
+  {
+   "word": "untertauerner",
+   "pos": "noun",
+   "text": "mieszkaniec Untertauern"
+  },
+  {
+   "word": "untertauernerin",
+   "pos": "noun",
+   "text": "mieszkanka Untertauern"
+  },
+  {
+   "word": "untoter",
+   "pos": "noun",
+   "text": "nieumarły"
+  },
+  {
+   "word": "urhidrose",
+   "pos": "noun",
+   "text": "pocenie się mocznikiem (med.)"
+  },
+  {
+   "word": "urkeimzelle",
+   "pos": "noun",
+   "text": "pierwotna komórka płciowa (biol.)"
+  },
+  {
+   "word": "urolalie",
+   "pos": "noun",
+   "text": "wulgaryzmy dotyczące moczu (książk.)"
+  },
+  {
+   "word": "verbindungsfähigkeit",
+   "pos": "noun",
+   "text": "zdolność łączenia"
+  },
+  {
+   "word": "vereinzeln",
+   "pos": "verb",
+   "text": "izolować, odizolować (książk.); przerywać, przerwać (rośliny)"
+  },
+  {
+   "word": "verfasserzeile",
+   "pos": "noun",
+   "text": "wiersz z nazwiskiem autora"
+  },
+  {
+   "word": "vergeistigen",
+   "pos": "verb",
+   "text": "uduchawiać, uduchowić"
+  },
+  {
+   "word": "vergnügungssteuer",
+   "pos": "noun",
+   "text": "podatek od rozrywek; podatek od luksusu"
+  },
+  {
+   "word": "verkasematuckeln",
+   "pos": "verb",
+   "text": "szczegółowo wyjaśniać, wyjaśnić (pot.)"
+  },
+  {
+   "word": "verkonsumieren",
+   "pos": "verb",
+   "text": "konsumować, skonsumować (pot.)"
+  },
+  {
+   "word": "verpichen",
+   "pos": "verb",
+   "text": "smołować, zasmołować"
+  },
+  {
+   "word": "verteidigungshaushalt",
+   "pos": "noun",
+   "text": "budżet obronny"
+  },
+  {
+   "word": "vertrauensverlust",
+   "pos": "noun",
+   "text": "utrata zaufania"
+  },
+  {
+   "word": "verätzen",
+   "pos": "verb",
+   "text": "oparzać, oparzyć chemicznie"
+  },
+  {
+   "word": "viechsarbeit",
+   "pos": "noun",
+   "text": "harówka (pot.)"
+  },
+  {
+   "word": "viechskerl",
+   "pos": "noun",
+   "text": "bydlak, brutal (pot., pejor.)"
+  },
+  {
+   "word": "vigil",
+   "pos": "noun",
+   "text": "wigilia, czuwanie nocne"
+  },
+  {
+   "word": "volksbegehren",
+   "pos": "noun",
+   "text": "inicjatywa ludowa"
+  },
+  {
+   "word": "volksfront",
+   "pos": "noun",
+   "text": "front ludowy"
+  },
+  {
+   "word": "volksheld",
+   "pos": "noun",
+   "text": "bohater narodowy"
+  },
+  {
+   "word": "volley",
+   "pos": "noun",
+   "text": "wolej (sport.)"
+  },
+  {
+   "word": "volleykracher",
+   "pos": "noun",
+   "text": "potężny wolej (sport., pot.)"
+  },
+  {
+   "word": "volleyschuss",
+   "pos": "noun",
+   "text": "strzał z woleja (sport.)"
+  },
+  {
+   "word": "volleystoß",
+   "pos": "noun",
+   "text": "proste uderzenie (bilard, reg.)"
+  },
+  {
+   "word": "vollstau",
+   "pos": "noun",
+   "text": "całkowity korek"
+  },
+  {
+   "word": "vollwertküche",
+   "pos": "noun",
+   "text": "kuchnia pełnowartościowa"
+  },
+  {
+   "word": "vorbauen",
+   "pos": "verb",
+   "text": "dobudowywać z przodu, dobudować z przodu; montować wstępnie, zmontować wstępnie"
+  },
+  {
+   "word": "vorbereitungsküche",
+   "pos": "noun",
+   "text": "kuchnia przygotowawcza"
+  },
+  {
+   "word": "vorderkappe",
+   "pos": "noun",
+   "text": "podnosek, nosek buta"
+  },
+  {
+   "word": "vorvergangenheitsform",
+   "pos": "noun",
+   "text": "forma czasu zaprzeszłego"
+  },
+  {
+   "word": "vorzukunft",
+   "pos": "noun",
+   "text": "czas przyszły dokonany"
+  },
+  {
+   "word": "voting",
+   "pos": "noun",
+   "text": "głosowanie (przez telefon, internet)"
+  },
+  {
+   "word": "wahlparty",
+   "pos": "noun",
+   "text": "wieczór wyborczy"
+  },
+  {
+   "word": "wallung",
+   "pos": "noun",
+   "text": "wrzenie; kipienie, bulgotanie"
+  },
+  {
+   "word": "warentrenner",
+   "pos": "noun",
+   "text": "separator przy kasie"
+  },
+  {
+   "word": "waschbenzin",
+   "pos": "noun",
+   "text": "benzyna ekstrakcyjna"
+  },
+  {
+   "word": "wassereinzugsgebiet",
+   "pos": "noun",
+   "text": "zlewnia, dorzecze"
+  },
+  {
+   "word": "wasserträger",
+   "pos": "noun",
+   "text": "nosiwoda"
+  },
+  {
+   "word": "wechselverb",
+   "pos": "noun",
+   "text": "czasownik o zmiennej rekcji (jęz.); czasownik z celownikiem lub biernikiem (jęz.)"
+  },
+  {
+   "word": "wegrauchen",
+   "pos": "verb",
+   "text": "wypalać, wypalić cudze papierosy (pot.); wypalać, wypalić cały zapas (pot.)"
+  },
+  {
+   "word": "wegzappen",
+   "pos": "verb",
+   "text": "przełączać, przełączyć kanał (pot.)"
+  },
+  {
+   "word": "weizenstärkekleister",
+   "pos": "noun",
+   "text": "klej ze skrobi pszennej"
+  },
+  {
+   "word": "weißenseer",
+   "pos": "noun",
+   "text": "mieszkaniec Weißensee"
+  },
+  {
+   "word": "wellness",
+   "pos": "noun",
+   "text": "wellness, dobre samopoczucie"
+  },
+  {
+   "word": "wellnessangebot",
+   "pos": "noun",
+   "text": "oferta wellness"
+  },
+  {
+   "word": "wellnesscenter",
+   "pos": "noun",
+   "text": "centrum wellness, spa"
+  },
+  {
+   "word": "wellnessen",
+   "pos": "verb",
+   "text": "relaksować się w spa"
+  },
+  {
+   "word": "welpenschutz",
+   "pos": "noun",
+   "text": "ochrona szczeniąt (zool.); taryfa ulgowa dla nowicjusza (przen.)"
+  },
+  {
+   "word": "welschlandjahr",
+   "pos": "noun",
+   "text": "rok w Romandii (reg.)"
+  },
+  {
+   "word": "weltdame",
+   "pos": "noun",
+   "text": "światowa dama"
+  },
+  {
+   "word": "weltuntergangsstimmung",
+   "pos": "noun",
+   "text": "nastrój końca świata"
+  },
+  {
+   "word": "werfener",
+   "pos": "noun",
+   "text": "mieszkaniec Werfen"
+  },
+  {
+   "word": "werfenerin",
+   "pos": "noun",
+   "text": "mieszkanka Werfen"
+  },
+  {
+   "word": "werfenwenger",
+   "pos": "noun",
+   "text": "mieszkaniec Werfenweng"
+  },
+  {
+   "word": "werfenwengerin",
+   "pos": "noun",
+   "text": "mieszkanka Werfenweng"
+  },
+  {
+   "word": "werksküche",
+   "pos": "noun",
+   "text": "kuchnia zakładowa"
+  },
+  {
+   "word": "wertpapierbörse",
+   "pos": "noun",
+   "text": "giełda papierów wartościowych"
+  },
+  {
+   "word": "wirtschaftsinformatiker",
+   "pos": "noun",
+   "text": "informatyk ekonomiczny"
+  },
+  {
+   "word": "wirtschaftszone",
+   "pos": "noun",
+   "text": "strefa ekonomiczna"
+  },
+  {
+   "word": "witwenschleier",
+   "pos": "noun",
+   "text": "welon wdowi"
+  },
+  {
+   "word": "wiwimacher",
+   "pos": "noun",
+   "text": "siusiak (pot.)"
+  },
+  {
+   "word": "wohlstandskrankheit",
+   "pos": "noun",
+   "text": "choroba cywilizacyjna"
+  },
+  {
+   "word": "wohnzimmerschrank",
+   "pos": "noun",
+   "text": "szafka do salonu, kredens"
+  },
+  {
+   "word": "wohnzimmertisch",
+   "pos": "noun",
+   "text": "stół do salonu, ława"
+  },
+  {
+   "word": "workcamp",
+   "pos": "noun",
+   "text": "obóz wolontariacki"
+  },
+  {
+   "word": "wurschtigkeit",
+   "pos": "noun",
+   "text": "obojętność, olewactwo (pot.)"
+  },
+  {
+   "word": "wurstigkeit",
+   "pos": "noun",
+   "text": "obojętność, olewactwo (pot.)"
+  },
+  {
+   "word": "wurstküche",
+   "pos": "noun",
+   "text": "wytwórnia wędlin; bar z kiełbaskami"
+  },
+  {
+   "word": "wäscheschleuder",
+   "pos": "noun",
+   "text": "wirówka do bielizny"
+  },
+  {
+   "word": "wümmet",
+   "pos": "noun",
+   "text": "winobranie (reg.)"
+  },
+  {
+   "word": "xenoglossie",
+   "pos": "noun",
+   "text": "ksenoglosja (psych.)"
+  },
+  {
+   "word": "youngtimer",
+   "pos": "noun",
+   "text": "youngtimer, młodszy klasyk"
+  },
+  {
+   "word": "zahlenmystik",
+   "pos": "noun",
+   "text": "mistyka liczb, numerologia"
+  },
+  {
+   "word": "zahnkranz",
+   "pos": "noun",
+   "text": "wieniec zębaty, koronka (techn.)"
+  },
+  {
+   "word": "zapferl",
+   "pos": "noun",
+   "text": "czopek, szyszeczka (reg.); języczek (reg.)"
+  },
+  {
+   "word": "zappelliese",
+   "pos": "noun",
+   "text": "wiercipięta (pot.)"
+  },
+  {
+   "word": "zapping",
+   "pos": "noun",
+   "text": "skakanie po kanałach, zapping (pot.)"
+  },
+  {
+   "word": "zeitabstand",
+   "pos": "noun",
+   "text": "odstęp czasu"
+  },
+  {
+   "word": "zellkernteilung",
+   "pos": "noun",
+   "text": "podział jądra komórkowego (biol.)"
+  },
+  {
+   "word": "zirruswolke",
+   "pos": "noun",
+   "text": "chmura pierzasta, cirrus (meteor.)"
+  },
+  {
+   "word": "zuckerplörre",
+   "pos": "noun",
+   "text": "przesłodzona lura, ulepek (pot., pejor.)"
+  },
+  {
+   "word": "zugstück",
+   "pos": "noun",
+   "text": "przebój teatralny, kasowy spektakl"
+  },
+  {
+   "word": "zukunftsform",
+   "pos": "noun",
+   "text": "czas przyszły, forma czasu przyszłego (gram.)"
+  },
+  {
+   "word": "zurammeln",
+   "pos": "verb",
+   "text": "zastawiać, zastawić, zagracać, zagracić (pot.)"
+  },
+  {
+   "word": "zurückbauen",
+   "pos": "verb",
+   "text": "przywracać, przywrócić do stanu pierwotnego (bud.); rozbierać, rozebrać, likwidować, zlikwidować (bud.)"
+  },
+  {
+   "word": "zurücktragen",
+   "pos": "verb",
+   "text": "odnosić, odnieść"
+  },
+  {
+   "word": "zusammenpfeifen",
+   "pos": "verb",
+   "text": "zwoływać, zwołać gwizdem; besztać, zbesztać (pot.)"
+  },
+  {
+   "word": "zusammenscheißen",
+   "pos": "verb",
+   "text": "opieprzać, opieprzyć (posp.)"
+  },
+  {
+   "word": "zusammenschiss",
+   "pos": "noun",
+   "text": "opieprz, ochrzan (posp.)"
+  },
+  {
+   "word": "zusammentragen",
+   "pos": "verb",
+   "text": "zbierać, zebrać, gromadzić, zgromadzić"
+  },
+  {
+   "word": "zweiheit",
+   "pos": "noun",
+   "text": "dwoistość"
+  },
+  {
+   "word": "zwetschgenkuchen",
+   "pos": "noun",
+   "text": "placek ze śliwkami"
+  },
+  {
+   "word": "ösiland",
+   "pos": "noun",
+   "text": "Austria (pot., żart.)"
+  },
+  {
+   "word": "überlebenschance",
+   "pos": "noun",
+   "text": "szansa przeżycia"
+  },
+  {
+   "word": "überlebensrezept",
+   "pos": "noun",
+   "text": "recepta na przetrwanie"
+  },
+  {
+   "word": "übertauchen",
+   "pos": "verb",
+   "text": "przetrzymywać, przetrzymać (reg.)"
+  },
+  {
+   "word": "überzuckern",
+   "pos": "verb",
+   "text": "przesładzać, przesłodzić; posypywać, posypać cukrem"
   }
  ]
 }
