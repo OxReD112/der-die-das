@@ -489,7 +489,7 @@
     "translation_en": "thus; consequently",
     "word_order_pattern": "somit · **Verb** · Subjekt · …",
     "example_de": "Alle Unterlagen sind vollständig. Somit kann der Antrag bearbeitet werden.",
-    "example_ru": "Все документы в порядке. Таким образом, заявление можно обработать.",
+    "example_ru": "Все документы собраны полностью. Таким образом, заявление можно обработать.",
     "example_en": "All the documents are complete. Thus, the application can be processed.",
     "notes_ru": [
       "Более официальный синоним deshalb."
@@ -1479,8 +1479,8 @@
     "example_de": "Hast du einen Stift dabei?",
     "example_ru": "У тебя есть с собой ручка?",
     "example_en": "Do you have a pen on you?",
-    "usage_note_ru": "dabei = da + bei (при этом). dabei haben — иметь при себе; dabei sein — участвовать. Подставляется вместо bei + вещь: Hilfst du mir bei der Arbeit? → Hilfst du mir dabei?",
-    "usage_note_en": "dabei = da + bei. dabei haben — to have on you; dabei sein — to be there, take part. It replaces bei + a thing: Hilfst du mir bei der Arbeit? → Hilfst du mir dabei?",
+    "usage_note_ru": "dabei = da + bei (при этом). dabeihaben (слитно) — иметь при себе; dabei sein — участвовать. Подставляется вместо bei + вещь: Hilfst du mir bei der Arbeit? → Hilfst du mir dabei?",
+    "usage_note_en": "dabei = da + bei. dabeihaben (one word) — to have on you; dabei sein — to be there, take part. It replaces bei + a thing: Hilfst du mir bei der Arbeit? → Hilfst du mir dabei?",
     "example_cloze": "Hast du einen Stift {{c1::dabei}}?"
   },
   {

@@ -23777,8 +23777,8 @@
     "example_cloze": "Für den Schal brauche ich weiche {{c1::Wolle}}.",
     "example_ru": "Для шарфа мне нужна мягкая шерстяная пряжа.",
     "example_en": "I need soft wool for the scarf.",
-    "plural_note_ru": "Множественное число Wollen используется в специальной речи. Шерсть как материал в обычной речи — в единственном числе; шерстяная ткань — без Plural.",
-    "plural_note_en": "The plural Wollen is technical. Wool as a material is normally singular; woollen fabric has no plural."
+    "plural_note_ru": "Множественное число Wollen используется в специальной речи. Шерсть как материал в обычной речи — в единственном числе.",
+    "plural_note_en": "The plural Wollen is technical. Wool as a material is normally singular."
   },
   {
     "id": "noun-1777",
@@ -50619,7 +50619,7 @@
     "translation_en": "reading",
     "example_de": "Abends entspannt sie sich am liebsten beim Lesen.",
     "example_cloze": "Abends entspannt sie sich am liebsten beim {{c1::Lesen}}.",
-    "example_ru": "Вечером она лучше всего отдыхает за чтением.",
+    "example_ru": "Вечером она больше всего любит отдыхать за чтением.",
     "example_en": "In the evening she likes best to relax with a book.",
     "derived_from": {
       "type": "Verb",
@@ -72299,7 +72299,7 @@
     "translation_en": "attention, care (archaic); (the figure) eight",
     "example_de": "Gib Acht, bei Glatteis sind die Stufen gefährlich!",
     "example_cloze": "Gib {{c1::Acht}}, bei Glatteis sind die Stufen gefährlich!",
-    "example_ru": "Осторожно, в гололёд ступеньки скользкие!",
+    "example_ru": "Осторожно, в гололёд ступеньки опасны!",
     "example_en": "Watch out, the steps are dangerous on black ice!",
     "usage_note_ru": "Только в выражениях: Acht geben (achtgeben) — быть внимательным; sich in Acht nehmen — остерегаться; etw. außer Acht lassen — упустить из виду, не учесть. Второе значение — цифра, фигура «восьмёрка»: die Form einer Acht; множественное число die Achten — только в этом значении. Не путать с числом acht — восемь.",
     "usage_note_en": "Only in phrases: Acht geben (achtgeben) — to pay attention; sich in Acht nehmen — to beware; etw. außer Acht lassen — to leave out of account, to disregard. Second meaning — the figure eight: die Form einer Acht; the plural die Achten only in this meaning. Do not confuse with the number acht — eight."

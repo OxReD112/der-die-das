@@ -534,7 +534,7 @@
     "forms": null,
     "forms_note_ru": "Разговорная слитная форма: ums = um das.",
     "forms_note_en": "Colloquial contracted form: ums = um das.",
-    "usage_note_ru": "Вокруг: um den Tisch (herum). Приблизительно: um Weihnachten — около Рождества. О чём: Es geht um Geld — речь идёт о деньгах. um … zu + инфинитив («чтобы») — это союз. Если um стоит в конце предложения при глаголе (Wir ziehen um), это часть глагола umziehen, а не предлог. Разница — на: Die Temperatur stieg um 5 Grad. — Температура поднялась на 5 градусов; um einen Millimeter zu kurz — на миллиметр короче.",
+    "usage_note_ru": "Вокруг: um den Tisch (herum). Приблизительно: um Weihnachten — около Рождества. О чём: Es geht um Geld — речь идёт о деньгах. um … zu + инфинитив («чтобы») — это союз. Если um стоит в конце предложения при глаголе (Wir ziehen um), это часть глагола umziehen, а не предлог. Разница — на: Die Temperatur stieg um 5 Grad. — Температура поднялась на 5 градусов; um einen Millimeter zu kurz — на миллиметр короче, чем нужно.",
     "usage_note_en": "Around: um den Tisch (herum). Approximately: um Weihnachten — around Christmas. About: Es geht um Geld — it is about money. um … zu + infinitive (in order to) is a conjunction. When um stands at the end of the clause with a verb (Wir ziehen um), it is part of the verb umziehen, not a preposition. A difference — by: Die Temperatur stieg um 5 Grad. — The temperature rose by 5 degrees; um einen Millimeter zu kurz — a millimetre too short.",
     "search_forms": [
       "um"
@@ -1239,7 +1239,7 @@
     "translation_ru": "вместо",
     "translation_en": "instead of",
     "example_de": "Statt eines Kuchens gab es Eis.",
-    "example_ru": "Вместо торта было мороженое.",
+    "example_ru": "Вместо пирога было мороженое.",
     "example_en": "Instead of a cake, there was ice cream.",
     "cases": [
       "Genitiv",

@@ -18709,8 +18709,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     const PERSONAL_OBJECT_WORD = /^(?:ich|du|er|sie|es|wir|ihr|mich|mir|dich|dir|ihn|ihm|uns|euch|ihnen|sich)$/u;
     function indefinitePronounBeforePreposition(word, context, candidates) {
       if (!Number.isInteger(context?.tokenOffset)) return null;
-      const pronoun = candidates.find(c => c.source === 'main' && canonicalPos(c.pos) === 'Pronomen' && norm(c.lemma) === 'ein');
-      if (!pronoun || !/^ein(?:e|er|es|en|em)$/u.test(norm(word))) return null;
+      // (kein the same way: Keiner aus Polen kam — class 1 item 6)
+      const stem = /^(k?ein)(?:e|er|es|en|em)$/u.exec(norm(word))?.[1];
+      const pronoun = stem && candidates.find(c => c.source === 'main' && canonicalPos(c.pos) === 'Pronomen' && norm(c.lemma) === stem);
+      if (!pronoun) return null;
       const sentence = String(context.sentence || ''), tokens = sharedTokens(sentence,'indefinitePronounBeforePreposition');
       const index = clickedTokenIndex(tokens,context.tokenOffset,word);
       // (the preposition in lower case — a capital noun spelled as a preposition is the noun: mit einer Kraft, daß …; Mac run 15.12)
@@ -18724,12 +18726,29 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (a word that may stand right before the noun of the prepositional object itself: a preposition, an article, a pronoun)
       // (only a personal pronoun — not a pronominal adjective with a pronoun card: eine für mich ganz andere Welt; reviewer 15.12)
       const objectWord = t => prepositionCardsByForm.has(t) || !!determinerFeatures(t) || PERSONAL_OBJECT_WORD.test(t);
+      // (the ending the ein-form asks of its attribute — eine: -e, keine: -e / -en, einen / einem / einer / eines …: -en)
+      const attributeEnding = {eine:/e$/u, keine:/(?:e|en)$/u}[norm(word)] || /en$/u;
+      // A word that may be the finite verb and is declined with another ending, standing outside a prepositional object, belongs to no
+      // group of the ein-form — it is the verb (Einer aus Polen verkaufte frisches Brot: einer would need verkauften); so is a finite form
+      // of the right ending whose next word, declined with a wrong ending, stands right before a capital noun (Eine aus Polen verkaufte
+      // frisches Brot). Inside a prepositional object — from a preposition, an article or a pronoun to its capital noun — the words have
+      // a noun of their own (eine mit der reparierten Uhr versteckte Notiz; eine von verletzten Soldaten gebaute Brücke); class 1 item 6.
+      const finiteAt = k => /^\p{Ll}/u.test(tokens[k][0]) && (verbAnalyses.get(norm(tokens[k][0])) || []).some(a => a.kind === 'finite');
+      const declinedAt = k => /^\p{Ll}/u.test(tokens[k][0]) && /(?:e|en|em|er|es)$/u.test(norm(tokens[k][0])) &&
+        ((modifiers.get(norm(tokens[k][0])) || []).length > 0 || (forms.get(norm(tokens[k][0])) || []).some(e => e.type === 'Adjektiv'));
+      let inObject = true;
       for (let j = index+2; j <= end; j++) {
         const t = tokens[j][0];
+        if (!inObject && finiteAt(j) && declinedAt(j)) {
+          if (!attributeEnding.test(norm(t))) break;
+          if (j + 2 <= end && /^\s+$/u.test(tokenGap(sentence,tokens,j,j+1)) && declinedAt(j+1) && !attributeEnding.test(norm(tokens[j+1][0])) &&
+            /^\p{Lu}/u.test(tokens[j+2][0])) break;
+        }
+        if (objectWord(norm(t))) inObject = true;
+        else if (/^\p{Lu}/u.test(t)) inObject = false;
         // (a finite form that is also a declined participle or adjective of our cards goes on — eine aus Spanien importierte süße Orange,
         // einer vor Jahren verkauften kleinen Firma; reviewer 15.12)
-        if (/^\p{Ll}/u.test(t) && (verbAnalyses.get(norm(t)) || []).some(a => a.kind === 'finite') && !(modifiers.get(norm(t)) || []).length &&
-          !(j < end && /^\p{Lu}/u.test(tokens[j+1][0]))) break;
+        if (finiteAt(j) && !(modifiers.get(norm(t)) || []).length && !(j < end && /^\p{Lu}/u.test(tokens[j+1][0]))) break;
         if (/^\p{Lu}/u.test(t) && /^\p{Ll}/u.test(tokens[j-1][0]) && !objectWord(norm(tokens[j-1][0]))) return null;
       }
       return {candidate:pronoun,evidence:'indefinite-pronoun-before-preposition'};
@@ -33620,7 +33639,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Release the sentence's shared context (and the partial sources when none is left).
       const release=()=>{if(--active.references===0)activeContexts.delete(sentence);if(!activeContexts.size)clearPartialSources();};
       // The pipeline of one tap: the resolution and every step after the card choice, in order (see above).
-      const pipeline=(w,c)=>warmOldMal(c).then(()=>resolveWithDiagnostics(w,c)).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>presentOverKonj2(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>oldMalParts(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>c?.noMirror?result:mirrorReflexiveParts(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>rarePluralSecond(w,c,result)).then(result=>pluralOnlyCard(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>particleVerbRow(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>requiredDativeJoined(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>attributeRow(w,c,result)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>ellipticAdjectiveOrVerb(w,c,result)).then(result=>rowStartNoun(w,c,result)).then(result=>abbreviationReadings(w,c,result)).then(result=>englishByParts(result));
+      const pipeline=(w,c)=>warmOldMal(c).then(()=>resolveWithDiagnostics(w,c)).then(result=>applyConstruction(w,c,result)).then(result=>temporalSense(w,c,result)).then(result=>soResumptive(w,c,result)).then(result=>particleOverVerb(w,c,result)).then(result=>modalParticle(w,c,result)).then(result=>imperativeParticle(w,c,result,pipeline)).then(result=>wohlEben(w,c,result)).then(result=>zuToo(w,c,result)).then(result=>woWhen(w,c,result)).then(result=>werRelative(w,c,result)).then(result=>wasEtwas(w,c,result)).then(result=>lauterOnly(w,c,result)).then(result=>wartImperative(w,c,result)).then(result=>weitereCard(w,c,result)).then(result=>unitAfterNumber(w,c,result)).then(result=>digitEnding(w,c,result)).then(result=>weiterComparative(w,c,result)).then(result=>deutschAdjective(w,c,result)).then(result=>konj1PastPair(w,c,result)).then(result=>presentOverKonj2(w,c,result)).then(result=>ordinalNounPair(w,c,result)).then(result=>letterAbbreviation(w,c,result)).then(result=>singleLetter(w,c,result)).then(result=>lightNounOverOther(w,c,result)).then(result=>brokenOffWord(w,c,result)).then(result=>smallFormRules(w,c,result)).then(result=>imperativeBeforeVerb(w,c,result)).then(result=>imperativeNoneChoice(w,c,result)).then(result=>doubleAccusativeChoice(w,c,result)).then(result=>oldMalParts(w,c,result)).then(result=>directionalParticle(w,c,result)).then(result=>colloquialParticleParts(w,c,result)).then(result=>separatedDirectional(w,c,result)).then(result=>becomeAdjective(w,c,result)).then(result=>seinOnlyBecome(w,c,result)).then(result=>participleManner(w,c,result)).then(result=>participleModifier(w,c,result)).then(result=>secondPersonAdjective(w,c,result)).then(result=>sichUnlinkedWindow(w,c,result)).then(result=>reflexiveFieldChoice(w,c,result)).then(result=>timeObjectWindow(w,c,result)).then(result=>reflexiveFirst(w,c,result)).then(result=>reflexiveSenseMarks(c,result)).then(result=>expressionPairChoice(w,c,result)).then(result=>seinCardNoState(w,c,result,pipeline)).then(result=>stateAuxiliaryFollows(w,c,result,pipeline)).then(result=>expressionVerb(c,result,pipeline)).then(result=>c?.noMirror?result:mirrorAuxiliary(w,c,result,pipeline)).then(result=>c?.noMirror?result:mirrorReflexiveParts(w,c,result,pipeline)).then(result=>seienDialect(w,c,result)).then(result=>twoParticlesStep(w,c,result,pipeline)).then(result=>comparativeCard(w,c,result)).then(result=>windowByForm(w,c,result)).then(result=>capitalAfterDeterminer(w,c,result)).then(result=>capitalAttributive(w,c,result)).then(result=>pluralOverBareRecord(w,c,result)).then(result=>rarePluralSecond(w,c,result)).then(result=>pluralOnlyCard(w,c,result)).then(result=>mitByNextWord(w,c,result)).then(result=>adjectiveAdverbTwin(w,c,result)).then(result=>langeAdverb(w,c,result)).then(result=>twinGenderByForm(w,c,result)).then(result=>oldDativeE(w,c,result)).then(result=>cheapSignCards(w,c,result)).then(result=>nameAfterTitle(w,c,result)).then(result=>eheConjunction(w,c,result)).then(result=>directionRequiredStep(w,c,result)).then(result=>noAccusativeStep(w,c,result)).then(result=>moegenPossibility(w,c,result)).then(result=>wiederParticle(w,c,result,pipeline)).then(result=>coordinationUnion(w,c,result,pipeline)).then(result=>particleVerbRow(w,c,result,pipeline)).then(result=>surnameAfterGivenName(w,c,result)).then(result=>requiredObjectSenseFirst(w,c,result)).then(result=>dativeSenseFirst(w,c,result)).then(result=>requiredDativeJoined(w,c,result)).then(result=>governedSenseFirst(w,c,result)).then(result=>prepMissingSensesLast(w,c,result)).then(result=>stateAlternative(w,c,result)).then(result=>windowChain(w,c,result)).then(result=>modalParticleLabel(w,c,result)).then(result=>participlePhrase(w,c,result)).then(result=>verblessPartVerb(w,c,result)).then(result=>pairWindowChoice(result)).then(result=>nounPairOnPreposition(c,result,pipeline)).then(result=>daFormNounPair(c,result)).then(result=>coordinatedAdjective(w,c,result,pipeline)).then(result=>attributeRow(w,c,result)).then(result=>twinParticiple(w,c,result)).then(result=>zuSpellingTwin(w,c,result)).then(result=>auxiliarySense(w,c,result)).then(result=>ellipticAdjectiveOrVerb(w,c,result)).then(result=>rowStartNoun(w,c,result)).then(result=>secondPlaceVerb(w,c,result)).then(result=>abbreviationReadings(w,c,result)).then(result=>englishByParts(result));
       // the first variant of a hyphen stub whose whole word is known; else «part of a word» for a function word, else.
       const known=r=>r&&r.status!=='unresolved'&&r.selected;
       // (E-Mail- und Telefonkontakt → E-Mail-Kontakt) a whole word with a hyphen that no dictionary lists is
@@ -35551,6 +35570,68 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const selected = nouns.length === 1 ? nouns[0] : null;
       return keepDecision(result, {...result, candidates:nouns, selected, preferred:selected, status:selected ? "resolved" : "ambiguous", evidence:"row-start-noun"},
         {outcome:selected ? "selected" : "window", rule:"row-start-noun", reason:"capital-member"});
+    }
+    // The second place of a main clause after a first field of one adverb (Abends, Dann, Heute) is the finite verb's: a word read both as a
+    // declined adjective and as a finite verb there — alone or in a row with und / oder or a comma (Abends leeren und kühlen Kellner die Gläser; Morgens leeren, kühlen Kellner Gläser; Dann
+    // leeren und spülen die Kellner die Gläser; Abends leeren sie die Gläser) — is the verb, when a pronoun of the Nominativ or a determiner
+    // follows the row (an adjective stands right before its noun) or no other word of the part may be its finite verb. Not after a first
+    // field that is no lone adverb (In leeren und kühlen Räumen …; Die leeren Gläser …), not where another finite verb follows (Ganz kleinen
+    // Kindern gibt man keine Nüsse) — class 1 item 4, advisor 18.12 / 22.12.
+    const NOMINATIVE_PERSONAL = /^(?:ich|du|er|sie|es|wir|ihr|man)$/u;
+    async function secondPlaceVerb(word, context, result) {
+      if (!/^\p{Ll}/u.test(String(word || "")) || !result?.selected || !context || !Number.isInteger(context.tokenOffset)) return result;
+      const sel = result.selected;
+      if (canonicalPos(sel.item?.type || sel.pos) !== "Adjektiv") return result;
+      const low = w => norm(w);
+      const verb = (result.candidates || []).find(c => canonicalPos(c.item?.type || c.pos) === "Verb" && !c.construction);
+      if (!verb) return result;
+      const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence, "secondPlaceVerb"), at = clickedTokenIndex(tokens, context.tokenOffset, word);
+      // Is token k a lower-case finite verb form (our verb rows and the external inflections)?
+      const finiteAt = async k => { if (!tokens[k] || !/^\p{Ll}/u.test(tokens[k][0])) return false;
+        try { return (await tokenAnalyses(tokens[k][0], undefined, "secondPlaceVerb")).some(a => a.kind === "finite"); } catch (_) { return false; } };
+      if (at < 1 || !await finiteAt(at)) return result;
+      const adjectiveVerb = async k => !!tokens[k] && ((forms.get(low(tokens[k][0])) || []).some(e => e.type === "Adjektiv") ||
+        modifiers.has(low(tokens[k][0]))) && await finiteAt(k);
+      // the row through und / oder or a comma (Abends leeren und kühlen …; Morgens leeren, kühlen Kellner Gläser): its first and last word
+      const before = async k => k >= 2 && /^(?:und|oder)$/u.test(tokens[k - 1][0]) && await adjectiveVerb(k - 2) ? k - 2 :
+        k >= 1 && /^\s*,\s*$/u.test(tokenGap(sentence, tokens, k - 1, k)) && await adjectiveVerb(k - 1) ? k - 1 : -1;
+      // (after und / oder a finite verb alone joins the row too — Dann leeren und spülen die Kellner …)
+      const after = async k => tokens[k + 1] && /^(?:und|oder)$/u.test(tokens[k + 1][0]) && await finiteAt(k + 2) ? k + 2 :
+        tokens[k + 1] && /^\s*,\s*$/u.test(tokenGap(sentence, tokens, k, k + 1)) && await adjectiveVerb(k + 1) ? k + 1 : -1;
+      let first = at, last = at;
+      for (let k = await before(first); k >= 0; k = await before(first)) first = k;
+      for (let k = await after(last); k >= 0; k = await after(last)) last = k;
+      // the first field: one capital word right before the row, at the start of a sentence or a part, an adverb by its cards
+      const field = first - 1;
+      if (field < 0) return result;
+      if (!/^\s+$/u.test(tokenGap(sentence, tokens, field, first)) || field > 0 && !/[.!?:;»«„“”"]\s*$/u.test(tokenGap(sentence, tokens, field - 1, field))) return result;
+      const cards = forms.get(low(tokens[field][0])) || [];
+      // (an adverb that is also the genitive of a noun — Morgens, Abends: des Morgens — is still the lone adverb of the first field)
+      if (!/^\p{Lu}\p{Ll}/u.test(tokens[field][0])) return result;
+      // (a word of no card of ours — Morgens — by the external dictionary: an adverb, perhaps also a noun)
+      let kinds = cards.map(e => e.type === "Adverb" ? "adv" : e.type === "Nomen" ? "noun" : "other");
+      if (!kinds.length) { try { kinds = ((await sourceLookup(tokens[field][0], "secondPlaceVerb", "reader")) || []).filter(g => !g.kind).map(g => g.pos === "adv" ? "adv" :
+        ["noun", "name"].includes(g.pos) ? "noun" : "other"); } catch (_) { kinds = []; } }
+      if (!kinds.includes("adv") || kinds.some(k => k === "other")) return result;
+      // (a determiner of our article cards — not a verb that begins like one: meinte, seinen; reviewer 22.12)
+      const determinerAt = k => !!tokens[k] && !!determinerFeatures(tokens[k][0]);
+      const pronounAt = k => !!tokens[k] && NOMINATIVE_PERSONAL.test(low(tokens[k][0]));
+      // the row's verb by form: a Nominativ pronoun or a determiner right after it — an adjective stands right before its noun (Abends
+      // leeren sie / die …). Otherwise another word of the sentence that may be its finite verb — past a comma too: Besonders kühlen Wein,
+      // der aus dem Keller kommt, trinkt er gern; Besonders kühlen Wein des Hauses trinkt er gern — keeps the adjective; with none, two
+      // groups after the row make it the verb (a noun and then a determiner, a pronoun or a noun: Abends leeren Kellner die Gläser;
+      // Morgens leeren, kühlen Kellner Gläser); one group or none (Nochmals lieben Dank!; Heute frischen Spargel!) — the window.
+      const nounAt = k => !!tokens[k] && /^\p{Lu}/u.test(tokens[k][0]) && joinedTokens(sentence, tokens, k - 1, k);
+      let reason = "pronoun-or-determiner-after";
+      if (!pronounAt(last + 1) && !determinerAt(last + 1)) {
+        for (let k = last + 1; k < tokens.length; k++) if (!determinerAt(k) && !pronounAt(k) && await finiteAt(k)) return result;
+        if (nounAt(last + 1) && joinedTokens(sentence, tokens, last + 1, last + 2) && (determinerAt(last + 2) || pronounAt(last + 2) || nounAt(last + 2)))
+          reason = "two-groups-no-other-verb";
+        else return keepDecision(result, {...result, selected:null, preferred:null, status:"ambiguous", evidence:"second-place-open"},
+          {outcome:"window", rule:"second-place-verb", reason:"no-finite-verb-by-form"});
+      }
+      return keepDecision(result, {...result, candidates:[verb, ...(result.candidates || []).filter(c => c !== verb)], selected:verb, preferred:verb, status:"resolved", evidence:"second-place-verb"},
+        {outcome:"selected", rule:"second-place-verb", reason});
     }
     async function abbreviationReadings(word, context, result) {
       const w = String(word || "");

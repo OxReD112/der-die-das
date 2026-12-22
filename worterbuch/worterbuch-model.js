@@ -93,11 +93,11 @@
 
   // The data files; a new batch of cards changes the version here (and this file's ?v= in index.html).
   const FILES = Object.freeze([
-    { file: "german-nouns.json", version: "202612212053-wn-z377-split-parts-1", type: "noun" },
-    { file: "german-verbs.json", version: "202612221640-wn-z378-reichen-bis-1", type: "verb" },
+    { file: "german-nouns.json", version: "202612221921-wn-z393-uk-review-fixes-1", type: "noun" },
+    { file: "german-verbs.json", version: "202612221921-wn-z393-uk-review-fixes-1", type: "verb" },
     { file: "german-adjectives.json", version: "202612162209-wn-z362-gewachsen-dativ-1", type: "adjective" },
-    { file: "german-adverbs.json", version: "202612191040-wn-z367-b1b2-2", type: "adverb" },
-    { file: "german-conjunctions.json", version: "20261206-zzzzzz-z317b-als-2", type: "conjunction" },
+    { file: "german-adverbs.json", version: "202612221921-wn-z393-uk-review-fixes-1", type: "adverb" },
+    { file: "german-conjunctions.json", version: "202612221921-wn-z393-uk-review-fixes-1", type: "conjunction" },
     { file: "german-pronouns.json", version: "202612132006-wn-z346-setzen-ausser-es-1", type: "pronoun" },
     { file: "german-prepositions.json", version: "20261206-zzzzzz-z317b-als-2", type: "preposition" },
     // function words: each card keeps its own type (particle, adverb …); those for the book reader only are worterbuch_hidden

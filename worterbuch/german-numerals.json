@@ -600,7 +600,7 @@
     },
     "forms_note_ru": "Склоняется как прилагательное: dritte, dritten, dritter, drittes, drittem. На письме часто цифрой с точкой: der 3. Mai.",
     "forms_note_en": "Declines like an adjective: dritte, dritten, dritter, drittes, drittem. Often written as a figure with a full stop: der 3. Mai.",
-    "usage_note_ru": "Неправильная форма: dritte, а не dreite. Остальные порядковые числительные: до 19 прибавляется -te (vierte, fünfte; но siebte, achte), с 20 — -ste (zwanzigste).",
+    "usage_note_ru": "Особая форма (не по общему правилу): dritte, а не dreite. Остальные порядковые числительные: до 19 прибавляется -te (vierte, fünfte; но siebte, achte), с 20 — -ste (zwanzigste).",
     "usage_note_en": "Irregular form: dritte, not dreite. Other ordinals: up to 19 add -te (vierte, fünfte; but siebte, achte), from 20 add -ste (zwanzigste).",
     "search_forms": [
       "dritte",

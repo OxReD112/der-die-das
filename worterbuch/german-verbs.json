@@ -2015,8 +2015,8 @@
       "example_de": "Keine Sorge, der Schlüssel wird sich schon finden.",
       "example_ru": "Не волнуйся, ключ найдётся.",
       "example_en": "Don't worry, the key will turn up.",
-      "note_ru": "Sie fand sich plötzlich allein im Wald wieder. — Она вдруг оказалась одна в лесу. das wird sich finden — там видно будет.",
-      "note_en": "Sie fand sich plötzlich allein im Wald wieder. — Suddenly she found herself alone in the forest. das wird sich finden — we'll see."
+      "note_ru": "Sie fand sich plötzlich allein im Wald wieder. — Она вдруг оказалась одна в лесу (это sich wiederfinden). das wird sich finden — там видно будет.",
+      "note_en": "Sie fand sich plötzlich allein im Wald wieder. — Suddenly she found herself alone in the forest (this is sich wiederfinden). das wird sich finden — we'll see."
     }
   },
   {
@@ -3387,7 +3387,7 @@
       },
       {
         "pattern": "über + Akkusativ",
-        "note_ru": "высказывать мнение о ком-либо или чём-либо",
+        "note_ru": "думать (что-либо), быть (какого-либо) мнения о ком-либо или чём-либо",
         "note_en": "to have or express an opinion about someone or something"
       }
     ],
@@ -8613,7 +8613,7 @@
   {
     "id": "verb-158",
     "infinitive": "laufen",
-    "translation_ru": "бегать, бежать; идти (пешком), идти (о делах, фильме); работать (о приборе), действовать (о сроке); течь (о воде)",
+    "translation_ru": "бегать, бежать; идти (пешком), идти (о делах, фильме); работать (о приборе), действовать (о договоре); течь (о воде)",
     "translation_en": "to run; to walk, to go (of things), to be on (of a film); to be on (of a machine), to run (of a contract); to run (of water)",
     "auxiliary": "sein",
     "example_de": "Ich laufe jeden Morgen fünf Kilometer.",
@@ -132728,7 +132728,7 @@
     "id": "verb-2734",
     "infinitive": "hängenlassen",
     "translation_ru": "(разг.) подвести, бросить (в беде); (sich hängen lassen) раскиснуть, опустить руки; (букв.) оставить висеть",
-    "translation_en": "(colloquial) to let sb down, to leave sb in the lurch; (sich ~) to let oneself go; (lit.) to leave hanging",
+    "translation_en": "(colloquial) to let sb down, to leave sb in the lurch; (sich hängen lassen) to let oneself go; (lit.) to leave hanging",
     "auxiliary": "haben",
     "usage_note_ru": "Чаще раздельно: hängen lassen. Perfekt: hat hängen lassen (реже hängen gelassen). Кого — Akkusativ: Lass mich nicht hängen! — Не подведи меня! Буквально: Lass das Bild ruhig hängen. — Оставь картину висеть. Den Kopf hängen lassen — повесить голову, приуныть.",
     "usage_note_en": "More often two words: hängen lassen. Perfect: hat hängen lassen (less often hängen gelassen). Whom — Akkusativ: Lass mich nicht hängen! — Don't let me down! Literally: Lass das Bild ruhig hängen. — Just leave the picture hanging. Den Kopf hängen lassen — to hang one's head, to be downcast.",
