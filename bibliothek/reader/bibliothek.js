@@ -1063,7 +1063,7 @@
     // 08.11.2026 (speed chat): the reader loads worterbuch/reader/ — the cards without their examples and notes (built from
     // worterbuch/german-*.json by dev/bibliothek/scripts/build-reader-dictionaries.cjs, same version); the details come with
     // the reference card (ensureCardDetails). A file in the old form (a list of cards) is read as before.
-    const versionOf = path => path === "german-light.json" ? "202612221412-wn-z387-bip-thw-1" : path === "german-function-words.json" ? "202612221412-wn-z384-monthsdot-1" : path === "german-verbs.json" ? "202612221255-wn-z375-erklaeren-3" : path === "german-nouns.json" ? "202612212053-wn-z377-split-parts-1" : ["german-adjectives.json","german-adjective-adverbs.json"].includes(path) ? "202612162209-wn-z362-gewachsen-dativ-1" : path === "german-adverbs.json" ? "202612191040-wn-z367-b1b2-2" : path === "german-expressions.json" ? "202612221255-expr-b375" : path === "german-pronouns.json" ? "202612132006-wn-z346-setzen-ausser-es-1" : path === "german-numerals.json" ? "20261129-wn-x265-case-names-1" : ["german-conjunctions.json","german-prepositions.json"].includes(path) ? "202612191040-wn-z367-b1b2-2" : "20261129-wn-x265-case-names-1";
+    const versionOf = path => path === "german-light.json" ? "202612221602-wn-z388-gastronom-1" : path === "german-function-words.json" ? "202612221412-wn-z384-monthsdot-1" : path === "german-verbs.json" ? "202612221255-wn-z375-erklaeren-3" : path === "german-nouns.json" ? "202612212053-wn-z377-split-parts-1" : ["german-adjectives.json","german-adjective-adverbs.json"].includes(path) ? "202612162209-wn-z362-gewachsen-dativ-1" : path === "german-adverbs.json" ? "202612191040-wn-z367-b1b2-2" : path === "german-expressions.json" ? "202612221255-expr-b375" : path === "german-pronouns.json" ? "202612132006-wn-z346-setzen-ausser-es-1" : path === "german-numerals.json" ? "20261129-wn-x265-case-names-1" : ["german-conjunctions.json","german-prepositions.json"].includes(path) ? "202612191040-wn-z367-b1b2-2" : "20261129-wn-x265-case-names-1";
     const get = path => dataFetch(`../worterbuch/reader/${path}?v=${versionOf(path)}`).then(r => { if (!r.ok) throw new Error("dictionary load failed"); return r.json(); })
       .then(data => { if (Array.isArray(data)) return data;
         if (data?.format_version !== 1 || !Array.isArray(data.entries) || !(data.details_parts >= 1)) throw new Error("dictionary load failed");
@@ -1383,7 +1383,9 @@
       // none — English), the German heading in German; ru / en: no lang here, as before
       packLangs();
       paintActiveWord(state.selected, view.spans);
-      popupAmbiguous = state.ambiguous;
+      // (a window the view shows as a whole record — the window of a word's splits with its whole Russian record — takes a bookmark, as a word
+      // nothing splits: view.bookmark)
+      popupAmbiguous = state.ambiguous && !view.bookmark;
       // G57 (user 24.10.2026): no bookmark while no variant is chosen (it would save a word without a meaning).
       $("popover-bookmark").hidden = !view.bookmark;
       renderChoices(view);
@@ -1482,6 +1484,8 @@
       await window.BibliothekPackTranslations?.enrich(resolution,language,findEntry);
       if (request !== lookupRequest || revision !== languageRevision || popupLanguage() !== language) return;
       renderSelection();
+      // (the language may make a window a whole record that takes a bookmark — the window of a word's splits in Russian)
+      refreshBookmark(request);
       if (!$sheet.hidden && (selectedEntry || detailParts.length)) renderDictionaryDetails();
     };
     notes.ontoggle = () => { if (request === lookupRequest) renderSelection(); };

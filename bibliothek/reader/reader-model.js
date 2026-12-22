@@ -186,11 +186,15 @@
     // Reflexive link of the tapped pronoun: shown only when the resolver confirmed it.
     const pronounLink = referencePronoun && reflexive?.construction && reflexive.construction.confidence !== "tentative" && !reflexive.reflexiveUnconfirmed &&
       reflexive.construction.verb && reflexive.construction.pronoun ? reflexive.construction : null;
+    // the window of a word's splits with a whole record of the word in this language (Festspielhaus «театр…» in Russian): the record is shown,
+    // as for a word nothing splits, and no window — the resolver's choice stays as it is for the other languages
+    const wholeOfSplits = !candidate && resolution.evidence === "word-formation-ways" && !!D.wholeCard?.(resolution, word, lang);
     let model;
     if (referencePronoun) model = pronounModel(state, { lang, cardLang, pronounLink });
     else if (candidate) model = D.card(resolution, candidate, { word, language: cardLang, lookup: findEntry, confirmed: userConfirmed });
-    // (advisor + user 10.11) a whole Russian record of a word nothing else knows (Russian interface only)
-    else if (!resolution.candidates.length && D.wholeCard?.(resolution, word, lang)) model = D.wholeCard(resolution, word, lang);
+    // (advisor + user 10.11) a whole Russian record of a word nothing else knows (Russian interface only); so too a word the resolver reads
+    // only as the window of its splits (wholeOfSplits)
+    else if ((!resolution.candidates.length || wholeOfSplits) && D.wholeCard?.(resolution, word, lang)) model = D.wholeCard(resolution, word, lang);
     else model = emptyModel(state, { lang, cardLang, T });
     // G57 (user 24.10.2026): «ещё N значений» opens the hidden meanings here, in the popup (the card, one line of a card of parts,
     // one part of «состав»); the full card is asked only while something is open
@@ -214,7 +218,7 @@
     const helpEntry = model.helpEntry || null;
     const partEntries = model.lines ? model.lines.map(l => l.helpEntry).filter((e, i, all) => e && all.findIndex(o => o?.id === e.id) === i) : [];
     // the variants («Другие значения»): each a small card, as it would read once chosen (reference, section 2)
-    const displayed = D.alternatives(resolution, candidate, cardLang).filter(row => !showPronounSummary || !isPronoun(row.candidate));
+    const displayed = wholeOfSplits ? [] : D.alternatives(resolution, candidate, cardLang).filter(row => !showPronounSummary || !isPronoun(row.candidate));
     const choices = displayed.map(({ candidate: c, text, language, segments }) => {
       const card = D.card(resolution, c, { word, language: cardLang, lookup: findEntry, confirmed: true });
       // (Ч4, advisor 17.11) an English row: «английский: » (ru), the pack's mark «English: » (a pack language) — as the card
@@ -246,7 +250,7 @@
       help: { shown: !!(helpEntry || partEntries.length), text: referencePronoun ? T("Pronoun reference", "Справка о местоимениях") : T("Dictionary details", "Словарная справка") },
       // the words lit with the tapped one (links chat, advisor 15.11: a window keeps the chain of its verb — resolver windowChain)
       spans: referencePronoun || candidate?.construction || candidate?.prepositionLink || candidate?.compound ? model.spans : !candidate && resolution.chain ? resolution.chain.spans : undefined,
-      bookmark: !state.ambiguous,
+      bookmark: !state.ambiguous || wholeOfSplits,
       alternatives: { rows: choices, choosing: state.ambiguous, closed: referencePronoun },
       source: { shown: mainUsesExternal || alternativesUseExternal, byCard: mainUsesExternal },
       articles: {

@@ -9357,5 +9357,29 @@
   "pos": "noun",
   "translation_ru": "Федеральное агентство технической помощи (Германия, помощь при катастрофах)",
   "translation_en": "Federal Agency for Technical Relief (Germany, disaster relief)"
+ },
+ {
+  "id": "light-0682",
+  "word": "Hi-Fi",
+  "pos": "noun",
+  "translation_ru": "Hi-Fi, высокое качество воспроизведения звука",
+  "translation_en": "hi-fi, high fidelity"
+ },
+ {
+  "id": "light-0683",
+  "word": "Sci-Fi",
+  "pos": "noun",
+  "gender": "f",
+  "translation_ru": "научная фантастика",
+  "translation_en": "sci-fi, science fiction"
+ },
+ {
+  "id": "light-0679",
+  "word": "Gastronom",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Gastronomen",
+  "translation_ru": "ресторатор, владелец ресторана",
+  "translation_en": "restaurateur, restaurant owner"
  }
 ]

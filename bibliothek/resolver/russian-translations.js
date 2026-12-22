@@ -348,18 +348,31 @@
     // (advisor 9.12: Wolfswurz «аконит», not «Wolf + Wurz»). A word without any reading: the record of the part of speech its spelling allows (a capital — a noun
     // first; lowercase — not a noun). A record whose meanings are all names (Mölln «Мёльн») is not taken.
     const plainMeanings = r => r && r.meanings.filter(m => !(r.names || []).includes(m)).length ? r : null;
-    await Promise.all(resolution.candidates.filter(c => c.formation?.kind === "compound" && !c.wholeRu).map(async candidate => {
-      // (advisor 9.12) the record of the dictionary form: a plural split is looked up by its singular — the first parts as written and the
-      // last part's lemma (Großkunden — Großkunde, Fließwässer — Fließwasser), not by the form in the text
+    // The whole Russian record of a compound card: the record of its dictionary form — a plural split by its singular, the first parts as
+    // written and the last part's lemma (Großkunden — Großkunde, Fließwässer — Fließwasser), not the form in the text; null without one.
+    const wholeOf = async candidate => {
       const f = candidate.formation, last = f.parts?.at(-1), pos = posOf(f.pos);
       const plain = String(f.lemma || ""), surface = String(last?.surface || "");
       const word = f.number === "plural" && last?.lemma && surface && plain.toLowerCase().endsWith(surface.toLowerCase())
         ? plain.slice(0, plain.length - surface.length) + String(last.lemma).toLowerCase() : plain;
       try {
-        if (!word || !["noun","adj","verb"].includes(pos) || !(await hasWhole(word,"ru"))) return;
+        if (!word || !["noun","adj","verb"].includes(pos) || !(await hasWhole(word,"ru"))) return null;
         const result = plainMeanings(await lookup(word,pos));
-        if (result) candidate.wholeRu = {word,pos:f.pos,meanings:result.meanings,result};
-      } catch (_) { /* optional */ }
+        return result ? {word,pos:f.pos,meanings:result.meanings,result} : null;
+      } catch (_) { return null; }
+    };
+    // the window of a word's splits (Volksfest + Platz / Volk(s) + Festplatz; evidence word-formation-ways): the choice of the splits is the
+    // same in every language — the Russian interface only shows the whole Russian record of the word, when there is one (Festspielhaus
+    // «театр…»), instead of the window (reader-model); its cards keep their parts
+    const splitWindow = resolution.evidence === "word-formation-ways" && !resolution.selected;
+    // (only one whole word for every split: Herbstzeitlose from Herbst + Zeitlosen and Herbstzeit + Lose alike; else the window stays)
+    if (splitWindow && !resolution.wholeRu && resolution.candidates.every(c => c.formation)) {
+      const wholes = await Promise.all(resolution.candidates.map(wholeOf));
+      if (wholes[0] && wholes.every(x => x && x.word.toLowerCase() === wholes[0].word.toLowerCase())) resolution.wholeRu = wholes[0];
+    }
+    await Promise.all(resolution.candidates.filter(c => c.formation?.kind === "compound" && !c.wholeRu && !splitWindow).map(async candidate => {
+      const whole = await wholeOf(candidate);
+      if (whole) candidate.wholeRu = whole;
     }));
     if (!resolution.candidates.length && resolution.status === "unresolved" && !resolution.error && !(resolution.unresolvedMeanings || []).length && !resolution.wholeRu && !resolution.nameSign) {
       // (not a short word: »Ahm – Petunia …« is an interjection, not «ам» the old measure)

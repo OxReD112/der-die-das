@@ -934,6 +934,18 @@
     const former = /^Formerly standard spelling of ([\p{L}\p{M}]+(?:[- ][\p{L}\p{M}]+)*) which was deprecated in the spelling reform \(Rechtschreibreform\) of \d{4}\.?$/iu.exec(text);
     return (direct || former)?.[1] || null;
   }
+  // The word a meaning «apocopic / alternative / obsolete … form of X» names (Treu «apocopic form of Treue», namen «alternative form of
+  // Name»), else null.
+  function formReference(value) {
+    const m = String(value || "").trim().match(/^(?:apocopic|alternative|obsolete|archaic|dated|rare) form of ([\p{L}\p{M}-]+)/iu);
+    return m ? m[1] : null;
+  }
+  // The one word every meaning of a record names as its other spelling or form (spellingReference, formReference), else null.
+  function variantOf(meanings) {
+    const targets = (meanings || []).map(m => spellingReference(m) || formReference(m));
+    const key = t => t.normalize("NFC").toLowerCase();
+    return targets.length && targets.every(t => t && key(t) === key(targets[0])) ? targets[0] : null;
+  }
   // Display enrichment only: keep the original lemma, POS, identity and rank.
   async function spellingTranslation(word, pos, values) {
     const references = [], unresolved = [];
@@ -1108,7 +1120,6 @@
       // one X (spellingReference); then the same display (the base's text in the popup language)
       if (!rows.length) {
         // (and «apocopic / alternative / obsolete … form of X» without a link — Treu «apocopic form of Treue»)
-        const formReference = gloss => { const m = String(gloss || "").trim().match(/^(?:apocopic|alternative|obsolete|archaic|dated|rare) form of ([\p{L}\p{M}-]+)/iu); return m ? m[1] : null; };
         const targets = senses.map(row => spellingReference(row[3]) || formReference(row[3]));
         if (targets.some(t => !t)) return null;
         const keys = [...new Set(targets.map(t => t.normalize("NFC").toLowerCase()))];
@@ -1168,5 +1179,5 @@
   function warmLargeData() {
     wordParts().catch(() => {}); mayBeVerb("");
   }
-  window.DeutschFallbackDictionary = {inflectionOnlyVerbGroups,warmData,warmLargeData,nounClasses,compoundIndex,nameHeads,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,pointerKinds,diminutiveBase,feminineBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
+  window.DeutschFallbackDictionary = {variantOf,inflectionOnlyVerbGroups,warmData,warmLargeData,nounClasses,compoundIndex,nameHeads,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,pointerKinds,diminutiveBase,feminineBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
 })();

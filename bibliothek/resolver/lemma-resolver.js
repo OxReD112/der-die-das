@@ -1331,6 +1331,9 @@ function apostropheText(text) {
   //   ctx: {det, defDirect, otherDet, adj, contraction, prep, title, nextNoun, pluralDet, singularDet} (resolver: wordFormationContext)
   function createWordFormation(dict) {
     const LINKS = ['', 's', 'es', 'n', 'en', 'e', 'ens', 'ns'];
+    // Does the linking element fit the end of the first part a? -n- only after -e, -el, -er (Sonne(n)-, Bauer(n)-, Oper(n)-), -ns- only
+    // after -e (Name(ns)-, Wille(ns)-): Haus(n) + Amen, Klei(ns) + Trolle are no splits.
+    const linkFits = (a, link) => link === 'n' ? /(?:e|el|er)$/u.test(a) : link === 'ns' ? /e$/u.test(a) : true;
     const HALF = new Set(['frei', 'los', 'voll', 'reich', 'arm', 'artig', 'fähig']);
     const ADJ_END = ['', 'e', 'en', 'em', 'er', 'es'];
     // Suffixes and endings that are no words of their own (never a head); toponym heads; -weise (adverbs).
@@ -1399,7 +1402,7 @@ function apostropheText(text) {
       for (const link of LINKS) {
         if (!s.endsWith(link)) continue;
         const a = s.slice(0, s.length - link.length);
-        if (a.length < Math.min(min, 3) || dict.blocked(a)) continue;
+        if (a.length < Math.min(min, 3) || dict.blocked(a) || !linkFits(a, link)) continue;
         if (a.length >= min) out.push(a);
         if (!link || link === 'e') for (const {v} of stemVerbs(a)) out.push(v);
         if (!link && a.length >= min && a.length >= 4) out.push(a + 'e');
@@ -1483,7 +1486,7 @@ function apostropheText(text) {
       for (const link of LINKS) {
         if (!s.endsWith(link)) continue;
         const a = s.slice(0, s.length - link.length);
-        if (a.length < Math.min(min, 3) || dict.blocked(a)) continue;
+        if (a.length < Math.min(min, 3) || dict.blocked(a) || !linkFits(a, link)) continue;
         if (a.length >= min) for (const r of await readings(a, link ? ['Nomen'] : ['Nomen', 'Adjektiv'], true))
           out.push({...r, text: a, link, rank: !link ? (r.source === 'main' ? 0 : r.pos === 'Adjektiv' ? 0.4 : formsOfWhole.size ? 1 : 0.3) : formsOfWhole.has(norm(r.lemma)) ? 0.5 : 2});
         // With -e- an own noun keeps its place (Tag(e)- of Tag, not tagen); otherwise the own verb stem comes early.
@@ -1850,7 +1853,7 @@ function apostropheText(text) {
           let name = null;
           for (const link of LINKS) {
             const base = piece.slice(0, piece.length - link.length);
-            if (!piece.endsWith(link) || base.length < 3 || !await dict.name(base)) continue;
+            if (!piece.endsWith(link) || base.length < 3 || !linkFits(base, link) || !await dict.name(base)) continue;
             // (its meaning — «имя» / «name» — is the display's: FORMATION_TEXT.name)
             name = {pos: 'Name', lemma: base.charAt(0).toUpperCase() + base.slice(1), source: 'name', form: false, text: base, link, ru: '', en: ''};
             break;
@@ -1880,12 +1883,10 @@ function apostropheText(text) {
     }
     // The split of w as the word formation reads it (splitOf), its parts read as the compound index confirms them (confirmedParts): the
     // index changes the reading of a part, never whether and where the word is split.
-    async function compound(w, noun, ctx) {
-      const r = await splitOf(w, noun, ctx);
-      return r?.parts && r.at ? confirmedParts(r, w, noun, ctx) : r;
-    }
-    async function splitOf(w, noun, ctx) {
-      const found = await withPrefixFirst(await splitCompound(w, noun, ctx));
+    // One result of splitCompound read as the card shows it — the prefixes first, the verb-stem readings; null for a split that is no reading:
+    // a numeral that may be a name, a bound first part of a derived word, the Latin -ion. Shared by splitOf and compoundWays.
+    async function readSplit(found, w) {
+      found = await withPrefixFirst(found);
       // (a light record is no card: Deckzeug — Deck «палуба» · decken, Fangmaske — Fang · fangen, reviewer 13.12)
       // (so too a split without a Russian text in a part — found.noRu: Papp + Teile in the Russian reader as in the English one)
       const withAlts = async x => ({...x, parts: await stemAlts(x, x.w || w, await takesVerbReading(x.parts))});
@@ -1900,6 +1901,30 @@ function apostropheText(text) {
       // Ion: no split (Calciumionen, Natriumionen stay); after t it may be a salt and Ion (Sulfat + Ion, Nitrit + Ion) — kept (variant (б))
       const latinIon = parts => parts?.length > 1 && norm(parts.at(-1).lemma || '') === 'ion' && /[sx]$/u.test(norm(parts.at(-2).text || ''));
       if (latinIon(r?.parts) || latinIon(r?.noRu?.parts)) return null;
+      return r;
+    }
+    // The identity of a split: its parts' lemmas (Volksfest+Platz). The window of several splits keeps one card per identity.
+    const splitId = parts => parts.map(p => norm(p.lemma)).join('+');
+    async function compound(w, noun, ctx) {
+      const r = await splitOf(w, noun, ctx);
+      return r?.parts && r.at ? confirmedParts(r, w, noun, ctx) : r;
+    }
+    // The splits of a word that splits in several ways (Volksfest + Platz / Volk(s) + Festplatz), each read as a single split is (readSplit,
+    // its parts confirmed), one per identity — for the window of the splits. Not a split the context or the grammar does not allow (blocked:
+    // a place-name head without a sign; a linking -s after a full vowel — noFirstWay).
+    async function compoundWays(w, noun, ctx, splits) {
+      const ways = [], ids = new Set();
+      for (const x of splits || []) {
+        if (!x?.parts || !x.at || x.blocked || noFirstWay(x.parts[0])) continue;
+        const r = await readSplit(x, w);
+        if (!r?.parts) continue;
+        const c = await confirmedParts(r, w, noun, ctx), id = splitId(c.parts);
+        if (!ids.has(id)) { ids.add(id); ways.push(c); }
+      }
+      return ways;
+    }
+    async function splitOf(w, noun, ctx) {
+      const r = await readSplit(await splitCompound(w, noun, ctx), w);
       if (!r?.noRu) return r;
       const c = r.noRu, last = c.parts.at(-1), place = DEMONYM[norm(last.lemma)];
       if (ctx.weakSplit && noun && place && !last.ru && c.parts.length === 2) {
@@ -2013,7 +2038,7 @@ function apostropheText(text) {
       // A word that splits into known parts in more than one way is not split — also when the other way is one the context does not allow
       // (Musikerleben: Musik + Erleben / Musiker + Leben, a place-name head).
       if (splits.length) {
-        const all = [...splits, ...blocked.filter(b => b.parts.every(p => p.ru) && !splits.some(x => x.at[0] === b.at[0]))];
+        const all = [...splits, ...blocked.filter(b => b.parts.every(p => p.ru) && !splits.some(x => x.at[0] === b.at[0])).map(b => ({...b, blocked: true}))];
         const c = await choose(all);
         const shift = c ? null : await linkShift(all);
         // (ways: at how many places the word splits into known parts — the chosen cut, the other cuts, the cuts with an undecided last
@@ -2310,7 +2335,7 @@ function apostropheText(text) {
       const d = await derivation(w, noun, ctx);
       // Several splits: no card, and not a name either (the caller stops).
       if (d) return {derivation: d};
-      if (c && c.ambiguous) return {ambiguous: true};
+      if (c && c.ambiguous) return {ambiguous: true, ...(Array.isArray(c.ambiguous) ? {splits: c.ambiguous} : {})};
       // (advisor 20.12) nothing found: the last try with a preposition / an adverb card of ours as the first part (Nebenverdienst)
       // A verb infinitive after it is a nominalized verb of that particle (das Entlanglaufen, das Mitkommen), not a compound.
       if (!noun || ctx.closedFirst || ctx.title) return null;
@@ -2320,7 +2345,7 @@ function apostropheText(text) {
     }
     // a first part known only as a verb stem or a noun without its -e (the stub of «X- und Y»: Brat- und Pellkartoffeln)
     const stemOrDroppedE = async a => (await stemVerbReadings(a)).length > 0 || (await droppedEReadings(a)).length > 0;
-    return {analyse, HALF, stemOrDroppedE};
+    return {analyse, compoundWays, splitId, HALF, stemOrDroppedE};
   }
   // create() — the resolver over our cards (entries), the external dictionary (fallback) and the light records. Everything below up to the
   // end of create shares its data and caches; it returns {resolve: resolvePublic, …}. Areas in order: the form index and token morphology,
@@ -6281,7 +6306,9 @@ function apostropheText(text) {
             // (advisor 13.12, batch 338) a light record of the word and part of speech gives the part its own texts (ownText — kept as
             // written, labels in brackets included: Kram «(разг., неодобр.) хлам, барахло, вещи; (разг.) дела, мелочи»)
             const light = lightText(g.word, g.pos);
-            rows.push({pos:P[g.pos],lemma:g.word,source:"fallback",form:norm(g.word) !== s,...(plural ? {number:"plural",declPlural:true} : {}),
+            // (only a record of this very spelling: namen «alternative form of Name»; not a form of another variant — schäden of schade)
+            const variant = norm(g.word) === s && fallback.variantOf ? fallback.variantOf(g.meanings) : null;
+            rows.push({pos:P[g.pos],lemma:g.word,source:"fallback",form:norm(g.word) !== s,...(plural ? {number:"plural",declPlural:true} : {}),...(variant ? {variantOf:variant} : {}),
               ...(light || {en:en(polite.length ? polite : g.meanings),guessEn:en(polite),...(polite.length ? {} : {rudeLabel:rudeLabel(g.labels?.[g.meanings[0]] || [])})}),
               gerund:g.meanings.every(m => /^gerund of /u.test(m))});
           }
@@ -6297,6 +6324,16 @@ function apostropheText(text) {
             rows.push({pos:P[e.pos],lemma:e.word,source:"fallback",form:norm(e.word) !== s,...(plural ? {number:"plural"} : {}),...lightText(e.word, e.pos)});
           }
         }
+        // namen «alternative form of Name» beside the forms of Name: a record that is only another spelling or form of a word read here too is
+        // that word's form, and the spelling is a singular too (der Namen beside die Namen): every form of that word here is marked
+        // singularToo — after a determiner that is not plural its number is not given (wordFormationCandidate)
+        const bases = rows.map(r => r.variantOf ? rows.find(o => o !== r && !o.variantOf && o.pos === r.pos && norm(o.lemma) === norm(r.variantOf)) : null);
+        const singularToo = new Set();
+        for (const [k, base] of bases.entries()) {
+          if (base) { const {declPlural, ...kept} = base; rows[k] = {...kept, form:true, number:null}; singularToo.add(base.pos + "|" + norm(base.lemma)); }
+          else delete rows[k].variantOf;
+        }
+        for (const r of rows) if (r.form && singularToo.has(r.pos + "|" + norm(r.lemma))) r.singularToo = true;
         // fasern: the record linked to faser and the form note «plural of Faser» are one reading — plural.
         for (const r of rows) if (r.form && !r.number && rows.some(o => o.number === "plural" && o.pos === r.pos && norm(o.lemma) === norm(r.lemma))) r.number = "plural";
         // (a plural the record lists as a form — Loggien «plural of Loggia» — is an ordinary plural, a first part too)
@@ -6669,9 +6706,22 @@ function apostropheText(text) {
       // ((в) composition: the record already says what the word is — the clause around it need not show it: Am achten Spieltag)
       if (options.ignoreRecord && !(ctx.det || ctx.adj || ctx.contraction || ctx.prep)) { ctx.bare = false; ctx.name = false; ctx.nameSlot = false; ctx.adj = true; }
       if (options.oldSpelling) ctx.oldSpelling = true;
-      let noun = capital, found = await wordFormationCore.analyse(w,noun,ctx);
-      if (found?.ambiguous) return null;
-      if (capital && clauseInitial(context.sentence,context.tokenOffset)) {
+      // A word that splits in several ways (options.ways — the tap's own card): the window of its splits, nothing chosen — each card one split
+      // (options.split), the first one carries the others (splitOthers); fewer than two cards — no card.
+      const splitWindow = async found => {
+        if (!options.ways || !found.splits) return null;
+        const ways = await wordFormationCore.compoundWays(w,noun,ctx,found.splits);
+        if (ways.length < 2) return null;
+        const cards = [];
+        for (const split of ways) {
+          const card = await wordFormationCandidate(word,context,{...options,ways:false,split}).catch(() => null);
+          if (card?.formation) cards.push(card);
+        }
+        return cards.length > 1 ? {...cards[0], splitOthers:cards.slice(1)} : null;
+      };
+      let noun = capital, found = options.split ? {compound:options.split} : await wordFormationCore.analyse(w,noun,ctx);
+      if (found?.ambiguous) return splitWindow(found);
+      if (!options.split && capital && clauseInitial(context.sentence,context.tokenOffset)) {
         let other = await wordFormationCore.analyse(w,false,ctx);
         if (other?.ambiguous) other = null;
         // A capital word opening the clause read as an adjective without an ending (Goldreich versteckte sich) is a name as often as an
@@ -6785,6 +6835,9 @@ function apostropheText(text) {
           // (der before a weak plural is its genitive plural — einer der wichtigsten Produktionsfaktoren; der Soldat is the nominative)
           // (a contraction — im / am / vom / zum / beim = dem — is a singular determiner too: im Tagespropheten)
           if (number && !head.entry?.plural_only && (ctx.singularDet || ctx.contraction || weak && ctx.det && !ctx.pluralDet && ctx.detForm !== "der")) number = null;
+          // (a spelling that is a singular too — Namen beside der Namen, readFresh: singularToo — has no number after a determiner that is not
+          // plural: der Lebenswillen, der Stadtnamen)
+          if (number && head.singularToo && ctx.det && !ctx.pluralDet) number = null;
           // a head known only as a form of another spelling (ausrüstungsgegenstände of Ausrüstungsgegenstand) after a plural determiner is that
           // plural (die oben erwähnten Filmausrüstungsgegenstände)
           if (!number && head.form && ctx.pluralDet && surface !== norm(head.lemma) && !(ctx.singularDet) &&
@@ -6859,12 +6912,12 @@ function apostropheText(text) {
       // (the split in the old spelling beside the ordinary one — Splitt + Termine beside Splitter + Mine: the second card of the window,
       // nothing chosen — resolveInternal)
       if (found.compound?.oldSpelling && !options.oldSpelling) {
-        const other = await wordFormationCandidate(word,context,{...options,oldSpelling:true}).catch(() => null);
+        const other = await wordFormationCandidate(word,context,{...options,ways:false,oldSpelling:true}).catch(() => null);
         if (other?.formation) candidate.oldSpellingOther = other;
       }
       // (the other twin of the head, for the window: the same word with the feminine head card)
       else if (twinOther) {
-        const other = await wordFormationCandidate(word,context,{...options,twinHead:twinOther}).catch(() => null);
+        const other = await wordFormationCandidate(word,context,{...options,ways:false,twinHead:twinOther}).catch(() => null);
         if (other?.formation?.gender && other.formation.gender !== formation.gender) candidate.twinOther = other;
       }
       return candidate;
@@ -24633,11 +24686,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           selection.override(resolution,'name-or-parts',{selected:null,preferred:null,status:'ambiguous',candidates:[...resolution.candidates,formed],evidence:'name-or-parts'});
       }
       if (!resolution.candidates.length && !unresolvedMeanings.length && !formNotes.length && !error) {
-        const formed = await wordFormationCandidate(word,context);
-        // (an ordinary split beside one in the old spelling: the window of both, the ordinary first — Splittermine, Schalloch, Wetturnen)
+        const formed = await wordFormationCandidate(word,context,{ways:true});
         // (each card keeps its split in its identity: the reader's choice of the second one is saved as that one — vocabulary-storage.js)
-        if (formed?.oldSpellingOther) selection.override(resolution,'word-formation',{selected:null,candidates:[formed,formed.oldSpellingOther].map(c =>
-          ({...c,splitIdentity:c.formation.parts.map(p => norm(p.lemma)).join('+')})),evidence:'word-formation-old-spelling'});
+        const splitCards = cards => cards.map(c => ({...c,splitIdentity:wordFormationCore.splitId(c.formation.parts)}));
+        // (an ordinary split beside one in the old spelling: the window of both, the ordinary first — Splittermine, Schalloch, Wetturnen)
+        if (formed?.oldSpellingOther) selection.override(resolution,'word-formation',{selected:null,candidates:splitCards([formed,formed.oldSpellingOther]),evidence:'word-formation-old-spelling'});
+        // (a word that splits in several ways — Volksfest + Platz / Volk(s) + Festplatz: the window of its splits, nothing chosen)
+        else if (formed?.splitOthers) selection.override(resolution,'word-formation',{selected:null,candidates:splitCards([formed,...formed.splitOthers]).map(c => ({...c,splitWay:true})),evidence:'word-formation-ways'});
         else if (formed) selection.override(resolution,'word-formation',{selected:formed,candidates:[formed,...(formed.twinOther ? [formed.twinOther] : [])],evidence:'word-formation'});
         // (a compound with a twin head in the passive: the window, the masculine first — as the twin itself, Der Kunde wurde bedient)
         if (formed?.twinOther) resolution.status = 'ambiguous';
@@ -33585,9 +33640,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         return keepDecision(r,{...r,candidates:others,selected:one,preferred:one,status:one?'resolved':others.length?'ambiguous':'unresolved',evidence:'capital-only-verb-form'},
           {outcome:one?'selected':'needs-choice',rule:null});};
       const pending=hyphenEllipsis(word,context).then(e=>e?ellipsis(e):pipeline(word,context)).then(capitalVerb).then(capsRun).then(capitalOnlyVerb);
-      // a word nothing found: the enrichment may find its whole Russian record (Russian interface only)
+      // a word nothing found — or only the window of its splits (word-formation-ways): the enrichment may find its whole Russian record
+      // (Russian interface only)
       const wholeRu=async result=>{try{const T=typeof window!=='undefined'&&window.BibliothekRussianTranslations;
-        if(result&&result.status==='unresolved'&&!result.candidates?.length&&!result.wholeRu&&T?.enrich&&window.DeutschTranslation?.getLang?.()==='ru')
+        const open=result&&(result.status==='unresolved'&&!result.candidates?.length||result.evidence==='word-formation-ways'&&!result.selected);
+        if(open&&!result.wholeRu&&T?.enrich&&window.DeutschTranslation?.getLang?.()==='ru')
           await T.enrich(result,'ru');}catch(_){}return result;};
       return pending.then(wholeRu).then(result=>{release();return result;},error=>{release();throw error;});
     }
@@ -36612,6 +36669,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return c.source === "fallback" && typeof c.written === "string" && /^\p{Lu}{2,}$/u.test(c.written) &&
         c.written !== String(word) && norm(c.written) === norm(word) && !/\p{Lu}{2}/u.test(String(word));
     }
+    // The parts of a hyphenated word between chainStart and chainEnd ({text, start}) and the index k of the one at the tap (-1: none).
+    function hyphenParts(sentence, chainStart, chainEnd, at) {
+      const parts = [...sentence.slice(chainStart,chainEnd).matchAll(/[\p{L}\p{M}\d]+/gu)].map(m => ({text:m[0],start:chainStart+m.index}));
+      return {parts, k:parts.findIndex(p => p.start === at)};
+    }
     // (2в, 6.12.2026) Two neighbouring parts of a hyphenated word repeat each other by form (any case, both of two letters at least, each with
     // a vowel): the same letters (tunga-tunga, Ha-Ha), the same consonants with another vowel (Bi-Ba, Tick-Tack, Big-Bag) or the same
     // letters (two at least) after another beginning before the first vowel (Hokus-Pokus, Walkie-Talkie). E-Mail, Ex-Mann, Nord-Süd, Wi-Fi,
@@ -36631,9 +36693,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // is none), each part is «звуковой повтор (часть парного слова)» (Bi, Ba; tunga-tunga; Big-Bag) — not in a run in capitals. Both parts with cards (Haus-Maus,
     // Ha-Ha, Nord-Nord-West, Chi-Chi) — each keeps its own reading. Called by resolveHyphenated when the whole word has no card.
     async function resolveReduplication(word, context, chainStart, chainEnd) {
-      const sentence = context.sentence, at = context.tokenOffset;
-      const parts = [...sentence.slice(chainStart,chainEnd).matchAll(/[\p{L}\p{M}\d]+/gu)].map(m => ({text:m[0],start:chainStart+m.index}));
-      const k = parts.findIndex(p => p.start === at);
+      const sentence = context.sentence, at = context.tokenOffset, {parts, k} = hyphenParts(sentence, chainStart, chainEnd, at);
       if (k < 0) return null;
       let first = k, last = k;
       while (first > 0 && reduplicated(parts[first-1].text,parts[first].text)) first--;
@@ -36665,9 +36725,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       return null;
     }
-    // a part of a hyphenated word (U | - | Bahn) first looks up the
-    // whole word (die U-Bahn — метро) and highlights it; without a card for the
-    // whole word the tapped part keeps its own reading (Nord-Süd-Verbindung → Verbindung).
+    // a part of a hyphenated word (U | - | Bahn) first looks up the whole word (die U-Bahn — метро) and highlights it; without a card for the
+    // whole word — its repeating parts (resolveReduplication), then a known word inside it (resolveHyphenPart); else the tapped part keeps
+    // its own reading (Nord-Süd-Verbindung → Verbindung).
     async function resolveHyphenated(word, context) {
       const sentence = String(context?.sentence || ""), at = context?.tokenOffset;
       if (!Number.isInteger(at) || sentence.slice(at,at+word.length) !== word) return null;
@@ -36677,20 +36737,50 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (start === at && end === at+word.length) return null;
       const compound = sentence.slice(start,end);
       const whole = await resolveFollowingReference(compound,{...context,tokenOffset:start});
-      const cards = (whole?.candidates || []).filter(c => norm(c.lemma).includes("-") && c.pos !== "character");
-      if (!cards.length) return resolveReduplication(word,context,start,end);
+      const cards = (whole?.candidates || []).filter(hyphenCard);
+      if (!cards.length) return await resolveReduplication(word,context,start,end) || resolveHyphenPart(word,context,start,end);
       return markWhole(whole,cards,word,context,compound,start,end);
     }
+    // A card of a word written with a hyphen (die U-Bahn, Hi-Fi), not a single character.
+    const hyphenCard = c => norm(c.lemma).includes("-") && c.pos !== "character";
+    // A hyphenated word of three parts or more with no card of its own: the word without its last part or without its first one, when a
+    // dictionary knows it (Hi-Fi in Hi-Fi-Anlage, Sci-Fi in Sci-Fi-Film, Baden-Württemberg in Baden-Württemberg-Ticket, Hi-Fi in Super-Hi-Fi),
+    // gives its card to a tapped part inside it. Both known (A-B in A-B-C and B-C) — none; a shorter word inside is never taken (schwarz-rot
+    // in Schwarz-Rot-Gold-Fahne: a chain of its own), nor an adjective (schwarz-rot in Schwarz-Rot-Gold); a stutter — two equal parts side by
+    // side (a-a-ausgerechnet) — is no word. The tapped part outside it keeps its own reading (Anlage), as in a word with none
+    // (Nord-Süd-Verbindung, Ost-West-Konflikt). Called by resolveHyphenated.
+    async function resolveHyphenPart(word, context, chainStart, chainEnd) {
+      const sentence = context.sentence, {parts, k} = hyphenParts(sentence, chainStart, chainEnd, context.tokenOffset);
+      if (k < 0 || parts.length < 3) return null;
+      // Is the spelling known to a dictionary (our cards and their forms, a light record, the external dictionary)?
+      const known = async key => forms.has(key) || lightByForm.has(key) || !!(fallback.hasRecord && await fallback.hasRecord(key));
+      const runs = [];
+      for (const run of [parts.slice(0, -1), parts.slice(1)]) {
+        if (run.some((p, i) => i > 0 && norm(p.text) === norm(run[i-1].text))) continue;
+        const start = run[0].start, end = run.at(-1).start + run.at(-1).text.length, form = sentence.slice(start, end);
+        if (await known(norm(form))) runs.push({run, start, end, form});
+      }
+      if (runs.length !== 1 || !runs[0].run.includes(parts[k])) return null;
+      const {start, end, form} = runs[0];
+      const whole = await resolveFollowingReference(form,{...context,tokenOffset:start});
+      const cards = (whole?.candidates || []).filter(hyphenCard);
+      // (an adjective with a hyphen joins words of one rank and goes on freely — schwarz-rot in Schwarz-Rot-Gold, rot-weiß in Rot-Weiß-Rot:
+      // not a word inside the chain)
+      if (!cards.length || cards.some(c => canonicalPos(c.pos) === "Adjektiv")) return null;
+      // (the article before the hyphenated word is the whole word's, not the inner word's: eine Hi-Fi-Anlage, die Super-Hi-Fi)
+      return markWhole(whole,cards,word,context,form,start,end,false);
+    }
     // The card of a whole hyphenated word (or of its repeating parts joined: Wirr-Warr → der Wirrwarr) on the tapped part: each candidate
-    // carries the word and its span, a noun pairs with the article before it. Called by resolveHyphenated and resolveReduplication.
-    async function markWhole(whole, cards, word, context, compound, start, end) {
+    // carries the word and its span, a noun pairs with the article before it (withArticle; not a word inside a longer one). Called by
+    // resolveHyphenated, resolveReduplication and resolveHyphenPart.
+    async function markWhole(whole, cards, word, context, compound, start, end, withArticle = true) {
       const span = {text:compound,start,end};
       // (in der S-Bahn — the article was linked to nothing) the article before the whole
       // word pairs with it as with any noun (rule of the pair): the pair is read from the last part (EU-Kommission —
       // the capital abbreviation EU is never a noun of the pair), and the highlight is the article + the whole word
       let pair = null;
       { const last = /[\p{L}\p{M}\d]+$/u.exec(compound)[0];
-        if (cards.some(c => canonicalPos(c.pos) === "Nomen")) try { pair = await articleNounLink(last,{...context,tokenOffset:end-last.length}); } catch (_) { pair = null; }
+        if (withArticle && cards.some(c => canonicalPos(c.pos) === "Nomen")) try { pair = await articleNounLink(last,{...context,tokenOffset:end-last.length}); } catch (_) { pair = null; }
         if (pair && !pair.spans.some(p => p.start <= start && end <= p.end)) pair = null; }
       // The candidate c with its contraction (the short form and its parts).
       const mark = c => ({...c,compound:{form:compound,part:word,spans:pair && canonicalPos(c.pos) === "Nomen" ? pair.spans : [span]},

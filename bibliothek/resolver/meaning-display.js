@@ -1195,7 +1195,9 @@
     const wholeText = String(candidate.labelledText?.[language] || candidate.translation?.[language] || '').trim();
     // a whole-word translation in the interface language: the Russian record (wholeRu), a pack's own word or its record of the whole
     const wholeRu = language === 'ru' && candidate.wholeRu?.meanings?.length;
-    const wholeOwn = isPack(language) && (candidate.packTranslation?.own || wholePack) && wholeText;
+    // (not a card of the window of a word's splits — splitWay: the pack's text of the whole would make its choices one; the Russian whole record
+    // of such a word is shown instead of the window — reader-model)
+    const wholeOwn = isPack(language) && !candidate.splitWay && (candidate.packTranslation?.own || wholePack) && wholeText;
     if (f.kind === 'compound') {
       const noun = f.pos === 'Nomen', last = f.parts.length - 1;
       // The name of a part in the heading: a half-suffix or suffix with its hyphen, a noun with its capital, the linking letters.
