@@ -45,19 +45,32 @@
       const titleProbe=document.createElement('span');titleProbe.setAttribute('aria-hidden','true');
       titleProbe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;display:block;white-space:normal;overflow-wrap:anywhere;letter-spacing:.2px;padding:0;border:0;writing-mode:horizontal-tb;box-sizing:content-box;';
       root.append(titleProbe);
+      // 22.12.2026 (Alena; the native chat): a long title no longer makes the spine thicker than the book — on every phone it
+      // takes at most two lines: 12 / 14 px; a title that needs more — 10 / 12 px (variant Б), and what still does not fit ends
+      // with «…» (--spine-lines → -webkit-line-clamp). The spine keeps the thickness of its words (base) when that is more. The
+      // whole title stays on the cover, under the shelf and in aria-label.
+      const SPINE_TYPES=[{font:12,line:14},{font:10,line:12}],SPINE_MAX_LINES=2,SPINE_PAD=8;
+      const spineTypes=books.map(()=>SPINE_TYPES[0]),spineLines=books.map(()=>0);
+      function titleHeight(i,{font,line}){
+        titleProbe.style.font=`400 ${font}px/${line}px Arial`;const sans=titleProbe.offsetHeight;
+        titleProbe.style.font=`400 ${font}px/${line}px "Literata Deutsch", Georgia`;return Math.max(sans,titleProbe.offsetHeight);
+      }
       function titleThickness(i){
         const base=Math.round((mobile?28:22)+Math.min(books[i].wordCount||0,140000)/140000*(mobile?22:28));
         if(!mobile||books[i].placeholder)return base;
         titleProbe.style.width=Math.max(36,size(i).height-52)+'px';titleProbe.textContent=books[i].title;
-        titleProbe.style.font='400 12px/14px Arial';const sans=titleProbe.offsetHeight;
-        titleProbe.style.font='400 12px/14px "Literata Deutsch", Georgia';const height=Math.max(sans,titleProbe.offsetHeight);
-        return Math.max(base,height+8);
+        const type=SPINE_TYPES.find(t=>titleHeight(i,t)<=SPINE_MAX_LINES*t.line)||SPINE_TYPES[SPINE_TYPES.length-1];
+        const lines=Math.min(Math.ceil(titleHeight(i,type)/type.line),SPINE_MAX_LINES);
+        spineTypes[i]=type;spineLines[i]=lines;
+        return Math.max(base,lines*type.line+SPINE_PAD);
       }
+      const setLines=(el,i)=>{if(!spineLines[i])return;el.style.setProperty('--spine-lines',spineLines[i]);
+        el.style.setProperty('--spine-font',spineTypes[i].font+'px');el.style.setProperty('--spine-line',spineTypes[i].line+'px');};
       thicknesses.forEach((_,i)=>thicknesses[i]=titleThickness(i));
       function refreshThickness(){
         thicknesses.forEach((_,i)=>{
           thicknesses[i]=titleThickness(i);
-          nodes[i].style.setProperty('--thickness',thicknesses[i]+'px');
+          nodes[i].style.setProperty('--thickness',thicknesses[i]+'px');setLines(nodes[i],i);
           nodes[i].style.setProperty('--half-thickness',thicknesses[i]/2+'px');
         });
       }
@@ -76,7 +89,7 @@
         const el=document.createElement('button');el.type='button';el.className='book';el.setAttribute('aria-label',b.title+(started?', begonnen':''));
         const color=colors[i];
         el.style.setProperty('--cover',palette[color]);el.style.setProperty('--cover-ink',paletteInk[color]);
-        el.style.setProperty('--thickness',thicknesses[i]+'px');el.style.setProperty('--half-thickness',thicknesses[i]/2+'px');
+        el.style.setProperty('--thickness',thicknesses[i]+'px');el.style.setProperty('--half-thickness',thicknesses[i]/2+'px');setLines(el,i);
         const designs=b.title.length<=24?['letter','title','orbits','frame']:['letter','orbits','frame'];
         el.dataset.coverDesign=designs[hashes[i]%designs.length];
         const coverFont=b.title.length>60?17:b.title.length>22?19:el.dataset.coverDesign==='title'?33:25;

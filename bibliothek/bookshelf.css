@@ -65,6 +65,9 @@ body.library-screen .library-bookshelf .book:active:not(:disabled) { transform:n
   transform:translate(-50%,-50%) rotate(90deg); writing-mode:horizontal-tb; white-space:normal; overflow-wrap:anywhere;
   font-size:12px; font-weight:400; line-height:14px; text-align:left; overflow:visible; text-overflow:clip;
  }
+ /* 22.12.2026 (Alena, variant Б): at most two lines — 12 / 14, a longer title 10 / 12, then «…» (bookshelf.js: --spine-lines, --spine-font, --spine-line) */
+ .library-bookshelf .book .spine .spine-title { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:var(--spine-lines, 99); overflow:hidden;
+  font-size:var(--spine-font, 12px); line-height:var(--spine-line, 14px); }
  .library-bookshelf .spine .spine-mark { top:14px; width:8px; height:8px; }
 }
 
