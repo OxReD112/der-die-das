@@ -7717,8 +7717,11 @@ function apostropheText(text) {
         const t = tokens[i][0], key = norm(t);
         if (!/^\p{Ll}/u.test(t) && !(clauseInitial(sentence, tokens[i].index) && t === t[0] + t.slice(1).toLowerCase())) return [];
         const prev = i > 0 ? norm(tokens[i-1][0]) : "";
-        if (prev && !hard(i-1,i) && !soft(i-1,i) && (DETERMINER_WORD.test(prev) || prepositions.has(prev) || prev === "zu")) return [];
-        if ((forms.get(key) || []).some(e => e.type === "Adjektiv" || e.type === "Nomen" && /^\p{Lu}/u.test(t))) return [];
+        // (a form of our adjective that is the only finite verb of its part is the verb — Den leeren die Kinder aus, Sie alle leeren Eimer aus:
+        // onlyFiniteSlot; the particle closing the part is checked by the scan)
+        const finiteHomograph = onlyFiniteSlot(sentence,tokens,i,true);
+        if (prev && !hard(i-1,i) && !soft(i-1,i) && (DETERMINER_WORD.test(prev) && !finiteHomograph || prepositions.has(prev) || prev === "zu")) return [];
+        if ((forms.get(key) || []).some(e => e.type === "Adjektiv" && !finiteHomograph || e.type === "Nomen" && /^\p{Lu}/u.test(t))) return [];
         const rows = verbAnalyses.get(key) || [];
         const bases = new Set([key, ...rows.filter(a => a.kind === "finite" && rows.some(b => b.kind === "participle" && b.base === a.base)).map(a => norm(a.base))]);
         const out = [];
@@ -18441,6 +18444,31 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return verbRowsOf(norm(tokens[i][0]));
     }
     // Is the token an own finite verb form (lowercase, not a detached prefix verb; ß / ss both)?
+    // Does the lowercase word at token i stand where only a finite verb can — no other finite verb in its part, and no noun right after it
+    // (nor a declined word — not a determiner — and a noun), or, with particleEnd, the part closing in a particle of its stem, so a noun after it is its object
+    // (Sie alle leeren Eimer aus)? For a form of our adjective that is also a verb form (leeren, Kaikki / light record verb): Sie leeren die
+    // Eimer, Den leeren die Kinder aus are the verb; not Den leeren Eimer stellt er ab, Die leeren sind draußen, Ei, ihr lieben Kinder
+    // (advisor 22.12, class 1).
+    const ONLY_FINITE_SLOT_PART = byMarks(GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL);
+    function onlyFiniteSlot(sentence, tokens, i, particleEnd = false) {
+      if (!tokens[i] || !/^\p{Ll}/u.test(tokens[i][0])) return false;
+      // (without a particle the part between marks — und / oder do not cut it: Die leeren und kühlen Gläser stehen dort has stehen; with the
+      // particle closing it, und + a finite verb starts another part: Sie leeren die Eimer aus und gehen — reviewer 22.12)
+      const {start, end} = partSpanAt(sentence,tokens,i,particleEnd ? FINITE_ALONE_PART : ONLY_FINITE_SLOT_PART);
+      // (a finite verb of the part: an own one, or the stem of a separable verb — weist of aufweisen: Es weist einen hellen Fleck auf; Mac 22.12)
+      // (also a capital one opening its clause — »Willst du stille sein«; Mac 22.12, Grimm #460)
+      const finiteAt = k => (/^\p{Ll}/u.test(tokens[k][0]) || clauseInitial(sentence, tokens[k].index)) &&
+        (verbRowsOf(norm(tokens[k][0])).some(r => r.kind === 'finite' && !r.detached) || separatedForms.has(norm(tokens[k][0])));
+      for (let k = start; k <= end; k++) if (k !== i && finiteAt(k)) return false;
+      const next = tokens[i+1];
+      const nounAfter = !!next && i+1 <= end && (/^\p{Lu}/u.test(next[0]) || LOWERCASE_DECLINED_WORD.test(next[0]) && !DETERMINER_WORD.test(norm(next[0])) &&
+        /^\p{Lu}/u.test(tokens[i+2]?.[0] ?? ""));
+      if (!nounAfter) return true;
+      // (with the particle closing the part a noun after it is its object — not right after an article or a possessive, where it is an
+      // attribute: die weisen Frauen dazu ein; Sie alle leeren Eimer aus keeps it; Mac 22.12, Grimm #1109)
+      const prev = norm(tokens[i-1]?.[0] ?? "");
+      return particleEnd && !(DETERMINER_WORD.test(prev) && !/^(?:all|beide)/u.test(prev));
+    }
     function finiteVerbToken(token) {
       return /^\p{Ll}/u.test(token[0]) && verbRowsOf(norm(token[0])).some(r => r.kind === 'finite' && !r.detached);
     }
@@ -23035,6 +23063,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (sameCard(result.selected, keep[0])) return result;
       // a participle before a noun (der gesetzte Termin, die geplante Investition) stays a choice — adjective first
       if (rule === 'determiner-adjective' && list.some(c => /^verb$/i.test(c.pos || '')) && /(end|t|en)$/u.test(norm(keep[0].lemma))) return result;
+      // (the separable verb the scan found by form keeps its place — the word is the only finite verb of its part and the particle closes it:
+      // Sie alle leeren Eimer aus; onlyFiniteSlot)
+      if (rule === 'determiner-adjective' && result.selected?.construction?.id === 'separable-verb' && onlyFiniteSlot(sentence,tokens,i,true)) return result;
       const rest = list.filter(c => !keep.includes(c));
       return keepDecision(result,{...result,candidates:[keep[0],...rest],selected:keep[0],preferred:keep[0],status:'resolved',evidence:rule},{outcome:'selected',rule,reason:rule});
     }
@@ -23658,6 +23689,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'ellipticAdjectiveOrVerb');
       const at = clickedTokenIndex(tokens,context.tokenOffset,word);
       const joined = (a,b) => /^\s+$/u.test(tokenGap(sentence,tokens,a,b));
+      // (advisor 22.12) right after a subject pronoun, the only finite verb of its part with no noun after it — the verb, also without den /
+      // dem before it (Sie leeren die Eimer; onlyFiniteSlot); a verb already chosen — the separable one of the scan (Sie leeren die Eimer
+      // aus) — stays
+      // (only right after a subject pronoun and with more of the part after it — not an elliptic group: die vollen und die leeren, Die leeren.,
+      // Mit langen, roten Haaren; reviewer 22.12)
+      const subjectBefore = at >= 1 && joined(at-1,at) && /^(?:ich|du|er|sie|es|wir|ihr)$/u.test(norm(tokens[at-1][0])) && !partStopsAfter(sentence,tokens,at);
+      if (subjectBefore && !/Verb$/u.test(canonicalPos(result.selected?.pos || '')) && onlyFiniteSlot(sentence,tokens,at)) {
+        const verb = verbs[0];
+        return keepDecision(result,{...result,candidates:[verb,...candidates.filter(c => c !== verb)],selected:verb,preferred:verb,status:'resolved',
+          evidence:'adjective-form-only-finite'},{outcome:'selected',rule:'adjective-form-only-finite',reason:verb.lemma});
+      }
       if (at < 1 || !joined(at-1,at) || !/^(?:den|dem)$/u.test(norm(tokens[at-1][0]))) return result;
       if (at + 1 < tokens.length && joined(at,at+1) && (/^\p{Lu}/u.test(tokens[at+1][0]) || /^(?:ich|du|er|sie|es|wir|ihr)$/u.test(norm(tokens[at+1][0])))) return result;
       const BOUND = /[,.;:!?]/u;
@@ -26286,8 +26328,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       // The span of token i: {text, start, end}.
       const span = (i) => tokenSpan(tokens,i);
-      // (a reflexive pair — «sich X + preposition» — lights its reflexive pronoun too: the same group as on the verb)
-      const sichAt = /^sich\s/u.test(norm(verbName)) ? indices.find(i => reflexivePronouns.has(norm(tokens[i][0])) && !prepositionOf(i)) : undefined;
+      // (a reflexive pair — «sich X + preposition» — lights its reflexive pronoun too: the same group as on the verb; not on the preposition
+      // itself — the verb and the preposition there, rule 5.5 / 73: Ich freue mich auf den Urlaub [auf] → freue, auf; reference X5.5,
+      // advisor 22.12)
+      const sichAt = /^sich\s/u.test(norm(verbName)) && !prepositionSide ? indices.find(i => reflexivePronouns.has(norm(tokens[i][0])) && !prepositionOf(i)) : undefined;
       const link = {verb:verbName,preposition:linkPreposition(chosen[0]),case:cases[0],pattern:chosen[0].caseShown === false ? linkPreposition(chosen[0]) : `${linkPreposition(chosen[0])} + ${cases[0]}`,
         spans:[v,p,...(chosen[0].bis ? [p-1] : []),...(nounRow ? [nounAt(nounRow[0])] : []),...(sichAt !== undefined ? [sichAt] : [])].sort((a,b) => a-b).map(span)};
       // (both pairs on the verb: «mit + Dativ · über + Akkusativ», the verb and both prepositions lit)
