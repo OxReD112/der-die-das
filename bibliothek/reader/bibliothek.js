@@ -896,8 +896,8 @@
     const marks = Array.isArray(layout?.marks) ? layout.marks.filter(m => BOOK_MARK_KINDS.has(m?.kind) && m.end > m.start) : [];
     let tokenOffset = 0;
     tokens.forEach(token => {
-      // («Астронавт», 17.11) ʼ (U+02BC) is a letter by Unicode, but here it is the apostrophe — a segment that starts with it is no word
-      if (/^(?!ʼ)[\p{L}\p{M}]/u.test(token)) {
+      // a word to tap (reader-model.js: ʼ, U+02BC, starts no word — «Астронавт», 17.11)
+      if (window.BibliothekReaderModel.isReadingWord(token)) {
         const span = document.createElement("span");
         span.className = "reading-word";
         span.dataset.tokenOffset = String(tokenOffset);
@@ -1242,7 +1242,9 @@
     // (Ч2) the texts of a pack language for the external candidates — display only, after the choice; en / ru: nothing
     await window.BibliothekPackTranslations?.enrich(resolution, popupLanguage(), findEntry);
     if (request !== lookupRequest) return;
-    const linkedReflexive = resolution.candidates.find(c=>c.construction?.id === "reflexive-verb");
+    // (22.12.2026) what the popup shows comes from reader-model.js — the same file the app and reader-port.cjs run; here it is drawn
+    const RM = window.BibliothekReaderModel;
+    const linkedReflexive = RM.linkedReflexive(resolution);
     let saved = null;
     try { saved = context ? await window.BibliothekMeaningSelections.get(context) : null; } catch (_) {}
     if (context && linkedReflexive) {
@@ -1250,27 +1252,14 @@
       if (saved === window.BibliothekVocabulary.identity(linkedReflexive) && groupSaved && groupSaved !== saved) saved = null;
     }
     const restored = saved ? window.BibliothekLemmaResolver.savedCandidate(saved, resolution) : null;
-    if (restored) resolution.selected = restored;
-    // A reading the reader chose (now or earlier) is shown as established, tentative or not.
-    let userConfirmed = !!restored;
     if (request !== lookupRequest) return;
-    const reference=window.BibliothekPronounReference;
-    // (B58, advisor 7.12: a place the resolver found no card for by its form — formNotFound: er glued to digits, der 6er — takes no pronoun
-    // record of the bare word either: «не найдено», not «er — он»)
-    const pronounCandidates=[...resolution.candidates,...(resolution.formNotFound?[]:lemmaResolver.match(word))].filter(reference.isPronoun).filter((candidate,index,all)=>all.findIndex(other=>other.dictionaryId===candidate.dictionaryId)===index);
-    // G65 (24.10.2026): a pronoun record whose recorded construction was found (was für ein) shows that construction (or the choice
-    // between it and the word's own reading, split_choice), not the summary.
-    // (L15 step 4, reference F12-B5j: uns of lass uns — the card of wir «нас» in the lassen group, not the summary)
-    let showPronounSummary=pronounCandidates.length>0 && !resolution.candidates.some(c=>["recorded-construction","lassen-infinitive"].includes(c.construction?.id)) && (reference.isPronoun(resolution.selected) ||
-      !resolution.selected && !resolution.candidates.some(c=>c.pos==='article'));
-    // G34 (21.10.2026): what the resolver itself chose — pronounCandidates[0] below is only a heading fallback.
-    const resolverChosePronoun = reference.isPronoun(resolution.selected);
-    if(showPronounSummary && !reference.isPronoun(resolution.selected))resolution.selected=pronounCandidates[0];
-    popupAmbiguous = resolution.status === "ambiguous" && !resolution.selected;
-    selectedResolution = resolution.selected;
-    selectedEntry = resolution.selected?.item || null;
-    $("popover-word").textContent = resolution.selected
-      ? `${selectedEntry?.article ? selectedEntry.article + " " : ""}${resolution.selected.lemma}` : word;
+    const state = RM.open(resolution, {word, match:w => lemmaResolver.match(w), restored});
+    popupAmbiguous = state.ambiguous;
+    selectedResolution = state.selected;
+    selectedEntry = state.selected?.item || null;
+    // (the loading card is measured below with these — its height starts the card's growth)
+    $("popover-word").textContent = state.selected
+      ? `${selectedEntry?.article ? selectedEntry.article + " " : ""}${state.selected.lemma}` : word;
     const content = $("popover-translation");
     content.replaceChildren();
     $("popover-more").hidden = !selectedEntry;
@@ -1284,14 +1273,14 @@
     }
     const alternatives = $("popover-alternatives"), choices = $("popover-choices");
     alternatives.hidden = true;
-    alternatives.open = !resolution.selected;
+    alternatives.open = state.alternativesOpen;
     choices.replaceChildren();
     // G57 (user 24.10.2026): «ещё N значений ↓» shows the hidden meanings here, in the popup (the card, or one line of a card of
     // parts); a new word, another variant or another language starts short again.
     let expandedMain = false;
     const expandedLines = new Set(), expandedParts = new Set();
     // («ещё N значений»: the plural of the framework — en one|other, ru one|few|many, a pack language its own forms)
-    const moreLabel = n => T("{0} more {0|meaning|meanings}", "ещё {0} {0|значение|значения|значений}", n);
+    const moreLabel = n => RM.moreLabel(T, n);
     // (19.11.2026) a button of the frame inside the card (a pack language): its lang is the language its label is in; ru / en — none
     const moreEn = n => `${n} more ${n === 1 ? "meaning" : "meanings"}`;
     // (advisor 20.11) the same lang rules for Russian as for a pack language (langRules): any language shown but English
@@ -1308,173 +1297,101 @@
       set(summary, shownIn(summary.textContent, "Other meanings"));
     };
     const expandAndKeepFocus = () => { renderSelection(); content.focus({preventScroll:true}); };
+    // the pieces of the card: «ещё N значений ›» (one sideways chevron, the shared .ui-chev — design 08.11, Alena), and «свернуть»
+    // — an up chevron (user 07.11: a line of parts opens and closes with a chevron)
+    const sideChevron = () => { const c = document.createElement("span"); c.className = "ui-chev"; c.setAttribute("aria-hidden", "true"); return c; };
+    const chevron = up => { const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "popover-chevron"); svg.setAttribute("viewBox", "0 0 12 12"); svg.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", up ? "M2.5 7.5 6 4l3.5 3.5" : "M2.5 4.5 6 8l3.5-3.5"); svg.append(path); return svg; };
+    const moreButton = (n, onClick) => {
+      const more = document.createElement("button"); more.type = "button"; more.className = "popover-more-meanings";
+      more.append(moreLabel(n), "\u00a0", sideChevron()); more.setAttribute("aria-expanded", "false"); frameLang(more, moreLabel(n), moreEn(n));
+      more.addEventListener("click", onClick); return more;
+    };
+    const collapseButton = onClick => { const b = document.createElement("button"); b.type = "button"; b.className = "popover-more-meanings popover-collapse";
+      const label = T("collapse", "свернуть"); b.setAttribute("aria-expanded", "true");
+      b.setAttribute("aria-label", label); b.title = label; b.append(chevron(true)); frameLang(b, label, "collapse");
+      b.addEventListener("click", onClick); return b; };
+    const toggleButton = (n, open, text, onClick) => {
+      if (open) return collapseButton(onClick);
+      const button = document.createElement("button"); button.type = "button"; button.className = "popover-more-meanings";
+      const label = moreLabel(n);
+      if (text) button.append(label, "\u00a0"); else { button.setAttribute("aria-label", label); button.title = label; }
+      button.append(sideChevron()); button.setAttribute("aria-expanded", "false"); frameLang(button, label, moreEn(n));
+      button.addEventListener("click", onClick); return button;
+    };
     const renderSelection = () => {
-      const candidate = selectedResolution;
-      const ru = locale() === "ru", display = window.BibliothekMeaningDisplay;
-      activePronouns=showPronounSummary ? pronounCandidates : [];
-      const referencePronoun = showPronounSummary;
-      // Reflexive link of the clicked pronoun: shown only when the resolver confirmed it.
-      const pronounLink = referencePronoun && linkedReflexive?.construction && linkedReflexive.construction.confidence !== "tentative" && !linkedReflexive.reflexiveUnconfirmed &&
-        linkedReflexive.construction.verb && linkedReflexive.construction.pronoun ? linkedReflexive.construction : null;
-      let model;
-      if (referencePronoun) {
-        // A possessive established before its noun (mein Buch) is that card alone (reference 4.3, A4).
-        // G34 (21.10.2026): ihr before a noun is «её / их / Ваш» unless the resolver chose one card (Ihre mid-sentence → Ваш);
-        // the fallback heading card is not a choice (it narrowed every ihre Sprüche to «её»).
-        const possessiveRow = resolution.evidence === "possessive-before-noun";
-        const possessives = pronounCandidates.filter(c => display.partOfSpeech(c) === "Possessivpronomen");
-        // G50 step 2 (28.10.2026, reference F12-G13a / b, U-H22): der / die / das whose role the resolver established (B15, G50 —
-        // the demonstrative «тот», das «это» via its form translation, or the relative «который») is that card alone, not the summary.
-        // F12-G37b (14.11.2026): ihr the resolver read as the address «вы» (ihr lieben Kinder, ihr Herren — rule ihr-address) is that card alone too.
-        const ihrAddress = resolverChosePronoun && resolution.decision?.rule === "ihr-address" && resolution.selected?.dictionaryId === "pronoun-007";
-        const roleChosen = resolverChosePronoun && resolution.decision?.rule === "der-pronoun-role" && ["pronoun-037","pronoun-038"].includes(resolution.selected?.dictionaryId) || ihrAddress;
-        const shown = (userConfirmed || roleChosen || possessiveRow && resolverChosePronoun && resolution.selected === candidate) && reference.isPronoun(candidate) ? [candidate] :
-          possessiveRow && possessives.length ? possessives : pronounCandidates;
-        const types = [...new Set(shown.map(c => display.partOfSpeech(c)))];
-        const use = pronounLink ? "Reflexiv" : "";
-        // Grimm rest (3) (advisor 14.11): a pronoun contracted with es (mir’s, dir’s, sich’s) — the meanings of the pronoun form itself
-        // (mir «мне / себе», as on mir alone; before, the summary of the whole pronoun «я / себя / себе») and « + это». Not ihr’s (вы / ей — as before).
-        const esStem = candidate?.contraction?.kind === "es" && /^(?:mir|dir|mich|dich|sich|uns|euch)$/iu.test(candidate.contraction.parts?.[0] || "") && candidate.contraction.parts[0] || "";
-        // (Ч4) the summary in the popup's language: a pack language reads its texts (pack card texts, reader.json) — a value with its
-        // language, so the line is marked with the language it is in; ru / en as before
-        const shownLanguage = popupLanguage(), pick = value => value?.[shownLanguage] ? [value[shownLanguage], shownLanguage] : [value?.[locale()] || "", locale()];
-        // the address card's own translation without its note: «вы (к нескольким людям на «ты»)» → «вы» (the form ihr is «вы / ей» across cards)
-        // Grimm rest (4) (advisor 14.11): a pronoun line the resolver set for this place («здесь: (тот,) кто» — the free relative wer)
-        // is that card alone with its line and label.
-        const pronounLine = resolverChosePronoun && resolution.selected === candidate && ["modal-particle","pronoun-line"].includes(candidate?.construction?.id) && pick(candidate.translation)[0] ? candidate : null;
-        const packOwn = shownLanguage !== locale() && candidate?.packItem?.[shownLanguage]?.[`translation_${shownLanguage}`];
-        const ownText = packOwn ? [packOwn, shownLanguage] : [candidate?.item?.[`translation_${locale()}`], locale()];
-        // (the summary of meanings — reference.summary: in a pack language all its texts or the English line, « + это» included)
-        const roleText = roleChosen && pick(candidate.formTranslation);
-        const summary = () => { const line = reference.summary(roleChosen ? [candidate] : possessiveRow ? shown : pronounCandidates, roleChosen ? word : esStem || word, shownLanguage, !roleChosen && !!esStem); return [line.text, line.language]; };
-        const [values, valuesLanguage] = pronounLine ? pick(pronounLine.translation) : ihrAddress ? [String(ownText[0] || "").replace(/\s*\(.*$/u, ""), ownText[1]] :
-          roleText?.[0] ? roleText : summary();
-        // (the line and its note in one language — review C Ч4: the note follows the line; «no translation» — the language it came in)
-        const noText = values ? "" : display.text(display.NO_TRANSLATION, shownLanguage);
-        const lineLanguage = values ? valuesLanguage : noText && noText !== display.NO_TRANSLATION[locale()] ? shownLanguage : locale();
-        // (advisor 17.11) an English line in a pack language — with the pack's mark «English: », as a card
-        const shownText = values && valuesLanguage === "en" && shownLanguage !== locale() ? `${display.englishMark?.(shownLanguage) || ""}${values}` : values;
-        model = {heading:candidate?.contraction ? display.contractionHeading(candidate.contraction) : word, grammar:[pronounLine?.posLabel || (pronounLink ? "Pronomen" : types.length === 1 ? types[0] : "Pronomen"), use].filter(Boolean).join(" · "),
-          text:shownText || noText, textLanguage:lineLanguage, spans:pronounLink ? [pronounLink.verb, pronounLink.pronoun, ...(pronounLink.prefix ? [pronounLink.prefix] : [])] : null, helpEntry:selectedEntry,
-          // A5: «здесь: друг друга» / «себя или друг друга» under the meaning.
-          note:pronounLink?.interpretation ? display.text(pronounLink.note, lineLanguage) || "" : ""};
-      } else if (candidate) {
-        model = display.card(resolution, candidate, {word, language:popupLanguage(), lookup:findEntry, confirmed:userConfirmed});
-      } else if (!resolution.candidates.length && display.wholeCard?.(resolution, word, locale())) {
-        // (advisor + user 10.11) a whole Russian record of a word nothing else knows (Russian interface only)
-        model = display.wholeCard(resolution, word, locale());
-      } else {
-        // (19.11.2026, chat «languages in the reader»; user: no English line without the mark) a pack language: «not found» in the
-        // pack (its line of reader.json; none — English, as before), the English meanings of an unresolved word after the mark
-        const packShown = popupLanguage() !== locale() ? popupLanguage() : "";
-        const notFound = packShown ? display.text(display.NO_TRANSLATION, packShown) : display.NO_TRANSLATION[locale()];
-        const unresolved = !resolution.candidates.length && !resolution.error && resolution.unresolvedMeanings.length > 0;
-        model = {heading:word, grammar:"", spans:null, helpEntry:null,
-          textLanguage:!packShown || resolution.candidates.length || resolution.error ? locale() : unresolved ? "en" : notFound !== display.NO_TRANSLATION[locale()] ? packShown : locale(),
-          // G57 (user 24.10.2026): the choice window is the list of cards alone, without a «choose» line.
-          text:resolution.candidates.length ? "" :
-            resolution.error ? T("The dictionary could not be loaded. Please try again.", "Не удалось загрузить словарь. Попробуй ещё раз.") :
-            resolution.unresolvedMeanings.length ? `${ru ? "английский: " : packShown ? display.englishMark?.(packShown) || "" : ""}${resolution.unresolvedMeanings.join("; ")}` : notFound};
-      }
-      selectedEntry = model.helpEntry || null;
-      partEntries = model.lines ? model.lines.map(l => l.helpEntry).filter((e, i, all) => e && all.findIndex(o => o?.id === e.id) === i) : [];
-      $("popover-word").textContent = model.heading;
+      const packSource = String(window.DeutschTranslation?.packEntries?.("manifest.json")?.dictionary?.source_link || "").trim();
+      const view = RM.view(state, {lang:locale(), cardLang:popupLanguage(), T, findEntry, notesShown:notes.open && !notes.hidden, packSource,
+        expanded:{main:expandedMain, lines:expandedLines, parts:expandedParts}});
+      activePronouns = view.pronouns;
+      selectedEntry = view.helpEntry;
+      partEntries = view.partEntries;
+      $("popover-word").textContent = view.heading;
       const grammarLine = $("popover-grammar");
-      grammarLine.textContent = model.grammar; grammarLine.hidden = !model.grammar;
+      grammarLine.textContent = view.grammar; grammarLine.hidden = !view.grammar;
       content.textContent = "";
-      const full = (expandedMain || expandedLines.size || expandedParts.size) && candidate && !referencePronoun
-        ? display.card(resolution, candidate, {word, language:popupLanguage(), lookup:findEntry, confirmed:userConfirmed, all:true}) : null;
-      const shown = expandedMain && full && !model.lines ? full : model;
-      const moreButton = (n, onClick) => {
-        const more = document.createElement("button"); more.type = "button"; more.className = "popover-more-meanings";
-        more.append(moreLabel(n), "\u00a0", sideChevron()); more.setAttribute("aria-expanded", "false"); frameLang(more, moreLabel(n), moreEn(n));
-        more.addEventListener("click", onClick); return more;
-      };
-      // (user 07.11) a line of parts opens and closes with a chevron: down — «ещё N значений», up — collapse it again.
-      // (design 08.11, Alena) «ещё N значений ›» — one sideways chevron, the shared .ui-chev; open — an up chevron (the word «свернуть» wrapped to its own line).
-      const sideChevron = () => { const c = document.createElement("span"); c.className = "ui-chev"; c.setAttribute("aria-hidden", "true"); return c; };
-      const collapseButton = onClick => { const b = document.createElement("button"); b.type = "button"; b.className = "popover-more-meanings popover-collapse";
-        const label = T("collapse", "свернуть"); b.setAttribute("aria-expanded", "true");
-        b.setAttribute("aria-label", label); b.title = label; b.append(chevron(true)); frameLang(b, label, "collapse");
-        b.addEventListener("click", onClick); return b; };
-      const chevron = up => { const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        svg.setAttribute("class", "popover-chevron"); svg.setAttribute("viewBox", "0 0 12 12"); svg.setAttribute("aria-hidden", "true");
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", up ? "M2.5 7.5 6 4l3.5 3.5" : "M2.5 4.5 6 8l3.5-3.5"); svg.append(path); return svg; };
-      const toggleButton = (n, open, text, onClick) => {
-        if (open) return collapseButton(onClick);
-        const button = document.createElement("button"); button.type = "button"; button.className = "popover-more-meanings";
-        const label = moreLabel(n);
-        if (text) button.append(label, "\u00a0"); else { button.setAttribute("aria-label", label); button.title = label; }
-        button.append(sideChevron()); button.setAttribute("aria-expanded", "false"); frameLang(button, label, moreEn(n));
-        button.addEventListener("click", onClick); return button;
-      };
-      if (shown.segments) appendLabelSegments(content, shown.segments, shown.segmentPrefix);
-      // G48 (23.10.2026): a word explained by its parts — every part on a line of its own. G57: a part with more meanings than the
+      if (view.segments) appendLabelSegments(content, view.segments, view.segmentPrefix);
+      // G48 (23.10.2026): a word explained by its parts — every part on a line of its own; G57: a part with more meanings than the
       // two shown has «ещё N значений ↓», which opens the rest of that line here.
-      else if (model.lines) model.lines.forEach((line, index) => {
-        const open = expandedLines.has(index) && full?.lines?.[index];
-        const row = document.createElement("span"); row.className = "popover-formation-line"; row.textContent = open ? full.lines[index].text : line.text;
+      else if (view.lines) view.lines.forEach((line, index) => {
+        const row = document.createElement("span"); row.className = "popover-formation-line"; row.textContent = line.text;
         // (18.11.2026, a pack language: a part line in English among the pack's — its own lang)
-        const rowLanguage = (open ? full.lines[index] : line).language;
-        if (rowLanguage && rowLanguage !== model.textLanguage) row.lang = rowLanguage;
-        if (open) row.append("\u00a0", toggleButton(line.more, true, false, () => { expandedLines.delete(index); expandAndKeepFocus(); }));
+        if (line.language && line.language !== view.textLanguage) row.lang = line.language;
+        if (line.open) row.append("\u00a0", toggleButton(line.more, true, false, () => { expandedLines.delete(index); expandAndKeepFocus(); }));
         else if (line.more > 0) row.append(" ", toggleButton(line.more, false, true, () => { expandedLines.add(index); expandAndKeepFocus(); }));
         content.append(row);
       });
-      else content.textContent = shown.text;
+      else content.textContent = view.text;
       // D13 / G57: meanings of a card beyond the short text (own: about three lines; external: two) open here, in the popup.
-      if (!expandedMain && model.more > 0 && !model.lines) content.append(" ", moreButton(model.more, () => { expandedMain = true; expandAndKeepFocus(); }));
-      else if (expandedMain && model.more > 0 && !model.lines) content.append("\u00a0", collapseButton(() => { expandedMain = false; expandAndKeepFocus(); }));
-      if (model.note) {
+      if (view.more && !view.more.open) content.append(" ", moreButton(view.more.count, () => { expandedMain = true; expandAndKeepFocus(); }));
+      else if (view.more) content.append("\u00a0", collapseButton(() => { expandedMain = false; expandAndKeepFocus(); }));
+      if (view.note) {
         const note = document.createElement("small"); note.className = "popover-construction";
-        note.textContent = model.note; content.append(note);
+        note.textContent = view.note; content.append(note);
       }
       // (advisor 06.11) «состав»: an external word known only in English — its parts, one line each (the lines of the
       // «Kompositum» card); a part with more meanings than the two shown is a button that opens them in its line.
-      if (model.composition) {
+      if (view.composition) {
         const note = document.createElement("small"); note.className = "popover-construction popover-composition";
-        note.append(model.composition.prefix);
-        model.composition.lines.forEach((line, index) => {
+        note.append(view.composition.prefix);
+        view.composition.lines.forEach((line, index) => {
           if (index) { const sep = document.createElement("span"); sep.className = "popover-composition-sep"; sep.textContent = " · "; note.append(sep); }
-          const open = expandedParts.has(index) && full?.composition?.lines?.[index];
           const row = document.createElement("span"); row.className = "popover-composition-line";
-          row.textContent = open ? full.composition.lines[index].text : line.text;
+          row.textContent = line.text;
           // (user 07.11) a chevron at the end of the part, not an underlined line: down opens its meanings, up closes them
-          if (open) row.append("\u00a0", toggleButton(line.more, true, false, () => { expandedParts.delete(index); expandAndKeepFocus(); }));
+          if (line.open) row.append("\u00a0", toggleButton(line.more, true, false, () => { expandedParts.delete(index); expandAndKeepFocus(); }));
           else if (line.more > 0) row.append("\u00a0", toggleButton(line.more, false, false, () => { expandedParts.add(index); expandAndKeepFocus(); }));
           note.append(row);
         });
         content.append(note);
       }
       // (advisor 20.11: Russian as a pack language — an English text after the mark is lang="en")
-      content.lang = model.textLanguage === "en" ? "en" : popupLanguage();
+      content.lang = view.textLanguage === "en" ? "en" : popupLanguage();
       updateTranslationFade();
       $("popover-alternatives").querySelector("summary").textContent = T("Other meanings", "Другие значения");
       packLangs();
-      if (referencePronoun && linkedReflexive) {
+      if (view.linkedVerb) {
         const link = document.createElement("button"); link.type = "button"; link.className = "lemma-choice reflexive-link";
-        link.textContent = `${T("Linked verb", "Связанный глагол")}: ${linkedReflexive.lemma}`;
-        link.addEventListener("click",()=>chooseCandidate(linkedReflexive)); content.append(link);
+        link.textContent = view.linkedVerb.text;
+        link.addEventListener("click",()=>chooseCandidate(view.linkedVerb.candidate)); content.append(link);
       }
-      $("popover-more").hidden = !selectedEntry && !partEntries.length;
-      $("popover-more").firstChild.textContent=`${showPronounSummary ? T("Pronoun reference", "Справка о местоимениях") : T("Dictionary details", "Словарная справка")} `;
+      $("popover-more").hidden = !view.help.shown;
+      $("popover-more").firstChild.textContent = `${view.help.text} `;
       // (19.11.2026, chat «languages in the reader») a pack language: the frame's texts in their language (a line of ui.json — the pack's,
       // none — English), the German heading in German; ru / en: no lang here, as before
       packLangs();
-      $("popover-source").hidden = candidate ? candidate.source !== "fallback" && !(locale() === "ru" && candidate.wholeRu) : !resolution.unresolvedMeanings.length && !resolution.candidates.some(c => c.source === "fallback") && !(locale() === "ru" && resolution.wholeRu);
-      if (notes.open && !notes.hidden) $("popover-source").hidden = false;
-      // (links chat, advisor 15.11: a window keeps the chain of its verb — modal / auxiliary group — lit; resolver windowChain)
-      paintActiveWord(candidate, referencePronoun || candidate?.construction || candidate?.prepositionLink || candidate?.compound ? model.spans : !candidate && resolution.chain ? resolution.chain.spans : undefined);
-      if(showPronounSummary)popupAmbiguous=false;
+      paintActiveWord(state.selected, view.spans);
+      popupAmbiguous = state.ambiguous;
       // G57 (user 24.10.2026): no bookmark while no variant is chosen (it would save a word without a meaning).
-      $("popover-bookmark").hidden = popupAmbiguous;
-      renderChoices();
+      $("popover-bookmark").hidden = !view.bookmark;
+      renderChoices(view);
     };
     const chooseCandidate = async candidate => {
         if (request !== lookupRequest) return;
-        showPronounSummary=reference.isPronoun(candidate) && candidate?.construction?.id !== "recorded-construction";
-        popupAmbiguous = false; selectedResolution = candidate; selectedEntry = candidate.item || null; userConfirmed = true;
+        RM.choose(state, candidate);
+        popupAmbiguous = false; selectedResolution = candidate; selectedEntry = candidate.item || null;
         expandedMain = false; expandedLines.clear(); expandedParts.clear();
         alternatives.open = false;
         $("popover-bookmark").disabled = true;
@@ -1496,86 +1413,55 @@
         } catch (_) { if (request === lookupRequest) showToast("Meaning selected, but the correction could not be saved."); }
         if (request === lookupRequest) refreshBookmark(request);
     };
-    const renderChoices = () => {
+    // «Другие значения»: each variant a small card — heading / grammar line / dictionary meaning («ещё N значений» only named here)
+    const appendArticles = (box, list) => {
+      for (const article of list) {
+        const link = document.createElement("a");
+        link.href = article.href; link.target = "_blank"; link.rel = "noopener"; if (article.lang) link.lang = article.lang;
+        link.textContent = article.text;
+        const paragraph = document.createElement("p"); paragraph.append(link); box.append(paragraph);
+      }
+    };
+    const renderChoices = view => {
       choices.replaceChildren();
-      const displayed = window.BibliothekMeaningDisplay.alternatives(resolution, selectedResolution, popupLanguage()).filter(row=>!showPronounSummary || !reference.isPronoun(row.candidate));
-      if(showPronounSummary)alternatives.open=false;
-      alternatives.hidden = !displayed.length;
-      alternatives.classList.toggle("is-choosing", popupAmbiguous && !showPronounSummary);
+      const rows = view.alternatives.rows;
+      if (view.alternatives.closed) alternatives.open = false;
+      alternatives.hidden = !rows.length;
+      alternatives.classList.toggle("is-choosing", view.alternatives.choosing);
       const source = $("popover-source");
       const russianArticles = $("russian-source-articles");
       russianArticles.replaceChildren();
-      if (locale() === "ru") {
-        const entries = [selectedResolution,...displayed.map(row => row.candidate)]
-          .flatMap(candidate => candidate?.russianTranslation?.entries || []);
-        const urls = new Set();
-        for (const entry of entries) {
-          if (urls.has(entry.sourceUrl)) continue;
-          urls.add(entry.sourceUrl);
-          const link = document.createElement("a");
-          link.href = entry.sourceUrl; link.target = "_blank"; link.rel = "noopener";
-          link.textContent = `${entry.word} · Русский Викисловарь ↗`;
-          const paragraph = document.createElement("p"); paragraph.append(link); russianArticles.append(paragraph);
-        }
-      }
-      // (Ч6б, 18.11.2026, advisor: by the source of the record) the articles of a pack language's external dictionary whose texts this
-      // popup shows (candidate.packTranslation, pack-translations.js lookup) — «<word> · <name> ↗», the name from the pack manifest
-      // ("dictionary": {"source_link"}); our own cards have no link. No name in the manifest — no links.
+      appendArticles(russianArticles, view.articles.russian);
+      // (Ч6б, 18.11.2026, advisor: by the source of the record) the articles of a pack language's external dictionary — «<word> · <name> ↗»
       const packArticles = $("pack-source-articles");
       if (packArticles) {
         packArticles.replaceChildren();
-        const code = popupLanguage(), name = code !== "en" && code !== "ru" ? String(window.DeutschTranslation?.packEntries?.("manifest.json")?.dictionary?.source_link || "").trim() : "";
-        if (name) {
-          const urls = new Set();
-          for (const candidate of [selectedResolution,...displayed.map(row => row.candidate)])
-            if (candidate?.translation?.[code]) for (const entry of candidate.packTranslation?.entries || []) {
-              if (typeof entry.sourceUrl !== "string" || !/^https:\/\//u.test(entry.sourceUrl) || urls.has(entry.sourceUrl)) continue;
-              urls.add(entry.sourceUrl);
-              const link = document.createElement("a");
-              link.href = entry.sourceUrl; link.target = "_blank"; link.rel = "noopener"; link.lang = code;
-              link.textContent = `${entry.word} · ${name} ↗`;
-              const paragraph = document.createElement("p"); paragraph.append(link); packArticles.append(paragraph);
-            }
-        }
+        appendArticles(packArticles, view.articles.pack);
         packArticles.hidden = !packArticles.childElementCount;
       }
-      const mainUsesExternal = selectedResolution?.source === "fallback" ||
-        !selectedResolution && !resolution.candidates.length && !!resolution.unresolvedMeanings.length ||
-        notes.open && !notes.hidden;
-      const alternativesUseExternal = displayed.some(row => row.candidate.source === "fallback");
-      source.hidden = !mainUsesExternal && !alternativesUseExternal;
-      if (mainUsesExternal) $popover.insertBefore(source, $("popover-more"));
+      source.hidden = !view.source.shown;
+      if (view.source.byCard) $popover.insertBefore(source, $("popover-more"));
       else alternatives.append(source);
-      displayed.forEach(({candidate, text, language, segments}) => {
-      const button = document.createElement("button");
-      button.type = "button"; button.className = "lemma-choice";
-      if(candidate.dictionaryId)button.dataset.dictionaryId=candidate.dictionaryId;
-      // Each alternative is a small card: heading / grammar line / dictionary meaning.
-      // A variant is shown as it would read once chosen (reference, section 2).
-      const altModel = window.BibliothekMeaningDisplay.card(resolution, candidate, {word, language:popupLanguage(), lookup:findEntry, confirmed:true});
-      // (Ч4, advisor 17.11) an English row: «английский: » (ru), the pack's mark «English: » (a pack language) — as the card
-      const englishRow = language === "en" ? locale() === "ru" ? "английский: " : popupLanguage() !== locale() ? window.BibliothekMeaningDisplay?.englishMark?.(popupLanguage()) || "" : "" : "";   // (speed chat 18.11: no `display` here — the choice rows stopped with a ReferenceError)
-      const marked = altModel.derived ? altModel.text : `${englishRow}${text}`;
-      // G57 (user 24.10.2026): more meanings are only named here («ещё N значений», not a button): choosing the row opens its card,
-      // and the number is the one that card shows (a card of parts: all its lines).
-      const hidden = altModel.lines ? altModel.lines.reduce((sum, l) => sum + (l.more || 0), 0) : altModel.more || 0;
-      const moreText = hidden > 0 ? moreLabel(hidden) : "";
-      // (19.11.2026) a pack language: each part of the row in its language — German heading and grammar, the meaning in the row's,
-      // «N more meanings» in the frame's; ru / en — no lang, as before
-      const packRow = langRules(), rowLang = {"lemma-choice-heading":"de", "lemma-choice-grammar":"de",
-        "lemma-choice-text":altModel.derived ? altModel.textLanguage : language, "lemma-choice-more":shownIn(moreText, moreText ? `${hidden} more ${hidden === 1 ? "meaning" : "meanings"}` : "")};
-      for (const [cls, value] of [["lemma-choice-heading", altModel.heading], ["lemma-choice-grammar", altModel.grammar], ["lemma-choice-text", marked], ["lemma-choice-more", moreText]]) {
-        if (!value) continue;
-        // Separators stay in the text (screen readers, copy) but not on screen.
-        if (button.childNodes.length) { const sep = document.createElement("span"); sep.className = "visually-hidden"; sep.textContent = " · "; button.append(sep); }
-        const part = document.createElement("span"); part.className = cls;
-        if (cls === "lemma-choice-text" && segments && !altModel.derived) appendLabelSegments(part, segments, englishRow, false);
-        else part.textContent = value;
-        if (packRow && rowLang[cls]) part.lang = rowLang[cls];
-        button.append(part);
-      }
-      button.addEventListener("click",()=>chooseCandidate(candidate));
-      choices.append(button);
+      rows.forEach(row => {
+        const button = document.createElement("button");
+        button.type = "button"; button.className = "lemma-choice";
+        if(row.candidate.dictionaryId)button.dataset.dictionaryId=row.candidate.dictionaryId;
+        // (19.11.2026) a pack language: each part of the row in its language — German heading and grammar, the meaning in the row's,
+        // «N more meanings» in the frame's; ru / en — no lang, as before
+        const packRow = langRules(), rowLang = {"lemma-choice-heading":"de", "lemma-choice-grammar":"de",
+          "lemma-choice-text":row.textLanguage, "lemma-choice-more":shownIn(row.moreText, row.moreText ? moreEn(row.more) : "")};
+        for (const [cls, value] of [["lemma-choice-heading", row.heading], ["lemma-choice-grammar", row.grammar], ["lemma-choice-text", row.text], ["lemma-choice-more", row.moreText]]) {
+          if (!value) continue;
+          // Separators stay in the text (screen readers, copy) but not on screen.
+          if (button.childNodes.length) { const sep = document.createElement("span"); sep.className = "visually-hidden"; sep.textContent = " · "; button.append(sep); }
+          const part = document.createElement("span"); part.className = cls;
+          if (cls === "lemma-choice-text" && row.segments) appendLabelSegments(part, row.segments, row.segmentPrefix, false);
+          else part.textContent = value;
+          if (packRow && rowLang[cls]) part.lang = rowLang[cls];
+          button.append(part);
+        }
+        button.addEventListener("click",()=>chooseCandidate(row.candidate));
+        choices.append(button);
       });
     };
     let renderedLanguage = popupLanguage(), languageRevision = 0;
@@ -1987,15 +1873,12 @@
     if (!activeWordSpan?.isConnected) return;
     activeWordSpan.classList.add("is-active-word");
     const context = selectedContext;
-    const spans = override !== undefined ? override : candidate?.construction?.spans || candidate?.nounPhrase?.[0]?.spans || candidate?.nounArticleLink?.spans;
+    const spans = window.BibliothekReaderModel.activeSpans(candidate, override);
     if (!context || !spans) return;
     const origin = context.location.tokenOffset - context.tokenOffset;
     const paragraph = activeWordSpan.closest("[data-paragraph]");
     paragraph?.querySelectorAll(".reading-word").forEach(span => {
-      const offset = Number(span.dataset.tokenOffset) - origin;
-      // (chat of the reference 20.11: a span of a hyphenated word — S-Bahn, Ampel-Regierung — covers all its reading words)
-      if (spans.some(part => part.start === offset && part.text === span.textContent ||
-        /^[^\s]*[-‐‑][^\s]*$/u.test(part.text) && part.start <= offset && offset + span.textContent.length <= part.end)) span.classList.add("is-active-word");
+      if (window.BibliothekReaderModel.isActive(spans, Number(span.dataset.tokenOffset) - origin, span.textContent)) span.classList.add("is-active-word");
     });
   }
   function closePopups() {
@@ -2012,26 +1895,8 @@
     $popover.hidden = true; $sheet.hidden = true;
     selectedWord = span.textContent;
     const paragraph = span.closest("[data-paragraph]");
-    let sentence = paragraph?.textContent || "";
-    let tokenOffset = Number(span.dataset.tokenOffset);
-    if (typeof Intl.Segmenter === "function") {
-      const offset = Number(span.dataset.tokenOffset);
-      // L40 / P8 (26.10.2026): a cut after an abbreviation (von Dr. | med., z. | B.) is no sentence end — join the next segment.
-      const segments=[];
-      for(const part of new Intl.Segmenter("de", {granularity:"sentence"}).segment(sentence)){const last=segments[segments.length-1];
-        if(last&&window.BibliothekLemmaResolver.abbreviationEnd(last.segment,part.segment))last.segment+=part.segment;else segments.push({index:part.index,segment:part.segment});}
-      for (const [index,part] of segments.entries()) {
-        if (part.index <= offset && offset < part.index + part.segment.length) {
-          let text=part.segment;
-          // A calendar ordinal may split "zum 1. Januar" at its dot.
-          // Extend only this clicked contraction and a confirmed local date.
-          const dateLength=window.BibliothekLemmaResolver.calendarDateLength(selectedWord,sentence.slice(offset+selectedWord.length));
-          const dateEnd=offset+selectedWord.length+dateLength;
-          if(dateLength)for(let next=index+1;next<segments.length&&part.index+text.length<dateEnd;next++)text+=segments[next].segment;
-          sentence=text.trim();tokenOffset=offset-part.index-(text.length-text.trimStart().length);break;
-        }
-      }
-    }
+    // the sentence the resolver gets (reader-model.js tapContext: abbreviations — L40 / P8, a calendar date)
+    const {sentence, tokenOffset} = window.BibliothekReaderModel.tapContext(window.BibliothekLemmaResolver, paragraph?.textContent || "", Number(span.dataset.tokenOffset), selectedWord);
     selectedContext = currentBook && paragraph ? {
       bookId:currentBook.id, sentence, tokenOffset,
       location:{chapterIndex:hasChapters(currentBook) ? currentBook.chapterIndex : 0, paragraphIndex:Number(paragraph.dataset.paragraph), tokenOffset:Number(span.dataset.tokenOffset)}
