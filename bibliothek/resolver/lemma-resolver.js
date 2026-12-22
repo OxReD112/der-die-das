@@ -9242,6 +9242,23 @@ function apostropheText(text) {
       }
       return indexRange(start, end).filter(i => !skipped.has(i));
     }
+    // The first field of a verb-second part that starts at token start (its first token a finite verb), across the clauses inserted in it:
+    // the pieces before the comma right before start. A piece opened by a relative / conjunction is skipped (insertedClauseOpenerAt), and so
+    // is a piece between two commas that opens with a finite verb (sagte sie); the first other piece is the field when it holds no finite
+    // verb of its own, else there is none — Mit Früchten, die sie gekauft hatte, besetzte sie den Kuchen: Mit Früchten is besetzte's; Als
+    // sie mit Anna sprach, besetzte sie …: none (reviewer 22.12). Its tokens, or [].
+    function firstFieldAcrossInsertions(sentence, tokens, start, rule = FINITE_ALONE_PART) {
+      if (!tokens[start] || !finiteVerbToken(tokens[start])) return [];
+      for (let b = start-1; b >= 0 && clauseGapAfter(sentence,tokens,b).trim() === ","; ) {
+        const s = partStartAt(sentence,tokens,b,rule);
+        // (a piece between two commas that opens with a finite verb is an inserted remark too — Mit Früchten, sagte sie, besetzt er die
+        // Torte; advisor 22.12)
+        const remark = s > 0 && clauseGapAfter(sentence,tokens,s-1).trim() === "," && finiteVerbToken(tokens[s]);
+        if (!insertedClauseOpenerAt(sentence,tokens,s) && !remark) return indexRange(s,b).some(i => finiteVerbToken(tokens[i])) ? [] : indexRange(s,b);
+        b = s-1;
+      }
+      return [];
+    }
     // The finished subordinate clauses between two commas that a chain (head "chain") or the reflexive search (head "reflexive") skips (see
     // above): [[a, b]].
     // (pauses: for the reflexive search, an array that receives the tokens after which an ellipsis is a pause of the part)
@@ -34745,12 +34762,23 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const c = result?.selected, item = ourPairSource(c);
       if (!c || !item || !Array.isArray(item.complements)) return result;
       const tokens = sharedTokens(String(context?.sentence || ""), 'prepMissingSensesLast');
-      const present = new Set(tokens.map(t => basePreposition(t[0])));
       // (damit opening its clause is the conjunction, no da(r)- form of mit)
       const sentence = String(context?.sentence || "");
+      // (only the part of the word counts — up to und / oder + a finite verb opening the next clause, across comma insertions: Sie
+      // besetzten den Saal und störten damit die Feier — damit is störten's, besetzen keeps «отделывать (чем-либо)» last; advisor 21.12,
+      // train #8016)
+      const at = Number.isInteger(context?.tokenOffset) ? clickedTokenIndex(tokens, context.tokenOffset, word) : -1;
+      // (a first field before a comma insertion is the part's too: Mit Früchten, die sie gekauft hatte, besetzte sie … — firstFieldAcrossInsertions)
+      const part = at >= 0 ? partAcrossInsertions(sentence, tokens, at, FINITE_ALONE_PART) : tokens.map((_, i) => i);
+      const inPart = new Set(at >= 0 ? [...firstFieldAcrossInsertions(sentence, tokens, part[0]), ...part] : part);
+      // (the preposition the word is linked with is its own wherever the part ends — a quotation inside the clause: … die Anfrage mit dem
+      // Vermerk "Bereits erledigt" versah; train #2328)
+      const linked = String(c.prepositionLink?.preposition || "");
+      const present = new Set([...tokens.filter((_, i) => inPart.has(i)).map(t => basePreposition(t[0])),
+        ...(linked ? [basePreposition(linked), pronominalPreposition(linked)].filter(Boolean) : [])]);
       // (a da(r)- form that is an adverb of its own — kurz darauf, und damit, eine davon — is no such preposition: daFormAdverbAt)
-      const prepAt = (prep, daForm = true) => present.has(prep) || tokens.some((t, i) => daForm && pronominalPreposition(t[0]) === prep &&
-        !daFormAdverbAt(sentence, tokens, i) || norm(t[0]) === `${prep}einander`);
+      const prepAt = (prep, daForm = true) => present.has(prep) || tokens.some((t, i) => inPart.has(i) && (daForm && pronominalPreposition(t[0]) === prep &&
+        !daFormAdverbAt(sentence, tokens, i) || norm(t[0]) === `${prep}einander`));
       const facts = complementFacts(item.complements);
       const down = (text, key, raised) => {
         const parts = String(text || "").split(";").map(x => x.trim()).filter(Boolean);
