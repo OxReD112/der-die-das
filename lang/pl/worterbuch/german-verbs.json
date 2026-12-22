@@ -8258,7 +8258,7 @@
  },
  "verb-2579": {
   "translation_pl": "spodziewać się (czegoś po czymś), liczyć (na coś)",
-  "usage_note_pl": "Zaimek zwrotny w Dativie: Ich verspreche mir viel davon. — Wiele się po tym spodziewam. Przejęzyczyć się (sich w Akkusativie). Bez sich: versprechen — obiecywać.",
+  "usage_note_pl": "Zaimek zwrotny w Dativie: Ich verspreche mir viel davon. — Wiele się po tym spodziewam. Przejęzyczyć się — sich (Akkusativ) versprechen. Bez sich: versprechen — obiecywać.",
   "example_pl": "Po nowym kursie spodziewam się bardzo wiele.",
   "complements": [
    {
@@ -8268,7 +8268,13 @@
     "note_pl": "coś"
    }
   ],
-  "_src": "40d86579",
+  "see_also_pl": [
+   {
+    "id": "verb-719",
+    "at": 2
+   }
+  ],
+  "_src": "8e2f931e",
   "_src_reader": "0b40a434"
  },
  "verb-720": {
@@ -11601,12 +11607,12 @@
    "complements": [
     {
      "meaning_pl": "bronić się",
-     "note_pl": "bronić przed kimś, czymś: Sie verteidigt ihren Bruder gegen die anderen. Z sich: Er verteidigt sich gegen den Hund."
+     "note_pl": "bronić się przed kimś, czymś: Er verteidigt sich gegen den Hund."
     }
    ]
   },
-  "_src": "4ec9c4a4",
-  "_src_reader": "a52796e7"
+  "_src": "997c02bf",
+  "_src_reader": "e99d08b6"
  },
  "verb-1018": {
   "translation_pl": "znosić, tolerować (upał, lek); (pot.) wytrzymywać (krytykę, żarty)",

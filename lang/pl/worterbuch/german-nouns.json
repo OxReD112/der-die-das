@@ -285,10 +285,10 @@
   "_src_reader": "76a53009"
  },
  "noun-047": {
-  "translation_pl": "kolor; farba, kolor (w kartach)",
+  "translation_pl": "kolor; farba; kolor (w kartach)",
   "example_pl": "Jakiego koloru jest twój rower?",
-  "_src": "0c161dff",
-  "_src_reader": "e8faa190"
+  "_src": "c16b2c3c",
+  "_src_reader": "02dc8ceb"
  },
  "noun-048": {
   "translation_pl": "okno",
@@ -937,15 +937,15 @@
   "_src_reader": "7b8dc797"
  },
  "noun-151": {
-  "translation_pl": "wizyta; odwiedziny",
+  "translation_pl": "wizyta, odwiedziny; gość, goście",
   "example_pl": "W niedzielę przyjdą do nas goście.",
   "complements": [
    {
     "note_pl": "wizyta u kogoś: ein Besuch bei den Großeltern"
    }
   ],
-  "_src": "71f1f5c4",
-  "_src_reader": "87c4b3aa"
+  "_src": "99d1e974",
+  "_src_reader": "50c188ce"
  },
  "noun-152": {
   "translation_pl": "zaproszenie",
@@ -1490,11 +1490,11 @@
   "_src_reader": "b56932ed"
  },
  "noun-222": {
-  "translation_pl": "stopa; podnóże (góry), stopa (miara)",
+  "translation_pl": "stopa; podnóże (góry); stopa (miara)",
   "example_pl": "Idziemy do domu pieszo.",
   "plural_note_pl": "Jako miara długości po liczebniku — Fuß: drei Fuß hoch.",
-  "_src": "67b2e7a2",
-  "_src_reader": "fb8c4ac3"
+  "_src": "457e47c9",
+  "_src_reader": "92f9e4d0"
  },
  "noun-223": {
   "plural_note_pl": "Włosy na głowie zwykle oznacza się formą liczby mnogiej die Haare; w znaczeniu „czupryna” możliwa jest też liczba pojedyncza: Sie hat schönes Haar.",
@@ -3466,10 +3466,10 @@
  "noun-511": {
   "plural_note_pl": "Bez rodzajnika w liczbie mnogiej — Jugendliche: zwei Jugendliche, viele Jugendliche.",
   "translation_pl": "młody człowiek; nastolatek",
-  "declension_note_pl": "To przymiotnik użyty jako rzeczownik, dlatego jego końcówka zmienia się tak jak w przymiotniku. Wskazówka: wyobraź sobie po tym słowie niewidzialne „Mann” lub „Mensch” i postaw końcówkę, którą miałby przymiotnik: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+  "declension_note_pl": "To przymiotnik użyty jako rzeczownik, dlatego jego końcówka zmienia się tak jak w przymiotniku. Wskazówka: wyobraź sobie po tym słowie niewidzialne „Mann” lub „Mensch” i postaw końcówkę, którą miałby przymiotnik: der jugendliche Mann → der Jugendliche, ein jugendlicher Mann → ein Jugendlicher.",
   "example_pl": "Młody człowiek szuka miejsca do nauki zawodu.",
-  "_src": "5ac201a5",
-  "_src_reader": "8550bacd"
+  "_src": "ed67c1ad",
+  "_src_reader": "5a3e2095"
  },
  "noun-512": {
   "plural_note_pl": "Bez rodzajnika w liczbie mnogiej — Verwandte: zwei Verwandte, viele Verwandte.",
@@ -10672,11 +10672,11 @@
   "_src_reader": "eb653389"
  },
  "noun-1592": {
-  "translation_pl": "kamień; pestka (owocu), pionek (w grze)",
+  "translation_pl": "kamień; pestka (owocu); pionek (w grze)",
   "example_pl": "W moim bucie tkwi mały kamień.",
   "plural_note_pl": "Zwykła liczba mnoga — Steine. Forma Stein pozostaje bez zmian w niektórych określeniach miary lub ilości. Kamień jako materiał — bez liczby mnogiej.",
-  "_src": "f1ecb218",
-  "_src_reader": "93fd2c6c"
+  "_src": "8fb72fbf",
+  "_src_reader": "a2bde70b"
  },
  "noun-1593": {
   "translation_pl": "stempel; pieczęć, pieczątka; odcisk",
