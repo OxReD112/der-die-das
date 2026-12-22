@@ -1,6 +1,8 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
+  // 22.12.2026: what the list shows — vocabulary-model.js (no page); here it is drawn
+  const model = () => window.BibliothekVocabularyModel;
   function create({ getBook, getRange, getResolver, withCardDetails, renderCard, goTo, language, onChanged }) {
     const dialog = $("vocabulary-dialog"),
       list = $("vocabulary-list"),
@@ -39,35 +41,18 @@
       dialog.classList.remove("is-closing");
       closing = false;
     }
-    const availability = record => window.BibliothekVocabularyActions.availability(record, currentResolver);
-    // 08.11 (Alena): no record numbers and no English in the list — a word without a learning card only says so.
-    const NO_CARD = "ohne Lernkarte";
-    const PARTS = { adj: "Adjektiv", adv: "Adverb", noun: "Nomen", verb: "Verb", conj: "Konjunktion", pron: "Pronomen",
-      prep: "Präposition", preposition: "Präposition", article: "Artikel", art: "Artikel", num: "Zahlwort", numeral: "Zahlwort",
-      particle: "Partikel", expression: "Ausdruck", expr: "Ausdruck", interj: "Interjektion" };
-    const partOfSpeech = pos => PARTS[pos] || PARTS[String(pos || "").toLowerCase()] || pos;
-    const wordOf = record => {
-      const item = record.dictionaryId != null ? currentResolver?.entry?.(record.dictionaryId) : null;
-      // 23.11 (Alena): a noun always with its capital letter — a word only Wiktionary knows was stored as «geiß»
-      const base = record.lemma || record.occurrences[0].form;
-      const noun = !!item?.article || /^(?:noun|nomen)$/iu.test(record.pos || "");
-      const shown = noun ? base.charAt(0).toLocaleUpperCase("de-DE") + base.slice(1) : base;
-      return `${item?.article ? item.article + " " : /^(?:der|die|das)$/u.test(record.article || "") ? record.article + " " : ""}${shown}`;
-    };
     function selection() {
       const locked = busy;
-      const n = selected.size,
-        chosenEntries = entries.filter(e => selected.has(e.key)),
-        eligible = chosenEntries.filter(e => availability(e).available).length;
-      $("vocabulary-selection").textContent = n ? `${n} ausgewählt · ${eligible} mit Lernkarte` : "";
-      $("vocabulary-select-all").checked = entries.length > 0 && n === entries.length;
-      $("vocabulary-select-all").indeterminate = n > 0 && n < entries.length;
+      const shown = model().selection(entries, selected, currentResolver);
+      $("vocabulary-selection").textContent = shown.line;
+      $("vocabulary-select-all").checked = shown.all;
+      $("vocabulary-select-all").indeterminate = shown.some;
       $("vocabulary-select-all").disabled = !entries.length || locked;
       $("vocabulary-copy").setAttribute("aria-label", "Ausgewählte Wörter kopieren");
-      $("vocabulary-add").textContent = `+ ${eligible} zum Wortschatz`;
-      $("vocabulary-add").hidden = !eligible;
-      $("vocabulary-add").disabled = locked || !entries.some(e => selected.has(e.key) && availability(e).available);
-      $("vocabulary-copy").disabled = locked || !n || !currentResolver;
+      $("vocabulary-add").textContent = shown.add;
+      $("vocabulary-add").hidden = !shown.eligible;
+      $("vocabulary-add").disabled = locked || !shown.eligible;
+      $("vocabulary-copy").disabled = locked || !shown.n || !currentResolver;
       $("vocabulary-scope").disabled = locked || !getBook()?.chapters?.length;
       $("vocabulary-close").disabled = busy;
       for (const control of list.querySelectorAll("input,button")) control.disabled = locked;
@@ -85,21 +70,19 @@
       $("vocabulary-empty").hidden = true;
       $("vocabulary-status").textContent = "Wird geladen …";
       const range = $("vocabulary-scope").value === "book" ? null : getRange();
-      $("vocabulary-subtitle").textContent =
-        $("vocabulary-scope").value === "book" ? book.title : range?.title || book.title;
+      $("vocabulary-subtitle").textContent = model().subtitle(book, range);
       try {
         const records = await window.BibliothekVocabulary.list(book.id);
         if (request !== run || !dialog.open) return;
-        entries = window.BibliothekVocabularyList.scoped(records, range);
+        entries = model().scoped(records, range);
         $("vocabulary-empty").hidden = !!entries.length;
         selection();
         const resolver = await getResolver();
         if (request !== run || !dialog.open) return;
-        // Repair only missing translations with an unambiguous fallback form link.
-        // Existing resolved/manual choices and their translations are untouched.
+        // a mark without a translation that one unambiguous fallback form fixes (vocabulary-model.js recoverable / recovered)
         let recovered = false;
         for (const record of entries) {
-          if (record.source !== "unresolved" || record.translation.en || record.translation.ru) continue;
+          if (!model().recoverable(record)) continue;
           for (const occurrence of record.occurrences) {
             if (request !== run || !dialog.open || getBook() !== book) return;
             try {
@@ -107,14 +90,8 @@
                 sentence: occurrence.sentence,
                 tokenOffset: occurrence.tokenOffset
               });
-              const candidate = resolution.selected;
-              if (
-                candidate?.source !== "fallback" ||
-                resolution.candidates.length !== 1 ||
-                !resolution.formNotes.some(note => note.lemmas?.length) ||
-                !(candidate.translation?.en || candidate.translation?.ru)
-              )
-                continue;
+              const candidate = model().recovered(resolution);
+              if (!candidate) continue;
               if (request !== run || !dialog.open || getBook() !== book) return;
               await window.BibliothekVocabulary.resolveOccurrence(book.id, record.key, occurrence, candidate);
               recovered = true;
@@ -126,7 +103,7 @@
         if (recovered) {
           const refreshed = await window.BibliothekVocabulary.list(book.id);
           if (request !== run || !dialog.open || getBook() !== book) return;
-          entries = window.BibliothekVocabularyList.scoped(refreshed, range);
+          entries = model().scoped(refreshed, range);
           await onChanged();
         }
         // (08.11.2026: the cards with their examples — the light dictionary of the reader has none; bibliothek.js)
@@ -135,12 +112,11 @@
         currentResolver = detailed;
         selection();
 
-        for (const record of entries) {
+        for (const { record, word, info, meaning } of model().rows(entries, range, detailed, language())) {
           // 08.11 (Alena): a row is the word, its part of speech and its meaning; the round mark chooses it, a tap
           // anywhere else opens its dictionary card on the second screen («Im Text zeigen» is there now).
           const row = text("section", "vocabulary-row", ""),
             heading = text("div", "vocabulary-row-heading", "");
-          const word = wordOf(record);
           const label = document.createElement("label"),
             check = document.createElement("input");
           label.className = "vocabulary-row-check";
@@ -158,15 +134,8 @@
           opener.addEventListener("click", () => showDetail(record, opener));
           heading.append(label, opener);
           row.append(heading);
-          const translation =
-            language() === "ru"
-              ? record.translation.ru || record.translation.en
-              : record.translation.en || record.translation.ru;
-          const withCard = record.source === "main" && availability(record).available;
-          row.append(
-            text("p", "vocabulary-availability", [partOfSpeech(record.pos), withCard ? "" : NO_CARD].filter(Boolean).join(" · "))
-          );
-          row.append(text("p", "", translation || "Bedeutung noch unbekannt"));
+          row.append(text("p", "vocabulary-availability", info));
+          row.append(text("p", "", meaning));
           const arrow = text("span", "ui-chev ui-chev-lone vocabulary-row-arrow", "");
           arrow.setAttribute("aria-hidden", "true");
           row.append(arrow);
@@ -175,7 +144,7 @@
           });
           list.append(row);
         }
-        $("vocabulary-status").textContent = `${entries.length} ${entries.length === 1 ? "Wort" : "Wörter"}`;
+        $("vocabulary-status").textContent = model().words(entries.length);
       } catch (error) {
         if (request === run)
           $("vocabulary-status").textContent = "Wörter konnten nicht geladen werden. Bitte noch einmal öffnen.";
@@ -194,16 +163,13 @@
       detailRecord = record;
       detailTrigger = from;
       const card = $("vocabulary-detail-card"),
-        occurrence = record.occurrences[0],
-        item = record.dictionaryId != null ? currentResolver?.entry?.(record.dictionaryId) : null;
+        shown = model().detail(record, currentResolver, language());
       card.replaceChildren();
       card.removeAttribute("lang");   // (Ч6б: the card's language is set by renderCard, for a pack language)
-      if (item && renderCard) renderCard(item, card, occurrence.form);
+      if (shown.item && renderCard) renderCard(shown.item, card, shown.form);
       else {
         // a word the dictionary has no card for: what the list knows of it
-        const translation =
-          language() === "ru" ? record.translation.ru || record.translation.en : record.translation.en || record.translation.ru;
-        const head = text("h2", "dictionary-headword", wordOf(record));
+        const head = text("h2", "dictionary-headword", shown.word);
         // 09.11 (Alena): read aloud on a tap, like the word of the full card (only with a German voice)
         if (window.DeutschVoice?.available()) {
           head.classList.add("can-speak");
@@ -211,8 +177,8 @@
         }
         card.append(
           head,
-          ...(record.pos ? [text("p", "dictionary-pos", partOfSpeech(record.pos))] : []),
-          text("p", "dictionary-translation", translation || "Bedeutung noch unbekannt")
+          ...(shown.pos ? [text("p", "dictionary-pos", shown.pos)] : []),
+          text("p", "dictionary-translation", shown.meaning)
         );
       }
       $("vocabulary-detail-scroll").scrollTop = 0;
@@ -308,7 +274,7 @@
       try {
         const records = await window.BibliothekVocabulary.list(book.id);
         if (request !== countRun || getBook() !== book) return;
-        const n = window.BibliothekVocabularyList.scoped(records, getRange()).length;
+        const n = model().count(records, getRange()).chapter;
         $("vocabulary-count").textContent = n;
         $("vocabulary-toggle").classList.toggle("has-words", n > 0); // 08.11: the bookmark fills when a word is marked
         $("vocabulary-toggle").setAttribute(
@@ -317,11 +283,7 @@
         );
         $("chapter-vocabulary-review")?.remove();
         if (n) {
-          const review = text(
-            "button",
-            "chapter-vocabulary-review",
-            `${n} ${n === 1 ? "Wort" : "Wörter"} markiert · Ansehen `
-          );
+          const review = text("button", "chapter-vocabulary-review", model().marked(n));
           const chev = text("span", "ui-chev", "");
           chev.setAttribute("aria-hidden", "true");
           review.append(chev);
@@ -345,9 +307,7 @@
     }
     $("vocabulary-copy").addEventListener("click", async () => {
       if (busy || !currentResolver || !selected.size) return;
-      const subtitle = $("vocabulary-subtitle").textContent;
-      const title = subtitle === getBook().title ? subtitle : `${getBook().title} · ${subtitle}`;
-      const value = window.BibliothekVocabularyActions.copyText(chosen(), currentResolver, language(), title);
+      const value = model().copy(entries, selected, currentResolver, language(), getBook(), $("vocabulary-subtitle").textContent);
       busy = true;
       selection();
       try {
@@ -375,7 +335,7 @@
       try {
         const result = window.BibliothekVocabularyActions.add(chosen(), currentResolver, getBook().title);
         const unavailable = result.unavailable.length
-          ? ` ${result.unavailable.length} ${NO_CARD} bleiben in Meine Wörter.`
+          ? ` ${result.unavailable.length} ${model().NO_CARD} bleiben in Meine Wörter.`
           : "";
         if (result.pending) {
           // 10.11 (Alena): the review opens over the book — Bibliothek is no longer replaced by the Wortschatz page

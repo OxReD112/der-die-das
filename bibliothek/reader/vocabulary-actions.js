@@ -58,5 +58,5 @@
     sessionStorage.setItem(PENDING,JSON.stringify({id:Date.now().toString(36)+Math.random().toString(36).slice(2),version:2,title,lang:batch.rows[0]?.lang || "en",rows:batch.rows,unavailable:batch.unavailable.length,diagnostics:[...batch.excluded,...batch.problems].map(({record,...error})=>error),placement:"end"}));
     return {...batch,pending:true,added:0,duplicates:0,skipped:[]};
   }
-  window.BibliothekVocabularyActions=Object.freeze({copyText,availability,learningCards,add,PENDING});
+  window.BibliothekVocabularyActions=Object.freeze({display,copyText,availability,learningCards,add,PENDING});
 })();

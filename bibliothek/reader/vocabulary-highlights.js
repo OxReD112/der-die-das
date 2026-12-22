@@ -1,7 +1,6 @@
-/* Main forms match immediately. Fallback forms resolve near the viewport only. */
+/* Main forms match immediately. Fallback forms resolve near the viewport only. Which words are mint: vocabulary-model.js. */
 (() => {
   "use strict";
-  const norm = value => String(value || "").normalize("NFC").trim().toLowerCase();
   function create(text, toggle, getResolver) {
     const PREF = "deutschReadingHighlightsV1", cache = new Map();
     let visible = true, generation = 0, observer = null, reflexiveObserver = null, active = 0;
@@ -33,78 +32,47 @@
       }
       return cache.get(key);
     }
+    // 22.12.2026: which words are mint — vocabulary-model.js marks (no page); here the spans are lit and looked at near the screen
     async function update(book) {
-      const run = ++generation;
+      const run = ++generation, marks = window.BibliothekVocabularyModel.marks;
       observer?.disconnect(); observer = null; reflexiveObserver?.disconnect(); reflexiveObserver = null; queue.length = 0;
       if (!book) return;
       const records = await window.BibliothekVocabulary.list(book.id);
       const resolver = await getResolver();
-      const hasMarkedVerb = records.some(r => (r.dictionaryId != null && resolver.entry(r.dictionaryId)?.type === "Verb") || r.source === "fallback" && /^(verb|Verb)$/u.test(r.pos));
-      if (hasMarkedVerb && resolver.prepareSeparable) try { await resolver.prepareSeparable(); } catch (_) { /* Own dictionary groups remain usable. */ }
+      const state = await marks.prepare(records, resolver, book.chapterIndex || 0);
       if (run !== generation) return;
-      const keys = new Set(records.map(record => record.key));
-      const unresolved = new Set(records.filter(r => r.source === "unresolved").flatMap(r => r.occurrences.map(o => norm(o.form))));
-      const locations = new Set(records.flatMap(r => r.occurrences.filter(o => o.chapterIndex === (book.chapterIndex || 0)).map(o => `${o.paragraphIndex}:${o.tokenOffset}`)));
-      const hasResolved = records.some(r => r.source !== "unresolved");
-      // Use the same cached grammatical groups as lookup, including fallback verbs.
-      const groupLocations = new Set();
-      // Stored occurrence spans paint immediately, without grammatical downloads.
-      for(const record of records)for(const occurrence of record.occurrences){
-        const group=occurrence.construction;
-        if(occurrence.chapterIndex!==(book.chapterIndex||0)||!['reflexive-verb','am-superlative'].includes(group?.id))continue;
-        for(const span of group.spans)groupLocations.add(`${occurrence.paragraphIndex}:${group.sentenceOffset+span.start}`);
-      }
-      if (resolver.matchSeparable && hasMarkedVerb) {
-        for (const paragraph of text.querySelectorAll("[data-paragraph]")) {
-          const sentence = paragraph.textContent;
-          for (const span of paragraph.querySelectorAll(".reading-word")) {
-            const groups = resolver.matchSeparable(span.textContent, {sentence,tokenOffset:Number(span.dataset.tokenOffset)});
-            if (groups.length !== 1 || !keys.has(window.BibliothekVocabulary.identity(groups[0]))) continue;
-            for (const part of groups[0].construction.spans) groupLocations.add(`${paragraph.dataset.paragraph}:${part.start}`);
-          }
-        }
-      }
-      const pending = new Map();
       function apply(span, marked) {
         span.classList.toggle("is-unknown",marked);
         span.setAttribute("aria-label", `${span.textContent}${visible && marked ? ", marked as unknown" : ""}, tap for translation`);
       }
-      for (const span of text.querySelectorAll(".reading-word")) {
-        const paragraph = span.closest("[data-paragraph]");
-        const exactLocation = locations.has(`${paragraph.dataset.paragraph}:${span.dataset.tokenOffset}`);
-        const matches = resolver.match(span.textContent).filter(c=>!c.reflexiveUnconfirmed);
-        const marked = exactLocation || groupLocations.has(`${paragraph.dataset.paragraph}:${span.dataset.tokenOffset}`) || unresolved.has(norm(span.textContent)) || (matches.length === 1 && keys.has(window.BibliothekVocabulary.identity(matches[0])));
-        apply(span,marked);
-        if (!marked && !matches.length && hasResolved) {
-          if (!pending.has(paragraph)) pending.set(paragraph,[]);
-          pending.get(paragraph).push(span);
-        }
+      const words = spans => spans.map(span => ({ word: span.textContent, offset: Number(span.dataset.tokenOffset) }));
+      const pending = new Map();
+      for (const paragraph of text.querySelectorAll("[data-paragraph]")) {
+        const spans = [...paragraph.querySelectorAll(".reading-word")];
+        const found = marks.paragraph(state, { index: paragraph.dataset.paragraph, text: paragraph.textContent, words: words(spans) });
+        const marked = new Set(found.marked), later = new Set(found.pending);
+        for (const span of spans) apply(span, marked.has(Number(span.dataset.tokenOffset)));
+        if (later.size) pending.set(paragraph, spans.filter(span => later.has(Number(span.dataset.tokenOffset))));
       }
       // Discover additional reflexive occurrences only near the reading viewport.
       // Checking pronouns once per paragraph replaces a lookup on every word
       // of the entire chapter after each bookmark change.
-      if(resolver.matchReflexive&&hasMarkedVerb){
-        reflexiveObserver=new IntersectionObserver(entries=>{
-          for(const entry of entries){if(!entry.isIntersecting)continue;reflexiveObserver?.unobserve(entry.target);
-            schedule(async()=>{
-              const paragraph=entry.target,seen=new Set();
-              for(const span of paragraph.querySelectorAll('.reading-word')){
-                if(!/^(?:mich|mir|dich|dir|sich|uns|euch)$/u.test(norm(span.textContent)))continue;
-                if(run!==generation||!paragraph.isConnected)return;
-                const groups=await resolver.matchReflexive(span.textContent,{sentence:paragraph.textContent,tokenOffset:Number(span.dataset.tokenOffset)});
-                if(run!==generation)return;
-                for(const group of groups){const key=window.BibliothekVocabulary.identity(group);if(!keys.has(key))continue;
-                  const anchor=group.construction.spans[0].start,unique=key+':'+anchor;if(seen.has(unique))continue;seen.add(unique);
-                  const selected=await window.BibliothekMeaningSelections.get({bookId:book.id,location:{chapterIndex:book.chapterIndex||0,paragraphIndex:Number(paragraph.dataset.paragraph),tokenOffset:anchor}}).catch(()=>null);
-                  if(run!==generation)return;if(selected&&selected!==key)continue;
-                  const starts=new Set(group.construction.spans.map(s=>s.start));
-                  for(const token of paragraph.querySelectorAll('.reading-word'))if(starts.has(Number(token.dataset.tokenOffset)))apply(token,true);
-                }
-              }
+      if (resolver.matchReflexive && state.verb) {
+        reflexiveObserver = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            reflexiveObserver?.unobserve(entry.target);
+            schedule(async () => {
+              const paragraph = entry.target, spans = [...paragraph.querySelectorAll(".reading-word")];
+              await marks.reflexive(state, { index: paragraph.dataset.paragraph, text: paragraph.textContent, words: words(spans) }, {
+                stale: () => run !== generation || !paragraph.isConnected,
+                selection: location => window.BibliothekMeaningSelections.get({ bookId: book.id, location }).catch(() => null),
+                mark: offset => { for (const span of spans) if (Number(span.dataset.tokenOffset) === offset) apply(span, true); }
+              });
             });
           }
-        },{rootMargin:'600px 0px'});
-        for(const paragraph of text.querySelectorAll('[data-paragraph]'))if(/\b(?:mich|mir|dich|dir|sich|uns|euch)\b/iu.test(paragraph.textContent))reflexiveObserver.observe(paragraph);
+        }, {rootMargin:"600px 0px"});
+        for (const paragraph of text.querySelectorAll("[data-paragraph]")) if (marks.hasReflexive(state, paragraph.textContent)) reflexiveObserver.observe(paragraph);
       }
       if (!pending.size) return;
       observer = new IntersectionObserver(entries => {
@@ -116,7 +84,7 @@
             if (run !== generation) return;
             const result = await fallback(span.textContent,resolver);
             if (run !== generation || !span.isConnected) return;
-            if (result.status === "resolved" && keys.has(window.BibliothekVocabulary.identity(result.selected))) apply(span,true);
+            if (marks.fallback(state, result)) apply(span,true);
           });
         }
       }, {rootMargin:"600px 0px"});
