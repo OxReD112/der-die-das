@@ -9123,12 +9123,11 @@ function apostropheText(text) {
         // the attribute then (Er sah die traute Frau an — not antrauen; Er trug die bereiten Sachen zu); a lowercase word in the second place
         // after a personal pronoun counts as that verb also when our data do not know it (Er ladete die weisen Frauen dazu ein). Without one —
         // as before (Er sagt, die feuchten die Tücher an; Sie alle kühlen Eimer aus).
-        const partStart=partSpanAt(sentence,scoped,i,FINITE_ALONE_PART).start;
-        const secondPlaceVerb=k=>k===partStart+1 && /^(?:ich|du|er|sie|es|wir|ihr|man)$/u.test(norm(scoped[partStart][0])) && /^\p{Ll}/u.test(scoped[k][0]) &&
-          !(forms.get(norm(scoped[k][0]))||[]).some(e=>e.type!=='Verb');
-        const finiteBefore=indexRange(partStart,i-2).some(k=>finiteFormAt(sentence,scoped,k) || secondPlaceVerb(k));
-        // (not a determiner that is also a subject pronoun — jeder, alle, keiner …: Er sagt jeder probierte Kleider an keeps anprobieren)
-        const articleOrPossessive=ARTICLE_WORD.test(previous) || /^(?:mein|dein|sein|ihr|unser|eur)\p{L}*$/u.test(previous);
+        const finiteBefore=finiteBeforeInPart(sentence,scoped,i);
+        // (a quantifier too — alle, jede, keine, beide, manche …: Sie sahen alle trauten Bilder an → traut, sahen → ansehen; without the comma
+        // Er sagt jeder probierte Kleider an is read so as well — the price of a missing comma, advisor 23.12)
+        const articleOrPossessive=ARTICLE_WORD.test(previous) || /^(?:mein|dein|sein|ihr|unser|eur)\p{L}*$/u.test(previous) ||
+          /^(?:all|jed|kein|beid|manch)(?:e|er|es|en|em)?$/u.test(previous);
         if(!afterPreposition && !afterDeterminer && !(articleOrPossessive && finiteBefore)) continue;
         const groups=await lexicalLookup(scoped[i+1][0],'separableScope');
         if(groups.some(g=>!g.kind&&!g.unresolved&&canonicalPos(g.pos)==='Nomen')) nominal.add(t.index);
@@ -18283,6 +18282,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     function partStartAt(sentence, tokens, at, rule) { while (!partBreakBefore(sentence,tokens,at,rule)) at--; return at; }
     // The last token of the part of token at.
     function partEndAt(sentence, tokens, at, rule) { while (!partBreakBefore(sentence,tokens,at+1,rule)) at++; return at; }
+    // Has the part of token i a finite verb before i-1 — a finite form, or a lowercase word in the second place after a personal pronoun
+    // with verb readings only (also one our data do not know: Er ladete die weisen Frauen dazu ein)? (attribute-any-determiner, advisor 23.12)
+    function finiteBeforeInPart(sentence, tokens, i) {
+      const partStart = partSpanAt(sentence,tokens,i,FINITE_ALONE_PART).start;
+      const secondPlaceVerb = k => k === partStart+1 && /^(?:ich|du|er|sie|es|wir|ihr|man)$/u.test(norm(tokens[partStart][0])) && /^\p{Ll}/u.test(tokens[k][0]) &&
+        !(forms.get(norm(tokens[k][0])) || []).some(e => e.type !== 'Verb');
+      return indexRange(partStart,i-2).some(k => finiteFormAt(sentence,tokens,k) || secondPlaceVerb(k));
+    }
     // The part around token at: {start, end, opener} — start is its first token, the word that opens it too (opener: also after a mark or
     // at the start of the sentence — , weil … / Weil …); with rule.openerOut that word stays out (unless it is the token at itself).
     function partSpanAt(sentence, tokens, at, rule) {
