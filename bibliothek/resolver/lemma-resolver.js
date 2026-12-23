@@ -129,6 +129,22 @@
   const POSSESSIVE_WORD = /^(?:mein|dein|sein|ihr|unser|euer|eur)(?:e|en|em|er|es)?$/u;
   // The word after von that makes it the agent of a passive (von ihm, von der Mutter, von meinem Vater).
   const VON_AGENT_WORD = /^(?:mir|dir|ihm|ihr|uns|euch|ihnen|allen|der|die|das|den|dem|des|einem|einer|meinem|meiner|seinem|seiner|ihrem|ihrer|unserem|unserer)$/u;
+  // Determiners of a neuter singular (das Kind, dem Kind, ein Kind, meines Kindes).
+  const NEUTER_DET = /^(?:das|dem|des|dies(?:es|em)|jen(?:es|em)|jed(?:es|em)|ein|eines|einem|kein(?:es|em)?|(?:mein|dein|sein|ihr|unser|euer|eur)(?:es|em)?)$/u;
+  // Neuter singular determiners that are never a pronoun before a noun: the uninflected ein-words (unser, euer are a genitive of wir, ihr).
+  const ARTICLE_ONLY_NEUTER_DET = /^(?:ein|kein|mein|dein|sein)$/u;
+  // Of these, the ones that are also a separable particle (ein) or a verb (sein): no sure article.
+  const PARTICLE_OR_VERB_DET = /^(?:ein|sein)$/u;
+  // The signs of wordFormationContext that open the number, set to none (a context read without its determiner, the base of a diminutive).
+  const NO_NUMBER_SIGNS = Object.freeze({singularVerbAfter: false, contractedBefore: false, determinerMayBeOther: false});
+  // The number of a word after its signs (wordFormationContext ctx) is open — a plural noun or a nominalized infinitive: a verb of the
+  // singular only follows it (it may be an object or a dative); a contraction stands before the word's attribute or determiner (vom
+  // vielen …, zum einen …, im Allgemeinen …); ein / sein may be a separable particle or the verb (Er räumte ein
+  // Eiskugeln gestohlen zu haben; bereit sein Eiskugeln zu verkaufen); a neuter singular determiner before it may be a pronoun wherever
+  // it stands (…, bei dem Malschulen …; Sind das Eiskugeln?; Er schenkt ihr Straußfedern; Dieses Eiskugeln zu nennen …). A sure article
+  // is only a contraction right before the word (zum, beim: no det then) or kein, mein, dein.
+  const numberOpenOf = ctx => Object.keys(NO_NUMBER_SIGNS).some(k => !!ctx[k]) ||
+    !!ctx.det && NEUTER_DET.test(ctx.detForm || '') && !ARTICLE_ONLY_NEUTER_DET.test(ctx.detForm || '');
   // Subject pronouns and persons.
   // The third-person rows of a verb table: er/sie/es and the plural sie.
   const THIRD_PERSONS = ['er/sie/es','sie'];
@@ -1424,7 +1440,6 @@ function apostropheText(text) {
       'brunn', 'brunnen', 'born', 'wald', 'haus', 'hain', 'rath', 'ecke', 'au', 'see', 'kirche', 'reuth', 'städt', 'stedt', 'leben', 'ingen', 'stadt',
       'heide', 'eiche', 'winkel', 'moor', 'werder', 'wiese', 'grund', 'horst', 'weiler', 'garten', 'brück', 'brücke', 'furt', 'land']);
     const PREFIXED = /^(?:ge|be|er|ver|zer|ent|emp|miss)/u;
-    const NEUTER_DET = /^(?:das|dem|des|dies(?:es|em)|jen(?:es|em)|jed(?:es|em)|ein|eines|einem|kein(?:es|em)?|(?:mein|dein|sein|ihr|unser|euer|eur)(?:es|em)?)$/u;
     const POSSESSIVE_STEM = /^(?:mein|dein|sein|ihr|unser|unsr|euer|eur)$/u;
     // Lower case, NFC.
     const norm = s => String(s).normalize('NFC').toLowerCase();
@@ -1558,6 +1573,8 @@ function apostropheText(text) {
     };
     // The readings of a first part s (at least min letters): bound and numeral parts, a two-letter noun, own and external words, plurals,
     // linking elements, a dropped -e, verb stems — each with its rank (lower first).
+    // The gender of a noun reading: our card's article, else the external dictionary's ('?' for two, '' for none).
+    const readingGender = async r => String(r.entry?.article || (r.source === 'main' ? '' : await dict.gender(r.lemma)) || '');
     async function modifier(s, min, closedFirst = false) {
       if (s.length === 2) return await twoLetterFirst(s);
       const boundRecord = dict.boundFirst ? dict.boundFirst(s) : null, bound = boundRecord && await boundRecord;
@@ -1576,7 +1593,8 @@ function apostropheText(text) {
         const a = s.slice(0, s.length - link.length);
         if (a.length < Math.min(min, 3) || dict.blocked(a) || !linkFits(a, link)) continue;
         if (a.length >= min && (link !== 'e' || await pluralInE(a))) for (const r of await readings(a, link ? ['Nomen'] : ['Nomen', 'Adjektiv'], true))
-          out.push({...r, text: a, link, rank: !link ? (r.source === 'main' ? 0 : r.pos === 'Adjektiv' ? 0.4 : formsOfWhole.size ? 1 : 0.3) : formsOfWhole.has(norm(r.lemma)) ? 0.5 : 2});
+          // (-ns- never after a feminine noun — Name(ns)-, Glaube(ns)-, not Treppe(ns)-)
+          if (link !== 'ns' || await readingGender(r) !== 'die') out.push({...r, text: a, link, rank: !link ? (r.source === 'main' ? 0 : r.pos === 'Adjektiv' ? 0.4 : formsOfWhole.size ? 1 : 0.3) : formsOfWhole.has(norm(r.lemma)) ? 0.5 : 2});
         // With -e- an own noun keeps its place (Tag(e)- of Tag, not tagen); otherwise the own verb stem comes early.
         // Without a linking letter an external noun keeps its place (Zauber-, not zaubern); rechen- of rechnen, zeichen-
         // of zeichnen and an -e- stem (les-e-) are verbs.
@@ -1617,11 +1635,40 @@ function apostropheText(text) {
     }
     // The readings of a last part s: a noun (also a genitive -s / -es of our noun) or an adjective head with its ending, a half-suffix,
     // a comparative / superlative of our adjective.
-    async function head(s, noun, min, neuter = false, dative = false) {
+    async function head(s, noun, min, neuter = false, dative = false, infinitiveSign = '') {
       if (s.length < min || BAD_HEADS.has(s)) return [];
       await warm(headSpellings(s, noun, min));
       if (noun) {
         let rs = (await readings(s, ['Nomen'])).filter(r => !r.gerund);
+        // the dative plural in -n of a plural in -e / -er / -el (Silberringen — Ringe, den Gebieten — Gebiete; not after -n)
+        if (!rs.length && /[^n]n$/u.test(s)) rs = (await readings(s.slice(0, -1), ['Nomen'])).filter(r => !r.gerund && r.form && r.number === 'plural').map(r => ({...r, dativePlural: true}));
+        // A nominalized infinitive as the last part (das Treppensteigen, Kartoffelschälen = Kartoffel + schälen), its gender das, by
+        // infinitiveSign (splitCompound) when every noun reading of that spelling is a plural form that is no singular too: "direct" — kein, ins
+        // … (a nominative or an accusative); "oblique" — zum, beim … (a dative); "open" — a second way beside the plural (…, bei dem Malschulen …); with no noun of that spelling at all always. Not
+        // an adjective with its ending (die Werktätigen, dem Parteifreien) nor, with no sign, a dative plural (den Gebieten).
+        const adjectival = /e?n$/u.test(s) && (await readings(s.replace(/e?n$/u, ''), ['Adjektiv'], true)).length > 0;
+        const infinitive = adjectival || rs.some(r => r.dativePlural) && !infinitiveSign ? [] :
+          (await readings(s, ['Verb'], true)).filter(r => !r.form && norm(r.lemma) === s).map(r => ({...r, infinitiveNoun: true}));
+        const pluralOnly = rs.every(r => r.form && r.number === 'plural');
+        // (the -n / -en plural of a noun that is no feminine may be its singular too — a weak or mixed noun: dem Unfallzeugen, jenes
+        // Thronerben, dem Herzen, ein Hoffnungsfunken of der Funke / Funken; the form does not tell them from a strong one, Strahl — Strahlen —
+        // unless the plural is another form: der Steig, die Steige, den Steigen)
+        let singularToo = false;
+        if (pluralOnly && infinitive.length && infinitiveSign) for (const r of rs) {
+          const l = norm(r.lemma);
+          if (s !== l + 'n' && s !== l + 'en' || await readingGender(r) === 'die') continue;
+          const plurals = String(r.entry?.plural || '').split(/\s*,\s*/u).filter(Boolean).map(norm);
+          const otherPlural = r.source === 'main' ? plurals.length > 0 && !plurals.includes(s) :
+            (await readings(s.slice(0, -1), ['Nomen'])).some(x => x.form && x.number === 'plural' && norm(x.lemma) === l);
+          if (!otherPlural) { singularToo = true; break; }
+        }
+        if (infinitive.length && (!rs.length || infinitiveSign && infinitiveSign !== 'open' && pluralOnly && !singularToo)) return withRu(infinitive.slice(0, 1));
+        // where the number is open a plural form that may be a singular too gives no card at all (Freudestrahlen ist …, …, dem Unfallzeugen)
+        if (infinitive.length && rs.length && pluralOnly && singularToo && infinitiveSign === 'open') return [];
+        // a second way beside the plural: where the number is open, or after a direct sign when that plural form may be a singular too —
+        // its nominative in -n (ein Hoffnungsfunken, Freudestrahlen ist …)
+        const infinitiveToo = infinitive.length && rs.length && pluralOnly && (infinitiveSign === 'open' && !singularToo || infinitiveSign === 'direct' && singularToo) ?
+          (await withRu(infinitive.slice(0, 1)))[0] : null;
         // des Wahrsagens: a genitive of a nominalized infinitive, not Sage + -ns.
         if (/ens$/u.test(s) && (await readings(s.slice(0, -1), ['Verb'], true)).length) rs = rs.filter(r => !r.form);
         // the genitive -s / -es of our masculine or neuter noun is our card (des Festsaales — Saal, des Zugangebots — Angebot), not only the
@@ -1650,9 +1697,10 @@ function apostropheText(text) {
         if (rs[0] !== undefined && rs.every(r => r.source === 'fallback') && await dict.gender(rs.sort((x, y) => (x.form ? 1 : 0) - (y.form ? 1 : 0))[0].lemma) === '?') return [];
         // das Holzhacken, beim Holzhacken, dem Donnergrollen: after a singular das / dem / des an infinitive whose noun
         // reading is only a form (Hacken of Hacke) is a nominalized verb, not this noun (viele Eiskugeln stay).
-        if (neuter && rs.length && rs.every(r => r.form) && (await readings(s, ['Verb'], true)).length) return [];
+        if (neuter && !infinitiveToo && rs.length && rs.every(r => r.form) && (await readings(s, ['Verb'], true)).length) return [];
         rs.sort((x, y) => ownFirst(x, y) || y.lemma.length - x.lemma.length || (x.form ? 1 : 0) - (y.form ? 1 : 0));
-        return withRu(rs);
+        const read = await withRu(rs);
+        return infinitiveToo ? Object.assign(read, {infinitive: infinitiveToo}) : read;
       }
       const out = [];
       for (const e of ADJ_END) {
@@ -1726,6 +1774,8 @@ function apostropheText(text) {
       // the two cuts stay)
       const strong = new Map(await Promise.all(s.map(async x => [x, !(await Promise.all(x.parts.map(weakPart))).some(Boolean)])));
       s = s.filter(x => !x.parts[0].stem || !s.some(y => !y.parts[0].stem && (y.at[0] === x.at[0] || strong.get(y))));
+      // a first part with a dropped -e before a nominalized infinitive (Silb + erringen) yields to a split whose first part is a whole word
+      if (s.some(x => !x.parts[0].drop)) s = s.filter(x => !(x.parts[0].drop && x.parts.at(-1).infinitiveNoun));
       // Two cuts at different places are two ways — no split (Lebensmittel + Punkt / Leben(s) + Mittelpunkt); the fewest linking letters
       // decide only between readings of one cut. A cut into own words only beats a cut with a part only the external dictionary knows
       // (Bad + Straße, not Bad(s) + Trasse); between two cuts into own words nothing decides.
@@ -2075,9 +2125,12 @@ function apostropheText(text) {
       const splits = [], blocked = [], undecided = [];
       // Every head and first part the loops below ask is computed once (memo) and the independent ones together, in waves of exactly the
       // calls the loops make: all heads, then the first parts of the cuts that have a head; the loops then read the answers in order.
-      const neuter = NEUTER_DET.test(ctx.detForm || ''), dative = /em$/u.test(ctx.detForm || ''), heads = new Map(), mods = new Map();
+      const det = ctx.detForm || '', neuter = NEUTER_DET.test(det), dative = /em$/u.test(det), heads = new Map(), mods = new Map();
+      // the sign of a nominalized infinitive as the head (see head): a number that is open (numberOpenOf); a sure neuter nominative /
+      // accusative (kein, ins); a sure dative (zum, beim)
+      const infinitiveSign = numberOpenOf(ctx) ? 'open' : !neuter ? '' : dative ? 'oblique' : 'direct';
       // The head readings of a spelling, cached per spelling and minimum length.
-      const headOf = (s, min) => { const k = s + '|' + min; if (!heads.has(k)) heads.set(k, head(s, noun, min, neuter, dative)); return heads.get(k); };
+      const headOf = (s, min) => { const k = s + '|' + min; if (!heads.has(k)) heads.set(k, head(s, noun, min, neuter, dative, infinitiveSign)); return heads.get(k); };
       // The modifier readings of a spelling, cached per spelling and minimum length.
       // (the first part of the word may be a preposition / an adverb card in the last try: ctx.closedFirst)
       const modOf = (s, min, first = false) => { const closed = first && !!ctx.closedFirst, k = s + '|' + min + (closed ? '|c' : '');
@@ -2122,7 +2175,11 @@ function apostropheText(text) {
             // without a sign of a noun the last part -reich is the half-suffix «богатый (чем-то)» (Goldreich — the word could be the adjective
             // goldreich); das Reich only with a sign of a noun (das Königreich, im Goldreich der Zwerge)
             if (ok === 'maybe' && norm(parts[1].lemma) === 'reich') parts[1] = {pos: 'Adjektiv', lemma: 'reich', source: 'main', form: false, text: 'reich', ending: '', half: true, ru: 'reich', en: 'reich', surface: parts[1].surface};
-            if (ok) splits.push({w, at: [h0], parts, ...maybeNameOf(ok), ...(shared ? {shared: true} : {})});
+            if (ok) {
+              splits.push({w, at: [h0], parts, ...maybeNameOf(ok), ...(shared ? {shared: true} : {})});
+              // the second way of that cut: the nominalized infinitive (head: an open number, or a direct sign before a form that may be a singular)
+              if (hs.infinitive) splits.push({w, at: [h0], parts: [ms[0], headPart(hs.infinitive, w.slice(h0))], ...maybeNameOf(ok), ...(shared ? {shared: true} : {})});
+            }
             else blocked.push({w, at: [h0], parts, ...(shared ? {shared: true} : {})});
           }
         }
@@ -2137,9 +2194,17 @@ function apostropheText(text) {
       const oldSpelling = splits.some(x => x.shared && !splits.some(y => !y.shared && partsOf(y) === partsOf(x))) && splits.some(x => !x.shared);
       // keep the ordinary splits — or, for the second card of the window (ctx.oldSpelling), the old-spelling ones
       const keepSplits = wantOld => { for (const list of [splits, blocked]) list.splice(0, list.length, ...list.filter(x => !!x.shared === wantOld)); };
+      // a closed-class first part (a verb particle, a preposition: dict.blocked) before an infinitive is a nominalized particle verb (das
+      // Vorbeifallen, das Mitkommen: the derivation of that verb), not a compound with an infinitive head
+      for (let k = splits.length - 1; k >= 0; k--) if (splits[k].parts.at(-1).infinitiveNoun && dict.blocked(norm(splits[k].parts[0].text))) splits.splice(k, 1);
       if (splits.some(x => !x.shared)) keepSplits(oldSpelling && !!ctx.oldSpelling);
       let result = null;
       if (splits.length && undecided.some(at => splits.every(x => at < x.at[0]))) return {ambiguous: [...splits]};
+      // a cut whose last part is a plural and an infinitive alike (…, bei dem Malschulen …: die Malschulen / das Malschulen) is two ways
+      if (splits.some(x => x.parts.at(-1).infinitiveNoun && splits.some(y => y !== x && y.at[0] === x.at[0] && !y.parts.at(-1).infinitiveNoun))) return {ambiguous: [...splits]};
+      // (a first part with a dropped -e before a nominalized infinitive yields to a cut with a whole first word even when that cut's last
+      // part is undecided: Silb + erringen against Silber + Ringen «борьба» / Ringe — no card)
+      if (splits.length && undecided.length && splits.every(x => x.parts[0].drop && x.parts.at(-1).infinitiveNoun)) return {ambiguous: [...splits]};
       // A word that splits into known parts in more than one way is not split — also when the other way is one the context does not allow
       // (Musikerleben: Musik + Erleben / Musiker + Leben, a place-name head).
       if (splits.length) {
@@ -2303,10 +2368,12 @@ function apostropheText(text) {
       if (!found.size) for (const {s, suffix} of spellings) {
         if (s.length < 6 || found.size > 1) continue;
         // (the diminutive suffix marks a common noun: the base compound needs no sign before it — zwei Rosenbäumchen)
-        const c = await compound(s, true, {...ctx, nameMode: false, title: false, adj: true});
+        // (the determiner is the diminutive's own — das Goldkäppchen —, not its base's)
+        const c = await compound(s, true, {...ctx, nameMode: false, title: false, adj: true, det: false, detForm: '', ...NO_NUMBER_SIGNS});
         if (c?.ambiguous) return {ambiguous: true};
-        // the head as a word of its own, not a plural form (Rosenbaum, not Rosenbäume)
-        if (c?.parts && c.parts.every(p => p.ru) && !c.parts.at(-1).form) {
+        // the head as a word of its own, not a plural form (Rosenbaum, not Rosenbäume) nor a nominalized infinitive (Sammelbildchen is no
+        // diminutive of Sammel + bilden)
+        if (c?.parts && c.parts.every(p => p.ru) && !c.parts.at(-1).form && !c.parts.at(-1).infinitiveNoun) {
           const key = 'c:' + c.parts.map(p => norm(p.lemma)).join('+');
           if (!found.has(key)) found.set(key, {suffix, parts: c.parts, baseLemma: s.charAt(0).toUpperCase() + s.slice(1)});
         }
@@ -6578,6 +6645,8 @@ function apostropheText(text) {
       "madame monsieur graf grafen gräfin baron barons baronin fürst fürstin könig königs königin prinz prinzen prinzessin kapitän pater").split(" "));
     const WORD_FORMATION_DET = /^(?:dies|jen|jed|welch|manch|solch|all|beid|viel|wenig|einig|mehrer|ander|kein|mein|dein|sein|ihr|unser|euer|eur)(?:e|en|em|er|es)?$/u;
     const WORD_FORMATION_NAMING = /^(?:namen|hei(?:ß|ss)(?:e|t|en|est)?|hie(?:ß|ss)(?:e|en|t|est)?|gehei(?:ß|ss)en|namens|genannt|nenn(?:e|t|en|st)|nannte(?:n|st|t)?|getauft|tauf(?:e|t|en)|taufte(?:n)?)$/u;
+    // The marks that end a sentence or set a part apart.
+    const WORD_FORMATION_PART_MARKS = '.!?;:,»«"“”„()–—…';
     const WORD_FORMATION_COPULA = /^(?:ist|war|sind|waren|bin|bist|seid|wird|wurde|wurden|werden|wirst|wurdest|bleibt|blieb|bleiben|blieben|wäre|wären|scheint|schien)$/u;
     // The signs around the tapped word for word formation (ctx): determiner, attribute, contraction, preposition, title, name, the noun after
     // it, bare / object / name slots.
@@ -6633,7 +6702,7 @@ function apostropheText(text) {
         // noun (Sie können Kiefermuskulatur …, Menschen mit … können …, Er trainiert …); without one the word may itself be the subject, often a
         // name (Heute spielt Hartwasser; »Nein«, sagte Kaltwasser).
         if (/^\p{Ll}/u.test(pw) && verb && !WORD_FORMATION_NAMING.test(key) && !WORD_FORMATION_COPULA.test(key)) {
-          const before = sentence.slice(0,prevWord.index), start = Math.max(...[...before.matchAll(/[.!?;:,»«"“”„()–—…]/gu)].map(m => m.index + 1), 0);
+          const before = sentence.slice(0,prevWord.index), start = Math.max(...[...before.matchAll(new RegExp(`[${WORD_FORMATION_PART_MARKS}]`,"gu"))].map(m => m.index + 1), 0);
           const clauseWords = [...before.slice(start).matchAll(/[\p{L}]+/gu)];
           bare = clauseWords.some((m, k) => {
             const t = m[0], n = norm(t);
@@ -6663,8 +6732,22 @@ function apostropheText(text) {
         /^(?:des|eines|keines|meines|deines|seines|ihres|unseres|eures|dieses|jenes|jedes)$/u.test(norm(p2)) &&
         [norm(p1), norm(p1).slice(0,-1), norm(p1).replace(/es$/u,"")].some(f => [...(forms.get(f) || []), ...(lemmas.get(f) || [])].some(e => e.type === "Nomen"));
       if (saxon) { name = false; bare = false; }
+      // Nothing but marks before position at since the last mark (the word opens its part).
+      const opensPart = at => !/\p{L}/u.test(sentence.slice(0,at).replace(new RegExp(`^[^]*[${WORD_FORMATION_PART_MARKS}]`,"u"),""));
+      // a contraction before an attribute or a determiner of the word, which may be a fixed phrase of its own (vom vielen Treppensteigen;
+      // zum einen Eiskugeln, im Allgemeinen Eiskugeln): no sure article of the word — its number is open
+      const contractedBefore = (adj || !!detToken && detToken === p1) && !!p2 && !!contractionArticle(p2);
+      // ein / sein may be a separable particle or the verb before an infinitive group, also with a capital at the start of a line the
+      // reader takes for a sentence (Er räumte, wenn auch zögernd, ein Eiskugeln gestohlen zu haben; Er wird bereit sein Eiskugeln zu
+      // verkaufen; Sie lud ihn freundlich / Ein Eiskugeln zu essen)
+      const determinerMayBeOther = PARTICLE_OR_VERB_DET.test(d);
+      // The word opens its part and a finite verb of the third person singular only follows it at once (Treppensteigen ist gesund,
+      // Eiskugeln ist kaum zu widerstehen): a plural noun as its subject would not agree, but the word may be an object or a dative with
+      // no subject at all — the number is open (numberOpenOf). A verb of the plural keeps the plural (Straußfedern sind schön).
+      const persons = offset >= 0 && opensPart(offset) && next && /^[ \t]+$/u.test(after) && /^\p{Ll}/u.test(next[0]) ?
+        (verbAnalyses.get(norm(next[0])) || []).filter(r => r.kind === "finite").map(r => r.person) : [];
       return {
-        bare, listed, name, nameSlot, saxon,
+        bare, listed, name, nameSlot, saxon, contractedBefore, determinerMayBeOther, singularVerbAfter:persons.includes("er/sie/es") && !persons.includes("sie"),
         detForm:saxon ? "" : d || (p1 && contractionArticle(p1)) || "",
         det:!!detToken, adj, defDirect:!!p1 && definite && detToken === p1, dieDirect:!!p1 && d === "die" && detToken === p1, otherDet:!!detToken && !definite,
         contraction:!!p1 && !!contractionArticle(p1), prep:!!p1 && (lemmas.get(norm(p1)) || []).some(e => e.type === "preposition"),
@@ -6755,6 +6838,8 @@ function apostropheText(text) {
       if (hyphenated && !/^[\p{L}\p{N}]/u.test(firstPart)) return null;
       const signContext = hyphenated ? {...context,tokenOffset:signAt} : context;
       const w = norm(spelling), capital = /^\p{Lu}/u.test(spelling), ctx = wordFormationContext(hyphenated ? firstPart : spelling,signContext);
+      // (a way of a window of a plural and an infinitive where the number is open is read without the determiner: …, bei dem Malschulen …)
+      if (options.noDeterminer) Object.assign(ctx, {det:false, detForm:"", defDirect:false, dieDirect:false, otherDet:false, pluralDet:false, singularDet:false, ...NO_NUMBER_SIGNS});
       // the grammar group asks for the head right after a tapped form with an adjective ending that the external dictionary knows only as a
       // verb (das verwaiste Stadtarchiv): that form is its attribute
       if (options.attributeBefore && !ctx.adj) {
@@ -6844,11 +6929,18 @@ function apostropheText(text) {
         if (!options.ways || !found.splits) return null;
         const ways = await wordFormationCore.compoundWays(w,noun,ctx,found.splits);
         if (ways.length < 2) return null;
-        const cards = [];
+        // (the ways of a plural and an infinitive where the number is open are read without the determiner — it may be a pronoun)
+        const isInf = x => !!x.parts.at(-1).infinitiveNoun, noDeterminer = numberOpenOf(ctx) && ways.some(isInf), made = [];
         for (const split of ways) {
-          const card = await wordFormationCandidate(word,context,{...options,ways:false,split}).catch(() => null);
-          if (card?.formation) cards.push(card);
+          const card = await wordFormationCandidate(word,context,{...options,ways:false,split,noDeterminer}).catch(() => null);
+          if (card?.formation) made.push({split, card});
         }
+        // A nominalized infinitive as the head (das Treppensteigen) at another cut than a way ending in a noun yields to it (Malerarbeiten:
+        // Maler + Arbeiten, not Mal + erarbeiten); at the same cut it is the other way of the window (die Malschulen / das Malschulen).
+        // One way left after that is the card; fewer than two cards otherwise — no card.
+        const nounCut = new Set(ways.filter(x => !isInf(x)).map(x => x.at[0]));
+        const kept = ways.filter(x => !isInf(x) || !nounCut.size || nounCut.has(x.at[0])), cards = made.filter(x => kept.includes(x.split)).map(x => x.card);
+        if (cards.length === 1 && kept.length === 1 && kept.length < ways.length) return cards[0];
         return cards.length > 1 ? {...cards[0], splitOthers:cards.slice(1)} : null;
       };
       let noun = capital, found = options.split ? {compound:options.split} : await wordFormationCore.analyse(w,noun,ctx);
@@ -6936,9 +7028,9 @@ function apostropheText(text) {
         const parts = found.compound.parts, head = parts.at(-1), at = found.compound.at.at(-1);
         if (noun) {
           // The head's gender only when it is one (die Heide / der Heide, das / die Steuer: no card).
-          const ownGenders = new Set((lemmas.get(norm(head.lemma)) || []).filter(e => e.type === "Nomen" && e.article).map(e => e.article));
+          const ownGenders = head.infinitiveNoun ? new Set(["das"]) : new Set((lemmas.get(norm(head.lemma)) || []).filter(e => e.type === "Nomen" && e.article).map(e => e.article));
           // An own card decides alone (das Foto, der Laden); without one, an external record of two genders gives no card.
-          const external = !ownGenders.size && fallback.nounGender ? await fallback.nounGender(head.lemma).catch(() => null) : null;
+          const external = !ownGenders.size && !head.infinitiveNoun && fallback.nounGender ? await fallback.nounGender(head.lemma).catch(() => null) : null;
           const genders = new Set([...ownGenders,...(external && external !== "?" ? [external] : [])]);
           if (external === "?") return null;
           // a head with two own cards of two genders (der / das Gehalt, der / das Teil, die / das Steuer, der / die Leiter): the determiner before
