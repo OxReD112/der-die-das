@@ -9006,7 +9006,17 @@ function apostropheText(text) {
         // und / oder / aber … opens its part: Und die feuchten die Tücher an)
         const afterDeterminer=DETERMINER_WORD.test(previous) && /^(?:den|dem|des)$|(?:em|en|es)$/u.test(previous) && !/^(?:all|beide)/u.test(previous) && i>=2 && plainGap(i-2,i-1) &&
           !PART_BOUNDARY_WORDS.has(norm(scoped[i-2][0]),sentence,scoped,i-2) && !['aber','denn','sondern'].includes(norm(scoped[i-2][0]));
-        if(!afterPreposition && !afterDeterminer) continue;
+        // (advisor 23.12) after an article or a possessive — die, ihre … — too, when its part already has another finite verb before it: the word is
+        // the attribute then (Er sah die traute Frau an — not antrauen; Er trug die bereiten Sachen zu); a lowercase word in the second place
+        // after a personal pronoun counts as that verb also when our data do not know it (Er ladete die weisen Frauen dazu ein). Without one —
+        // as before (Er sagt, die feuchten die Tücher an; Sie alle kühlen Eimer aus).
+        const partStart=partSpanAt(sentence,scoped,i,FINITE_ALONE_PART).start;
+        const secondPlaceVerb=k=>k===partStart+1 && /^(?:ich|du|er|sie|es|wir|ihr|man)$/u.test(norm(scoped[partStart][0])) && /^\p{Ll}/u.test(scoped[k][0]) &&
+          !(forms.get(norm(scoped[k][0]))||[]).some(e=>e.type!=='Verb');
+        const finiteBefore=indexRange(partStart,i-2).some(k=>finiteFormAt(sentence,scoped,k) || secondPlaceVerb(k));
+        // (not a determiner that is also a subject pronoun — jeder, alle, keiner …: Er sagt jeder probierte Kleider an keeps anprobieren)
+        const articleOrPossessive=ARTICLE_WORD.test(previous) || /^(?:mein|dein|sein|ihr|unser|eur)\p{L}*$/u.test(previous);
+        if(!afterPreposition && !afterDeterminer && !(articleOrPossessive && finiteBefore)) continue;
         const groups=await lexicalLookup(scoped[i+1][0],'separableScope');
         if(groups.some(g=>!g.kind&&!g.unresolved&&canonicalPos(g.pos)==='Nomen')) nominal.add(t.index);
       }
@@ -18444,6 +18454,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return verbRowsOf(norm(tokens[i][0]));
     }
     // Is the token an own finite verb form (lowercase, not a detached prefix verb; ß / ss both)?
+    // Is token k a finite verb form by our data: an own one, or the stem of a separable verb (weist of aufweisen: Es weist einen hellen Fleck
+    // auf; Mac 22.12), lowercase or a capital one opening its clause (»Willst du stille sein«; Mac 22.12, Grimm #460)?
+    function finiteFormAt(sentence, tokens, k) {
+      return (/^\p{Ll}/u.test(tokens[k][0]) || clauseInitial(sentence, tokens[k].index)) &&
+        (verbRowsOf(norm(tokens[k][0])).some(r => r.kind === 'finite' && !r.detached) || separatedForms.has(norm(tokens[k][0])));
+    }
     // Does the lowercase word at token i stand where only a finite verb can — no other finite verb in its part, and no noun right after it
     // (nor a declined word — not a determiner — and a noun), or, with particleEnd, the part closing in a particle of its stem, so a noun after it is its object
     // (Sie alle leeren Eimer aus)? For a form of our adjective that is also a verb form (leeren, Kaikki / light record verb): Sie leeren die
@@ -18455,11 +18471,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (without a particle the part between marks — und / oder do not cut it: Die leeren und kühlen Gläser stehen dort has stehen; with the
       // particle closing it, und + a finite verb starts another part: Sie leeren die Eimer aus und gehen — reviewer 22.12)
       const {start, end} = partSpanAt(sentence,tokens,i,particleEnd ? FINITE_ALONE_PART : ONLY_FINITE_SLOT_PART);
-      // (a finite verb of the part: an own one, or the stem of a separable verb — weist of aufweisen: Es weist einen hellen Fleck auf; Mac 22.12)
-      // (also a capital one opening its clause — »Willst du stille sein«; Mac 22.12, Grimm #460)
-      const finiteAt = k => (/^\p{Ll}/u.test(tokens[k][0]) || clauseInitial(sentence, tokens[k].index)) &&
-        (verbRowsOf(norm(tokens[k][0])).some(r => r.kind === 'finite' && !r.detached) || separatedForms.has(norm(tokens[k][0])));
-      for (let k = start; k <= end; k++) if (k !== i && finiteAt(k)) return false;
+      for (let k = start; k <= end; k++) if (k !== i && finiteFormAt(sentence,tokens,k)) return false;
       const next = tokens[i+1];
       const nounAfter = !!next && i+1 <= end && (/^\p{Lu}/u.test(next[0]) || LOWERCASE_DECLINED_WORD.test(next[0]) && !DETERMINER_WORD.test(norm(next[0])) &&
         /^\p{Lu}/u.test(tokens[i+2]?.[0] ?? ""));
