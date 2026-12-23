@@ -1580,11 +1580,16 @@ function apostropheText(text) {
         // With -e- an own noun keeps its place (Tag(e)- of Tag, not tagen); otherwise the own verb stem comes early.
         // Without a linking letter an external noun keeps its place (Zauber-, not zaubern); rechen- of rechnen, zeichen-
         // of zeichnen and an -e- stem (les-e-) are verbs.
-        if (!link || link === 'e') for (const {r, nen} of await stemVerbReadings(a))
+        const stems = !link || link === 'e' ? await stemVerbReadings(a) : [];
+        for (const {r, nen} of stems)
           out.push({...r, text: a, link, stem: true,
             rank: r.source !== 'main' ? 3.5 : link ? ((await readings(a, ['Nomen'], true)).some(n => n.source === 'main') ? 2.2 : 0.2) : nen ? 0.2 : 0.35});
         if (!link && a.length >= min) {
-          for (const r of (await readings(a, ['Nomen'])).filter(r => r.form && r.number === 'plural' && !r.declPlural)) out.push({...r, text: a, link: '', plural: true, rank: 2.5});
+          // the plural of an own noun written as the part comes before an own verb stem of the same letters, a -nen stem too (Schilder- of
+          // Schild, not schildern; Waren- of Ware, not warnen; Blätter- of Blatt — blättern is not told apart by the form)
+          const ownStem = stems.some(({r}) => r.source === 'main');
+          for (const r of (await readings(a, ['Nomen'])).filter(r => r.form && r.number === 'plural' && !r.declPlural))
+            out.push({...r, text: a, link: '', plural: true, rank: ownStem && r.source === 'main' ? 0.15 : 2.5});
           // an own noun without its -e comes before the stem of an own verb (0.35) — after a word written as it is (0.3: Funk- = Funk «радио»,
           // not Funke): Straf- = Strafe, End- = Ende (an own noun also from three letters)
           for (const r of await droppedEReadings(a)) out.push({...r, text: a, link: '', drop: 'e', rank: r.source === 'main' ? 0.32 : 3});
@@ -1595,7 +1600,7 @@ function apostropheText(text) {
       for (const p of out.filter(r => r.plural)) {
         const bare = out.filter(r => !r.plural && !r.stem && !r.link && r.source === 'fallback' && r.pos === 'Nomen' && norm(r.lemma) === norm(p.text));
         if (bare.length && await dict.gender(p.lemma) && !(await Promise.all(bare.map(b => dict.gender(b.lemma)))).some(Boolean))
-          p.rank = Math.min(...bare.map(b => b.rank)) - 0.01;
+          p.rank = Math.min(p.rank, ...bare.map(b => b.rank)) - 0.01;
       }
       out.sort((x, y) => x.rank - y.rank || ownFirst(x, y) || (x.pos === 'Nomen' ? 0 : 1) - (y.pos === 'Nomen' ? 0 : 1));
       await withRu(out);
