@@ -17746,8 +17746,7 @@
     "example_en": "Your answer is wrong, I'm afraid.",
     "example_cloze": "Deine Antwort ist leider {{c1::verkehrt}}.",
     "participle_of": "verkehren",
-    "meaning_differs": true,
-    "copula_or_attributive_only": true
+    "meaning_differs": true
   },
   {
     "id": "adjective-1616",

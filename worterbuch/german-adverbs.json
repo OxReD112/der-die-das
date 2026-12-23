@@ -1717,7 +1717,10 @@
     "example_en": "There are no tickets left. – That's just the way it is.",
     "usage_note_ru": "Разговорная частица, как eben: выражает, что ничего не изменить. Halt! — Стой! (от глагола halten).",
     "usage_note_en": "A colloquial particle, like eben: there's nothing you can do about it. Halt! — Stop! (from halten).",
-    "example_cloze": "Es gibt keine Karten mehr. – Das ist {{c1::halt}} so."
+    "example_cloze": "Es gibt keine Karten mehr. – Das ist {{c1::halt}} so.",
+    "parts_of_speech": [
+      "Partikel"
+    ]
   },
   {
     "id": "adverb-152",
@@ -2611,6 +2614,9 @@
           "en": 3
         }
       }
+    ],
+    "parts_of_speech": [
+      "Partikel"
     ]
   },
   {
