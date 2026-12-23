@@ -35754,10 +35754,10 @@
     "example_ru": "Как правило, она ездит на работу на велосипеде.",
     "example_en": "As a rule she cycles to work.",
     "notes_ru": [
-      "Также in aller Regel — как правило."
+      "Также in aller Regel — как правило. Сокращение — i. d. R."
     ],
     "notes_en": [
-      "Also in aller Regel — as a rule."
+      "Also in aller Regel — as a rule. Abbreviation — i. d. R."
     ],
     "related_ids": [
       "noun-1481"
@@ -35783,6 +35783,25 @@
         "order": "fixed",
         "scope": "adjacent",
         "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "i",
+              "I"
+            ]
+          },
+          {
+            "form": "d"
+          },
+          {
+            "form": "R"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
       }
     ],
     "tests": {
@@ -52087,6 +52106,22 @@
         "order": "fixed",
         "scope": "adjacent",
         "anchor": 1
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "z",
+              "Z"
+            ]
+          },
+          {
+            "form": "B"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
       }
     ],
     "tests": {
@@ -70814,6 +70849,22 @@
         "scope": "adjacent",
         "anchor": 1,
         "pair_window": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "z",
+              "Z"
+            ]
+          },
+          {
+            "form": "T"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
       }
     ]
   },
@@ -88141,6 +88192,435 @@
         "Das Kind lag am Herzen der Mutter.",
         "Der Tumor liegt am Herzen."
       ]
+    }
+  },
+  {
+    "id": "expression-580",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "von … an",
+    "translation_ru": "начиная с (какого-либо времени, места), с … (и далее)",
+    "translation_en": "from … on(wards)",
+    "example_de": "Von Montag an arbeite ich mehr.",
+    "example_ru": "Начиная с понедельника я работаю больше.",
+    "example_en": "From Monday on I am working more.",
+    "notes_ru": [
+      "an здесь — наречие (Duden, an, Adverb 2: в сочетании с von, о времени и месте): von heute an, von Anfang an, von Rom an. Разг. также von … ab."
+    ],
+    "notes_en": [
+      "Here an is an adverb (Duden, an, adverb 2: with von, of time and place): von heute an, von Anfang an, von Rom an. Colloquially also von … ab."
+    ],
+    "related_ids": [],
+    "source_url": "https://www.duden.de/rechtschreibung/an_Adverb",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "von",
+              "Von"
+            ]
+          },
+          {
+            "form": "an",
+            "not_next_group": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "separable_window": true,
+        "choice_before_noun": true,
+        "one_group_between": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Von Montag an arbeite ich mehr.",
+        "Er war von Anfang an dagegen.",
+        "Sie kennt ihn von Kindheit an."
+      ],
+      "negative": [
+        "Er schickt von Berlin an seine Mutter einen Brief.",
+        "Das Bild hängt an der Wand von Peter."
+      ],
+      "window": [
+        {
+          "text": "Er fängt von vorn an.",
+          "note_ru": "по форме не отличить: anfangen «начинать» или von vorn an «с самого начала» — окно (советник и Алёна 22.12)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "expression-572",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "e. V.",
+    "translation_ru": "зарегистрированное общество, зарегистрированное объединение (eingetragener Verein)",
+    "translation_en": "registered association (eingetragener Verein)",
+    "example_de": "Der Sportverein Blau-Weiß e. V. sucht neue Mitglieder.",
+    "example_ru": "Спортивное общество «Блау-Вайс» ищет новых членов.",
+    "example_en": "The sports club Blau-Weiß e. V. is looking for new members.",
+    "notes_ru": [
+      "Сокращение от eingetragener Verein; стоит после названия общества. В названиях пишут и E. V."
+    ],
+    "notes_en": [
+      "Abbreviation of eingetragener Verein; placed after the name of the association. In names also written E. V."
+    ],
+    "related_ids": [],
+    "source_url": "https://www.duden.de/rechtschreibung/e__V_",
+    "source": "Duden, e. V. (Abkürzung): «kurz für: eingetragener Verein»; eingetragen: «eingetragener Verein (Abkürzung e. V.), auch: Eingetragener Verein (Abkürzung E. V.)».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": "e"
+          },
+          {
+            "form": "V"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er ist Mitglied im Sportverein e. V. in Berlin."
+      ],
+      "negative": [
+        "Er las E. V. Smith."
+      ]
+    }
+  },
+  {
+    "id": "expression-573",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "v. Chr.",
+    "translation_ru": "до н. э., до нашей эры (vor Christus)",
+    "translation_en": "BC, before Christ (vor Christus)",
+    "example_de": "Rom wurde der Sage nach 753 v. Chr. gegründet.",
+    "example_ru": "По преданию, Рим был основан в 753 году до н. э.",
+    "example_en": "According to legend, Rome was founded in 753 BC.",
+    "notes_ru": [
+      "Сокращение от vor Christus / vor Christo. Противоположное — n. Chr. (nach Christus) — н. э."
+    ],
+    "notes_en": [
+      "Abbreviation of vor Christus / vor Christo. Opposite — n. Chr. (nach Christus) — AD."
+    ],
+    "related_ids": [
+      "expression-579"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/v__Chr_",
+    "source": "Duden, v. Chr. (Abkürzung): «kurz für: vor Christo; vor Christus».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "v",
+              "V"
+            ]
+          },
+          {
+            "form": "Chr"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Die Stadt wurde 753 v. Chr. gegründet."
+      ],
+      "negative": []
+    }
+  },
+  {
+    "id": "expression-574",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "k. u. k.",
+    "translation_ru": "императорский и королевский, австро-венгерский (kaiserlich und königlich)",
+    "translation_en": "imperial and royal, Austro-Hungarian (kaiserlich und königlich)",
+    "example_de": "Sein Großvater diente als Offizier in der k. u. k. Armee.",
+    "example_ru": "Его дед служил офицером в австро-венгерской армии.",
+    "example_en": "His grandfather served as an officer in the imperial and royal army.",
+    "notes_ru": [
+      "Сокращение от kaiserlich und königlich — об Австро-Венгрии, об обеих частях империи: die k. u. k. Monarchie. Ср. k. k. — об австрийской части."
+    ],
+    "notes_en": [
+      "Abbreviation of kaiserlich und königlich — of Austria-Hungary, of both parts of the empire: die k. u. k. Monarchie. Cf. k. k. — of the Austrian part."
+    ],
+    "related_ids": [
+      "expression-575"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/k__u__k_",
+    "source": "Duden, k. u. k.: «kaiserlich und königlich (im ehemaligen Österreich-Ungarn beide Reichsteile betreffend)»; Beispiel: die k. u. k. Monarchie.",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "k",
+              "K"
+            ]
+          },
+          {
+            "form": "u"
+          },
+          {
+            "form": "k"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Die k. u. k. Armee zog ab."
+      ],
+      "negative": []
+    }
+  },
+  {
+    "id": "expression-575",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "k. k.",
+    "translation_ru": "императорско-королевский, австрийский (kaiserlich-königlich)",
+    "translation_en": "imperial-royal, Austrian (kaiserlich-königlich)",
+    "example_de": "Im Haus war früher ein k. k. Postamt.",
+    "example_ru": "Раньше в доме была императорско-королевская почта.",
+    "example_en": "There used to be an imperial-royal post office in the house.",
+    "notes_ru": [
+      "Сокращение от kaiserlich-königlich — о ведомствах австрийской части Австро-Венгрии. Ср. k. u. k. — об обеих частях империи."
+    ],
+    "notes_en": [
+      "Abbreviation of kaiserlich-königlich — of the authorities of the Austrian part of Austria-Hungary. Cf. k. u. k. — of both parts of the empire."
+    ],
+    "related_ids": [
+      "expression-574"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/k__k_",
+    "source": "Duden, k. k. (Abkürzung): «kurz für: kaiserlich-königlich (im ehemaligen österreichischen Reichsteil von Österreich-Ungarn für alle Behörden)».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "k",
+              "K"
+            ]
+          },
+          {
+            "form": "k"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er war k. k. Beamter."
+      ],
+      "negative": []
+    }
+  },
+  {
+    "id": "expression-576",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "K. o.",
+    "translation_ru": "нокаут (der Knock-out)",
+    "translation_en": "knockout, KO (Knock-out)",
+    "example_de": "Der Boxer gewann durch K. o. in der dritten Runde.",
+    "example_ru": "Боксёр победил нокаутом в третьем раунде.",
+    "example_en": "The boxer won by a knockout in the third round.",
+    "notes_ru": [
+      "Сокращение от der Knock-out. Со строчной k. o. — прилагательное: в нокауте; (разг.) без сил: Ich bin total k. o."
+    ],
+    "notes_en": [
+      "Abbreviation of der Knock-out. Lower-case k. o. is an adjective: knocked out; (colloquial) worn out: Ich bin total k. o."
+    ],
+    "related_ids": [
+      "expression-578"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Knock_out",
+    "source": "Duden, Knock-out (Substantiv, maskulin; des Knock-out[s]): Abkürzung K. o.; k. o. — eigener Eintrag (indeklinables Adjektiv).",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": "K"
+          },
+          {
+            "form": "o"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er siegte durch K. o. in der dritten Runde."
+      ],
+      "negative": [
+        "Er las K. O. Müller."
+      ]
+    }
+  },
+  {
+    "id": "expression-577",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "s. o.",
+    "translation_ru": "см. выше (siehe oben)",
+    "translation_en": "see above (siehe oben)",
+    "example_de": "Die Anmeldung erfolgt wie im ersten Kurs (s. o.).",
+    "example_ru": "Запись — как на первый курс (см. выше).",
+    "example_en": "Registration works as for the first course (see above).",
+    "notes_ru": [
+      "Сокращение от siehe oben — ссылка в тексте. Ср. s. u. (siehe unten) — см. ниже."
+    ],
+    "notes_en": [
+      "Abbreviation of siehe oben — a reference in a text. Cf. s. u. (siehe unten) — see below."
+    ],
+    "related_ids": [],
+    "source_url": "https://www.duden.de/rechtschreibung/s__o_",
+    "source": "Duden, s. o. (Abkürzung): «kurz für: siehe oben».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "s",
+              "S"
+            ]
+          },
+          {
+            "form": "o"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Wie s. o. beschrieben, geht es weiter."
+      ],
+      "negative": []
+    }
+  },
+  {
+    "id": "expression-578",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "k. o.",
+    "translation_ru": "(разг.) без сил, измотанный; в нокауте (knock-out)",
+    "translation_en": "(colloquial) worn out, exhausted; knocked out (knock-out)",
+    "example_de": "Nach der langen Wanderung waren alle völlig k. o.",
+    "example_ru": "После долгого похода все были совершенно без сил.",
+    "example_en": "After the long hike everyone was completely worn out.",
+    "notes_ru": [
+      "Прилагательное, не склоняется; со строчной. Ср. K. o. (der Knock-out) — нокаут."
+    ],
+    "notes_en": [
+      "Adjective, not inflected; lower case. Cf. K. o. (der Knock-out) — a knockout."
+    ],
+    "related_ids": [
+      "expression-576"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/k__o_",
+    "source": "Duden, k. o. (indeklinables Adjektiv, knock-out): Synonyme außer Gefecht, besiegt, kampfunfähig; Beispiel: die Kinder sanken total k. o. in die Betten. Advisor 22.12: own record.",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": "k"
+          },
+          {
+            "form": "o"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Nach der Arbeit bin ich völlig k. o."
+      ],
+      "negative": []
+    }
+  },
+  {
+    "id": "expression-579",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "n. Chr.",
+    "translation_ru": "н. э., нашей эры (nach Christus)",
+    "translation_en": "AD (nach Christus)",
+    "example_de": "Die Stadt wurde im 2. Jahrhundert n. Chr. zerstört.",
+    "example_ru": "Город был разрушен во II веке н. э.",
+    "example_en": "The town was destroyed in the 2nd century AD.",
+    "notes_ru": [
+      "Сокращение от nach Christus / nach Christo. Противоположное — v. Chr. (vor Christus) — до н. э."
+    ],
+    "notes_en": [
+      "Abbreviation of nach Christus / nach Christo. Opposite — v. Chr. (vor Christus) — BC."
+    ],
+    "related_ids": [
+      "expression-573"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/Christus",
+    "source": "Duden, Christus: «nach Christo oder nach Christus (Abkürzung n. Chr.)». Advisor 22.12: pair to v. Chr.",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "n",
+              "N"
+            ]
+          },
+          {
+            "form": "Chr"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 0
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er starb 14 n. Chr. in Nola."
+      ],
+      "negative": []
     }
   }
 ]

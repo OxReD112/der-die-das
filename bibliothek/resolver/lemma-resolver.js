@@ -692,6 +692,60 @@
   const ABBREVIATION_NEVER_END = new Set(["dr","prof","nr","z","u","d","ca","vgl","bzw","bzgl","inkl","zzgl","hl","v","od"]);
   const ABBREVIATION_MAY_END = new Set(["sog","evtl","ggf","usw","etc","chr","ff","mio","mrd","jh","jhd","inc","ltd","engl","lat","frz","griech","a","s","o","g","h","hrsg"]);
   const ABBREVIATION_BEFORE_NAME = new Set(["st","co"]);
+  // Abbreviations of more parts with points (EXPR_OPEN 89, advisor 22.12): z. B., e. V., v. Chr. … — a copy of the match variants of
+  // their expression records (one short letter group a part; a capital first part where the record allows it). The reader splits the
+  // text into sentences before the cards are loaded, so it reads this copy; the regression test multipart-abbreviations-qa fails when it
+  // differs from the records. The points between the parts join always; the point after the last part:
+  // - NEVER_END never closes a sentence — joins always, before a capital word too (Städte, z. B. Berlin, sind groß; Das ist i. d. R. Sache
+  //   der Eltern; Die k. u. k. Armee kam);
+  // - END_BEFORE_OPENER closes one only before a word that can open a sentence (SENTENCE_START_WORDS: … den Verein e. V. Dann zog er weg;
+  //   Er besuchte u. a. Berlin und Rom stays one);
+  // - END_BEFORE_CAPITAL closes one before any capital word — a year at the end of a sentence (Das war um 44 v. Chr. Caesar starb: after a
+  //   time phrase the capital noun almost always opens a new sentence; advisor 22.12); before a lower-case word it joins.
+  const MULTIPART_ABBREVIATIONS_NEVER_END = Object.freeze(["z. B.","Z. B.","z. T.","Z. T.","d. h.","D. h.","i. d. R.","I. d. R.","k. u. k.","K. u. k.",
+    "k. k.","K. k."]);
+  const MULTIPART_ABBREVIATIONS_END_BEFORE_OPENER = Object.freeze(["e. V.","s. o.","S. o.","u. a.","U. a.","K. o.","k. o."]);
+  const MULTIPART_ABBREVIATIONS_END_BEFORE_CAPITAL = Object.freeze(["v. Chr.","V. Chr.","n. Chr.","N. Chr."]);
+  const MULTIPART_ABBREVIATIONS = Object.freeze([[MULTIPART_ABBREVIATIONS_NEVER_END, "never"],
+    [MULTIPART_ABBREVIATIONS_END_BEFORE_OPENER, "opener"], [MULTIPART_ABBREVIATIONS_END_BEFORE_CAPITAL, "capital"]]
+    .flatMap(([list, end]) => list.map(spelling => ({parts:spelling.split(/\.\s*/u).filter(Boolean), end}))));
+  // Does the text after the last part of a multipart abbreviation of the kind `end` open a new sentence?
+  const sentenceOpensAfterAbbreviation = (end, next) => { const word = /^\s*(\p{L}+)/u.exec(String(next))?.[1];
+    if (end === "never" || !word || !/^\p{Lu}/u.test(word)) return false;
+    return end === "capital" || SENTENCE_START_WORDS.has(word.toLowerCase()); };
+  const escapeRegExp = text => String(text).replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+  // The cuts of the multipart abbreviations, compiled once: a segment ending in the first j parts (head), the rest of the parts (tail;
+  // none — the whole abbreviation ends the segment), its kind; the letter groups that may end a segment before a point (a quick filter).
+  const MULTIPART_ABBREVIATION_CUTS = Object.freeze(MULTIPART_ABBREVIATIONS.flatMap(({parts, end}) => parts.map((_, n) => {
+    const join = list => list.map(escapeRegExp).join("\\.\\s*"), j = n + 1;
+    return {head:new RegExp(`(?:^|[\\s(])${join(parts.slice(0, j))}\\.\\s*$`, "u"),
+      tail:j < parts.length ? new RegExp(`^\\s*${join(parts.slice(j))}\\.`, "u") : null, end};
+  })));
+  const MULTIPART_ABBREVIATION_PARTS = new Set(MULTIPART_ABBREVIATIONS.flatMap(({parts}) => parts));
+  // Where the reader cuts a multipart abbreviation: a segment ending in its first parts with the rest opening the next segment (z. | T.
+  // richtig) — true; a segment ending in the whole abbreviation — true unless a new sentence opens after it by its kind; null — no multipart
+  // abbreviation at the cut. `last` — the letter group before the final point of the segment.
+  function multipartAbbreviationCut(segment, next, last) {
+    if (!MULTIPART_ABBREVIATION_PARTS.has(last)) return null;
+    for (const {head, tail, end} of MULTIPART_ABBREVIATION_CUTS) {
+      if (!head.test(segment)) continue;
+      if (tail) { if (tail.test(next)) return true; continue; }
+      return !sentenceOpensAfterAbbreviation(end, next);
+    }
+    return null;
+  }
+  // The multipart abbreviation with the token a of the sentence as one of its parts: {end, last} (last — a is its last part) or null.
+  function multipartAbbreviationAt(sentence, tokens, a) {
+    if (!MULTIPART_ABBREVIATION_PARTS.has(tokens[a][0])) return null;
+    for (const {parts, end} of MULTIPART_ABBREVIATIONS) for (let j = 0; j < parts.length; j++) {
+      const start = a - j;
+      if (start < 0 || start + parts.length > tokens.length) continue;
+      if (parts.every((part, n) => tokens[start + n][0] === part && (n === parts.length - 1 ?
+          sentence.slice(tokens[start + n].index + part.length).startsWith(".") : /^\.\s*$/u.test(tokenGap(sentence, tokens, start + n, start + n + 1)))))
+        return {end, last: j === parts.length - 1};
+    }
+    return null;
+  }
   const SENTENCE_START_WORDS = new Set(["er","sie","es","ich","wir","ihr","du","man","der","die","das","den","dem","des","ein","eine","einen","einem","einer",
     "dann","da","so","aber","und","oder","doch","auch","als","wenn","wie","nun","jetzt","hier","dort","danach","später","heute","damals","darauf","dabei",
     "dies","diese","dieser","dieses","in","an","auf","aus","bei","mit","nach","von","vor","zu","seit","nach","nachdem","während","weil",
@@ -865,6 +919,9 @@
     if (b === a+1 && gap === "." && /^\p{L}{1,3}$/u.test(tokens[a][0]) && /^\p{L}{1,3}$/u.test(tokens[b][0]) &&
         (/^\p{L}$/u.test(tokens[a][0]) || /^\p{L}$/u.test(tokens[b][0]))) return "";
     if (b === a+1 && ORDINAL_GAP.test(gap) && ORDINAL_BEFORE.test(norm(tokens[a][0]))) return " ";
+    // (the point of a multipart abbreviation — between its parts, and after its last part as MULTIPART_ABBREVIATIONS says: e. V., k. u. k.)
+    if (b === a+1 && /^\.\s+$/u.test(gap)) { const abbreviation = multipartAbbreviationAt(sentence, tokens, a);
+      if (abbreviation && (!abbreviation.last || !sentenceOpensAfterAbbreviation(abbreviation.end, tokens[b][0]))) return " "; }
     // (a word glued to its number reads as the number: 200m - Freistilstaffel is a compound, not a dash)
     const before = /\p{N}$/u.test(String(sentence).slice(0,tokens[a].index)) ? "0" + tokens[a][0] : tokens[a][0];
     return clauseGapText(gap.replace(/\d+(?:[.,:]\d+)*(?:\s*,\s*\d+(?:[.,:]\d+)*)+|\d+(?:[.,:]\d+)+/gu,"0"),before,tokens[b][0],tokens[b+1]?.[0]);
@@ -907,6 +964,8 @@
     if (new RegExp(`(?:^|\\s)(?:${ORDINAL_BEFORE_WORDS})\\s+\\d{1,4}\\.\\s*$`, "iu").test(String(segment)) &&
       (w => !!w && !SENTENCE_OPENERS.has(w.toLowerCase()) && !!ownNounWords && ownNounWords.has(w.toLowerCase()))(/^\s*(\p{Lu}\p{Ll}+)/u.exec(String(next ?? ""))?.[1])) return true;
     const text = String(segment), m = /(?:^|[\s(])([\p{L}]+)\.\s*$/u.exec(text); if (!m) return false;
+    // (a multipart abbreviation decides by MULTIPART_ABBREVIATIONS — z. | T. richtig, Städte, z. B. | Berlin, sind groß, e. V. | Dann zog er weg)
+    const multipart = multipartAbbreviationCut(text, String(next ?? ""), m[1]); if (multipart !== null) return multipart;
     const after = /^\s*([\p{L}\d]+)/u.exec(String(next ?? ""))?.[1]; if (!after) return false;
     const word = m[1].toLowerCase(), single = /^\p{Lu}$/u.test(m[1]);
     if (/^\p{Lu}/u.test(after) && !SENTENCE_OPENERS.has(after.toLowerCase())) {
@@ -918,9 +977,6 @@
         if (before && !(ownNounWords && /^\p{Lu}\p{Ll}/u.test(before) && ownNounWords.has(before.toLowerCase()))) return true;
       }
     }
-    const zB = m[1] === "B" && /(?:^|[\s(])z\.\s*B\.\s*$/u.test(text);
-    if (zB) return /^[\p{Ll}\d]/u.test(after) || !SENTENCE_START_WORDS.has(after.toLowerCase());
-    if (word === "z" && after === "B") return true;
     if (/^\p{Ll}/u.test(after)) return single || ABBREVIATION_NEVER_END.has(word) || ABBREVIATION_MAY_END.has(word) || ABBREVIATION_BEFORE_NAME.has(word);
     return /^\d/u.test(after) && !single && ABBREVIATION_NEVER_END.has(word);
   }
@@ -29756,6 +29812,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // followed by und / oder / sowie or another comma; reviewer 12.12 — not a clause after the comma: Bitte nehmen Sie Platz, der Arzt kommt)
             if (part.not_coordinated && tokens[last+2] && /^\s*,\s*$/u.test(tokenGap(sentence,tokens,last,last+1)) && upper(tokens[last+1][0]) &&
                 (/^(?:und|oder|sowie)$/u.test(keys[last+2]) || /^\s*,\s*$/u.test(tokenGap(sentence,tokens,last+1,last+2)))) continue;
+            // `not_next_group: true` (EXPR_OPEN 88, 580 von … an) — the part is no preposition: right after it in its clause no group of its own
+            // opens by its form — a determiner (DETERMINER_WORD), a personal pronoun (PERSONAL_PRONOUN_WORD), a number (CARDINAL_WORD, digits:
+            // von 1986 bis 1993 an sieben …), a declined lower-case word with a capital word after it (LOWERCASE_DECLINED_WORD: in Anlehnung an
+            // italienische Burgen, Schäden an verschiedenen Orten); not a cut word with a hyphen (an- und in die Box). A bare capital word shows no
+            // group by form (von Montag an Bilder — a noun with no determiner): not_next_capital or the window choice_before_noun decide it.
+            const groupOpensAfter = last => { const rest = sentence.slice(tokens[last].index + tokens[last][0].length), k = last + 1;
+              if (/^\s*[-‐]/u.test(rest)) return true;
+              if (!tokens[k] || clause[k] !== clause[last]) return false;
+              if (DETERMINER_WORD.test(keys[k]) || PERSONAL_PRONOUN_WORD.test(keys[k]) || CARDINAL_WORD.test(keys[k]) || /^\s*\d/u.test(rest)) return true;
+              let j = k; while (tokens[j] && clause[j] === clause[last] && LOWERCASE_DECLINED_WORD.test(tokens[j][0])) j++;
+              return j > k && !!tokens[j] && clause[j] === clause[last] && upper(tokens[j][0]); };
+            if (part.not_next_group && groupOpensAfter(last)) continue;
             // `not_next_determiner: true` — no determiner (the shared DETERMINER_WORD) right after the part in its clause: the part opens a group of
             // its own (485: Er folgte dem Anschein nach dem Weg / nach all dem — nach + its group, not «dem Anschein nach»; reviewer 6.12).
             if (part.not_next_determiner && tokens[last+1] && clause[last+1] === clause[last] && DETERMINER_WORD.test(keys[last+1])) continue;
@@ -30195,8 +30263,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
                 /^\p{Lu}/u.test(tokens[k][0]) && !dativeGroupBefore(k))(chosen[p][0] - 1))) subjectWindow = true;
             // `not_separable: true` — not the expression when the code of separable verbs makes a separable verb of its verb in this
             // part (its particle at the end: Er gibt Bescheid weiter — weitergeben; advisor 1.12), no list of particles of its own
-            if (m.not_separable && flat.some(k => /^\p{Ll}/u.test(tokens[k][0]) &&
-                separableCandidates(tokens[k][0], {sentence, tokenOffset:tokens[k].index}).length)) return;
+            const separablePart = flat.some(k => /^\p{Ll}/u.test(tokens[k][0]) && (m.not_separable || m.separable_window) &&
+                separableCandidates(tokens[k][0], {sentence, tokenOffset:tokens[k].index}).length);
+            if (m.not_separable && separablePart) return;
+
             // `no_finite_between: true` — no finite verb of the clause between the
             // first and the last part (outside the parts): a concessive W … auch immer has its verb after the parts (Welche Bücher er auch
             // immer liest, …), a question has it inside (Wo warst du auch immer?, Was machst du auch immer für Sachen?). Any lowercase form
@@ -30223,6 +30293,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
                 continue;
               }
               if (/^\p{Lu}/u.test(tokens[k][0]) && !opening[k] && !nounClassSets?.time?.has(keys[k]) || PERSONAL_PRONOUN_WORD.test(keys[k])) return;
+            }
+            // `one_group_between: true` (EXPR_OPEN 88, 580 von … an) — between the two parts stands one group only: a determiner first (or none),
+            // lower-case words, one capital word last (number words after it: von Seite drei an) — von diesem Tag an, von der achten Reihe an, von der Saison 1971/72 an; with no capital
+            // word one word only — von nun / heute / vorn an. Not a row or a second group (gehörte von 1999 bis 2011 dem Nationalrat an —
+            // angehören), not a clause (von dort kommt er an). The words of such a group are no finite verbs (der achten Reihe): the key
+            // stands instead of no_finite_between.
+            if (m.one_group_between) { const between = indexRange(flat[0] + 1, flat.at(-1) - 1);
+              const capitals = between.filter(k => upper(tokens[k][0]));
+              if (between.some((k, n) => n > 0 && DETERMINER_WORD.test(keys[k])) ||
+                (capitals.length ? capitals.length > 1 || between.some(k => k > capitals[0] && !CARDINAL_WORD.test(keys[k])) : between.length > 1)) return;
             }
             if (m.no_finite_between) for (let k = flat[0] + 1; k < flat.at(-1); k++) {
               if (!flat.includes(k) && (clause[k] === clause[flat[0]] || m.list_commas) && personalHere(k)) return;
@@ -30507,9 +30587,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
                   !(keys[k] === "ihr" && k + 1 < tokens.length && /^\p{Lu}/u.test(tokens[k+1][0]))) ||
                 span.length > 0 && objectOfCaseInPart(sentence, tokens, flat[0], "Dativ", span); })();
             if (m.dative_in_part && !dativeInPart && m.dative_in_part.else === "no") return;
+            // `separable_window: true` (advisor and Alena 22.12, EXPR_OPEN 88; 580 von … an) — a window «the separable verb / the expression» when
+            // the code of separable verbs makes a separable verb of a part — a verb with the particle in our index or the external one (Ich arbeite
+            // von Montag an — anarbeiten or «с понедельника»; Er fängt von vorn an); a verb with no such variant keeps the expression (Sie kennt ihn
+            // von Kindheit an; advisor 22.12). A personal pronoun alone between the parts is the object of the verb — the separable verb stays (Er
+            // nahm das Geschenk von ihr an — annehmen).
+            const separableChoice = m.separable_window && separablePart;
+            if (separableChoice && flat.length === 2 && flat[1] === flat[0] + 2 && PERSONAL_PRONOUN_WORD.test(keys[flat[0] + 1])) return;
             const positionChoice = m.choice_unless_opening_or_after && !opensPart(flat[0]) && !pieceEarlier(m.choice_unless_opening_or_after) ||
               m.choice_before_mark && /^\s*[,;:.!?–—]/u.test(after) || nounChoice || nextChoice ||
-              !!m.choice_unless_dative && !datives || !!m.dative_in_part && !dativeInPart;
+              !!m.choice_unless_dative && !datives || !!m.dative_in_part && !dativeInPart || separableChoice;
             const choice = !!(m.choice_particle_at_end && particleAtEnd(m.choice_particle_at_end)) || (positionChoice || subjectWindow ? "own-or-expression" : false);
             const width = flat.at(-1) - flat[0], parts = chosen.filter(Boolean).length;
             // More recognised parts first (je … desto over a lone je + comparative), then — (dabei sein
@@ -35890,7 +35977,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (our card of the full word that reaches these letters by its search form — beziehungsweise for bzw. — is the same word written out:
       // the abbreviation card alone; advisor 22.12)
       const fullWord = c => c.source === "main" && c !== dotted && ![norm(w), norm(w) + "."].includes(norm(c.lemma || ""));
-      if (dotted && candidates.some(c => sameLetters(c) || fullWord(c))) {
+      // (a record of an expression found over the word — v. Chr., n. Chr.: the word is a part of a multipart abbreviation, the expression
+      // decides; EXPR_OPEN 89)
+      const recorded = candidates.some(c => c.construction?.id === "recorded-construction");
+      if (dotted && !recorded && candidates.some(c => sameLetters(c) || fullWord(c))) {
         const list = [dotted, ...candidates.filter(c => c !== dotted && !sameLetters(c) && !fullWord(c))];
         return keepDecision(result, {...result, candidates:list, selected:dotted, preferred:dotted, status:"resolved", evidence:"abbreviation-point"},
           {outcome:"selected", rule:"abbreviation-point", reason:"own-card-with-point"});
@@ -37459,5 +37549,5 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       match:word => (forms.get(norm(word)) || []).map(entry=>({...mainCandidate(entry),
         ...(reflexiveEntries.has(entry) && norm(word) !== norm(entry.word) ? {reflexiveUnconfirmed:true} : {})})) });
   }
-  window.BibliothekLemmaResolver = Object.freeze({ create, savedCandidate, calendarDateLength, abbreviationEnd, CONTRACTION_FORMS, readerSegments, articleFormFeatures, apostropheText });
+  window.BibliothekLemmaResolver = Object.freeze({ create, savedCandidate, calendarDateLength, abbreviationEnd, CONTRACTION_FORMS, MULTIPART_ABBREVIATIONS_NEVER_END, MULTIPART_ABBREVIATIONS_END_BEFORE_OPENER, MULTIPART_ABBREVIATIONS_END_BEFORE_CAPITAL, readerSegments, articleFormFeatures, apostropheText });
 })();
