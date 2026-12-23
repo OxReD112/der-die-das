@@ -4843,30 +4843,6 @@
    "text": "młode (zwierzęcia)"
   },
   {
-   "word": "böse",
-   "pos": "noun",
-   "gender": [
-    "n"
-   ],
-   "text": "zło"
-  },
-  {
-   "word": "demo",
-   "pos": "noun",
-   "gender": [
-    "f"
-   ],
-   "text": "(pot.) demonstracja, manifestacja"
-  },
-  {
-   "word": "korn",
-   "pos": "noun",
-   "gender": [
-    "n"
-   ],
-   "text": "ziarno, ziarnko; zboże; muszka (celownika)"
-  },
-  {
    "word": "zusammensparen",
    "pos": "verb",
    "text": "uzbierać, uskładać, zaoszczędzić (pieniądze)"
@@ -57970,6 +57946,8071 @@
    "word": "steckschlüssel",
    "pos": "noun",
    "text": "klucz nasadowy"
+  },
+  {
+   "word": "strahlungsquelle",
+   "pos": "noun",
+   "text": "źródło promieniowania"
+  },
+  {
+   "word": "schreibfeder",
+   "pos": "noun",
+   "text": "pióro (do pisania); stalówka"
+  },
+  {
+   "word": "tonaufzeichnung",
+   "pos": "noun",
+   "text": "nagranie dźwiękowe, zapis dźwięku"
+  },
+  {
+   "word": "trägheitsgesetz",
+   "pos": "noun",
+   "text": "zasada bezwładności (fiz.)"
+  },
+  {
+   "word": "linksextrem",
+   "pos": "adj",
+   "text": "skrajnie lewicowy"
+  },
+  {
+   "word": "fahrradtour",
+   "pos": "noun",
+   "text": "wycieczka rowerowa"
+  },
+  {
+   "word": "landbewohner",
+   "pos": "noun",
+   "text": "mieszkaniec wsi; zwierzę lądowe"
+  },
+  {
+   "word": "nordafrikaner",
+   "pos": "noun",
+   "text": "mieszkaniec Afryki Północnej"
+  },
+  {
+   "word": "meeresküste",
+   "pos": "noun",
+   "text": "wybrzeże morskie"
+  },
+  {
+   "word": "kaisertreue",
+   "pos": "noun",
+   "text": "zwolennik cesarza, rojalista (wierny cesarzowi); wierność cesarzowi"
+  },
+  {
+   "word": "kullern",
+   "pos": "verb",
+   "text": "toczyć się, turlać się (powoli)"
+  },
+  {
+   "word": "einrühren",
+   "pos": "verb",
+   "text": "wmieszać (mieszając), rozrabiać/rozrobić (w czymś)"
+  },
+  {
+   "word": "frühsport",
+   "pos": "noun",
+   "text": "poranna gimnastyka"
+  },
+  {
+   "word": "zeichenkunst",
+   "pos": "noun",
+   "text": "sztuka rysunku, rysunek"
+  },
+  {
+   "word": "trotzphase",
+   "pos": "noun",
+   "text": "faza buntu (u dziecka), bunt dwulatka"
+  },
+  {
+   "word": "betonstahl",
+   "pos": "noun",
+   "text": "stal zbrojeniowa, pręty zbrojeniowe"
+  },
+  {
+   "word": "ebenerdig",
+   "pos": "adj",
+   "text": "parterowy, na poziomie gruntu"
+  },
+  {
+   "word": "zweckoptimismus",
+   "pos": "noun",
+   "text": "optymizm na pokaz, wymuszony optymizm"
+  },
+  {
+   "word": "sonnenjahr",
+   "pos": "noun",
+   "text": "rok słoneczny"
+  },
+  {
+   "word": "schwächegefühl",
+   "pos": "noun",
+   "text": "uczucie osłabienia"
+  },
+  {
+   "word": "mauerkrone",
+   "pos": "noun",
+   "text": "korona muru; korona murowa (herald.)"
+  },
+  {
+   "word": "osteuropäer",
+   "pos": "noun",
+   "text": "mieszkaniec Europy Wschodniej"
+  },
+  {
+   "word": "mutterkonzern",
+   "pos": "noun",
+   "text": "spółka matka, koncern macierzysty"
+  },
+  {
+   "word": "merkbar",
+   "pos": "adj",
+   "text": "zauważalny, odczuwalny; łatwy do zapamiętania"
+  },
+  {
+   "word": "billiganbieter",
+   "pos": "noun",
+   "text": "tani dostawca, firma oferująca niskie ceny"
+  },
+  {
+   "word": "vorschriftsmäßige",
+   "pos": "noun",
+   "text": "zgodny z przepisami, przepisowy"
+  },
+  {
+   "word": "börsennotiert",
+   "pos": "adj",
+   "text": "notowany na giełdzie"
+  },
+  {
+   "word": "wirrsal",
+   "pos": "noun",
+   "text": "zamęt, chaos (książk.)"
+  },
+  {
+   "word": "auspfeifen",
+   "pos": "verb",
+   "text": "wygwizdywać/wygwizdać"
+  },
+  {
+   "word": "pelzhandel",
+   "pos": "noun",
+   "text": "handel futrami"
+  },
+  {
+   "word": "totensonntag",
+   "pos": "noun",
+   "text": "Niedziela Umarłych (ewangelickie święto zmarłych, ostatnia niedziela przed adwentem)"
+  },
+  {
+   "word": "charakterfestigkeit",
+   "pos": "noun",
+   "text": "siła charakteru, niezłomność"
+  },
+  {
+   "word": "passee",
+   "pos": "adj",
+   "text": "passé, przebrzmiały, niemodny"
+  },
+  {
+   "word": "kartoffelschale",
+   "pos": "noun",
+   "text": "obierka z ziemniaka, łupina ziemniaka"
+  },
+  {
+   "word": "menschenscheu",
+   "pos": "noun",
+   "text": "lęk przed ludźmi, unikanie ludzi"
+  },
+  {
+   "word": "wohlgemut",
+   "pos": "adj",
+   "text": "radosny, pogodny, w dobrym nastroju (książk.)"
+  },
+  {
+   "word": "viehmarkt",
+   "pos": "noun",
+   "text": "targ bydlęcy"
+  },
+  {
+   "word": "armbeuge",
+   "pos": "noun",
+   "text": "zgięcie łokciowe, dół łokciowy"
+  },
+  {
+   "word": "sägeblatt",
+   "pos": "noun",
+   "text": "brzeszczot, tarcza piły"
+  },
+  {
+   "word": "heilwasser",
+   "pos": "noun",
+   "text": "woda lecznicza"
+  },
+  {
+   "word": "geringschätzen",
+   "pos": "verb",
+   "text": "lekceważyć/zlekceważyć, nie doceniać"
+  },
+  {
+   "word": "stechschritt",
+   "pos": "noun",
+   "text": "krok defiladowy, gęsi krok"
+  },
+  {
+   "word": "reichsapfel",
+   "pos": "noun",
+   "text": "jabłko królewskie (insygnium)"
+  },
+  {
+   "word": "treppchen",
+   "pos": "noun",
+   "text": "schodki; podium (sport., pot.)"
+  },
+  {
+   "word": "untergangsstimmung",
+   "pos": "noun",
+   "text": "nastrój zagłady, nastrój końca świata"
+  },
+  {
+   "word": "überbelichtung",
+   "pos": "noun",
+   "text": "prześwietlenie (fot.)"
+  },
+  {
+   "word": "herbstlaub",
+   "pos": "noun",
+   "text": "jesienne liście"
+  },
+  {
+   "word": "hospitalisieren",
+   "pos": "verb",
+   "text": "hospitalizować"
+  },
+  {
+   "word": "stilist",
+   "pos": "noun",
+   "text": "stylista"
+  },
+  {
+   "word": "schienenstrang",
+   "pos": "noun",
+   "text": "tor kolejowy, linia torów"
+  },
+  {
+   "word": "überkleben",
+   "pos": "verb",
+   "text": "zaklejać/zakleić, naklejać/nakleić coś na"
+  },
+  {
+   "word": "bannfluch",
+   "pos": "noun",
+   "text": "klątwa, anatema"
+  },
+  {
+   "word": "auskopplung",
+   "pos": "noun",
+   "text": "singiel (z albumu); wyprowadzenie, odsprzęgnięcie (tech.)"
+  },
+  {
+   "word": "antideutsch",
+   "pos": "adj",
+   "text": "antyniemiecki"
+  },
+  {
+   "word": "vielweiberei",
+   "pos": "noun",
+   "text": "wielożeństwo, poligynia"
+  },
+  {
+   "word": "unterbieten",
+   "pos": "verb",
+   "text": "oferować/zaoferować niższą cenę, przebijać/przebić ceną; poprawiać/poprawić (wynik, rekord) (sport.)"
+  },
+  {
+   "word": "notizheft",
+   "pos": "noun",
+   "text": "notes, zeszyt"
+  },
+  {
+   "word": "versuchsballon",
+   "pos": "noun",
+   "text": "balon próbny (też przen.)"
+  },
+  {
+   "word": "gedächtnispsychologie",
+   "pos": "noun",
+   "text": "psychologia pamięci"
+  },
+  {
+   "word": "wasserkühlung",
+   "pos": "noun",
+   "text": "chłodzenie wodne"
+  },
+  {
+   "word": "zeitaufwändig",
+   "pos": "adj",
+   "text": "czasochłonny"
+  },
+  {
+   "word": "benediktinerorden",
+   "pos": "noun",
+   "text": "zakon benedyktynów"
+  },
+  {
+   "word": "verhaltensgestörte",
+   "pos": "noun",
+   "text": "osoba z zaburzeniami zachowania"
+  },
+  {
+   "word": "rohzustand",
+   "pos": "noun",
+   "text": "stan surowy"
+  },
+  {
+   "word": "ersterben",
+   "pos": "verb",
+   "text": "zamierać/zamrzeć, cichnąć/ucichnąć (książk.)"
+  },
+  {
+   "word": "klärwerk",
+   "pos": "noun",
+   "text": "oczyszczalnia ścieków"
+  },
+  {
+   "word": "direktübertragung",
+   "pos": "noun",
+   "text": "transmisja na żywo"
+  },
+  {
+   "word": "gesundheitsbewusst",
+   "pos": "adj",
+   "text": "dbający o zdrowie"
+  },
+  {
+   "word": "verkaufsangebot",
+   "pos": "noun",
+   "text": "oferta sprzedaży"
+  },
+  {
+   "word": "verlangsamte",
+   "pos": "noun",
+   "text": "spowolniony"
+  },
+  {
+   "word": "paralytisch",
+   "pos": "adj",
+   "text": "paralityczny, porażenny (med.)"
+  },
+  {
+   "word": "disharmonische",
+   "pos": "noun",
+   "text": "dysharmonijny, niezgodny"
+  },
+  {
+   "word": "umzingelung",
+   "pos": "noun",
+   "text": "okrążenie"
+  },
+  {
+   "word": "seelengröße",
+   "pos": "noun",
+   "text": "wielkoduszność, wielkość ducha"
+  },
+  {
+   "word": "franziskanerorden",
+   "pos": "noun",
+   "text": "zakon franciszkanów"
+  },
+  {
+   "word": "ausfließen",
+   "pos": "verb",
+   "text": "wypływać/wypłynąć, wyciekać/wyciec"
+  },
+  {
+   "word": "gestelzt",
+   "pos": "adj",
+   "text": "sztuczny, napuszony, afektowany"
+  },
+  {
+   "word": "nebelschleier",
+   "pos": "noun",
+   "text": "zasłona mgły"
+  },
+  {
+   "word": "parlamentsmitglied",
+   "pos": "noun",
+   "text": "członek parlamentu, parlamentarzysta"
+  },
+  {
+   "word": "tatmotiv",
+   "pos": "noun",
+   "text": "motyw przestępstwa"
+  },
+  {
+   "word": "gastkommentar",
+   "pos": "noun",
+   "text": "komentarz gościnny (autora spoza redakcji)"
+  },
+  {
+   "word": "selbsterfüllend",
+   "pos": "adj",
+   "text": "samospełniający się"
+  },
+  {
+   "word": "nachtmusik",
+   "pos": "noun",
+   "text": "serenada, muzyka nocna"
+  },
+  {
+   "word": "eingeklemmt",
+   "pos": "adj",
+   "text": "przytrzaśnięty, zakleszczony, uwięziony"
+  },
+  {
+   "word": "zugangskontrolle",
+   "pos": "noun",
+   "text": "kontrola dostępu"
+  },
+  {
+   "word": "beglückend",
+   "pos": "adj",
+   "text": "uszczęśliwiający, radosny"
+  },
+  {
+   "word": "abgraben",
+   "pos": "verb",
+   "text": "odkopywać/odkopać, zdejmować/zdjąć kopiąc (warstwę ziemi); odprowadzać/odprowadzić (wodę rowem); jdm das Wasser abgraben – podkopywać/podkopać czyjąś pozycję, pozbawiać/pozbawić kogoś źródła utrzymania"
+  },
+  {
+   "word": "staatsgast",
+   "pos": "noun",
+   "text": "gość państwowy"
+  },
+  {
+   "word": "wickeltisch",
+   "pos": "noun",
+   "text": "przewijak"
+  },
+  {
+   "word": "glanzlos",
+   "pos": "adj",
+   "text": "matowy, bez połysku; bezbarwny, nijaki"
+  },
+  {
+   "word": "versprengen",
+   "pos": "verb",
+   "text": "rozpraszać/rozproszyć, rozbijać/rozbić (oddziały) (wojsk.); rozpryskiwać/rozpryskać"
+  },
+  {
+   "word": "schnörkellos",
+   "pos": "adj",
+   "text": "prosty, bez ozdobników"
+  },
+  {
+   "word": "hochherzige",
+   "pos": "noun",
+   "text": "człowiek wielkoduszny"
+  },
+  {
+   "word": "verbannte",
+   "pos": "noun",
+   "text": "wygnaniec, zesłaniec"
+  },
+  {
+   "word": "massenspektrometer",
+   "pos": "noun",
+   "text": "spektrometr mas"
+  },
+  {
+   "word": "klebezettel",
+   "pos": "noun",
+   "text": "karteczka samoprzylepna"
+  },
+  {
+   "word": "auflodern",
+   "pos": "verb",
+   "text": "buchać/buchnąć płomieniem, rozgorzeć; wybuchać/wybuchnąć (o uczuciach, walkach)"
+  },
+  {
+   "word": "verstocken",
+   "pos": "verb",
+   "text": "zatwardzać/zatwardzić (się) (w uporze); butwieć, pleśnieć (o drewnie) (reg.)"
+  },
+  {
+   "word": "einfuhrzoll",
+   "pos": "noun",
+   "text": "cło przywozowe"
+  },
+  {
+   "word": "hahnenschrei",
+   "pos": "noun",
+   "text": "pianie koguta"
+  },
+  {
+   "word": "lohnkürzung",
+   "pos": "noun",
+   "text": "obniżka płac"
+  },
+  {
+   "word": "schambehaarung",
+   "pos": "noun",
+   "text": "owłosienie łonowe"
+  },
+  {
+   "word": "einsturzgefahr",
+   "pos": "noun",
+   "text": "groźba zawalenia się"
+  },
+  {
+   "word": "kriegsgeschrei",
+   "pos": "noun",
+   "text": "okrzyki wojenne; podżeganie do wojny"
+  },
+  {
+   "word": "vollwaise",
+   "pos": "noun",
+   "text": "sierota (bez obojga rodziców), sierota zupełna"
+  },
+  {
+   "word": "selber",
+   "pos": "pron",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "unwandelbar",
+   "pos": "adj",
+   "text": "niezmienny, niewzruszony"
+  },
+  {
+   "word": "transparentpapier",
+   "pos": "noun",
+   "text": "kalka techniczna, papier transparentny"
+  },
+  {
+   "word": "draufgängertum",
+   "pos": "noun",
+   "text": "brawura, zawadiactwo"
+  },
+  {
+   "word": "kräutergarten",
+   "pos": "noun",
+   "text": "ogród ziołowy"
+  },
+  {
+   "word": "hochgelobt",
+   "pos": "adj",
+   "text": "wychwalany, wysoko oceniany"
+  },
+  {
+   "word": "rohstoffknappheit",
+   "pos": "noun",
+   "text": "niedobór surowców"
+  },
+  {
+   "word": "einbürgern",
+   "pos": "verb",
+   "text": "naturalizować, nadawać/nadać obywatelstwo; (sich) przyjmować/przyjąć się, upowszechniać/upowszechnić się"
+  },
+  {
+   "word": "herunterdrücken",
+   "pos": "verb",
+   "text": "naciskać/nacisnąć w dół, przyciskać/przycisnąć; obniżać/obniżyć (ceny)"
+  },
+  {
+   "word": "höhenluft",
+   "pos": "noun",
+   "text": "powietrze górskie, powietrze wysokogórskie"
+  },
+  {
+   "word": "betäubend",
+   "pos": "adj",
+   "text": "oszałamiający, odurzający; znieczulający"
+  },
+  {
+   "word": "nervenkostüm",
+   "pos": "noun",
+   "text": "nerwy (pot., żart.)"
+  },
+  {
+   "word": "landeswappen",
+   "pos": "noun",
+   "text": "herb kraju; herb landu"
+  },
+  {
+   "word": "meterhoch",
+   "pos": "adj",
+   "text": "wysoki na metr (lub kilka metrów)"
+  },
+  {
+   "word": "gewaltverherrlichung",
+   "pos": "noun",
+   "text": "gloryfikacja przemocy"
+  },
+  {
+   "word": "altsprachliche",
+   "pos": "noun",
+   "text": "klasyczny, dotyczący języków klasycznych"
+  },
+  {
+   "word": "nebeneinanderher",
+   "pos": "adv",
+   "text": "obok siebie (równolegle, bez kontaktu)"
+  },
+  {
+   "word": "weltstar",
+   "pos": "noun",
+   "text": "światowa gwiazda"
+  },
+  {
+   "word": "krisengeschüttelte",
+   "pos": "noun",
+   "text": "wstrząsany kryzysami"
+  },
+  {
+   "word": "uranerz",
+   "pos": "noun",
+   "text": "ruda uranu"
+  },
+  {
+   "word": "frühestmöglich",
+   "pos": "adj",
+   "text": "najwcześniejszy możliwy"
+  },
+  {
+   "word": "knochenwachstum",
+   "pos": "noun",
+   "text": "wzrost kości"
+  },
+  {
+   "word": "antipsychotisch",
+   "pos": "adj",
+   "text": "przeciwpsychotyczny"
+  },
+  {
+   "word": "covern",
+   "pos": "noun",
+   "text": "coverowanie, nagrywanie coverów; okładki, covery (lm. od Cover)"
+  },
+  {
+   "word": "treuhänderin",
+   "pos": "noun",
+   "text": "powierniczka"
+  },
+  {
+   "word": "bockshorn",
+   "pos": "noun",
+   "text": "róg kozła; jdn ins Bockshorn jagen – napędzić komuś strachu (pot.)"
+  },
+  {
+   "word": "hausaltar",
+   "pos": "noun",
+   "text": "ołtarzyk domowy"
+  },
+  {
+   "word": "bittgesuch",
+   "pos": "noun",
+   "text": "prośba, petycja"
+  },
+  {
+   "word": "gnadentod",
+   "pos": "noun",
+   "text": "eutanazja, śmierć z litości"
+  },
+  {
+   "word": "kongenial",
+   "pos": "adj",
+   "text": "równie genialny, dorównujący (oryginałowi); pokrewny duchem"
+  },
+  {
+   "word": "spitzbübisch",
+   "pos": "adj",
+   "text": "łobuzerski, szelmowski"
+  },
+  {
+   "word": "fichtenholz",
+   "pos": "noun",
+   "text": "drewno świerkowe"
+  },
+  {
+   "word": "schauraum",
+   "pos": "noun",
+   "text": "salon wystawowy, showroom (reg.)"
+  },
+  {
+   "word": "nebenweg",
+   "pos": "noun",
+   "text": "boczna droga"
+  },
+  {
+   "word": "schamröte",
+   "pos": "noun",
+   "text": "rumieniec wstydu"
+  },
+  {
+   "word": "riesin",
+   "pos": "noun",
+   "text": "olbrzymka"
+  },
+  {
+   "word": "käseglocke",
+   "pos": "noun",
+   "text": "klosz na ser"
+  },
+  {
+   "word": "hochgebildet",
+   "pos": "adj",
+   "text": "wysoko wykształcony"
+  },
+  {
+   "word": "bruchrechnung",
+   "pos": "noun",
+   "text": "działania na ułamkach, rachunek ułamków"
+  },
+  {
+   "word": "nachschubweg",
+   "pos": "noun",
+   "text": "szlak zaopatrzenia, linia zaopatrzeniowa"
+  },
+  {
+   "word": "hineingeben",
+   "pos": "verb",
+   "text": "wkładać/włożyć (do środka), dodawać/dodać"
+  },
+  {
+   "word": "börsenparkett",
+   "pos": "noun",
+   "text": "parkiet giełdowy"
+  },
+  {
+   "word": "transistorradio",
+   "pos": "noun",
+   "text": "radio tranzystorowe"
+  },
+  {
+   "word": "rüste",
+   "pos": "noun",
+   "text": "odpoczynek; zachód (słońca) (przestarz., książk.)"
+  },
+  {
+   "word": "hochenergetisch",
+   "pos": "adj",
+   "text": "wysokoenergetyczny"
+  },
+  {
+   "word": "hineininterpretieren",
+   "pos": "verb",
+   "text": "doszukiwać się (czegoś w czymś), nadinterpretowywać/nadinterpretować"
+  },
+  {
+   "word": "doppelkopf",
+   "pos": "noun",
+   "text": "doppelkopf (gra karciana)"
+  },
+  {
+   "word": "karteikasten",
+   "pos": "noun",
+   "text": "kartoteka (pudełko na fiszki)"
+  },
+  {
+   "word": "kerzenflamme",
+   "pos": "noun",
+   "text": "płomień świecy"
+  },
+  {
+   "word": "telegraphieren",
+   "pos": "noun",
+   "text": "telegrafowanie"
+  },
+  {
+   "word": "bierhefe",
+   "pos": "noun",
+   "text": "drożdże piwne"
+  },
+  {
+   "word": "adriatische",
+   "pos": "noun",
+   "text": "adriatycki"
+  },
+  {
+   "word": "halsausschnitt",
+   "pos": "noun",
+   "text": "dekolt, wycięcie przy szyi"
+  },
+  {
+   "word": "schienen",
+   "pos": "verb",
+   "text": "zakładać/założyć szynę, unieruchamiać/unieruchomić (med.)"
+  },
+  {
+   "word": "kaltschnäuzig",
+   "pos": "adj",
+   "text": "bezczelny, bezduszny, zimny (pot.)"
+  },
+  {
+   "word": "austrittsstelle",
+   "pos": "noun",
+   "text": "miejsce wyjścia, miejsce wypływu"
+  },
+  {
+   "word": "drehbühne",
+   "pos": "noun",
+   "text": "scena obrotowa"
+  },
+  {
+   "word": "kurseinbruch",
+   "pos": "noun",
+   "text": "załamanie kursu, gwałtowny spadek kursów"
+  },
+  {
+   "word": "kilometerpauschale",
+   "pos": "noun",
+   "text": "ryczałt kilometrowy (zwrot kosztów dojazdu)"
+  },
+  {
+   "word": "brüderpaar",
+   "pos": "noun",
+   "text": "para braci"
+  },
+  {
+   "word": "verkehrsampel",
+   "pos": "noun",
+   "text": "sygnalizacja świetlna, światła drogowe"
+  },
+  {
+   "word": "dreimalige",
+   "pos": "noun",
+   "text": "coś trzykrotnego, to, co trzykrotne"
+  },
+  {
+   "word": "extrembedingung",
+   "pos": "noun",
+   "text": "warunek ekstremalny; (pl.) ekstremalne warunki"
+  },
+  {
+   "word": "verkaufsfördernd",
+   "pos": "adj",
+   "text": "wspierający sprzedaż, promocyjny"
+  },
+  {
+   "word": "vergnügungsviertel",
+   "pos": "noun",
+   "text": "dzielnica rozrywki"
+  },
+  {
+   "word": "untergattung",
+   "pos": "noun",
+   "text": "podrodzaj (biol.); podgatunek (np. literacki)"
+  },
+  {
+   "word": "joghurtbecher",
+   "pos": "noun",
+   "text": "kubek po jogurcie, kubeczek jogurtu"
+  },
+  {
+   "word": "dankopfer",
+   "pos": "noun",
+   "text": "ofiara dziękczynna"
+  },
+  {
+   "word": "schwimmblase",
+   "pos": "noun",
+   "text": "pęcherz pławny"
+  },
+  {
+   "word": "fleischsorte",
+   "pos": "noun",
+   "text": "rodzaj mięsa"
+  },
+  {
+   "word": "drogendelikt",
+   "pos": "noun",
+   "text": "przestępstwo narkotykowe"
+  },
+  {
+   "word": "erziehbar",
+   "pos": "adj",
+   "text": "dający się wychować; schwer erziehbar – trudny wychowawczo"
+  },
+  {
+   "word": "hauswirtin",
+   "pos": "noun",
+   "text": "gospodyni, właścicielka mieszkania (wynajmująca)"
+  },
+  {
+   "word": "mohikaner",
+   "pos": "noun",
+   "text": "Mohikanin"
+  },
+  {
+   "word": "umklappen",
+   "pos": "verb",
+   "text": "składać/złożyć, odchylać/odchylić; mdleć/zemdleć (pot.)"
+  },
+  {
+   "word": "muttermord",
+   "pos": "noun",
+   "text": "matkobójstwo"
+  },
+  {
+   "word": "fischbestand",
+   "pos": "noun",
+   "text": "zasoby rybne, pogłowie ryb"
+  },
+  {
+   "word": "geldadel",
+   "pos": "noun",
+   "text": "arystokracja pieniądza, plutokracja"
+  },
+  {
+   "word": "außenliegend",
+   "pos": "adj",
+   "text": "zewnętrzny, położony na zewnątrz"
+  },
+  {
+   "word": "polkappe",
+   "pos": "noun",
+   "text": "czapa polarna"
+  },
+  {
+   "word": "vorfinanzieren",
+   "pos": "verb",
+   "text": "finansować/sfinansować z góry, prefinansować"
+  },
+  {
+   "word": "schaufensterscheibe",
+   "pos": "noun",
+   "text": "szyba wystawowa"
+  },
+  {
+   "word": "schmuckgegenstand",
+   "pos": "noun",
+   "text": "ozdoba, przedmiot ozdobny"
+  },
+  {
+   "word": "radiogerät",
+   "pos": "noun",
+   "text": "radioodbiornik"
+  },
+  {
+   "word": "ledergürtel",
+   "pos": "noun",
+   "text": "pasek skórzany"
+  },
+  {
+   "word": "wegdrücken",
+   "pos": "noun",
+   "text": "odpychanie; odrzucanie (połączenia), zamykanie (okienka) (pot.)"
+  },
+  {
+   "word": "unähnlichkeit",
+   "pos": "noun",
+   "text": "niepodobieństwo, odmienność"
+  },
+  {
+   "word": "wettergeschehen",
+   "pos": "noun",
+   "text": "zjawiska pogodowe, przebieg pogody"
+  },
+  {
+   "word": "trägersubstanz",
+   "pos": "noun",
+   "text": "substancja nośna, nośnik"
+  },
+  {
+   "word": "giftschrank",
+   "pos": "noun",
+   "text": "szafka z truciznami; miejsce, gdzie trzyma się zakazane materiały (przen.)"
+  },
+  {
+   "word": "tortendiagramm",
+   "pos": "noun",
+   "text": "wykres kołowy"
+  },
+  {
+   "word": "deklariert",
+   "pos": "adj",
+   "text": "zadeklarowany, jawny"
+  },
+  {
+   "word": "waffenstillstandsabkommen",
+   "pos": "noun",
+   "text": "układ o zawieszeniu broni, porozumienie rozejmowe"
+  },
+  {
+   "word": "birkenrinde",
+   "pos": "noun",
+   "text": "kora brzozowa"
+  },
+  {
+   "word": "reisekoffer",
+   "pos": "noun",
+   "text": "walizka (podróżna)"
+  },
+  {
+   "word": "katzenköpfe",
+   "pos": "noun",
+   "text": "kocie łby (bruk)"
+  },
+  {
+   "word": "totsicher",
+   "pos": "adj",
+   "text": "pewny na sto procent, murowany (pot.); na pewno (pot.)"
+  },
+  {
+   "word": "nestbauer",
+   "pos": "noun",
+   "text": "budowniczy gniazd (o ptaku)"
+  },
+  {
+   "word": "werksatt",
+   "pos": "adj",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "krippenszene",
+   "pos": "noun",
+   "text": "szopka (bożonarodzeniowa)"
+  },
+  {
+   "word": "herausposaunen",
+   "pos": "verb",
+   "text": "rozgłaszać/rozgłosić, roztrąbić (pot.)"
+  },
+  {
+   "word": "scheidenplastik",
+   "pos": "noun",
+   "text": "plastyka pochwy (med.)"
+  },
+  {
+   "word": "vorzeigekind",
+   "pos": "noun",
+   "text": "wzorowe dziecko, chluba rodziny"
+  },
+  {
+   "word": "strohkopf",
+   "pos": "noun",
+   "text": "głupek, tępak (pot.)"
+  },
+  {
+   "word": "autobahnschild",
+   "pos": "noun",
+   "text": "znak drogowy przy autostradzie"
+  },
+  {
+   "word": "betonfundamente",
+   "pos": "noun",
+   "text": "fundamenty betonowe"
+  },
+  {
+   "word": "riesenknall",
+   "pos": "noun",
+   "text": "ogromny huk (pot.)"
+  },
+  {
+   "word": "hereindrängen",
+   "pos": "verb",
+   "text": "wpychać się/wepchnąć się, tłoczyć się (do środka)"
+  },
+  {
+   "word": "riesenaufstand",
+   "pos": "noun",
+   "text": "wielka awantura, ogromne zamieszanie (pot.)"
+  },
+  {
+   "word": "fensterreiniger",
+   "pos": "noun",
+   "text": "płyn do mycia okien; osoba myjąca okna"
+  },
+  {
+   "word": "gewinnsätze",
+   "pos": "noun",
+   "text": "wygrane sety (sport.)"
+  },
+  {
+   "word": "spitzenfrau",
+   "pos": "noun",
+   "text": "wspaniała kobieta (pot.); czołowa kandydatka, liderka"
+  },
+  {
+   "word": "klausursitzungen",
+   "pos": "noun",
+   "text": "posiedzenie zamknięte, narada wyjazdowa"
+  },
+  {
+   "word": "riesenvieh",
+   "pos": "noun",
+   "text": "ogromne bydlę, wielkie zwierzę (pot.)"
+  },
+  {
+   "word": "riesenverlust",
+   "pos": "noun",
+   "text": "ogromna strata (pot.)"
+  },
+  {
+   "word": "mittelschülerin",
+   "pos": "noun",
+   "text": "uczennica szkoły średniej (Mittelschule)"
+  },
+  {
+   "word": "auftragsdienst",
+   "pos": "noun",
+   "text": "telefoniczne przyjmowanie zleceń i wiadomości (dla nieobecnego abonenta) (telekom.)"
+  },
+  {
+   "word": "extraschichten",
+   "pos": "noun",
+   "text": "dodatkowe zmiany (w pracy)"
+  },
+  {
+   "word": "gefechtstand",
+   "pos": "noun",
+   "text": "stanowisko dowodzenia (wojsk.)"
+  },
+  {
+   "word": "brillantbrosche",
+   "pos": "noun",
+   "text": "broszka z brylantami"
+  },
+  {
+   "word": "tratschtanten",
+   "pos": "noun",
+   "text": "plotkara (pot., pejor.)"
+  },
+  {
+   "word": "vertrauensschüler",
+   "pos": "noun",
+   "text": "przedstawiciel uczniów, rzecznik uczniów"
+  },
+  {
+   "word": "burgenbauer",
+   "pos": "noun",
+   "text": "budowniczy zamków"
+  },
+  {
+   "word": "oberberater",
+   "pos": "noun",
+   "text": "główny doradca"
+  },
+  {
+   "word": "verschrobenheit",
+   "pos": "noun",
+   "text": "dziwaczność, dziwactwo"
+  },
+  {
+   "word": "zigarillo",
+   "pos": "noun",
+   "text": "cygaretka"
+  },
+  {
+   "word": "langschläfer",
+   "pos": "noun",
+   "text": "śpioch (pot.)"
+  },
+  {
+   "word": "kaiserinwitwe",
+   "pos": "noun",
+   "text": "cesarzowa wdowa"
+  },
+  {
+   "word": "volksküche",
+   "pos": "noun",
+   "text": "kuchnia ludowa, jadłodajnia dla ubogich"
+  },
+  {
+   "word": "stromzähler",
+   "pos": "noun",
+   "text": "licznik prądu, licznik energii elektrycznej"
+  },
+  {
+   "word": "kunststofffolie",
+   "pos": "noun",
+   "text": "folia z tworzywa sztucznego"
+  },
+  {
+   "word": "zahlenspiel",
+   "pos": "noun",
+   "text": "żonglowanie liczbami (pot.); gra liczbowa"
+  },
+  {
+   "word": "zwölfhundert",
+   "pos": "num",
+   "text": "tysiąc dwieście"
+  },
+  {
+   "word": "kontaktvermittlung",
+   "pos": "noun",
+   "text": "pośrednictwo w nawiązywaniu kontaktów (też towarzyskich, matrymonialnych)"
+  },
+  {
+   "word": "sitzfleisch",
+   "pos": "noun",
+   "text": "wytrwałość, cierpliwość do siedzenia (pot.); siedzenie, pośladki (pot., żart.)"
+  },
+  {
+   "word": "letztemal",
+   "pos": "adv",
+   "text": "ostatni raz (przestarz.)"
+  },
+  {
+   "word": "energietransfer",
+   "pos": "noun",
+   "text": "przekazywanie energii, transfer energii"
+  },
+  {
+   "word": "eisengehalt",
+   "pos": "noun",
+   "text": "zawartość żelaza"
+  },
+  {
+   "word": "allmächtigkeit",
+   "pos": "noun",
+   "text": "wszechmoc"
+  },
+  {
+   "word": "kuhhaut",
+   "pos": "noun",
+   "text": "skóra krowia"
+  },
+  {
+   "word": "tagesbeginn",
+   "pos": "noun",
+   "text": "początek dnia"
+  },
+  {
+   "word": "spezialgeschäft",
+   "pos": "noun",
+   "text": "sklep specjalistyczny"
+  },
+  {
+   "word": "langwährend",
+   "pos": "adj",
+   "text": "długotrwały"
+  },
+  {
+   "word": "geldmarkt",
+   "pos": "noun",
+   "text": "rynek pieniężny"
+  },
+  {
+   "word": "trauertag",
+   "pos": "noun",
+   "text": "dzień żałoby"
+  },
+  {
+   "word": "schutzgott",
+   "pos": "noun",
+   "text": "bóg opiekuńczy, bóstwo opiekuńcze"
+  },
+  {
+   "word": "velours",
+   "pos": "noun",
+   "text": "welur"
+  },
+  {
+   "word": "verkrustet",
+   "pos": "adj",
+   "text": "pokryty skorupą, zaskorupiały; skostniały (o strukturach, poglądach)"
+  },
+  {
+   "word": "süditaliener",
+   "pos": "noun",
+   "text": "mieszkaniec południowych Włoch"
+  },
+  {
+   "word": "laubholz",
+   "pos": "noun",
+   "text": "drewno liściaste; drzewo liściaste"
+  },
+  {
+   "word": "ungewöhnlicherweise",
+   "pos": "adv",
+   "text": "wyjątkowo, co niezwykłe, nietypowo"
+  },
+  {
+   "word": "glockenförmig",
+   "pos": "adj",
+   "text": "dzwonowaty, w kształcie dzwonu"
+  },
+  {
+   "word": "luxuswagen",
+   "pos": "noun",
+   "text": "luksusowy samochód"
+  },
+  {
+   "word": "bescheinen",
+   "pos": "verb",
+   "text": "oświetlać / oświetlić, opromieniać / opromienić (o słońcu, świetle)"
+  },
+  {
+   "word": "rinderpest",
+   "pos": "noun",
+   "text": "pomór bydła"
+  },
+  {
+   "word": "irrwitzig",
+   "pos": "adj",
+   "text": "szalony, absurdalny, niedorzeczny"
+  },
+  {
+   "word": "schulterklappe",
+   "pos": "noun",
+   "text": "naramiennik, pagon"
+  },
+  {
+   "word": "unsinnigerweise",
+   "pos": "adv",
+   "text": "bezsensownie, niedorzecznie"
+  },
+  {
+   "word": "judensau",
+   "pos": "noun",
+   "text": "«żydowska maciora» (antysemicki motyw w średniowiecznej sztuce); antysemicka obelga (wulg., pejor.)"
+  },
+  {
+   "word": "entfallene",
+   "pos": "noun",
+   "text": "to, co pominięte, odpadło; to, co odwołane"
+  },
+  {
+   "word": "sauerbraten",
+   "pos": "noun",
+   "text": "pieczeń na kwaśno, marynowana pieczeń wołowa"
+  },
+  {
+   "word": "genickschuss",
+   "pos": "noun",
+   "text": "strzał w kark, strzał w tył głowy"
+  },
+  {
+   "word": "wechselvoll",
+   "pos": "adj",
+   "text": "zmienny, burzliwy, pełen zmian"
+  },
+  {
+   "word": "wortwurzel",
+   "pos": "noun",
+   "text": "rdzeń wyrazu, źródłosłów"
+  },
+  {
+   "word": "herdentier",
+   "pos": "noun",
+   "text": "zwierzę stadne; człowiek bez własnego zdania (pejor.)"
+  },
+  {
+   "word": "postauto",
+   "pos": "noun",
+   "text": "samochód pocztowy; autobus pocztowy (reg.)"
+  },
+  {
+   "word": "säulengang",
+   "pos": "noun",
+   "text": "kolumnada, krużganek"
+  },
+  {
+   "word": "überkreuzungen",
+   "pos": "noun",
+   "text": "skrzyżowanie, przecięcie się; krzyżowanie (się)"
+  },
+  {
+   "word": "sturmgeschütz",
+   "pos": "noun",
+   "text": "działo szturmowe"
+  },
+  {
+   "word": "kehlkopfkrebs",
+   "pos": "noun",
+   "text": "rak krtani"
+  },
+  {
+   "word": "südeuropäer",
+   "pos": "noun",
+   "text": "mieszkaniec Europy Południowej"
+  },
+  {
+   "word": "holzfaser",
+   "pos": "noun",
+   "text": "włókno drzewne"
+  },
+  {
+   "word": "schotterstraße",
+   "pos": "noun",
+   "text": "droga szutrowa, droga żwirowa"
+  },
+  {
+   "word": "mittelalte",
+   "pos": "noun",
+   "text": "osoba w średnim wieku"
+  },
+  {
+   "word": "verfeuern",
+   "pos": "verb",
+   "text": "spalać / spalić (w piecu); wystrzeliwać / wystrzelić (amunicję)"
+  },
+  {
+   "word": "gesundheitspolitisch",
+   "pos": "adj",
+   "text": "dotyczący polityki zdrowotnej"
+  },
+  {
+   "word": "gesangslehrer",
+   "pos": "noun",
+   "text": "nauczyciel śpiewu"
+  },
+  {
+   "word": "astwerk",
+   "pos": "noun",
+   "text": "konary, gałęzie (drzewa)"
+  },
+  {
+   "word": "dotiert",
+   "pos": "adj",
+   "text": "o wartości, z pulą (o nagrodzie); wynagradzany, płatny (o stanowisku); domieszkowany (o półprzewodniku)"
+  },
+  {
+   "word": "schwererziehbare",
+   "pos": "noun",
+   "text": "dziecko trudne wychowawczo"
+  },
+  {
+   "word": "gewinnmitnahme",
+   "pos": "noun",
+   "text": "realizacja zysków"
+  },
+  {
+   "word": "lustmord",
+   "pos": "noun",
+   "text": "morderstwo na tle seksualnym"
+  },
+  {
+   "word": "silbergeschirr",
+   "pos": "noun",
+   "text": "srebrna zastawa, srebra stołowe"
+  },
+  {
+   "word": "bestrahlt",
+   "pos": "adj",
+   "text": "napromieniowany, naświetlany; oświetlony"
+  },
+  {
+   "word": "deeskalieren",
+   "pos": "verb",
+   "text": "deeskalować, łagodzić / złagodzić (konflikt)"
+  },
+  {
+   "word": "lauflänge",
+   "pos": "noun",
+   "text": "długość lufy; długość nici na jednostkę wagi (o włóczce, np. m/100 g)"
+  },
+  {
+   "word": "ableiter",
+   "pos": "noun",
+   "text": "odgromnik, ogranicznik przepięć; przewód odprowadzający"
+  },
+  {
+   "word": "kurzmitteilung",
+   "pos": "noun",
+   "text": "krótka wiadomość, SMS"
+  },
+  {
+   "word": "beherrschtheit",
+   "pos": "noun",
+   "text": "opanowanie, panowanie nad sobą"
+  },
+  {
+   "word": "harnweg",
+   "pos": "noun",
+   "text": "drogi moczowe"
+  },
+  {
+   "word": "weinrot",
+   "pos": "noun",
+   "text": "kolor bordowy, bordo"
+  },
+  {
+   "word": "animiert",
+   "pos": "adj",
+   "text": "animowany; ożywiony, w dobrym nastroju; zachęcony"
+  },
+  {
+   "word": "sonntagskind",
+   "pos": "noun",
+   "text": "dziecko urodzone w niedzielę; szczęściarz, dziecko szczęścia"
+  },
+  {
+   "word": "kindermund",
+   "pos": "noun",
+   "text": "usta dziecka; słowa dziecka, dziecięca szczerość"
+  },
+  {
+   "word": "nachbestellen",
+   "pos": "verb",
+   "text": "domawiać / domówić, zamawiać / zamówić ponownie"
+  },
+  {
+   "word": "hemdsärmelig",
+   "pos": "adj",
+   "text": "w samej koszuli; swobodny, bezceremonialny (pot.)"
+  },
+  {
+   "word": "eingeklemmte",
+   "pos": "noun",
+   "text": "osoba zakleszczona, uwięziona (np. we wraku)"
+  },
+  {
+   "word": "frühlingswetter",
+   "pos": "noun",
+   "text": "wiosenna pogoda"
+  },
+  {
+   "word": "halbfett",
+   "pos": "adj",
+   "text": "półgruby (o czcionce); półtłusty (o produkcie)"
+  },
+  {
+   "word": "giftwirkung",
+   "pos": "noun",
+   "text": "działanie toksyczne"
+  },
+  {
+   "word": "gefäßverengung",
+   "pos": "noun",
+   "text": "zwężenie naczyń krwionośnych"
+  },
+  {
+   "word": "befahren",
+   "pos": "verb",
+   "text": "jeździć po (czymś), przejeżdżać / przejechać; pływać po (czymś)"
+  },
+  {
+   "word": "extraordinäre",
+   "pos": "noun",
+   "text": "to, co niezwykłe, nadzwyczajne"
+  },
+  {
+   "word": "resturlaub",
+   "pos": "noun",
+   "text": "zaległy urlop, pozostały urlop"
+  },
+  {
+   "word": "klangbild",
+   "pos": "noun",
+   "text": "brzmienie, charakter brzmienia"
+  },
+  {
+   "word": "trauerhalle",
+   "pos": "noun",
+   "text": "kaplica cmentarna, kaplica przedpogrzebowa"
+  },
+  {
+   "word": "landspitze",
+   "pos": "noun",
+   "text": "cypel, przylądek"
+  },
+  {
+   "word": "nebeneingang",
+   "pos": "noun",
+   "text": "boczne wejście"
+  },
+  {
+   "word": "hintritt",
+   "pos": "noun",
+   "text": "zgon, odejście (książk., przestarz.)"
+  },
+  {
+   "word": "vierzehntägig",
+   "pos": "adj",
+   "text": "dwutygodniowy; odbywający się co dwa tygodnie"
+  },
+  {
+   "word": "behandschuhte",
+   "pos": "noun",
+   "text": "osoba w rękawiczkach"
+  },
+  {
+   "word": "sterbenskranke",
+   "pos": "noun",
+   "text": "śmiertelnie chory, umierający (o osobie)"
+  },
+  {
+   "word": "gehaltskonto",
+   "pos": "noun",
+   "text": "konto do wpływu wynagrodzenia, rachunek osobisty"
+  },
+  {
+   "word": "ausmanövrieren",
+   "pos": "verb",
+   "text": "wymanewrowywać / wymanewrować, przechytrzać / przechytrzyć"
+  },
+  {
+   "word": "reißer",
+   "pos": "noun",
+   "text": "przebój, hit; sensacyjny film, sensacyjna książka (pot.)"
+  },
+  {
+   "word": "geschreibsel",
+   "pos": "noun",
+   "text": "bazgroły, bazgranina; pisanina (pot., pejor.)"
+  },
+  {
+   "word": "arbeitsdienstlager",
+   "pos": "noun",
+   "text": "obóz Służby Pracy (hist.)"
+  },
+  {
+   "word": "gulaschkanone",
+   "pos": "noun",
+   "text": "kuchnia polowa (pot., żart.)"
+  },
+  {
+   "word": "hochkonzentriert",
+   "pos": "adj",
+   "text": "silnie stężony; bardzo skupiony"
+  },
+  {
+   "word": "fußleiste",
+   "pos": "noun",
+   "text": "listwa przypodłogowa; stopka (strony, okna)"
+  },
+  {
+   "word": "glasgefäß",
+   "pos": "noun",
+   "text": "naczynie szklane"
+  },
+  {
+   "word": "winterfest",
+   "pos": "adj",
+   "text": "przygotowany na zimę, odporny na zimę; mrozoodporny (o roślinie)"
+  },
+  {
+   "word": "lungenkranke",
+   "pos": "noun",
+   "text": "chory na płuca"
+  },
+  {
+   "word": "perlentaucher",
+   "pos": "noun",
+   "text": "poławiacz pereł"
+  },
+  {
+   "word": "abgeschabt",
+   "pos": "adj",
+   "text": "wytarty, sfatygowany, zniszczony"
+  },
+  {
+   "word": "verdrängte",
+   "pos": "noun",
+   "text": "to, co wyparte (ze świadomości); osoba wyparta, wysiedlona"
+  },
+  {
+   "word": "pustekuchen",
+   "pos": "intj",
+   "text": "akurat!, guzik!, nic z tego! (pot.)"
+  },
+  {
+   "word": "aufsehenerregende",
+   "pos": "noun",
+   "text": "coś sensacyjnego, coś, co budzi sensację"
+  },
+  {
+   "word": "fabrikationsfehler",
+   "pos": "noun",
+   "text": "wada fabryczna"
+  },
+  {
+   "word": "blutalkohol",
+   "pos": "noun",
+   "text": "zawartość alkoholu we krwi"
+  },
+  {
+   "word": "zusammenraffen",
+   "pos": "verb",
+   "text": "zgarniać / zgarnąć (pośpiesznie); gromadzić / nagromadzić (chciwie)"
+  },
+  {
+   "word": "linearmotor",
+   "pos": "noun",
+   "text": "silnik liniowy"
+  },
+  {
+   "word": "partydroge",
+   "pos": "noun",
+   "text": "narkotyk imprezowy, narkotyk klubowy"
+  },
+  {
+   "word": "parlamentsausschuss",
+   "pos": "noun",
+   "text": "komisja parlamentarna"
+  },
+  {
+   "word": "atombombenabwurf",
+   "pos": "noun",
+   "text": "zrzucenie bomby atomowej"
+  },
+  {
+   "word": "kimm",
+   "pos": "noun",
+   "text": "linia horyzontu (widziana z morza); obło (statku)"
+  },
+  {
+   "word": "grüblerisch",
+   "pos": "adj",
+   "text": "skłonny do rozmyślań, zadumany, zamyślony"
+  },
+  {
+   "word": "wahlkandidat",
+   "pos": "noun",
+   "text": "kandydat w wyborach"
+  },
+  {
+   "word": "laborgerät",
+   "pos": "noun",
+   "text": "urządzenie laboratoryjne, aparatura laboratoryjna"
+  },
+  {
+   "word": "hyperbolisch",
+   "pos": "adj",
+   "text": "hiperboliczny"
+  },
+  {
+   "word": "holzverkleidung",
+   "pos": "noun",
+   "text": "boazeria, okładzina drewniana"
+  },
+  {
+   "word": "draufgabe",
+   "pos": "noun",
+   "text": "dodatek, gratis; bis (na koncercie) (reg.)"
+  },
+  {
+   "word": "tuberkel",
+   "pos": "noun",
+   "text": "guzek; gruzełek (gruźliczy)"
+  },
+  {
+   "word": "abrollen",
+   "pos": "verb",
+   "text": "rozwijać / rozwinąć (z rolki); toczyć się, przebiegać (o wydarzeniach)"
+  },
+  {
+   "word": "vorsichtigkeit",
+   "pos": "noun",
+   "text": "ostrożność"
+  },
+  {
+   "word": "bittbrief",
+   "pos": "noun",
+   "text": "list z prośbą, pismo proszalne; petycja"
+  },
+  {
+   "word": "anbohren",
+   "pos": "noun",
+   "text": "nawiercanie, nawiercenie"
+  },
+  {
+   "word": "kabelbaum",
+   "pos": "noun",
+   "text": "wiązka kablowa, wiązka przewodów"
+  },
+  {
+   "word": "träufeln",
+   "pos": "verb",
+   "text": "wkraplać / wkroplić, skapywać; kapać"
+  },
+  {
+   "word": "unzumutbare",
+   "pos": "noun",
+   "text": "to, co nie do przyjęcia, czego nie można wymagać"
+  },
+  {
+   "word": "walstatt",
+   "pos": "noun",
+   "text": "pole bitwy (książk., przestarz.)"
+  },
+  {
+   "word": "kammerton",
+   "pos": "noun",
+   "text": "dźwięk wzorcowy a¹, ton kamertonu"
+  },
+  {
+   "word": "majorin",
+   "pos": "noun",
+   "text": "majorowa, żona majora (przestarz.); kobieta w stopniu majora"
+  },
+  {
+   "word": "burschikos",
+   "pos": "adj",
+   "text": "chłopięcy, w stylu chłopczycy (o dziewczynie); swobodny, bezceremonialny"
+  },
+  {
+   "word": "flaschenbier",
+   "pos": "noun",
+   "text": "piwo butelkowe"
+  },
+  {
+   "word": "lottospiel",
+   "pos": "noun",
+   "text": "gra w lotto, lotto"
+  },
+  {
+   "word": "übelwollen",
+   "pos": "verb",
+   "text": "źle życzyć (komuś)"
+  },
+  {
+   "word": "minenwerfer",
+   "pos": "noun",
+   "text": "moździerz okopowy (hist.)"
+  },
+  {
+   "word": "angeheizt",
+   "pos": "adj",
+   "text": "rozgrzany, nagrzany; podsycony, rozpalony (o nastrojach)"
+  },
+  {
+   "word": "benziner",
+   "pos": "noun",
+   "text": "samochód z silnikiem benzynowym (pot.); silnik benzynowy"
+  },
+  {
+   "word": "geschweißt",
+   "pos": "adj",
+   "text": "spawany, zespawany; zgrzewany (o folii)"
+  },
+  {
+   "word": "sendemast",
+   "pos": "noun",
+   "text": "maszt nadawczy"
+  },
+  {
+   "word": "entfernen",
+   "pos": "noun",
+   "text": "usuwanie, usunięcie; oddalanie się"
+  },
+  {
+   "word": "morgenspaziergang",
+   "pos": "noun",
+   "text": "poranny spacer"
+  },
+  {
+   "word": "sonnensegel",
+   "pos": "noun",
+   "text": "żagiel przeciwsłoneczny, markiza żaglowa; żagiel słoneczny (statku kosmicznego)"
+  },
+  {
+   "word": "durchreisender",
+   "pos": "noun",
+   "text": "podróżny przejazdem, przejezdny"
+  },
+  {
+   "word": "erquickend",
+   "pos": "adj",
+   "text": "orzeźwiający, krzepiący (książk.)"
+  },
+  {
+   "word": "sechsseitig",
+   "pos": "adj",
+   "text": "sześciostronicowy; sześcioboczny"
+  },
+  {
+   "word": "freistehende",
+   "pos": "noun",
+   "text": "niepilnowany zawodnik; coś wolnostojącego"
+  },
+  {
+   "word": "darmentzündung",
+   "pos": "noun",
+   "text": "zapalenie jelit"
+  },
+  {
+   "word": "handlungsreisender",
+   "pos": "noun",
+   "text": "komiwojażer"
+  },
+  {
+   "word": "innenbeleuchtung",
+   "pos": "noun",
+   "text": "oświetlenie wewnętrzne"
+  },
+  {
+   "word": "zerstreiten",
+   "pos": "verb",
+   "text": "kłócić się / pokłócić się, poróżnić się (z kimś)"
+  },
+  {
+   "word": "farbfilm",
+   "pos": "noun",
+   "text": "film kolorowy; kolorowa klisza"
+  },
+  {
+   "word": "nachschlüssel",
+   "pos": "noun",
+   "text": "dorobiony klucz, podrobiony klucz (bez wiedzy właściciela)"
+  },
+  {
+   "word": "spielspaß",
+   "pos": "noun",
+   "text": "frajda z gry, przyjemność z gry (pot.)"
+  },
+  {
+   "word": "bauchlandung",
+   "pos": "noun",
+   "text": "lądowanie na brzuchu; klapa, porażka (pot.); skok do wody na brzuch"
+  },
+  {
+   "word": "tieftraurig",
+   "pos": "adj",
+   "text": "bardzo smutny, głęboko zasmucony"
+  },
+  {
+   "word": "buchvorstellung",
+   "pos": "noun",
+   "text": "prezentacja książki, promocja książki"
+  },
+  {
+   "word": "trockenübung",
+   "pos": "noun",
+   "text": "ćwiczenie na sucho, próba na sucho"
+  },
+  {
+   "word": "krankenhausapotheke",
+   "pos": "noun",
+   "text": "apteka szpitalna"
+  },
+  {
+   "word": "dickmacher",
+   "pos": "noun",
+   "text": "tuczący produkt, coś, co tuczy (pot.)"
+  },
+  {
+   "word": "überspannt",
+   "pos": "adj",
+   "text": "przesadny, egzaltowany, przeczulony; nadmiernie napięty"
+  },
+  {
+   "word": "holpern",
+   "pos": "verb",
+   "text": "podskakiwać, trząść się (na wybojach); iść, mówić nierówno, z zacięciami"
+  },
+  {
+   "word": "haarwurzel",
+   "pos": "noun",
+   "text": "cebulka włosa, korzeń włosa"
+  },
+  {
+   "word": "stapelbar",
+   "pos": "adj",
+   "text": "nadający się do układania w stos, sztaplowalny"
+  },
+  {
+   "word": "regennass",
+   "pos": "adj",
+   "text": "mokry od deszczu"
+  },
+  {
+   "word": "namensgeber",
+   "pos": "noun",
+   "text": "patron (nazwy), osoba, od której pochodzi nazwa; eponim"
+  },
+  {
+   "word": "lieblingsschriftsteller",
+   "pos": "noun",
+   "text": "ulubiony pisarz"
+  },
+  {
+   "word": "außersinnlich",
+   "pos": "adj",
+   "text": "pozazmysłowy"
+  },
+  {
+   "word": "unverfängliche",
+   "pos": "noun",
+   "text": "coś niewinnego, niekłopotliwego"
+  },
+  {
+   "word": "sitznachbar",
+   "pos": "noun",
+   "text": "sąsiad z miejsca obok, osoba siedząca obok"
+  },
+  {
+   "word": "kopflaus",
+   "pos": "noun",
+   "text": "wesz głowowa"
+  },
+  {
+   "word": "futterneid",
+   "pos": "noun",
+   "text": "zazdrość o jedzenie; zawiść (pot.)"
+  },
+  {
+   "word": "schaumgummi",
+   "pos": "noun",
+   "text": "guma piankowa, pianka"
+  },
+  {
+   "word": "prassen",
+   "pos": "verb",
+   "text": "hulać, trwonić pieniądze, żyć rozrzutnie"
+  },
+  {
+   "word": "tauchsieder",
+   "pos": "noun",
+   "text": "grzałka nurkowa"
+  },
+  {
+   "word": "königinwitwe",
+   "pos": "noun",
+   "text": "królowa wdowa"
+  },
+  {
+   "word": "pferdezüchter",
+   "pos": "noun",
+   "text": "hodowca koni"
+  },
+  {
+   "word": "entblättern",
+   "pos": "verb",
+   "text": "obrywać / oberwać liście; tracić / stracić liście (sich); rozbierać się / rozebrać się (żart.)"
+  },
+  {
+   "word": "verkehrsinsel",
+   "pos": "noun",
+   "text": "wysepka drogowa, azyl dla pieszych"
+  },
+  {
+   "word": "hausbacken",
+   "pos": "adj",
+   "text": "nudny, przyziemny, bez polotu (pejor.); domowego wypieku"
+  },
+  {
+   "word": "auslauten",
+   "pos": "verb",
+   "text": "kończyć się (na daną głoskę)"
+  },
+  {
+   "word": "billiglohn",
+   "pos": "noun",
+   "text": "niska płaca, płaca poniżej średniej"
+  },
+  {
+   "word": "zweitjüngste",
+   "pos": "noun",
+   "text": "drugi najmłodszy, drugie z kolei najmłodsze"
+  },
+  {
+   "word": "rassig",
+   "pos": "adj",
+   "text": "rasowy; temperamentny, ognisty"
+  },
+  {
+   "word": "flächenmaß",
+   "pos": "noun",
+   "text": "miara powierzchni, jednostka powierzchni"
+  },
+  {
+   "word": "backoffice",
+   "pos": "noun",
+   "text": "zaplecze biurowe, back office"
+  },
+  {
+   "word": "rauchfahne",
+   "pos": "noun",
+   "text": "smuga dymu, pióropusz dymu"
+  },
+  {
+   "word": "tannennadel",
+   "pos": "noun",
+   "text": "igła jodłowa"
+  },
+  {
+   "word": "hochstuhl",
+   "pos": "noun",
+   "text": "wysokie krzesełko do karmienia"
+  },
+  {
+   "word": "schmiedekunst",
+   "pos": "noun",
+   "text": "sztuka kowalska, kowalstwo artystyczne"
+  },
+  {
+   "word": "totgeboren",
+   "pos": "adj",
+   "text": "martwo urodzony; skazany na niepowodzenie (o pomyśle)"
+  },
+  {
+   "word": "blaurot",
+   "pos": "adj",
+   "text": "sinoczerwony, fioletowoczerwony"
+  },
+  {
+   "word": "kursaal",
+   "pos": "noun",
+   "text": "sala zdrojowa, dom zdrojowy"
+  },
+  {
+   "word": "wespentaille",
+   "pos": "noun",
+   "text": "talia osy"
+  },
+  {
+   "word": "perückenmacher",
+   "pos": "noun",
+   "text": "perukarz"
+  },
+  {
+   "word": "anpfeifen",
+   "pos": "verb",
+   "text": "rozpoczynać / rozpocząć gwizdkiem (mecz); opieprzać / opieprzyć, besztać / zbesztać (pot.)"
+  },
+  {
+   "word": "nachkömmling",
+   "pos": "noun",
+   "text": "potomek; późne dziecko (dużo młodsze od rodzeństwa)"
+  },
+  {
+   "word": "abgesagte",
+   "pos": "noun",
+   "text": "to, co odwołane"
+  },
+  {
+   "word": "frauenmörder",
+   "pos": "noun",
+   "text": "morderca kobiet"
+  },
+  {
+   "word": "freilebend",
+   "pos": "adj",
+   "text": "żyjący na wolności, dziko żyjący"
+  },
+  {
+   "word": "hochherzig",
+   "pos": "adj",
+   "text": "wielkoduszny, szlachetny (książk.)"
+  },
+  {
+   "word": "gletscherspalte",
+   "pos": "noun",
+   "text": "szczelina lodowcowa"
+  },
+  {
+   "word": "wetterhexe",
+   "pos": "noun",
+   "text": "czarownica (sprowadzająca burze); jędza, wiedźma (pot., pejor.)"
+  },
+  {
+   "word": "gewebebindung",
+   "pos": "noun",
+   "text": "splot (tkaniny)"
+  },
+  {
+   "word": "ruheposten",
+   "pos": "noun",
+   "text": "spokojna posada, synekura"
+  },
+  {
+   "word": "riesendinger",
+   "pos": "noun",
+   "text": "ogromne rzeczy, kolosy (pot.)"
+  },
+  {
+   "word": "supermensch",
+   "pos": "noun",
+   "text": "nadczłowiek, superczłowiek"
+  },
+  {
+   "word": "giftnudel",
+   "pos": "noun",
+   "text": "jędza, złośnica (pot., pejor.)"
+  },
+  {
+   "word": "körbeflechten",
+   "pos": "noun",
+   "text": "plecenie koszy, koszykarstwo"
+  },
+  {
+   "word": "lotteriescheine",
+   "pos": "noun",
+   "text": "los (loteryjny), kupon loterii"
+  },
+  {
+   "word": "aderpresse",
+   "pos": "noun",
+   "text": "opaska uciskowa, staza (med.)"
+  },
+  {
+   "word": "drahtbügeln",
+   "pos": "noun",
+   "text": "wieszak druciany; kabłąk z drutu"
+  },
+  {
+   "word": "riesendiskussion",
+   "pos": "noun",
+   "text": "ogromna dyskusja, wielka debata (pot.)"
+  },
+  {
+   "word": "lahmärsche",
+   "pos": "noun",
+   "text": "ślamazara, guzdrała (posp., pejor.)"
+  },
+  {
+   "word": "hochkurbeln",
+   "pos": "noun",
+   "text": "podkręcanie, podnoszenie korbą"
+  },
+  {
+   "word": "stromschwankung",
+   "pos": "noun",
+   "text": "wahanie napięcia, skok napięcia (prądu)"
+  },
+  {
+   "word": "riesenschädel",
+   "pos": "noun",
+   "text": "ogromna czaszka, wielki łeb (pot.)"
+  },
+  {
+   "word": "bodenboden",
+   "pos": "noun",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "riesenverantwortung",
+   "pos": "noun",
+   "text": "ogromna odpowiedzialność (pot.)"
+  },
+  {
+   "word": "damenbad",
+   "pos": "noun",
+   "text": "kąpielisko dla kobiet, basen damski"
+  },
+  {
+   "word": "riesenvilla",
+   "pos": "noun",
+   "text": "ogromna willa (pot.)"
+  },
+  {
+   "word": "blockstreifen",
+   "pos": "noun",
+   "text": "szerokie pasy (wzór na tkaninie)"
+  },
+  {
+   "word": "sturmreihe",
+   "pos": "noun",
+   "text": "linia ataku, napad (sport., wojsk.)"
+  },
+  {
+   "word": "flitterwoche",
+   "pos": "noun",
+   "text": "miesiąc miodowy"
+  },
+  {
+   "word": "riesenfledermaus",
+   "pos": "noun",
+   "text": "olbrzymi nietoperz"
+  },
+  {
+   "word": "riesenschild",
+   "pos": "noun",
+   "text": "ogromny szyld, wielka tablica; ogromna tarcza"
+  },
+  {
+   "word": "schubkastendenken",
+   "pos": "noun",
+   "text": "myślenie szufladkowe, szufladkowanie (pejor.)"
+  },
+  {
+   "word": "riesenumweg",
+   "pos": "noun",
+   "text": "ogromny objazd, kawał drogi naokoło (pot.)"
+  },
+  {
+   "word": "beckenuntersuchung",
+   "pos": "noun",
+   "text": "badanie ginekologiczne, badanie miednicy (med.)"
+  },
+  {
+   "word": "zwergfell",
+   "pos": "noun",
+   "text": "przepona (anat.)"
+  },
+  {
+   "word": "sendewagen",
+   "pos": "noun",
+   "text": "wóz transmisyjny (radiowy, telewizyjny)"
+  },
+  {
+   "word": "schrotladungen",
+   "pos": "noun",
+   "text": "ładunek śrutu"
+  },
+  {
+   "word": "riesensack",
+   "pos": "noun",
+   "text": "ogromny worek (pot.)"
+  },
+  {
+   "word": "erregerstamm",
+   "pos": "noun",
+   "text": "szczep (zarazka, patogenu)"
+  },
+  {
+   "word": "mistzeug",
+   "pos": "noun",
+   "text": "chłam, badziew, dziadostwo (pot., pejor.)"
+  },
+  {
+   "word": "juwelendiebstahl",
+   "pos": "noun",
+   "text": "kradzież biżuterii, kradzież klejnotów"
+  },
+  {
+   "word": "strandanzug",
+   "pos": "noun",
+   "text": "strój plażowy"
+  },
+  {
+   "word": "mistfink",
+   "pos": "noun",
+   "text": "brudas, flejtuch; świntuch (pot., pejor.)"
+  },
+  {
+   "word": "beweisvortrag",
+   "pos": "noun",
+   "text": "przedstawienie dowodów (praw.)"
+  },
+  {
+   "word": "blutbrüderschaft",
+   "pos": "noun",
+   "text": "braterstwo krwi"
+  },
+  {
+   "word": "kraftkreis",
+   "pos": "noun",
+   "text": "krąg mocy"
+  },
+  {
+   "word": "zapfenform",
+   "pos": "noun",
+   "text": "kształt szyszki; kształt czopu"
+  },
+  {
+   "word": "aktienvermögen",
+   "pos": "noun",
+   "text": "majątek w akcjach, portfel akcji"
+  },
+  {
+   "word": "jagdgeschwader",
+   "pos": "noun",
+   "text": "pułk myśliwski (lotn.), jednostka lotnictwa myśliwskiego"
+  },
+  {
+   "word": "unzertrennbar",
+   "pos": "adj",
+   "text": "nierozłączny, nierozerwalny"
+  },
+  {
+   "word": "türstock",
+   "pos": "noun",
+   "text": "ościeżnica, framuga drzwi (reg.); odrzwia (obudowa chodnika) (górn.)"
+  },
+  {
+   "word": "bootsbauer",
+   "pos": "noun",
+   "text": "szkutnik, budowniczy łodzi"
+  },
+  {
+   "word": "tiefschnee",
+   "pos": "noun",
+   "text": "głęboki śnieg, puch"
+  },
+  {
+   "word": "hochdosiert",
+   "pos": "adj",
+   "text": "wysokodawkowy, w dużej dawce"
+  },
+  {
+   "word": "raumfahrtbehörde",
+   "pos": "noun",
+   "text": "agencja kosmiczna"
+  },
+  {
+   "word": "sattsehen",
+   "pos": "verb",
+   "text": "napatrzeć się (do syta), nacieszyć oczy"
+  },
+  {
+   "word": "zurückzahlung",
+   "pos": "noun",
+   "text": "spłata, zwrot (pieniędzy)"
+  },
+  {
+   "word": "lackschicht",
+   "pos": "noun",
+   "text": "warstwa lakieru, powłoka lakiernicza"
+  },
+  {
+   "word": "schicksalsgöttin",
+   "pos": "noun",
+   "text": "bogini losu, bogini przeznaczenia"
+  },
+  {
+   "word": "sturzbach",
+   "pos": "noun",
+   "text": "rwący potok; potok, strumień (np. łez, deszczu)"
+  },
+  {
+   "word": "gefahrvolle",
+   "pos": "noun",
+   "text": "to, co niebezpieczne"
+  },
+  {
+   "word": "appetitliche",
+   "pos": "noun",
+   "text": "coś apetycznego"
+  },
+  {
+   "word": "fünfprozentig",
+   "pos": "adj",
+   "text": "pięcioprocentowy"
+  },
+  {
+   "word": "unterdeck",
+   "pos": "noun",
+   "text": "dolny pokład"
+  },
+  {
+   "word": "verkrampft",
+   "pos": "adj",
+   "text": "spięty, sztywny, skrępowany; skurczony (o mięśniach)"
+  },
+  {
+   "word": "mastbaum",
+   "pos": "noun",
+   "text": "maszt"
+  },
+  {
+   "word": "abendappell",
+   "pos": "noun",
+   "text": "apel wieczorny"
+  },
+  {
+   "word": "militärfahrzeug",
+   "pos": "noun",
+   "text": "pojazd wojskowy"
+  },
+  {
+   "word": "untertagebau",
+   "pos": "noun",
+   "text": "górnictwo podziemne, eksploatacja podziemna"
+  },
+  {
+   "word": "handballspiel",
+   "pos": "noun",
+   "text": "mecz piłki ręcznej; piłka ręczna"
+  },
+  {
+   "word": "stutenmilch",
+   "pos": "noun",
+   "text": "mleko klaczy"
+  },
+  {
+   "word": "plastikeimer",
+   "pos": "noun",
+   "text": "plastikowe wiadro"
+  },
+  {
+   "word": "stichling",
+   "pos": "noun",
+   "text": "ciernik (ryba)"
+  },
+  {
+   "word": "kettenhund",
+   "pos": "noun",
+   "text": "pies łańcuchowy"
+  },
+  {
+   "word": "theoretisieren",
+   "pos": "verb",
+   "text": "teoretyzować"
+  },
+  {
+   "word": "schadstoffausstoß",
+   "pos": "noun",
+   "text": "emisja zanieczyszczeń, emisja substancji szkodliwych"
+  },
+  {
+   "word": "schurwolle",
+   "pos": "noun",
+   "text": "żywa wełna"
+  },
+  {
+   "word": "labung",
+   "pos": "noun",
+   "text": "pokrzepienie, orzeźwienie (książk.)"
+  },
+  {
+   "word": "grenzschützer",
+   "pos": "noun",
+   "text": "strażnik graniczny, pogranicznik"
+  },
+  {
+   "word": "schildpatt",
+   "pos": "noun",
+   "text": "szylkret"
+  },
+  {
+   "word": "geschichtenbuch",
+   "pos": "noun",
+   "text": "książka z opowiadaniami, zbiór opowiadań"
+  },
+  {
+   "word": "einigeln",
+   "pos": "noun",
+   "text": "zwijanie się w kłębek; zamykanie się w sobie, odizolowanie się"
+  },
+  {
+   "word": "brautgeld",
+   "pos": "noun",
+   "text": "okup za pannę młodą, cena za narzeczoną (płacona jej rodzinie)"
+  },
+  {
+   "word": "korrodieren",
+   "pos": "verb",
+   "text": "korodować/skorodować"
+  },
+  {
+   "word": "sachertorte",
+   "pos": "noun",
+   "text": "tort Sachera"
+  },
+  {
+   "word": "heimholen",
+   "pos": "verb",
+   "text": "sprowadzać/sprowadzić do domu"
+  },
+  {
+   "word": "seelenvoll",
+   "pos": "adj",
+   "text": "uduchowiony, pełen uczucia"
+  },
+  {
+   "word": "trauerjahr",
+   "pos": "noun",
+   "text": "rok żałoby"
+  },
+  {
+   "word": "birkenwald",
+   "pos": "noun",
+   "text": "brzezina, las brzozowy"
+  },
+  {
+   "word": "fliegengitter",
+   "pos": "noun",
+   "text": "moskitiera, siatka na owady"
+  },
+  {
+   "word": "saatkartoffel",
+   "pos": "noun",
+   "text": "sadzeniak, ziemniak do sadzenia"
+  },
+  {
+   "word": "kaffeefilter",
+   "pos": "noun",
+   "text": "filtr do kawy"
+  },
+  {
+   "word": "spitzig",
+   "pos": "adj",
+   "text": "spiczasty, ostry; uszczypliwy, złośliwy"
+  },
+  {
+   "word": "bürgeramt",
+   "pos": "noun",
+   "text": "urząd obsługi mieszkańców (meldunki, dowody osobiste)"
+  },
+  {
+   "word": "glanzlose",
+   "pos": "noun",
+   "text": "to, co bez blasku, matowe"
+  },
+  {
+   "word": "beheizbar",
+   "pos": "adj",
+   "text": "ogrzewany, z możliwością ogrzewania"
+  },
+  {
+   "word": "erdumfang",
+   "pos": "noun",
+   "text": "obwód Ziemi"
+  },
+  {
+   "word": "betupfen",
+   "pos": "verb",
+   "text": "przecierać/przetrzeć tamponem, przykładać/przyłożyć wacik; nakrapiać"
+  },
+  {
+   "word": "schönredner",
+   "pos": "noun",
+   "text": "osoba upiększająca rzeczywistość, koloryzujący mówca (pejor.)"
+  },
+  {
+   "word": "vorausahnung",
+   "pos": "noun",
+   "text": "przeczucie"
+  },
+  {
+   "word": "überich",
+   "pos": "noun",
+   "text": "superego, nad-ja (psych.)"
+  },
+  {
+   "word": "kaliummangel",
+   "pos": "noun",
+   "text": "niedobór potasu"
+  },
+  {
+   "word": "urinstinkt",
+   "pos": "noun",
+   "text": "pierwotny instynkt"
+  },
+  {
+   "word": "planerin",
+   "pos": "noun",
+   "text": "planistka, projektantka; organizatorka"
+  },
+  {
+   "word": "folterwerkzeug",
+   "pos": "noun",
+   "text": "narzędzie tortur"
+  },
+  {
+   "word": "flugsaurier",
+   "pos": "noun",
+   "text": "pterozaur, gad latający"
+  },
+  {
+   "word": "vierzigmal",
+   "pos": "adv",
+   "text": "czterdzieści razy"
+  },
+  {
+   "word": "marschroute",
+   "pos": "noun",
+   "text": "trasa marszu; kurs, taktyka, linia postępowania"
+  },
+  {
+   "word": "hündisch",
+   "pos": "adj",
+   "text": "służalczy, uniżony (pejor.); psi"
+  },
+  {
+   "word": "eisenplatte",
+   "pos": "noun",
+   "text": "płyta żelazna"
+  },
+  {
+   "word": "durchfragen",
+   "pos": "verb",
+   "text": "dopytywać się/dopytać się (o drogę), trafić, pytając po drodze"
+  },
+  {
+   "word": "wildkraut",
+   "pos": "noun",
+   "text": "dzikie zioło; chwast"
+  },
+  {
+   "word": "mürbe",
+   "pos": "noun",
+   "text": "kruchość; to, co kruche"
+  },
+  {
+   "word": "totenfest",
+   "pos": "noun",
+   "text": "święto zmarłych; Niedziela Umarłych (ewangelickie święto, ostatnia niedziela przed adwentem)"
+  },
+  {
+   "word": "gesichtsverletzung",
+   "pos": "noun",
+   "text": "uraz twarzy, obrażenie twarzy"
+  },
+  {
+   "word": "rotbraun",
+   "pos": "adj",
+   "text": "rudobrązowy, czerwonobrązowy"
+  },
+  {
+   "word": "abgesperrte",
+   "pos": "noun",
+   "text": "to, co zamknięte, odgrodzone"
+  },
+  {
+   "word": "menschenunwürdig",
+   "pos": "adj",
+   "text": "niegodny człowieka, nieludzki, poniżający"
+  },
+  {
+   "word": "sprachgewandt",
+   "pos": "adj",
+   "text": "elokwentny, wymowny"
+  },
+  {
+   "word": "metallplättchen",
+   "pos": "noun",
+   "text": "blaszka, metalowa płytka"
+  },
+  {
+   "word": "originalsprache",
+   "pos": "noun",
+   "text": "język oryginału"
+  },
+  {
+   "word": "zylinderhut",
+   "pos": "noun",
+   "text": "cylinder (kapelusz)"
+  },
+  {
+   "word": "nulldiät",
+   "pos": "noun",
+   "text": "głodówka, dieta zerokaloryczna"
+  },
+  {
+   "word": "schicksalstag",
+   "pos": "noun",
+   "text": "dzień przeznaczenia, przełomowy dzień"
+  },
+  {
+   "word": "zusammenheften",
+   "pos": "verb",
+   "text": "zszywać/zszyć, spinać/spiąć (razem), fastrygować/sfastrygować"
+  },
+  {
+   "word": "körperübung",
+   "pos": "noun",
+   "text": "ćwiczenie fizyczne"
+  },
+  {
+   "word": "gebetsmühle",
+   "pos": "noun",
+   "text": "młynek modlitewny"
+  },
+  {
+   "word": "sauseschritt",
+   "pos": "noun",
+   "text": "(im Sauseschritt) pędem, w szybkim tempie"
+  },
+  {
+   "word": "seelentröster",
+   "pos": "noun",
+   "text": "pocieszyciel; coś na pocieszenie (np. kieliszek) (żart.)"
+  },
+  {
+   "word": "verhaspeln",
+   "pos": "verb",
+   "text": "(sich verhaspeln) plątać się/zaplątać się (w mowie), przejęzyczać się/przejęzyczyć się (pot.)"
+  },
+  {
+   "word": "populärwissenschaftlich",
+   "pos": "adj",
+   "text": "popularnonaukowy"
+  },
+  {
+   "word": "verkehrssünder",
+   "pos": "noun",
+   "text": "uczestnik ruchu łamiący przepisy, sprawca wykroczenia drogowego"
+  },
+  {
+   "word": "geschunden",
+   "pos": "adj",
+   "text": "umęczony, zmaltretowany, sponiewierany"
+  },
+  {
+   "word": "hauptdeck",
+   "pos": "noun",
+   "text": "pokład główny"
+  },
+  {
+   "word": "schaumschläger",
+   "pos": "noun",
+   "text": "blagier, samochwała, pozer (pejor.); trzepaczka"
+  },
+  {
+   "word": "musikautomat",
+   "pos": "noun",
+   "text": "szafa grająca; automat muzyczny"
+  },
+  {
+   "word": "innenfutter",
+   "pos": "noun",
+   "text": "podszewka"
+  },
+  {
+   "word": "feriendorf",
+   "pos": "noun",
+   "text": "osada wypoczynkowa, wioska wakacyjna"
+  },
+  {
+   "word": "fliegengewicht",
+   "pos": "noun",
+   "text": "waga musza (sport.); piórko (coś bardzo lekkiego)"
+  },
+  {
+   "word": "leerraum",
+   "pos": "noun",
+   "text": "pusta przestrzeń, puste miejsce; odstęp, spacja (druk.)"
+  },
+  {
+   "word": "massenandrang",
+   "pos": "noun",
+   "text": "tłok, napływ tłumów"
+  },
+  {
+   "word": "suchtkrank",
+   "pos": "adj",
+   "text": "uzależniony, chory na nałóg"
+  },
+  {
+   "word": "ausladend",
+   "pos": "adj",
+   "text": "rozłożysty; wystający; zamaszysty (o geście)"
+  },
+  {
+   "word": "überschwänglichkeit",
+   "pos": "noun",
+   "text": "wylewność, egzaltacja, przesadny entuzjazm"
+  },
+  {
+   "word": "fieberfrei",
+   "pos": "adj",
+   "text": "bez gorączki"
+  },
+  {
+   "word": "münchnerin",
+   "pos": "noun",
+   "text": "monachijka, mieszkanka Monachium"
+  },
+  {
+   "word": "bummler",
+   "pos": "noun",
+   "text": "spacerowicz, wałkoń; maruder, guzdrała"
+  },
+  {
+   "word": "holzbock",
+   "pos": "noun",
+   "text": "kozioł (drewniany); kleszcz pospolity"
+  },
+  {
+   "word": "löffelweise",
+   "pos": "adv",
+   "text": "łyżkami, po łyżce"
+  },
+  {
+   "word": "autobahnraststätte",
+   "pos": "noun",
+   "text": "zajazd przy autostradzie, miejsce obsługi podróżnych"
+  },
+  {
+   "word": "gehirnschädigung",
+   "pos": "noun",
+   "text": "uszkodzenie mózgu"
+  },
+  {
+   "word": "mitwisserin",
+   "pos": "noun",
+   "text": "osoba wtajemniczona (w tajemnicę, zwł. przestępstwo), powierniczka tajemnicy"
+  },
+  {
+   "word": "tenorstimme",
+   "pos": "noun",
+   "text": "głos tenorowy, tenor"
+  },
+  {
+   "word": "widerreden",
+   "pos": "noun",
+   "text": "sprzeciwianie się, sprzeciw, protest; pyskowanie (pot.)"
+  },
+  {
+   "word": "schreckenerregend",
+   "pos": "adj",
+   "text": "przerażający, budzący grozę"
+  },
+  {
+   "word": "knöcheltief",
+   "pos": "adj",
+   "text": "(sięgający) po kostki"
+  },
+  {
+   "word": "nachbarlich",
+   "pos": "adj",
+   "text": "sąsiedzki"
+  },
+  {
+   "word": "atomspaltung",
+   "pos": "noun",
+   "text": "rozszczepienie jądra atomowego"
+  },
+  {
+   "word": "frühlingszeit",
+   "pos": "noun",
+   "text": "pora wiosenna, wiosna"
+  },
+  {
+   "word": "schlichter",
+   "pos": "noun",
+   "text": "rozjemca, mediator; arbiter"
+  },
+  {
+   "word": "blondschopf",
+   "pos": "noun",
+   "text": "blond czupryna; blondyn, blondynka (pot.)"
+  },
+  {
+   "word": "grossgewachsene",
+   "pos": "noun",
+   "text": "osoba wysoka, wysokiego wzrostu"
+  },
+  {
+   "word": "justizausschuss",
+   "pos": "noun",
+   "text": "komisja sprawiedliwości (parlamentarna)"
+  },
+  {
+   "word": "brandsatz",
+   "pos": "noun",
+   "text": "ładunek zapalający, mieszanka zapalająca"
+  },
+  {
+   "word": "wünschelrutengänger",
+   "pos": "noun",
+   "text": "różdżkarz"
+  },
+  {
+   "word": "babyboom",
+   "pos": "noun",
+   "text": "wyż demograficzny, baby boom"
+  },
+  {
+   "word": "quadratfuß",
+   "pos": "noun",
+   "text": "stopa kwadratowa"
+  },
+  {
+   "word": "abliegen",
+   "pos": "verb",
+   "text": "leżeć z dala, być oddalonym; kruszeć (o mięsie) (reg.)"
+  },
+  {
+   "word": "brudermörder",
+   "pos": "noun",
+   "text": "bratobójca"
+  },
+  {
+   "word": "abrissbirne",
+   "pos": "noun",
+   "text": "kula wyburzeniowa"
+  },
+  {
+   "word": "schilddrüsenkrebs",
+   "pos": "noun",
+   "text": "rak tarczycy"
+  },
+  {
+   "word": "kerben",
+   "pos": "verb",
+   "text": "nacinać/naciąć, karbować"
+  },
+  {
+   "word": "straßenmusiker",
+   "pos": "noun",
+   "text": "muzyk uliczny"
+  },
+  {
+   "word": "ehrenschuld",
+   "pos": "noun",
+   "text": "dług honorowy"
+  },
+  {
+   "word": "goldrute",
+   "pos": "noun",
+   "text": "nawłoć"
+  },
+  {
+   "word": "totlaufen",
+   "pos": "verb",
+   "text": "(sich totlaufen) wygasać/wygasnąć, rozmywać się/rozmyć się"
+  },
+  {
+   "word": "schallend",
+   "pos": "adj",
+   "text": "donośny, gromki (np. śmiech, oklaski)"
+  },
+  {
+   "word": "traumurlaub",
+   "pos": "noun",
+   "text": "wymarzony urlop"
+  },
+  {
+   "word": "währungsspekulation",
+   "pos": "noun",
+   "text": "spekulacja walutowa"
+  },
+  {
+   "word": "wildkaninchen",
+   "pos": "noun",
+   "text": "dziki królik"
+  },
+  {
+   "word": "dachgeschosswohnung",
+   "pos": "noun",
+   "text": "mieszkanie na poddaszu"
+  },
+  {
+   "word": "prestigeträchtige",
+   "pos": "noun",
+   "text": "to, co prestiżowe"
+  },
+  {
+   "word": "hauptanteilseigner",
+   "pos": "noun",
+   "text": "główny udziałowiec, główny akcjonariusz"
+  },
+  {
+   "word": "wuseln",
+   "pos": "noun",
+   "text": "krzątanina, bieganina, kłębienie się"
+  },
+  {
+   "word": "nordire",
+   "pos": "noun",
+   "text": "mieszkaniec Irlandii Północnej"
+  },
+  {
+   "word": "sommerluft",
+   "pos": "noun",
+   "text": "letnie powietrze"
+  },
+  {
+   "word": "fieberkurve",
+   "pos": "noun",
+   "text": "krzywa gorączkowa, wykres temperatury"
+  },
+  {
+   "word": "todtraurig",
+   "pos": "adj",
+   "text": "śmiertelnie smutny, bardzo smutny"
+  },
+  {
+   "word": "minutenzeiger",
+   "pos": "noun",
+   "text": "wskazówka minutowa"
+  },
+  {
+   "word": "butterbrotpapier",
+   "pos": "noun",
+   "text": "papier śniadaniowy"
+  },
+  {
+   "word": "umsatteln",
+   "pos": "verb",
+   "text": "przesiodływać/przesiodłać; przekwalifikowywać się/przekwalifikować się, zmieniać/zmienić zawód (pot.)"
+  },
+  {
+   "word": "lesekopf",
+   "pos": "noun",
+   "text": "głowica odczytująca"
+  },
+  {
+   "word": "synchronsprecher",
+   "pos": "noun",
+   "text": "aktor dubbingowy"
+  },
+  {
+   "word": "zersetzungsprozess",
+   "pos": "noun",
+   "text": "proces rozkładu"
+  },
+  {
+   "word": "computergenerierte",
+   "pos": "noun",
+   "text": "to, co wygenerowane komputerowo"
+  },
+  {
+   "word": "hallraum",
+   "pos": "noun",
+   "text": "komora pogłosowa"
+  },
+  {
+   "word": "eingefrorene",
+   "pos": "noun",
+   "text": "coś zamrożonego"
+  },
+  {
+   "word": "mehlsack",
+   "pos": "noun",
+   "text": "worek mąki, worek na mąkę"
+  },
+  {
+   "word": "außenborder",
+   "pos": "noun",
+   "text": "silnik przyczepny; łódź z silnikiem przyczepnym"
+  },
+  {
+   "word": "wanderpokal",
+   "pos": "noun",
+   "text": "puchar przechodni"
+  },
+  {
+   "word": "jugendbrigade",
+   "pos": "noun",
+   "text": "brygada młodzieżowa (w NRD)"
+  },
+  {
+   "word": "vogelkot",
+   "pos": "noun",
+   "text": "ptasie odchody; guano"
+  },
+  {
+   "word": "handelsreisender",
+   "pos": "noun",
+   "text": "komiwojażer"
+  },
+  {
+   "word": "karabinerhaken",
+   "pos": "noun",
+   "text": "karabińczyk"
+  },
+  {
+   "word": "würgereflex",
+   "pos": "noun",
+   "text": "odruch wymiotny"
+  },
+  {
+   "word": "überlang",
+   "pos": "adj",
+   "text": "przydługi, nadmiernie długi; bardzo wysoki"
+  },
+  {
+   "word": "bombensichere",
+   "pos": "noun",
+   "text": "coś pewnego na sto procent (pot.); coś odpornego na bomby"
+  },
+  {
+   "word": "gewitterfront",
+   "pos": "noun",
+   "text": "front burzowy"
+  },
+  {
+   "word": "emporwachsen",
+   "pos": "verb",
+   "text": "wyrastać/wyrosnąć w górę, wznosić się/wznieść się (książk.)"
+  },
+  {
+   "word": "feldlinie",
+   "pos": "noun",
+   "text": "linia sił pola (fiz.)"
+  },
+  {
+   "word": "verbummeln",
+   "pos": "verb",
+   "text": "przegapiać/przegapić, zapominać/zapomnieć; gubić/zgubić; marnować/zmarnować (czas) (pot.)"
+  },
+  {
+   "word": "spiralnebel",
+   "pos": "noun",
+   "text": "mgławica spiralna, galaktyka spiralna"
+  },
+  {
+   "word": "lenkwaffe",
+   "pos": "noun",
+   "text": "broń kierowana, pocisk kierowany"
+  },
+  {
+   "word": "vollladen",
+   "pos": "verb",
+   "text": "ładować/załadować do pełna"
+  },
+  {
+   "word": "sportiv",
+   "pos": "adj",
+   "text": "sportowy (o stylu), wysportowany"
+  },
+  {
+   "word": "ölstand",
+   "pos": "noun",
+   "text": "poziom oleju"
+  },
+  {
+   "word": "antiemetikum",
+   "pos": "noun",
+   "text": "lek przeciwwymiotny"
+  },
+  {
+   "word": "foulspiel",
+   "pos": "noun",
+   "text": "faul, nieczysta gra (sport.)"
+  },
+  {
+   "word": "stecknadelkopf",
+   "pos": "noun",
+   "text": "główka szpilki"
+  },
+  {
+   "word": "stundenzeiger",
+   "pos": "noun",
+   "text": "wskazówka godzinowa"
+  },
+  {
+   "word": "ausreisende",
+   "pos": "noun",
+   "text": "osoba wyjeżdżająca (z kraju)"
+  },
+  {
+   "word": "blöderweise",
+   "pos": "adv",
+   "text": "głupio, niestety (pot.)"
+  },
+  {
+   "word": "schmerzverzerrt",
+   "pos": "adj",
+   "text": "wykrzywiony z bólu"
+  },
+  {
+   "word": "verständnislose",
+   "pos": "noun",
+   "text": "osoba niepojmująca, nierozumiejąca; to, co pozbawione zrozumienia"
+  },
+  {
+   "word": "weißgrau",
+   "pos": "adj",
+   "text": "białoszary"
+  },
+  {
+   "word": "erschwindeln",
+   "pos": "verb",
+   "text": "wyłudzać/wyłudzić (podstępem, oszustwem)"
+  },
+  {
+   "word": "einminütig",
+   "pos": "adj",
+   "text": "jednominutowy"
+  },
+  {
+   "word": "sportpsychologische",
+   "pos": "noun",
+   "text": "to, co dotyczy psychologii sportu; aspekt psychologii sportu"
+  },
+  {
+   "word": "heuballen",
+   "pos": "noun",
+   "text": "bela siana"
+  },
+  {
+   "word": "zwillingsstudie",
+   "pos": "noun",
+   "text": "badanie bliźniąt"
+  },
+  {
+   "word": "brautführer",
+   "pos": "noun",
+   "text": "drużba"
+  },
+  {
+   "word": "ampelmännchen",
+   "pos": "noun",
+   "text": "ludzik na sygnalizatorze dla pieszych"
+  },
+  {
+   "word": "tierquäler",
+   "pos": "noun",
+   "text": "dręczyciel zwierząt"
+  },
+  {
+   "word": "vakuumröhre",
+   "pos": "noun",
+   "text": "lampa próżniowa, lampa elektronowa"
+  },
+  {
+   "word": "reisefähig",
+   "pos": "adj",
+   "text": "zdolny do podróży"
+  },
+  {
+   "word": "tischgenosse",
+   "pos": "noun",
+   "text": "współbiesiadnik, sąsiad przy stole"
+  },
+  {
+   "word": "zündfunke",
+   "pos": "noun",
+   "text": "iskra zapłonowa"
+  },
+  {
+   "word": "lichtbildausweis",
+   "pos": "noun",
+   "text": "dokument tożsamości ze zdjęciem"
+  },
+  {
+   "word": "milchgeschäft",
+   "pos": "noun",
+   "text": "sklep nabiałowy, mleczarnia"
+  },
+  {
+   "word": "hexenbesen",
+   "pos": "noun",
+   "text": "miotła czarownicy; czarcia miotła (bot.)"
+  },
+  {
+   "word": "aufrauen",
+   "pos": "verb",
+   "text": "uszorstniać/uszorstnić, nadawać/nadać chropowatość; drapać (tkaninę) (włók.)"
+  },
+  {
+   "word": "belauben",
+   "pos": "verb",
+   "text": "(sich belauben) okrywać się/okryć się liśćmi"
+  },
+  {
+   "word": "verschlammen",
+   "pos": "verb",
+   "text": "zamulać się/zamulić się"
+  },
+  {
+   "word": "mischpoke",
+   "pos": "noun",
+   "text": "rodzinka; banda, zgraja (pot., pejor.)"
+  },
+  {
+   "word": "undank",
+   "pos": "noun",
+   "text": "niewdzięczność"
+  },
+  {
+   "word": "containerhafen",
+   "pos": "noun",
+   "text": "port kontenerowy"
+  },
+  {
+   "word": "brühen",
+   "pos": "verb",
+   "text": "parzyć/zaparzyć (kawę, herbatę); sparzać/sparzyć, blanszować"
+  },
+  {
+   "word": "riesenprofit",
+   "pos": "noun",
+   "text": "ogromny zysk (pot.)"
+  },
+  {
+   "word": "riesenkran",
+   "pos": "noun",
+   "text": "ogromny dźwig, olbrzymi żuraw"
+  },
+  {
+   "word": "kaffeeschwester",
+   "pos": "noun",
+   "text": "kawoszka, miłośniczka kawy (pot., żart.)"
+  },
+  {
+   "word": "oberetage",
+   "pos": "noun",
+   "text": "górne piętro, wyższa kondygnacja"
+  },
+  {
+   "word": "transformatorspule",
+   "pos": "noun",
+   "text": "cewka transformatora"
+  },
+  {
+   "word": "brandschiffe",
+   "pos": "noun",
+   "text": "brander (statek podpalający)"
+  },
+  {
+   "word": "haarmann",
+   "pos": "noun",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "sowjetbürger",
+   "pos": "noun",
+   "text": "obywatel radziecki"
+  },
+  {
+   "word": "zivilgericht",
+   "pos": "noun",
+   "text": "sąd cywilny"
+  },
+  {
+   "word": "augenaufschlag",
+   "pos": "noun",
+   "text": "podniesienie wzroku, spojrzenie (spod rzęs)"
+  },
+  {
+   "word": "schulräte",
+   "pos": "noun",
+   "text": "inspektorzy szkolni, wizytatorzy"
+  },
+  {
+   "word": "hinausziehen",
+   "pos": "verb",
+   "text": "wyciągać/wyciągnąć (na zewnątrz); wyprowadzać/wyprowadzić się (np. za miasto); przeciągać/przeciągnąć się, przedłużać/przedłużyć się (w czasie)"
+  },
+  {
+   "word": "zeltplan",
+   "pos": "noun",
+   "text": "płachta namiotowa, plandeka"
+  },
+  {
+   "word": "mitfangen",
+   "pos": "verb",
+   "text": "chwytać/schwytać razem (z innymi); Mitgefangene: współwięzień, współwięźniowie; mitgefangen, mitgehangen: razem złapani, razem powieszeni (przysł.)"
+  },
+  {
+   "word": "durchboxen",
+   "pos": "verb",
+   "text": "przepychać/przepchnąć (np. ustawę, projekt) (pot.); przebijać/przebić się (sich) (pot.)"
+  },
+  {
+   "word": "frohwein",
+   "pos": "noun",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "stammesoberhaupt",
+   "pos": "noun",
+   "text": "wódz plemienia, naczelnik plemienia"
+  },
+  {
+   "word": "kindsköpfe",
+   "pos": "noun",
+   "text": "dzieciak, dziecinna osoba (pot.)"
+  },
+  {
+   "word": "riesenschritte",
+   "pos": "noun",
+   "text": "olbrzymie kroki, milowe kroki (pot.)"
+  },
+  {
+   "word": "saisonbedingt",
+   "pos": "adj",
+   "text": "sezonowy, uwarunkowany sezonem"
+  },
+  {
+   "word": "hineinplatzen",
+   "pos": "verb",
+   "text": "wpadać/wpaść (nagle, bez zapowiedzi), wtargnąć (pot.)"
+  },
+  {
+   "word": "hirntrauma",
+   "pos": "noun",
+   "text": "uraz mózgu"
+  },
+  {
+   "word": "herrenwitze",
+   "pos": "noun",
+   "text": "sprośne dowcipy, męskie kawały"
+  },
+  {
+   "word": "lademeister",
+   "pos": "noun",
+   "text": "kierownik załadunku, loadmaster (lotn.)"
+  },
+  {
+   "word": "lossteuern",
+   "pos": "verb",
+   "text": "kierować/skierować się (prosto) na coś, zmierzać (do czegoś)"
+  },
+  {
+   "word": "hereinbrechen",
+   "pos": "verb",
+   "text": "zapadać/zapaść (o nocy, zmroku); spadać/spaść, zwalić się (na kogoś — o nieszczęściu); wdzierać/wedrzeć się (o wodzie)"
+  },
+  {
+   "word": "wasserspiel",
+   "pos": "noun",
+   "text": "fontanna, wodotrysk; pokaz wodny (fontann)"
+  },
+  {
+   "word": "auswertbare",
+   "pos": "noun",
+   "text": "to, co nadaje się do analizy, dające się ocenić"
+  },
+  {
+   "word": "wäscheständer",
+   "pos": "noun",
+   "text": "suszarka na pranie"
+  },
+  {
+   "word": "serienausstattung",
+   "pos": "noun",
+   "text": "wyposażenie seryjne, wyposażenie standardowe"
+  },
+  {
+   "word": "trägerwelle",
+   "pos": "noun",
+   "text": "fala nośna"
+  },
+  {
+   "word": "vorbeiflug",
+   "pos": "noun",
+   "text": "przelot obok (np. sondy obok planety)"
+  },
+  {
+   "word": "unchristliche",
+   "pos": "noun",
+   "text": "to, co niechrześcijańskie; coś niegodziwego"
+  },
+  {
+   "word": "raumfahrzeug",
+   "pos": "noun",
+   "text": "statek kosmiczny, pojazd kosmiczny"
+  },
+  {
+   "word": "nagelhaut",
+   "pos": "noun",
+   "text": "skórka (wokół paznokcia)"
+  },
+  {
+   "word": "eintrüben",
+   "pos": "verb",
+   "text": "zmętniać/zmętnić; chmurzyć się/zachmurzyć się (o pogodzie)"
+  },
+  {
+   "word": "tastenanschlag",
+   "pos": "noun",
+   "text": "uderzenie w klawisz, naciśnięcie klawisza"
+  },
+  {
+   "word": "beherztheit",
+   "pos": "noun",
+   "text": "odwaga, śmiałość, męstwo"
+  },
+  {
+   "word": "korinthe",
+   "pos": "noun",
+   "text": "koryntka, rodzynka koryntka"
+  },
+  {
+   "word": "schweflig",
+   "pos": "adj",
+   "text": "siarkowy, siarkawy, zawierający siarkę"
+  },
+  {
+   "word": "angsterregend",
+   "pos": "adj",
+   "text": "przerażający, budzący strach"
+  },
+  {
+   "word": "tiefstwert",
+   "pos": "noun",
+   "text": "wartość najniższa, minimum"
+  },
+  {
+   "word": "untragbare",
+   "pos": "noun",
+   "text": "to, co nie do zniesienia, nie do przyjęcia"
+  },
+  {
+   "word": "lustigerweise",
+   "pos": "adv",
+   "text": "co zabawne, zabawnym trafem"
+  },
+  {
+   "word": "strandhotel",
+   "pos": "noun",
+   "text": "hotel przy plaży, hotel nadmorski"
+  },
+  {
+   "word": "hobbykeller",
+   "pos": "noun",
+   "text": "piwnica do majsterkowania, piwniczny warsztat"
+  },
+  {
+   "word": "dunkelmann",
+   "pos": "noun",
+   "text": "typ spod ciemnej gwiazdy, ciemna postać (pejor.); obskurant (pejor.)"
+  },
+  {
+   "word": "überpünktlich",
+   "pos": "adj",
+   "text": "przesadnie punktualny"
+  },
+  {
+   "word": "bombenkrater",
+   "pos": "noun",
+   "text": "lej po bombie"
+  },
+  {
+   "word": "stromspannung",
+   "pos": "noun",
+   "text": "napięcie elektryczne"
+  },
+  {
+   "word": "nichtleitend",
+   "pos": "adj",
+   "text": "nieprzewodzący, izolujący"
+  },
+  {
+   "word": "taufliege",
+   "pos": "noun",
+   "text": "muszka owocowa, wywilżna"
+  },
+  {
+   "word": "emporragen",
+   "pos": "verb",
+   "text": "wznosić się, sterczeć (w górę) (książk.)"
+  },
+  {
+   "word": "theaterrolle",
+   "pos": "noun",
+   "text": "rola teatralna"
+  },
+  {
+   "word": "puschen",
+   "pos": "verb",
+   "text": "promować, nakręcać, wspierać (pot.)"
+  },
+  {
+   "word": "ostpreußisch",
+   "pos": "adj",
+   "text": "wschodniopruski"
+  },
+  {
+   "word": "sonderkorrespondent",
+   "pos": "noun",
+   "text": "korespondent specjalny, specjalny wysłannik"
+  },
+  {
+   "word": "anspitzen",
+   "pos": "verb",
+   "text": "zaostrzać/zaostrzyć, temperować/zatemperować (ołówek); mobilizować, poganiać (pot.)"
+  },
+  {
+   "word": "hochempfindlich",
+   "pos": "adj",
+   "text": "bardzo czuły, wysokoczuły"
+  },
+  {
+   "word": "quellfluss",
+   "pos": "noun",
+   "text": "rzeka źródłowa"
+  },
+  {
+   "word": "wasserkanister",
+   "pos": "noun",
+   "text": "kanister na wodę"
+  },
+  {
+   "word": "regelschmerzen",
+   "pos": "noun",
+   "text": "bóle menstruacyjne"
+  },
+  {
+   "word": "unterheben",
+   "pos": "verb",
+   "text": "wmieszać delikatnie (np. pianę z białek do ciasta)"
+  },
+  {
+   "word": "arztbericht",
+   "pos": "noun",
+   "text": "raport lekarski, opinia lekarska"
+  },
+  {
+   "word": "gegenexpertise",
+   "pos": "noun",
+   "text": "kontrekspertyza, kontropinia"
+  },
+  {
+   "word": "schmierentheater",
+   "pos": "noun",
+   "text": "podrzędny teatrzyk, szmira (pejor.); farsa, cyrk (pejor.)"
+  },
+  {
+   "word": "mannbar",
+   "pos": "adj",
+   "text": "dojrzały płciowo; na wydaniu (przestarz.)"
+  },
+  {
+   "word": "hochverschuldet",
+   "pos": "adj",
+   "text": "mocno zadłużony"
+  },
+  {
+   "word": "abgefüllt",
+   "pos": "adj",
+   "text": "rozlany (do butelek), butelkowany; napełniony"
+  },
+  {
+   "word": "geigenspieler",
+   "pos": "noun",
+   "text": "skrzypek"
+  },
+  {
+   "word": "deckbett",
+   "pos": "noun",
+   "text": "pierzyna, kołdra"
+  },
+  {
+   "word": "bibelvers",
+   "pos": "noun",
+   "text": "werset biblijny"
+  },
+  {
+   "word": "saumagen",
+   "pos": "noun",
+   "text": "nadziewany żołądek wieprzowy (danie z Palatynatu)"
+  },
+  {
+   "word": "luftabwehrrakete",
+   "pos": "noun",
+   "text": "rakieta przeciwlotnicza"
+  },
+  {
+   "word": "maßstabsgerechte",
+   "pos": "noun",
+   "text": "to, co zgodne ze skalą, odwzorowane w skali"
+  },
+  {
+   "word": "vektorfeld",
+   "pos": "noun",
+   "text": "pole wektorowe"
+  },
+  {
+   "word": "krebsmedizin",
+   "pos": "noun",
+   "text": "onkologia, medycyna onkologiczna"
+  },
+  {
+   "word": "berggorilla",
+   "pos": "noun",
+   "text": "goryl górski"
+  },
+  {
+   "word": "schmierenkomödie",
+   "pos": "noun",
+   "text": "szmirowata komedia (pejor.); farsa, cyrk (pejor.)"
+  },
+  {
+   "word": "überbelichten",
+   "pos": "verb",
+   "text": "prześwietlać/prześwietlić (fot.)"
+  },
+  {
+   "word": "bühnenautor",
+   "pos": "noun",
+   "text": "dramatopisarz, autor sztuk scenicznych"
+  },
+  {
+   "word": "benebeln",
+   "pos": "verb",
+   "text": "zamraczać/zamroczyć, odurzać/odurzyć"
+  },
+  {
+   "word": "schirmständer",
+   "pos": "noun",
+   "text": "stojak na parasole"
+  },
+  {
+   "word": "verwaist",
+   "pos": "adj",
+   "text": "osierocony; opuszczony, pusty, wyludniony"
+  },
+  {
+   "word": "verzichterklärung",
+   "pos": "noun",
+   "text": "oświadczenie o zrzeczeniu się, zrzeczenie się"
+  },
+  {
+   "word": "panzerkampfwagen",
+   "pos": "noun",
+   "text": "czołg, wóz bojowy (pancerny)"
+  },
+  {
+   "word": "unkonzentrierte",
+   "pos": "noun",
+   "text": "osoba nieskupiona, roztargniona"
+  },
+  {
+   "word": "verdiener",
+   "pos": "noun",
+   "text": "zarabiający, żywiciel (rodziny)"
+  },
+  {
+   "word": "vorausbezahlt",
+   "pos": "adj",
+   "text": "opłacony z góry, przedpłacony"
+  },
+  {
+   "word": "medienzar",
+   "pos": "noun",
+   "text": "magnat medialny, baron medialny"
+  },
+  {
+   "word": "nativ",
+   "pos": "adj",
+   "text": "naturalny, rodzimy; z pierwszego tłoczenia (o oliwie)"
+  },
+  {
+   "word": "kriegskorrespondent",
+   "pos": "noun",
+   "text": "korespondent wojenny"
+  },
+  {
+   "word": "babykleidung",
+   "pos": "noun",
+   "text": "ubranka niemowlęce, odzież dziecięca"
+  },
+  {
+   "word": "trachtenverein",
+   "pos": "noun",
+   "text": "stowarzyszenie strojów ludowych, zespół regionalny"
+  },
+  {
+   "word": "goldfarbe",
+   "pos": "noun",
+   "text": "złota farba; złoty kolor"
+  },
+  {
+   "word": "schweinefilet",
+   "pos": "noun",
+   "text": "polędwiczka wieprzowa"
+  },
+  {
+   "word": "durchsteigen",
+   "pos": "verb",
+   "text": "przechodzić/przejść, przełazić/przeleźć (przez coś); kapować/skapować, połapać się (pot.)"
+  },
+  {
+   "word": "schnellgericht",
+   "pos": "noun",
+   "text": "sąd w trybie przyspieszonym; szybkie danie"
+  },
+  {
+   "word": "nebelwerfer",
+   "pos": "noun",
+   "text": "wyrzutnia rakietowa (wojsk., niem. broń z II wojny światowej)"
+  },
+  {
+   "word": "garzeit",
+   "pos": "noun",
+   "text": "czas gotowania (pieczenia)"
+  },
+  {
+   "word": "seifenspender",
+   "pos": "noun",
+   "text": "dozownik mydła"
+  },
+  {
+   "word": "werkeln",
+   "pos": "verb",
+   "text": "majsterkować, dłubać, krzątać się (pot.)"
+  },
+  {
+   "word": "bibelkommentar",
+   "pos": "noun",
+   "text": "komentarz biblijny"
+  },
+  {
+   "word": "landpfleger",
+   "pos": "noun",
+   "text": "namiestnik (przestarz.)"
+  },
+  {
+   "word": "missgestaltete",
+   "pos": "noun",
+   "text": "osoba zniekształcona, zdeformowana; to, co zniekształcone"
+  },
+  {
+   "word": "schorle",
+   "pos": "noun",
+   "text": "szprycer; napój z soku i wody gazowanej"
+  },
+  {
+   "word": "weißtanne",
+   "pos": "noun",
+   "text": "jodła pospolita"
+  },
+  {
+   "word": "kristallform",
+   "pos": "noun",
+   "text": "postać kryształu, forma krystaliczna"
+  },
+  {
+   "word": "goldlack",
+   "pos": "noun",
+   "text": "lak wonny (bot.); złoty lakier"
+  },
+  {
+   "word": "kriegsversehrt",
+   "pos": "adj",
+   "text": "okaleczony na wojnie, będący inwalidą wojennym"
+  },
+  {
+   "word": "ostfriese",
+   "pos": "noun",
+   "text": "Fryz wschodni, mieszkaniec Fryzji Wschodniej"
+  },
+  {
+   "word": "lindgrüne",
+   "pos": "noun",
+   "text": "to, co limonkowozielone, kolor limonkowy"
+  },
+  {
+   "word": "sexualmörder",
+   "pos": "noun",
+   "text": "morderca na tle seksualnym"
+  },
+  {
+   "word": "handsäge",
+   "pos": "noun",
+   "text": "piła ręczna"
+  },
+  {
+   "word": "kleinmachen",
+   "pos": "verb",
+   "text": "rozdrabniać/rozdrobnić, rąbać (drewno); upokarzać/upokorzyć, poniżać/poniżyć; rozmieniać/rozmienić (pieniądze) (pot.)"
+  },
+  {
+   "word": "aufwaschen",
+   "pos": "verb",
+   "text": "zmywać/zmyć (naczynia, podłogę)"
+  },
+  {
+   "word": "medaillengewinner",
+   "pos": "noun",
+   "text": "medalista"
+  },
+  {
+   "word": "hohnlachen",
+   "pos": "noun",
+   "text": "szyderczy śmiech"
+  },
+  {
+   "word": "staubwedel",
+   "pos": "noun",
+   "text": "miotełka do kurzu"
+  },
+  {
+   "word": "voreinstellen",
+   "pos": "verb",
+   "text": "ustawiać/ustawić wstępnie, programować/zaprogramować wstępnie"
+  },
+  {
+   "word": "rostbraun",
+   "pos": "noun",
+   "text": "kolor rdzawobrązowy"
+  },
+  {
+   "word": "frühnebel",
+   "pos": "noun",
+   "text": "poranna mgła"
+  },
+  {
+   "word": "aufflackern",
+   "pos": "verb",
+   "text": "rozbłyskiwać/rozbłysnąć, zapłonąć; wybuchać/wybuchnąć na nowo"
+  },
+  {
+   "word": "veredelt",
+   "pos": "adj",
+   "text": "uszlachetniony; szczepiony (o roślinie)"
+  },
+  {
+   "word": "megaphon",
+   "pos": "noun",
+   "text": "megafon, tuba"
+  },
+  {
+   "word": "zetern",
+   "pos": "verb",
+   "text": "biadolić, wrzeszczeć, zrzędzić (pejor.)"
+  },
+  {
+   "word": "karren",
+   "pos": "verb",
+   "text": "wozić, zwozić/zwieźć (taczką, wózkiem) (pot.)"
+  },
+  {
+   "word": "kaffeesahne",
+   "pos": "noun",
+   "text": "śmietanka do kawy"
+  },
+  {
+   "word": "büßerhemd",
+   "pos": "noun",
+   "text": "włosiennica"
+  },
+  {
+   "word": "eisenwarenhandlung",
+   "pos": "noun",
+   "text": "sklep z artykułami żelaznymi"
+  },
+  {
+   "word": "wetterwendisch",
+   "pos": "adj",
+   "text": "zmienny, kapryśny, chwiejny"
+  },
+  {
+   "word": "waffenlobby",
+   "pos": "noun",
+   "text": "lobby zbrojeniowe, lobby zwolenników broni"
+  },
+  {
+   "word": "krankentrage",
+   "pos": "noun",
+   "text": "nosze"
+  },
+  {
+   "word": "pazifikinsel",
+   "pos": "noun",
+   "text": "wyspa na Pacyfiku"
+  },
+  {
+   "word": "babykost",
+   "pos": "noun",
+   "text": "żywność dla niemowląt"
+  },
+  {
+   "word": "desinfizierung",
+   "pos": "noun",
+   "text": "dezynfekcja"
+  },
+  {
+   "word": "strapaziert",
+   "pos": "adj",
+   "text": "zniszczony, nadwyrężony (np. włosy); zmęczony, wyczerpany"
+  },
+  {
+   "word": "wohlgestaltet",
+   "pos": "adj",
+   "text": "kształtny, zgrabny (książk.)"
+  },
+  {
+   "word": "hundeschnauze",
+   "pos": "noun",
+   "text": "pysk psa"
+  },
+  {
+   "word": "mastvieh",
+   "pos": "noun",
+   "text": "bydło tuczne, zwierzęta tuczne"
+  },
+  {
+   "word": "computergehäuse",
+   "pos": "noun",
+   "text": "obudowa komputera"
+  },
+  {
+   "word": "gewürzhändler",
+   "pos": "noun",
+   "text": "handlarz przyprawami, kupiec korzenny"
+  },
+  {
+   "word": "kohlebergwerk",
+   "pos": "noun",
+   "text": "kopalnia węgla"
+  },
+  {
+   "word": "regiedebüt",
+   "pos": "noun",
+   "text": "debiut reżyserski"
+  },
+  {
+   "word": "aufsteigerin",
+   "pos": "noun",
+   "text": "kobieta robiąca karierę, awansująca społecznie; dorobkiewiczka (pejor.)"
+  },
+  {
+   "word": "flaschenkürbis",
+   "pos": "noun",
+   "text": "tykwa pospolita"
+  },
+  {
+   "word": "betriebseigene",
+   "pos": "noun",
+   "text": "to, co należy do zakładu; własność firmy"
+  },
+  {
+   "word": "bohrkern",
+   "pos": "noun",
+   "text": "rdzeń wiertniczy"
+  },
+  {
+   "word": "menschenhass",
+   "pos": "noun",
+   "text": "mizantropia, nienawiść do ludzi"
+  },
+  {
+   "word": "baumharz",
+   "pos": "noun",
+   "text": "żywica (drzewna)"
+  },
+  {
+   "word": "glückbringend",
+   "pos": "adj",
+   "text": "przynoszący szczęście"
+  },
+  {
+   "word": "erdnah",
+   "pos": "adj",
+   "text": "bliski Ziemi, okołoziemski"
+  },
+  {
+   "word": "magistratsbeamter",
+   "pos": "noun",
+   "text": "urzędnik magistratu, urzędnik miejski"
+  },
+  {
+   "word": "zusammenschnüren",
+   "pos": "noun",
+   "text": "związywanie (sznurem)"
+  },
+  {
+   "word": "klotzig",
+   "pos": "adj",
+   "text": "masywny, toporny, ciężki"
+  },
+  {
+   "word": "zotig",
+   "pos": "adj",
+   "text": "sprośny, obsceniczny"
+  },
+  {
+   "word": "zerstörbar",
+   "pos": "adj",
+   "text": "zniszczalny"
+  },
+  {
+   "word": "pendlerverkehr",
+   "pos": "noun",
+   "text": "ruch osób dojeżdżających do pracy"
+  },
+  {
+   "word": "herbstnebel",
+   "pos": "noun",
+   "text": "jesienna mgła"
+  },
+  {
+   "word": "plastikgeschirr",
+   "pos": "noun",
+   "text": "naczynia plastikowe"
+  },
+  {
+   "word": "mondsüchtig",
+   "pos": "adj",
+   "text": "lunatyczny, cierpiący na lunatyzm"
+  },
+  {
+   "word": "kuhhirte",
+   "pos": "noun",
+   "text": "pastuch krów, krowiarz"
+  },
+  {
+   "word": "erstickungsanfall",
+   "pos": "noun",
+   "text": "napad duszności, atak duszenia się"
+  },
+  {
+   "word": "beifallssturm",
+   "pos": "noun",
+   "text": "burza oklasków, owacja"
+  },
+  {
+   "word": "mohrenkopf",
+   "pos": "noun",
+   "text": "ciastko biszkoptowe z kremem w polewie czekoladowej; pianka w czekoladzie (przestarz., obraźl.)"
+  },
+  {
+   "word": "brausetablette",
+   "pos": "noun",
+   "text": "tabletka musująca"
+  },
+  {
+   "word": "panzerkolonne",
+   "pos": "noun",
+   "text": "kolumna czołgów"
+  },
+  {
+   "word": "halbseiden",
+   "pos": "adj",
+   "text": "półjedwabny; podejrzany, szemrany (pot.)"
+  },
+  {
+   "word": "verhundertfachen",
+   "pos": "verb",
+   "text": "zwiększać/zwiększyć stukrotnie"
+  },
+  {
+   "word": "verbundstoff",
+   "pos": "noun",
+   "text": "kompozyt, materiał kompozytowy"
+  },
+  {
+   "word": "winteranfang",
+   "pos": "noun",
+   "text": "początek zimy"
+  },
+  {
+   "word": "spreize",
+   "pos": "noun",
+   "text": "rozpora, rozpórka (bud.); odwiedzenie nogi (gimn.)"
+  },
+  {
+   "word": "wärmeliebend",
+   "pos": "adj",
+   "text": "ciepłolubny"
+  },
+  {
+   "word": "cocktailbar",
+   "pos": "noun",
+   "text": "bar koktajlowy"
+  },
+  {
+   "word": "fingerling",
+   "pos": "noun",
+   "text": "napalcznik, osłonka na palec"
+  },
+  {
+   "word": "altbier",
+   "pos": "noun",
+   "text": "altbier (ciemne piwo górnej fermentacji)"
+  },
+  {
+   "word": "göttergatte",
+   "pos": "noun",
+   "text": "ślubny, małżonek (żart.)"
+  },
+  {
+   "word": "spukhaft",
+   "pos": "adj",
+   "text": "upiorny, widmowy"
+  },
+  {
+   "word": "brotkarte",
+   "pos": "noun",
+   "text": "kartka na chleb"
+  },
+  {
+   "word": "sportwettkampf",
+   "pos": "noun",
+   "text": "zawody sportowe"
+  },
+  {
+   "word": "mannschaftsführer",
+   "pos": "noun",
+   "text": "kapitan drużyny"
+  },
+  {
+   "word": "rollkoffer",
+   "pos": "noun",
+   "text": "walizka na kółkach"
+  },
+  {
+   "word": "parteispende",
+   "pos": "noun",
+   "text": "darowizna na partię"
+  },
+  {
+   "word": "papiersack",
+   "pos": "noun",
+   "text": "worek papierowy; torba papierowa"
+  },
+  {
+   "word": "imbissstube",
+   "pos": "noun",
+   "text": "bar szybkiej obsługi, budka z jedzeniem"
+  },
+  {
+   "word": "kinderstar",
+   "pos": "noun",
+   "text": "dziecięca gwiazda"
+  },
+  {
+   "word": "krisengipfel",
+   "pos": "noun",
+   "text": "szczyt kryzysowy"
+  },
+  {
+   "word": "riesenschildkröte",
+   "pos": "noun",
+   "text": "żółw olbrzymi"
+  },
+  {
+   "word": "chromstahl",
+   "pos": "noun",
+   "text": "stal chromowa"
+  },
+  {
+   "word": "schadstoffarm",
+   "pos": "adj",
+   "text": "o niskiej emisji szkodliwych substancji, niskoemisyjny"
+  },
+  {
+   "word": "wiegeln",
+   "pos": "verb",
+   "text": "kołysać lekko (reg.); podburzać (przestarz.)"
+  },
+  {
+   "word": "minikleid",
+   "pos": "noun",
+   "text": "sukienka mini"
+  },
+  {
+   "word": "brutreaktor",
+   "pos": "noun",
+   "text": "reaktor powielający"
+  },
+  {
+   "word": "traditionsbewusste",
+   "pos": "noun",
+   "text": "osoba przywiązana do tradycji, tradycjonalista"
+  },
+  {
+   "word": "torchance",
+   "pos": "noun",
+   "text": "okazja bramkowa"
+  },
+  {
+   "word": "typograph",
+   "pos": "noun",
+   "text": "typograf"
+  },
+  {
+   "word": "fischmesser",
+   "pos": "noun",
+   "text": "nóż do ryb"
+  },
+  {
+   "word": "torfmoor",
+   "pos": "noun",
+   "text": "torfowisko"
+  },
+  {
+   "word": "unbenutzte",
+   "pos": "noun",
+   "text": "to, co nieużywane"
+  },
+  {
+   "word": "aufschweißen",
+   "pos": "verb",
+   "text": "przyspawać; rozcinać/rozciąć palnikiem"
+  },
+  {
+   "word": "verqualmt",
+   "pos": "adj",
+   "text": "zadymiony"
+  },
+  {
+   "word": "mückenschwarm",
+   "pos": "noun",
+   "text": "rój komarów"
+  },
+  {
+   "word": "plexiglasscheibe",
+   "pos": "noun",
+   "text": "szyba z pleksi"
+  },
+  {
+   "word": "bergpfad",
+   "pos": "noun",
+   "text": "ścieżka górska"
+  },
+  {
+   "word": "wortschöpfer",
+   "pos": "noun",
+   "text": "twórca słów, słowotwórca"
+  },
+  {
+   "word": "tippel",
+   "pos": "noun",
+   "text": "kropka, punkcik (reg.)"
+  },
+  {
+   "word": "mittelstrecke",
+   "pos": "noun",
+   "text": "średni dystans (sport.); średni zasięg"
+  },
+  {
+   "word": "schwertscheide",
+   "pos": "noun",
+   "text": "pochwa (miecza)"
+  },
+  {
+   "word": "rekordverdächtige",
+   "pos": "noun",
+   "text": "to, co może pobić rekord; osoba bliska rekordu"
+  },
+  {
+   "word": "hochglanzmagazin",
+   "pos": "noun",
+   "text": "magazyn ilustrowany (na kredowym papierze)"
+  },
+  {
+   "word": "heliumkern",
+   "pos": "noun",
+   "text": "jądro helu"
+  },
+  {
+   "word": "postsack",
+   "pos": "noun",
+   "text": "worek pocztowy"
+  },
+  {
+   "word": "urlaubssemester",
+   "pos": "noun",
+   "text": "semestr urlopowy, urlop dziekański"
+  },
+  {
+   "word": "kaffeestube",
+   "pos": "noun",
+   "text": "kawiarenka"
+  },
+  {
+   "word": "bauernfänger",
+   "pos": "noun",
+   "text": "naciągacz, oszust (pejor.)"
+  },
+  {
+   "word": "mausgrau",
+   "pos": "adj",
+   "text": "mysioszary, szary jak mysz"
+  },
+  {
+   "word": "verzücken",
+   "pos": "noun",
+   "text": "zachwycanie; zachwyt"
+  },
+  {
+   "word": "gemäht",
+   "pos": "adj",
+   "text": "skoszony"
+  },
+  {
+   "word": "schottenrock",
+   "pos": "noun",
+   "text": "kilt; spódnica w szkocką kratę"
+  },
+  {
+   "word": "schlauerweise",
+   "pos": "adv",
+   "text": "sprytnie, roztropnie"
+  },
+  {
+   "word": "feldarzt",
+   "pos": "noun",
+   "text": "lekarz wojskowy, lekarz polowy"
+  },
+  {
+   "word": "büffelherde",
+   "pos": "noun",
+   "text": "stado bawołów, stado bizonów"
+  },
+  {
+   "word": "umstürzlerisch",
+   "pos": "adj",
+   "text": "wywrotowy"
+  },
+  {
+   "word": "flickzeug",
+   "pos": "noun",
+   "text": "zestaw do łatania (dętek); przybory do cerowania"
+  },
+  {
+   "word": "metzgermeister",
+   "pos": "noun",
+   "text": "mistrz rzeźnicki"
+  },
+  {
+   "word": "einhundertprozentig",
+   "pos": "adj",
+   "text": "stuprocentowy"
+  },
+  {
+   "word": "zweitbester",
+   "pos": "adj",
+   "text": "drugi najlepszy"
+  },
+  {
+   "word": "privatgrund",
+   "pos": "noun",
+   "text": "teren prywatny, grunt prywatny"
+  },
+  {
+   "word": "herumtreten",
+   "pos": "verb",
+   "text": "deptać (po czymś), chodzić po czymś (pot.); pomiatać kimś, poniewierać kogoś (auf jmdm.) (pot.)"
+  },
+  {
+   "word": "weltbester",
+   "pos": "noun",
+   "text": "najlepszy na świecie"
+  },
+  {
+   "word": "sechziger",
+   "pos": "noun",
+   "text": "sześćdziesięciolatek; lata sześćdziesiąte (die Sechziger)"
+  },
+  {
+   "word": "gegenschuss",
+   "pos": "noun",
+   "text": "przeciwplan, ujęcie odwrotne (film.); strzał w odpowiedzi"
+  },
+  {
+   "word": "stichflamme",
+   "pos": "noun",
+   "text": "nagły słup ognia, strzelający płomień"
+  },
+  {
+   "word": "nahöstlich",
+   "pos": "adj",
+   "text": "bliskowschodni"
+  },
+  {
+   "word": "nationalstraße",
+   "pos": "noun",
+   "text": "droga krajowa; autostrada, droga ekspresowa (w Szwajcarii) (reg.)"
+  },
+  {
+   "word": "hineinzwängen",
+   "pos": "verb",
+   "text": "wciskać/wcisnąć, wpychać/wepchnąć (do środka)"
+  },
+  {
+   "word": "herrenausstatter",
+   "pos": "noun",
+   "text": "sklep z odzieżą męską"
+  },
+  {
+   "word": "autowäsche",
+   "pos": "noun",
+   "text": "mycie samochodu"
+  },
+  {
+   "word": "interessehalb",
+   "pos": "adj",
+   "text": "z ciekawości"
+  },
+  {
+   "word": "tankanzeige",
+   "pos": "noun",
+   "text": "wskaźnik poziomu paliwa"
+  },
+  {
+   "word": "weiterzählen",
+   "pos": "verb",
+   "text": "liczyć dalej"
+  },
+  {
+   "word": "fünfsterne",
+   "pos": "noun",
+   "text": "pięć gwiazdek"
+  },
+  {
+   "word": "überschütte",
+   "pos": "noun",
+   "text": "obsypywać/obsypać, zasypywać/zasypać (czymś); oblewać/oblać"
+  },
+  {
+   "word": "annahmeschluss",
+   "pos": "noun",
+   "text": "termin końcowy przyjmowania (zgłoszeń, przesyłek)"
+  },
+  {
+   "word": "originalverpackt",
+   "pos": "adj",
+   "text": "w oryginalnym opakowaniu, fabrycznie zapakowany"
+  },
+  {
+   "word": "reisverschluss",
+   "pos": "noun",
+   "text": "zamek błyskawiczny"
+  },
+  {
+   "word": "neonschild",
+   "pos": "noun",
+   "text": "neon, szyld neonowy"
+  },
+  {
+   "word": "hinknallen",
+   "pos": "verb",
+   "text": "rzucać/rzucić z trzaskiem, ciskać/cisnąć (pot.); runąć jak długi, grzmotnąć, wyrżnąć (o upadku) (pot.)"
+  },
+  {
+   "word": "profimäßig",
+   "pos": "adj",
+   "text": "profesjonalny; profesjonalnie, po fachowemu (pot.)"
+  },
+  {
+   "word": "supermodell",
+   "pos": "noun",
+   "text": "supermodelka, supermodel; świetny model (np. samochodu) (pot.)"
+  },
+  {
+   "word": "normalsterblicher",
+   "pos": "noun",
+   "text": "zwykły śmiertelnik"
+  },
+  {
+   "word": "straßenbiegung",
+   "pos": "noun",
+   "text": "zakręt drogi"
+  },
+  {
+   "word": "autoscheibe",
+   "pos": "noun",
+   "text": "szyba samochodowa"
+  },
+  {
+   "word": "reisgericht",
+   "pos": "noun",
+   "text": "danie z ryżu"
+  },
+  {
+   "word": "schaufelbagger",
+   "pos": "noun",
+   "text": "koparka łyżkowa"
+  },
+  {
+   "word": "kombizange",
+   "pos": "noun",
+   "text": "szczypce uniwersalne, kombinerki"
+  },
+  {
+   "word": "hochkompliziert",
+   "pos": "adj",
+   "text": "bardzo skomplikowany, wysoce złożony"
+  },
+  {
+   "word": "apfelblüte",
+   "pos": "noun",
+   "text": "kwiat jabłoni; kwitnienie jabłoni"
+  },
+  {
+   "word": "ehevermittlung",
+   "pos": "noun",
+   "text": "biuro matrymonialne; kojarzenie małżeństw"
+  },
+  {
+   "word": "zinnkraut",
+   "pos": "noun",
+   "text": "skrzyp polny"
+  },
+  {
+   "word": "echokammer",
+   "pos": "noun",
+   "text": "komora pogłosowa; komora echa, bańka informacyjna"
+  },
+  {
+   "word": "abmischungen",
+   "pos": "noun",
+   "text": "zgranie, miks (nagrania); mieszanka"
+  },
+  {
+   "word": "natriumnitrat",
+   "pos": "noun",
+   "text": "azotan sodu"
+  },
+  {
+   "word": "zerknicken",
+   "pos": "verb",
+   "text": "zginać/zgiąć, załamywać/załamać, łamać/złamać"
+  },
+  {
+   "word": "umzugskarton",
+   "pos": "noun",
+   "text": "karton przeprowadzkowy"
+  },
+  {
+   "word": "zusammenhauen",
+   "pos": "verb",
+   "text": "pobić, sprać (pot.); rozbić, roztrzaskać (pot.); sklecić (pot.)"
+  },
+  {
+   "word": "verstockt",
+   "pos": "adj",
+   "text": "zatwardziały, uparty, zawzięty; skryty"
+  },
+  {
+   "word": "waffendepot",
+   "pos": "noun",
+   "text": "skład broni, magazyn broni"
+  },
+  {
+   "word": "salzgurke",
+   "pos": "noun",
+   "text": "ogórek kiszony"
+  },
+  {
+   "word": "sternklare",
+   "pos": "noun",
+   "text": "to, co rozgwieżdżone, gwiaździste"
+  },
+  {
+   "word": "aufbiegen",
+   "pos": "verb",
+   "text": "odginać/odgiąć, rozginać/rozgiąć"
+  },
+  {
+   "word": "schweinesystem",
+   "pos": "noun",
+   "text": "znienawidzony system, „świński system” (pejor., posp.)"
+  },
+  {
+   "word": "turnhose",
+   "pos": "noun",
+   "text": "spodenki gimnastyczne"
+  },
+  {
+   "word": "vorhautverengung",
+   "pos": "noun",
+   "text": "stulejka"
+  },
+  {
+   "word": "serpentinenstraße",
+   "pos": "noun",
+   "text": "serpentyna, droga z serpentynami"
+  },
+  {
+   "word": "sorgenfreie",
+   "pos": "noun",
+   "text": "osoba beztroska; to, co beztroskie"
+  },
+  {
+   "word": "diplomatengepäck",
+   "pos": "noun",
+   "text": "poczta dyplomatyczna, bagaż dyplomatyczny"
+  },
+  {
+   "word": "buchverkäufer",
+   "pos": "noun",
+   "text": "sprzedawca książek, księgarz"
+  },
+  {
+   "word": "seifenkiste",
+   "pos": "noun",
+   "text": "skrzynka po mydle; samochodzik bez silnika do wyścigów zjazdowych (zwykle dziecięcy)"
+  },
+  {
+   "word": "mannschaftsraum",
+   "pos": "noun",
+   "text": "pomieszczenie załogi, mesa załogi; szatnia drużyny"
+  },
+  {
+   "word": "kloppe",
+   "pos": "noun",
+   "text": "lanie, manto (pot., reg.)"
+  },
+  {
+   "word": "vonstattengehen",
+   "pos": "verb",
+   "text": "przebiegać/przebiec, odbywać/odbyć się"
+  },
+  {
+   "word": "überfliegerin",
+   "pos": "noun",
+   "text": "prymuska, osoba wybitnie zdolna (kobieta)"
+  },
+  {
+   "word": "schlafsofa",
+   "pos": "noun",
+   "text": "sofa rozkładana, wersalka"
+  },
+  {
+   "word": "zureisen",
+   "pos": "verb",
+   "text": "przyjeżdżać/przyjechać i osiedlać/osiedlić się"
+  },
+  {
+   "word": "salatgurke",
+   "pos": "noun",
+   "text": "ogórek sałatkowy, ogórek szklarniowy"
+  },
+  {
+   "word": "berufsjäger",
+   "pos": "noun",
+   "text": "zawodowy myśliwy, łowczy"
+  },
+  {
+   "word": "gasform",
+   "pos": "noun",
+   "text": "postać gazowa"
+  },
+  {
+   "word": "adamskostüm",
+   "pos": "noun",
+   "text": "strój Adama (żart.)"
+  },
+  {
+   "word": "schreddern",
+   "pos": "verb",
+   "text": "niszczyć/zniszczyć w niszczarce, rozdrabniać/rozdrobnić"
+  },
+  {
+   "word": "zurückerstattung",
+   "pos": "noun",
+   "text": "zwrot (pieniędzy), refundacja"
+  },
+  {
+   "word": "giftstachel",
+   "pos": "noun",
+   "text": "żądło jadowe"
+  },
+  {
+   "word": "landesteg",
+   "pos": "noun",
+   "text": "pomost, przystań"
+  },
+  {
+   "word": "rehauge",
+   "pos": "noun",
+   "text": "oko sarny; sarnie oczy"
+  },
+  {
+   "word": "brathering",
+   "pos": "noun",
+   "text": "śledź smażony (marynowany)"
+  },
+  {
+   "word": "viertelstündlich",
+   "pos": "adj",
+   "text": "co kwadrans"
+  },
+  {
+   "word": "durchwachen",
+   "pos": "verb",
+   "text": "spędzać/spędzić bezsennie (noc), czuwać (całą noc)"
+  },
+  {
+   "word": "filetieren",
+   "pos": "verb",
+   "text": "filetować/wyfiletować"
+  },
+  {
+   "word": "ungesalzene",
+   "pos": "noun",
+   "text": "to, co niesolone"
+  },
+  {
+   "word": "gernhaben",
+   "pos": "noun",
+   "text": "lubienie, sympatia"
+  },
+  {
+   "word": "ankathete",
+   "pos": "noun",
+   "text": "przyprostokątna przyległa"
+  },
+  {
+   "word": "exotin",
+   "pos": "noun",
+   "text": "egzotyczna kobieta, cudzoziemka z egzotycznego kraju; dziwaczka"
+  },
+  {
+   "word": "feuerzange",
+   "pos": "noun",
+   "text": "szczypce do węgla, pogrzebacz szczypcowy"
+  },
+  {
+   "word": "entenschnabel",
+   "pos": "noun",
+   "text": "dziób kaczki, kaczy dziób"
+  },
+  {
+   "word": "stöpseln",
+   "pos": "verb",
+   "text": "zatykać/zatkać (korkiem); podłączać/podłączyć (wtyczkę) (pot.)"
+  },
+  {
+   "word": "seitenwagen",
+   "pos": "noun",
+   "text": "przyczepka boczna (motocykla), wózek boczny"
+  },
+  {
+   "word": "tomatenscheibe",
+   "pos": "noun",
+   "text": "plaster pomidora"
+  },
+  {
+   "word": "übereile",
+   "pos": "noun",
+   "text": "pośpiech, nadmierny pośpiech, pochopność"
+  },
+  {
+   "word": "zahlenschloss",
+   "pos": "noun",
+   "text": "zamek szyfrowy, kłódka na szyfr"
+  },
+  {
+   "word": "panade",
+   "pos": "noun",
+   "text": "panierka"
+  },
+  {
+   "word": "rotlichtbezirk",
+   "pos": "noun",
+   "text": "dzielnica czerwonych latarni"
+  },
+  {
+   "word": "abgefüllte",
+   "pos": "noun",
+   "text": "to, co rozlane (do butelek), zapakowane"
+  },
+  {
+   "word": "nachwuchstalent",
+   "pos": "noun",
+   "text": "młody talent, wschodząca gwiazda"
+  },
+  {
+   "word": "hochgeboren",
+   "pos": "adj",
+   "text": "wysoko urodzony (przestarz.)"
+  },
+  {
+   "word": "mitstudentin",
+   "pos": "noun",
+   "text": "koleżanka ze studiów"
+  },
+  {
+   "word": "jupitermond",
+   "pos": "noun",
+   "text": "księżyc Jowisza"
+  },
+  {
+   "word": "lichtmenge",
+   "pos": "noun",
+   "text": "ilość światła"
+  },
+  {
+   "word": "stiefelknecht",
+   "pos": "noun",
+   "text": "zzuwak, przyrząd do zdejmowania butów"
+  },
+  {
+   "word": "unerquicklich",
+   "pos": "adj",
+   "text": "nieprzyjemny, przykry; jałowy, bezowocny"
+  },
+  {
+   "word": "nachplappern",
+   "pos": "verb",
+   "text": "powtarzać/powtórzyć bezmyślnie, papugować (pot.)"
+  },
+  {
+   "word": "teesieb",
+   "pos": "noun",
+   "text": "sitko do herbaty"
+  },
+  {
+   "word": "privatmesse",
+   "pos": "noun",
+   "text": "msza prywatna, msza cicha"
+  },
+  {
+   "word": "walfleisch",
+   "pos": "noun",
+   "text": "mięso wielorybie"
+  },
+  {
+   "word": "fichtennadel",
+   "pos": "noun",
+   "text": "igła świerkowa"
+  },
+  {
+   "word": "stangenbohne",
+   "pos": "noun",
+   "text": "fasola tyczna"
+  },
+  {
+   "word": "fehlgehen",
+   "pos": "verb",
+   "text": "mylić/pomylić się; chybiać/chybić, nie trafiać/nie trafić"
+  },
+  {
+   "word": "mondkrater",
+   "pos": "noun",
+   "text": "krater księżycowy"
+  },
+  {
+   "word": "ausschaben",
+   "pos": "verb",
+   "text": "wyskrobywać/wyskrobać, zeskrobywać/zeskrobać"
+  },
+  {
+   "word": "salzteig",
+   "pos": "noun",
+   "text": "masa solna"
+  },
+  {
+   "word": "unausgegorene",
+   "pos": "noun",
+   "text": "to, co niedopracowane, niedojrzałe"
+  },
+  {
+   "word": "mischbatterie",
+   "pos": "noun",
+   "text": "bateria łazienkowa, bateria z mieszaczem"
+  },
+  {
+   "word": "fleischsuppe",
+   "pos": "noun",
+   "text": "zupa mięsna, rosół"
+  },
+  {
+   "word": "tierklinik",
+   "pos": "noun",
+   "text": "klinika weterynaryjna, lecznica dla zwierząt"
+  },
+  {
+   "word": "maisfladen",
+   "pos": "noun",
+   "text": "placek kukurydziany, tortilla"
+  },
+  {
+   "word": "plasmabildschirm",
+   "pos": "noun",
+   "text": "ekran plazmowy"
+  },
+  {
+   "word": "zollhäuschen",
+   "pos": "noun",
+   "text": "budka celna"
+  },
+  {
+   "word": "betonwüste",
+   "pos": "noun",
+   "text": "betonowa pustynia"
+  },
+  {
+   "word": "großvieheinheit",
+   "pos": "noun",
+   "text": "duża jednostka przeliczeniowa (inwentarza), DJP"
+  },
+  {
+   "word": "wildlachs",
+   "pos": "noun",
+   "text": "dziki łosoś"
+  },
+  {
+   "word": "flaschenverschluss",
+   "pos": "noun",
+   "text": "zamknięcie butelki, kapsel, nakrętka"
+  },
+  {
+   "word": "beckenbruch",
+   "pos": "noun",
+   "text": "złamanie miednicy"
+  },
+  {
+   "word": "aufsprechen",
+   "pos": "noun",
+   "text": "nagrywanie (głosu, na taśmę)"
+  },
+  {
+   "word": "narkotisierend",
+   "pos": "adj",
+   "text": "narkotyzujący, znieczulający, odurzający"
+  },
+  {
+   "word": "ausfallende",
+   "pos": "noun",
+   "text": "to, co obraźliwe, obelżywe"
+  },
+  {
+   "word": "bügelsäge",
+   "pos": "noun",
+   "text": "piła kabłąkowa; piłka do metalu"
+  },
+  {
+   "word": "pilzförmig",
+   "pos": "adj",
+   "text": "grzybkowaty, w kształcie grzyba"
+  },
+  {
+   "word": "manganerz",
+   "pos": "noun",
+   "text": "ruda manganu"
+  },
+  {
+   "word": "pendeltür",
+   "pos": "noun",
+   "text": "drzwi wahadłowe"
+  },
+  {
+   "word": "oberschülerin",
+   "pos": "noun",
+   "text": "uczennica szkoły średniej, licealistka"
+  },
+  {
+   "word": "trockenblume",
+   "pos": "noun",
+   "text": "suszony kwiat"
+  },
+  {
+   "word": "kleinhalten",
+   "pos": "verb",
+   "text": "trzymać krótko, nie dawać/nie dać się rozwinąć, ograniczać/ograniczyć"
+  },
+  {
+   "word": "kleiderstange",
+   "pos": "noun",
+   "text": "wieszak stojący, drążek na ubrania"
+  },
+  {
+   "word": "schlaghose",
+   "pos": "noun",
+   "text": "dzwony (spodnie)"
+  },
+  {
+   "word": "rauchwerk",
+   "pos": "noun",
+   "text": "futra, wyroby futrzarskie"
+  },
+  {
+   "word": "kehrblech",
+   "pos": "noun",
+   "text": "szufelka (do śmieci)"
+  },
+  {
+   "word": "blankvers",
+   "pos": "noun",
+   "text": "wiersz biały (jambiczny)"
+  },
+  {
+   "word": "hinunterklettern",
+   "pos": "verb",
+   "text": "schodzić/zejść (wspinając się), zsuwać/zsunąć się w dół"
+  },
+  {
+   "word": "bleiplatte",
+   "pos": "noun",
+   "text": "płyta ołowiana"
+  },
+  {
+   "word": "schandbar",
+   "pos": "adj",
+   "text": "haniebny, sromotny"
+  },
+  {
+   "word": "tropeninsel",
+   "pos": "noun",
+   "text": "wyspa tropikalna"
+  },
+  {
+   "word": "hochtrabende",
+   "pos": "noun",
+   "text": "to, co górnolotne, napuszone"
+  },
+  {
+   "word": "wissensbereich",
+   "pos": "noun",
+   "text": "dziedzina wiedzy"
+  },
+  {
+   "word": "streitkolben",
+   "pos": "noun",
+   "text": "buzdygan, maczuga bojowa"
+  },
+  {
+   "word": "friedensstifterin",
+   "pos": "noun",
+   "text": "rozjemczyni, kobieta zaprowadzająca pokój"
+  },
+  {
+   "word": "festketten",
+   "pos": "verb",
+   "text": "przykuwać/przykuć (łańcuchem)"
+  },
+  {
+   "word": "dämmrig",
+   "pos": "adj",
+   "text": "mroczny, półciemny, przyćmiony"
+  },
+  {
+   "word": "abzäunen",
+   "pos": "verb",
+   "text": "ogradzać/ogrodzić (płotem)"
+  },
+  {
+   "word": "schutzhaube",
+   "pos": "noun",
+   "text": "osłona, kaptur ochronny; czepek ochronny"
+  },
+  {
+   "word": "nervennahrung",
+   "pos": "noun",
+   "text": "pokarm na nerwy, coś na poprawę nastroju (słodycze) (pot.)"
+  },
+  {
+   "word": "prowestlich",
+   "pos": "adj",
+   "text": "prozachodni"
+  },
+  {
+   "word": "filigranarbeit",
+   "pos": "noun",
+   "text": "filigran, wyrób filigranowy; precyzyjna, misterna robota"
+  },
+  {
+   "word": "stoffhändler",
+   "pos": "noun",
+   "text": "kupiec bławatny, handlarz tkanin"
+  },
+  {
+   "word": "großputz",
+   "pos": "noun",
+   "text": "generalne sprzątanie"
+  },
+  {
+   "word": "beengt",
+   "pos": "adj",
+   "text": "ciasny, ścieśniony; skrępowany"
+  },
+  {
+   "word": "lederhandschuh",
+   "pos": "noun",
+   "text": "skórzana rękawiczka"
+  },
+  {
+   "word": "haussuche",
+   "pos": "noun",
+   "text": "szukanie domu (do kupienia lub wynajęcia)"
+  },
+  {
+   "word": "fleischmesser",
+   "pos": "noun",
+   "text": "nóż do mięsa"
+  },
+  {
+   "word": "vierhundertjährig",
+   "pos": "adj",
+   "text": "czterystuletni"
+  },
+  {
+   "word": "hinterwäldlerisch",
+   "pos": "adj",
+   "text": "zacofany, zaściankowy, prowincjonalny (pejor.)"
+  },
+  {
+   "word": "bettgenossin",
+   "pos": "noun",
+   "text": "towarzyszka łóżka, kochanka (żart.)"
+  },
+  {
+   "word": "konserviert",
+   "pos": "adj",
+   "text": "konserwowany, zakonserwowany"
+  },
+  {
+   "word": "rosinenbrötchen",
+   "pos": "noun",
+   "text": "bułka z rodzynkami"
+  },
+  {
+   "word": "hauptanteil",
+   "pos": "noun",
+   "text": "główny udział, największa część"
+  },
+  {
+   "word": "viersilbig",
+   "pos": "adj",
+   "text": "czterozgłoskowy, czterosylabowy"
+  },
+  {
+   "word": "grobschmied",
+   "pos": "noun",
+   "text": "kowal"
+  },
+  {
+   "word": "emportragen",
+   "pos": "verb",
+   "text": "wnosić/wnieść w górę, unosić/unieść (książk.)"
+  },
+  {
+   "word": "sandschicht",
+   "pos": "noun",
+   "text": "warstwa piasku"
+  },
+  {
+   "word": "vergaffen",
+   "pos": "verb",
+   "text": "zadurzać/zadurzyć się (w kimś) (pot.)"
+  },
+  {
+   "word": "salzbergwerk",
+   "pos": "noun",
+   "text": "kopalnia soli"
+  },
+  {
+   "word": "malnehmen",
+   "pos": "verb",
+   "text": "mnożyć/pomnożyć"
+  },
+  {
+   "word": "niederstoßen",
+   "pos": "verb",
+   "text": "powalać/powalić, przewracać/przewrócić (pchnięciem); zrzucać/zrzucić w dół"
+  },
+  {
+   "word": "außenweltlich",
+   "pos": "adj",
+   "text": "dotyczący świata zewnętrznego"
+  },
+  {
+   "word": "klappspaten",
+   "pos": "noun",
+   "text": "saperka składana"
+  },
+  {
+   "word": "schlohweiß",
+   "pos": "adj",
+   "text": "siwy jak gołąb, śnieżnobiały (o włosach)"
+  },
+  {
+   "word": "halblaute",
+   "pos": "noun",
+   "text": "to, co mówione półgłosem"
+  },
+  {
+   "word": "natursekt",
+   "pos": "noun",
+   "text": "mocz (w praktykach seksualnych), „złoty deszcz” (posp.)"
+  },
+  {
+   "word": "kleiderbürste",
+   "pos": "noun",
+   "text": "szczotka do ubrań"
+  },
+  {
+   "word": "überteuert",
+   "pos": "adj",
+   "text": "przepłacony, za drogi"
+  },
+  {
+   "word": "chlorbleiche",
+   "pos": "noun",
+   "text": "wybielacz chlorowy"
+  },
+  {
+   "word": "wartebank",
+   "pos": "noun",
+   "text": "ławka w poczekalni; poczekalnia, lista oczekujących (przen.)"
+  },
+  {
+   "word": "pornodarsteller",
+   "pos": "noun",
+   "text": "aktor porno"
+  },
+  {
+   "word": "zugbegleiterin",
+   "pos": "noun",
+   "text": "konduktorka, kierowniczka pociągu"
+  },
+  {
+   "word": "nagelkopf",
+   "pos": "noun",
+   "text": "łebek gwoździa"
+  },
+  {
+   "word": "bratspieß",
+   "pos": "noun",
+   "text": "rożen"
+  },
+  {
+   "word": "schmiedin",
+   "pos": "noun",
+   "text": "kowalka, kobieta kowal"
+  },
+  {
+   "word": "problemfilm",
+   "pos": "noun",
+   "text": "film społeczny, film poruszający problemy społeczne"
+  },
+  {
+   "word": "mäuseplage",
+   "pos": "noun",
+   "text": "plaga myszy"
+  },
+  {
+   "word": "besenschrank",
+   "pos": "noun",
+   "text": "szafka na miotły, schowek gospodarczy"
+  },
+  {
+   "word": "blutpfropf",
+   "pos": "noun",
+   "text": "skrzep krwi, zakrzep"
+  },
+  {
+   "word": "plasmabrenner",
+   "pos": "noun",
+   "text": "palnik plazmowy"
+  },
+  {
+   "word": "aufschluchzen",
+   "pos": "verb",
+   "text": "załkać, zaszlochać"
+  },
+  {
+   "word": "lackleder",
+   "pos": "noun",
+   "text": "skóra lakierowana"
+  },
+  {
+   "word": "werktisch",
+   "pos": "noun",
+   "text": "stół warsztatowy"
+  },
+  {
+   "word": "übriggeblieben",
+   "pos": "adj",
+   "text": "pozostały, resztkowy, który został"
+  },
+  {
+   "word": "hautfreundlich",
+   "pos": "adj",
+   "text": "przyjazny dla skóry"
+  },
+  {
+   "word": "zusammenräumen",
+   "pos": "noun",
+   "text": "sprzątanie, porządkowanie; pakowanie"
+  },
+  {
+   "word": "isotopenverhältnis",
+   "pos": "noun",
+   "text": "stosunek izotopowy"
+  },
+  {
+   "word": "devisenkonto",
+   "pos": "noun",
+   "text": "konto walutowe"
+  },
+  {
+   "word": "dampfnudel",
+   "pos": "noun",
+   "text": "pampuch, kluska na parze"
+  },
+  {
+   "word": "römertopf",
+   "pos": "noun",
+   "text": "naczynie gliniane do pieczenia (rzymski garnek)"
+  },
+  {
+   "word": "markteröffnung",
+   "pos": "noun",
+   "text": "otwarcie rynku; liberalizacja rynku"
+  },
+  {
+   "word": "spiritistische",
+   "pos": "noun",
+   "text": "to, co spirytystyczne"
+  },
+  {
+   "word": "babybauch",
+   "pos": "noun",
+   "text": "brzuch ciążowy (pot.); brzuszek niemowlęcia"
+  },
+  {
+   "word": "buttermesser",
+   "pos": "noun",
+   "text": "nóż do masła"
+  },
+  {
+   "word": "rassige",
+   "pos": "noun",
+   "text": "osoba temperamentna, ognista; rasowiec"
+  },
+  {
+   "word": "weltraumtourismus",
+   "pos": "noun",
+   "text": "turystyka kosmiczna"
+  },
+  {
+   "word": "schmierpapier",
+   "pos": "noun",
+   "text": "papier do notatek, brudnopis"
+  },
+  {
+   "word": "stangensellerie",
+   "pos": "noun",
+   "text": "seler naciowy"
+  },
+  {
+   "word": "blaumann",
+   "pos": "noun",
+   "text": "niebieski kombinezon roboczy (pot.)"
+  },
+  {
+   "word": "kaffeesatzlesen",
+   "pos": "noun",
+   "text": "wróżenie z fusów"
+  },
+  {
+   "word": "geortet",
+   "pos": "adj",
+   "text": "zlokalizowany, namierzony"
+  },
+  {
+   "word": "hirschkopf",
+   "pos": "noun",
+   "text": "głowa jelenia"
+  },
+  {
+   "word": "wunderbaum",
+   "pos": "noun",
+   "text": "rącznik pospolity; zawieszka zapachowa (do samochodu)"
+  },
+  {
+   "word": "kirchgängerin",
+   "pos": "noun",
+   "text": "kobieta chodząca do kościoła, praktykująca"
+  },
+  {
+   "word": "ersatzkarte",
+   "pos": "noun",
+   "text": "karta zastępcza"
+  },
+  {
+   "word": "ausschwimmen",
+   "pos": "noun",
+   "text": "wypływanie (wpław); rozpływanie się (farby)"
+  },
+  {
+   "word": "synchronstudio",
+   "pos": "noun",
+   "text": "studio dubbingowe"
+  },
+  {
+   "word": "wetteraussicht",
+   "pos": "noun",
+   "text": "prognoza pogody"
+  },
+  {
+   "word": "hundebiss",
+   "pos": "noun",
+   "text": "ugryzienie psa"
+  },
+  {
+   "word": "sehenswürdig",
+   "pos": "adj",
+   "text": "wart zobaczenia"
+  },
+  {
+   "word": "mehrgeschossig",
+   "pos": "adj",
+   "text": "wielokondygnacyjny, piętrowy"
+  },
+  {
+   "word": "tontaube",
+   "pos": "noun",
+   "text": "rzutek (do strzelania), gliniany gołąb"
+  },
+  {
+   "word": "judenfeindlich",
+   "pos": "adj",
+   "text": "antysemicki"
+  },
+  {
+   "word": "klebefilm",
+   "pos": "noun",
+   "text": "taśma klejąca"
+  },
+  {
+   "word": "abgeflacht",
+   "pos": "adj",
+   "text": "spłaszczony; złagodzony, słabnący"
+  },
+  {
+   "word": "nudelteig",
+   "pos": "noun",
+   "text": "ciasto na makaron"
+  },
+  {
+   "word": "vizedirektorin",
+   "pos": "noun",
+   "text": "wicedyrektorka"
+  },
+  {
+   "word": "schmachvoll",
+   "pos": "adj",
+   "text": "haniebny, sromotny, upokarzający"
+  },
+  {
+   "word": "typberatung",
+   "pos": "noun",
+   "text": "doradztwo wizerunkowe, dobór stylu"
+  },
+  {
+   "word": "privatstraße",
+   "pos": "noun",
+   "text": "droga prywatna"
+  },
+  {
+   "word": "dreitage",
+   "pos": "noun",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "hierhier",
+   "pos": "noun",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "schallgedämpft",
+   "pos": "adj",
+   "text": "wytłumiony, wyciszony; z tłumikiem (o broni)"
+  },
+  {
+   "word": "holstein",
+   "pos": "noun",
+   "text": "Holsztyn (kraina); rasa holsztyńska (bydła, koni)"
+  },
+  {
+   "word": "bezugsrahmen",
+   "pos": "noun",
+   "text": "układ odniesienia, ramy odniesienia"
+  },
+  {
+   "word": "gemeinkosten",
+   "pos": "noun",
+   "text": "koszty ogólne, koszty pośrednie"
+  },
+  {
+   "word": "geschäftsordnung",
+   "pos": "noun",
+   "text": "regulamin (obrad, wewnętrzny)"
+  },
+  {
+   "word": "feuerbach",
+   "pos": "noun",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "dahinstellen",
+   "pos": "verb",
+   "text": "stawiać/postawić (tam); pozostawiać/pozostawić nierozstrzygnięte (dahingestellt sein lassen)"
+  },
+  {
+   "word": "tagesspiegel",
+   "pos": "noun",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "rollenverteilung",
+   "pos": "noun",
+   "text": "podział ról; obsadzenie ról, obsada (teatr., film.)"
+  },
+  {
+   "word": "schweregrad",
+   "pos": "noun",
+   "text": "stopień ciężkości, stopień nasilenia"
+  },
+  {
+   "word": "wortführer",
+   "pos": "noun",
+   "text": "rzecznik, orędownik; przywódca (grupy)"
+  },
+  {
+   "word": "zusatzleistungen",
+   "pos": "noun",
+   "text": "świadczenia dodatkowe, usługi dodatkowe"
+  },
+  {
+   "word": "verkehrswesen",
+   "pos": "noun",
+   "text": "transport, komunikacja (dziedzina)"
+  },
+  {
+   "word": "bewegungsabläufe",
+   "pos": "noun",
+   "text": "przebieg ruchu, sekwencja ruchów"
+  },
+  {
+   "word": "aufrechnung",
+   "pos": "noun",
+   "text": "potrącenie, kompensata (należności) (praw.); wyliczenie, zestawienie"
+  },
+  {
+   "word": "gradmesser",
+   "pos": "noun",
+   "text": "miernik, wskaźnik, barometr (przen.)"
+  },
+  {
+   "word": "schulenburg",
+   "pos": "noun",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "landbesitz",
+   "pos": "noun",
+   "text": "posiadłość ziemska, własność ziemska"
+  },
+  {
+   "word": "parteiführer",
+   "pos": "noun",
+   "text": "przywódca partii, lider partyjny"
+  },
+  {
+   "word": "frachtführer",
+   "pos": "noun",
+   "text": "przewoźnik (towarów)"
+  },
+  {
+   "word": "bewegungsablauf",
+   "pos": "noun",
+   "text": "przebieg ruchu, sekwencja ruchów"
+  },
+  {
+   "word": "studienanfänger",
+   "pos": "noun",
+   "text": "student pierwszego roku, pierwszoroczniak"
+  },
+  {
+   "word": "selbstbeteiligung",
+   "pos": "noun",
+   "text": "udział własny (w szkodzie, kosztach), franszyza redukcyjna (ubezp.)"
+  },
+  {
+   "word": "volkskunst",
+   "pos": "noun",
+   "text": "sztuka ludowa"
+  },
+  {
+   "word": "grünberg",
+   "pos": "noun",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "buchreihe",
+   "pos": "noun",
+   "text": "seria wydawnicza, seria książek"
+  },
+  {
+   "word": "nebenleistungen",
+   "pos": "noun",
+   "text": "świadczenia dodatkowe, świadczenia uboczne"
+  },
+  {
+   "word": "organspende",
+   "pos": "noun",
+   "text": "dawstwo narządów, oddanie narządów (do przeszczepu)"
+  },
+  {
+   "word": "oberaufsicht",
+   "pos": "noun",
+   "text": "nadzór zwierzchni, naczelny nadzór"
+  },
+  {
+   "word": "kindermann",
+   "pos": "noun",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "sowjetarmee",
+   "pos": "noun",
+   "text": "Armia Radziecka"
+  },
+  {
+   "word": "gesetzesvorlagen",
+   "pos": "noun",
+   "text": "projekt ustawy"
+  },
+  {
+   "word": "zusammenleimen",
+   "pos": "verb",
+   "text": "sklejać, skleić"
+  },
+  {
+   "word": "hemdknopf",
+   "pos": "noun",
+   "text": "guzik od koszuli"
+  },
+  {
+   "word": "zebrafink",
+   "pos": "noun",
+   "text": "zeberka (ptak)"
+  },
+  {
+   "word": "versucherin",
+   "pos": "noun",
+   "text": "kusicielka"
+  },
+  {
+   "word": "obstmesser",
+   "pos": "noun",
+   "text": "nożyk do owoców"
+  },
+  {
+   "word": "herzallerliebste",
+   "pos": "noun",
+   "text": "najukochańsza, ukochana (żart.)"
+  },
+  {
+   "word": "buganker",
+   "pos": "noun",
+   "text": "kotwica dziobowa"
+  },
+  {
+   "word": "gewehrschütze",
+   "pos": "noun",
+   "text": "strzelec (z karabinu)"
+  },
+  {
+   "word": "vorfach",
+   "pos": "noun",
+   "text": "przypon (wędkarski)"
+  },
+  {
+   "word": "zermahlene",
+   "pos": "noun",
+   "text": "to, co zmielone"
+  },
+  {
+   "word": "rinderbrühe",
+   "pos": "noun",
+   "text": "rosół wołowy, bulion wołowy"
+  },
+  {
+   "word": "namensschwester",
+   "pos": "noun",
+   "text": "imienniczka"
+  },
+  {
+   "word": "krakeelen",
+   "pos": "verb",
+   "text": "wydzierać się, awanturować się (pot.)"
+  },
+  {
+   "word": "landsee",
+   "pos": "noun",
+   "text": "jezioro (śródlądowe)"
+  },
+  {
+   "word": "klapprad",
+   "pos": "noun",
+   "text": "rower składany"
+  },
+  {
+   "word": "verbeult",
+   "pos": "adj",
+   "text": "wgnieciony, pogięty, poobijany"
+  },
+  {
+   "word": "totenkleid",
+   "pos": "noun",
+   "text": "śmiertelna koszula, całun"
+  },
+  {
+   "word": "amtsinhaberin",
+   "pos": "noun",
+   "text": "urzędująca (osoba sprawująca urząd)"
+  },
+  {
+   "word": "nazischwein",
+   "pos": "noun",
+   "text": "nazistowska świnia (wulg., pejor.)"
+  },
+  {
+   "word": "herauskönnen",
+   "pos": "verb",
+   "text": "móc wyjść (na zewnątrz) (pot.)"
+  },
+  {
+   "word": "sportausrüstung",
+   "pos": "noun",
+   "text": "sprzęt sportowy"
+  },
+  {
+   "word": "rathaustreppe",
+   "pos": "noun",
+   "text": "schody ratusza"
+  },
+  {
+   "word": "glücksklee",
+   "pos": "noun",
+   "text": "czterolistna koniczyna; szczawik czterolistny"
+  },
+  {
+   "word": "steinzeitalter",
+   "pos": "noun",
+   "text": "epoka kamienia"
+  },
+  {
+   "word": "pilzkopf",
+   "pos": "noun",
+   "text": "fryzura na grzybka; Beatles (członek zespołu) (pot.)"
+  },
+  {
+   "word": "spurten",
+   "pos": "verb",
+   "text": "sprintować, finiszować; pędzić (pot.)"
+  },
+  {
+   "word": "kürzertreten",
+   "pos": "verb",
+   "text": "oszczędzać, ograniczać wydatki; zwolnić tempo, oszczędzać się"
+  },
+  {
+   "word": "hinausgeben",
+   "pos": "verb",
+   "text": "podawać, podać (na zewnątrz, np. przez okno)"
+  },
+  {
+   "word": "blassgelb",
+   "pos": "adj",
+   "text": "bladożółty"
+  },
+  {
+   "word": "verwässerte",
+   "pos": "noun",
+   "text": "to, co rozwodnione"
+  },
+  {
+   "word": "sabbattag",
+   "pos": "noun",
+   "text": "szabat, dzień szabatu"
+  },
+  {
+   "word": "wasserstoffmolekül",
+   "pos": "noun",
+   "text": "cząsteczka wodoru"
+  },
+  {
+   "word": "pilotenlizenz",
+   "pos": "noun",
+   "text": "licencja pilota"
+  },
+  {
+   "word": "brockenhaus",
+   "pos": "noun",
+   "text": "sklep z używanymi rzeczami, second hand (reg.)"
+  },
+  {
+   "word": "lungenproblem",
+   "pos": "noun",
+   "text": "problem z płucami"
+  },
+  {
+   "word": "temperamentsausbruch",
+   "pos": "noun",
+   "text": "wybuch złości, wybuch temperamentu"
+  },
+  {
+   "word": "sektlaune",
+   "pos": "noun",
+   "text": "szampański humor"
+  },
+  {
+   "word": "erdähnliche",
+   "pos": "noun",
+   "text": "to, co podobne do Ziemi"
+  },
+  {
+   "word": "zwischenstock",
+   "pos": "noun",
+   "text": "antresola, międzypiętro"
+  },
+  {
+   "word": "brillengestell",
+   "pos": "noun",
+   "text": "oprawka okularów"
+  },
+  {
+   "word": "strafmindernd",
+   "pos": "adj",
+   "text": "łagodzący karę (o okoliczności)"
+  },
+  {
+   "word": "herabrieseln",
+   "pos": "verb",
+   "text": "sypać się, prószyć, spływać (z góry)"
+  },
+  {
+   "word": "ostereiersuche",
+   "pos": "noun",
+   "text": "szukanie jajek wielkanocnych"
+  },
+  {
+   "word": "herumbewegen",
+   "pos": "verb",
+   "text": "poruszać, przesuwać (tu i tam)"
+  },
+  {
+   "word": "taucherkrankheit",
+   "pos": "noun",
+   "text": "choroba dekompresyjna, choroba kesonowa"
+  },
+  {
+   "word": "ringautobahn",
+   "pos": "noun",
+   "text": "autostradowa obwodnica"
+  },
+  {
+   "word": "fettauge",
+   "pos": "noun",
+   "text": "oczko tłuszczu (na zupie)"
+  },
+  {
+   "word": "gesangsübung",
+   "pos": "noun",
+   "text": "ćwiczenie wokalne"
+  },
+  {
+   "word": "tortenheber",
+   "pos": "noun",
+   "text": "łopatka do ciasta"
+  },
+  {
+   "word": "freudenspender",
+   "pos": "noun",
+   "text": "źródło radości"
+  },
+  {
+   "word": "kreisumfang",
+   "pos": "noun",
+   "text": "obwód koła"
+  },
+  {
+   "word": "wetterfront",
+   "pos": "noun",
+   "text": "front atmosferyczny"
+  },
+  {
+   "word": "vernarren",
+   "pos": "verb",
+   "text": "zadurzyć się, zakochać się (w kimś, czymś) (pot.)"
+  },
+  {
+   "word": "heidenrespekt",
+   "pos": "noun",
+   "text": "ogromny respekt (pot.)"
+  },
+  {
+   "word": "abzwicken",
+   "pos": "verb",
+   "text": "odszczypywać, odszczypnąć, odcinać, odciąć (szczypcami)"
+  },
+  {
+   "word": "kristallvase",
+   "pos": "noun",
+   "text": "kryształowy wazon"
+  },
+  {
+   "word": "zerschrammen",
+   "pos": "verb",
+   "text": "porysować, podrapać"
+  },
+  {
+   "word": "serviettenring",
+   "pos": "noun",
+   "text": "obrączka na serwetkę"
+  },
+  {
+   "word": "servicewagen",
+   "pos": "noun",
+   "text": "wózek kelnerski"
+  },
+  {
+   "word": "milchbruder",
+   "pos": "noun",
+   "text": "brat mleczny"
+  },
+  {
+   "word": "gebetsruf",
+   "pos": "noun",
+   "text": "wezwanie do modlitwy, adhan"
+  },
+  {
+   "word": "lokalrunde",
+   "pos": "noun",
+   "text": "kolejka dla wszystkich w lokalu (stawiana przez jednego gościa)"
+  },
+  {
+   "word": "zweisilbig",
+   "pos": "adj",
+   "text": "dwusylabowy"
+  },
+  {
+   "word": "superb",
+   "pos": "adj",
+   "text": "znakomity, wyborny (książk.)"
+  },
+  {
+   "word": "edelsteinhändler",
+   "pos": "noun",
+   "text": "handlarz kamieni szlachetnych"
+  },
+  {
+   "word": "gutbesucht",
+   "pos": "adj",
+   "text": "licznie odwiedzany, z dużą frekwencją"
+  },
+  {
+   "word": "fischsauce",
+   "pos": "noun",
+   "text": "sos rybny"
+  },
+  {
+   "word": "saujude",
+   "pos": "noun",
+   "text": "parszywy Żyd (obelga antysemicka, wulg., pejor.)"
+  },
+  {
+   "word": "vizechefin",
+   "pos": "noun",
+   "text": "wiceszefowa, zastępczyni szefa"
+  },
+  {
+   "word": "zaubernuss",
+   "pos": "noun",
+   "text": "oczar (roślina)"
+  },
+  {
+   "word": "ichbezogenheit",
+   "pos": "noun",
+   "text": "egocentryzm"
+  },
+  {
+   "word": "schwabbelige",
+   "pos": "noun",
+   "text": "to, co trzęsące się, obwisłe"
+  },
+  {
+   "word": "fabriksirene",
+   "pos": "noun",
+   "text": "syrena fabryczna"
+  },
+  {
+   "word": "stiefeln",
+   "pos": "verb",
+   "text": "maszerować, kroczyć (pot.)"
+  },
+  {
+   "word": "stockmeister",
+   "pos": "noun",
+   "text": "dozorca więzienny (przestarz.)"
+  },
+  {
+   "word": "speisetafel",
+   "pos": "noun",
+   "text": "stół biesiadny (książk.)"
+  },
+  {
+   "word": "regelstab",
+   "pos": "noun",
+   "text": "pręt regulacyjny (w reaktorze)"
+  },
+  {
+   "word": "piratennest",
+   "pos": "noun",
+   "text": "gniazdo piratów"
+  },
+  {
+   "word": "salzkorn",
+   "pos": "noun",
+   "text": "ziarenko soli"
+  },
+  {
+   "word": "neonlampe",
+   "pos": "noun",
+   "text": "lampa neonowa; świetlówka"
+  },
+  {
+   "word": "tamilisches",
+   "pos": "noun",
+   "text": "język tamilski"
+  },
+  {
+   "word": "vererbte",
+   "pos": "noun",
+   "text": "to, co odziedziczone"
+  },
+  {
+   "word": "herunterstufen",
+   "pos": "verb",
+   "text": "obniżać, obniżyć (kategorię, ocenę), zdegradować"
+  },
+  {
+   "word": "käsescheibe",
+   "pos": "noun",
+   "text": "plaster sera"
+  },
+  {
+   "word": "schlüsselspieler",
+   "pos": "noun",
+   "text": "kluczowy zawodnik"
+  },
+  {
+   "word": "differenzialgetriebe",
+   "pos": "noun",
+   "text": "mechanizm różnicowy, dyferencjał"
+  },
+  {
+   "word": "entfesselungskünstler",
+   "pos": "noun",
+   "text": "eskapolog, iluzjonista uwalniający się z więzów"
+  },
+  {
+   "word": "panzerabwehrgeschütz",
+   "pos": "noun",
+   "text": "działo przeciwpancerne"
+  },
+  {
+   "word": "kunstblut",
+   "pos": "noun",
+   "text": "sztuczna krew"
+  },
+  {
+   "word": "mauerstadt",
+   "pos": "noun",
+   "text": "miasto otoczone murami; Berlin Zachodni (pot.)"
+  },
+  {
+   "word": "orkanartig",
+   "pos": "adj",
+   "text": "huraganowy, o sile huraganu"
+  },
+  {
+   "word": "muskelprotz",
+   "pos": "noun",
+   "text": "mięśniak, osiłek (pot.)"
+  },
+  {
+   "word": "getreidesack",
+   "pos": "noun",
+   "text": "worek na zboże"
+  },
+  {
+   "word": "weitertun",
+   "pos": "verb",
+   "text": "robić dalej, kontynuować (pot.)"
+  },
+  {
+   "word": "potenzsteigernd",
+   "pos": "adj",
+   "text": "zwiększający potencję"
+  },
+  {
+   "word": "fettsüchtig",
+   "pos": "adj",
+   "text": "chorobliwie otyły"
+  },
+  {
+   "word": "zusammenräumen",
+   "pos": "verb",
+   "text": "sprzątać, posprzątać; zbierać, pozbierać (rzeczy)"
+  },
+  {
+   "word": "weinkellner",
+   "pos": "noun",
+   "text": "sommelier, kelner od win"
+  },
+  {
+   "word": "höllenfahrt",
+   "pos": "noun",
+   "text": "zstąpienie do piekieł (Chrystusa); piekielna jazda (pot.)"
+  },
+  {
+   "word": "umräumen",
+   "pos": "verb",
+   "text": "przestawiać, przestawić (meble), przemeblować"
+  },
+  {
+   "word": "fischnetz",
+   "pos": "noun",
+   "text": "sieć rybacka"
+  },
+  {
+   "word": "handbesen",
+   "pos": "noun",
+   "text": "zmiotka"
+  },
+  {
+   "word": "feuerlilie",
+   "pos": "noun",
+   "text": "lilia bulwkowata"
+  },
+  {
+   "word": "prägeanstalt",
+   "pos": "noun",
+   "text": "mennica"
+  },
+  {
+   "word": "silberbergwerk",
+   "pos": "noun",
+   "text": "kopalnia srebra"
+  },
+  {
+   "word": "lindwurm",
+   "pos": "noun",
+   "text": "smok (z legend)"
+  },
+  {
+   "word": "langschläferin",
+   "pos": "noun",
+   "text": "śpioch (o kobiecie)"
+  },
+  {
+   "word": "superreich",
+   "pos": "adj",
+   "text": "bardzo bogaty, nieprzyzwoicie bogaty (pot.)"
+  },
+  {
+   "word": "cremeschnitte",
+   "pos": "noun",
+   "text": "kremówka"
+  },
+  {
+   "word": "reisfleisch",
+   "pos": "noun",
+   "text": "potrawka z ryżu i mięsa (reg.)"
+  },
+  {
+   "word": "besucherbereich",
+   "pos": "noun",
+   "text": "strefa dla odwiedzających"
+  },
+  {
+   "word": "gedankenblase",
+   "pos": "noun",
+   "text": "dymek (z myślami postaci)"
+  },
+  {
+   "word": "allgemeinärztin",
+   "pos": "noun",
+   "text": "lekarka ogólna, lekarka rodzinna"
+  },
+  {
+   "word": "windsack",
+   "pos": "noun",
+   "text": "rękaw lotniskowy, wskaźnik wiatru"
+  },
+  {
+   "word": "butterweiche",
+   "pos": "noun",
+   "text": "to, co miękkie jak masło"
+  },
+  {
+   "word": "nachfolgermodell",
+   "pos": "noun",
+   "text": "następca (o modelu), nowszy model"
+  },
+  {
+   "word": "nervenkrieg",
+   "pos": "noun",
+   "text": "wojna nerwów"
+  },
+  {
+   "word": "fracksausen",
+   "pos": "noun",
+   "text": "strach, pietra (pot.)"
+  },
+  {
+   "word": "funkantenne",
+   "pos": "noun",
+   "text": "antena radiowa"
+  },
+  {
+   "word": "kaninchenjagd",
+   "pos": "noun",
+   "text": "polowanie na króliki"
+  },
+  {
+   "word": "doppelwandige",
+   "pos": "noun",
+   "text": "to, co dwuścienne"
+  },
+  {
+   "word": "sitzbezug",
+   "pos": "noun",
+   "text": "pokrowiec na siedzenie"
+  },
+  {
+   "word": "apfelbäckchen",
+   "pos": "noun",
+   "text": "rumiane policzki"
+  },
+  {
+   "word": "tigerauge",
+   "pos": "noun",
+   "text": "tygrysie oko (kamień)"
+  },
+  {
+   "word": "bewegungsunfähige",
+   "pos": "noun",
+   "text": "osoba unieruchomiona, niezdolna do ruchu"
+  },
+  {
+   "word": "langstreckenrakete",
+   "pos": "noun",
+   "text": "pocisk dalekiego zasięgu"
+  },
+  {
+   "word": "ideologin",
+   "pos": "noun",
+   "text": "ideolożka"
+  },
+  {
+   "word": "kapuzenpullover",
+   "pos": "noun",
+   "text": "bluza z kapturem"
+  },
+  {
+   "word": "bezugsfertige",
+   "pos": "noun",
+   "text": "to, co gotowe do zamieszkania"
+  },
+  {
+   "word": "bleifarben",
+   "pos": "adj",
+   "text": "ołowiany, koloru ołowiu"
+  },
+  {
+   "word": "leichenblass",
+   "pos": "adj",
+   "text": "blady jak trup"
+  },
+  {
+   "word": "überschmieren",
+   "pos": "verb",
+   "text": "zamazywać, zamazać, posmarować (z wierzchu)"
+  },
+  {
+   "word": "neunstellig",
+   "pos": "adj",
+   "text": "dziewięciocyfrowy"
+  },
+  {
+   "word": "ausbleichen",
+   "pos": "verb",
+   "text": "blaknąć, wyblaknąć; wybielać, wybielić"
+  },
+  {
+   "word": "flussgrund",
+   "pos": "noun",
+   "text": "dno rzeki"
+  },
+  {
+   "word": "geldverleiherin",
+   "pos": "noun",
+   "text": "pożyczkodawczyni, lichwiarka"
+  },
+  {
+   "word": "panschen",
+   "pos": "verb",
+   "text": "chrzcić, rozcieńczać (wino, mleko); chlapać się (pot.)"
+  },
+  {
+   "word": "sanitätstruppe",
+   "pos": "noun",
+   "text": "oddział sanitarny, służba sanitarna"
+  },
+  {
+   "word": "ausfallstrasse",
+   "pos": "noun",
+   "text": "droga wylotowa (z miasta)"
+  },
+  {
+   "word": "gelaufe",
+   "pos": "noun",
+   "text": "bieganina (pot., pejor.)"
+  },
+  {
+   "word": "ersatzfrau",
+   "pos": "noun",
+   "text": "zastępczyni; kobieta na zastępstwo"
+  },
+  {
+   "word": "riesenweib",
+   "pos": "noun",
+   "text": "olbrzymka, kobieta-olbrzym (pot.)"
+  },
+  {
+   "word": "stelzenläufer",
+   "pos": "noun",
+   "text": "szczudłak (ptak); chodzący na szczudłach"
+  },
+  {
+   "word": "feldpost",
+   "pos": "noun",
+   "text": "poczta polowa"
+  },
+  {
+   "word": "solei",
+   "pos": "noun",
+   "text": "jajko marynowane w solance"
+  },
+  {
+   "word": "startblock",
+   "pos": "noun",
+   "text": "blok startowy"
+  },
+  {
+   "word": "ausdauerndste",
+   "pos": "noun",
+   "text": "najwytrwalszy, najwytrwalsza (osoba)"
+  },
+  {
+   "word": "hochqualitativ",
+   "pos": "adj",
+   "text": "wysokiej jakości"
+  },
+  {
+   "word": "überschallflugzeug",
+   "pos": "noun",
+   "text": "samolot naddźwiękowy"
+  },
+  {
+   "word": "nachhallen",
+   "pos": "verb",
+   "text": "odbijać się echem, pobrzmiewać"
+  },
+  {
+   "word": "schlabbern",
+   "pos": "verb",
+   "text": "chłeptać; jeść niechlujnie (pot.); luźno zwisać (o ubraniu) (pot.)"
+  },
+  {
+   "word": "nachzählungen",
+   "pos": "noun",
+   "text": "ponowne liczenie, przeliczenie (głosów)"
+  },
+  {
+   "word": "charakterschwein",
+   "pos": "noun",
+   "text": "kanalia, łajdak (pot., pejor.)"
+  },
+  {
+   "word": "biberschwanz",
+   "pos": "noun",
+   "text": "ogon bobra; karpiówka (dachówka)"
+  },
+  {
+   "word": "wegbefördern",
+   "pos": "verb",
+   "text": "wywozić, wywieźć, usunąć; awansować (kogoś, by się go pozbyć) (pot.)"
+  },
+  {
+   "word": "wolfsbarsch",
+   "pos": "noun",
+   "text": "labraks (ryba)"
+  },
+  {
+   "word": "flugzeugrumpf",
+   "pos": "noun",
+   "text": "kadłub samolotu"
+  },
+  {
+   "word": "drängend",
+   "pos": "adj",
+   "text": "naglący, palący, pilny"
+  },
+  {
+   "word": "weißdornhecke",
+   "pos": "noun",
+   "text": "żywopłot z głogu"
+  },
+  {
+   "word": "bauleiterin",
+   "pos": "noun",
+   "text": "kierowniczka budowy"
+  },
+  {
+   "word": "hühnerhaut",
+   "pos": "noun",
+   "text": "gęsia skórka (reg.); skóra kurczaka"
+  },
+  {
+   "word": "tyrannenmörder",
+   "pos": "noun",
+   "text": "tyranobójca"
+  },
+  {
+   "word": "gefallsüchtig",
+   "pos": "adj",
+   "text": "zalotny, kokieteryjny; próżny (pejor.)"
+  },
+  {
+   "word": "steinkoralle",
+   "pos": "noun",
+   "text": "koral madreporowy"
+  },
+  {
+   "word": "münzsammlung",
+   "pos": "noun",
+   "text": "kolekcja monet"
+  },
+  {
+   "word": "schneeleopard",
+   "pos": "noun",
+   "text": "irbis, pantera śnieżna"
+  },
+  {
+   "word": "straftäterin",
+   "pos": "noun",
+   "text": "przestępczyni, sprawczyni przestępstwa"
+  },
+  {
+   "word": "leichenschänder",
+   "pos": "noun",
+   "text": "profanator zwłok; nekrofil"
+  },
+  {
+   "word": "herausschmecken",
+   "pos": "verb",
+   "text": "wyczuwać, wyczuć (smak czegoś w potrawie)"
+  },
+  {
+   "word": "donnerbüchse",
+   "pos": "noun",
+   "text": "garłacz; stara strzelba (żart.)"
+  },
+  {
+   "word": "waldig",
+   "pos": "adj",
+   "text": "lesisty, zalesiony"
+  },
+  {
+   "word": "tragflügelboot",
+   "pos": "noun",
+   "text": "wodolot"
+  },
+  {
+   "word": "flittergold",
+   "pos": "noun",
+   "text": "szych, złotko (imitacja złota)"
+  },
+  {
+   "word": "cellospieler",
+   "pos": "noun",
+   "text": "wiolonczelista"
+  },
+  {
+   "word": "weltkriegsgefreiter",
+   "pos": "noun",
+   "text": "starszy szeregowy z czasów wojny światowej (często o Hitlerze) (pejor.)"
+  },
+  {
+   "word": "durchmessen",
+   "pos": "verb",
+   "text": "przemierzać, przemierzyć (przestrzeń) (książk.)"
+  },
+  {
+   "word": "hühnergott",
+   "pos": "noun",
+   "text": "kurzy bożek (kamień z naturalną dziurką)"
+  },
+  {
+   "word": "überschallflug",
+   "pos": "noun",
+   "text": "lot naddźwiękowy"
+  },
+  {
+   "word": "federkern",
+   "pos": "noun",
+   "text": "wkład sprężynowy (materaca, mebli tapicerowanych)"
+  },
+  {
+   "word": "orangenplantage",
+   "pos": "noun",
+   "text": "plantacja pomarańczy"
+  },
+  {
+   "word": "senfsoße",
+   "pos": "noun",
+   "text": "sos musztardowy"
+  },
+  {
+   "word": "weißmetall",
+   "pos": "noun",
+   "text": "biały metal, stop łożyskowy"
+  },
+  {
+   "word": "herzkönig",
+   "pos": "noun",
+   "text": "król kier"
+  },
+  {
+   "word": "rachgierig",
+   "pos": "adj",
+   "text": "mściwy, żądny zemsty"
+  },
+  {
+   "word": "modepüppchen",
+   "pos": "noun",
+   "text": "strojnisia, modnisia (pot., pejor.)"
+  },
+  {
+   "word": "zuckerschote",
+   "pos": "noun",
+   "text": "groszek cukrowy"
+  },
+  {
+   "word": "engelstrompete",
+   "pos": "noun",
+   "text": "brugmansja, anielska trąba (roślina)"
+  },
+  {
+   "word": "gefängniswärterin",
+   "pos": "noun",
+   "text": "strażniczka więzienna"
+  },
+  {
+   "word": "fünfstellig",
+   "pos": "adj",
+   "text": "pięciocyfrowy"
+  },
+  {
+   "word": "biberfell",
+   "pos": "noun",
+   "text": "futro bobra"
+  },
+  {
+   "word": "sauerstoffisotop",
+   "pos": "noun",
+   "text": "izotop tlenu"
+  },
+  {
+   "word": "gesäßbacke",
+   "pos": "noun",
+   "text": "pośladek"
+  },
+  {
+   "word": "einsehbar",
+   "pos": "adj",
+   "text": "widoczny (z zewnątrz); dostępny do wglądu"
+  },
+  {
+   "word": "gepäckablage",
+   "pos": "noun",
+   "text": "półka na bagaż"
+  },
+  {
+   "word": "stabheuschrecke",
+   "pos": "noun",
+   "text": "patyczak"
+  },
+  {
+   "word": "enganliegend",
+   "pos": "adj",
+   "text": "obcisły, przylegający"
+  },
+  {
+   "word": "sauerstoffhaltig",
+   "pos": "adj",
+   "text": "zawierający tlen"
+  },
+  {
+   "word": "berühmtsein",
+   "pos": "noun",
+   "text": "bycie sławnym, sława"
+  },
+  {
+   "word": "lumpenhändler",
+   "pos": "noun",
+   "text": "szmaciarz, handlarz szmatami"
+  },
+  {
+   "word": "landesverräterin",
+   "pos": "noun",
+   "text": "zdrajczyni (kraju)"
+  },
+  {
+   "word": "studienabschluss",
+   "pos": "noun",
+   "text": "ukończenie studiów; dyplom ukończenia studiów"
+  },
+  {
+   "word": "linienführung",
+   "pos": "noun",
+   "text": "przebieg trasy (drogi, linii kolejowej); prowadzenie linii, kreska (w rysunku)"
+  },
+  {
+   "word": "hirnschädigung",
+   "pos": "noun",
+   "text": "uszkodzenie mózgu"
+  },
+  {
+   "word": "schutztruppe",
+   "pos": "noun",
+   "text": "oddział ochronny, siły ochronne; wojska kolonialne Rzeszy Niemieckiej"
+  },
+  {
+   "word": "notstandsgesetze",
+   "pos": "noun",
+   "text": "ustawy o stanie wyjątkowym"
+  },
+  {
+   "word": "beweiserhebung",
+   "pos": "noun",
+   "text": "postępowanie dowodowe, przeprowadzenie dowodów"
+  },
+  {
+   "word": "oberlehrer",
+   "pos": "noun",
+   "text": "starszy nauczyciel, nauczyciel gimnazjalny (przestarz.); pedant, mądrala, moralizator (pejor.)"
+  },
+  {
+   "word": "obergericht",
+   "pos": "noun",
+   "text": "sąd wyższej instancji (reg.)"
+  },
+  {
+   "word": "selbstzufriedenheit",
+   "pos": "noun",
+   "text": "samozadowolenie, zadowolenie z siebie"
+  },
+  {
+   "word": "hirnregionen",
+   "pos": "noun",
+   "text": "obszary mózgu"
+  },
+  {
+   "word": "amtssitz",
+   "pos": "noun",
+   "text": "siedziba (urzędu), rezydencja urzędowa"
+  },
+  {
+   "word": "heilmethoden",
+   "pos": "noun",
+   "text": "metody leczenia"
+  },
+  {
+   "word": "zahlungsziel",
+   "pos": "noun",
+   "text": "termin płatności"
+  },
+  {
+   "word": "druckvorlage",
+   "pos": "noun",
+   "text": "materiał do druku, oryginał drukarski, makieta"
+  },
+  {
+   "word": "räderwerk",
+   "pos": "noun",
+   "text": "mechanizm (z kół zębatych), tryby; machina (np. biurokracji)"
+  },
+  {
+   "word": "justizrat",
+   "pos": "noun",
+   "text": "radca sprawiedliwości, honorowy tytuł prawnika (przestarz.)"
+  },
+  {
+   "word": "randgruppe",
+   "pos": "noun",
+   "text": "grupa marginalna, margines społeczny"
+  },
+  {
+   "word": "passeng",
+   "pos": "adj",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "programmablauf",
+   "pos": "noun",
+   "text": "przebieg programu"
+  },
+  {
+   "word": "standesbeamten",
+   "pos": "noun",
+   "text": "urzędnik stanu cywilnego"
+  },
+  {
+   "word": "leistungsabfall",
+   "pos": "noun",
+   "text": "spadek wydajności, spadek formy"
+  },
+  {
+   "word": "listenpreis",
+   "pos": "noun",
+   "text": "cena katalogowa"
+  },
+  {
+   "word": "landleute",
+   "pos": "noun",
+   "text": "ludność wiejska, wieśniacy, chłopi"
+  },
+  {
+   "word": "lichteinfall",
+   "pos": "noun",
+   "text": "padanie światła, dopływ światła"
+  },
+  {
+   "word": "splittergruppen",
+   "pos": "noun",
+   "text": "odłam, ugrupowanie rozłamowe"
+  },
+  {
+   "word": "landvolk",
+   "pos": "noun",
+   "text": "ludność wiejska, lud wiejski"
+  },
+  {
+   "word": "geräuschkulisse",
+   "pos": "noun",
+   "text": "tło dźwiękowe, odgłosy w tle"
+  },
+  {
+   "word": "fußnähe",
+   "pos": "noun",
+   "text": "bliskość (w zasięgu spaceru)"
+  },
+  {
+   "word": "privatsammler",
+   "pos": "noun",
+   "text": "kolekcjoner prywatny"
+  },
+  {
+   "word": "säurehaltig",
+   "pos": "adj",
+   "text": "zawierający kwas, kwaśny"
+  },
+  {
+   "word": "zehnstellig",
+   "pos": "adj",
+   "text": "dziesięciocyfrowy"
+  },
+  {
+   "word": "nebenmeer",
+   "pos": "noun",
+   "text": "morze przybrzeżne lub śródlądowe (część oceanu)"
+  },
+  {
+   "word": "kaltschale",
+   "pos": "noun",
+   "text": "chłodnik (zwykle słodki, owocowy)"
+  },
+  {
+   "word": "zinnfigur",
+   "pos": "noun",
+   "text": "figurka cynowa"
+  },
+  {
+   "word": "krausen",
+   "pos": "verb",
+   "text": "marszczyć – zmarszczyć; kręcić – skręcić (włosy)"
+  },
+  {
+   "word": "bananensaft",
+   "pos": "noun",
+   "text": "sok bananowy"
+  },
+  {
+   "word": "wohltätigkeitsbasar",
+   "pos": "noun",
+   "text": "kiermasz dobroczynny"
+  },
+  {
+   "word": "silberlegierung",
+   "pos": "noun",
+   "text": "stop srebra"
+  },
+  {
+   "word": "panzermine",
+   "pos": "noun",
+   "text": "mina przeciwpancerna"
+  },
+  {
+   "word": "schnellspanner",
+   "pos": "noun",
+   "text": "zacisk szybkozamykający, szybkozamykacz"
+  },
+  {
+   "word": "anspeien",
+   "pos": "verb",
+   "text": "opluwać – opluć (książk.)"
+  },
+  {
+   "word": "hausparty",
+   "pos": "noun",
+   "text": "domówka (pot.), impreza domowa"
+  },
+  {
+   "word": "bügeltisch",
+   "pos": "noun",
+   "text": "deska do prasowania"
+  },
+  {
+   "word": "sechsstündig",
+   "pos": "adj",
+   "text": "sześciogodzinny"
+  },
+  {
+   "word": "musikantenknochen",
+   "pos": "noun",
+   "text": "czułe miejsce na łokciu (pot.)"
+  },
+  {
+   "word": "blechschmied",
+   "pos": "noun",
+   "text": "blacharz"
+  },
+  {
+   "word": "sturmwetter",
+   "pos": "noun",
+   "text": "burzowa pogoda, sztormowa pogoda"
+  },
+  {
+   "word": "schwabbeln",
+   "pos": "verb",
+   "text": "trząść się, chybotać się (pot.); polerować – wypolerować (tech.)"
+  },
+  {
+   "word": "offenbarungseid",
+   "pos": "noun",
+   "text": "przysięga o wyjawieniu majątku (praw.); przyznanie się do porażki, bankructwo (przen.)"
+  },
+  {
+   "word": "enthaarungsmittel",
+   "pos": "noun",
+   "text": "środek do depilacji, depilator"
+  },
+  {
+   "word": "senfgurke",
+   "pos": "noun",
+   "text": "ogórek konserwowy z gorczycą"
+  },
+  {
+   "word": "mundharmonikaspieler",
+   "pos": "noun",
+   "text": "harmonijkarz"
+  },
+  {
+   "word": "leckermaul",
+   "pos": "noun",
+   "text": "łasuch (pot.)"
+  },
+  {
+   "word": "missetäterin",
+   "pos": "noun",
+   "text": "złoczyńczyni, winowajczyni (książk.)"
+  },
+  {
+   "word": "bibelfest",
+   "pos": "adj",
+   "text": "dobrze znający Biblię"
+  },
+  {
+   "word": "kalorienreiche",
+   "pos": "noun",
+   "text": "coś kalorycznego, kaloryczne jedzenie"
+  },
+  {
+   "word": "hinunterziehen",
+   "pos": "verb",
+   "text": "ściągać – ściągnąć w dół; schodzić, ciągnąć się w dół"
+  },
+  {
+   "word": "aufgetaute",
+   "pos": "noun",
+   "text": "coś rozmrożonego"
+  },
+  {
+   "word": "draufhalten",
+   "pos": "verb",
+   "text": "przykładać – przyłożyć (coś do czegoś); celować, mierzyć (w coś)"
+  },
+  {
+   "word": "bronzefarben",
+   "pos": "adj",
+   "text": "koloru brązu, brązowy (jak brąz)"
+  },
+  {
+   "word": "verbrenner",
+   "pos": "noun",
+   "text": "samochód spalinowy, silnik spalinowy (pot.); palnik"
+  },
+  {
+   "word": "tatsachenverdrehung",
+   "pos": "noun",
+   "text": "przekręcanie faktów"
+  },
+  {
+   "word": "feldblumenstrauß",
+   "pos": "noun",
+   "text": "bukiet polnych kwiatów"
+  },
+  {
+   "word": "lügenbold",
+   "pos": "noun",
+   "text": "kłamczuch (pot., pejor.)"
+  },
+  {
+   "word": "linksdrehend",
+   "pos": "adj",
+   "text": "lewoskrętny"
+  },
+  {
+   "word": "steigrohr",
+   "pos": "noun",
+   "text": "rura wznośna, pion"
+  },
+  {
+   "word": "bubenstreich",
+   "pos": "noun",
+   "text": "psota, sztubacki wybryk"
+  },
+  {
+   "word": "vogelkirsche",
+   "pos": "noun",
+   "text": "czereśnia ptasia, trześnia"
+  },
+  {
+   "word": "fahruntauglich",
+   "pos": "adj",
+   "text": "niezdolny do prowadzenia pojazdu"
+  },
+  {
+   "word": "wärmebild",
+   "pos": "noun",
+   "text": "obraz termowizyjny, termogram"
+  },
+  {
+   "word": "hochreaktiv",
+   "pos": "adj",
+   "text": "wysoce reaktywny"
+  },
+  {
+   "word": "kirchenturm",
+   "pos": "noun",
+   "text": "wieża kościelna"
+  },
+  {
+   "word": "kartoffelacker",
+   "pos": "noun",
+   "text": "pole ziemniaków, kartoflisko"
+  },
+  {
+   "word": "ausklappbar",
+   "pos": "adj",
+   "text": "rozkładany, wysuwany"
+  },
+  {
+   "word": "verzanken",
+   "pos": "verb",
+   "text": "kłócić się – pokłócić się (pot.)"
+  },
+  {
+   "word": "amoklaufen",
+   "pos": "noun",
+   "text": "wpadanie w amok, szał zabijania"
+  },
+  {
+   "word": "knalleng",
+   "pos": "adj",
+   "text": "bardzo obcisły, opięty (pot.)"
+  },
+  {
+   "word": "täppisch",
+   "pos": "adj",
+   "text": "niezdarny, niezgrabny"
+  },
+  {
+   "word": "schimmlige",
+   "pos": "noun",
+   "text": "coś spleśniałego"
+  },
+  {
+   "word": "vorglühen",
+   "pos": "verb",
+   "text": "podgrzewać – podgrzać (świece żarowe w dieslu); robić bifor, pić przed imprezą (pot.)"
+  },
+  {
+   "word": "schleißen",
+   "pos": "verb",
+   "text": "drzeć (pierze); łupać, rozszczepiać (przestarz.)"
+  },
+  {
+   "word": "ostmark",
+   "pos": "noun",
+   "text": "marka wschodnioniemiecka (pot.); marchia wschodnia (hist.)"
+  },
+  {
+   "word": "berufsmusikerin",
+   "pos": "noun",
+   "text": "zawodowa muzyczka"
+  },
+  {
+   "word": "gewürzkraut",
+   "pos": "noun",
+   "text": "zioło przyprawowe"
+  },
+  {
+   "word": "stahlplättchen",
+   "pos": "noun",
+   "text": "stalowa płytka, blaszka"
+  },
+  {
+   "word": "fleischfarben",
+   "pos": "adj",
+   "text": "cielisty"
+  },
+  {
+   "word": "herausschmeißen",
+   "pos": "verb",
+   "text": "wyrzucać – wyrzucić (pot.)"
+  },
+  {
+   "word": "ewiglich",
+   "pos": "adj",
+   "text": "wieczny, wiekuisty (książk.)"
+  },
+  {
+   "word": "mondsüchtige",
+   "pos": "noun",
+   "text": "lunatyk, lunatyczka"
+  },
+  {
+   "word": "stahllegierung",
+   "pos": "noun",
+   "text": "stal stopowa, stop stali"
+  },
+  {
+   "word": "nachdurst",
+   "pos": "noun",
+   "text": "pragnienie na kacu (pot.)"
+  },
+  {
+   "word": "trachtenkleid",
+   "pos": "noun",
+   "text": "suknia ludowa, strój ludowy"
+  },
+  {
+   "word": "preisverdächtig",
+   "pos": "adj",
+   "text": "godny nagrody (pot.)"
+  },
+  {
+   "word": "flughund",
+   "pos": "noun",
+   "text": "rudawka, nietoperz owocożerny (rudawkowate)"
+  },
+  {
+   "word": "plattfüßig",
+   "pos": "adj",
+   "text": "płaskostopy"
+  },
+  {
+   "word": "nasenbär",
+   "pos": "noun",
+   "text": "ostronos"
+  },
+  {
+   "word": "unzüchtigkeiten",
+   "pos": "noun",
+   "text": "nieprzyzwoitości, sprośności"
+  },
+  {
+   "word": "holzmesser",
+   "pos": "noun",
+   "text": "drewniany nóż"
+  },
+  {
+   "word": "bandsalat",
+   "pos": "noun",
+   "text": "splątana taśma (w kasecie) (pot.)"
+  },
+  {
+   "word": "benzinuhr",
+   "pos": "noun",
+   "text": "wskaźnik paliwa (pot.)"
+  },
+  {
+   "word": "lutherbibel",
+   "pos": "noun",
+   "text": "Biblia Lutra"
+  },
+  {
+   "word": "elchgeweih",
+   "pos": "noun",
+   "text": "poroże łosia"
+  },
+  {
+   "word": "nachbleiben",
+   "pos": "verb",
+   "text": "zostawać – zostać (w tyle, po lekcjach) (reg.)"
+  },
+  {
+   "word": "langleine",
+   "pos": "noun",
+   "text": "takla, sznur haczykowy; długa smycz"
+  },
+  {
+   "word": "tautröpfchen",
+   "pos": "noun",
+   "text": "kropelka rosy"
+  },
+  {
+   "word": "deprimierende",
+   "pos": "noun",
+   "text": "coś przygnębiającego"
+  },
+  {
+   "word": "exklusivmeldung",
+   "pos": "noun",
+   "text": "wiadomość na wyłączność"
+  },
+  {
+   "word": "dauergeschwindigkeit",
+   "pos": "noun",
+   "text": "prędkość ciągła (utrzymywana długo)"
+  },
+  {
+   "word": "weiterkönnen",
+   "pos": "verb",
+   "text": "móc iść dalej, móc kontynuować (pot.)"
+  },
+  {
+   "word": "schwachsichtig",
+   "pos": "adj",
+   "text": "niedowidzący, słabowidzący"
+  },
+  {
+   "word": "vorherberechnen",
+   "pos": "verb",
+   "text": "obliczać – obliczyć z góry"
+  },
+  {
+   "word": "taktieren",
+   "pos": "verb",
+   "text": "postępować taktycznie, lawirować"
+  },
+  {
+   "word": "feuerturm",
+   "pos": "noun",
+   "text": "latarnia morska (przestarz.)"
+  },
+  {
+   "word": "fischartige",
+   "pos": "noun",
+   "text": "coś rybopodobnego"
+  },
+  {
+   "word": "wäscheliste",
+   "pos": "noun",
+   "text": "spis bielizny (do prania)"
+  },
+  {
+   "word": "pudelnackt",
+   "pos": "adj",
+   "text": "golusieńki, zupełnie nagi (pot.)"
+  },
+  {
+   "word": "direktsendung",
+   "pos": "noun",
+   "text": "transmisja na żywo"
+  },
+  {
+   "word": "hausbesetzerin",
+   "pos": "noun",
+   "text": "skłoterka, dzika lokatorka"
+  },
+  {
+   "word": "mähdrescherfahrer",
+   "pos": "noun",
+   "text": "kombajnista"
+  },
+  {
+   "word": "handelsgut",
+   "pos": "noun",
+   "text": "towar (handlowy)"
+  },
+  {
+   "word": "mehlschwalbe",
+   "pos": "noun",
+   "text": "oknówka"
+  },
+  {
+   "word": "milchkarton",
+   "pos": "noun",
+   "text": "karton po mleku, karton mleka"
+  },
+  {
+   "word": "tanzball",
+   "pos": "noun",
+   "text": "bal (taneczny)"
+  },
+  {
+   "word": "todlangweilige",
+   "pos": "noun",
+   "text": "coś śmiertelnie nudnego"
+  },
+  {
+   "word": "frachtzug",
+   "pos": "noun",
+   "text": "pociąg towarowy"
+  },
+  {
+   "word": "schlammschicht",
+   "pos": "noun",
+   "text": "warstwa mułu, warstwa błota"
+  },
+  {
+   "word": "lindgrün",
+   "pos": "adj",
+   "text": "jasnozielony, limonkowy"
+  },
+  {
+   "word": "kommuniqué",
+   "pos": "noun",
+   "text": "komunikat (oficjalny)"
+  },
+  {
+   "word": "mittelgewichtler",
+   "pos": "noun",
+   "text": "zawodnik wagi średniej (sport.)"
+  },
+  {
+   "word": "achtstellige",
+   "pos": "noun",
+   "text": "ośmiocyfrowa liczba, ośmiocyfrowa kwota"
+  },
+  {
+   "word": "splitt",
+   "pos": "noun",
+   "text": "grys, kliniec"
+  },
+  {
+   "word": "essigfliege",
+   "pos": "noun",
+   "text": "muszka owocowa, octówka"
+  },
+  {
+   "word": "hauptdurchgangsstraßen",
+   "pos": "noun",
+   "text": "główne drogi przelotowe"
+  },
+  {
+   "word": "tropenfrucht",
+   "pos": "noun",
+   "text": "owoc tropikalny"
+  },
+  {
+   "word": "dazwischenwerfen",
+   "pos": "verb",
+   "text": "wtrącać – wtrącić (uwagę); rzucać – rzucić (między)"
+  },
+  {
+   "word": "ostchinesische",
+   "pos": "noun",
+   "text": "wschodniochiński (Morze Wschodniochińskie)"
+  },
+  {
+   "word": "wärmeverlust",
+   "pos": "noun",
+   "text": "strata ciepła"
+  },
+  {
+   "word": "lachlustig",
+   "pos": "adj",
+   "text": "skory do śmiechu"
+  },
+  {
+   "word": "erdähnlich",
+   "pos": "adj",
+   "text": "ziemiopodobny, podobny do Ziemi"
+  },
+  {
+   "word": "zahnklempner",
+   "pos": "noun",
+   "text": "dentysta (pot., żart.)"
+  },
+  {
+   "word": "himmelsschreiber",
+   "pos": "noun",
+   "text": "samolot piszący dymem na niebie"
+  },
+  {
+   "word": "verdienerin",
+   "pos": "noun",
+   "text": "zarabiająca; żywicielka (rodziny)"
+  },
+  {
+   "word": "festbacken",
+   "pos": "verb",
+   "text": "przywierać – przywrzeć, przypiekać się"
+  },
+  {
+   "word": "bärendreck",
+   "pos": "noun",
+   "text": "lukrecja (reg.)"
+  },
+  {
+   "word": "doppelwandig",
+   "pos": "adj",
+   "text": "dwuścienny, o podwójnych ściankach"
+  },
+  {
+   "word": "fischgabel",
+   "pos": "noun",
+   "text": "widelec do ryb; oścień"
+  },
+  {
+   "word": "menschenfressende",
+   "pos": "noun",
+   "text": "ludożerca, ludożerczyni"
+  },
+  {
+   "word": "trägerlos",
+   "pos": "adj",
+   "text": "bez ramiączek"
+  },
+  {
+   "word": "trojanerin",
+   "pos": "noun",
+   "text": "Trojanka"
+  },
+  {
+   "word": "riesenkäfer",
+   "pos": "noun",
+   "text": "olbrzymi chrząszcz; rohatyniec (zool.)"
+  },
+  {
+   "word": "taktikerin",
+   "pos": "noun",
+   "text": "taktyczka"
+  },
+  {
+   "word": "weiterverarbeitet",
+   "pos": "adj",
+   "text": "przetworzony"
+  },
+  {
+   "word": "trompetenspieler",
+   "pos": "noun",
+   "text": "trębacz"
+  },
+  {
+   "word": "insektenbiss",
+   "pos": "noun",
+   "text": "ukąszenie owada"
+  },
+  {
+   "word": "siebenstellige",
+   "pos": "noun",
+   "text": "siedmiocyfrowa liczba, siedmiocyfrowa kwota"
+  },
+  {
+   "word": "kupferglanz",
+   "pos": "noun",
+   "text": "chalkozyn"
+  },
+  {
+   "word": "fliederbeere",
+   "pos": "noun",
+   "text": "owoc czarnego bzu (reg.)"
+  },
+  {
+   "word": "dahaben",
+   "pos": "verb",
+   "text": "mieć (pod ręką, na stanie); mieć (gościa) u siebie (pot.)"
+  },
+  {
+   "word": "fortschleifen",
+   "pos": "verb",
+   "text": "wlec, odciągać – odciągnąć (wlokąc)"
+  },
+  {
+   "word": "stellmesser",
+   "pos": "noun",
+   "text": "nóż składany (z blokadą ostrza)"
+  },
+  {
+   "word": "schmalzige",
+   "pos": "noun",
+   "text": "coś ckliwego"
+  },
+  {
+   "word": "untenherum",
+   "pos": "adv",
+   "text": "na dole, od dołu; w kroczu (pot.)"
+  },
+  {
+   "word": "aufbetten",
+   "pos": "verb",
+   "text": "słać – posłać łóżko (reg.)"
+  },
+  {
+   "word": "wallen",
+   "pos": "noun",
+   "text": "wrzenie, kipienie; falowanie"
+  },
+  {
+   "word": "glücksbringerin",
+   "pos": "noun",
+   "text": "osoba przynosząca szczęście (o kobiecie)"
+  },
+  {
+   "word": "hochzeitlich",
+   "pos": "adj",
+   "text": "weselny, ślubny"
+  },
+  {
+   "word": "magneteisenerz",
+   "pos": "noun",
+   "text": "magnetyt"
+  },
+  {
+   "word": "naseweis",
+   "pos": "noun",
+   "text": "mądrala, wszędobylski (pot.)"
+  },
+  {
+   "word": "puffmais",
+   "pos": "noun",
+   "text": "popcorn, prażona kukurydza"
+  },
+  {
+   "word": "sicherheitsverschluss",
+   "pos": "noun",
+   "text": "zamknięcie zabezpieczające, zapięcie zabezpieczające"
+  },
+  {
+   "word": "schiffsunfall",
+   "pos": "noun",
+   "text": "wypadek statku, katastrofa morska"
+  },
+  {
+   "word": "gotin",
+   "pos": "noun",
+   "text": "Gotka"
+  },
+  {
+   "word": "unglücksort",
+   "pos": "noun",
+   "text": "miejsce wypadku, miejsce katastrofy"
+  },
+  {
+   "word": "zieherin",
+   "pos": "noun",
+   "text": "ta, która ciągnie"
+  },
+  {
+   "word": "hierherum",
+   "pos": "adv",
+   "text": "gdzieś tutaj, w tej okolicy (pot.)"
+  },
+  {
+   "word": "scheibenhonig",
+   "pos": "noun",
+   "text": "miód w plastrach; kurczę!, kurde! (pot., euf.)"
+  },
+  {
+   "word": "salzfässchen",
+   "pos": "noun",
+   "text": "solniczka"
+  },
+  {
+   "word": "ohrenwärmer",
+   "pos": "noun",
+   "text": "nauszniki"
+  },
+  {
+   "word": "libellenflügel",
+   "pos": "noun",
+   "text": "skrzydło ważki"
+  },
+  {
+   "word": "totstechen",
+   "pos": "verb",
+   "text": "zakłuć, zadźgać (nożem)"
+  },
+  {
+   "word": "hineinwollen",
+   "pos": "verb",
+   "text": "chcieć wejść (do środka) (pot.)"
+  },
+  {
+   "word": "altreich",
+   "pos": "noun",
+   "text": "Stara Rzesza (Niemcy w granicach sprzed 1938) (hist.)"
+  },
+  {
+   "word": "fußwurzel",
+   "pos": "noun",
+   "text": "stęp (anat.)"
+  },
+  {
+   "word": "rauskönnen",
+   "pos": "verb",
+   "text": "móc wyjść (na zewnątrz) (pot.)"
+  },
+  {
+   "word": "sopranist",
+   "pos": "noun",
+   "text": "sopranista"
+  },
+  {
+   "word": "verfeindet",
+   "pos": "adj",
+   "text": "skłócony, zwaśniony"
+  },
+  {
+   "word": "stupsnasig",
+   "pos": "adj",
+   "text": "z zadartym noskiem"
+  },
+  {
+   "word": "späherin",
+   "pos": "noun",
+   "text": "zwiadowczyni"
+  },
+  {
+   "word": "kampflustige",
+   "pos": "noun",
+   "text": "zadziora, ktoś wojowniczy"
+  },
+  {
+   "word": "schlangengurke",
+   "pos": "noun",
+   "text": "ogórek wężowy (długi, szklarniowy)"
+  },
+  {
+   "word": "hinabklettern",
+   "pos": "verb",
+   "text": "schodzić – zejść, złazić – zleźć (wspinając się w dół)"
+  },
+  {
+   "word": "nasenaffe",
+   "pos": "noun",
+   "text": "nosacz"
+  },
+  {
+   "word": "ausschlecken",
+   "pos": "verb",
+   "text": "wylizywać – wylizać (reg.)"
+  },
+  {
+   "word": "tischgedeck",
+   "pos": "noun",
+   "text": "nakrycie stołu"
+  },
+  {
+   "word": "augenbelastung",
+   "pos": "noun",
+   "text": "obciążenie wzroku, zmęczenie oczu"
+  },
+  {
+   "word": "nachgebühr",
+   "pos": "noun",
+   "text": "dopłata (pocztowa), opłata dodatkowa"
+  },
+  {
+   "word": "rosenstrauß",
+   "pos": "noun",
+   "text": "bukiet róż"
+  },
+  {
+   "word": "halbflüssig",
+   "pos": "adj",
+   "text": "półpłynny"
+  },
+  {
+   "word": "knollenförmig",
+   "pos": "adj",
+   "text": "bulwiasty"
+  },
+  {
+   "word": "katzenzunge",
+   "pos": "noun",
+   "text": "kocie języczki (czekoladki); język kota"
+  },
+  {
+   "word": "stärkehaltige",
+   "pos": "noun",
+   "text": "coś skrobiowego, pokarm skrobiowy"
+  },
+  {
+   "word": "durchrasseln",
+   "pos": "verb",
+   "text": "oblewać – oblać (egzamin), przepadać – przepaść (na egzaminie) (pot.)"
+  },
+  {
+   "word": "ausbitten",
+   "pos": "verb",
+   "text": "domagać się, prosić – poprosić (stanowczo) (sich etw. ausbitten)"
+  },
+  {
+   "word": "satthaben",
+   "pos": "verb",
+   "text": "mieć dość (pot.)"
+  },
+  {
+   "word": "hochstapeln",
+   "pos": "verb",
+   "text": "podawać się za kogoś, uprawiać hochsztaplerkę; przechwalać się, udawać kogoś ważnego (pot.)"
+  },
+  {
+   "word": "abschweifende",
+   "pos": "noun",
+   "text": "to, co odbiega od tematu, dygresje"
+  },
+  {
+   "word": "orangefarbig",
+   "pos": "adj",
+   "text": "pomarańczowy"
+  },
+  {
+   "word": "kiefernast",
+   "pos": "noun",
+   "text": "gałąź sosny"
+  },
+  {
+   "word": "schrotthandel",
+   "pos": "noun",
+   "text": "handel złomem; skup złomu"
+  },
+  {
+   "word": "hundshai",
+   "pos": "noun",
+   "text": "rekin z gatunku Galeorhinus galeus (zool.)"
+  },
+  {
+   "word": "halsbruch",
+   "pos": "noun",
+   "text": "złamanie karku"
+  },
+  {
+   "word": "antimagnetisch",
+   "pos": "adj",
+   "text": "antymagnetyczny"
+  },
+  {
+   "word": "uhrzeiger",
+   "pos": "noun",
+   "text": "wskazówka zegara"
+  },
+  {
+   "word": "spitzentyp",
+   "pos": "noun",
+   "text": "świetny gość, ekstra facet (pot.)"
+  },
+  {
+   "word": "superoxyd",
+   "pos": "noun",
+   "text": "nadtlenek, ponadtlenek (przestarz.)"
+  },
+  {
+   "word": "abendgrauen",
+   "pos": "noun",
+   "text": "zmierzch, zmrok"
+  },
+  {
+   "word": "laubabwerfend",
+   "pos": "adj",
+   "text": "zrzucający liście (na zimę)"
+  },
+  {
+   "word": "niederschauen",
+   "pos": "verb",
+   "text": "patrzeć – spojrzeć w dół (książk.)"
+  },
+  {
+   "word": "kakaomilch",
+   "pos": "noun",
+   "text": "mleko kakaowe, kakao (napój)"
+  },
+  {
+   "word": "heranhalten",
+   "pos": "verb",
+   "text": "przykładać – przyłożyć, przystawiać – przystawić"
+  },
+  {
+   "word": "muttererde",
+   "pos": "noun",
+   "text": "wierzchnia warstwa gleby, próchnica; ziemia ojczysta (książk.)"
+  },
+  {
+   "word": "eiterfluss",
+   "pos": "noun",
+   "text": "ropotok"
+  },
+  {
+   "word": "notgeld",
+   "pos": "noun",
+   "text": "pieniądz zastępczy (kryzysowy)"
+  },
+  {
+   "word": "loskönnen",
+   "pos": "verb",
+   "text": "móc wyjść, móc ruszyć (pot.)"
+  },
+  {
+   "word": "überheben",
+   "pos": "verb",
+   "text": "nadźwigać się, przeciążyć się; wywyższać się (książk.); zwalniać – zwolnić (z czegoś) (książk.)"
+  },
+  {
+   "word": "burgverwalter",
+   "pos": "noun",
+   "text": "zarządca zamku, kasztelan"
+  },
+  {
+   "word": "eibenbaum",
+   "pos": "noun",
+   "text": "cis"
+  },
+  {
+   "word": "dienstalter",
+   "pos": "noun",
+   "text": "staż pracy, staż służby"
+  },
+  {
+   "word": "nennleistung",
+   "pos": "noun",
+   "text": "moc znamionowa, moc nominalna"
+  },
+  {
+   "word": "druckkosten",
+   "pos": "noun",
+   "text": "koszty druku"
+  },
+  {
+   "word": "tragwerk",
+   "pos": "noun",
+   "text": "konstrukcja nośna; płat nośny (samolotu)"
+  },
+  {
+   "word": "übersättigung",
+   "pos": "noun",
+   "text": "przesycenie (też roztworu); przesyt"
+  },
+  {
+   "word": "titelgeschichte",
+   "pos": "noun",
+   "text": "temat z okładki, artykuł okładkowy (w czasopiśmie)"
+  },
+  {
+   "word": "handwagen",
+   "pos": "noun",
+   "text": "wózek ręczny"
+  },
+  {
+   "word": "prokurator",
+   "pos": "noun",
+   "text": "prokurator (namiestnik prowincji w starożytnym Rzymie); prokurator (dostojnik Republiki Weneckiej); zarządca majątku klasztoru"
+  },
+  {
+   "word": "druckmaschinen",
+   "pos": "noun",
+   "text": "maszyna drukarska"
+  },
+  {
+   "word": "vorgesetze",
+   "pos": "noun",
+   "text": "przełożony, zwierzchnik"
+  },
+  {
+   "word": "haupthandlung",
+   "pos": "noun",
+   "text": "główny wątek, główna akcja (utworu)"
+  },
+  {
+   "word": "mobilfunkanbieter",
+   "pos": "noun",
+   "text": "operator sieci komórkowej"
+  },
+  {
+   "word": "wohnquartiere",
+   "pos": "noun",
+   "text": "osiedle mieszkaniowe, dzielnica mieszkaniowa"
+  },
+  {
+   "word": "herzbeschwerden",
+   "pos": "noun",
+   "text": "dolegliwości sercowe"
+  },
+  {
+   "word": "geschäftsmäßig",
+   "pos": "adj",
+   "text": "rzeczowy, służbowy, oficjalny (o tonie); zawodowy, zarobkowy"
+  },
+  {
+   "word": "neuerscheinung",
+   "pos": "noun",
+   "text": "nowość (wydawnicza, płytowa)"
+  },
+  {
+   "word": "parkanlage",
+   "pos": "noun",
+   "text": "park, teren parkowy, zieleniec"
+  },
+  {
+   "word": "schaubilder",
+   "pos": "noun",
+   "text": "wykres, diagram, schemat"
+  },
+  {
+   "word": "lehrgeld",
+   "pos": "noun",
+   "text": "frycowe (zapłacić frycowe); opłata za naukę zawodu (przestarz.)"
+  },
+  {
+   "word": "stromkosten",
+   "pos": "noun",
+   "text": "koszty prądu, koszty energii elektrycznej"
+  },
+  {
+   "word": "studentenwerk",
+   "pos": "noun",
+   "text": "studencka instytucja socjalna (akademiki, stołówki, stypendia)"
+  },
+  {
+   "word": "fallhöhe",
+   "pos": "noun",
+   "text": "wysokość spadania, wysokość upadku"
+  },
+  {
+   "word": "marsfeld",
+   "pos": "noun",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "mitbegründen",
+   "pos": "verb",
+   "text": "współzakładać, być współzałożycielem"
+  },
+  {
+   "word": "einwanderinnen",
+   "pos": "noun",
+   "text": "imigrantka"
+  },
+  {
+   "word": "befreiungsfront",
+   "pos": "noun",
+   "text": "front wyzwolenia (organizacja)"
+  },
+  {
+   "word": "bezugsbasis",
+   "pos": "noun",
+   "text": "podstawa odniesienia, baza odniesienia"
+  },
+  {
+   "word": "überflüssigkeit",
+   "pos": "noun",
+   "text": "zbędność, niepotrzebność"
+  },
+  {
+   "word": "auffanglager",
+   "pos": "noun",
+   "text": "obóz przejściowy, ośrodek recepcyjny (dla uchodźców)"
+  },
+  {
+   "word": "bauingenieurwesen",
+   "pos": "noun",
+   "text": "inżynieria budowlana, budownictwo (dziedzina)"
+  },
+  {
+   "word": "büchergilde",
+   "pos": "noun",
+   "skip": "имя собственное, склейка или опечатка субтитров — не нарицательное слово (22.12)"
+  },
+  {
+   "word": "kontaktaufnahmen",
+   "pos": "noun",
+   "text": "nawiązanie kontaktu"
+  },
+  {
+   "word": "höchstpreis",
+   "pos": "noun",
+   "text": "cena maksymalna, najwyższa cena"
   }
  ]
 }
