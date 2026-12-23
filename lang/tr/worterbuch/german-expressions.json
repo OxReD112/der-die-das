@@ -5441,5 +5441,25 @@
   ],
   "_src": "72eb2418",
   "_src_reader": "1e76518a"
+ },
+ "expression-582": {
+  "translation_tr": "(bir şeyde) ısrar etmek, dediğinden dönmemek, (bir şeyden) vazgeçmemek",
+  "example_tr": "Bütün itirazlara rağmen kararından vazgeçmedi.",
+  "notes_tr": [
+   "Sıklıkla: bei seiner Meinung bleiben — fikrinden dönmemek; bei der Wahrheit bleiben — doğruyu söylemek. dabei ile ayrı yazılır: Er bleibt dabei, dass er gewonnen hat. — Kazandığı konusunda ısrar ediyor. Ich bleibe dabei: … — Israr ediyorum: …",
+   "Karıştırılmamalı: dabeibleiben (bitişik yazılır) — sürdürmek, (bir uğraşı) bırakmamak, katılımcı olarak kalmak: Sie hat mit dem Training begonnen, ist aber nicht dabeigeblieben. bei jdm. bleiben — birinde, birinin yanında kalmak (Ich bleibe heute bei meinen Eltern)."
+  ],
+  "_src": "eb1b538f",
+  "_src_reader": "d4413d5a"
+ },
+ "expression-583": {
+  "translation_tr": "karar verildi, geçerliliğini koruyor, hiçbir şey değişmiyor",
+  "example_tr": "Saat sekizde garda buluşuyoruz — kararlaştırıldı.",
+  "notes_tr": [
+   "Vurguyla: Dabei bleibt es! — Böyle kalacak! Sıklıkla devamıyla: Es bleibt dabei, dass wir am Montag fahren. — Karar geçerli: pazartesi gidiyoruz. Es bleibt nicht dabei — iş bununla bitmeyecek, devamı gelecek.",
+   "Karıştırılmamalı: bei etw. bleiben / dabei bleiben (özne bir kişi olduğunda) — dediğinden dönmemek: Er bleibt dabei, dass er gewonnen hat. — Kazandığı konusunda ısrar ediyor. dabeibleiben (bitişik yazılır) — sürdürmek, (bir uğraşı) bırakmamak: Sie ist beim Training dabeigeblieben."
+  ],
+  "_src": "74ea139f",
+  "_src_reader": "dae85271"
  }
 }

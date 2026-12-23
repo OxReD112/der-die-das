@@ -5441,5 +5441,25 @@
   ],
   "_src": "72eb2418",
   "_src_reader": "1e76518a"
+ },
+ "expression-582": {
+  "translation_pl": "obstawać (przy czymś), trwać przy swoim, nie odstępować (od czegoś)",
+  "example_pl": "Mimo wszystkich zastrzeżeń pozostała przy swojej decyzji.",
+  "notes_pl": [
+   "Często: bei seiner Meinung bleiben — pozostać przy swoim zdaniu; bei der Wahrheit bleiben — mówić prawdę. Z dabei — osobno: Er bleibt dabei, dass er gewonnen hat. — Upiera się, że wygrał. Ich bleibe dabei: … — Obstaję przy tym: …",
+   "Nie mylić: dabeibleiben (łącznie) — kontynuować, nie rzucać (zajęcia), pozostać uczestnikiem: Sie hat mit dem Training begonnen, ist aber nicht dabeigeblieben. bei jdm. bleiben — zostać u kogoś, przy kimś (Ich bleibe heute bei meinen Eltern)."
+  ],
+  "_src": "eb1b538f",
+  "_src_reader": "d4413d5a"
+ },
+ "expression-583": {
+  "translation_pl": "postanowione, aktualne, nic się nie zmienia",
+  "example_pl": "Spotykamy się o ósmej na dworcu — postanowione.",
+  "notes_pl": [
+   "Z naciskiem: Dabei bleibt es! — Tak zostanie! Często z dalszym ciągiem: Es bleibt dabei, dass wir am Montag fahren. — Nadal aktualne: jedziemy w poniedziałek. Es bleibt nicht dabei — na tym się nie skończy, będzie coś jeszcze.",
+   "Nie mylić: bei etw. bleiben / dabei bleiben (gdy podmiotem jest osoba) — obstawać przy swoim: Er bleibt dabei, dass er gewonnen hat. — Upiera się, że wygrał. dabeibleiben (łącznie) — kontynuować, nie rzucać (zajęcia): Sie ist beim Training dabeigeblieben."
+  ],
+  "_src": "74ea139f",
+  "_src_reader": "dae85271"
  }
 }
