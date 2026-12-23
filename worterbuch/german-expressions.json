@@ -88622,5 +88622,98 @@
       ],
       "negative": []
     }
+  },
+  {
+    "id": "expression-581",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "erhalten bleiben",
+    "translation_ru": "сохраняться, оставаться в целости, уцелеть",
+    "translation_en": "to be preserved, to remain intact, to survive",
+    "example_de": "Von der alten Stadtmauer ist nur ein kurzes Stück erhalten geblieben.",
+    "example_ru": "От старой городской стены уцелел только короткий участок.",
+    "example_en": "Only a short stretch of the old town wall has survived.",
+    "notes_ru": [
+      "erhalten здесь — Partizip II от erhalten «сохранять», не «получать». Perfekt с sein: ist erhalten geblieben. Близко: erhalten sein — сохраниться (Das Original ist nicht erhalten. — Оригинал не сохранился); etw. erhalten — сохранять, поддерживать (den Frieden erhalten)."
+    ],
+    "notes_en": [
+      "erhalten here is the Partizip II of erhalten «to preserve», not «to receive». Perfekt with sein: ist erhalten geblieben. Similar: erhalten sein — to have survived (Das Original ist nicht erhalten. — The original has not survived); etw. erhalten — to preserve, to maintain (den Frieden erhalten)."
+    ],
+    "related_ids": [
+      "verb-097"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/erhalten",
+    "source": "Duden, erhalten: Rechtschreibung «erhalten bleiben»; Bedeutung 2 «in seinem Bestand, Zustand bewahren» (davon ist nicht mehr viel erhalten).",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "erhalten",
+              "Erhalten"
+            ],
+            "not_after": [
+              "zu"
+            ]
+          },
+          {
+            "form": [
+              "{bleiben}",
+              "gebliebene",
+              "gebliebenen",
+              "gebliebener",
+              "gebliebenes",
+              "gebliebenem"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "no_coordinator_between": true,
+        "no_finite_between": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{bleiben}",
+              "gebliebene",
+              "gebliebenen",
+              "gebliebener",
+              "gebliebenes",
+              "gebliebenem"
+            ]
+          },
+          {
+            "form": [
+              "erhalten",
+              "Erhalten"
+            ],
+            "not_after": [
+              "zu"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "no_coordinator_between": true,
+        "no_finite_between": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Das Gebäude bleibt erhalten.",
+        "Die Fresken sind erhalten geblieben.",
+        "Es muss erhalten bleiben."
+      ],
+      "negative": [
+        "Wir haben das Paket erhalten, bleiben aber skeptisch.",
+        "Die erhaltenen Briefe bleiben liegen.",
+        "Er will Geld erhalten und gesund bleiben."
+      ]
+    }
   }
 ]

@@ -30377,6 +30377,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               if (between.some((k, n) => n > 0 && DETERMINER_WORD.test(keys[k])) ||
                 (capitals.length ? capitals.length > 1 || between.some(k => k > capitals[0] && !CARDINAL_WORD.test(keys[k])) : between.length > 1)) return;
             }
+            // `no_coordinator_between: true` (581 erhalten bleiben, advisor 23.12) — no und / oder … (the shared CLAUSE_COORDINATORS) between the
+            // first and the last part: two verbs of a row, each its own (Er will Geld erhalten und gesund bleiben; Erhalten Sie die Ruhe und
+            // bleiben Sie hier!)
+            if (m.no_coordinator_between && indexRange(flat[0] + 1, flat.at(-1) - 1).some(k => !flat.includes(k) && CLAUSE_COORDINATORS.includes(keys[k]))) return;
             if (m.no_finite_between) for (let k = flat[0] + 1; k < flat.at(-1); k++) {
               if (!flat.includes(k) && (clause[k] === clause[flat[0]] || m.list_commas) && personalHere(k)) return;
             }
