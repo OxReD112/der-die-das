@@ -16812,7 +16812,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if(index<0 || !/^[A-ZÄÖÜ].*er$/u.test(word)&&!candidates.some(c=>['Adjektiv','Verb'].includes(canonicalPos(c.pos))) &&
         (candidates.length || !DECLINED_ENDING.test(word)))return null;
       const persons={ich:['ich'],du:['du'],er:['er/sie/es'],es:['er/sie/es'],wir:['wir'],ihr:['ihr']};
-      const subject=[index-1,index+1].find(i=>tokens[i]&&persons[norm(tokens[i][0])]&&joinedTokens(sentence,tokens,Math.min(i,index),Math.max(i,index)));
+      // (sie right after a lowercase word after a d-word — Die leeren sie lieber: the d-word the object, sie the subject of the finite form,
+      // as wir in Die leeren wir zuerst; not before the word, where sie may be the object; advisor 23.12)
+      const personsAt=i=>persons[norm(tokens[i][0])]||(i===index+1&&norm(tokens[i][0])==='sie'&&/^\p{Ll}/u.test(word)&&index>0&&
+        /^(?:der|die|das|den|dem)$/u.test(norm(tokens[index-1][0]))?['sie','er/sie/es']:null);
+      const subject=[index-1,index+1].find(i=>tokens[i]&&personsAt(i)&&joinedTokens(sentence,tokens,Math.min(i,index),Math.max(i,index)));
       let finite=null;
       const f={word,context,candidates,sentence,tokens,index,subject,
         // Verb candidates whose finite form agrees with the adjacent subject.
@@ -16820,8 +16824,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           if(finite)return finite;
           const rows=await tokenAnalyses(word, undefined, 'sharedRoleRank');
           const shortHeld=subject===index-1&&shortIchFormHeldBack(sentence,tokens,index);
+          // (sie only: a lowercase word later in the part that may be finite is the verb — dass die leeren sie stören: leer)
+          if(!persons[norm(tokens[subject][0])])for(let k=index+2;k<tokens.length&&joinedTokens(sentence,tokens,k-1,k);k++)
+            if(/^\p{Ll}/u.test(tokens[k][0])&&(await tokenAnalyses(tokens[k][0], undefined, 'sharedRoleRank')).some(a=>a.kind==='finite'))return finite=[];
           return finite=candidates.filter(c=>canonicalPos(c.pos)==='Verb'&&rows.some(a=>a.kind==='finite'&&
-            persons[norm(tokens[subject][0])].includes(a.person)&&norm(a.base)===norm(c.lemma).replace(/^sich\s+/u,'')&&
+            personsAt(subject).includes(a.person)&&norm(a.base)===norm(c.lemma).replace(/^sich\s+/u,'')&&
             !(shortHeld&&a.person==='ich')));
         }};
       for(const id of sharedRuleOrder){
@@ -20777,6 +20784,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const otherFinite = clauseIndices.some(i => i !== index && (certainFinite(i) || imperativeOnly(i) || konj1Sein(i)));
       // (a lowercase word right after this one that may be a finite verb — Die leeren gefallen mir: this word is no verb of its own)
       const finiteAfter = index < end && /^\p{Ll}/u.test(tokens[index+1][0]) && matches(index+1).some(e => e.type === "Verb" && finite(e,index+1));
+      // (a lowercase word after the next one that may be finite — dass die leeren sie stören: the verb of the part comes later)
+      const laterFinite = clauseIndices.some(i => i > index+1 && /^\p{Ll}/u.test(tokens[i][0]) && matches(i).some(e => e.type === "Verb" && finite(e,i)));
       // Verb readings that may still be finite here; with another certain finite
       // verb only a spelling equal to the infinitive remains (lassen, meinen).
       const verbReadings = otherFinite ? verbs.filter(c => norm(c.lemma) === norm(word) || c.item && phraseFirst(c.item) && norm(c.lemma).split(/\s+/u).at(-1) === norm(word)) : verbs;
@@ -20784,7 +20793,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const nounFacts = i => tokens[i] ? clauseNounFacts.get(clauseNounKey(sentence,tokens[i])) : undefined;
       return {word,sentence,tokens,index,start,end,matches,nounFacts,candidates,inflections,unchanged,verbs,nouns,finite,
         candidateFinite,choose,startsUtterance,nounCapitalisation,adjectives,adverbs,clauseVerbs,clauseIndices,adjective,
-        adjectiveAdverbPair,participles,auxiliaryVerbs,otherFinite,finiteAfter,verbReadings};
+        adjectiveAdverbPair,participles,auxiliaryVerbs,otherFinite,finiteAfter,laterFinite,verbReadings};
     }
     const grammarProducers = {
       // attributive-agreement: an attributive word agrees with its noun group (nominalRank) — der alte Mann: alt the adjective; no noun group
@@ -21458,7 +21467,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // (not a word with an own card of another class written so — die leider auch, einem leider lückenhaften: the adverb)
           const ownOtherCard = f.candidates.some(c => c.source === "main" && !["Adjektiv","Nomen"].includes(canonicalPos(c.pos)) && norm(c.lemma) === norm(word));
           // (nor before a subject pronoun — Die kühle sie lieber, Den heißen sie Peter: the verb, as before)
-          const subjectAfter = index < f.end && !!PRONOUN_PERSONS[norm(tokens[index+1][0])];
+          // (… unless a later word of the part may be the verb — dass die leeren sie stören: leer)
+          const subjectAfter = index < f.end && !!PRONOUN_PERSONS[norm(tokens[index+1][0])] && !f.laterFinite;
           // (the card's own stem + an ending, and no other adjective of ours of the form by its stem without a final -e — zur rechten: recht
           // and rechte, the window of the old path; Mac 23.12)
           const formOf = (a, stem) => ADJECTIVE_ENDINGS.includes(norm(word).startsWith(stem) ? norm(word).slice(stem.length) : null);
@@ -21471,7 +21481,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // (nor after a coordinated left-out noun before it — die vollen und die leeren: the twin of the attribute before und / oder)
           const coordinatedAttribute = index-4 >= 0 && /^[\p{L}\s]*$/u.test(f.sentence.slice(tokens[index-4].index, tokens[index].index)) && ["und","oder"].includes(norm(tokens[index-2][0])) &&
             determiners.has(norm(tokens[index-4][0])) && /^[a-zäöüß]/u.test(tokens[index-3][0]) && f.adjective(index-3);
-          const agreeingVerbs = f.otherFinite || f.finiteAfter || coordinatedAttribute ? [] : f.verbs.filter(c => persons.some(person => f.candidateFinite(c,person)) ||
+          const agreeingVerbs = f.otherFinite || f.finiteAfter || f.laterFinite || coordinatedAttribute ? [] : f.verbs.filter(c => persons.some(person => f.candidateFinite(c,person)) ||
             persons.includes("sie") && norm(c.lemma) === norm(word) && norm(word) !== "sein");
           if (ownAttributes.length) return f.choose([...ownAttributes,...agreeingVerbs],
             agreeingVerbs.length ? "elliptic-adjective-or-verb-window" : "noun-after-determiner");
