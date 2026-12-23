@@ -9363,5 +9363,98 @@
   "plural": "Gastronomen",
   "translation_ru": "ресторатор, владелец ресторана",
   "translation_en": "restaurateur, restaurant owner"
+ },
+ {
+  "id": "light-0684",
+  "word": "Regiment",
+  "pos": "noun",
+  "gender": "n",
+  "plural": "Regimenter, Regimente",
+  "translation_ru": "полк; господство, власть, руководство",
+  "translation_en": "regiment; rule, command, leadership"
+ },
+ {
+  "id": "light-0685",
+  "word": "Endlager",
+  "pos": "noun",
+  "gender": "n",
+  "plural": "Endlager",
+  "translation_ru": "хранилище для окончательного захоронения отходов (особенно радиоактивных), могильник",
+  "translation_en": "final repository (especially for radioactive waste)"
+ },
+ {
+  "id": "light-0686",
+  "word": "Anbindung",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Anbindungen",
+  "translation_ru": "подключение, примыкание (к транспортной сети и т. п.); привязка, связь",
+  "translation_en": "connection (to a transport network etc.); binding, linkage"
+ },
+ {
+  "id": "light-0687",
+  "word": "lenzen",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "translation_ru": "(мор.) откачивать воду (из трюма, судна); (мор.) идти по ветру под штормовыми парусами; (поэт.) наступать (о весне); (разг.) бездельничать",
+  "translation_en": "(nautical) to pump out (a ship); (nautical) to scud before the wind; (poetic) to become spring; (colloquial) to be idle"
+ },
+ {
+  "id": "light-0688",
+  "word": "Promotion",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Promotionen, Promotions",
+  "translation_ru": "присуждение докторской степени; (австр.) церемония присуждения докторской степени; (швейц.) повышение (по службе), перевод в следующий класс, выход в следующий круг; продвижение (товара), промоакция",
+  "translation_en": "conferral of a doctorate; (Austria) doctoral graduation ceremony; (Switzerland) promotion, moving up (to the next grade or round); (marketing) promotion"
+ },
+ {
+  "id": "light-0689",
+  "word": "Reichstag",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Reichstage",
+  "translation_ru": "рейхстаг, парламент Германии (до 1945 г.); (ист.) имперский сейм (до 1806 г.); парламент (в некоторых странах, напр. в Швеции, Финляндии); здание рейхстага (в Берлине)",
+  "translation_en": "Reichstag, German parliament (until 1945); (historical) imperial diet (until 1806); parliament (in some countries, e.g. Sweden, Finland); Reichstag building (in Berlin)"
+ },
+ {
+  "id": "light-0690",
+  "word": "punktieren",
+  "pos": "verb",
+  "auxiliary": "haben",
+  "translation_ru": "наносить точками, покрывать точками, пунктировать; (муз.) ставить точку (у ноты); (муз.) переносить отдельные звуки партии (под голос певца); (скульпт.) переносить точки (с модели на блок); (мед.) делать пункцию",
+  "translation_en": "to dot, to stipple; (music) to dot (a note); (music) to transpose single notes of a vocal part (to suit the singer); (sculpture) to point (transfer points from a model); (medicine) to puncture, to tap"
+ },
+ {
+  "id": "light-0691",
+  "word": "Studienrat",
+  "pos": "noun",
+  "gender": "m",
+  "plural": "Studienräte",
+  "translation_ru": "учитель гимназии (штатный, звание); (ГДР) почётное звание учителя",
+  "translation_en": "(tenured) grammar-school teacher (title); (GDR) honorary title for a teacher"
+ },
+ {
+  "id": "light-0692",
+  "word": "Generalüberholung",
+  "pos": "noun",
+  "gender": "f",
+  "plural": "Generalüberholungen",
+  "translation_ru": "капитальный ремонт, полная проверка и ремонт",
+  "translation_en": "general overhaul"
+ },
+ {
+  "id": "light-0693",
+  "word": "general-",
+  "pos": "prefix",
+  "translation_ru": "общий, всеобщий, полный; главный, генеральный",
+  "translation_en": "general, overall; chief, head"
+ },
+ {
+  "id": "light-0694",
+  "word": "grauselig",
+  "pos": "adj",
+  "translation_ru": "(разг.) жуткий, страшный; противный, мерзкий",
+  "translation_en": "(colloquial) creepy, gruesome; awful, horrible"
  }
 ]

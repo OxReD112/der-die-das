@@ -11097,7 +11097,9 @@
     "example_de": "Der Bauer verkauft Eier und Milch direkt auf dem Hof.",
     "example_cloze": "Der {{c1::Bauer}} verkauft Eier und Milch direkt auf dem Hof.",
     "example_ru": "Фермер продаёт яйца и молоко прямо на ферме.",
-    "example_en": "The farmer sells eggs and milk directly at the farm."
+    "example_en": "The farmer sells eggs and milk directly at the farm.",
+    "plural_note_ru": "В значении «строитель, изготовитель» (Maschinenbauer, Orgelbauer) — des Bauers, мн. ч. die Bauer.",
+    "plural_note_en": "In the sense «builder, maker» (Maschinenbauer, Orgelbauer) — des Bauers, plural die Bauer."
   },
   {
     "id": "noun-837",
