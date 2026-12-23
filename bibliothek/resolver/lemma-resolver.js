@@ -30440,6 +30440,37 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // first and the last part: two verbs of a row, each its own (Er will Geld erhalten und gesund bleiben; Erhalten Sie die Ruhe und
             // bleiben Sie hier!)
             if (m.no_coordinator_between && indexRange(flat[0] + 1, flat.at(-1) - 1).some(k => !flat.includes(k) && CLAUSE_COORDINATORS.includes(keys[k]))) return;
+            // The last token of the part of the match — its clause end, or before und / oder … (the shared CLAUSE_COORDINATORS); does the
+            // match close it — after its last word only a personal pronoun, the subject (Dabei bleibe ich; not a predicate of the verb: Es
+            // bleibt dabei ruhig, Er blieb dabei stehen)? Shared by closes_part and says_after.
+            const matchPartEnd = () => { let end = flat.at(-1);
+              while (end + 1 < tokens.length && clause[end + 1] === clause[flat.at(-1)] && !CLAUSE_COORDINATORS.includes(keys[end + 1])) end++;
+              return end; };
+            const matchClosesPart = end => !indexRange(flat.at(-1) + 1, end).some(k => !PERSONAL_PRONOUN_WORD.test(keys[k]));
+            // `closes_part: true` (583 es bleibt dabei, advisor 23.12) — the match closes its part
+            if (m.closes_part && !matchClosesPart(matchPartEnd())) return;
+            // `says_after: true` (582 dabei bleiben, advisor 23.12) — the match closes its part (matchClosesPart: Dabei bleibe ich: …; not Er
+            // blieb dabei ruhig, so ruhig, dass …, stehen; reviewer 23.12),
+            // and what is insisted on follows right at the end of the part: a colon or a comma and a dass part — the expression; a comma and a
+            // part with a zu-infinitive and no finite verb of its own, not opened by um / ohne / statt / anstatt — the window «the expression /
+            // dabeibleiben» (Sie blieb dabei, nichts zu sagen: «настаивала» or «продолжала»; advisor 23.12), and so does the end of the sentence
+            // or und / oder after the part; otherwise no match (Er blieb dabei, versuchte aber zu lügen. Er blieb dabei stehen, um zu schauen)
+            const saysAfter = m.says_after && (() => {
+              const end = matchPartEnd();
+              if (!matchClosesPart(end)) return false;
+              const gap = end + 1 < tokens.length ? tokenGap(sentence, tokens, end, end + 1) : sentence.slice(tokens[end].index + tokens[end][0].length);
+              if (/^\s*:/u.test(gap)) return true;
+              // (nothing follows — the sentence ends or und / oder joins another verb: Ich bleibe dabei. Er bleibt dabei und schaut zu — by form
+              // «настаивать» or dabeibleiben «оставаться»: the window; advisor 23.12)
+              if (end + 1 >= tokens.length ? /^\s*[.!?…]*\s*$/u.test(gap) : /^\s*[.!?]/u.test(gap) || /^\s*$/u.test(gap) && CLAUSE_COORDINATORS.includes(keys[end + 1])) return "window";
+              if (!/^\s*,\s*$/u.test(gap) || end + 1 >= tokens.length) return false;
+              if (keys[end + 1] === "dass") return true;
+              if (/^(?:um|ohne|statt|anstatt)$/u.test(keys[end + 1])) return false;
+              const next = []; for (let k = end + 1; k < tokens.length && clause[k] === clause[end + 1]; k++) next.push(k);
+              const zuInfinitive = k => keys[k] === "zu" && verbRowsAt(tokens, k + 1).some(r => r.kind === "infinitive") || verbRowsAt(tokens, k).some(r => r.kind === "infinitive" && r.zu);
+              return next.some(zuInfinitive) && !next.some(k => /^\p{Ll}/u.test(tokens[k][0]) && keys[k] !== "zu" && !verbRowsAt(tokens, k).some(r => r.kind === "infinitive") &&
+                verbRowsAt(tokens, k).some(r => r.kind === "finite")) ? "window" : false; })();
+            if (m.says_after && !saysAfter) return;
             if (m.no_finite_between) for (let k = flat[0] + 1; k < flat.at(-1); k++) {
               if (!flat.includes(k) && (clause[k] === clause[flat[0]] || m.list_commas) && personalHere(k)) return;
             }
@@ -30732,7 +30763,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             if (separableChoice && flat.length === 2 && flat[1] === flat[0] + 2 && PERSONAL_PRONOUN_WORD.test(keys[flat[0] + 1])) return;
             const positionChoice = m.choice_unless_opening_or_after && !opensPart(flat[0]) && !pieceEarlier(m.choice_unless_opening_or_after) ||
               m.choice_before_mark && /^\s*[,;:.!?–—]/u.test(after) || nounChoice || nextChoice ||
-              !!m.choice_unless_dative && !datives || !!m.dative_in_part && !dativeInPart || separableChoice;
+              !!m.choice_unless_dative && !datives || !!m.dative_in_part && !dativeInPart || separableChoice || saysAfter === "window";
             const choice = !!(m.choice_particle_at_end && particleAtEnd(m.choice_particle_at_end)) || (positionChoice || subjectWindow ? "own-or-expression" : false);
             const width = flat.at(-1) - flat[0], parts = chosen.filter(Boolean).length;
             // More recognised parts first (je … desto over a lone je + comparative), then — (dabei sein

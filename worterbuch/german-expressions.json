@@ -88715,5 +88715,238 @@
         "Er will Geld erhalten und gesund bleiben."
       ]
     }
+  },
+  {
+    "id": "expression-582",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "bei etw. bleiben",
+    "translation_ru": "настаивать (на чём-либо), стоять на своём, не отступать (от чего-либо)",
+    "translation_en": "to stick to something, to stand by something, to insist (on something)",
+    "example_de": "Trotz aller Einwände blieb sie bei ihrer Entscheidung.",
+    "example_ru": "Несмотря на все возражения, она не отступила от своего решения.",
+    "example_en": "Despite all the objections, she stuck to her decision.",
+    "notes_ru": [
+      "Часто: bei seiner Meinung bleiben — остаться при своём мнении; bei der Wahrheit bleiben — говорить правду. С dabei — раздельно: Er bleibt dabei, dass er gewonnen hat. — Он стоит на том, что выиграл. Ich bleibe dabei: … — Я настаиваю: …",
+      "Не путать: dabeibleiben (слитно) — продолжать, не бросать (занятие), оставаться участником: Sie hat mit dem Training begonnen, ist aber nicht dabeigeblieben. bei jdm. bleiben — оставаться у кого-либо, рядом с кем-либо (Ich bleibe heute bei meinen Eltern)."
+    ],
+    "notes_en": [
+      "Often: bei seiner Meinung bleiben — to stick to one's opinion; bei der Wahrheit bleiben — to tell the truth. With dabei it is written as two words: Er bleibt dabei, dass er gewonnen hat. — He insists that he won. Ich bleibe dabei: … — I stand by it: …",
+      "Not to be confused with: dabeibleiben (one word) — to keep at it, to stay on (with an activity): Sie hat mit dem Training begonnen, ist aber nicht dabeigeblieben. bei jdm. bleiben — to stay with someone (Ich bleibe heute bei meinen Eltern)."
+    ],
+    "related_ids": [
+      "verb-037"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/dabei_bleiben",
+    "source": "Duden, dabei bleiben: «bei seiner Meinung bleiben» (trotz aller Einwände will er dabei bleiben, dass …); Duden, beibehalten: «an etwas festhalten, bei etwas bleiben»; Duden, dabeibleiben: «bei einer Sache, Tätigkeit bleiben, etwas fortsetzen».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "{bleiben}"
+            ]
+          },
+          {
+            "form": [
+              "dabei",
+              "Dabei"
+            ],
+            "not_clause_has": [
+              "es",
+              "Es"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "says_after": true,
+        "no_finite_between": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "dabei",
+              "Dabei"
+            ],
+            "not_clause_has": [
+              "es",
+              "Es"
+            ]
+          },
+          {
+            "form": [
+              "{bleiben}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "says_after": true,
+        "no_finite_between": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er bleibt dabei, dass er gewonnen hat.",
+        "Er bleibt dabei: Morgen fahren wir.",
+        "Er ist dabei geblieben, dass er recht hat."
+      ],
+      "negative": [
+        "Es bleibt dabei, dass wir morgen fahren.",
+        "Er bleibt dabei ruhig.",
+        "Er bleibt bei seiner Meinung."
+      ],
+      "window": [
+        {
+          "text": "Sie blieb dabei, nichts zu sagen.",
+          "note_ru": "по форме и «настаивать», и dabeibleiben «продолжать» — окно (советник 23.12)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "expression-583",
+    "type": "Ausdruck",
+    "group": "verbal_expression",
+    "word": "es bleibt dabei",
+    "translation_ru": "решено, остаётся в силе, ничего не меняется",
+    "translation_en": "that's settled, it stands, nothing changes",
+    "example_de": "Wir treffen uns um acht am Bahnhof – es bleibt dabei.",
+    "example_ru": "Встречаемся в восемь на вокзале — решено.",
+    "example_en": "We'll meet at eight at the station – that's settled.",
+    "notes_ru": [
+      "С нажимом: Dabei bleibt es! — Так и останется! Часто с продолжением: Es bleibt dabei, dass wir am Montag fahren. — Остаётся в силе: едем в понедельник. Es bleibt nicht dabei — на этом не кончится, будет ещё что-то.",
+      "Не путать: bei etw. bleiben / dabei bleiben (с лицом) — стоять на своём: Er bleibt dabei, dass er gewonnen hat. — Он стоит на том, что выиграл. dabeibleiben (слитно) — продолжать, не бросать (занятие): Sie ist beim Training dabeigeblieben."
+    ],
+    "notes_en": [
+      "Emphatic: Dabei bleibt es! — That's how it stays! Often followed by a clause: Es bleibt dabei, dass wir am Montag fahren. — It stands: we leave on Monday. Es bleibt nicht dabei — it won't end there, more will follow.",
+      "Not to be confused with: bei etw. bleiben / dabei bleiben (with a person as subject) — to stick to something: Er bleibt dabei, dass er gewonnen hat. — He insists that he won. dabeibleiben (one word) — to keep at it (an activity): Sie ist beim Training dabeigeblieben."
+    ],
+    "related_ids": [
+      "expression-582",
+      "verb-037"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/dabei",
+    "source": "Duden, dabei (Rechtschreibung): «es bleibt dabei (bei besonderem Nachdruck auch: dabei bleibt es) (es ändert sich nichts)»; DWDS, dabei: «es bleibt dabei (= bei dieser Entscheidung)».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "es",
+              "Es"
+            ]
+          },
+          {
+            "form": [
+              "{bleiben}"
+            ]
+          },
+          {
+            "form": [
+              "dabei",
+              "Dabei"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "closes_part": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "{bleiben}"
+            ]
+          },
+          {
+            "form": [
+              "es",
+              "Es"
+            ]
+          },
+          {
+            "form": [
+              "dabei",
+              "Dabei"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 2,
+        "closes_part": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "dabei",
+              "Dabei"
+            ]
+          },
+          {
+            "form": [
+              "{bleiben}"
+            ]
+          },
+          {
+            "form": [
+              "es",
+              "Es"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 0,
+        "closes_part": true
+      },
+      {
+        "parts": [
+          {
+            "form": [
+              "es",
+              "Es"
+            ]
+          },
+          {
+            "form": [
+              "dabei",
+              "Dabei"
+            ]
+          },
+          {
+            "form": [
+              "{bleiben}"
+            ]
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "closes_part": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Es bleibt dabei.",
+        "Dabei bleibt es!",
+        "Es bleibt dabei, dass wir morgen fahren."
+      ],
+      "negative": [
+        "Es bleibt dabei ruhig.",
+        "Er bleibt dabei, dass er recht hat.",
+        "Es ist dabeigeblieben."
+      ]
+    }
   }
 ]
