@@ -4002,7 +4002,7 @@
     "additional_examples": [
       {
         "example_de": "Die Zeitung erscheint regional.",
-        "example_ru": "Газета выходит в этом регионе.",
+        "example_ru": "Газета распространяется только в регионе.",
         "example_en": "The newspaper is published regionally.",
         "example_cloze": "Die Zeitung erscheint {{c1::regional}}.",
         "example_usage": "Adverbial"
@@ -4012,7 +4012,7 @@
   {
     "id": "adjective-adverb-105",
     "word": "angeblich",
-    "translation_ru": "мнимый; якобы; как утверждают",
+    "translation_ru": "предполагаемый; якобы; как утверждают",
     "translation_en": "alleged; allegedly; supposedly",
     "parts_of_speech": [
       "Adjektiv",
@@ -10238,7 +10238,7 @@
       "diesbezügliches"
     ],
     "example_de": "Diesbezüglich habe ich keine Bedenken.",
-    "example_ru": "В этом отношении у меня нет возражений.",
+    "example_ru": "В этом отношении у меня нет сомнений.",
     "example_en": "I have no concerns in this regard.",
     "example_cloze": "{{c1::Diesbezüglich}} habe ich keine Bedenken.",
     "example_usage": "Adverbial",
@@ -15721,7 +15721,7 @@
     "additional_examples": [
       {
         "example_de": "Wir haben durchgehende Öffnungszeiten.",
-        "example_ru": "Мы работаем без перерыва в указанные часы.",
+        "example_ru": "Мы работаем без перерыва.",
         "example_en": "We have continuous opening hours.",
         "example_cloze": "Wir haben {{c1::durchgehende}} Öffnungszeiten.",
         "example_usage": "Adjektiv"
@@ -16117,7 +16117,7 @@
     "additional_examples": [
       {
         "example_de": "Das ist ein überraschendes Ergebnis.",
-        "example_ru": "Это удивительный результат.",
+        "example_ru": "Это неожиданный результат.",
         "example_en": "That is a surprising result.",
         "example_cloze": "Das ist ein {{c1::überraschendes}} Ergebnis.",
         "example_usage": "Adjektiv"
@@ -18410,7 +18410,7 @@
     "additional_examples": [
       {
         "example_de": "Am Nachmittag gibt es gelegentliche Schauer.",
-        "example_ru": "Днём временами возможны ливни.",
+        "example_ru": "Днём временами возможны кратковременные дожди.",
         "example_en": "There will be occasional showers in the afternoon.",
         "example_cloze": "Am Nachmittag gibt es {{c1::gelegentliche}} Schauer.",
         "example_usage": "Adjektiv"
@@ -19801,7 +19801,7 @@
     "additional_examples": [
       {
         "example_de": "Die Videoaufnahme zeigt einwandfrei, wer den Unfall verursacht hat.",
-        "example_ru": "Видеозапись однозначно показывает, кто виноват в аварии.",
+        "example_ru": "Видеозапись однозначно показывает, кто стал причиной аварии.",
         "example_en": "The video recording shows beyond doubt who caused the accident.",
         "example_cloze": "Die Videoaufnahme zeigt {{c1::einwandfrei}}, wer den Unfall verursacht hat.",
         "example_usage": "Adverbial"

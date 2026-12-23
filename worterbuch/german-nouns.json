@@ -2022,8 +2022,8 @@
     "word": "Arbeitsplatz",
     "article": "der",
     "plural": "Arbeitsplätze",
-    "translation_ru": "рабочее место",
-    "translation_en": "workplace",
+    "translation_ru": "рабочее место; место работы, должность",
+    "translation_en": "workplace; job, position",
     "example_de": "Am neuen Arbeitsplatz gibt es viel zu tun.",
     "example_cloze": "Am neuen {{c1::Arbeitsplatz}} gibt es viel zu tun.",
     "example_ru": "На новом рабочем месте много дел.",
@@ -2034,8 +2034,8 @@
     "word": "Besprechung",
     "article": "die",
     "plural": "Besprechungen",
-    "translation_ru": "совещание; обсуждение",
-    "translation_en": "meeting; discussion",
+    "translation_ru": "совещание; обсуждение; рецензия",
+    "translation_en": "meeting; discussion; review",
     "example_de": "Die Besprechung beginnt in zehn Minuten.",
     "example_cloze": "Die {{c1::Besprechung}} beginnt in zehn Minuten.",
     "example_ru": "Совещание начнётся через десять минут.",
@@ -2437,7 +2437,7 @@
     "word": "Eintritt",
     "article": "der",
     "plural": "Eintritte",
-    "translation_ru": "вход; входной билет",
+    "translation_ru": "вход; плата за вход, входной билет",
     "translation_en": "entrance; admission",
     "example_de": "Der Eintritt kostet acht Euro.",
     "example_cloze": "Der {{c1::Eintritt}} kostet acht Euro.",
@@ -6858,8 +6858,8 @@
       "type": "Adjektiv",
       "word": "verwandt"
     },
-    "declension_note_ru": "Это прилагательное, ставшее существительным, поэтому окончание меняется, как у прилагательного. Подсказка: представьте после слова невидимое «Mann» или «Mensch» и поставьте окончание, которое было бы у прилагательного: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
-    "declension_note_en": "This is an adjective used as a noun, so its ending changes like an adjective's. Tip: imagine an invisible “Mann” or “Mensch” after it and use the ending the adjective would have: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+    "declension_note_ru": "Это прилагательное, ставшее существительным, поэтому окончание меняется, как у прилагательного. Подсказка: представьте после слова невидимое «Mann» или «Mensch» и поставьте окончание, которое было бы у прилагательного: der verwandte Mann → der Verwandte, ein verwandter Mann → ein Verwandter.",
+    "declension_note_en": "This is an adjective used as a noun, so its ending changes like an adjective's. Tip: imagine an invisible “Mann” or “Mensch” after it and use the ending the adjective would have: der verwandte Mann → der Verwandte, ein verwandter Mann → ein Verwandter.",
     "example_de": "Zur Hochzeit kommen alle Verwandten.",
     "example_cloze": "Zur Hochzeit kommen alle {{c1::Verwandten}}.",
     "example_ru": "На свадьбу приедут все родственники.",
@@ -6879,8 +6879,8 @@
       "type": "Adjektiv",
       "word": "bekannt"
     },
-    "declension_note_ru": "Это прилагательное, ставшее существительным, поэтому окончание меняется, как у прилагательного. Подсказка: представьте после слова невидимое «Mann» или «Mensch» и поставьте окончание, которое было бы у прилагательного: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
-    "declension_note_en": "This is an adjective used as a noun, so its ending changes like an adjective's. Tip: imagine an invisible “Mann” or “Mensch” after it and use the ending the adjective would have: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+    "declension_note_ru": "Это прилагательное, ставшее существительным, поэтому окончание меняется, как у прилагательного. Подсказка: представьте после слова невидимое «Mann» или «Mensch» и поставьте окончание, которое было бы у прилагательного: der bekannte Mann → der Bekannte, ein bekannter Mann → ein Bekannter.",
+    "declension_note_en": "This is an adjective used as a noun, so its ending changes like an adjective's. Tip: imagine an invisible “Mann” or “Mensch” after it and use the ending the adjective would have: der bekannte Mann → der Bekannte, ein bekannter Mann → ein Bekannter.",
     "example_de": "Ein Bekannter hat mir die Wohnung empfohlen.",
     "example_cloze": "Ein {{c1::Bekannter}} hat mir die Wohnung empfohlen.",
     "example_ru": "Знакомый порекомендовал мне эту квартиру.",
@@ -6900,8 +6900,8 @@
       "type": "Partizip II",
       "word": "anstellen"
     },
-    "declension_note_ru": "Это прилагательное, ставшее существительным, поэтому окончание меняется, как у прилагательного. Подсказка: представьте после слова невидимое «Mann» или «Mensch» и поставьте окончание, которое было бы у прилагательного: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
-    "declension_note_en": "This is an adjective used as a noun, so its ending changes like an adjective's. Tip: imagine an invisible “Mann” or “Mensch” after it and use the ending the adjective would have: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+    "declension_note_ru": "Это прилагательное, ставшее существительным, поэтому окончание меняется, как у прилагательного. Подсказка: представьте после слова невидимое «Mann» или «Mensch» и поставьте окончание, которое было бы у прилагательного: der angestellte Mann → der Angestellte, ein angestellter Mann → ein Angestellter.",
+    "declension_note_en": "This is an adjective used as a noun, so its ending changes like an adjective's. Tip: imagine an invisible “Mann” or “Mensch” after it and use the ending the adjective would have: der angestellte Mann → der Angestellte, ein angestellter Mann → ein Angestellter.",
     "example_de": "Die Firma hat fünfzig Angestellte.",
     "example_cloze": "Die Firma hat fünfzig {{c1::Angestellte}}.",
     "example_ru": "В фирме пятьдесят сотрудников.",
@@ -6967,7 +6967,7 @@
     "word": "Hausmann",
     "article": "der",
     "plural": "Hausmänner",
-    "translation_ru": "домохозяин",
+    "translation_ru": "домохозяин (мужчина, ведущий домашнее хозяйство)",
     "translation_en": "househusband",
     "example_de": "Seit der Geburt seines Sohnes ist er Hausmann.",
     "example_cloze": "Seit der Geburt seines Sohnes ist er {{c1::Hausmann}}.",
@@ -7640,8 +7640,8 @@
     "word": "Haushalt",
     "article": "der",
     "plural": "Haushalte",
-    "translation_ru": "домашнее хозяйство; бюджет",
-    "translation_en": "household; housework; budget",
+    "translation_ru": "домашнее хозяйство; бюджет; семья, домочадцы (люди, живущие вместе)",
+    "translation_en": "household; housework; budget; family, members of a household",
     "example_de": "Wir teilen uns die Arbeit im Haushalt.",
     "example_cloze": "Wir teilen uns die Arbeit im {{c1::Haushalt}}.",
     "example_ru": "Мы делим домашние дела между собой.",
@@ -8065,8 +8065,8 @@
       "type": "Partizip I",
       "word": "ausbilden"
     },
-    "declension_note_ru": "Это прилагательное, ставшее существительным, поэтому окончание меняется, как у прилагательного. Подсказка: представьте после слова невидимое «Mann» или «Mensch» и поставьте окончание, которое было бы у прилагательного: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
-    "declension_note_en": "This is an adjective used as a noun, so its ending changes like an adjective's. Tip: imagine an invisible “Mann” or “Mensch” after it and use the ending the adjective would have: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+    "declension_note_ru": "Это прилагательное, ставшее существительным, поэтому окончание меняется, как у прилагательного. Подсказка: представьте после слова невидимое «Mann» или «Mensch» и поставьте окончание, которое было бы у прилагательного: der auszubildende Mann → der Auszubildende, ein auszubildender Mann → ein Auszubildender.",
+    "declension_note_en": "This is an adjective used as a noun, so its ending changes like an adjective's. Tip: imagine an invisible “Mann” or “Mensch” after it and use the ending the adjective would have: der auszubildende Mann → der Auszubildende, ein auszubildender Mann → ein Auszubildender.",
     "example_de": "Unsere Firma sucht zwei neue Auszubildende.",
     "example_cloze": "Unsere Firma sucht zwei neue {{c1::Auszubildende}}.",
     "example_ru": "Наша фирма ищет двух новых учеников.",
@@ -8908,7 +8908,7 @@
     "translation_en": "street map; city map",
     "example_de": "Hast du einen Stadtplan von Wien?",
     "example_cloze": "Hast du einen {{c1::Stadtplan}} von Wien?",
-    "example_ru": "У тебя есть карта Вены?",
+    "example_ru": "У тебя есть план Вены?",
     "example_en": "Have you got a map of Vienna?"
   },
   {
@@ -9146,7 +9146,10 @@
     "example_de": "Die öffentlichen Verkehrsmittel sind hier sehr gut.",
     "example_cloze": "Die öffentlichen {{c1::Verkehrsmittel}} sind hier sehr gut.",
     "example_ru": "Общественный транспорт здесь очень хороший.",
-    "example_en": "Public transport is very good here."
+    "example_en": "Public transport is very good here.",
+    "alias_ids": [
+      "noun-1848"
+    ]
   },
   {
     "id": "noun-686",
@@ -9385,8 +9388,8 @@
     "word": "Anschluss",
     "article": "der",
     "plural": "Anschlüsse",
-    "translation_ru": "пересадка, стыковка (поезд, рейс); подключение (к сети, телефону)",
-    "translation_en": "connection (train, flight); connection (to a network, phone line)",
+    "translation_ru": "пересадка, стыковка (поезд, рейс); подключение (к сети, телефону); контакт, знакомство (Anschluss finden)",
+    "translation_en": "connection (train, flight); connection (to a network, phone line); contact, social connections (Anschluss finden)",
     "example_de": "In Köln haben wir nur zehn Minuten für den Anschluss.",
     "example_cloze": "In Köln haben wir nur zehn Minuten für den {{c1::Anschluss}}.",
     "example_ru": "В Кёльне у нас всего десять минут на пересадку.",
@@ -13095,7 +13098,7 @@
     "translation_en": "hurry, haste",
     "example_de": "Keine Eile, wir haben noch viel Zeit.",
     "example_cloze": "Keine {{c1::Eile}}, wir haben noch viel Zeit.",
-    "example_ru": "Не спеши, у нас ещё много времени.",
+    "example_ru": "Спешить некуда, у нас ещё много времени.",
     "example_en": "No hurry, we still have plenty of time."
   },
   {
@@ -14758,8 +14761,8 @@
     "complements": [
       {
         "pattern": "zu + Dativ",
-        "note_ru": "противоположность чему-либо: im Gegensatz zu dir",
-        "note_en": "contrast to something: im Gegensatz zu dir"
+        "note_ru": "противоположность чему-либо; im Gegensatz zu dir — в отличие от тебя",
+        "note_en": "contrast to something; im Gegensatz zu dir — unlike you"
       }
     ]
   },
@@ -14955,8 +14958,8 @@
     "example_cloze": "{{c1::Gewalt}} ist keine Lösung.",
     "example_ru": "Насилие — это не решение.",
     "example_en": "Violence is not a solution.",
-    "plural_note_ru": "В значениях «насилие» и «власть» — без множественного числа; Gewalten — стихийные силы (die Naturgewalten).",
-    "plural_note_en": "In the senses violence and power, it has no plural; Gewalten means forces of nature (die Naturgewalten).",
+    "plural_note_ru": "В значении «насилие» — без множественного числа; Gewalten — ветви власти (die Teilung der Gewalten) и стихийные силы (die Naturgewalten).",
+    "plural_note_en": "In the sense violence, it has no plural; Gewalten means branches of power (die Teilung der Gewalten) and forces of nature (die Naturgewalten).",
     "complements": [
       {
         "pattern": "gegen + Akkusativ",
@@ -18171,7 +18174,7 @@
     "translation_en": "musician (female)",
     "example_de": "Die Musikerin spielt seit zwanzig Jahren im Orchester.",
     "example_cloze": "Die {{c1::Musikerin}} spielt seit zwanzig Jahren im Orchester.",
-    "example_ru": "Она уже двадцать лет играет в оркестре.",
+    "example_ru": "Музыкантша уже двадцать лет играет в оркестре.",
     "example_en": "The musician has played in the orchestra for twenty years."
   },
   {
@@ -23771,8 +23774,8 @@
     "word": "Wolle",
     "article": "die",
     "plural": "Wollen",
-    "translation_ru": "шерсть; шерстяная пряжа",
-    "translation_en": "wool; woollen yarn",
+    "translation_ru": "шерсть; шерстяная пряжа; шерстяная ткань",
+    "translation_en": "wool; woollen yarn; woollen fabric",
     "example_de": "Für den Schal brauche ich weiche Wolle.",
     "example_cloze": "Für den Schal brauche ich weiche {{c1::Wolle}}.",
     "example_ru": "Для шарфа мне нужна мягкая шерстяная пряжа.",
@@ -24767,18 +24770,6 @@
     "example_cloze": "In diesem Satz steht das {{c1::Verb}} an zweiter Stelle.",
     "example_ru": "В этом предложении глагол стоит на втором месте.",
     "example_en": "In this sentence, the verb is in second position."
-  },
-  {
-    "id": "noun-1848",
-    "word": "Verkehrsmittel",
-    "article": "das",
-    "plural": "Verkehrsmittel",
-    "translation_ru": "средство транспорта",
-    "translation_en": "means of transport",
-    "example_de": "Der Bus ist hier das wichtigste öffentliche Verkehrsmittel.",
-    "example_cloze": "Der Bus ist hier das wichtigste öffentliche {{c1::Verkehrsmittel}}.",
-    "example_ru": "Автобус здесь — самое важное средство общественного транспорта.",
-    "example_en": "The bus is the most important means of public transport here."
   },
   {
     "id": "noun-1849",
@@ -26455,7 +26446,7 @@
     "word": "Physiotherapeutin",
     "article": "die",
     "plural": "Physiotherapeutinnen",
-    "translation_ru": "физиотерапевт, женщина",
+    "translation_ru": "физиотерапевт (женщина)",
     "translation_en": "physiotherapist (female)",
     "example_de": "Die Physiotherapeutin arbeitet in einer Rehaklinik.",
     "example_cloze": "Die {{c1::Physiotherapeutin}} arbeitet in einer Rehaklinik.",
@@ -28115,7 +28106,7 @@
     "translation_en": "defendant (female)",
     "example_de": "Die Angeklagte spricht mit ihrer Anwältin.",
     "example_cloze": "Die {{c1::Angeklagte}} spricht mit ihrer Anwältin.",
-    "example_ru": "Подсудимая разговаривает со своей адвокатессой.",
+    "example_ru": "Подсудимая разговаривает со своей защитницей.",
     "example_en": "The defendant speaks to her lawyer.",
     "declension_forms": "die Angeklagte · eine Angeklagte · mit der Angeklagten · die Angeklagten · zwei Angeklagte",
     "derived_from": {
@@ -28461,7 +28452,7 @@
     "translation_en": "theft",
     "example_de": "Nach dem Diebstahl fehlt ihr Fahrrad.",
     "example_cloze": "Nach dem {{c1::Diebstahl}} fehlt ihr Fahrrad.",
-    "example_ru": "После кражи её велосипед пропал.",
+    "example_ru": "После кражи у неё больше нет велосипеда.",
     "example_en": "Her bicycle is missing after the theft."
   },
   {
@@ -29828,7 +29819,7 @@
     "translation_en": "convicted person",
     "example_de": "Der Verurteilte legt gegen das Urteil Berufung ein.",
     "example_cloze": "Der {{c1::Verurteilte}} legt gegen das Urteil Berufung ein.",
-    "example_ru": "Осуждённый обжалует приговор.",
+    "example_ru": "Осуждённый подаёт апелляцию на приговор.",
     "example_en": "The convicted person appeals against the judgment.",
     "derived_from": {
       "type": "Partizip II",
@@ -32138,7 +32129,7 @@
     "word": "Sanitäterin",
     "article": "die",
     "plural": "Sanitäterinnen",
-    "translation_ru": "санитарка, сотрудница медицинской службы",
+    "translation_ru": "санитар, медик скорой помощи (женщина)",
     "translation_en": "medical orderly (female); medical service worker (female)",
     "example_de": "Die Sanitäterin betreut die Verletzte.",
     "example_cloze": "Die {{c1::Sanitäterin}} betreut die Verletzte.",
@@ -32775,7 +32766,7 @@
     "translation_en": "working day other than a Sunday or public holiday",
     "example_de": "An einem Werktag ist das Geschäft geöffnet.",
     "example_cloze": "An einem {{c1::Werktag}} ist das Geschäft geöffnet.",
-    "example_ru": "Магазин открыт в рабочий день, не являющийся воскресеньем или праздничным днём.",
+    "example_ru": "В рабочий день магазин открыт.",
     "example_en": "The shop is open on a working day."
   },
   {
@@ -34300,7 +34291,7 @@
     "word": "Bande",
     "article": "die",
     "plural": "Banden",
-    "translation_ru": "банда; компания (шутл.); борт площадки или игрового стола",
+    "translation_ru": "банда; компания (шутл.); борт площадки или бильярдного стола",
     "translation_en": "gang; bunch (humorous); rink boards; cushion of a billiard table",
     "example_cloze": "Die {{c1::Bande}} wurde nach mehreren Einbrüchen von der Polizei gefasst.",
     "example_ru": "Полиция задержала банду после нескольких краж со взломом.",
@@ -37332,7 +37323,7 @@
     "word": "Routine",
     "article": "die",
     "plural": "Routinen",
-    "translation_ru": "навык, приобретённый опытом; привычный порядок действий; распорядок службы на судне; программная подпрограмма",
+    "translation_ru": "навык, приобретённый опытом; привычный порядок действий; распорядок службы на судне; подпрограмма (в программировании)",
     "translation_en": "skill gained through experience; routine; shipboard duty schedule; software routine",
     "example_cloze": "Nach vielen Jahren im Beruf erledigt sie solche Aufgaben mit großer {{c1::Routine}}.",
     "example_ru": "После многих лет работы она выполняет такие задачи с большой сноровкой.",
@@ -37884,13 +37875,13 @@
     "word": "Tendenz",
     "article": "die",
     "plural": "Tendenzen",
-    "translation_ru": "тенденция; направление; склонность; целенаправленность изложения",
+    "translation_ru": "тенденция; направление; склонность; тенденциозность (изложения)",
     "translation_en": "trend; tendency; inclination; bias in presentation",
     "example_cloze": "Bei den Besucherzahlen erkennen wir eine steigende {{c1::Tendenz}}.",
     "example_ru": "В числе посетителей мы видим тенденцию к росту.",
     "example_en": "We can see an upward trend in visitor numbers.",
     "example_de": "Bei den Besucherzahlen erkennen wir eine steigende Tendenz.",
-    "usage_note_ru": "Направления и течения чаще употребляются во множественном числе; целенаправленное изложение — часто неодобрительное значение.",
+    "usage_note_ru": "Направления и течения чаще употребляются во множественном числе; тенденциозное изложение — часто неодобрительное значение.",
     "usage_note_en": "Directions and movements are more often used in the plural; biased presentation is often derogatory."
   },
   {
@@ -38039,7 +38030,7 @@
     "word": "Umgang",
     "article": "der",
     "plural": "Umgänge",
-    "translation_ru": "общение; обращение с кем-либо или чем-либо; обход, галерея; религиозная процессия; обходной маршрут",
+    "translation_ru": "общение; обращение с кем-либо или чем-либо; обход, галерея; религиозная процессия; круговой маршрут, обход",
     "translation_en": "social contact; handling or treatment; ambulatory or gallery; religious procession; tour or circuit",
     "example_cloze": "Der regelmäßige {{c1::Umgang}} mit Nachbarn half ihr, sich einzuleben.",
     "example_ru": "Регулярное общение с соседями помогло ей освоиться.",
@@ -39127,7 +39118,7 @@
     "translation_ru": "готовность принять, одобрение",
     "translation_en": "acceptance; willingness to accept",
     "example_cloze": "Die {{c1::Akzeptanz}} der neuen Arbeitszeiten stieg nach den ersten Wochen.",
-    "example_ru": "Через несколько недель новые рабочие часы стали принимать охотнее.",
+    "example_ru": "После первых недель новый рабочий график стали принимать охотнее.",
     "example_en": "Acceptance of the new working hours increased after the first few weeks.",
     "example_de": "Die Akzeptanz der neuen Arbeitszeiten stieg nach den ersten Wochen."
   },
@@ -39249,7 +39240,7 @@
     "example_ru": "Хвастуна в клубе можно узнать по тому, что он постоянно рассказывает о своих успехах.",
     "example_en": "You can recognize the club’s show-off by his constant talk about his successes.",
     "example_de": "Den Angeber im Verein erkennt man daran, dass er ständig von seinen Erfolgen erzählt.",
-    "usage_note_ru": "Хвастун или хвастунья — разговорное, неодобрительное значение.",
+    "usage_note_ru": "Хвастун — разговорное, неодобрительное значение.",
     "usage_note_en": "The boaster or show-off sense is informal and derogatory."
   },
   {
@@ -39263,7 +39254,7 @@
     "example_ru": "Хвастунья утверждала, что может решить любую задачу без помощи.",
     "example_en": "The show-off claimed that she could solve any task without help.",
     "example_de": "Die Angeberin behauptete, sie könne jede Aufgabe ohne Hilfe lösen.",
-    "usage_note_ru": "Хвастун или хвастунья — разговорное, неодобрительное значение.",
+    "usage_note_ru": "Хвастунья — разговорное, неодобрительное значение.",
     "usage_note_en": "The boaster or show-off sense is informal and derogatory."
   },
   {
@@ -40921,7 +40912,7 @@
     "translation_ru": "характеристика, описание отличительных черт",
     "translation_en": "characterization; description of distinctive features",
     "example_cloze": "Die kurze {{c1::Charakteristik}} der Hauptfigur steht am Anfang des Aufsatzes.",
-    "example_ru": "Краткая характеристика главного героя находится в начале статьи.",
+    "example_ru": "Краткая характеристика главного героя находится в начале сочинения.",
     "example_en": "A short characterization of the main character appears at the beginning of the essay.",
     "example_de": "Die kurze Charakteristik der Hauptfigur steht am Anfang des Aufsatzes."
   },
@@ -41241,7 +41232,7 @@
     "translation_ru": "диктовка; диктант; навязанное требование",
     "translation_en": "dictation; dictated text; spelling exercise; imposed demand",
     "example_cloze": "Beim {{c1::Diktat}} las die Lehrerin jeden Satz zweimal vor.",
-    "example_ru": "При диктовке учительница читала каждое предложение дважды.",
+    "example_ru": "На диктанте учительница читала каждое предложение дважды.",
     "example_en": "During the dictation, the teacher read each sentence twice.",
     "example_de": "Beim Diktat las die Lehrerin jeden Satz zweimal vor.",
     "usage_note_ru": "Навязанное требование — книжное значение.",
@@ -42907,7 +42898,7 @@
     "word": "Geistlosigkeit",
     "article": "die",
     "plural": "Geistlosigkeiten",
-    "translation_ru": "бездуховность, бессодержательность; пустое высказывание",
+    "translation_ru": "бессодержательность, убогость мысли; пустое высказывание",
     "translation_en": "lack of intellectual substance; inanity; inane remark",
     "example_cloze": "Die {{c1::Geistlosigkeit}} der Unterhaltung langweilte sie schon nach wenigen Minuten.",
     "example_ru": "Бессодержательность разговора наскучила ей уже через несколько минут.",
@@ -43931,7 +43922,7 @@
     "translation_ru": "повелительное наклонение; глагольная форма этого наклонения; нравственное требование",
     "translation_en": "imperative mood; verb in that mood; moral requirement",
     "example_cloze": "Der {{c1::Imperativ}} wird im Arbeitsblatt mit kurzen Aufforderungen geübt.",
-    "example_ru": "В упражнении повелительное наклонение отрабатывается с помощью коротких побуждений.",
+    "example_ru": "На рабочем листе повелительное наклонение отрабатывается с помощью коротких побуждений.",
     "example_en": "The imperative is practised in the worksheet using short requests or commands.",
     "example_de": "Der Imperativ wird im Arbeitsblatt mit kurzen Aufforderungen geübt.",
     "usage_note_ru": "Наклонение и глагольная форма — языкознание.",
@@ -44300,7 +44291,7 @@
     "translation_ru": "дочь; младшая совладелица фирмы; спортсменка-юниорка; девушка-подросток как потребитель",
     "translation_en": "daughter; junior business partner (female); junior sportswoman; adolescent consumer (female)",
     "example_cloze": "Die {{c1::Juniorin}} der Familie plant schon die nächste gemeinsame Reise.",
-    "example_ru": "Дочь семьи уже планирует следующую совместную поездку.",
+    "example_ru": "Младшая в семье уже планирует следующую совместную поездку.",
     "example_en": "The family's daughter is already planning the next trip together.",
     "example_de": "Die Juniorin der Familie plant schon die nächste gemeinsame Reise.",
     "plural_note_ru": "Дочь редко имеет Plural; младшая совладелица — без Plural; девушки-подростки как потребительницы обычно обозначаются во множественном числе.",
@@ -45377,7 +45368,7 @@
     "translation_en": "lieutenant (female)",
     "example_de": "Die Leutnantin führte ihren Zug sicher durch das Gelände.",
     "example_cloze": "Die {{c1::Leutnantin}} führte ihren Zug sicher durch das Gelände.",
-    "example_ru": "Лейтенант уверенно провела свой взвод по местности.",
+    "example_ru": "Лейтенант благополучно провела свой взвод по местности.",
     "example_en": "The lieutenant led her platoon safely across the terrain."
   },
   {
@@ -46454,7 +46445,7 @@
     "translation_en": "precedent",
     "example_de": "Das Urteil könnte zum Präzedenzfall für ähnliche Klagen werden.",
     "example_cloze": "Das Urteil könnte zum {{c1::Präzedenzfall}} für ähnliche Klagen werden.",
-    "example_ru": "Приговор может стать прецедентом для подобных исков.",
+    "example_ru": "Решение может стать прецедентом для подобных исков.",
     "example_en": "The ruling could become a precedent for similar lawsuits.",
     "usage_note_ru": "Книжное слово.",
     "usage_note_en": "Formal word."
@@ -47343,7 +47334,7 @@
     "translation_en": "ruin, ruins",
     "example_de": "Auf dem Hügel stehen die Ruinen einer alten Burg.",
     "example_cloze": "Auf dem Hügel stehen die {{c1::Ruinen}} einer alten Burg.",
-    "example_ru": "На холме стоят развалины старой крепости.",
+    "example_ru": "На холме стоят развалины старого замка.",
     "example_en": "The ruins of an old castle stand on the hill."
   },
   {
@@ -48903,7 +48894,7 @@
     "word": "Umständlichkeit",
     "article": "die",
     "plural": "Umständlichkeiten",
-    "translation_ru": "обстоятельность, медлительность, излишняя сложность",
+    "translation_ru": "излишняя обстоятельность, медлительность, излишняя сложность",
     "translation_en": "long-windedness, fussiness",
     "example_de": "Die Umständlichkeit der Formulare schreckt viele Antragsteller ab.",
     "example_cloze": "Die {{c1::Umständlichkeit}} der Formulare schreckt viele Antragsteller ab.",
@@ -49850,8 +49841,8 @@
     "translation_en": "woman (archaic, today rude, derogatory); wife (archaic, humorous)",
     "example_de": "In alten Märchen ist oft von „Mann und Weib“ die Rede.",
     "example_cloze": "In alten Märchen ist oft von „Mann und {{c1::Weib}}“ die Rede.",
-    "example_ru": "В старых сказках часто встречается выражение «Mann und Weib» — мужчина и женщина.",
-    "example_en": "Old fairy tales often use the phrase 'Mann und Weib' — man and woman.",
+    "example_ru": "В старых сказках часто встречается выражение «Mann und Weib» — муж и жена.",
+    "example_en": "Old fairy tales often use the phrase 'Mann und Weib' — husband and wife.",
     "usage_note_ru": "Сегодня звучит грубо или пренебрежительно; нейтрально — Frau. В старых текстах — нейтральное «женщина».",
     "usage_note_en": "Today it sounds rude or derogatory; the neutral word is Frau. In old texts it is a neutral 'woman'."
   },
@@ -50340,7 +50331,7 @@
     "translation_en": "promise",
     "example_de": "Kurz vor der Wahl hört man viele schöne Versprechen.",
     "example_cloze": "Kurz vor der Wahl hört man viele schöne {{c1::Versprechen}}.",
-    "example_ru": "Перед выборами можно услышать много красивых обещаний.",
+    "example_ru": "Незадолго до выборов можно услышать много красивых обещаний.",
     "example_en": "Shortly before an election you hear lots of fine promises.",
     "derived_from": {
       "type": "Verb",
@@ -51691,7 +51682,7 @@
     "translation_en": "standing up for, championing; entering, entry",
     "example_de": "Ihr mutiges Eintreten für die Rechte der Mieter brachte ihr viel Respekt.",
     "example_cloze": "Ihr mutiges {{c1::Eintreten}} für die Rechte der Mieter brachte ihr viel Respekt.",
-    "example_ru": "Её смелая защита прав квартиросъёмщиков снискала ей всеобщее уважение.",
+    "example_ru": "Её смелая защита прав квартиросъёмщиков снискала ей большое уважение.",
     "example_en": "Her courageous championing of tenants' rights earned her a lot of respect.",
     "usage_note_ru": "Обычно: Eintreten für + Akkusativ.",
     "usage_note_en": "Usually: Eintreten für + Akkusativ.",
@@ -51755,7 +51746,7 @@
     "translation_en": "the Last Supper; Holy Communion (Protestant)",
     "example_de": "Leonardo da Vincis Gemälde vom Abendmahl befindet sich in Mailand.",
     "example_cloze": "Leonardo da Vincis Gemälde vom {{c1::Abendmahl}} befindet sich in Mailand.",
-    "example_ru": "Картина Леонардо да Винчи «Тайная вечеря» находится в Милане.",
+    "example_ru": "Картина Леонардо да Винчи, изображающая Тайную вечерю, находится в Милане.",
     "example_en": "Leonardo da Vinci's painting of the Last Supper is in Milan."
   },
   {
@@ -52559,7 +52550,7 @@
     "translation_en": "attack, assassination attempt; notice, poster; keystroke, character; touch (piano); stop (limit)",
     "example_de": "Bei dem Anschlag auf den Bahnhof wurden mehrere Menschen verletzt.",
     "example_cloze": "Bei dem {{c1::Anschlag}} auf den Bahnhof wurden mehrere Menschen verletzt.",
-    "example_ru": "При теракте на вокзале пострадали несколько человек.",
+    "example_ru": "При нападении на вокзал пострадали несколько человек.",
     "example_en": "Several people were injured in the attack on the station.",
     "usage_note_ru": "Устойчиво: bis zum Anschlag — до упора.",
     "usage_note_en": "Set phrase: bis zum Anschlag — as far as it will go.",
@@ -54134,7 +54125,7 @@
     "translation_en": "fraudster (female), swindler (female)",
     "example_de": "Die Betrügerin hatte älteren Menschen ihr Erspartes abgenommen.",
     "example_cloze": "Die {{c1::Betrügerin}} hatte älteren Menschen ihr Erspartes abgenommen.",
-    "example_ru": "Мошенница выманивала у пожилых людей их сбережения.",
+    "example_ru": "Мошенница выманила у пожилых людей их сбережения.",
     "example_en": "The fraudster had cheated elderly people out of their savings."
   },
   {
@@ -55545,7 +55536,7 @@
     "translation_en": "investigator (female), detective (female)",
     "example_de": "Die erfahrene Ermittlerin fand schließlich die entscheidende Spur.",
     "example_cloze": "Die erfahrene {{c1::Ermittlerin}} fand schließlich die entscheidende Spur.",
-    "example_ru": "Опытная следователь в конце концов нашла решающую улику.",
+    "example_ru": "Опытная следователь в конце концов нашла решающий след.",
     "example_en": "The experienced investigator finally found the crucial lead."
   },
   {
@@ -55660,7 +55651,7 @@
     "example_ru": "От волнения она едва могла говорить.",
     "example_en": "She was so agitated she could hardly speak.",
     "usage_note_ru": "Юр.: Erregung öffentlichen Ärgernisses — нарушение общественной нравственности.",
-    "usage_note_en": "Law: Erregung öffentlichen Ärgernisses — creating a public nuisance (indecency)."
+    "usage_note_en": "Law: Erregung öffentlichen Ärgernisses — causing public offence (indecent exposure)."
   },
   {
     "id": "noun-4104",
@@ -56023,7 +56014,7 @@
     "translation_en": "fascination",
     "example_de": "Die Faszination des Weltraums lässt ihn nicht los.",
     "example_cloze": "Die {{c1::Faszination}} des Weltraums lässt ihn nicht los.",
-    "example_ru": "Очарование космоса по-прежнему его не отпускает.",
+    "example_ru": "Очарование космоса его не отпускает.",
     "example_en": "He can't escape the fascination of outer space."
   },
   {
@@ -56327,8 +56318,8 @@
     "translation_en": "parliamentary group; faction; fraction (chemistry)",
     "example_de": "Die Fraktion stimmte geschlossen gegen das Gesetz.",
     "example_cloze": "Die {{c1::Fraktion}} stimmte geschlossen gegen das Gesetz.",
-    "example_ru": "Фракция единогласно проголосовала против закона.",
-    "example_en": "The parliamentary group voted unanimously against the bill."
+    "example_ru": "Фракция в полном составе проголосовала против закона.",
+    "example_en": "The parliamentary group voted as one against the bill."
   },
   {
     "id": "noun-4156",
@@ -57439,7 +57430,7 @@
     "translation_en": "harmony, accord (between people); harmony (music); harmony, balance (of parts)",
     "example_de": "Die beiden Schwestern leben seit Jahren in völliger Harmonie.",
     "example_cloze": "Die beiden Schwestern leben seit Jahren in völliger {{c1::Harmonie}}.",
-    "example_ru": "Сёстры уже много лет живут в полном согласии.",
+    "example_ru": "Обе сестры уже много лет живут в полном согласии.",
     "example_en": "The two sisters have lived in complete harmony for years."
   },
   {
@@ -59487,7 +59478,7 @@
     "translation_en": "liqueur",
     "example_de": "Nach dem Essen bot uns die Gastgeberin einen Likör aus Kirschen an.",
     "example_cloze": "Nach dem Essen bot uns die Gastgeberin einen {{c1::Likör}} aus Kirschen an.",
-    "example_ru": "После ужина хозяйка предложила нам вишнёвый ликёр.",
+    "example_ru": "После еды хозяйка предложила нам вишнёвый ликёр.",
     "example_en": "After the meal the hostess offered us a cherry liqueur."
   },
   {
@@ -60584,7 +60575,7 @@
     "word": "Option",
     "article": "die",
     "plural": "Optionen",
-    "translation_ru": "возможность, вариант, выбор; опцион, право преимущественной покупки",
+    "translation_ru": "возможность, вариант, выбор; опцион (право на покупку)",
     "translation_en": "option, choice; option (right to buy)",
     "example_de": "Wir haben zwei Optionen: Wir fahren mit dem Zug oder wir nehmen das Auto.",
     "example_cloze": "Wir haben zwei {{c1::Optionen}}: Wir fahren mit dem Zug oder wir nehmen das Auto.",
@@ -62382,7 +62373,7 @@
     "example_en": "With a powerful swing he threw the rucksack onto his back.",
     "plural_note_ru": "В значениях «разгон», «энергия», «напор», «куча» без мн. ч.",
     "plural_note_en": "No plural in the senses 'momentum', 'energy', 'zest', 'bunch'.",
-    "usage_note_ru": "В значении «куча, масса» — разговорное. Устойчиво: in Schwung kommen — разойтись, войти в раж (разг.).",
+    "usage_note_ru": "В значении «куча, масса» — разговорное. Устойчиво: in Schwung kommen — оживиться, набрать ход (разг.).",
     "usage_note_en": "Colloquial in the sense 'bunch, load'. Set phrase: in Schwung kommen — get going (colloquial)."
   },
   {
@@ -64756,7 +64747,7 @@
     "translation_en": "defender; defender, back (sport); defence lawyer, counsel for the defence",
     "example_de": "Die Verteidiger der Burg hielten dem Angriff drei Tage lang stand.",
     "example_cloze": "Die {{c1::Verteidiger}} der Burg hielten dem Angriff drei Tage lang stand.",
-    "example_ru": "Защитники крепости три дня сдерживали натиск.",
+    "example_ru": "Защитники замка три дня сдерживали натиск.",
     "example_en": "The defenders of the castle held out against the attack for three days."
   },
   {
@@ -64990,7 +64981,7 @@
     "translation_en": "vocabulary; glossary, word list",
     "example_de": "Durch das viele Lesen hat sich ihr Vokabular stark erweitert.",
     "example_cloze": "Durch das viele Lesen hat sich ihr {{c1::Vokabular}} stark erweitert.",
-    "example_ru": "Благодаря чтению её словарный запас сильно расширился.",
+    "example_ru": "Благодаря тому, что она много читала, её словарный запас сильно расширился.",
     "example_en": "All that reading has greatly expanded her vocabulary.",
     "usage_note_ru": "В значении «словарный запас» — книжное слово.",
     "usage_note_en": "Formal word in the sense 'vocabulary'."
@@ -65226,7 +65217,7 @@
     "translation_en": "coat of arms",
     "example_de": "Auf der Flagge der Stadt ist ein Löwe als Wappen zu sehen.",
     "example_cloze": "Auf der Flagge der Stadt ist ein Löwe als {{c1::Wappen}} zu sehen.",
-    "example_ru": "На флаге города изображён герб со львом.",
+    "example_ru": "На флаге города изображён лев — городской герб.",
     "example_en": "The town's flag shows a lion as its coat of arms."
   },
   {
@@ -67816,7 +67807,7 @@
     "article": "der",
     "plural": "Generalstaatsanwälte",
     "translation_ru": "генеральный прокурор (при высшем земельном суде)",
-    "translation_en": "chief public prosecutor, attorney general",
+    "translation_en": "chief public prosecutor (at a higher regional court)",
     "example_de": "Der Generalstaatsanwalt hat die Ermittlungen in dem Fall übernommen.",
     "example_cloze": "Der {{c1::Generalstaatsanwalt}} hat die Ermittlungen in dem Fall übernommen.",
     "example_ru": "Генеральный прокурор взял расследование по этому делу на себя.",
@@ -68552,7 +68543,7 @@
     "translation_en": "isolation (of patients, prisoners); isolation, seclusion; insulation; insulating material",
     "example_de": "Der Patient mit der ansteckenden Krankheit kam sofort in die Isolation.",
     "example_cloze": "Der Patient mit der ansteckenden Krankheit kam sofort in die {{c1::Isolation}}.",
-    "example_ru": "Пациента с заразной болезнью сразу поместили в изолятор.",
+    "example_ru": "Пациента с заразной болезнью сразу изолировали.",
     "example_en": "The patient with the infectious disease was immediately put into isolation."
   },
   {
@@ -68746,8 +68737,8 @@
     "translation_en": "concentration camp",
     "example_de": "Ihr Großvater hat in der Schule oft von seiner Zeit im Konzentrationslager erzählt.",
     "example_cloze": "Ihr Großvater hat in der Schule oft von seiner Zeit im {{c1::Konzentrationslager}} erzählt.",
-    "example_ru": "Её дедушка часто рассказывал в школах о времени, проведённом в концлагере.",
-    "example_en": "Her grandfather often spoke in schools about his time in the concentration camp.",
+    "example_ru": "Её дедушка часто рассказывал в школе о времени, проведённом в концлагере.",
+    "example_en": "Her grandfather often spoke at school about his time in the concentration camp.",
     "usage_note_ru": "Прежде всего о лагерях нацистской Германии. Сокращение: KZ.",
     "usage_note_en": "Mainly of the camps of Nazi Germany. Abbreviation: KZ."
   },
@@ -69858,7 +69849,7 @@
     "translation_en": "psychiatry; psychiatric hospital, psychiatric ward",
     "example_de": "Nach dem Medizinstudium möchte er sich auf Psychiatrie spezialisieren.",
     "example_cloze": "Nach dem Medizinstudium möchte er sich auf {{c1::Psychiatrie}} spezialisieren.",
-    "example_ru": "После медицинского института он хочет специализироваться на психиатрии.",
+    "example_ru": "После учёбы на медицинском он хочет специализироваться на психиатрии.",
     "example_en": "After medical school he wants to specialise in psychiatry.",
     "plural_note_ru": "В значении «психиатрия (наука)» без мн. ч.",
     "plural_note_en": "No plural in the sense 'psychiatry (science)'.",
@@ -71737,7 +71728,7 @@
     "translation_en": "cynicism; cynical remark; Cynicism (philosophy of the Cynics)",
     "example_de": "Nach zwanzig Jahren in der Politik spricht er nur noch mit bitterem Zynismus.",
     "example_cloze": "Nach zwanzig Jahren in der Politik spricht er nur noch mit bitterem {{c1::Zynismus}}.",
-    "example_ru": "После двадцати лет в политике он говорит только с горьким цинизмом.",
+    "example_ru": "После двадцати лет в политике он говорит уже только с горьким цинизмом.",
     "example_en": "After twenty years in politics, he speaks only with bitter cynicism.",
     "plural_note_ru": "В значениях «цинизм» и «учение киников» без мн. ч.; в значении «циничное замечание» обычно во мн. ч.",
     "plural_note_en": "No plural in the senses 'cynicism' and 'philosophy of the Cynics'; in the sense 'cynical remark' usually plural."
@@ -71879,7 +71870,7 @@
     "translation_en": "common room",
     "example_de": "Nach dem Abendessen saßen alle im Gemeinschaftsraum.",
     "example_cloze": "Nach dem Abendessen saßen alle im {{c1::Gemeinschaftsraum}}.",
-    "example_ru": "После ужина все сидели в гостиной.",
+    "example_ru": "После ужина все сидели в общей комнате.",
     "example_en": "After dinner everyone sat in the common room."
   },
   {
@@ -72863,8 +72854,8 @@
     "example_cloze": "Hinter dem Dorf beginnt die weite {{c1::Flur}}.",
     "example_ru": "За деревней начинаются широкие поля.",
     "example_en": "Beyond the village the open fields begin.",
-    "note_ru": "Не путать с der Flur — коридор, прихожая (noun-1061).",
-    "note_en": "Do not confuse with der Flur — hall, corridor (noun-1061).",
+    "note_ru": "Не путать с der Flur — коридор, прихожая.",
+    "note_en": "Do not confuse with der Flur — hall, corridor.",
     "source_url": "https://www.duden.de/rechtschreibung/Flur_Feld_Wiese",
     "source": "Duden: 2. Flur, die (gehoben) «offenes, unbebautes Kulturland»; «auf freier Flur»."
   },
@@ -72879,8 +72870,8 @@
     "example_cloze": "Der Ritter hob seinen {{c1::Schild}}.",
     "example_ru": "Рыцарь поднял свой щит.",
     "example_en": "The knight raised his shield.",
-    "note_ru": "Не путать с das Schild — табличка, вывеска, знак (noun-525), мн. ч. Schilder.",
-    "note_en": "Do not confuse with das Schild — sign, plate (noun-525), plural Schilder.",
+    "note_ru": "Не путать с das Schild — табличка, вывеска, знак, мн. ч. Schilder.",
+    "note_en": "Do not confuse with das Schild — sign, plate, plural Schilder.",
     "source_url": "https://www.duden.de/rechtschreibung/Schild_Schutzwaffe",
     "source": "Duden: Schild, der — 1 «eine Schutzwaffe darstellender … flächiger Gegenstand»; 3 «schildförmiger, länglicher Schirm an der Vorderseite von Mützen»."
   }

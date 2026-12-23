@@ -141,8 +141,8 @@
     "example_de": "Wartest du noch auf den Bus?",
     "example_ru": "Ты ещё ждёшь автобус?",
     "example_en": "Are you still waiting for the bus?",
-    "usage_note_ru": "noch nicht — ещё не; noch nie — ещё никогда; noch ein(e) — ещё один: Noch ein Bier, bitte. Противоположность noch — schon, noch nicht — nicht mehr.",
-    "usage_note_en": "noch nicht — not yet; noch nie — never before; noch ein(e) — another one: Noch ein Bier, bitte. The opposite of noch is schon; of noch nicht — nicht mehr.",
+    "usage_note_ru": "noch nicht — ещё не; noch nie — ещё никогда; noch ein(e) — ещё один: Noch ein Bier, bitte. Противоположность noch — nicht mehr, noch nicht — schon.",
+    "usage_note_en": "noch nicht — not yet; noch nie — never before; noch ein(e) — another one: Noch ein Bier, bitte. The opposite of noch is nicht mehr; of noch nicht — schon.",
     "example_cloze": "Wartest du {{c1::noch}} auf den Bus?"
   },
   {
@@ -423,7 +423,7 @@
     "translation_ru": "тем временем; к настоящему времени",
     "translation_en": "meanwhile; by now",
     "example_de": "Inzwischen hat sich die Lage deutlich verbessert.",
-    "example_ru": "Тем временем ситуация заметно улучшилась.",
+    "example_ru": "За это время ситуация заметно улучшилась.",
     "example_en": "The situation has since improved considerably.",
     "example_cloze": "{{c1::Inzwischen}} hat sich die Lage deutlich verbessert."
   },
@@ -1900,7 +1900,7 @@
     "example_de": "Wir reden zu wenig miteinander.",
     "example_ru": "Мы слишком мало разговариваем друг с другом.",
     "example_en": "We don't talk to each other enough.",
-    "usage_note_ru": "Так же образуются: voneinander, nebeneinander, füreinander (предлог + einander = «друг …друга»).",
+    "usage_note_ru": "Так же образуются: voneinander, nebeneinander, füreinander (предлог + einander = «друг … друга»).",
     "usage_note_en": "Formed the same way: voneinander, nebeneinander, füreinander (preposition + einander = “each other”).",
     "example_cloze": "Wir reden zu wenig {{c1::miteinander}}."
   },
@@ -2173,8 +2173,8 @@
     "translation_ru": "в пути, по дороге; не дома, в разъездах",
     "translation_en": "on the way; out and about",
     "example_de": "Ich rufe dich an, ich bin gerade unterwegs.",
-    "example_ru": "Я тебе перезвоню, я сейчас в пути.",
-    "example_en": "I'll call you back, I'm on the road right now.",
+    "example_ru": "Я тебе позвоню, я сейчас в пути.",
+    "example_en": "I'll call you, I'm on the road right now.",
     "usage_note_ru": "Часто с sein: Wir waren den ganzen Tag unterwegs. — Мы весь день были в разъездах.",
     "usage_note_en": "Often with sein: Wir waren den ganzen Tag unterwegs. — We were out and about all day.",
     "example_cloze": "Ich rufe dich an, ich bin gerade {{c1::unterwegs}}."
@@ -5263,8 +5263,8 @@
     "example_ru": "Стул сломан, пожалуйста, не садись на него.",
     "example_en": "The chair is broken, please don't sit on it.",
     "example_cloze": "Der Stuhl ist kaputt, setz dich bitte nicht {{c1::darauf}}.",
-    "usage_note_ru": "Заменяет auf + вещь; для людей — auf + местоимение (auf ihn). С глаголами и прилагательными с auf: stolz darauf — гордый этим, sich darauf freuen — ждать этого с радостью, warten darauf — ждать этого. Значение «потом»: bald darauf — вскоре после этого, ein Jahr darauf — через год. Разговорно: drauf.",
-    "usage_note_en": "Replaces auf + a thing; for people use auf + pronoun (auf ihn). With verbs and adjectives taking auf: stolz darauf — proud of it, sich darauf freuen — to look forward to it, warten darauf — to wait for it. Meaning ‘afterwards’: bald darauf — soon after, ein Jahr darauf — a year later. Colloquially: drauf.",
+    "usage_note_ru": "Заменяет auf + вещь; для людей — auf + местоимение (auf ihn). С глаголами и прилагательными с auf: stolz darauf — гордый этим, sich darauf freuen — ждать этого с радостью, darauf warten — ждать этого. Значение «потом»: bald darauf — вскоре после этого, ein Jahr darauf — через год. Разговорно: drauf.",
+    "usage_note_en": "Replaces auf + a thing; for people use auf + pronoun (auf ihn). With verbs and adjectives taking auf: stolz darauf — proud of it, sich darauf freuen — to look forward to it, darauf warten — to wait for it. Meaning ‘afterwards’: bald darauf — soon after, ein Jahr darauf — a year later. Colloquially: drauf.",
     "sense_marks": [
       {
         "rule": "temporal-sign",

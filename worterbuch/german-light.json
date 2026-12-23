@@ -954,7 +954,7 @@
   ],
   "plural": "Singles",
   "translation_en": "single, record; single, unattached person",
-  "translation_ru": "сингл, пластинка; одинокий человек, холостяк"
+  "translation_ru": "сингл, пластинка; одинокий человек (без пары)"
  },
  {
   "id": "light-0117",
@@ -1580,13 +1580,6 @@
   "translation_ru": "без мобильных телефонов; где нельзя пользоваться телефоном"
  },
  {
-  "id": "light-0158",
-  "word": "verkehrt",
-  "pos": "adj",
-  "translation_en": "wrong, mistaken; the wrong way round, back to front, upside down, inside out",
-  "translation_ru": "неправильный, неверный; наоборот, задом наперёд, вверх ногами, наизнанку"
- },
- {
   "id": "light-0159",
   "word": "Tüchlein",
   "pos": "noun",
@@ -1670,13 +1663,6 @@
   "word": "inkorrigibel",
   "pos": "adj",
   "translation_en": "incorrigible",
-  "translation_ru": "неисправимый"
- },
- {
-  "id": "light-0170",
-  "word": "unverbesserlich",
-  "pos": "adj",
-  "translation_en": "incorrigible, hopeless",
   "translation_ru": "неисправимый"
  },
  {
@@ -1902,13 +1888,6 @@
   "translation_ru": "прорепетировать целиком, прогнать"
  },
  {
-  "id": "light-0198",
-  "word": "verfüttern",
-  "pos": "verb",
-  "translation_en": "to feed to animals",
-  "translation_ru": "скармливать"
- },
- {
   "id": "light-0199",
   "word": "verleasen",
   "pos": "verb",
@@ -1937,7 +1916,7 @@
   "pos": "noun",
   "gender": "f",
   "translation_en": "venom sac, venom gland",
-  "translation_ru": "ядовитый пузырёк, ядовитая железа"
+  "translation_ru": "ядовитый мешочек, пузырёк (у насекомых)"
  },
  {
   "id": "light-0203",
@@ -1956,11 +1935,14 @@
  },
  {
   "id": "light-0205",
-  "word": "Erdschluß",
+  "word": "Erdschluss",
   "pos": "noun",
   "gender": "m",
   "translation_en": "(electrical engineering) earth fault, ground fault",
-  "translation_ru": "(электр.) замыкание на землю"
+  "translation_ru": "(электр.) замыкание на землю",
+  "forms": [
+   "Erdschluß"
+  ]
  },
  {
   "id": "light-0206",
@@ -2128,8 +2110,8 @@
   "id": "light-0225",
   "word": "titeln",
   "pos": "verb",
-  "translation_en": "to title, to headline; film to add titles",
-  "translation_ru": "озаглавливать, давать заголовок; кино снабжать титрами"
+  "translation_en": "to title, to headline; (film) to add titles",
+  "translation_ru": "озаглавливать, давать заголовок; (кино) снабжать титрами"
  },
  {
   "id": "light-0226",
@@ -5061,8 +5043,8 @@
   "id": "light-0383",
   "word": "verwahren",
   "pos": "verb",
-  "translation_ru": "хранить, сберегать (надёжно); (регион.) приберечь, оставить (на потом); (устар.) держать под стражей; (высок.) (устар.) охранять, обезопасить",
-  "translation_en": "to keep, to store (safely); (regional) to save, to put by (for later); (archaic) to hold in custody; (elevated) (archaic) to safeguard, to secure",
+  "translation_ru": "хранить, сберегать (надёжно); (регион.) приберечь, оставить (на потом); (устар.) держать под стражей; (высок., устар.) охранять, обезопасить",
+  "translation_en": "to keep, to store (safely); (regional) to save, to put by (for later); (archaic) to hold in custody; (elevated, archaic) to safeguard, to secure",
   "auxiliary": "haben",
   "reflexive": {
    "translation_ru": "(высок.) протестовать, решительно отвергать",
@@ -6600,8 +6582,8 @@
   "id": "light-0443",
   "word": "mäkeln",
   "pos": "verb",
-  "translation_ru": "придираться, привередничать, брюзжать; (редк.) заниматься маклерством",
-  "translation_en": "to find fault, to carp, to nag; (rare) to work as a broker",
+  "translation_ru": "придираться, привередничать, брюзжать",
+  "translation_en": "to find fault, to carp, to nag",
   "auxiliary": "haben",
   "complements": [
    {
@@ -8000,7 +7982,7 @@
  {
   "word": "quetschen",
   "pos": "verb",
-  "translation_ru": "прижимать, придавливать (к чему-либо); втискивать, запихивать (туда, где мало места); прищемить, ушибить (защемив); (разг.) крепко сжимать (руку); (рег.) выдавливать, выжимать",
+  "translation_ru": "прижимать, придавливать (к чему-либо); втискивать, запихивать (туда, где мало места); прищемить, ушибить (защемив); (разг.) крепко сжимать (руку); (регион.) выдавливать, выжимать",
   "translation_en": "to press, to squash (against something); to squeeze, to cram (into a tight space); to crush, to pinch (a body part); (colloquial) to squeeze (someone's hand) hard; (regional) to squeeze out, to press out",
   "auxiliary": "haben",
   "reflexive": {
@@ -9288,7 +9270,7 @@
   "pos": "noun",
   "gender": "f",
   "plural": "NGOs",
-  "translation_ru": "НКО, неправительственная организация",
+  "translation_ru": "НПО, неправительственная организация",
   "translation_en": "NGO, non-governmental organization",
   "id": "light-0670"
  },

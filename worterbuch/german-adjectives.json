@@ -87,7 +87,7 @@
     "translation_ru": "уставший; сонный",
     "translation_en": "tired; sleepy",
     "example_de": "Nach der Arbeit bin ich oft müde.",
-    "example_ru": "После работы я часто устаю.",
+    "example_ru": "После работы я часто чувствую себя уставшим.",
     "example_en": "I am often tired after work.",
     "example_cloze": "Nach der Arbeit bin ich oft {{c1::müde}}."
   },
@@ -157,7 +157,7 @@
     "translation_en": "nervous; excited",
     "example_de": "Die Kinder sind wegen des Ausflugs aufgeregt.",
     "example_ru": "Дети взволнованы из-за поездки.",
-    "example_en": "The children are nervous about the trip.",
+    "example_en": "The children are excited about the trip.",
     "example_cloze": "Die Kinder sind wegen des Ausflugs {{c1::aufgeregt}}."
   },
   {
@@ -2321,8 +2321,8 @@
     "word": "schuld",
     "translation_ru": "виноват",
     "translation_en": "to blame",
-    "usage_note_ru": "Только в обороте an etwas (Dativ) schuld sein. Существительное die Schuld — вина.",
-    "usage_note_en": "Only in an etwas (Dativ) schuld sein. The noun die Schuld means guilt, blame.",
+    "usage_note_ru": "Обычно в обороте an etwas (Dativ) schuld sein. Существительное die Schuld — вина.",
+    "usage_note_en": "Usually in an etwas (Dativ) schuld sein. The noun die Schuld means guilt, blame.",
     "example_de": "Wer ist schuld an dem Unfall?",
     "example_ru": "Кто виноват в аварии?",
     "example_en": "Who is to blame for the accident?",
@@ -3913,7 +3913,7 @@
     "translation_ru": "признанный, авторитетный; общепризнанный",
     "translation_en": "recognised, respected; accepted, undisputed",
     "example_de": "Seine Methoden sind heute unter Fachleuten allgemein anerkannt.",
-    "example_ru": "Его методы сегодня признаны всеми специалистами.",
+    "example_ru": "Его методы сегодня общепризнаны среди специалистов.",
     "example_en": "His methods are now generally recognised among experts.",
     "example_cloze": "Seine Methoden sind heute unter Fachleuten allgemein {{c1::anerkannt}}.",
     "usage_note_ru": "Также форма глагола anerkennen: Der Abschluss wurde anerkannt. — Диплом признали.",
@@ -5830,7 +5830,7 @@
     "additional_examples": [
       {
         "example_de": "Dass er uns einfach versetzt hat, finde ich eine bodenlose Unverschämtheit.",
-        "example_ru": "То, что он нас просто подвёл, по-моему, неслыханная наглость.",
+        "example_ru": "То, что он просто не пришёл к нам на встречу, по-моему, неслыханная наглость.",
         "example_en": "I think it's an outrageous cheek that he simply stood us up.",
         "example_cloze": "Dass er uns einfach versetzt hat, finde ich eine {{c1::bodenlose}} Unverschämtheit.",
         "example_usage": "Adjektiv"
@@ -8330,7 +8330,7 @@
     "translation_ru": "потерявший сознание, в обмороке; бессильный",
     "translation_en": "unconscious, in a faint; powerless, helpless",
     "example_de": "Die Sanitäter trugen den ohnmächtigen Mann aus dem überhitzten Saal.",
-    "example_ru": "Санитары вынесли потерявшего сознание мужчину из душного зала.",
+    "example_ru": "Медики вынесли потерявшего сознание мужчину из перегретого зала.",
     "example_en": "The paramedics carried the unconscious man out of the overheated hall.",
     "example_cloze": "Die Sanitäter trugen den {{c1::ohnmächtigen}} Mann aus dem überhitzten Saal.",
     "usage_note_ru": "Устойчиво: ohnmächtig werden — упасть в обморок.",
@@ -9460,7 +9460,7 @@
     "translation_ru": "спорный, вызывающий споры, неоднозначный",
     "translation_en": "controversial, disputed",
     "example_de": "Die umstrittene Entscheidung des Schiedsrichters sorgte nach dem Spiel für Diskussionen.",
-    "example_ru": "Спорное решение судьи после матча вызвало бурные обсуждения.",
+    "example_ru": "Спорное решение судьи после матча вызвало споры.",
     "example_en": "The referee's controversial decision sparked debate after the match.",
     "example_cloze": "Die {{c1::umstrittene}} Entscheidung des Schiedsrichters sorgte nach dem Spiel für Diskussionen."
   },
@@ -13195,7 +13195,7 @@
     "translation_ru": "недостаточный, отсутствующий (mangelnde Erfahrung — недостаток опыта)",
     "translation_en": "insufficient, lacking, poor (mangelnde Erfahrung — lack of experience)",
     "example_de": "Das Projekt ist an mangelnder Kommunikation zwischen den Abteilungen gescheitert.",
-    "example_ru": "Проект провалился из-за недостаточного взаимодействия между отделами.",
+    "example_ru": "Проект провалился из-за недостаточного обмена информацией между отделами.",
     "example_en": "The project failed because of insufficient communication between the departments.",
     "example_cloze": "Das Projekt ist an {{c1::mangelnder}} Kommunikation zwischen den Abteilungen gescheitert.",
     "usage_note_ru": "Обычно перед существительным.",
@@ -13295,7 +13295,7 @@
     "translation_ru": "угрюмый, ворчливый, хмурый",
     "translation_en": "grumpy, sullen, surly",
     "example_de": "Der mürrische Hausmeister schimpft jeden Morgen über die Fahrräder im Hof.",
-    "example_ru": "Угрюмый дворник каждое утро ворчит из-за велосипедов во дворе.",
+    "example_ru": "Угрюмый смотритель дома каждое утро ворчит из-за велосипедов во дворе.",
     "example_en": "The grumpy caretaker grumbles about the bikes in the courtyard every morning.",
     "example_cloze": "Der {{c1::mürrische}} Hausmeister schimpft jeden Morgen über die Fahrräder im Hof."
   },
@@ -14193,7 +14193,7 @@
     "translation_ru": "готовый к старту, к отправлению",
     "translation_en": "ready to start, ready to go",
     "example_de": "Um sechs Uhr standen alle mit gepackten Rucksäcken startbereit vor der Hütte.",
-    "example_ru": "В шесть утра все с собранными рюкзаками стояли у хижины, готовые отправиться в путь.",
+    "example_ru": "В шесть часов все с собранными рюкзаками стояли у хижины, готовые отправиться в путь.",
     "example_en": "At six o'clock everyone was standing outside the hut with packed rucksacks, ready to go.",
     "example_cloze": "Um sechs Uhr standen alle mit gepackten Rucksäcken {{c1::startbereit}} vor der Hütte."
   },
@@ -15091,7 +15091,7 @@
     "translation_ru": "нереалистичный; неосуществимый, нереальный",
     "translation_en": "unrealistic; unworkable, impracticable",
     "example_de": "Der Zeitplan für den Umbau der Küche war von Anfang an unrealistisch.",
-    "example_ru": "График ремонта кухни с самого начала был нереалистичным.",
+    "example_ru": "График переделки кухни с самого начала был нереалистичным.",
     "example_en": "The schedule for the kitchen renovation was unrealistic from the start.",
     "example_cloze": "Der Zeitplan für den Umbau der Küche war von Anfang an {{c1::unrealistisch}}.",
     "usage_note_ru": "В значении «неосуществимый» — разговорное.",
@@ -15191,7 +15191,7 @@
     "translation_ru": "недоукомплектованный, с нехваткой персонала",
     "translation_en": "understaffed, short-staffed",
     "example_de": "Weil drei Kolleginnen krank sind, ist unsere Praxis diese Woche stark unterbesetzt.",
-    "example_ru": "Из-за того, что три сотрудницы на больничном, в нашей клинике на этой неделе острая нехватка персонала.",
+    "example_ru": "Из-за того, что три сотрудницы на больничном, в нашей врачебной практике на этой неделе острая нехватка персонала.",
     "example_en": "Because three colleagues are off sick, our practice is badly understaffed this week.",
     "example_cloze": "Weil drei Kolleginnen krank sind, ist unsere Praxis diese Woche stark {{c1::unterbesetzt}}.",
     "passive": "none"
@@ -15446,7 +15446,7 @@
     "translation_ru": "неразрушимый, нерушимый",
     "translation_en": "indestructible",
     "example_de": "Mein altes Handy ist praktisch unzerstörbar, es hat schon jeden Sturz überlebt.",
-    "example_ru": "Мой старый телефон практически неразрушим: он пережил уже не одно падение.",
+    "example_ru": "Мой старый телефон практически неразрушим: он пока пережил каждое падение.",
     "example_en": "My old mobile is practically indestructible; it has survived every fall so far.",
     "example_cloze": "Mein altes Handy ist praktisch {{c1::unzerstörbar}}, es hat schon jeden Sturz überlebt."
   },
@@ -16686,7 +16686,7 @@
     "example_ru": "Как бы мне хотелось, чтобы этой глупой ссоры с сестрой не было.",
     "example_en": "I wish I could undo that silly argument with my sister.",
     "example_cloze": "Diesen dummen Streit mit meiner Schwester würde ich gern {{c1::ungeschehen}} machen.",
-    "usage_note_ru": "Только в выражении: etwas ungeschehen machen — отменить случившееся, повернуть вспять.",
+    "usage_note_ru": "Только в выражении: etwas ungeschehen machen — сделать так, будто этого не было.",
     "usage_note_en": "Only in the phrase: etwas ungeschehen machen — to undo something, to make it as if it had never happened."
   },
   {

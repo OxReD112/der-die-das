@@ -574,7 +574,7 @@
   {
     "id": "pronoun-013",
     "word": "sein",
-    "translation_ru": "его (о нём или о предмете среднего рода)",
+    "translation_ru": "его (о лице или предмете мужского или среднего рода)",
     "translation_en": "his; its",
     "example_de": "Paul sucht seinen Schlüssel.",
     "example_ru": "Пауль ищет свой ключ.",
