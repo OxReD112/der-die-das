@@ -234,7 +234,7 @@
   const vocabularyPanel = window.BibliothekVocabularyPanel.create({
     getBook:() => currentBook, getRange:vocabularyRange, language:locale,
     // (23.12) the meanings of a pack language as the popup shows them: its language and the reader's own cards
-    cardLanguage:popupLanguage, entryOf:findEntry,
+    cardLanguage:popupLanguage, entryOf:findEntry, paragraphOf:occurrence => paragraphText(currentBook, occurrence),
     onChanged:() => { refreshHighlights(); return vocabularyPanel.updateCount(); },
     getResolver:async () => { try { await loadDictionary(); return lemmaResolver; } catch (_) { return window.BibliothekLemmaResolver.create([], window.DeutschFallbackDictionary); } },
     // (08.11.2026: the learning cards need the examples — the details of the listed cards are read first)
@@ -696,6 +696,12 @@
       $("cancel-delete").disabled = false;
     }
   });
+  // the text of a paragraph as the reader shows it (renderBookText): a chapter's, or the text's; a pasted text's line breaks as spaces
+  function paragraphText(book, { chapterIndex, paragraphIndex }) {
+    const text = (hasChapters(book) ? book.chapters[chapterIndex]?.paragraphs : splitParagraphs(book?.content))?.[paragraphIndex];
+    if (typeof text !== "string") return null;
+    return !hasChapters(book) && book.name === "Pasted text" ? text.replace(/\n/gu, " ") : text;
+  }
   function splitParagraphs(content) { return String(content || "").replace(/\r\n?/g, "\n").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean); }
   function hasChapters(book) { return Array.isArray(book?.chapters) && book.chapters.length > 0; }
   function prepareChapterPosition(book) {

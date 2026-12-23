@@ -5,14 +5,17 @@
    BibliothekVocabulary.identity (resolver/vocabulary-storage.js). Nothing of the page.
 
    API (window.BibliothekVocabularyModel):
-     packMeanings(records, resolver, code, entryOf) → Map key → { text, lang } or null (async) — the meanings in a pack language
-       (code — the popup's language, pl / tr …; en, ru → null): as the popup shows them — the pack's text of the word, none → the
-       English one with the pack's «angielski: » (lang "en"); reading them also reads the pack's phrases (the pronoun reference)
+     packMeanings(records, resolver, code, entryOf, { bookId, lang, paragraph }) → Map key → { text, lang } or null (async) — the
+       meanings in a pack language (code — the popup's language, pl / tr …; en, ru → null), as the popup shows them: the pack's text
+       of the word's card; none — the popup itself is asked (24.12): the word's first place in the book (paragraph(occurrence) → its
+       text, null — not at hand) is resolved as a tap there and drawn by reader-model.js («vom = von + dem», «am dicksten» → dick,
+       a word read by its parts — its lines joined by « · », a name — no meaning); not at hand — the English one with the pack's
+       «angielski: » (lang "en"). Reading them also reads the pack's phrases (the pronoun reference)
      rows(records, range, resolver, lang, meanings) → [{ key, word, info, meaning, meaningLang, record }] — the list of Meine Wörter
        records — the book's marks (BibliothekVocabulary.list), range — the chapter { chapterIndex, start, end, title } or
        null (the whole book), resolver — the dictionary, lang — ru / en.
        word: with its article, a noun with its capital letter; info: «Nomen · ohne Lernkarte»; meaning: the translation or
-       «Bedeutung noch unbekannt»; meaningLang: the language of the meaning in a pack language (null otherwise); record: the mark
+       «Bedeutung noch unbekannt» (in a pack language: the popup's line, empty when the popup shows none); meaningLang: the language of the meaning in a pack language (null otherwise); record: the mark
        itself (its first occurrence is the word in the book — second screen). meanings — packMeanings() or null
      scoped(records, range) → the marks of the chapter (or the book), each with its occurrences there
      count(records, range) → { chapter, book } — the numbers of the book's header and of «N Wörter markiert»
@@ -42,13 +45,17 @@
   const NO_CARD = "ohne Lernkarte", UNKNOWN = "Bedeutung noch unbekannt";
   const PARTS = { adj: "Adjektiv", adv: "Adverb", noun: "Nomen", verb: "Verb", conj: "Konjunktion", pron: "Pronomen",
     prep: "Präposition", preposition: "Präposition", article: "Artikel", art: "Artikel", num: "Zahlwort", numeral: "Zahlwort",
-    particle: "Partikel", expression: "Ausdruck", expr: "Ausdruck", interj: "Interjektion" };
+    particle: "Partikel", expression: "Ausdruck", expr: "Ausdruck", interj: "Interjektion",
+    // 23.12 (Alena): a word only Wiktionary knows — the popup's grammar line (resolver/meaning-display.js POS_DE, the popup's
+    // «Name», «Adjektiv · Superlativ»), not the data's English key
+    intj: "Interjektion", name: "Name", contraction: "Präposition + Artikel", "superlative-construction": "Adjektiv · Superlativ",
+    character: "Zeichen", symbol: "Symbol", det: "Artikel", postp: "Postposition" };
   const partOfSpeech = pos => PARTS[pos] || PARTS[String(pos || "").toLowerCase()] || pos;
   const meaningOf = (record, lang) => lang === "ru" ? record.translation.ru || record.translation.en : record.translation.en || record.translation.ru;
   const available = (record, resolver) => actions().availability(record, resolver).available;
   // 23.12 (native chat via the tests chat): in a pack language the meaning is the popup's — the mark taken as a candidate (its card,
   // or its lemma for the pack dictionary) and given the pack's texts by resolver/pack-translations.js, as a tapped word is
-  async function packMeanings(records, resolver, code, entryOf) {
+  async function packMeanings(records, resolver, code, entryOf, { bookId = null, lang = "en", paragraph = null } = {}) {
     const pack = root.BibliothekPackTranslations;
     if (!code || code === "en" || code === "ru" || typeof pack?.enrich !== "function") return null;
     const candidates = records.map(record => {
@@ -59,10 +66,34 @@
     });
     try { await pack.enrich({ candidates, selected: candidates[0] || null }, code, entryOf); } catch (_) { /* English, as a tap without the pack */ }
     const mark = root.BibliothekMeaningDisplay?.englishMark?.(code) || "";
-    return new Map(records.map((record, i) => {
+    const meanings = new Map();
+    for (const [i, record] of records.entries()) {
       const own = String(candidates[i].translation?.[code] || "").trim(), english = record.translation.en;
-      return [record.key, own ? { text: own, lang: code } : english ? { text: `${mark}${english}`, lang: "en" } : null];
-    }));
+      meanings.set(record.key, own ? { text: own, lang: code }
+        : await popupMeaning(record, { resolver, code, entryOf, bookId, lang, paragraph }) || (english ? { text: `${mark}${english}`, lang: "en" } : null));
+    }
+    return meanings;
+  }
+  // (24.12, native chat) the popup's line of a mark: its first place resolved as a tap there, the mark's own reading chosen
+  // (none among the resolver's — null: the caller keeps its English line); a word the resolver does not know keeps it too
+  async function popupMeaning(record, { resolver, code, entryOf, bookId, lang, paragraph }) {
+    const M = root.BibliothekReaderModel, L = root.BibliothekLemmaResolver, occurrence = record.occurrences[0];
+    if (!paragraph || !M || !L || !occurrence || record.source === "unresolved" || typeof resolver?.resolve !== "function") return null;
+    try {
+      const text = await paragraph(occurrence);
+      if (typeof text !== "string" || !text) return null;
+      const word = occurrence.form, { sentence, tokenOffset } = M.tapContext(L, text, occurrence.tokenOffset, word);
+      const resolution = await resolver.resolve(word, { bookId, sentence, tokenOffset,
+        location: { chapterIndex: occurrence.chapterIndex, paragraphIndex: occurrence.paragraphIndex, tokenOffset: occurrence.tokenOffset } });
+      const candidate = resolution?.candidates?.find(c => identity(c) === record.key);
+      if (!candidate) return null;
+      resolution.selected = candidate;
+      await root.BibliothekPackTranslations.enrich(resolution, code, entryOf);
+      const T = (en, ru) => lang === "ru" ? ru : en;
+      const shown = M.view(M.open(resolution, { word, match: w => resolver.match(w), restored: candidate }), { lang, cardLang: code, T, findEntry: entryOf }).model;
+      if (shown.lines?.length) return { text: shown.lines.map(line => line.text).join(" · "), lang: shown.lines[0].language || code };
+      return { text: String(shown.text || ""), lang: shown.textLanguage || code };
+    } catch (_) { return null; }
   }
 
   const scoped = (records, range) => list().scoped(records, range);
@@ -71,7 +102,7 @@
       const withCard = record.source === "main" && available(record, resolver), packed = meanings?.get(record.key);
       return { key: record.key, word: actions().display(record, resolver),
         info: [partOfSpeech(record.pos), withCard ? "" : NO_CARD].filter(Boolean).join(" · "),
-        meaning: packed?.text || (meanings ? "" : meaningOf(record, lang)) || UNKNOWN, meaningLang: packed?.lang || null, record };
+        meaning: packed ? packed.text : meanings ? UNKNOWN : meaningOf(record, lang) || UNKNOWN, meaningLang: packed?.lang || null, record };
     });
   }
   const count = (records, range) => ({ chapter: scoped(records, range).length, book: scoped(records, null).length });
@@ -92,7 +123,7 @@
     if (item) return { item, form: record.occurrences[0].form };
     const packed = meanings?.get(record.key);
     return { word: actions().display(record, resolver), pos: record.pos ? partOfSpeech(record.pos) : "",
-      meaning: packed?.text || (meanings ? "" : meaningOf(record, lang)) || UNKNOWN, meaningLang: packed?.lang || null };
+      meaning: packed ? packed.text : meanings ? UNKNOWN : meaningOf(record, lang) || UNKNOWN, meaningLang: packed?.lang || null };
   }
   // Repair only missing translations with an unambiguous fallback form link; resolved / manual choices stay untouched.
   const recoverable = record => record.source === "unresolved" && !record.translation.en && !record.translation.ru;

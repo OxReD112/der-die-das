@@ -1642,6 +1642,14 @@ body.library-screen .data-sources button:active:not(:disabled) {
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+/* 23.12 (Alena, native chat): a long meaning — two lines at most, then «…»; whole on the second screen and in «Kopieren» */
+.vocabulary-row p:not(.vocabulary-availability) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
 .vocabulary-row .vocabulary-availability {
   margin-top: 0;
   color: var(--muted);

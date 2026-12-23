@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   // 22.12.2026: what the list shows — vocabulary-model.js (no page); here it is drawn
   const model = () => window.BibliothekVocabularyModel;
-  function create({ getBook, getRange, getResolver, withCardDetails, renderCard, goTo, language, cardLanguage, entryOf, onChanged }) {
+  function create({ getBook, getRange, getResolver, withCardDetails, renderCard, goTo, language, cardLanguage, entryOf, paragraphOf, onChanged }) {
     const dialog = $("vocabulary-dialog"),
       list = $("vocabulary-list"),
       selected = new Set();
@@ -113,7 +113,7 @@
         if (request !== run || !dialog.open) return;
         // 23.12: in a pack language the meanings as the popup shows them (and the pack's phrases read before a second screen) —
         // from the reader's light cards, as the popup (a pack text is checked against the print of the card it was made from)
-        const packed = await model().packMeanings(entries, resolver, cardLanguage?.(), entryOf);
+        const packed = await model().packMeanings(entries, resolver, cardLanguage?.(), entryOf, { bookId: book.id, lang: language(), paragraph: paragraphOf });
         if (request !== run || !dialog.open) return;
         meanings = packed;
         currentResolver = detailed;

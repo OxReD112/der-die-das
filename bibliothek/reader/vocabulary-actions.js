@@ -4,8 +4,9 @@
   const PENDING = "deutschWortschatzPendingReadingWordsV2";
   function display(record, resolver) {
     const item=record.dictionaryId != null ? resolver.entry(record.dictionaryId) : null;
-    // 23.11 (Alena): as in Meine Wörter — a noun with its capital letter and its article (also one only Wiktionary knows)
-    const base=record.lemma || record.occurrences[0].form, noun=!!item?.article || /^(?:noun|nomen)$/iu.test(record.pos || '');
+    // 23.11 (Alena): as in Meine Wörter — a noun with its capital letter and its article (also one only Wiktionary knows);
+    // 23.12 (native chat): a name too (gretel → Gretel, münchen → München), as in the popup
+    const base=record.lemma || record.occurrences[0].form, noun=!!item?.article || /^(?:noun|nomen|name|proper[ -]?noun)$/iu.test(record.pos || '');
     const article=item?.article || (/^(?:der|die|das)$/u.test(record.article || '') ? record.article : '');
     return `${article ? article+' ' : ''}${noun ? base.charAt(0).toLocaleUpperCase('de-DE')+base.slice(1) : base}`;
   }
