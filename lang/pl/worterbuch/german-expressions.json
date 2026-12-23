@@ -104,13 +104,6 @@
    "Was gibt's? — Co się stało? O co chodzi? Was gibt es heute zum Essen? — Co mamy dziś do jedzenia?",
    "Das gibt's doch nicht! — Niemożliwe!"
   ],
-  "tests": {
-   "window": [
-    {
-     "note_pl": "okno: dir przy es gibt — celownika etycznego po formie nie da się odróżnić (doradca 21.12, p. 75)"
-    }
-   ]
-  },
   "_src": "1a468c89",
   "_src_reader": "e69fbea9"
  },
@@ -1530,9 +1523,9 @@
   "translation_pl": "z reguły; zwykle",
   "example_pl": "Z reguły jeździ do pracy rowerem.",
   "notes_pl": [
-   "Także in aller Regel — z reguły."
+   "Także in aller Regel — z reguły. Skrót — i. d. R."
   ],
-  "_src": "deaf2356",
+  "_src": "b94c4cb5",
   "_src_reader": "115e6831"
  },
  "expression-154": {
@@ -2103,13 +2096,6 @@
    "Kogo / co — w Akkusativie: Ich bin ihn los. Bez dopełnienia — los „coś się dzieje”: Was ist los? (to nie to wyrażenie).",
    "Pot. o pieniądzach, rzeczach — stracić, zgubić: Jetzt bin ich 50 Euro los. — Teraz mam o 50 euro mniej."
   ],
-  "tests": {
-   "window": [
-    {
-     "note_pl": "okno: was może być i podmiotem, i dopełnieniem (Was bist du los?) — po formie nie da się tego rozstrzygnąć (doradca 21.12, p. 68)"
-    }
-   ]
-  },
   "_src": "b9cd64f8",
   "_src_reader": "4552b41c"
  },
@@ -2839,9 +2825,9 @@
   "translation_pl": "w końcu, ostatecznie",
   "example_pl": "Koniec końców miał jednak rację.",
   "notes_pl": [
-   "am Ende noch — gotów jeszcze: Er wirft mich am Ende noch hinaus. Nie mylić z miejscem: am Ende des Tisches — na końcu stołu; am Ende sein — być u kresu sił."
+   "am Ende noch — (pot.) gotów jeszcze, kto wie, czy nie: Er wirft mich am Ende noch hinaus. Nie mylić z miejscem: am Ende des Tisches — na końcu stołu; am Ende sein — być u kresu sił."
   ],
-  "_src": "963ef0ac",
+  "_src": "2b5a040d",
   "_src_reader": "b0e09841"
  },
  "expression-299": {
@@ -3591,9 +3577,9 @@
   "translation_pl": "zmoczyć łóżko",
   "example_pl": "Maluch znowu zmoczył łóżko.",
   "notes_pl": [
-   "Pot., o dzieciach; zwykle bez sich: Das Kind macht nachts ins Bett. Nie mylić: das Bett machen — posłać łóżko; ins Bett gehen — kłaść się spać; pot. ich mach mich ins Bett — idę spać."
+   "Pot., o dzieciach; zwykle bez sich: Das Kind macht nachts ins Bett. Nie mylić: das Bett machen — posłać łóżko; ins Bett gehen — kłaść się spać."
   ],
-  "_src": "61d6041f",
+  "_src": "17fa2108",
   "_src_reader": "f43ed616"
  },
  "expression-387": {
@@ -3645,18 +3631,18 @@
   "translation_pl": "do licha!, niech to licho weźmie!",
   "example_pl": "Do licha, gdzie są moje okulary?",
   "notes_pl": [
-   "Pot., łagodniejsze niż verdammt noch mal!. Także verflixt noch einmal / noch eins; często pisze się łącznie: verflixt nochmal."
+   "Pot., łagodniejsze niż verdammt noch mal!. Także verflixt noch einmal / noch eins; nochmal często pisze się łącznie: verflixt nochmal."
   ],
-  "_src": "9c2df19f",
+  "_src": "8ec981d5",
   "_src_reader": "92e67d91"
  },
  "expression-393": {
   "translation_pl": "spojrzeć, rzucić okiem (na coś)",
   "example_pl": "Rzucił okiem na zegarek.",
   "notes_pl": [
-   "auf + Akkusativ: einen Blick auf etw. werfen. Między einen a Blick mogą stać przymiotniki: einen kurzen / langen Blick werfen. Podobnie: jdm. einen Blick zuwerfen — rzucić komuś spojrzenie."
+   "auf + Akkusativ: einen Blick auf etw. werfen. Przed Blick mogą stać przymiotniki: einen kurzen / langen Blick werfen. Podobnie: jdm. einen Blick zuwerfen — rzucić komuś spojrzenie."
   ],
-  "_src": "2c37eebb",
+  "_src": "10475d76",
   "_src_reader": "7afeb6ad"
  },
  "expression-394": {
@@ -5296,9 +5282,9 @@
   "translation_pl": "według wszelkiego prawdopodobieństwa, najprawdopodobniej",
   "example_pl": "Pociąg według wszelkiego prawdopodobieństwa przyjedzie z godzinnym opóźnieniem.",
   "notes_pl": [
-   "Słowa stoją obok siebie i się nie zmieniają: aller — Genitiv, nach — po rzeczowniku. Na początku zdania lub w środku: Aller Wahrscheinlichkeit nach regnet es morgen."
+   "Słowa stoją obok siebie i się nie zmieniają: aller — Dativ (nach wymaga Dativ), nach — po rzeczowniku. Na początku zdania lub w środku: Aller Wahrscheinlichkeit nach regnet es morgen."
   ],
-  "_src": "02f9ec9b",
+  "_src": "8c446777",
   "_src_reader": "b9df6e27"
  },
  "expression-565": {
@@ -5346,5 +5332,114 @@
   ],
   "_src": "c55c5978",
   "_src_reader": "f9eb703b"
+ },
+ "expression-570": {
+  "translation_pl": "jest napisane, czytamy (w tekście); (podn., przestarz.) mówi się, powiada się",
+  "example_pl": "W protokole jest napisane, że posiedzenie zostaje przełożone.",
+  "notes_pl": [
+   "Także: Es heißt, er sei krank. — Mówią, że jest chory. Wie es heißt, kommt er morgen. — Podobno przyjedzie jutro.",
+   "Nie mylić: Wie heißt du? — jak masz na imię; Es heißt Max. — nazywa się Max; das heißt — to znaczy; Was soll das heißen? — co to ma znaczyć?; Jetzt heißt es aufpassen. — teraz trzeba uważać (inne znaczenie)."
+  ],
+  "_src": "d4c6faa5",
+  "_src_reader": "ee623c8b"
+ },
+ "expression-571": {
+  "translation_pl": "leżeć komuś na sercu, być dla kogoś bardzo ważnym",
+  "example_pl": "Ochrona środowiska bardzo leży jej na sercu.",
+  "notes_pl": [
+   "Komu — Dativ. Często: Es liegt mir am Herzen, dass … — bardzo mi zależy na tym, żeby … Podobnie: jdm. zu Herzen gehen — wzruszać kogoś; sich (D) etw. zu Herzen nehmen — wziąć sobie coś do serca; jdm. liegt viel an etw. — komuś bardzo zależy na czymś."
+  ],
+  "_src": "bd93be10",
+  "_src_reader": "ed4eca17"
+ },
+ "expression-580": {
+  "translation_pl": "począwszy od …, od … (i dalej)",
+  "example_pl": "Od poniedziałku pracuję więcej.",
+  "notes_pl": [
+   "an jest tu przysłówkiem (Duden, an, Adverb 2: w połączeniu z von, o czasie i miejscu): von heute an, von Anfang an, von Rom an. Pot. także von … ab."
+  ],
+  "_src": "b4f7cfeb",
+  "_src_reader": "62d0e288"
+ },
+ "expression-572": {
+  "translation_pl": "zarejestrowane stowarzyszenie (eingetragener Verein)",
+  "example_pl": "Klub sportowy Blau-Weiß e. V. szuka nowych członków.",
+  "notes_pl": [
+   "Skrót od eingetragener Verein; stoi po nazwie stowarzyszenia. W nazwach pisze się też E. V."
+  ],
+  "_src": "b119a45f",
+  "_src_reader": "ecbdeed0"
+ },
+ "expression-573": {
+  "translation_pl": "p.n.e., przed naszą erą, przed Chrystusem (vor Christus)",
+  "example_pl": "Według legendy Rzym został założony w 753 r. p.n.e.",
+  "notes_pl": [
+   "Skrót od vor Christus / vor Christo. Przeciwieństwo — n. Chr. (nach Christus) — n.e."
+  ],
+  "_src": "6798e10e",
+  "_src_reader": "a0d40991"
+ },
+ "expression-574": {
+  "translation_pl": "cesarski i królewski, austro-węgierski (kaiserlich und königlich)",
+  "example_pl": "Jego dziadek służył jako oficer w cesarskiej i królewskiej armii austro-węgierskiej.",
+  "notes_pl": [
+   "Skrót od kaiserlich und königlich — o Austro-Węgrzech, o obu częściach monarchii: die k. u. k. Monarchie. Por. k. k. — o części austriackiej."
+  ],
+  "_src": "813860ca",
+  "_src_reader": "0386f0a4"
+ },
+ "expression-575": {
+  "translation_pl": "cesarsko-królewski, austriacki (kaiserlich-königlich)",
+  "example_pl": "Dawniej w tym domu mieścił się c.k. urząd pocztowy.",
+  "notes_pl": [
+   "Skrót od kaiserlich-königlich — o urzędach austriackiej części Austro-Węgier. Por. k. u. k. — o obu częściach monarchii."
+  ],
+  "_src": "2da2c1bd",
+  "_src_reader": "05fc293d"
+ },
+ "expression-576": {
+  "translation_pl": "nokaut, KO (der Knock-out)",
+  "example_pl": "Bokser wygrał przez nokaut w trzeciej rundzie.",
+  "notes_pl": [
+   "Skrót od der Knock-out. Pisane małą literą k. o. — przymiotnik: znokautowany; (pot.) wykończony: Ich bin total k. o."
+  ],
+  "_src": "0a9137e6",
+  "_src_reader": "8b733403"
+ },
+ "expression-577": {
+  "translation_pl": "zob. wyżej, patrz wyżej (siehe oben)",
+  "example_pl": "Zapisy odbywają się tak jak na pierwszy kurs (zob. wyżej).",
+  "notes_pl": [
+   "Skrót od siehe oben — odsyłacz w tekście. Por. s. u. (siehe unten) — zob. niżej."
+  ],
+  "_src": "94d67cc6",
+  "_src_reader": "cd4a3540"
+ },
+ "expression-578": {
+  "translation_pl": "(pot.) wykończony, wyczerpany; znokautowany (knock-out)",
+  "example_pl": "Po długiej wędrówce wszyscy byli kompletnie wykończeni.",
+  "notes_pl": [
+   "Przymiotnik, nieodmienny; pisany małą literą. Por. K. o. (der Knock-out) — nokaut."
+  ],
+  "_src": "64299262",
+  "_src_reader": "8a3280ce"
+ },
+ "expression-579": {
+  "translation_pl": "n.e., naszej ery (nach Christus)",
+  "example_pl": "Miasto zostało zniszczone w II wieku n.e.",
+  "notes_pl": [
+   "Skrót od nach Christus / nach Christo. Przeciwieństwo — v. Chr. (vor Christus) — p.n.e."
+  ],
+  "_src": "13ba5edc",
+  "_src_reader": "f700e5f4"
+ },
+ "expression-581": {
+  "translation_pl": "zostać zachowanym, przetrwać, ocaleć, pozostać nienaruszonym",
+  "example_pl": "Ze starego muru miejskiego zachował się tylko krótki odcinek.",
+  "notes_pl": [
+   "erhalten to tu Partizip II od erhalten „zachowywać”, nie „otrzymywać”. Perfekt z sein: ist erhalten geblieben. Podobnie: erhalten sein — zachować się (Das Original ist nicht erhalten. — Oryginał się nie zachował); etw. erhalten — zachowywać, utrzymywać (den Frieden erhalten)."
+  ],
+  "_src": "72eb2418",
+  "_src_reader": "1e76518a"
  }
 }

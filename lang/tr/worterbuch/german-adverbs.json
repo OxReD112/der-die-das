@@ -75,8 +75,8 @@
  "adverb-013": {
   "translation_tr": "hâlâ, daha, henüz",
   "example_tr": "Hâlâ otobüsü mü bekliyorsun?",
-  "usage_note_tr": "noch nicht — henüz … değil; noch nie — hiç, şimdiye kadar hiç; noch ein(e) — bir … daha: Noch ein Bier, bitte. noch kelimesinin karşıt anlamlısı — schon, noch nicht için — nicht mehr.",
-  "_src": "5d4bc3d2",
+  "usage_note_tr": "noch nicht — henüz … değil; noch nie — hiç, şimdiye kadar hiç; noch ein(e) — bir … daha: Noch ein Bier, bitte. noch kelimesinin karşıt anlamlısı — nicht mehr, noch nicht için — schon.",
+  "_src": "1ae0d06e",
   "_src_reader": "428eb5a4"
  },
  "adverb-014": {
@@ -1220,9 +1220,9 @@
  },
  "adverb-190": {
   "translation_tr": "yolda, yol üstünde; evde değil, dışarıda",
-  "example_tr": "Seni sonra ararım, şu an yoldayım.",
+  "example_tr": "Seni ararım, şu an yoldayım.",
   "usage_note_tr": "Genellikle sein ile: Wir waren den ganzen Tag unterwegs. — Bütün gün dışarıdaydık.",
-  "_src": "830cef3a",
+  "_src": "96bd681b",
   "_src_reader": "85d16915"
  },
  "adverb-191": {
@@ -2951,13 +2951,13 @@
  "adverb-435": {
   "translation_tr": "buna, onun üstüne (bunun üstünde, onun üstünde); bundan sonra, sonra; buna cevaben, bunun sonucunda",
   "example_tr": "Sandalye kırık, lütfen üstüne oturma.",
-  "usage_note_tr": "auf + nesne yerine geçer; insanlar için — auf + zamir (auf ihn). auf alan fiil ve sıfatlarla: stolz darauf — bununla gururlu, sich darauf freuen — bunu sevinçle beklemek, warten darauf — bunu beklemek. “Sonra” anlamı: bald darauf — kısa süre sonra, ein Jahr darauf — bir yıl sonra. Konuşma dilinde: drauf.",
+  "usage_note_tr": "auf + nesne yerine geçer; insanlar için — auf + zamir (auf ihn). auf alan fiil ve sıfatlarla: stolz darauf — bununla gururlu, sich darauf freuen — bunu sevinçle beklemek, darauf warten — bunu beklemek. “Sonra” anlamı: bald darauf — kısa süre sonra, ein Jahr darauf — bir yıl sonra. Konuşma dilinde: drauf.",
   "sense_marks": [
    {
     "meaning_tr": "bundan sonra, sonra"
    }
   ],
-  "_src": "98f8ea09",
+  "_src": "5c58079d",
   "_src_reader": "4cafb1e3"
  },
  "adverb-436": {

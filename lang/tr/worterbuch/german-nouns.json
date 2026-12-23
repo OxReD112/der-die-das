@@ -1013,16 +1013,16 @@
   "_src_reader": "be7d3f40"
  },
  "noun-162": {
-  "translation_tr": "iş yeri",
+  "translation_tr": "iş yeri; iş, pozisyon",
   "example_tr": "Yeni iş yerinde yapacak çok iş var.",
-  "_src": "30d6c04c",
-  "_src_reader": "c757f85b"
+  "_src": "12c8d8c3",
+  "_src_reader": "7c734312"
  },
  "noun-163": {
-  "translation_tr": "toplantı; görüşme, tartışma",
+  "translation_tr": "toplantı; görüşme, tartışma; eleştiri yazısı, inceleme",
   "example_tr": "Toplantı on dakika sonra başlıyor.",
-  "_src": "2e444a16",
-  "_src_reader": "142c415d"
+  "_src": "26a1615b",
+  "_src_reader": "4d436e24"
  },
  "noun-164": {
   "translation_tr": "deneyim, tecrübe",
@@ -3474,26 +3474,26 @@
  "noun-512": {
   "plural_note_tr": "Çoğulda artikelsiz — Verwandte: zwei Verwandte, viele Verwandte.",
   "translation_tr": "akraba",
-  "declension_note_tr": "Bu, adlaşmış bir sıfattır, bu yüzden eki sıfattaki gibi değişir. İpucu: kelimeden sonra görünmeyen bir “Mann” ya da “Mensch” olduğunu düşün ve sıfatın alacağı eki koy: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+  "declension_note_tr": "Bu, adlaşmış bir sıfattır, bu yüzden eki sıfattaki gibi değişir. İpucu: kelimeden sonra görünmeyen bir “Mann” ya da “Mensch” olduğunu düşün ve sıfatın alacağı eki koy: der verwandte Mann → der Verwandte, ein verwandter Mann → ein Verwandter.",
   "example_tr": "Düğüne bütün akrabalar geliyor.",
-  "_src": "da7a6193",
-  "_src_reader": "97590ed0"
+  "_src": "e6ead46f",
+  "_src_reader": "307776c4"
  },
  "noun-513": {
   "plural_note_tr": "Çoğulda artikelsiz — Bekannte: zwei Bekannte, viele Bekannte.",
   "translation_tr": "tanıdık",
-  "declension_note_tr": "Bu, adlaşmış bir sıfattır, bu yüzden eki sıfattaki gibi değişir. İpucu: kelimeden sonra görünmeyen bir “Mann” ya da “Mensch” olduğunu düşün ve sıfatın alacağı eki koy: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+  "declension_note_tr": "Bu, adlaşmış bir sıfattır, bu yüzden eki sıfattaki gibi değişir. İpucu: kelimeden sonra görünmeyen bir “Mann” ya da “Mensch” olduğunu düşün ve sıfatın alacağı eki koy: der bekannte Mann → der Bekannte, ein bekannter Mann → ein Bekannter.",
   "example_tr": "Bir tanıdık bana bu daireyi önerdi.",
-  "_src": "8e99b24e",
-  "_src_reader": "20a8edef"
+  "_src": "ff0e5f80",
+  "_src_reader": "4e7eaa89"
  },
  "noun-514": {
   "plural_note_tr": "Çoğulda artikelsiz — Angestellte: zwei Angestellte, viele Angestellte.",
   "translation_tr": "çalışan, personel",
-  "declension_note_tr": "Bu, adlaşmış bir sıfattır, bu yüzden eki sıfattaki gibi değişir. İpucu: kelimeden sonra görünmeyen bir “Mann” ya da “Mensch” olduğunu düşün ve sıfatın alacağı eki koy: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+  "declension_note_tr": "Bu, adlaşmış bir sıfattır, bu yüzden eki sıfattaki gibi değişir. İpucu: kelimeden sonra görünmeyen bir “Mann” ya da “Mensch” olduğunu düşün ve sıfatın alacağı eki koy: der angestellte Mann → der Angestellte, ein angestellter Mann → ein Angestellter.",
   "example_tr": "Firmanın elli çalışanı var.",
-  "_src": "c55e9522",
-  "_src_reader": "e87c3978"
+  "_src": "775b8b16",
+  "_src_reader": "894deda4"
  },
  "noun-515": {
   "plural_note_tr": "Çoğulda artikelsiz — Beamte: zwei Beamte, viele Beamte.",
@@ -3861,10 +3861,10 @@
   "_src_reader": "1a91d717"
  },
  "noun-573": {
-  "translation_tr": "ev idaresi, ev işleri; bütçe",
+  "translation_tr": "ev idaresi, ev işleri; bütçe; aile, hane halkı (birlikte yaşayan kişiler)",
   "example_tr": "Ev işlerini aramızda paylaşıyoruz.",
-  "_src": "25d4b5a0",
-  "_src_reader": "258f8faa"
+  "_src": "163cefb7",
+  "_src_reader": "e6685f29"
  },
  "noun-574": {
   "translation_tr": "ısıtma sistemi, kalorifer; radyatör, petek",
@@ -4076,10 +4076,10 @@
  "noun-602": {
   "plural_note_tr": "Çoğulda artikelsiz — Auszubildende: zwei Auszubildende, viele Auszubildende.",
   "translation_tr": "meslek eğitimi alan kişi, stajyer; çırak",
-  "declension_note_tr": "Bu, adlaşmış bir sıfattır, bu yüzden eki sıfattaki gibi değişir. İpucu: kelimeden sonra görünmeyen bir “Mann” ya da “Mensch” kelimesi düşün ve sıfatın alacağı eki koy: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+  "declension_note_tr": "Bu, adlaşmış bir sıfattır, bu yüzden eki sıfattaki gibi değişir. İpucu: kelimeden sonra görünmeyen bir “Mann” ya da “Mensch” kelimesi düşün ve sıfatın alacağı eki koy: der auszubildende Mann → der Auszubildende, ein auszubildender Mann → ein Auszubildender.",
   "example_tr": "Firmamız iki yeni çırak arıyor.",
-  "_src": "8a10592c",
-  "_src_reader": "6c0dbb63"
+  "_src": "c759ef02",
+  "_src_reader": "5c9cb495"
  },
  "noun-603": {
   "translation_tr": "inşaat alanı, şantiye; yol çalışması",
@@ -4745,7 +4745,7 @@
   "_src_reader": "f8df2de0"
  },
  "noun-704": {
-  "translation_tr": "aktarma, bağlantı (tren, uçuş); bağlanma (ağa, telefona)",
+  "translation_tr": "aktarma, bağlantı (tren, uçuş); bağlanma (ağa, telefona); temas, tanışıklık (Anschluss finden)",
   "example_tr": "Köln'de aktarma için yalnızca on dakikamız var.",
   "plural_note_tr": "“Temas, tanışıklık” anlamında (Anschluss finden) çoğulu yok.",
   "complements": [
@@ -4753,8 +4753,8 @@
     "note_tr": "bir şeye bağlanma: der Anschluss an das Netz; bir şeye aktarma: Anschluss an den Zug nach Bonn"
    }
   ],
-  "_src": "ee59f6d4",
-  "_src_reader": "c2654562"
+  "_src": "806b9144",
+  "_src_reader": "915aaef2"
  },
  "noun-705": {
   "translation_tr": "apart daire; daire",
@@ -5605,8 +5605,9 @@
  "noun-836": {
   "translation_tr": "köylü, çiftçi; piyon (satrançta); yapımcı, imalatçı (bileşik sözcüklerde: Maschinenbauer)",
   "example_tr": "Çiftçi yumurta ve sütü doğrudan çiftlikte satıyor.",
-  "_src": "90c941fd",
-  "_src_reader": "ffa03ec1"
+  "plural_note_tr": "“Yapımcı, imalatçı” anlamında (Maschinenbauer, Orgelbauer) — des Bauers, çoğulu die Bauer.",
+  "_src": "ecaf8df3",
+  "_src_reader": "5be6ffb7"
  },
  "noun-837": {
   "translation_tr": "çiftlik, çiftlik evi",
@@ -7445,11 +7446,11 @@
   "example_tr": "“Sıcak”, “soğuk” kelimesinin zıddıdır.",
   "complements": [
    {
-    "note_tr": "bir şeyin karşıtı: im Gegensatz zu dir"
+    "note_tr": "bir şeyin karşıtı; im Gegensatz zu dir — senden farklı olarak"
    }
   ],
-  "_src": "9ceabfc7",
-  "_src_reader": "9459e3cc"
+  "_src": "99cde8e9",
+  "_src_reader": "25e11732"
  },
  "noun-1109": {
   "translation_tr": "nesne, eşya; konu",
@@ -7546,15 +7547,15 @@
  "noun-1123": {
   "translation_tr": "şiddet; erk, iktidar; güç, kuvvet",
   "example_tr": "Şiddet bir çözüm değildir.",
-  "plural_note_tr": "“Şiddet” ve “erk” anlamlarında çoğulu yok; Gewalten — doğa güçleri (die Naturgewalten).",
+  "plural_note_tr": "“Şiddet” anlamında çoğulu yok; Gewalten — devlet erkleri (die Teilung der Gewalten) ve doğa güçleri (die Naturgewalten).",
   "complements": [
    {
     "note_tr": "birine karşı şiddet: Gewalt gegen Frauen",
     "meaning_tr": "şiddet"
    }
   ],
-  "_src": "d704e6aa",
-  "_src_reader": "2b6ebab1"
+  "_src": "a489b4bf",
+  "_src_reader": "0d6b2130"
  },
  "noun-1124": {
   "translation_tr": "sendika",
@@ -12008,11 +12009,11 @@
   "_src_reader": "70b6c1ab"
  },
  "noun-1776": {
-  "translation_tr": "yün; yün iplik",
+  "translation_tr": "yün; yün iplik; yün kumaş",
   "example_tr": "Atkı için yumuşak yün ipliğe ihtiyacım var.",
   "plural_note_tr": "Wollen çoğulu uzmanlık dilinde kullanılır. Malzeme olarak yün gündelik dilde tekil kullanılır.",
-  "_src": "c2cdd56e",
-  "_src_reader": "89674c04"
+  "_src": "e1a58d18",
+  "_src_reader": "72194492"
  },
  "noun-1777": {
   "translation_tr": "yara",
@@ -12519,12 +12520,6 @@
   "example_tr": "Bu cümlede fiil ikinci sırada yer alır.",
   "_src": "d5fed8c5",
   "_src_reader": "651e211e"
- },
- "noun-1848": {
-  "translation_tr": "ulaşım aracı",
-  "example_tr": "Burada en önemli toplu taşıma aracı otobüs.",
-  "_src": "a4c47060",
-  "_src_reader": "7d99a4fb"
  },
  "noun-1849": {
   "translation_tr": "kelime defteri",
@@ -25035,9 +25030,9 @@
  },
  "noun-3697": {
   "translation_tr": "kadın (esk., bugün kaba, olumsuz); eş, karı (esk., şaka yollu)",
-  "example_tr": "Eski masallarda sık sık “Mann und Weib” ifadesi geçer — erkek ve kadın.",
+  "example_tr": "Eski masallarda sık sık “Mann und Weib” ifadesi geçer — karı koca.",
   "usage_note_tr": "Bugün kaba ya da küçümseyici gelir; tarafsız kelime — Frau. Eski metinlerde tarafsız “kadın” anlamındadır.",
-  "_src": "7ae9efd8",
+  "_src": "98c9c278",
   "_src_reader": "c54dbbc8"
  },
  "noun-3698": {
@@ -27777,8 +27772,8 @@
   "translation_tr": "heyecan, telaş; uyarılma (sinirsel, cinsel); bir şeye neden olma",
   "example_tr": "Heyecandan neredeyse konuşamıyordu.",
   "usage_note_tr": "Huk.: Erregung öffentlichen Ärgernisses — genel ahlakı ihlal, hayasızca hareket.",
-  "_src": "d235a175",
-  "_src_reader": "6ca857d7"
+  "_src": "4b6b20c4",
+  "_src_reader": "d5bab3ba"
  },
  "noun-4104": {
   "translation_tr": "başarı, kazanım",
@@ -28110,8 +28105,8 @@
  },
  "noun-4155": {
   "translation_tr": "parti grubu (mecliste); fraksiyon, hizip (bir örgüt içinde); fraksiyon (kimyada)",
-  "example_tr": "Parti grubu yasaya oy birliğiyle karşı oy verdi.",
-  "_src": "a43f228b",
+  "example_tr": "Parti grubu yasaya topluca karşı oy verdi.",
+  "_src": "e6f860ed",
   "_src_reader": "a1da4eaa"
  },
  "noun-4156": {
@@ -33835,8 +33830,8 @@
  "noun-5033": {
   "translation_tr": "başsavcı (eyalet yüksek mahkemesinde)",
   "example_tr": "Başsavcı bu davadaki soruşturmayı üstlendi.",
-  "_src": "2a0225f5",
-  "_src_reader": "5b40d0b7"
+  "_src": "e35fcbfd",
+  "_src_reader": "4ad2564f"
  },
  "noun-5034": {
   "translation_tr": "başsavcı (kadın)",
@@ -34299,9 +34294,9 @@
  },
  "noun-5103": {
   "translation_tr": "toplama kampı, temerküz kampı",
-  "example_tr": "Büyükbabası okullarda toplama kampında geçirdiği günleri sık sık anlatırdı.",
+  "example_tr": "Büyükbabası, toplama kampında geçirdiği günleri okulda sık sık anlatırdı.",
   "usage_note_tr": "Özellikle Nazi Almanyası'nın kampları için. Kısaltma: KZ.",
-  "_src": "5da296a3",
+  "_src": "84d02674",
   "_src_reader": "61032849"
  },
  "noun-5104": {
@@ -36328,15 +36323,15 @@
  "noun-5402": {
   "translation_tr": "(edebî) tarla, kır, ekili alan",
   "example_tr": "Köyün arkasında geniş tarlalar başlıyor.",
-  "note_tr": "der Flur — koridor, antre (noun-1061) ile karıştırmayın.",
-  "_src": "9d4f7897",
-  "_src_reader": "e2ece847"
+  "note_tr": "der Flur — koridor, antre ile karıştırmayın.",
+  "_src": "33c0c589",
+  "_src_reader": "db5a8719"
  },
  "noun-5403": {
   "translation_tr": "kalkan; siper, güneşlik (kasketin)",
   "example_tr": "Şövalye kalkanını kaldırdı.",
-  "note_tr": "das Schild — levha, tabela, işaret (noun-525) ile karıştırmayın; çoğulu Schilder.",
-  "_src": "83c6ad3d",
-  "_src_reader": "b1f3549f"
+  "note_tr": "das Schild — levha, tabela, işaret ile karıştırmayın; çoğulu Schilder.",
+  "_src": "ddef5af5",
+  "_src_reader": "8ccc438b"
  }
 }

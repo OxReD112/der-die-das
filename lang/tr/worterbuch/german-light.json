@@ -1309,8 +1309,8 @@
  },
  "light-0225": {
   "translation_tr": "başlık koymak, başlık atmak; (sinema) jenerik ve ara yazı eklemek",
-  "_src": "d6aebe6d",
-  "_src_reader": "d6aebe6d"
+  "_src": "6ec9a3dc",
+  "_src_reader": "6ec9a3dc"
  },
  "light-0226": {
   "translation_tr": "yönetmen kurgusu",
@@ -2919,7 +2919,7 @@
   "_src_reader": "4a8fa517"
  },
  "light-0383": {
-  "translation_tr": "(güvenle) saklamak, muhafaza etmek; (yöresel) bir kenara koymak, (sonraya) bırakmak; (esk.) gözaltında tutmak; (edebî) (esk.) korumak, güvence altına almak",
+  "translation_tr": "(güvenle) saklamak, muhafaza etmek; (yöresel) bir kenara koymak, (sonraya) bırakmak; (esk.) gözaltında tutmak; (edebî, esk.) korumak, güvence altına almak",
   "reflexive": {
    "translation_tr": "(edebî) itiraz etmek, kesinlikle reddetmek",
    "complements": [
@@ -2928,8 +2928,8 @@
     }
    ]
   },
-  "_src": "4157ffeb",
-  "_src_reader": "4157ffeb"
+  "_src": "474e7750",
+  "_src_reader": "474e7750"
  },
  "light-0384": {
   "translation_tr": "şaşırtmak, hayrete düşürmek",
@@ -3713,15 +3713,15 @@
   "_src_reader": "f20ede26"
  },
  "light-0443": {
-  "translation_tr": "kusur bulmak, mızmızlanmak, söylenmek; (nadiren) simsarlık yapmak",
+  "translation_tr": "kusur bulmak, mızmızlanmak, söylenmek",
   "complements": [
    {
     "meaning_tr": "kusur bulmak, mızmızlanmak, söylenmek",
     "note_tr": "bir şeye kusur bulmak: Er mäkelt ständig an meiner Arbeit."
    }
   ],
-  "_src": "1cc08fd1",
-  "_src_reader": "1cc08fd1"
+  "_src": "3c54c093",
+  "_src_reader": "3c54c093"
  },
  "light-0444": {
   "translation_tr": "çekiştirmek, (parmaklarıyla) kurcalamak; (parmaklarıyla uğraşarak) çıkarmak, almak",
@@ -5178,5 +5178,60 @@
   "translation_tr": "restoran işletmecisi, restoran sahibi",
   "_src": "68e6d93a",
   "_src_reader": "68e6d93a"
+ },
+ "light-0684": {
+  "translation_tr": "alay; hâkimiyet, iktidar, yönetim",
+  "_src": "39227b85",
+  "_src_reader": "39227b85"
+ },
+ "light-0685": {
+  "translation_tr": "atıkların (özellikle radyoaktif atıkların) nihai depolama tesisi, nihai atık deposu",
+  "_src": "879db1c7",
+  "_src_reader": "879db1c7"
+ },
+ "light-0686": {
+  "translation_tr": "bağlantı, bağlanma (ulaşım ağına vb.); bağlama, bağ",
+  "_src": "04e01a2e",
+  "_src_reader": "04e01a2e"
+ },
+ "light-0687": {
+  "translation_tr": "(denizcilik) suyu boşaltmak (sintineden, gemiden); (denizcilik) fırtına yelkenleriyle rüzgâr önünde seyretmek; (şiir dili) bahar gelmek; (konuş.) aylaklık etmek",
+  "_src": "df43c443",
+  "_src_reader": "df43c443"
+ },
+ "light-0688": {
+  "translation_tr": "doktora unvanı verilmesi; (Avusturya) doktora unvanı verme töreni; (İsviçre) terfi (görevde), bir üst sınıfa geçme, bir üst tura çıkma; ürün tanıtımı, promosyon kampanyası",
+  "_src": "d2b02f65",
+  "_src_reader": "d2b02f65"
+ },
+ "light-0689": {
+  "translation_tr": "Reichstag, Almanya parlamentosu (1945'e kadar); (tar.) imparatorluk meclisi (1806'ya kadar); parlamento (bazı ülkelerde, örn. İsveç'te, Finlandiya'da); Reichstag binası (Berlin'de)",
+  "_src": "6e64b658",
+  "_src_reader": "6e64b658"
+ },
+ "light-0690": {
+  "translation_tr": "noktalarla işaretlemek, noktalarla kaplamak, noktalı çizmek; (müz.) (notaya) uzatma noktası koymak; (müz.) partinin tek tek seslerini aktarmak (şarkıcının sesine göre); (heykel) noktaları aktarmak (modelden bloğa); (tıp) ponksiyon yapmak",
+  "_src": "e5e06578",
+  "_src_reader": "e5e06578"
+ },
+ "light-0691": {
+  "translation_tr": "lise öğretmeni (kadrolu, unvan); (Doğu Almanya) öğretmenlere verilen onur unvanı",
+  "_src": "2d4d892d",
+  "_src_reader": "2d4d892d"
+ },
+ "light-0692": {
+  "translation_tr": "genel revizyon, eksiksiz kontrol ve onarım",
+  "_src": "da0f9aa9",
+  "_src_reader": "da0f9aa9"
+ },
+ "light-0693": {
+  "translation_tr": "genel, umumi, tam; baş, ana",
+  "_src": "c7c2e0b4",
+  "_src_reader": "c7c2e0b4"
+ },
+ "light-0694": {
+  "translation_tr": "(konuş.) ürkütücü, korkunç; iğrenç, tiksindirici",
+  "_src": "49ee605f",
+  "_src_reader": "49ee605f"
  }
 }

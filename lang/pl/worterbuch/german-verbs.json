@@ -4479,11 +4479,11 @@
   "example_pl": "W ogrodzie uprawiamy pomidory i zioła.",
   "complements": [
    {
-    "note_pl": "coś / kogoś"
+    "note_pl": "coś"
    }
   ],
-  "_src": "426f7b09",
-  "_src_reader": "003973fd"
+  "_src": "71c9a198",
+  "_src_reader": "493d61f8"
  },
  "verb-378": {
   "translation_pl": "uznawać",
@@ -8565,8 +8565,8 @@
     "note_pl": "dziwić się czemuś"
    }
   ],
-  "_src": "2fdc0249",
-  "_src_reader": "8bf44ccf"
+  "_src": "044ee7c8",
+  "_src_reader": "c271587e"
  },
  "verb-744": {
   "translation_pl": "liczyć; liczyć (na kogoś); zaliczać się (do kogoś, czegoś); zaliczać (do kogoś, czegoś)",
@@ -8999,7 +8999,7 @@
  },
  "verb-781": {
   "translation_pl": "dotyczyć (kogoś); zabierać się (do czegoś), rozwiązywać (problem); atakować (kogoś); prosić (kogoś o coś), zwracać się (do kogoś z prośbą)",
-  "usage_note_pl": "was … angeht — jeśli chodzi o …: Was mich angeht, bin ich einverstanden. das geht nicht an — tak nie można, to niedopuszczalne. Atakować, zabierać się, prosić — Perfekt z haben (w południowych Niemczech, w Austrii i Szwajcarii — także z sein): Wir haben das Problem sofort angegangen. Dotyczyć — z sein.",
+  "usage_note_pl": "was … angeht — jeśli chodzi o …: Was mich angeht, bin ich einverstanden. Atakować, zabierać się, prosić — Perfekt z haben (w południowych Niemczech, w Austrii i Szwajcarii — także z sein): Wir haben das Problem sofort angegangen. Dotyczyć — z sein.",
   "example_pl": "Gdzie byłam wczoraj, to nie twoja sprawa.",
   "complements": [
    {
@@ -9023,7 +9023,7 @@
     "note_pl": "prosić o coś: Sie ging den Lehrer um Rat an."
    }
   ],
-  "_src": "585a102f",
+  "_src": "6716f773",
   "_src_reader": "d3e7558e"
  },
  "verb-782": {
@@ -13502,7 +13502,7 @@
   "_src_reader": "cf344b0d"
  },
  "verb-1201": {
-  "translation_pl": "pojawiać się, nadarzać się (o okazji); wynikać (z czegoś); poddawać się",
+  "translation_pl": "pojawiać się, nadarzać się (o okazji); wynikać (z czegoś); poddawać się; godzić się (z czymś)",
   "usage_note_pl": "Poddawać się: Nach langen Verhandlungen ergaben sich die Rebellen. (Ergib dich! — Poddaj się!) sich in etwas (Akkusativ) ergeben — pogodzić się z czymś; sich einer Sache (Dativ) ergeben — oddać się czemuś.",
   "example_pl": "Podczas stażu nadarzyła mi się szansa na stałą pracę.",
   "complements": [
@@ -13510,11 +13510,12 @@
     "note_pl": "wynikać z czegoś"
    },
    {
-    "note_pl": "pogodzić się z czymś"
+    "note_pl": "pogodzić się z czymś",
+    "meaning_pl": "godzić się (z czymś)"
    }
   ],
-  "_src": "bff3f55e",
-  "_src_reader": "20dad2d3"
+  "_src": "f3a59247",
+  "_src_reader": "0f9e121e"
  },
  "verb-1202": {
   "translation_pl": "ustalać, zgłębiać (przyczynę, istotę)",
@@ -15709,8 +15710,8 @@
   "_src_reader": "627cf4e6"
  },
  "verb-1434": {
-  "translation_pl": "przenosić (termin, miejsce); zapodziewać; układać (kable, podłogi)",
-  "usage_note_pl": "Także: wydawać (książki). sich auf etwas (Akkusativ) verlegen — przerzucić się na coś (jako sposób działania). Przymiotnik verlegen — zakłopotany.",
+  "translation_pl": "przenosić (termin, miejsce); zapodziewać; układać (kable, podłogi); wydawać (książki)",
+  "usage_note_pl": "sich auf etwas (Akkusativ) verlegen — przerzucić się na coś (jako sposób działania). Przymiotnik verlegen — zakłopotany.",
   "example_pl": "Z powodu strajku kolejarzy bez namysłu przenieśliśmy spotkanie do kawiarni przy dworcu głównym.",
   "complements": [
    {
@@ -15721,8 +15722,8 @@
    "translation_pl": "przerzucić się na coś (jako sposób działania)",
    "note_pl": "sich auf etwas (Akkusativ) verlegen"
   },
-  "_src": "d0c221d6",
-  "_src_reader": "9a007957"
+  "_src": "89d23f8e",
+  "_src_reader": "dab46463"
  },
  "verb-1435": {
   "translation_pl": "przyznawać, wręczać (nagrodę); wypożyczać (komuś)",
@@ -17349,8 +17350,8 @@
   "_src_reader": "928e7942"
  },
  "verb-1589": {
-  "translation_pl": "wyjaśniać, rozwiązywać (przestępstwo, nieporozumienie); uświadamiać, informować",
-  "usage_note_pl": "sich aufklären — wyjaśniać się (o nieporozumieniu), przejaśniać się (o niebie). Uświadamiać dzieci (w sprawach seksu). (wojsk.) prowadzić rozpoznanie. die Aufklärung — wyjaśnienie; uświadamianie; epoka oświecenia.",
+  "translation_pl": "wyjaśniać, rozwiązywać (przestępstwo, nieporozumienie); uświadamiać, informować; uświadamiać (dzieci) w sprawach seksu",
+  "usage_note_pl": "sich aufklären — wyjaśniać się (o nieporozumieniu), przejaśniać się (o niebie). (wojsk.) prowadzić rozpoznanie. die Aufklärung — wyjaśnienie; uświadamianie; epoka oświecenia.",
   "example_pl": "Dopiero po dwóch latach policji udało się wyjaśnić sprawę włamania do szkoły.",
   "complements": [
    {
@@ -17361,8 +17362,8 @@
   "reflexive": {
    "translation_pl": "wyjaśniać się (o nieporozumieniu); przejaśniać się (o niebie)"
   },
-  "_src": "5ebb72ac",
-  "_src_reader": "4e84c40a"
+  "_src": "4c1f980f",
+  "_src_reader": "ce4fc552"
  },
  "verb-1590": {
   "translation_pl": "(pot.) zjawiać się, pojawiać się niespodziewanie",
@@ -17612,8 +17613,8 @@
  "verb-1617": {
   "translation_pl": "(pejor.) wyzyskiwać; eksploatować (złoża)",
   "usage_note_pl": "die Ausbeutung — wyzysk. Eksploatować: Bodenschätze ausbeuten. (pejor.) wykorzystywać do własnych celów (cudzą pracę, cudze nieszczęście).",
-  "example_pl": "Wielu pomocników przy zbiorach jest wyzyskiwanych: dostają głodowe stawki i nikt nie płaci im za nadgodziny.",
-  "_src": "95951160",
+  "example_pl": "Wielu pomocników przy zbiorach jest wyzyskiwanych: głodowe stawki i nieopłacane nadgodziny.",
+  "_src": "b51f47da",
   "_src_reader": "57e01fcd"
  },
  "verb-1618": {
@@ -18219,11 +18220,11 @@
   "_src_reader": "e5eb126a"
  },
  "verb-1684": {
-  "translation_pl": "chować, grzebać; (przen.) pogrzebać (nadzieję), zapomnieć (o kłótni)",
-  "usage_note_pl": "Zasypywać (lawiną, gruzami). (pot.) Da möchte ich nicht begraben sein — tam za nic nie chciałbym mieszkać.",
+  "translation_pl": "chować, grzebać; (przen.) pogrzebać (nadzieję), zapomnieć (o kłótni); zasypywać, grzebać (pod lawiną, gruzami)",
+  "usage_note_pl": "(pot.) Da möchte ich nicht begraben sein — tam za nic nie chciałbym mieszkać.",
   "example_pl": "Pochowaliśmy naszego starego psa w głębi ogrodu, pod jabłonią.",
-  "_src": "1ce8eee4",
-  "_src_reader": "7c4adc69"
+  "_src": "9de49e03",
+  "_src_reader": "7c60daa4"
  },
  "verb-1685": {
   "translation_pl": "oceniać, przeprowadzać ekspertyzę; (pot., żart.) krytycznie oglądać",
@@ -18474,8 +18475,8 @@
   "_src_reader": "c6bf16a8"
  },
  "verb-1708": {
-  "translation_pl": "nazywać, nadawać nazwę; (dokładnie) nazwać, wskazać",
-  "usage_note_pl": "Probleme klar benennen — jasno nazwać problemy. Wskazywać (kandydata, świadka). Odmiana jak nennen: benannte, hat benannt.",
+  "translation_pl": "nazywać, nadawać nazwę; (dokładnie) nazwać, wskazać; wyznaczać, wskazywać (kandydata, świadka)",
+  "usage_note_pl": "Probleme klar benennen — jasno nazwać problemy. Odmiana jak nennen: benannte, hat benannt.",
   "example_pl": "Badacze nazwali nowo odkryty gatunek chrząszcza na cześć swojego zmarłego kolegi.",
   "complements": [
    {
@@ -18483,8 +18484,8 @@
     "meaning_pl": "nazywać, nadawać nazwę"
    }
   ],
-  "_src": "7ae98584",
-  "_src_reader": "86f6fcb7"
+  "_src": "833b4bd1",
+  "_src_reader": "ce41ec3d"
  },
  "verb-1709": {
   "translation_pl": "okradać, rabować; (podn.) pozbawiać (czegoś)",
@@ -19551,8 +19552,8 @@
   "_src_reader": "dd41e92c"
  },
  "verb-1811": {
-  "translation_pl": "wybijać (okno, drzwi); bić, okładać (kogoś); obierać (drogę, kurs, kierunek), iść (drogą); wbijać (gwóźdź); uderzać, trafiać (o piorunie, pocisku)",
-  "usage_note_pl": "Odmiana jak schlagen: schlägt ein, schlug ein, hat eingeschlagen. Der Blitz hat in die Scheune eingeschlagen — piorun uderzył w stodołę. eine Laufbahn einschlagen — wybrać karierę. (pot.) odnosić wielki sukces (o filmie, pomyśle). Zawijać (w papier); skręcać (kierownicą).",
+  "translation_pl": "wybijać (okno, drzwi); bić, okładać (kogoś); obierać (drogę, kurs, kierunek), iść (drogą); wbijać (gwóźdź); uderzać, trafiać (o piorunie, pocisku); zawijać (w papier, tkaninę); skręcać (kierownicą); (pot.) odnosić wielki sukces (o filmie, pomyśle)",
+  "usage_note_pl": "Odmiana jak schlagen: schlägt ein, schlug ein, hat eingeschlagen. Der Blitz hat in die Scheune eingeschlagen — piorun uderzył w stodołę. eine Laufbahn einschlagen — wybrać karierę.",
   "example_pl": "Żeby uratować psa z rozgrzanego samochodu, przechodzień wybił boczną szybę.",
   "complements": [
    {
@@ -19572,8 +19573,8 @@
     "note_pl": "coś"
    }
   ],
-  "_src": "0cd069b7",
-  "_src_reader": "653e045c"
+  "_src": "bb5f7699",
+  "_src_reader": "a0548ab4"
  },
  "verb-1812": {
   "translation_pl": "przemycać, przerzucać, wprowadzać (ludzi, szpiega, wirusa)",
@@ -20799,7 +20800,7 @@
   "translation_pl": "(pot.) fałszować, podkręcać (liczby, wskazania); czesać, układać fryzurę; podrasowywać (silnik)",
   "usage_note_pl": "Dosłownie: sich die Haare frisieren lassen — zrobić sobie fryzurę. der Friseur / die Friseurin — fryzjer; die Frisur — fryzura. ein frisiertes Mofa — podrasowany motorower.",
   "example_pl": "Handlarz cofnął licznik, żeby pokazywał mniej kilometrów.",
-  "_src": "37886a37",
+  "_src": "21362507",
   "_src_reader": "8e164b3f"
  },
  "verb-1931": {
@@ -21056,14 +21057,14 @@
  },
  "verb-2785": {
   "translation_pl": "zrównywać; zrównać (z ziemią)",
-  "usage_note_pl": "Zawsze z dopełnieniem (co, kogo): alle Menschen gleichmachen wollen. etw. dem Erdboden gleichmachen — zrównać z ziemią. Bez dopełnienia machen + gleich — „zaraz zrobi”: Ich mache das gleich.",
+  "usage_note_pl": "Zawsze z dopełnieniem (co, kogo): alle Menschen gleichmachen wollen. etw. dem Erdboden gleichmachen — zrównać z ziemią. Pisane osobno machen … gleich — „zaraz zrobi”: Ich mache das gleich.",
   "example_pl": "W czasie wojny starówkę zrównano z ziemią.",
   "complements": [
    {
     "note_pl": "zrównywać, wyrównywać coś, kogoś (dem Erdboden — z ziemią)"
    }
   ],
-  "_src": "71eb00d9",
+  "_src": "03619685",
   "_src_reader": "95314fdc"
  },
  "verb-2784": {
@@ -22070,16 +22071,16 @@
   "_src_reader": "2eb5ac5f"
  },
  "verb-2047": {
-  "translation_pl": "przemieniać się (w kogoś, w coś); (biol.) mutować",
-  "usage_note_pl": "Często ironicznie: vom Rebellen zum Spießer mutieren — z buntownika przemienić się w mieszczucha. (biol.) Das Virus mutiert ständig — wirus ciągle mutuje. Duden podaje Perfekt z haben; w języku potocznym w znaczeniu „przemienić się” często ist mutiert. (med.) przechodzić mutację (o głosie).",
+  "translation_pl": "przemieniać się (w kogoś, w coś); (biol.) mutować; (med.) przechodzić mutację (o głosie)",
+  "usage_note_pl": "Często ironicznie: vom Rebellen zum Spießer mutieren — z buntownika przemienić się w mieszczucha. (biol.) Das Virus mutiert ständig — wirus ciągle mutuje. Duden podaje Perfekt z haben; w języku potocznym w znaczeniu „przemienić się” często ist mutiert.",
   "example_pl": "W ciągu dziesięciu lat mała wiejska piekarnia przemieniła się w sieć z czterdziestoma filiami.",
   "complements": [
    {
     "note_pl": "przemienić się w kogoś / w coś"
    }
   ],
-  "_src": "35b06466",
-  "_src_reader": "2ea07b5a"
+  "_src": "0f0aec9d",
+  "_src_reader": "0a99efb9"
  },
  "verb-2048": {
   "translation_pl": "dociekać, zasięgać informacji, ustalać; (podn.) badać (coś)",
@@ -22118,7 +22119,7 @@
     "note_pl": "coś, kogoś"
    }
   ],
-  "_src": "26686c88",
+  "_src": "8955c003",
   "_src_reader": "4944cfbe"
  },
  "verb-2051": {
@@ -22679,12 +22680,12 @@
  },
  "verb-2101": {
   "translation_pl": "drapać, zarysowywać; wydrapywać, ryć (napis, rysunek)",
-  "usage_note_pl": "sich ritzen — lekko się zranić, zadrapać się (o kolce, igłę). (szwajc.) obchodzić (prawo, przepis). der Ritz, die Ritze — rysa; szpara.",
+  "usage_note_pl": "sich ritzen — lekko się zranić, zadrapać się (o kolce, igłę). (szwajc.) obchodzić (prawo, przepis). der Ritz — rysa; szpara; die Ritze — szpara, szczelina.",
   "example_pl": "Nieznany sprawca wydrapał kluczem długą rysę na lakierze mojego samochodu.",
   "reflexive": {
    "translation_pl": "lekko się zranić, zadrapać się (o kolce, igłę)"
   },
-  "_src": "1cdf6f6f",
+  "_src": "0013f368",
   "_src_reader": "c3792f3e"
  },
  "verb-2102": {
@@ -23299,11 +23300,11 @@
   "_src_reader": "95fc18f9"
  },
  "verb-2162": {
-  "translation_pl": "malować; smarować; skreślać; odwoływać, likwidować (wypłaty, loty, stanowiska)",
-  "usage_note_pl": "Czasownik mocny: strich, hat gestrichen. Odwoływać: Der Flug nach Wien wurde ersatzlos gestrichen. Smarować (masłem, dżemem); przesuwać ręką (po włosach, po stole). (z ist) wędrować; wiać (o wietrze). Frisch gestrichen! — Uwaga, świeżo malowane!",
+  "translation_pl": "malować; smarować; skreślać; odwoływać, likwidować (wypłaty, loty, stanowiska); gładzić, przesuwać (ręką po czymś)",
+  "usage_note_pl": "Czasownik mocny: strich, hat gestrichen. Odwoływać: Der Flug nach Wien wurde ersatzlos gestrichen. Smarować (masłem, dżemem). (z ist) wędrować; wiać (o wietrze). Frisch gestrichen! — Uwaga, świeżo malowane!",
   "example_pl": "W weekend pomalowaliśmy pokój dziecięcy na jasnozielono.",
-  "_src": "b3c7a315",
-  "_src_reader": "bbd48bb9"
+  "_src": "13a8e70d",
+  "_src_reader": "609717fb"
  },
  "verb-2163": {
   "translation_pl": "sypać, posypywać, rozsypywać; posypywać (drogę piaskiem, solą); (pot.) rozpowszechniać (plotki)",
@@ -24153,9 +24154,9 @@
  },
  "verb-2241": {
   "translation_pl": "blaknąć, blednąć; (podn.) przygasać, zacierać się (o wspomnieniach)",
-  "usage_note_pl": "(podn., przen.) blednąć: Neben ihrem Erfolg verblasste alles andere. Por. blass — blady. Nie mylić z verblasen (przedmuchiwać).",
+  "usage_note_pl": "(podn., przen.) blednąć: Neben ihrem Erfolg verblasste alles andere. Por. blass — blady.",
   "example_pl": "Atrament na starym liście miłosnym prawie całkowicie już wyblakł.",
-  "_src": "cc665df4",
+  "_src": "fbe9a525",
   "_src_reader": "c4b13a0c"
  },
  "verb-2242": {
@@ -25136,14 +25137,14 @@
  },
  "verb-2335": {
   "translation_pl": "krzywić, wykrzywiać (twarz, usta); (o dziecku) rozpieścić",
-  "usage_note_pl": "keine Miene verziehen — nawet nie mrugnąć okiem. Z ist — przeprowadzić się (tylko w czasie Perfekt): Empfänger verzogen — adresat się wyprowadził. Mocny: verzog, hat verzogen. verzogen — rozpieszczony.",
+  "usage_note_pl": "keine Miene verziehen — nawet nie mrugnąć okiem. Z sein — przeprowadzić się (tylko w czasie Perfekt): Empfänger verzogen — adresat się wyprowadził. Mocny: verzog, hat verzogen. verzogen — rozpieszczony.",
   "example_pl": "Po pierwszym łyku świeżo wyciśniętego soku z cytryny mała wykrzywiła całą buzię.",
   "reflexive": {
    "translation_pl": "rozwiać się (o dymie, chmurach); ulotnić się, zmyć się (pot.); paczyć się (o drewnie)",
    "example_pl": "Po burzy chmury szybko się rozwiały.",
    "note_pl": "(pot.) Verzieh dich! — Spadaj!"
   },
-  "_src": "14575821",
+  "_src": "2798e0ce",
   "_src_reader": "419bad36"
  },
  "verb-2336": {
@@ -25302,14 +25303,14 @@
  },
  "verb-2350": {
   "translation_pl": "przepowiadać, prognozować",
-  "usage_note_pl": "Część rozdzielna — vorher: sagt vorher, sagte vorher, hat vorhergesagt. die Vorhersage — prognoza. Synonim — voraussagen.",
+  "usage_note_pl": "Przedrostek rozdzielny — vorher: sagt vorher, sagte vorher, hat vorhergesagt. die Vorhersage — prognoza. Synonim — voraussagen.",
   "example_pl": "Meteorolodzy prognozowali na weekend ciągły deszcz, ale było sucho.",
   "complements": [
    {
     "note_pl": "coś"
    }
   ],
-  "_src": "ddc03df0",
+  "_src": "da53f5aa",
   "_src_reader": "6b03d3a9"
  },
  "verb-2351": {
@@ -25980,8 +25981,8 @@
  "verb-2411": {
   "translation_pl": "rozbierać (na części); ćwiartować (tuszę, drób); (przen.) rozkładać, analizować",
   "usage_note_pl": "Także ćwiartować (tuszę, pieczony drób); rozkładać (światło na widmo, zdanie na części). Słaby: zerlegte, hat zerlegt.",
-  "example_pl": "Przy przeprowadzce musieliśmy całkowicie rozebrać piętrowe łóżko dzieci.",
-  "_src": "e0c2c8c6",
+  "example_pl": "Przy przeprowadzce musieliśmy całkowicie rozebrać dziecięce łóżko na antresoli.",
+  "_src": "f437a867",
   "_src_reader": "2635ad59"
  },
  "verb-2412": {
@@ -26046,7 +26047,7 @@
  },
  "verb-2419": {
   "translation_pl": "syczeć; (gniewnie) syknąć; (pot.) przemknąć ze świstem",
-  "usage_note_pl": "Przemknąć ze świstem (o piłce, rakiecie) — z ist. (pot.) einen zischen — wypić szybkie piwko. Czasownik słaby: zischte, hat / ist gezischt.",
+  "usage_note_pl": "Przemknąć ze świstem (o piłce, rakiecie) — z sein. (pot.) einen zischen — wypić szybkie piwko. Czasownik słaby: zischte, hat / ist gezischt.",
   "example_pl": "Kot wygiął grzbiet i zasyczał, gdy obcy pies podszedł bliżej.",
   "complements": [
    {
@@ -26054,7 +26055,7 @@
     "note_pl": "coś"
    }
   ],
-  "_src": "6a0962b8",
+  "_src": "a7a92337",
   "_src_reader": "01f30e0a"
  },
  "verb-2420": {

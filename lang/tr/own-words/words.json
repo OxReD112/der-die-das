@@ -3318,11 +3318,6 @@
    "text": "ağzını bağlamak (çuval, torba); (ayakkabı) bağcıklarını bağlamak"
   },
   {
-   "word": "regiment",
-   "pos": "noun",
-   "text": "alay (askerî birlik); yönetim, hâkimiyet"
-  },
-  {
    "word": "findling",
    "pos": "noun",
    "text": "buzul taşı, iri kaya (jeolojide); (esk.) buluntu çocuk, sokağa bırakılmış bebek"
@@ -5966,11 +5961,6 @@
    "word": "stadtbezirk",
    "pos": "noun",
    "text": "semt, şehir bölgesi (idarî)"
-  },
-  {
-   "word": "promotion",
-   "pos": "noun",
-   "text": "doktora (derecesi alma); promosyon, (ürün) tanıtımı"
   },
   {
    "word": "freiherr",
@@ -21905,11 +21895,6 @@
    "word": "Laufstall",
    "pos": "noun",
    "text": "oyun parkı (bebek için)"
-  },
-  {
-   "word": "Generalüberholung",
-   "pos": "noun",
-   "text": "genel bakım, genel revizyon"
   },
   {
    "word": "Wettspiel",
@@ -42790,16 +42775,6 @@
    "word": "abschreiben",
    "pos": "verb",
    "text": "kopyalamak, kopya çekmek; (elle) kopyasını çıkarmak, temize çekmek"
-  },
-  {
-   "word": "endlager",
-   "pos": "noun",
-   "text": "nihai depolama yeri, (bir şeyin süresiz ya da çok uzun süre saklanacağı) depolama tesisi; nükleer atık deposu, radyoaktif atıklar için nihai depolama tesisi"
-  },
-  {
-   "word": "anbindung",
-   "pos": "noun",
-   "text": "bağlantı (ulaşım, ağ vb.); bağlama, bağlanma, bağ"
   },
   {
    "word": "montagvormittag",
@@ -70644,11 +70619,6 @@
    "text": "(tar.) Sovyet hükûmeti"
   },
   {
-   "word": "Studienrat",
-   "pos": "noun",
-   "text": "lise öğretmeni (memur statüsünde unvan); (tar.) Doğu Almanya'da öğretmenlere verilen onur unvanı"
-  },
-  {
    "word": "Wortmeldungen",
    "pos": "noun",
    "text": "söz talepleri, söz isteme (toplantıda)"
@@ -88717,11 +88687,6 @@
    "word": "sonderzug",
    "pos": "noun",
    "text": "özel tren, ek sefer treni"
-  },
-  {
-   "text": "noktalarla işaretlemek, nokta nokta doldurmak, noktalı yapmak; (tıp) ponksiyon yapmak; (müz.) (notayı) noktalı yapmak",
-   "word": "punktieren",
-   "pos": "verb"
   },
   {
    "word": "pflichtlektüre",

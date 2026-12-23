@@ -86,7 +86,7 @@
  "adjective-029": {
   "translation_pl": "przejęty, podekscytowany; pobudzony",
   "example_pl": "Dzieci są podekscytowane wycieczką.",
-  "_src": "779e7376",
+  "_src": "c227e8da",
   "_src_reader": "c0ec000a"
  },
  "adjective-030": {
@@ -1184,9 +1184,9 @@
  },
  "adjective-259": {
   "translation_pl": "winny",
-  "usage_note_pl": "Tylko w wyrażeniu an etwas (Dativ) schuld sein. Rzeczownik die Schuld — wina.",
+  "usage_note_pl": "Zwykle w wyrażeniu an etwas (Dativ) schuld sein. Rzeczownik die Schuld — wina.",
   "example_pl": "Kto jest winny wypadku?",
-  "_src": "e9580438",
+  "_src": "c7cb3aa1",
   "_src_reader": "a13b2b53"
  },
  "adjective-260": {

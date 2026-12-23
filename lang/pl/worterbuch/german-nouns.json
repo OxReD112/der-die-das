@@ -1013,16 +1013,16 @@
   "_src_reader": "be7d3f40"
  },
  "noun-162": {
-  "translation_pl": "miejsce pracy",
+  "translation_pl": "miejsce pracy; posada, stanowisko",
   "example_pl": "W nowym miejscu pracy jest dużo do zrobienia.",
-  "_src": "30d6c04c",
-  "_src_reader": "c757f85b"
+  "_src": "12c8d8c3",
+  "_src_reader": "7c734312"
  },
  "noun-163": {
-  "translation_pl": "narada; omówienie",
+  "translation_pl": "narada; omówienie; recenzja",
   "example_pl": "Narada zaczyna się za dziesięć minut.",
-  "_src": "2e444a16",
-  "_src_reader": "142c415d"
+  "_src": "26a1615b",
+  "_src_reader": "4d436e24"
  },
  "noun-164": {
   "translation_pl": "doświadczenie",
@@ -3474,26 +3474,26 @@
  "noun-512": {
   "plural_note_pl": "Bez rodzajnika w liczbie mnogiej — Verwandte: zwei Verwandte, viele Verwandte.",
   "translation_pl": "krewny",
-  "declension_note_pl": "To przymiotnik użyty jako rzeczownik, dlatego jego końcówka zmienia się tak jak w przymiotniku. Wskazówka: wyobraź sobie po tym słowie niewidzialne „Mann” lub „Mensch” i postaw końcówkę, którą miałby przymiotnik: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+  "declension_note_pl": "To przymiotnik użyty jako rzeczownik, dlatego jego końcówka zmienia się tak jak w przymiotniku. Wskazówka: wyobraź sobie po tym słowie niewidzialne „Mann” lub „Mensch” i postaw końcówkę, którą miałby przymiotnik: der verwandte Mann → der Verwandte, ein verwandter Mann → ein Verwandter.",
   "example_pl": "Na wesele przyjdą wszyscy krewni.",
-  "_src": "da7a6193",
-  "_src_reader": "97590ed0"
+  "_src": "e6ead46f",
+  "_src_reader": "307776c4"
  },
  "noun-513": {
   "plural_note_pl": "Bez rodzajnika w liczbie mnogiej — Bekannte: zwei Bekannte, viele Bekannte.",
   "translation_pl": "znajomy",
-  "declension_note_pl": "To przymiotnik użyty jako rzeczownik, dlatego jego końcówka zmienia się tak jak w przymiotniku. Wskazówka: wyobraź sobie po tym słowie niewidzialne „Mann” lub „Mensch” i postaw końcówkę, którą miałby przymiotnik: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+  "declension_note_pl": "To przymiotnik użyty jako rzeczownik, dlatego jego końcówka zmienia się tak jak w przymiotniku. Wskazówka: wyobraź sobie po tym słowie niewidzialne „Mann” lub „Mensch” i postaw końcówkę, którą miałby przymiotnik: der bekannte Mann → der Bekannte, ein bekannter Mann → ein Bekannter.",
   "example_pl": "Znajomy polecił mi to mieszkanie.",
-  "_src": "8e99b24e",
-  "_src_reader": "20a8edef"
+  "_src": "ff0e5f80",
+  "_src_reader": "4e7eaa89"
  },
  "noun-514": {
   "plural_note_pl": "Bez rodzajnika w liczbie mnogiej — Angestellte: zwei Angestellte, viele Angestellte.",
   "translation_pl": "pracownik",
-  "declension_note_pl": "To przymiotnik użyty jako rzeczownik, dlatego jego końcówka zmienia się tak jak w przymiotniku. Wskazówka: wyobraź sobie po tym słowie niewidzialne „Mann” lub „Mensch” i postaw końcówkę, którą miałby przymiotnik: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+  "declension_note_pl": "To przymiotnik użyty jako rzeczownik, dlatego jego końcówka zmienia się tak jak w przymiotniku. Wskazówka: wyobraź sobie po tym słowie niewidzialne „Mann” lub „Mensch” i postaw końcówkę, którą miałby przymiotnik: der angestellte Mann → der Angestellte, ein angestellter Mann → ein Angestellter.",
   "example_pl": "Firma ma pięćdziesięciu pracowników.",
-  "_src": "c55e9522",
-  "_src_reader": "e87c3978"
+  "_src": "775b8b16",
+  "_src_reader": "894deda4"
  },
  "noun-515": {
   "plural_note_pl": "Bez rodzajnika w liczbie mnogiej — Beamte: zwei Beamte, viele Beamte.",
@@ -3861,10 +3861,10 @@
   "_src_reader": "1a91d717"
  },
  "noun-573": {
-  "translation_pl": "gospodarstwo domowe; budżet",
+  "translation_pl": "gospodarstwo domowe; prowadzenie domu, prace domowe; budżet; domownicy, rodzina (osoby mieszkające razem)",
   "example_pl": "Dzielimy się obowiązkami domowymi.",
-  "_src": "25d4b5a0",
-  "_src_reader": "258f8faa"
+  "_src": "163cefb7",
+  "_src_reader": "e6685f29"
  },
  "noun-574": {
   "translation_pl": "ogrzewanie; kaloryfer",
@@ -4076,10 +4076,10 @@
  "noun-602": {
   "plural_note_pl": "Bez rodzajnika w liczbie mnogiej — Auszubildende: zwei Auszubildende, viele Auszubildende.",
   "translation_pl": "praktykant; uczeń (uczący się zawodu)",
-  "declension_note_pl": "To przymiotnik użyty jako rzeczownik, dlatego jego końcówka zmienia się tak jak u przymiotnika. Wskazówka: wyobraź sobie po tym słowie niewidoczne „Mann” lub „Mensch” i postaw końcówkę, którą miałby przymiotnik: der erwachsene Mann → der Erwachsene, ein erwachsener Mann → ein Erwachsener.",
+  "declension_note_pl": "To przymiotnik użyty jako rzeczownik, dlatego jego końcówka zmienia się tak jak w przymiotniku. Wskazówka: wyobraź sobie po tym słowie niewidzialne „Mann” lub „Mensch” i postaw końcówkę, którą miałby przymiotnik: der auszubildende Mann → der Auszubildende, ein auszubildender Mann → ein Auszubildender.",
   "example_pl": "Nasza firma szuka dwóch nowych praktykantów.",
-  "_src": "8a10592c",
-  "_src_reader": "6c0dbb63"
+  "_src": "c759ef02",
+  "_src_reader": "5c9cb495"
  },
  "noun-603": {
   "translation_pl": "budowa; remont drogi",
@@ -4745,7 +4745,7 @@
   "_src_reader": "f8df2de0"
  },
  "noun-704": {
-  "translation_pl": "przesiadka, połączenie (pociąg, lot); podłączenie (do sieci, telefonu)",
+  "translation_pl": "przesiadka, połączenie (pociąg, lot); podłączenie (do sieci, telefonu); kontakt, znajomości (Anschluss finden)",
   "example_pl": "W Kolonii mamy tylko dziesięć minut na przesiadkę.",
   "plural_note_pl": "W znaczeniu „kontakt, znajomość” (Anschluss finden) występuje bez liczby mnogiej.",
   "complements": [
@@ -4753,8 +4753,8 @@
     "note_pl": "podłączenie, przyłączenie do czegoś: der Anschluss an das Netz; przesiadka na coś: Anschluss an den Zug nach Bonn"
    }
   ],
-  "_src": "ee59f6d4",
-  "_src_reader": "c2654562"
+  "_src": "806b9144",
+  "_src_reader": "915aaef2"
  },
  "noun-705": {
   "translation_pl": "apartament; mieszkanie",
@@ -5605,8 +5605,9 @@
  "noun-836": {
   "translation_pl": "chłop, rolnik; pionek (w szachach); budowniczy, wytwórca (w złożeniach: Maschinenbauer)",
   "example_pl": "Rolnik sprzedaje jajka i mleko bezpośrednio w gospodarstwie.",
-  "_src": "90c941fd",
-  "_src_reader": "ffa03ec1"
+  "plural_note_pl": "W znaczeniu „budowniczy, wytwórca” (Maschinenbauer, Orgelbauer) — des Bauers, lm die Bauer.",
+  "_src": "ecaf8df3",
+  "_src_reader": "5be6ffb7"
  },
  "noun-837": {
   "translation_pl": "gospodarstwo rolne, zagroda",
@@ -7445,11 +7446,11 @@
   "example_pl": "„Ciepły” to przeciwieństwo słowa „zimny”.",
   "complements": [
    {
-    "note_pl": "przeciwieństwo czegoś: im Gegensatz zu dir"
+    "note_pl": "przeciwieństwo czegoś; im Gegensatz zu dir — w przeciwieństwie do ciebie"
    }
   ],
-  "_src": "9ceabfc7",
-  "_src_reader": "9459e3cc"
+  "_src": "99cde8e9",
+  "_src_reader": "25e11732"
  },
  "noun-1109": {
   "translation_pl": "przedmiot; temat",
@@ -7546,15 +7547,15 @@
  "noun-1123": {
   "translation_pl": "przemoc; władza; siła",
   "example_pl": "Przemoc nie jest rozwiązaniem.",
-  "plural_note_pl": "W znaczeniach „przemoc” i „władza” występuje bez liczby mnogiej; Gewalten — siły natury (die Naturgewalten).",
+  "plural_note_pl": "W znaczeniu „przemoc” występuje bez liczby mnogiej; Gewalten — gałęzie władzy (die Teilung der Gewalten) i siły natury (die Naturgewalten).",
   "complements": [
    {
     "note_pl": "przemoc wobec kogoś: Gewalt gegen Frauen",
     "meaning_pl": "przemoc"
    }
   ],
-  "_src": "d704e6aa",
-  "_src_reader": "2b6ebab1"
+  "_src": "a489b4bf",
+  "_src_reader": "0d6b2130"
  },
  "noun-1124": {
   "translation_pl": "związek zawodowy",
@@ -12008,11 +12009,11 @@
   "_src_reader": "70b6c1ab"
  },
  "noun-1776": {
-  "translation_pl": "wełna; włóczka wełniana",
+  "translation_pl": "wełna; włóczka wełniana; tkanina wełniana",
   "example_pl": "Na szalik potrzebuję miękkiej włóczki wełnianej.",
   "plural_note_pl": "Liczba mnoga Wollen występuje w języku specjalistycznym. Wełna jako materiał na co dzień — w liczbie pojedynczej.",
-  "_src": "c2cdd56e",
-  "_src_reader": "89674c04"
+  "_src": "e1a58d18",
+  "_src_reader": "72194492"
  },
  "noun-1777": {
   "translation_pl": "rana",
@@ -12518,12 +12519,6 @@
   "example_pl": "W tym zdaniu czasownik stoi na drugim miejscu.",
   "_src": "d5fed8c5",
   "_src_reader": "651e211e"
- },
- "noun-1848": {
-  "translation_pl": "środek transportu",
-  "example_pl": "Autobus jest tu najważniejszym środkiem transportu publicznego.",
-  "_src": "a4c47060",
-  "_src_reader": "7d99a4fb"
  },
  "noun-1849": {
   "translation_pl": "zeszyt do słówek",
@@ -25034,9 +25029,9 @@
  },
  "noun-3697": {
   "translation_pl": "kobieta (przestarz., dziś — posp., pejor.); żona (przestarz., żart.)",
-  "example_pl": "W starych baśniach często pojawia się wyrażenie „Mann und Weib” — mężczyzna i kobieta.",
+  "example_pl": "W starych baśniach często pojawia się wyrażenie „Mann und Weib” — mąż i żona.",
   "usage_note_pl": "Dziś brzmi grubiańsko lub lekceważąco; neutralnie — Frau. W dawnych tekstach — neutralne słowo „kobieta”.",
-  "_src": "7ae9efd8",
+  "_src": "98c9c278",
   "_src_reader": "c54dbbc8"
  },
  "noun-3698": {
@@ -27775,9 +27770,9 @@
  "noun-4103": {
   "translation_pl": "zdenerwowanie, wzburzenie; pobudzenie, podniecenie (nerwowe, seksualne); wywoływanie, wzbudzanie",
   "example_pl": "Ze zdenerwowania ledwo mogła mówić.",
-  "usage_note_pl": "Praw.: Erregung öffentlichen Ärgernisses — naruszenie obyczajności publicznej.",
-  "_src": "d235a175",
-  "_src_reader": "6ca857d7"
+  "usage_note_pl": "Praw.: Erregung öffentlichen Ärgernisses — wywołanie publicznego zgorszenia (obnażanie się w miejscu publicznym).",
+  "_src": "4b6b20c4",
+  "_src_reader": "d5bab3ba"
  },
  "noun-4104": {
   "translation_pl": "osiągnięcie, zdobycz",
@@ -28109,8 +28104,8 @@
  },
  "noun-4155": {
   "translation_pl": "frakcja, klub parlamentarny; frakcja, ugrupowanie (wewnątrz organizacji); frakcja (w chemii)",
-  "example_pl": "Klub parlamentarny jednomyślnie zagłosował przeciwko ustawie.",
-  "_src": "a43f228b",
+  "example_pl": "Klub parlamentarny w komplecie zagłosował przeciwko ustawie.",
+  "_src": "e6f860ed",
   "_src_reader": "a1da4eaa"
  },
  "noun-4156": {
@@ -33832,10 +33827,10 @@
   "_src_reader": "81add59f"
  },
  "noun-5033": {
-  "translation_pl": "prokurator generalny (przy wyższym sądzie krajowym)",
+  "translation_pl": "naczelny prokurator (przy wyższym sądzie krajowym)",
   "example_pl": "Prokurator generalny przejął śledztwo w tej sprawie.",
-  "_src": "2a0225f5",
-  "_src_reader": "5b40d0b7"
+  "_src": "e35fcbfd",
+  "_src_reader": "4ad2564f"
  },
  "noun-5034": {
   "translation_pl": "prokurator generalny (o kobiecie)",
@@ -34298,9 +34293,9 @@
  },
  "noun-5103": {
   "translation_pl": "obóz koncentracyjny",
-  "example_pl": "Jej dziadek często opowiadał w szkołach o czasie spędzonym w obozie koncentracyjnym.",
+  "example_pl": "Jej dziadek często opowiadał w szkole o czasie spędzonym w obozie koncentracyjnym.",
   "usage_note_pl": "Przede wszystkim o obozach nazistowskich Niemiec. Skrót: KZ.",
-  "_src": "5da296a3",
+  "_src": "84d02674",
   "_src_reader": "61032849"
  },
  "noun-5104": {
@@ -36327,15 +36322,15 @@
  "noun-5402": {
   "translation_pl": "(podn.) pola, grunty, niwa",
   "example_pl": "Za wsią zaczynają się szerokie pola.",
-  "note_pl": "Nie mylić z der Flur — korytarz, przedpokój (noun-1061).",
-  "_src": "9d4f7897",
-  "_src_reader": "e2ece847"
+  "note_pl": "Nie mylić z der Flur — korytarz, przedpokój.",
+  "_src": "33c0c589",
+  "_src_reader": "db5a8719"
  },
  "noun-5403": {
   "translation_pl": "tarcza; daszek (czapki)",
   "example_pl": "Rycerz podniósł swoją tarczę.",
-  "note_pl": "Nie mylić z das Schild — tabliczka, szyld, znak (noun-525), lm Schilder.",
-  "_src": "83c6ad3d",
-  "_src_reader": "b1f3549f"
+  "note_pl": "Nie mylić z das Schild — tabliczka, szyld, znak, lm Schilder.",
+  "_src": "ddef5af5",
+  "_src_reader": "8ccc438b"
  }
 }

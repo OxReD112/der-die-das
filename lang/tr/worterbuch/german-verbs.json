@@ -4479,11 +4479,11 @@
   "example_tr": "Bahçede domates ve yeşillik yetiştiriyoruz.",
   "complements": [
    {
-    "note_tr": "bir şeyi / birini"
+    "note_tr": "bir şeyi"
    }
   ],
-  "_src": "426f7b09",
-  "_src_reader": "003973fd"
+  "_src": "71c9a198",
+  "_src_reader": "493d61f8"
  },
  "verb-378": {
   "translation_tr": "tanımak, kabul etmek",
@@ -8268,14 +8268,14 @@
     "note_tr": "bir şeyi"
    }
   ],
-  "_src": "8e2f931e",
-  "_src_reader": "0b40a434",
   "see_also_tr": [
    {
     "id": "verb-719",
     "at": 2
    }
-  ]
+  ],
+  "_src": "8e2f931e",
+  "_src_reader": "0b40a434"
  },
  "verb-720": {
   "translation_tr": "güvenmek",
@@ -8565,8 +8565,8 @@
     "note_tr": "bir şeye şaşırmak"
    }
   ],
-  "_src": "2fdc0249",
-  "_src_reader": "8bf44ccf"
+  "_src": "044ee7c8",
+  "_src_reader": "c271587e"
  },
  "verb-744": {
   "translation_tr": "saymak; (birine) güvenmek; (bir grubun) arasında yer almak; (birileri / bir şeyler) arasında saymak",
@@ -8999,7 +8999,7 @@
  },
  "verb-781": {
   "translation_tr": "(birini) ilgilendirmek; (bir şeyi) ele almak, (sorunu) çözmek; (birine) saldırmak; (birinden bir şey) istemek, (birine bir ricayla) başvurmak",
-  "usage_note_tr": "was … angeht — … gelince, … konusunda: Was mich angeht, bin ich einverstanden. das geht nicht an — bu olmaz, bu kabul edilemez. Saldırmak, ele almak, istemek — Perfekt haben ile (Güney Almanya'da, Avusturya'da ve İsviçre'de sein ile de): Wir haben das Problem sofort angegangen. İlgilendirmek — sein ile.",
+  "usage_note_tr": "was … angeht — … gelince, … konusunda: Was mich angeht, bin ich einverstanden. Saldırmak, ele almak, istemek — Perfekt haben ile (Güney Almanya'da, Avusturya'da ve İsviçre'de sein ile de): Wir haben das Problem sofort angegangen. İlgilendirmek — sein ile.",
   "example_tr": "Dün nerede olduğum seni ilgilendirmez.",
   "complements": [
    {
@@ -9023,7 +9023,7 @@
     "note_tr": "bir şey istemek: Sie ging den Lehrer um Rat an."
    }
   ],
-  "_src": "585a102f",
+  "_src": "6716f773",
   "_src_reader": "d3e7558e"
  },
  "verb-782": {
@@ -13496,7 +13496,7 @@
   "_src_reader": "cf344b0d"
  },
  "verb-1201": {
-  "translation_tr": "ortaya çıkmak, doğmak (fırsat için); (bir şeyden) kaynaklanmak; teslim olmak",
+  "translation_tr": "ortaya çıkmak, doğmak (fırsat için); (bir şeyden) kaynaklanmak; teslim olmak; (bir şeye) boyun eğmek",
   "usage_note_tr": "Teslim olmak: Nach langen Verhandlungen ergaben sich die Rebellen. (Ergib dich! — Teslim ol!) sich in etwas (Akkusativ) ergeben — bir şeye boyun eğmek; sich einer Sache (Dativ) ergeben — kendini bir şeye kaptırmak.",
   "example_tr": "Staj sırasında benim için kalıcı bir iş fırsatı doğdu.",
   "complements": [
@@ -13504,11 +13504,12 @@
     "note_tr": "bir şeyden kaynaklanmak"
    },
    {
-    "note_tr": "bir şeye boyun eğmek, bir şeyi kabullenmek"
+    "note_tr": "bir şeye boyun eğmek, bir şeyi kabullenmek",
+    "meaning_tr": "(bir şeye) boyun eğmek"
    }
   ],
-  "_src": "bff3f55e",
-  "_src_reader": "20dad2d3"
+  "_src": "f3a59247",
+  "_src_reader": "0f9e121e"
  },
  "verb-1202": {
   "translation_tr": "(nedeni, özü) ortaya çıkarmak, araştırmak",
@@ -15703,8 +15704,8 @@
   "_src_reader": "627cf4e6"
  },
  "verb-1434": {
-  "translation_tr": "(tarih, yer) değiştirmek, başka zamana / yere almak; yanlış yere koymak; döşemek",
-  "usage_note_tr": "Ayrıca: (kitap) yayımlamak. sich auf etwas (Akkusativ) verlegen — bir şeye yönelmek (bir yöntem olarak). Sıfat verlegen — mahcup, utangaç.",
+  "translation_tr": "(tarih, yer) değiştirmek, başka zamana / yere almak; yanlış yere koymak; döşemek; (kitap) yayımlamak",
+  "usage_note_tr": "sich auf etwas (Akkusativ) verlegen — bir şeye yönelmek (bir yöntem olarak). Sıfat verlegen — mahcup, utangaç.",
   "example_tr": "Demiryolu grevi yüzünden buluşmamızı hiç düşünmeden ana istasyonun yanındaki bir kafeye aldık.",
   "complements": [
    {
@@ -15715,8 +15716,8 @@
    "translation_tr": "bir şeye yönelmek (bir yöntem olarak)",
    "note_tr": "sich auf etwas (Akkusativ) verlegen"
   },
-  "_src": "d0c221d6",
-  "_src_reader": "9a007957"
+  "_src": "89d23f8e",
+  "_src_reader": "dab46463"
  },
  "verb-1435": {
   "translation_tr": "(ödülü) vermek, takdim etmek; kiraya vermek, ödünç vermek",
@@ -17343,8 +17344,8 @@
   "_src_reader": "928e7942"
  },
  "verb-1589": {
-  "translation_tr": "(suçu, yanlış anlamayı) çözmek, açıklığa kavuşturmak; aydınlatmak, bilgilendirmek",
-  "usage_note_tr": "sich aufklären — açıklığa kavuşmak (yanlış anlama için), açılmak (gökyüzü için). Çocuklara cinsel yaşamı anlatmak. (ask.) keşif yapmak. die Aufklärung — (suçun) çözülmesi; bilgilendirme; Aydınlanma Çağı.",
+  "translation_tr": "(suçu, yanlış anlamayı) çözmek, açıklığa kavuşturmak; aydınlatmak, bilgilendirmek; (çocuklara) cinsel yaşamı anlatmak",
+  "usage_note_tr": "sich aufklären — açıklığa kavuşmak (yanlış anlama için), açılmak (gökyüzü için). (ask.) keşif yapmak. die Aufklärung — (suçun) çözülmesi; bilgilendirme; Aydınlanma Çağı.",
   "example_tr": "Polis, okuldaki hırsızlığı ancak iki yıl sonra çözebildi.",
   "complements": [
    {
@@ -17355,8 +17356,8 @@
   "reflexive": {
    "translation_tr": "açıklığa kavuşmak (yanlış anlama için); açılmak (gökyüzü için)"
   },
-  "_src": "5ebb72ac",
-  "_src_reader": "4e84c40a"
+  "_src": "4c1f980f",
+  "_src_reader": "ce4fc552"
  },
  "verb-1590": {
   "translation_tr": "(teklifsiz) çıkagelmek, beklenmedik anda ortaya çıkmak",
@@ -17606,8 +17607,8 @@
  "verb-1617": {
   "translation_tr": "(olumsuz) sömürmek; (maden yataklarını) işletmek",
   "usage_note_tr": "die Ausbeutung — sömürü. İşletmek: Bodenschätze ausbeuten. (olumsuz) kendi çıkarına kullanmak (başkalarının emeğini, felaketini).",
-  "example_tr": "Mevsimlik hasat işçilerinin çoğu, açlık ücretleri ve ödenmeyen fazla mesailerle sömürülüyor.",
-  "_src": "95951160",
+  "example_tr": "Hasat işçilerinin çoğu, açlık ücretleri ve ödenmeyen fazla mesailerle sömürülüyor.",
+  "_src": "b51f47da",
   "_src_reader": "57e01fcd"
  },
  "verb-1618": {
@@ -18213,11 +18214,11 @@
   "_src_reader": "e5eb126a"
  },
  "verb-1684": {
-  "translation_tr": "gömmek; (mec.) (umudu) gömmek, (kavgayı) unutmak",
-  "usage_note_tr": "Altında bırakmak, gömmek (çığ, enkaz için). (konuş.) Da möchte ich nicht begraben sein — orada hayatta yaşamak istemezdim.",
-  "example_tr": "Yaşlı köpeğimizi bahçenin arka tarafına, elma ağacının altına gömdük.",
-  "_src": "1ce8eee4",
-  "_src_reader": "7c4adc69"
+  "translation_tr": "gömmek; (mec.) (umudu) gömmek, (kavgayı) unutmak; altında bırakmak, gömmek (çığ, enkaz için)",
+  "usage_note_tr": "(konuş.) Da möchte ich nicht begraben sein — orada hayatta yaşamak istemezdim.",
+  "example_tr": "Yaşlı köpeğimizi bahçenin dibine, elma ağacının altına gömdük.",
+  "_src": "9de49e03",
+  "_src_reader": "7c60daa4"
  },
  "verb-1685": {
   "translation_tr": "değerlendirmek, bilirkişi incelemesi yapmak; (konuş., şaka yollu) inceden inceye süzmek",
@@ -18468,8 +18469,8 @@
   "_src_reader": "c6bf16a8"
  },
  "verb-1708": {
-  "translation_tr": "adlandırmak, ad vermek; (tam olarak) belirtmek, göstermek",
-  "usage_note_tr": "Probleme klar benennen — sorunları açıkça ortaya koymak. (Adayı, tanığı) göstermek, önermek. Biçimleri nennen fiilindeki gibi: benannte, hat benannt.",
+  "translation_tr": "adlandırmak, ad vermek; (tam olarak) belirtmek, göstermek; (adayı, tanığı) göstermek, belirlemek",
+  "usage_note_tr": "Probleme klar benennen — sorunları açıkça ortaya koymak. Biçimleri nennen fiilindeki gibi: benannte, hat benannt.",
   "example_tr": "Araştırmacılar yeni keşfedilen böcek türüne vefat eden meslektaşlarının adını verdi.",
   "complements": [
    {
@@ -18477,8 +18478,8 @@
     "meaning_tr": "adlandırmak, ad vermek"
    }
   ],
-  "_src": "7ae98584",
-  "_src_reader": "86f6fcb7"
+  "_src": "833b4bd1",
+  "_src_reader": "ce41ec3d"
  },
  "verb-1709": {
   "translation_tr": "soymak; (edebî) (bir şeyden) yoksun bırakmak",
@@ -19545,8 +19546,8 @@
   "_src_reader": "dd41e92c"
  },
  "verb-1811": {
-  "translation_tr": "(camı, kapıyı) kırmak; (birini) dövmek, (birine) vurmak; (yolu, rotayı, yönü) seçmek, (bir yolu) tutmak; (çiviyi) çakmak; düşmek, isabet etmek (yıldırım, mermi için)",
-  "usage_note_tr": "Biçimleri schlagen fiilindeki gibi: schlägt ein, schlug ein, hat eingeschlagen. Der Blitz hat in die Scheune eingeschlagen — yıldırım ambara düştü. eine Laufbahn einschlagen — bir kariyer seçmek. (konuş.) büyük başarı kazanmak (film, fikir için). (Kâğıda) sarmak; (direksiyonu) kırmak.",
+  "translation_tr": "(camı, kapıyı) kırmak; (birini) dövmek, (birine) vurmak; (yolu, rotayı, yönü) seçmek, (bir yolu) tutmak; (çiviyi) çakmak; düşmek, isabet etmek (yıldırım, mermi için); (kâğıda, kumaşa) sarmak; (direksiyonu) kırmak; (konuş.) büyük başarı kazanmak (film, fikir için)",
+  "usage_note_tr": "Biçimleri schlagen fiilindeki gibi: schlägt ein, schlug ein, hat eingeschlagen. Der Blitz hat in die Scheune eingeschlagen — yıldırım ambara düştü. eine Laufbahn einschlagen — bir kariyer seçmek.",
   "example_tr": "Köpeği kızgın arabadan kurtarmak için yoldan geçen biri yan camı kırdı.",
   "complements": [
    {
@@ -19566,8 +19567,8 @@
     "note_tr": "bir şeyi"
    }
   ],
-  "_src": "0cd069b7",
-  "_src_reader": "653e045c"
+  "_src": "bb5f7699",
+  "_src_reader": "a0548ab4"
  },
  "verb-1812": {
   "translation_tr": "(insanları, casusu, virüsü) gizlice sokmak, sızdırmak, yerleştirmek",
@@ -20792,8 +20793,8 @@
  "verb-1930": {
   "translation_tr": "(konuş.) (rakamlarla, göstergelerle) oynamak, tahrif etmek; (saçı) taramak, saç yapmak; (motoru) güçlendirmek",
   "usage_note_tr": "Gerçek anlamda: sich die Haare frisieren lassen — saçını yaptırmak. der Friseur / die Friseurin — kuaför; die Frisur — saç modeli. ein frisiertes Mofa — motoru güçlendirilmiş moped.",
-  "example_tr": "Satıcı, daha az kilometre göstersin diye kilometre saatiyle oynamıştı.",
-  "_src": "37886a37",
+  "example_tr": "Satıcı, daha az kilometre göstersin diye kilometre sayacıyla oynamıştı.",
+  "_src": "21362507",
   "_src_reader": "8e164b3f"
  },
  "verb-1931": {
@@ -21050,14 +21051,14 @@
  },
  "verb-2785": {
   "translation_tr": "eşitlemek; yerle bir etmek",
-  "usage_note_tr": "Her zaman nesneyle (neyi, kimi): alle Menschen gleichmachen wollen. etw. dem Erdboden gleichmachen — bir şeyi yerle bir etmek. Nesnesiz machen + gleich — “birazdan yapacak”: Ich mache das gleich.",
+  "usage_note_tr": "Her zaman nesneyle (neyi, kimi): alle Menschen gleichmachen wollen. etw. dem Erdboden gleichmachen — bir şeyi yerle bir etmek. Ayrı yazılışta machen … gleich — “birazdan yapacak”: Ich mache das gleich.",
   "example_tr": "Savaşta eski şehir yerle bir edildi.",
   "complements": [
    {
     "note_tr": "bir şeyi / birini eşitlemek, bir şeyi düzlemek (dem Erdboden — yerle bir etmek)"
    }
   ],
-  "_src": "71eb00d9",
+  "_src": "03619685",
   "_src_reader": "95314fdc"
  },
  "verb-2784": {
@@ -22064,16 +22065,16 @@
   "_src_reader": "2eb5ac5f"
  },
  "verb-2047": {
-  "translation_tr": "(birine / bir şeye) dönüşmek; (biy.) mutasyona uğramak",
-  "usage_note_tr": "Sıklıkla alay yollu: vom Rebellen zum Spießer mutieren — asi birinden dar kafalı bir burjuvaya dönüşmek. (biy.) Das Virus mutiert ständig — virüs sürekli mutasyona uğruyor. Duden sözlüğü Perfekt'i haben ile veriyor; konuşma dilinde “dönüşmek” anlamında sıklıkla ist mutiert. (tıp) çatallaşmak (ses için).",
+  "translation_tr": "(birine / bir şeye) dönüşmek; (biy.) mutasyona uğramak; (tıp) çatallaşmak (ses için)",
+  "usage_note_tr": "Sıklıkla alay yollu: vom Rebellen zum Spießer mutieren — asi birinden dar kafalı bir burjuvaya dönüşmek. (biy.) Das Virus mutiert ständig — virüs sürekli mutasyona uğruyor. Duden sözlüğü Perfekt'i haben ile veriyor; konuşma dilinde “dönüşmek” anlamında sıklıkla ist mutiert.",
   "example_tr": "On yıl içinde küçük köy fırını kırk şubeli bir zincire dönüştü.",
   "complements": [
    {
     "note_tr": "birine / bir şeye dönüşmek"
    }
   ],
-  "_src": "35b06466",
-  "_src_reader": "2ea07b5a"
+  "_src": "0f0aec9d",
+  "_src_reader": "0a99efb9"
  },
  "verb-2048": {
   "translation_tr": "araştırmak, soruşturmak, öğrenmeye çalışmak; (edebî) (bir şeyi) incelemek",
@@ -22112,7 +22113,7 @@
     "note_tr": "bir şeyi / birini"
    }
   ],
-  "_src": "26686c88",
+  "_src": "8955c003",
   "_src_reader": "4944cfbe"
  },
  "verb-2051": {
@@ -22673,12 +22674,12 @@
  },
  "verb-2101": {
   "translation_tr": "çizmek, çizik açmak; (yazı, resim) kazımak",
-  "usage_note_tr": "sich ritzen — (dikene, iğneye takılarak) hafifçe yaralanmak, çizilmek. (İsviçre) (yasayı, kuralı) esnetmek. der Ritz, die Ritze — çizik; yarık.",
+  "usage_note_tr": "sich ritzen — (dikene, iğneye takılarak) hafifçe yaralanmak, çizilmek. (İsviçre) (yasayı, kuralı) esnetmek. der Ritz — çizik; yarık; die Ritze — yarık.",
   "example_tr": "Kimliği belirsiz biri arabamın boyasına anahtarla uzun bir çizik açmış.",
   "reflexive": {
    "translation_tr": "(dikene, iğneye takılarak) hafifçe yaralanmak, çizilmek"
   },
-  "_src": "1cdf6f6f",
+  "_src": "0013f368",
   "_src_reader": "c3792f3e"
  },
  "verb-2102": {
@@ -23293,11 +23294,11 @@
   "_src_reader": "95fc18f9"
  },
  "verb-2162": {
-  "translation_tr": "boyamak; sürmek; üstünü çizmek; (ödemeleri, seferleri, kadroları) iptal etmek, kaldırmak",
-  "usage_note_tr": "Güçlü fiil: strich, hat gestrichen. İptal etmek: Der Flug nach Wien wurde ersatzlos gestrichen. Sürmek (tereyağı, reçel); (saçlarında, masada) elini gezdirmek. (ist ile) dolaşmak; esmek (rüzgâr için). Frisch gestrichen! — Dikkat, boya var!",
+  "translation_tr": "boyamak; sürmek; üstünü çizmek; (ödemeleri, seferleri, kadroları) iptal etmek, kaldırmak; (bir şeyin üzerinde) elini gezdirmek",
+  "usage_note_tr": "Güçlü fiil: strich, hat gestrichen. İptal etmek: Der Flug nach Wien wurde ersatzlos gestrichen. Sürmek (tereyağı, reçel). (ist ile) dolaşmak; esmek (rüzgâr için). Frisch gestrichen! — Dikkat, boya var!",
   "example_tr": "Hafta sonu çocuk odasını açık yeşile boyadık.",
-  "_src": "b3c7a315",
-  "_src_reader": "bbd48bb9"
+  "_src": "13a8e70d",
+  "_src_reader": "609717fb"
  },
  "verb-2163": {
   "translation_tr": "serpmek, dökmek, saçmak; (yola kum, tuz) dökmek; (konuş.) (dedikodu) yaymak",
@@ -24147,9 +24148,9 @@
  },
  "verb-2241": {
   "translation_tr": "solmak, rengi atmak; (edebî) sönükleşmek, silikleşmek (anılar için)",
-  "usage_note_tr": "(edebî, mec.) sönükleşmek: Neben ihrem Erfolg verblasste alles andere. Krş. blass — solgun. Karıştırılmamalı: verblasen — üfleyerek temizlemek.",
+  "usage_note_tr": "(edebî, mec.) sönükleşmek: Neben ihrem Erfolg verblasste alles andere. Krş. blass — solgun.",
   "example_tr": "Eski aşk mektubundaki mürekkep artık neredeyse tamamen solmuş.",
-  "_src": "cc665df4",
+  "_src": "fbe9a525",
   "_src_reader": "c4b13a0c"
  },
  "verb-2242": {
@@ -25130,14 +25131,14 @@
  },
  "verb-2335": {
   "translation_tr": "(yüzünü, ağzını) buruşturmak, çarpıtmak; (çocuğu) şımartmak",
-  "usage_note_tr": "keine Miene verziehen — istifini bozmamak. ist ile — taşınmak (yalnızca Perfekt'te): Empfänger verzogen — alıcı adresinden taşınmış. Güçlü fiil: verzog, hat verzogen. verzogen — şımarık.",
+  "usage_note_tr": "keine Miene verziehen — istifini bozmamak. sein ile — taşınmak (yalnızca Perfekt'te): Empfänger verzogen — alıcı adresinden taşınmış. Güçlü fiil: verzog, hat verzogen. verzogen — şımarık.",
   "example_tr": "Taze sıkılmış limon suyundan ilk yudumu alınca ufaklık bütün yüzünü buruşturdu.",
   "reflexive": {
    "translation_tr": "dağılmak (duman, bulutlar için); sıvışmak, tüymek (konuş.); çarpılmak (ahşap için)",
    "example_tr": "Fırtınadan sonra bulutlar hızla dağıldı.",
    "note_tr": "(konuş.) Verzieh dich! — Defol!"
   },
-  "_src": "14575821",
+  "_src": "2798e0ce",
   "_src_reader": "419bad36"
  },
  "verb-2336": {
@@ -25303,7 +25304,7 @@
     "note_tr": "bir şeyi"
    }
   ],
-  "_src": "ddc03df0",
+  "_src": "da53f5aa",
   "_src_reader": "6b03d3a9"
  },
  "verb-2351": {
@@ -25974,8 +25975,8 @@
  "verb-2411": {
   "translation_tr": "(parçalarına) ayırmak, sökmek; (hayvan gövdesini, kümes hayvanını) parçalamak, bölmek; (mec.) ayrıştırmak, çözümlemek",
   "usage_note_tr": "Ayrıca (hayvan gövdesini, kızarmış kümes hayvanını) parçalamak; (ışığı tayfa, cümleyi ögelerine) ayrıştırmak. Zayıf fiil: zerlegte, hat zerlegt.",
-  "example_tr": "Taşınmak için çocukların ranzasını tamamen sökmek zorunda kaldık.",
-  "_src": "e0c2c8c6",
+  "example_tr": "Taşınmak için çocukların yüksek yatağını tamamen sökmek zorunda kaldık.",
+  "_src": "f437a867",
   "_src_reader": "2635ad59"
  },
  "verb-2412": {
@@ -26040,7 +26041,7 @@
  },
  "verb-2419": {
   "translation_tr": "tıslamak; (öfkeyle) tıslayarak söylemek; (konuş.) vınlayarak geçmek",
-  "usage_note_tr": "Vınlayarak geçmek (top, roket için) — ist ile. (teklifsiz) einen zischen — bir bira yuvarlamak. Zayıf fiil: zischte, hat / ist gezischt.",
+  "usage_note_tr": "Vınlayarak geçmek (top, roket için) — sein ile. (teklifsiz) einen zischen — bir bira yuvarlamak. Zayıf fiil: zischte, hat / ist gezischt.",
   "example_tr": "Yabancı köpek yaklaşınca kedi sırtını kabarttı ve tısladı.",
   "complements": [
    {
@@ -26048,7 +26049,7 @@
     "note_tr": "bir şey"
    }
   ],
-  "_src": "6a0962b8",
+  "_src": "a7a92337",
   "_src_reader": "01f30e0a"
  },
  "verb-2420": {

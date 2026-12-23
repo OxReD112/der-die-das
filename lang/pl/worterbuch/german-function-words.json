@@ -348,5 +348,180 @@
   "usage_note_pl": "Skrót od der Millimeter. Por. cm — centymetr.",
   "_src": "d05b089d",
   "_src_reader": "a9eb0dfc"
+ },
+ "function-051": {
+  "translation_pl": "numer, nr (die Nummer)",
+  "example_pl": "Mieszkamy przy Goethestraße pod numerem 12.",
+  "usage_note_pl": "Skrót od die Nummer; stoi przed liczbą. Lm. — Nrn.",
+  "_src": "9a5836b1",
+  "_src_reader": "aba7c200"
+ },
+ "function-052": {
+  "translation_pl": "profesor, prof. (der Professor, die Professorin)",
+  "example_pl": "Wykład prowadzi dziś prof. Lange.",
+  "usage_note_pl": "Skrót od der Professor i die Professorin; pisze się przed nazwiskiem: Frau Prof. Dr. Klein.",
+  "_src": "0076edbe",
+  "_src_reader": "b975c907"
+ },
+ "function-053": {
+  "translation_pl": "lub, albo, czy też; odpowiednio (beziehungsweise)",
+  "example_pl": "Proszę wpaść w poniedziałek lub we wtorek.",
+  "usage_note_pl": "Skrót od beziehungsweise.",
+  "_src": "1598c62e",
+  "_src_reader": "6bff7223"
+ },
+ "function-054": {
+  "translation_pl": "por., porównaj (vergleiche)",
+  "example_pl": "W tej kwestii por. rozdział trzeci.",
+  "usage_note_pl": "Skrót od vergleiche; odsyłacz w tekście. Na początku zdania — Vgl.",
+  "_src": "aeef9ecc",
+  "_src_reader": "b0db2980"
+ },
+ "function-055": {
+  "translation_pl": "łącznie z, wliczając, wraz z (inklusive)",
+  "example_pl": "Książka kosztuje 20 euro z wysyłką.",
+  "usage_note_pl": "Skrót od inklusive.",
+  "_src": "7c19a2b7",
+  "_src_reader": "bf41f905"
+ },
+ "function-056": {
+  "translation_pl": "plus, nie licząc, z doliczeniem (zuzüglich)",
+  "example_pl": "Mieszkanie kosztuje 700 euro plus opłaty eksploatacyjne.",
+  "usage_note_pl": "Skrót od zuzüglich. Przeciwieństwo — abzgl. (abzüglich).",
+  "_src": "591b55d9",
+  "_src_reader": "6a7fae5d"
+ },
+ "function-057": {
+  "translation_pl": "VAT, podatek od wartości dodanej (die Mehrwertsteuer)",
+  "example_pl": "Wszystkie ceny zawierają VAT.",
+  "usage_note_pl": "Skrót od die Mehrwertsteuer. Pisze się też Mw.-St., w Szwajcarii MWST.",
+  "_src": "1d9350f9",
+  "_src_reader": "f2351cf7"
+ },
+ "function-058": {
+  "translation_pl": "ul., ulica (die Straße)",
+  "example_pl": "Gabinet znajduje się przy Berliner Straße 5.",
+  "usage_note_pl": "Skrót od die Straße; w adresach. Często pisany łącznie z nazwą: Hauptstr.",
+  "_src": "cf26c262",
+  "_src_reader": "d1aa78ce"
+ },
+ "function-059": {
+  "translation_pl": "tel., telefon (das Telefon)",
+  "example_pl": "W razie pytań prosimy dzwonić pod nr tel. 030 123456.",
+  "usage_note_pl": "Skrót od das Telefon; stoi przed numerem.",
+  "_src": "07c8b78b",
+  "_src_reader": "0db4b9e8"
+ },
+ "function-060": {
+  "translation_pl": "dworzec główny (der Hauptbahnhof)",
+  "example_pl": "Autobus jedzie prosto na dworzec główny.",
+  "usage_note_pl": "Skrót od der Hauptbahnhof; pisze się też bez kropki (Hbf). W Szwajcarii — HB.",
+  "_src": "1bdc7efa",
+  "_src_reader": "13a6d551"
+ },
+ "function-061": {
+  "translation_pl": "w., wiek, stulecie (das Jahrhundert)",
+  "example_pl": "Kościół pochodzi z XIII wieku.",
+  "usage_note_pl": "Skrót od das Jahrhundert; stoi po liczebniku porządkowym.",
+  "_src": "f5700113",
+  "_src_reader": "34839a6c"
+ },
+ "function-062": {
+  "translation_pl": "zmarł, zm. (gestorben)",
+  "example_pl": "Thomas Mann (zm. 1955) pod koniec życia mieszkał w Szwajcarii.",
+  "usage_note_pl": "Skrót od gestorben; znak — †.",
+  "_src": "59a75b9e",
+  "_src_reader": "5c2d0913"
+ },
+ "function-063": {
+  "translation_pl": "były, dawny; dawniej, niegdyś (ehemalig, ehemals)",
+  "example_pl": "Muzeum mieści się w dawnym ratuszu.",
+  "usage_note_pl": "Skrót od ehemalig i ehemals.",
+  "_src": "04b8331f",
+  "_src_reader": "e359f231"
+ },
+ "function-064": {
+  "translation_pl": "według, zgodnie z (laut)",
+  "example_pl": "Według rozkładu pociąg przyjeżdża o dziewiątej.",
+  "usage_note_pl": "Skrót od przyimka laut. Nie mylić z Lt. — Leutnant (porucznik).",
+  "_src": "732e0949",
+  "_src_reader": "68abe911"
+ },
+ "function-065": {
+  "translation_pl": "np., na przykład (beispielsweise)",
+  "example_pl": "Niektóre owoce, np. jabłka i gruszki, można długo przechowywać.",
+  "usage_note_pl": "Skrót od beispielsweise. Por. z. B. — zum Beispiel.",
+  "_src": "189823d6",
+  "_src_reader": "fe0de6dc"
+ },
+ "function-066": {
+  "translation_pl": "t., tom (der Band)",
+  "example_pl": "Cytat znajduje się w t. 2 wydania dzieł zebranych.",
+  "usage_note_pl": "Skrót od der Band; lm. — Bde.",
+  "_src": "d9fc33c3",
+  "_src_reader": "11e296e6"
+ },
+ "function-067": {
+  "translation_pl": "wyd., wydanie (die Auflage)",
+  "example_pl": "Podręcznik ukazał się w 5. wydaniu.",
+  "usage_note_pl": "Skrót od die Auflage.",
+  "_src": "ec284327",
+  "_src_reader": "5635bdb4"
+ },
+ "function-068": {
+  "translation_pl": "przyp., przypis, uwaga (die Anmerkung)",
+  "example_pl": "Dalsze źródła znajdą Państwo w przyp. 4.",
+  "usage_note_pl": "Skrót od die Anmerkung — uwaga, przypis.",
+  "_src": "70595ab7",
+  "_src_reader": "4cf5ebf6"
+ },
+ "function-069": {
+  "translation_pl": "rys., ryc., rysunek, ilustracja (die Abbildung)",
+  "example_pl": "Jak pokazuje rys. 3, ceny wzrosły.",
+  "usage_note_pl": "Skrót od die Abbildung.",
+  "_src": "842adfa1",
+  "_src_reader": "e0e67faa"
+ },
+ "function-070": {
+  "translation_pl": "tamże, w tym samym miejscu (ebenda)",
+  "example_pl": "Urodziła się w 1900 roku w Wiedniu i tamże zmarła w 1980 roku.",
+  "usage_note_pl": "Skrót od ebenda; często w przypisach i odsyłaczach do źródeł. Na początku zdania — Ebd.",
+  "_src": "fefc9298",
+  "_src_reader": "a9483fb0"
+ },
+ "function-071": {
+  "translation_pl": "luty (der Februar)",
+  "example_pl": "Targi odbywają się od 3 do 7 lutego.",
+  "usage_note_pl": "Skrót od der Februar. Często pisze się też Feb.",
+  "_src": "22c33e04",
+  "_src_reader": "5722e86a"
+ },
+ "function-072": {
+  "translation_pl": "kwiecień (der April)",
+  "example_pl": "Wystawa jest otwarta do 30 kwietnia.",
+  "usage_note_pl": "Skrót od der April.",
+  "_src": "74521d3f",
+  "_src_reader": "69283afb"
+ },
+ "function-073": {
+  "translation_pl": "wrzesień (der September)",
+  "example_pl": "Semestr zaczyna się 1 września.",
+  "usage_note_pl": "Skrót od der September.",
+  "_src": "65e7a5bd",
+  "_src_reader": "75b1d668"
+ },
+ "function-074": {
+  "translation_pl": "październik (der Oktober)",
+  "example_pl": "Kurs zaczyna się 15 października.",
+  "usage_note_pl": "Skrót od der Oktober.",
+  "_src": "f093bb06",
+  "_src_reader": "3480a26a"
+ },
+ "function-075": {
+  "translation_pl": "listopad (der November)",
+  "example_pl": "Rachunek należy zapłacić do 10 listopada.",
+  "usage_note_pl": "Skrót od der November.",
+  "_src": "58bb7a90",
+  "_src_reader": "b6ccf931"
  }
 }

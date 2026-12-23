@@ -104,13 +104,6 @@
    "Was gibt's? — Ne oldu? Ne var? Was gibt es heute zum Essen? — Bugün yemekte ne var?",
    "Das gibt's doch nicht! — Olamaz!"
   ],
-  "tests": {
-   "window": [
-    {
-     "note_tr": "pencere: es gibt yanındaki dir — ethischer Dativ olup olmadığı biçime bakarak ayırt edilemez (danışman 21.12, madde 75)"
-    }
-   ]
-  },
   "_src": "1a468c89",
   "_src_reader": "e69fbea9"
  },
@@ -1530,9 +1523,9 @@
   "translation_tr": "kural olarak; genellikle",
   "example_tr": "Kural olarak işe bisikletle gider.",
   "notes_tr": [
-   "Ayrıca: in aller Regel — kural olarak."
+   "Ayrıca: in aller Regel — kural olarak. Kısaltması: i. d. R."
   ],
-  "_src": "deaf2356",
+  "_src": "b94c4cb5",
   "_src_reader": "115e6831"
  },
  "expression-154": {
@@ -2103,13 +2096,6 @@
    "Kimi / neyi — Akkusativ: Ich bin ihn los. Nesnesiz — los “bir şey oluyor”: Was ist los? (bu, o ifade değil).",
    "Konuşma dilinde: para, eşya için — kaybetmek, bir şeyden olmak: Jetzt bin ich 50 Euro los. — 50 avrom gitti."
   ],
-  "tests": {
-   "window": [
-    {
-     "note_tr": "pencere: was hem özne hem nesne olabilir (Was bist du los?) — biçime bakarak karar verilemez (danışman 21.12, madde 68)"
-    }
-   ]
-  },
   "_src": "b9cd64f8",
   "_src_reader": "4552b41c"
  },
@@ -2841,7 +2827,7 @@
   "notes_tr": [
    "am Ende noch — maazallah, sonunda … bile: Er wirft mich am Ende noch hinaus. Karıştırılmamalı (yer anlamı): am Ende des Tisches — masanın ucunda; am Ende sein — takati kalmamak."
   ],
-  "_src": "963ef0ac",
+  "_src": "2b5a040d",
   "_src_reader": "b0e09841"
  },
  "expression-299": {
@@ -3591,9 +3577,9 @@
   "translation_tr": "yatağını ıslatmak",
   "example_tr": "Ufaklık yine yatağını ıslattı.",
   "notes_tr": [
-   "Konuşma dilinde, çocuklar için; genellikle sich olmadan: Das Kind macht nachts ins Bett. Karıştırılmamalı: das Bett machen — yatağı toplamak; ins Bett gehen — yatmak; konuş. ich mach mich ins Bett — yatmaya gidiyorum."
+   "Konuşma dilinde, çocuklar için; genellikle sich olmadan: Das Kind macht nachts ins Bett. Karıştırılmamalı: das Bett machen — yatağı toplamak; ins Bett gehen — yatmak."
   ],
-  "_src": "61d6041f",
+  "_src": "17fa2108",
   "_src_reader": "f43ed616"
  },
  "expression-387": {
@@ -3645,18 +3631,18 @@
   "translation_tr": "hay Allah!, Allah Allah!",
   "example_tr": "Hay Allah, gözlüğüm nerede?",
   "notes_tr": [
-   "Konuşma dilinde; verdammt noch mal! ünleminden daha yumuşak. Ayrıca: verflixt noch einmal / noch eins; sıklıkla bitişik yazılır: verflixt nochmal."
+   "Konuşma dilinde; verdammt noch mal! ünleminden daha yumuşak. Ayrıca: verflixt noch einmal / noch eins; nochmal sıklıkla bitişik yazılır: verflixt nochmal."
   ],
-  "_src": "9c2df19f",
+  "_src": "8ec981d5",
   "_src_reader": "92e67d91"
  },
  "expression-393": {
   "translation_tr": "bir bakmak, bir şeye göz atmak",
   "example_tr": "Saate bir göz attı.",
   "notes_tr": [
-   "auf + Akkusativ: einen Blick auf etw. werfen. Blick ile fiil arasında sıfat gelebilir: einen kurzen / langen Blick werfen. Benzer: jdm. einen Blick zuwerfen — birine bir bakış atmak."
+   "auf + Akkusativ: einen Blick auf etw. werfen. Blick sözcüğünden önce sıfat gelebilir: einen kurzen / langen Blick werfen. Benzer: jdm. einen Blick zuwerfen — birine bir bakış atmak."
   ],
-  "_src": "2c37eebb",
+  "_src": "10475d76",
   "_src_reader": "7afeb6ad"
  },
  "expression-394": {
@@ -5296,9 +5282,9 @@
   "translation_tr": "büyük olasılıkla, büyük ihtimalle",
   "example_tr": "Tren büyük olasılıkla bir saat rötarla gelecek.",
   "notes_tr": [
-   "Sözcükler yan yana durur ve değişmez: aller — Genitiv, nach — isimden sonra gelir. Cümle başında ya da ortasında: Aller Wahrscheinlichkeit nach regnet es morgen."
+   "Sözcükler yan yana durur ve değişmez: aller — Dativ (nach, Dativ ister), nach — isimden sonra gelir. Cümle başında ya da ortasında: Aller Wahrscheinlichkeit nach regnet es morgen."
   ],
-  "_src": "02f9ec9b",
+  "_src": "8c446777",
   "_src_reader": "b9df6e27"
  },
  "expression-565": {
@@ -5354,16 +5340,6 @@
    "Ayrıca: Es heißt, er sei krank. — Hasta olduğunu söylüyorlar. Wie es heißt, kommt er morgen. — Söylendiğine göre yarın geliyor.",
    "Karıştırmayın: Wie heißt du? — adın ne; Es heißt Max. — adı Max; das heißt — yani; Was soll das heißen? — bu ne demek oluyor?; Jetzt heißt es aufpassen. — şimdi dikkatli olmak gerekiyor (başka anlam)."
   ],
-  "tests": {
-   "window": [
-    {
-     "note_tr": "pencere: wie es heißt — hem «söylendiğine göre», hem «adı ne» (Ich weiß nicht, wie es heißt) — danışman 21.12"
-    },
-    {
-     "note_tr": "pencere: kısımda so kelimesinden sonra devam gelmiyorsa heißen fiili de yüklem olabilir: «buna böyle denir» — danışman 21.12"
-    }
-   ]
-  },
   "_src": "d4c6faa5",
   "_src_reader": "ee623c8b"
  },
@@ -5375,5 +5351,95 @@
   ],
   "_src": "bd93be10",
   "_src_reader": "ed4eca17"
+ },
+ "expression-580": {
+  "translation_tr": "itibaren (bir zamandan, bir yerden), … -den başlayarak (ve sonrası)",
+  "example_tr": "Pazartesiden itibaren daha çok çalışıyorum.",
+  "notes_tr": [
+   "an burada zarftır (Duden, an, Adverb 2: von ile birlikte, zaman ve yer için): von heute an, von Anfang an, von Rom an. Konuşma dilinde ayrıca von … ab."
+  ],
+  "_src": "b4f7cfeb",
+  "_src_reader": "62d0e288"
+ },
+ "expression-572": {
+  "translation_tr": "tescilli dernek, kayıtlı dernek (eingetragener Verein)",
+  "example_tr": "Blau-Weiß Spor Derneği yeni üyeler arıyor.",
+  "notes_tr": [
+   "eingetragener Verein kısaltması; derneğin adından sonra gelir. Adlarda E. V. diye de yazılır."
+  ],
+  "_src": "b119a45f",
+  "_src_reader": "ecbdeed0"
+ },
+ "expression-573": {
+  "translation_tr": "MÖ, milattan önce (vor Christus)",
+  "example_tr": "Efsaneye göre Roma MÖ 753 yılında kuruldu.",
+  "notes_tr": [
+   "vor Christus / vor Christo kısaltması. Karşıtı — n. Chr. (nach Christus) — MS."
+  ],
+  "_src": "6798e10e",
+  "_src_reader": "a0d40991"
+ },
+ "expression-574": {
+  "translation_tr": "imparatorluk ve kraliyet, Avusturya-Macaristan'a ait (kaiserlich und königlich)",
+  "example_tr": "Dedesi Avusturya-Macaristan ordusunda subay olarak görev yaptı.",
+  "notes_tr": [
+   "kaiserlich und königlich kısaltması — Avusturya-Macaristan için, imparatorluğun her iki kısmı için: die k. u. k. Monarchie. Krş. k. k. — Avusturya kısmı için."
+  ],
+  "_src": "813860ca",
+  "_src_reader": "0386f0a4"
+ },
+ "expression-575": {
+  "translation_tr": "imparatorluk-kraliyet, Avusturya'ya ait (kaiserlich-königlich)",
+  "example_tr": "Binada eskiden bir imparatorluk-kraliyet postanesi vardı.",
+  "notes_tr": [
+   "kaiserlich-königlich kısaltması — Avusturya-Macaristan'ın Avusturya kısmındaki kurumlar için. Krş. k. u. k. — imparatorluğun her iki kısmı için."
+  ],
+  "_src": "2da2c1bd",
+  "_src_reader": "05fc293d"
+ },
+ "expression-576": {
+  "translation_tr": "nakavt (der Knock-out)",
+  "example_tr": "Boksör üçüncü rauntta nakavtla kazandı.",
+  "notes_tr": [
+   "der Knock-out kısaltması. Küçük harfle k. o. — sıfat: nakavt olmuş; (konuş.) bitkin: Ich bin total k. o."
+  ],
+  "_src": "0a9137e6",
+  "_src_reader": "8b733403"
+ },
+ "expression-577": {
+  "translation_tr": "yukarıya bakınız (siehe oben)",
+  "example_tr": "Kayıt ilk kurstaki gibi yapılır (yukarıya bakınız).",
+  "notes_tr": [
+   "siehe oben kısaltması — metin içinde gönderme. Krş. s. u. (siehe unten) — aşağıya bakınız."
+  ],
+  "_src": "94d67cc6",
+  "_src_reader": "cd4a3540"
+ },
+ "expression-578": {
+  "translation_tr": "(konuş.) bitkin, yorgun argın; nakavt olmuş (knock-out)",
+  "example_tr": "Uzun yürüyüşten sonra herkes tamamen bitkindi.",
+  "notes_tr": [
+   "Sıfat, çekimlenmez; küçük harfle yazılır. Krş. K. o. (der Knock-out) — nakavt."
+  ],
+  "_src": "64299262",
+  "_src_reader": "8a3280ce"
+ },
+ "expression-579": {
+  "translation_tr": "MS, milattan sonra (nach Christus)",
+  "example_tr": "Şehir MS 2. yüzyılda yıkıldı.",
+  "notes_tr": [
+   "nach Christus / nach Christo kısaltması. Karşıtı — v. Chr. (vor Christus) — MÖ."
+  ],
+  "_src": "13ba5edc",
+  "_src_reader": "f700e5f4"
+ },
+ "expression-581": {
+  "translation_tr": "korunmak, sağlam kalmak, günümüze kalmak",
+  "example_tr": "Eski şehir surundan yalnızca kısa bir bölüm günümüze kaldı.",
+  "notes_tr": [
+   "erhalten burada — erhalten “korumak” fiilinin Partizip II biçimi, “almak” değil. Perfekt sein ile: ist erhalten geblieben. Benzer: erhalten sein — korunmuş olmak (Das Original ist nicht erhalten. — Aslı korunmamış); etw. erhalten — korumak, sürdürmek (den Frieden erhalten)."
+  ],
+  "_src": "72eb2418",
+  "_src_reader": "1e76518a"
  }
 }

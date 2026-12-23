@@ -75,8 +75,8 @@
  "adverb-013": {
   "translation_pl": "jeszcze",
   "example_pl": "Czekasz jeszcze na autobus?",
-  "usage_note_pl": "noch nicht — jeszcze nie; noch nie — jeszcze nigdy; noch ein(e) — jeszcze jeden: Noch ein Bier, bitte. Przeciwieństwo noch — schon, noch nicht — nicht mehr.",
-  "_src": "5d4bc3d2",
+  "usage_note_pl": "noch nicht — jeszcze nie; noch nie — jeszcze nigdy; noch ein(e) — jeszcze jeden: Noch ein Bier, bitte. Przeciwieństwo noch — nicht mehr, noch nicht — schon.",
+  "_src": "1ae0d06e",
   "_src_reader": "428eb5a4"
  },
  "adverb-014": {
@@ -1222,7 +1222,7 @@
   "translation_pl": "w drodze, po drodze; poza domem, w rozjazdach",
   "example_pl": "Zadzwonię do ciebie, jestem właśnie w drodze.",
   "usage_note_pl": "Często z sein: Wir waren den ganzen Tag unterwegs. — Cały dzień byliśmy w rozjazdach.",
-  "_src": "830cef3a",
+  "_src": "96bd681b",
   "_src_reader": "85d16915"
  },
  "adverb-191": {
@@ -2951,13 +2951,13 @@
  "adverb-435": {
   "translation_pl": "na to, na niego (na tym, na nim); po tym, potem; w odpowiedzi na to, wskutek tego",
   "example_pl": "Krzesło jest zepsute, proszę, nie siadaj na nim.",
-  "usage_note_pl": "Zastępuje auf + rzecz; o ludziach — auf + zaimek (auf ihn). Z czasownikami i przymiotnikami z auf: stolz darauf — dumny z tego, sich darauf freuen — z radością na to czekać, warten darauf — czekać na to. Znaczenie „potem”: bald darauf — wkrótce potem, ein Jahr darauf — rok później. Potocznie: drauf.",
+  "usage_note_pl": "Zastępuje auf + rzecz; o ludziach — auf + zaimek (auf ihn). Z czasownikami i przymiotnikami z auf: stolz darauf — dumny z tego, sich darauf freuen — z radością na to czekać, darauf warten — czekać na to. Znaczenie „potem”: bald darauf — wkrótce potem, ein Jahr darauf — rok później. Potocznie: drauf.",
   "sense_marks": [
    {
     "meaning_pl": "po tym, potem"
    }
   ],
-  "_src": "98f8ea09",
+  "_src": "5c58079d",
   "_src_reader": "4cafb1e3"
  },
  "adverb-436": {
