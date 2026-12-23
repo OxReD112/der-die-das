@@ -71421,6 +71421,2326 @@
    "word": "angehimmelt",
    "pos": "adj",
    "text": "ubóstwiany, uwielbiany"
+  },
+  {
+   "word": "veruntreuen",
+   "pos": "noun",
+   "text": "sprzeniewierzanie, sprzeniewierzenie, defraudacja"
+  },
+  {
+   "word": "stutze",
+   "pos": "noun",
+   "text": "sztucer (krótka strzelba); króciec (techn.); getr, skarpeta bez stopy (przestarz.)"
+  },
+  {
+   "word": "normalsterbliche",
+   "pos": "noun",
+   "text": "zwykła śmiertelniczka (żart.)"
+  },
+  {
+   "word": "verdreht",
+   "pos": "adj",
+   "text": "przekręcony, wykręcony; pokręcony, zwariowany (pot.); zniekształcony, wykrzywiony"
+  },
+  {
+   "word": "zusammenpassend",
+   "pos": "adj",
+   "text": "pasujący do siebie, dopasowany"
+  },
+  {
+   "word": "verhunzen",
+   "pos": "noun",
+   "text": "partaczenie, spartaczenie, knocenie (pot.)"
+  },
+  {
+   "word": "abgemacht",
+   "pos": "adj",
+   "text": "uzgodniony, umówiony; załatwiony, przesądzony"
+  },
+  {
+   "word": "vorder",
+   "pos": "prep",
+   "text": "przed (dial.)"
+  },
+  {
+   "word": "zelebrieren",
+   "pos": "noun",
+   "text": "celebrowanie, odprawianie (mszy)"
+  },
+  {
+   "word": "ängstigend",
+   "pos": "adj",
+   "text": "przerażający, niepokojący"
+  },
+  {
+   "word": "werder",
+   "pos": "name",
+   "text": "Werder (nazwa kilku miejscowości); Werder Brema (klub piłkarski)"
+  },
+  {
+   "word": "umklammern",
+   "pos": "noun",
+   "text": "kurczowe obejmowanie, ściskanie"
+  },
+  {
+   "word": "erwartungsgemäß",
+   "pos": "adv",
+   "text": "zgodnie z oczekiwaniami, jak można było oczekiwać"
+  },
+  {
+   "word": "peaks",
+   "pos": "noun",
+   "skip": "ошибка разбора: лемма — форма мн. ч. от Peak, значение Kaikki служебное"
+  },
+  {
+   "word": "hoffend",
+   "pos": "adj",
+   "text": "mający nadzieję, pełen nadziei"
+  },
+  {
+   "word": "thronen",
+   "pos": "noun",
+   "text": "tronowanie, królowanie (nad czymś)"
+  },
+  {
+   "word": "geräuschvoll",
+   "pos": "adj",
+   "text": "hałaśliwy, głośny"
+  },
+  {
+   "word": "geräuschvoll",
+   "pos": "adv",
+   "text": "hałaśliwie, głośno"
+  },
+  {
+   "word": "grölen",
+   "pos": "noun",
+   "text": "wrzeszczenie, ryczenie, wydzieranie się (pot.)"
+  },
+  {
+   "word": "gebrannt",
+   "pos": "adj",
+   "text": "spalony, przypalony; wypalony (w piecu, np. o glinie); destylowany (o wódce); prażony w karmelu (o migdałach)"
+  },
+  {
+   "word": "torkeln",
+   "pos": "noun",
+   "text": "zataczanie się, chwianie się"
+  },
+  {
+   "word": "kreiden",
+   "pos": "verb",
+   "text": "rysować / narysować kredą; kredować (kij bilardowy); pisać / napisać kredą (przestarz.)"
+  },
+  {
+   "word": "kreiden",
+   "pos": "adj",
+   "text": "kredowy (przestarz., reg.)"
+  },
+  {
+   "word": "ns",
+   "pos": "noun",
+   "text": "narodowy socjalizm, nazizm, nazistowski (skr.); układ nerwowy (skr.); zdanie podrzędne (skr., gram.); dopisek, postscriptum (skr.); kwas nukleinowy (skr., chem.); miejsce zerowe (skr., mat.)"
+  },
+  {
+   "word": "ns",
+   "pos": "name",
+   "text": "Dolny Śląsk (skr.); Dolna Saksonia (skr., pot.)"
+  },
+  {
+   "word": "beschrieben",
+   "pos": "adj",
+   "text": "opisany"
+  },
+  {
+   "word": "folgerichtig",
+   "pos": "adv",
+   "text": "logicznie, konsekwentnie; w konsekwencji"
+  },
+  {
+   "word": "stillschweigen",
+   "pos": "verb",
+   "text": "milczeć, zachowywać milczenie"
+  },
+  {
+   "word": "eingebürgert",
+   "pos": "adj",
+   "text": "naturalizowany; zadomowiony, przyjęty (o zwyczaju, słowie)"
+  },
+  {
+   "word": "vervollkommnen",
+   "pos": "verb",
+   "text": "doskonalić / udoskonalić"
+  },
+  {
+   "word": "vervollkommnen",
+   "pos": "noun",
+   "text": "doskonalenie, udoskonalanie"
+  },
+  {
+   "word": "vergeben",
+   "pos": "adj",
+   "text": "zajęty (o miejscu, terminie); zajęty, w związku (o osobie) (pot.)"
+  },
+  {
+   "word": "säumen",
+   "pos": "noun",
+   "text": "obrębianie; okalanie, obramowywanie; zwlekanie, ociąganie się (przestarz.)"
+  },
+  {
+   "word": "angesammelt",
+   "pos": "adj",
+   "text": "nagromadzony, zgromadzony"
+  },
+  {
+   "word": "verdorren",
+   "pos": "noun",
+   "text": "usychanie, uschnięcie"
+  },
+  {
+   "word": "bechern",
+   "pos": "noun",
+   "text": "popijanie (alkoholu) (pot.)"
+  },
+  {
+   "word": "protz",
+   "pos": "noun",
+   "text": "chwalipięta, pozer (pejor.); przepych, blichtr (pejor.)"
+  },
+  {
+   "word": "gekühlt",
+   "pos": "adj",
+   "text": "schłodzony, chłodzony"
+  },
+  {
+   "word": "gepresst",
+   "pos": "adj",
+   "text": "sprasowany, wyciśnięty; ściśnięty, stłoczony; zduszony (o głosie)"
+  },
+  {
+   "word": "baggern",
+   "pos": "noun",
+   "text": "kopanie koparką, bagrowanie; odbijanie piłki sposobem dolnym (siatk.); podrywanie (pot.)"
+  },
+  {
+   "word": "versilbert",
+   "pos": "adj",
+   "text": "posrebrzany"
+  },
+  {
+   "word": "missraten",
+   "pos": "noun",
+   "text": "nieudanie się, niepowodzenie"
+  },
+  {
+   "word": "flunkern",
+   "pos": "noun",
+   "text": "bujanie, zmyślanie, blagowanie (pot.)"
+  },
+  {
+   "word": "zerstechen",
+   "pos": "noun",
+   "text": "pokłucie, pocięcie; pokąsanie (przez owady)"
+  },
+  {
+   "word": "zapfe",
+   "pos": "noun",
+   "text": "czop, szpunt; szyszka; sopel"
+  },
+  {
+   "word": "entstanden",
+   "pos": "adj",
+   "text": "powstały, zaistniały"
+  },
+  {
+   "word": "aufgeführt",
+   "pos": "adj",
+   "text": "wystawiony, wykonany (o sztuce, utworze); wymieniony, wyszczególniony"
+  },
+  {
+   "word": "gefordert",
+   "pos": "adj",
+   "text": "żądany, wymagany; postulowany"
+  },
+  {
+   "word": "stammend",
+   "pos": "adj",
+   "text": "pochodzący (z czegoś)"
+  },
+  {
+   "word": "herausgegeben",
+   "pos": "adj",
+   "text": "wydany, opublikowany"
+  },
+  {
+   "word": "erschienen",
+   "pos": "adj",
+   "text": "wydany, opublikowany"
+  },
+  {
+   "word": "sachverständig",
+   "pos": "adj",
+   "text": "fachowy, kompetentny, znający się na rzeczy"
+  },
+  {
+   "word": "unterteil",
+   "pos": "noun",
+   "text": "dolna część, spód"
+  },
+  {
+   "word": "unterteilen",
+   "pos": "noun",
+   "text": "dzielenie, podział (na części)"
+  },
+  {
+   "word": "gesteigert",
+   "pos": "adj",
+   "text": "zwiększony, podwyższony, wzmożony"
+  },
+  {
+   "word": "erhalten",
+   "pos": "adj",
+   "text": "zachowany (do dziś)"
+  },
+  {
+   "word": "ostpreuße",
+   "pos": "noun",
+   "text": "mieszkaniec Prus Wschodnich, Prusak wschodni"
+  },
+  {
+   "word": "ostpreußen",
+   "pos": "name",
+   "text": "Prusy Wschodnie (kraina historyczna)"
+  },
+  {
+   "word": "gekennzeichnet",
+   "pos": "adj",
+   "text": "oznaczony, oznakowany; charakteryzujący się (czymś)"
+  },
+  {
+   "word": "verwundern",
+   "pos": "noun",
+   "text": "dziwienie się, zdziwienie"
+  },
+  {
+   "word": "verwerten",
+   "pos": "noun",
+   "text": "wykorzystywanie, spożytkowanie; przetwarzanie (np. odpadów)"
+  },
+  {
+   "word": "aufgearbeitet",
+   "pos": "adj",
+   "text": "odnowiony, wyremontowany (o meblach, sprzęcie); nadrobiony (o zaległościach); rozliczony, przepracowany (o przeszłości)"
+  },
+  {
+   "word": "audi",
+   "pos": "name",
+   "text": "Audi (niemiecki producent samochodów)"
+  },
+  {
+   "word": "bereitgestellt",
+   "pos": "adj",
+   "text": "udostępniony, zapewniony; przeznaczony (na coś); przygotowany"
+  },
+  {
+   "word": "gebracht",
+   "pos": "adj",
+   "text": "przyniesiony, przywieziony"
+  },
+  {
+   "word": "ausgestattet",
+   "pos": "adj",
+   "text": "wyposażony, urządzony; obdarzony (czymś)"
+  },
+  {
+   "word": "membrane",
+   "pos": "noun",
+   "text": "membrana, błona"
+  },
+  {
+   "word": "mosel",
+   "pos": "name",
+   "text": "Mozela (rzeka)"
+  },
+  {
+   "word": "tiefgreifend",
+   "pos": "adv",
+   "text": "głęboko, gruntownie, dogłębnie"
+  },
+  {
+   "word": "denkend",
+   "pos": "adj",
+   "text": "myślący"
+  },
+  {
+   "word": "denkend",
+   "pos": "adv",
+   "text": "z namysłem, myśląc"
+  },
+  {
+   "word": "verbessert",
+   "pos": "adj",
+   "text": "poprawiony, ulepszony"
+  },
+  {
+   "word": "attestieren",
+   "pos": "noun",
+   "text": "poświadczanie, zaświadczanie"
+  },
+  {
+   "word": "eingespeist",
+   "pos": "adj",
+   "text": "wprowadzony (do sieci, systemu), wtłoczony"
+  },
+  {
+   "word": "bevorzugt",
+   "pos": "adj",
+   "text": "preferowany, ulubiony; uprzywilejowany"
+  },
+  {
+   "word": "angefordert",
+   "pos": "adj",
+   "text": "zamówiony, zażądany, wnioskowany"
+  },
+  {
+   "word": "überliefern",
+   "pos": "noun",
+   "text": "przekazywanie (potomnym, np. tradycji, tekstu)"
+  },
+  {
+   "word": "blitzartig",
+   "pos": "adv",
+   "text": "błyskawicznie, w mgnieniu oka"
+  },
+  {
+   "word": "behelfen",
+   "pos": "noun",
+   "text": "radzenie sobie (prowizorycznie), posiłkowanie się"
+  },
+  {
+   "word": "ausgesetzt",
+   "pos": "adj",
+   "text": "narażony, wystawiony (na coś); zawieszony, odroczony; porzucony (o zwierzęciu, dziecku)"
+  },
+  {
+   "word": "aufgeschreckt",
+   "pos": "adj",
+   "text": "przestraszony, spłoszony"
+  },
+  {
+   "word": "basiert",
+   "pos": "adj",
+   "text": "oparty (na czymś)"
+  },
+  {
+   "word": "hinzugefügt",
+   "pos": "adj",
+   "text": "dodany"
+  },
+  {
+   "word": "umfangen",
+   "pos": "noun",
+   "text": "obejmowanie, objęcie"
+  },
+  {
+   "word": "bantu",
+   "pos": "name",
+   "text": "języki bantu (rodzina językowa)"
+  },
+  {
+   "word": "bantu",
+   "pos": "noun",
+   "text": "przedstawiciel ludów Bantu; przedstawicielka ludów Bantu"
+  },
+  {
+   "word": "verklären",
+   "pos": "noun",
+   "text": "przemienianie; idealizowanie, upiększanie"
+  },
+  {
+   "word": "erwartet",
+   "pos": "adj",
+   "text": "oczekiwany, spodziewany"
+  },
+  {
+   "word": "trimmen",
+   "pos": "noun",
+   "text": "przycinanie, trymowanie (np. sierści psa); doprowadzanie do formy"
+  },
+  {
+   "word": "verflüssigen",
+   "pos": "verb",
+   "text": "skraplać / skroplić, upłynniać / upłynnić"
+  },
+  {
+   "word": "verflüssigt",
+   "pos": "adj",
+   "text": "skroplony, upłynniony"
+  },
+  {
+   "word": "verlebt",
+   "pos": "adj",
+   "text": "zniszczony życiem, wyniszczony (o osobie); zużyty, sfatygowany (o przedmiocie)"
+  },
+  {
+   "word": "wegführen",
+   "pos": "noun",
+   "text": "odprowadzanie, wyprowadzanie, uprowadzanie"
+  },
+  {
+   "word": "inbrünstig",
+   "pos": "adv",
+   "text": "żarliwie, gorąco"
+  },
+  {
+   "word": "klagend",
+   "pos": "adj",
+   "text": "żałosny, płaczliwy; lamentujący, skarżący się"
+  },
+  {
+   "word": "vergrößert",
+   "pos": "adj",
+   "text": "powiększony, zwiększony"
+  },
+  {
+   "word": "verzagt",
+   "pos": "adj",
+   "text": "zniechęcony, przygnębiony, zrezygnowany"
+  },
+  {
+   "word": "verschwägern",
+   "pos": "verb",
+   "text": "skoligacać / skoligacić się, spowinowacać / spowinowacić się"
+  },
+  {
+   "word": "verschwägert",
+   "pos": "adj",
+   "text": "spowinowacony, skoligacony"
+  },
+  {
+   "word": "niedergerissen",
+   "pos": "adj",
+   "text": "zburzony, rozebrany; zerwany, powalony"
+  },
+  {
+   "word": "erschleichen",
+   "pos": "noun",
+   "text": "wyłudzanie, wyłudzenie (podstępem)"
+  },
+  {
+   "word": "militärangehöriger",
+   "pos": "noun",
+   "text": "wojskowy, żołnierz"
+  },
+  {
+   "word": "militärangehörige",
+   "pos": "noun",
+   "text": "żołnierka, wojskowa (kobieta)"
+  },
+  {
+   "word": "durchreisende",
+   "pos": "noun",
+   "text": "podróżna przejazdem, przejezdna (kobieta)"
+  },
+  {
+   "word": "südland",
+   "pos": "noun",
+   "text": "kraj południowy (zwłaszcza śródziemnomorski); południe (kraju)"
+  },
+  {
+   "word": "südländer",
+   "pos": "noun",
+   "text": "południowiec, mieszkaniec południa (zwłaszcza Europy Południowej)"
+  },
+  {
+   "word": "tapezieren",
+   "pos": "noun",
+   "text": "tapetowanie"
+  },
+  {
+   "word": "zermürben",
+   "pos": "noun",
+   "text": "wyczerpywanie, nękanie"
+  },
+  {
+   "word": "beheizen",
+   "pos": "noun",
+   "text": "ogrzewanie"
+  },
+  {
+   "word": "vergolden",
+   "pos": "noun",
+   "text": "złocenie, pozłacanie"
+  },
+  {
+   "word": "verfliegen",
+   "pos": "noun",
+   "text": "ulatnianie się; szybkie mijanie"
+  },
+  {
+   "word": "handlungsreisende",
+   "pos": "noun",
+   "text": "komiwojażerka"
+  },
+  {
+   "word": "inaktivieren",
+   "pos": "noun",
+   "text": "inaktywacja, unieczynnianie"
+  },
+  {
+   "word": "gehasst",
+   "pos": "adj",
+   "text": "znienawidzony"
+  },
+  {
+   "word": "beleihen",
+   "pos": "verb",
+   "text": "udzielać / udzielić pożyczki pod zastaw (czegoś); obciążać / obciążyć (hipoteką)"
+  },
+  {
+   "word": "beleihen",
+   "pos": "noun",
+   "text": "udzielanie pożyczki pod zastaw"
+  },
+  {
+   "word": "verwirken",
+   "pos": "noun",
+   "text": "utrata (z własnej winy), zaprzepaszczenie"
+  },
+  {
+   "word": "steckbrieflich",
+   "pos": "adj",
+   "text": "listem gończym, za pomocą listów gończych"
+  },
+  {
+   "word": "steckbrieflich",
+   "pos": "adv",
+   "text": "listem gończym, za pomocą listów gończych"
+  },
+  {
+   "word": "einschweißen",
+   "pos": "verb",
+   "text": "zgrzewać / zgrzać w folię, foliować / zafoliować"
+  },
+  {
+   "word": "gemeldet",
+   "pos": "adj",
+   "text": "zgłoszony; zameldowany, zarejestrowany"
+  },
+  {
+   "word": "riechend",
+   "pos": "adj",
+   "text": "pachnący, wonny; cuchnący, śmierdzący"
+  },
+  {
+   "word": "essend",
+   "pos": "adj",
+   "text": "jedzący"
+  },
+  {
+   "word": "lausbube",
+   "pos": "noun",
+   "text": "łobuziak, urwis (reg.)"
+  },
+  {
+   "word": "verspritzen",
+   "pos": "noun",
+   "text": "rozpryskiwanie, rozpylanie"
+  },
+  {
+   "word": "verscheiden",
+   "pos": "noun",
+   "text": "zgon, skonanie (podn.)"
+  },
+  {
+   "word": "zersägen",
+   "pos": "noun",
+   "text": "przepiłowywanie, rozpiłowywanie"
+  },
+  {
+   "word": "kläffen",
+   "pos": "noun",
+   "text": "ujadanie"
+  },
+  {
+   "word": "verlosen",
+   "pos": "noun",
+   "text": "rozlosowywanie, losowanie"
+  },
+  {
+   "word": "vermodern",
+   "pos": "noun",
+   "text": "butwienie, gnicie"
+  },
+  {
+   "word": "abwetzen",
+   "pos": "verb",
+   "text": "wycierać / wytrzeć, przecierać / przetrzeć, ścierać / zetrzeć"
+  },
+  {
+   "word": "vereisen",
+   "pos": "noun",
+   "text": "oblodzenie, zamarzanie"
+  },
+  {
+   "word": "verfünffachen",
+   "pos": "noun",
+   "text": "pięciokrotne zwiększenie"
+  },
+  {
+   "word": "angekettet",
+   "pos": "adj",
+   "text": "przykuty (łańcuchem), uwiązany na łańcuchu"
+  },
+  {
+   "word": "verfeuern",
+   "pos": "noun",
+   "text": "spalanie (w piecu); wystrzeliwanie (amunicji)"
+  },
+  {
+   "word": "wachhabende",
+   "pos": "noun",
+   "text": "dowódczyni warty, oficer dyżurna"
+  },
+  {
+   "word": "wachhabender",
+   "pos": "noun",
+   "text": "dowódca warty, oficer dyżurny"
+  },
+  {
+   "word": "verdonnern",
+   "pos": "noun",
+   "text": "skazywanie, zmuszanie (pot.)"
+  },
+  {
+   "word": "vernageln",
+   "pos": "noun",
+   "text": "zabijanie gwoździami, zabijanie deskami"
+  },
+  {
+   "word": "verschaukeln",
+   "pos": "noun",
+   "text": "nabieranie, wykiwanie (pot.)"
+  },
+  {
+   "word": "empfohlen",
+   "pos": "adj",
+   "text": "polecany, zalecany, rekomendowany"
+  },
+  {
+   "word": "zusammenfassend",
+   "pos": "adj",
+   "text": "podsumowujący, streszczający"
+  },
+  {
+   "word": "vergleichend",
+   "pos": "adj",
+   "text": "porównawczy"
+  },
+  {
+   "word": "bes",
+   "pos": "name",
+   "text": "Bes (staroegipskie bóstwo)"
+  },
+  {
+   "word": "bes",
+   "pos": "noun",
+   "text": "heses (muz.)"
+  },
+  {
+   "word": "anatomisch",
+   "pos": "adv",
+   "text": "anatomicznie"
+  },
+  {
+   "word": "schult",
+   "pos": "name",
+   "skip": "фамилия без польской формы"
+  },
+  {
+   "word": "betören",
+   "pos": "noun",
+   "text": "mamienie, oczarowywanie"
+  },
+  {
+   "word": "fortschreitend",
+   "pos": "adj",
+   "text": "postępujący (np. o chorobie), posuwający się naprzód"
+  },
+  {
+   "word": "unwillkürlich",
+   "pos": "adv",
+   "text": "mimowolnie, odruchowo, bezwiednie"
+  },
+  {
+   "word": "kristallisiert",
+   "pos": "adj",
+   "text": "skrystalizowany; kandyzowany"
+  },
+  {
+   "word": "zaudern",
+   "pos": "noun",
+   "text": "zwlekanie, ociąganie się"
+  },
+  {
+   "word": "taumeln",
+   "pos": "noun",
+   "text": "zataczanie się, chwianie się"
+  },
+  {
+   "word": "triefen",
+   "pos": "noun",
+   "text": "ociekanie, kapanie"
+  },
+  {
+   "word": "dargestellt",
+   "pos": "adj",
+   "text": "przedstawiony, ukazany, odtworzony"
+  },
+  {
+   "word": "vorbeugend",
+   "pos": "adj",
+   "text": "zapobiegawczy, profilaktyczny"
+  },
+  {
+   "word": "rank",
+   "pos": "adj",
+   "text": "smukły, giętki (przestarz., poet.)"
+  },
+  {
+   "word": "rank",
+   "pos": "noun",
+   "text": "intryga, knowanie (zwykle lm.); zakręt, łuk (drogi) (szwajc.); sztuczka, fortel (szwajc.)"
+  },
+  {
+   "word": "ranken",
+   "pos": "noun",
+   "text": "pięcie się (pędów)"
+  },
+  {
+   "word": "walzen",
+   "pos": "noun",
+   "text": "walcowanie"
+  },
+  {
+   "word": "spie",
+   "pos": "verb",
+   "text": "pluł, splunął; ział (np. ogniem); wymiotował"
+  },
+  {
+   "word": "zerkleinern",
+   "pos": "noun",
+   "text": "rozdrabnianie, kruszenie"
+  },
+  {
+   "word": "verpachten",
+   "pos": "noun",
+   "text": "wydzierżawianie, oddawanie w dzierżawę"
+  },
+  {
+   "word": "verleben",
+   "pos": "noun",
+   "text": "spędzanie (czasu), przeżywanie"
+  },
+  {
+   "word": "entzaubern",
+   "pos": "noun",
+   "text": "odczarowanie, demistyfikacja"
+  },
+  {
+   "word": "entzaubern",
+   "pos": "verb",
+   "text": "odczarowywać / odczarować; pozbawiać / pozbawić uroku, demistyfikować / zdemistyfikować"
+  },
+  {
+   "word": "befeuchten",
+   "pos": "noun",
+   "text": "zwilżanie, nawilżanie"
+  },
+  {
+   "word": "infiziertes",
+   "pos": "noun",
+   "text": "coś zainfekowanego, zakażonego; zainfekowany, zakażony"
+  },
+  {
+   "word": "schustern",
+   "pos": "verb",
+   "text": "szewcować (przestarz.); partaczyć, sklecić (pot., pejor.)"
+  },
+  {
+   "word": "verrosten",
+   "pos": "noun",
+   "text": "rdzewienie"
+  },
+  {
+   "word": "korreliert",
+   "pos": "adj",
+   "text": "skorelowany"
+  },
+  {
+   "word": "abweichend",
+   "pos": "adv",
+   "text": "odmiennie, inaczej, rozbieżnie"
+  },
+  {
+   "word": "abgeleitet",
+   "pos": "adj",
+   "text": "pochodny, wyprowadzony, wywiedziony"
+  },
+  {
+   "word": "relativieren",
+   "pos": "noun",
+   "text": "relatywizowanie, relatywizacja"
+  },
+  {
+   "word": "bejahen",
+   "pos": "noun",
+   "text": "potwierdzanie, odpowiadanie twierdząco; aprobowanie"
+  },
+  {
+   "word": "erklärend",
+   "pos": "adj",
+   "text": "objaśniający, wyjaśniający"
+  },
+  {
+   "word": "gezeichnet",
+   "pos": "adj",
+   "text": "narysowany; podpisany; naznaczony (np. chorobą)"
+  },
+  {
+   "word": "endlösung",
+   "pos": "name",
+   "text": "ostateczne rozwiązanie kwestii żydowskiej, Zagłada (hist.)"
+  },
+  {
+   "word": "endlösung",
+   "pos": "noun",
+   "text": "ostateczne rozwiązanie (problemu) (przestarz.); roztwór końcowy (chem., przestarz.)"
+  },
+  {
+   "word": "angekündigt",
+   "pos": "adj",
+   "text": "zapowiedziany, ogłoszony"
+  },
+  {
+   "word": "reduziert",
+   "pos": "adj",
+   "text": "zredukowany, obniżony, ograniczony; skrócony"
+  },
+  {
+   "word": "versehen",
+   "pos": "adj",
+   "text": "zaopatrzony, wyposażony (w coś)"
+  },
+  {
+   "word": "verpönt",
+   "pos": "adj",
+   "text": "źle widziany, potępiany"
+  },
+  {
+   "word": "adidas",
+   "pos": "name",
+   "text": "Adidas (producent odzieży sportowej)"
+  },
+  {
+   "word": "adidas",
+   "pos": "noun",
+   "text": "adidas (but lub odzież marki Adidas)"
+  },
+  {
+   "word": "vernachlässigbar",
+   "pos": "adv",
+   "text": "znikomo, w stopniu do pominięcia"
+  },
+  {
+   "word": "friesen",
+   "pos": "name",
+   "skip": "коммуна в Эльзасе, без устойчивой польской формы"
+  },
+  {
+   "word": "ändernd",
+   "pos": "adj",
+   "text": "zmieniający"
+  },
+  {
+   "word": "erstreben",
+   "pos": "noun",
+   "text": "dążenie (do czegoś)"
+  },
+  {
+   "word": "fördernd",
+   "pos": "adj",
+   "text": "wspierający, sprzyjający, wspomagający; promocyjny"
+  },
+  {
+   "word": "angeregt",
+   "pos": "adj",
+   "text": "ożywiony; pobudzony, podekscytowany"
+  },
+  {
+   "word": "zechen",
+   "pos": "noun",
+   "text": "popijanie, biesiadowanie, pijatyka"
+  },
+  {
+   "word": "abgelehnt",
+   "pos": "adj",
+   "text": "odrzucony; spotykający się ze sprzeciwem"
+  },
+  {
+   "word": "sanieren",
+   "pos": "noun",
+   "text": "renowacja, remontowanie; uzdrawianie (np. firmy), sanacja"
+  },
+  {
+   "word": "bebaut",
+   "pos": "adj",
+   "text": "zabudowany; uprawiany (o ziemi)"
+  },
+  {
+   "word": "siedeln",
+   "pos": "noun",
+   "text": "osiedlanie się"
+  },
+  {
+   "word": "entwerten",
+   "pos": "noun",
+   "text": "obniżanie wartości, dewaluacja; kasowanie (biletu)"
+  },
+  {
+   "word": "entnommen",
+   "pos": "adj",
+   "text": "pobrany, wyjęty; zaczerpnięty (z czegoś)"
+  },
+  {
+   "word": "verlängerter",
+   "pos": "noun",
+   "text": "kawa przedłużana, americano (austr.)"
+  },
+  {
+   "word": "ausgestellt",
+   "pos": "adj",
+   "text": "wydany, wystawiony (o dokumencie); wystawiony (na pokaz), eksponowany"
+  },
+  {
+   "word": "wuchern",
+   "pos": "noun",
+   "text": "bujne rozrastanie się, plenienie się; uprawianie lichwy"
+  },
+  {
+   "word": "verkündigt",
+   "pos": "adj",
+   "text": "ogłoszony, obwieszczony, głoszony"
+  },
+  {
+   "word": "verengen",
+   "pos": "noun",
+   "text": "zwężanie (się)"
+  },
+  {
+   "word": "entfremden",
+   "pos": "noun",
+   "text": "wyobcowywanie, alienowanie"
+  },
+  {
+   "word": "verkündigen",
+   "pos": "noun",
+   "text": "głoszenie, ogłaszanie"
+  },
+  {
+   "word": "gebeugt",
+   "pos": "adj",
+   "text": "zgięty, pochylony, zgarbiony; odmieniony (gram.)"
+  },
+  {
+   "word": "eingestuft",
+   "pos": "adj",
+   "text": "sklasyfikowany, zaklasyfikowany, oceniony"
+  },
+  {
+   "word": "takten",
+   "pos": "noun",
+   "text": "taktowanie (np. procesora, sygnału)"
+  },
+  {
+   "word": "takten",
+   "pos": "verb",
+   "text": "taktować (zegarem); nadawać rytm"
+  },
+  {
+   "word": "umkämpfen",
+   "pos": "verb",
+   "text": "walczyć (o coś), toczyć walki (o coś)"
+  },
+  {
+   "word": "umkämpft",
+   "pos": "adj",
+   "text": "sporny, o który toczą się walki; zażarty (o rywalizacji)"
+  },
+  {
+   "word": "errungen",
+   "pos": "adj",
+   "text": "wywalczony, zdobyty, osiągnięty"
+  },
+  {
+   "word": "akzeptiert",
+   "pos": "adj",
+   "text": "akceptowany, przyjęty, uznany; ugruntowany"
+  },
+  {
+   "word": "verhehlen",
+   "pos": "noun",
+   "text": "ukrywanie, tajenie"
+  },
+  {
+   "word": "husseins",
+   "pos": "noun",
+   "skip": "мусор: родительный падеж имени Hussein, разбор по частям бессмыслен"
+  },
+  {
+   "word": "pachten",
+   "pos": "noun",
+   "text": "dzierżawienie, branie w dzierżawę"
+  },
+  {
+   "word": "übersiedeln",
+   "pos": "noun",
+   "text": "przesiedlanie się, przeprowadzka"
+  },
+  {
+   "word": "entwurzelt",
+   "pos": "adj",
+   "text": "wykorzeniony, wyrwany z korzeniami"
+  },
+  {
+   "word": "ausnehmend",
+   "pos": "adv",
+   "text": "wyjątkowo, nadzwyczaj"
+  },
+  {
+   "word": "beschichten",
+   "pos": "verb",
+   "text": "powlekać / powlec, pokrywać / pokryć (warstwą); laminować / zalaminować"
+  },
+  {
+   "word": "beschichtet",
+   "pos": "adj",
+   "text": "powlekany, pokryty (warstwą); laminowany"
+  },
+  {
+   "word": "roden",
+   "pos": "noun",
+   "text": "karczowanie; wykopywanie (np. ziemniaków)"
+  },
+  {
+   "word": "roden",
+   "pos": "name",
+   "skip": "община в Баварии, без польской формы"
+  },
+  {
+   "word": "veredeln",
+   "pos": "noun",
+   "text": "uszlachetnianie; szczepienie (roślin)"
+  },
+  {
+   "word": "freigelassene",
+   "pos": "noun",
+   "text": "wyzwolenica; uwolniona, zwolniona (z więzienia, niewoli)"
+  },
+  {
+   "word": "geworfen",
+   "pos": "adj",
+   "text": "rzucony"
+  },
+  {
+   "word": "pfänder",
+   "pos": "name",
+   "skip": "гора в Форарльберге, без польской формы"
+  },
+  {
+   "word": "aufgesessen",
+   "pos": "adj",
+   "text": "na pojazdach, w wozach bojowych (o piechocie, wojsk.)"
+  },
+  {
+   "word": "überlesen",
+   "pos": "noun",
+   "text": "przeoczenie (przy czytaniu); pobieżne czytanie"
+  },
+  {
+   "word": "umschiffen",
+   "pos": "verb",
+   "text": "opływać / opłynąć; omijać / ominąć (np. problem)"
+  },
+  {
+   "word": "umschiffen",
+   "pos": "noun",
+   "text": "opływanie; omijanie (np. problemu)"
+  },
+  {
+   "word": "verdunsten",
+   "pos": "noun",
+   "text": "parowanie, odparowywanie"
+  },
+  {
+   "word": "schnöden",
+   "pos": "verb",
+   "text": "szydzić, drwić (szwajc.)"
+  },
+  {
+   "word": "sättigen",
+   "pos": "noun",
+   "text": "nasycanie (się)"
+  },
+  {
+   "word": "versteifen",
+   "pos": "noun",
+   "text": "usztywnianie; sztywnienie"
+  },
+  {
+   "word": "inserieren",
+   "pos": "noun",
+   "text": "zamieszczanie ogłoszeń"
+  },
+  {
+   "word": "umhüllen",
+   "pos": "noun",
+   "text": "owijanie, otulanie, spowijanie"
+  },
+  {
+   "word": "tageweise",
+   "pos": "adj",
+   "text": "dzienny, na dni (np. o wynajmie, pracy)"
+  },
+  {
+   "word": "tageweise",
+   "pos": "adv",
+   "text": "na dni, na dzień (np. wynajmować, pracować)"
+  },
+  {
+   "word": "blaubart",
+   "pos": "name",
+   "text": "Sinobrody (postać z baśni)"
+  },
+  {
+   "word": "blaubart",
+   "pos": "noun",
+   "text": "sinobrody (okrutny mąż, morderca żon)"
+  },
+  {
+   "word": "verschrieben",
+   "pos": "adj",
+   "text": "przepisany (o leku); oddany (czemuś), poświęcony"
+  },
+  {
+   "word": "verenden",
+   "pos": "noun",
+   "text": "padanie, zdychanie (o zwierzętach)"
+  },
+  {
+   "word": "kriegsversehrte",
+   "pos": "noun",
+   "text": "inwalidka wojenna; inwalida wojenny"
+  },
+  {
+   "word": "kriegsversehrter",
+   "pos": "noun",
+   "text": "inwalida wojenny"
+  },
+  {
+   "word": "erspähen",
+   "pos": "noun",
+   "text": "wypatrzenie, wypatrywanie"
+  },
+  {
+   "word": "zürnen",
+   "pos": "noun",
+   "text": "gniewanie się"
+  },
+  {
+   "word": "kolonisieren",
+   "pos": "noun",
+   "text": "kolonizowanie, kolonizacja"
+  },
+  {
+   "word": "rolllade",
+   "pos": "noun",
+   "text": "roleta zewnętrzna, żaluzja zwijana"
+  },
+  {
+   "word": "vertonen",
+   "pos": "noun",
+   "text": "umuzycznianie, komponowanie muzyki (do tekstu)"
+  },
+  {
+   "word": "verfärben",
+   "pos": "noun",
+   "text": "przebarwianie (się), zafarbowanie"
+  },
+  {
+   "word": "zerklüften",
+   "pos": "verb",
+   "text": "pokrywać / pokryć szczelinami, żłobić; rozbijać, rozdrabniać (przen.)"
+  },
+  {
+   "word": "schmeckend",
+   "pos": "adj",
+   "text": "smakujący; mający smak (czegoś)"
+  },
+  {
+   "word": "zylindrisch",
+   "pos": "adv",
+   "text": "cylindrycznie, w kształcie walca"
+  },
+  {
+   "word": "abgeerntet",
+   "pos": "adj",
+   "text": "zebrany (o plonach); po żniwach, sprzątnięty (o polu)"
+  },
+  {
+   "word": "ausgespült",
+   "pos": "adj",
+   "text": "wypłukany, przepłukany; wymyty (przez wodę)"
+  },
+  {
+   "word": "schmeichelnd",
+   "pos": "adj",
+   "text": "pochlebny, schlebiający, przymilny"
+  },
+  {
+   "word": "blähen",
+   "pos": "noun",
+   "text": "wydymanie, wzdymanie (się)"
+  },
+  {
+   "word": "muffe",
+   "pos": "noun",
+   "text": "mufa, złączka (rurowa), tuleja; strach, cykor (pot., reg.)"
+  },
+  {
+   "word": "verachtend",
+   "pos": "adv",
+   "text": "pogardliwie, z pogardą"
+  },
+  {
+   "word": "einschiessen",
+   "pos": "verb",
+   "text": "rozbijać / rozbić strzałami (np. szybę); wstrzeliwać się (w cel), uwziąć się (na kogoś); wstrzykiwać / wstrzyknąć (lek); wnosić / wnieść (kapitał)"
+  },
+  {
+   "word": "wichte",
+   "pos": "noun",
+   "text": "ciężar właściwy (fiz.)"
+  },
+  {
+   "word": "beschmieren",
+   "pos": "noun",
+   "text": "smarowanie; mazanie, pomazanie (np. ścian)"
+  },
+  {
+   "word": "vorausberechnet",
+   "pos": "adj",
+   "text": "obliczony z góry, przewidziany, prognozowany"
+  },
+  {
+   "word": "verdrießen",
+   "pos": "noun",
+   "text": "złoszczenie, irytowanie (kogoś)"
+  },
+  {
+   "word": "anita",
+   "pos": "name",
+   "text": "Anita (imię żeńskie)"
+  },
+  {
+   "word": "anitas",
+   "pos": "name",
+   "skip": "ошибка разбора: лемма — мн. ч. имени Anita"
+  },
+  {
+   "word": "wetzen",
+   "pos": "noun",
+   "text": "ostrzenie, szlifowanie"
+  },
+  {
+   "word": "schnöd",
+   "pos": "adj",
+   "text": "nikczemny, podły, haniebny; marny, nędzny (np. mamona)"
+  },
+  {
+   "word": "platziert",
+   "pos": "adj",
+   "text": "umieszczony, ulokowany, usadzony"
+  },
+  {
+   "word": "zertrampeln",
+   "pos": "noun",
+   "text": "zadeptywanie, tratowanie"
+  },
+  {
+   "word": "splitterminen",
+   "pos": "noun",
+   "text": "miny odłamkowe (wojsk.)"
+  },
+  {
+   "word": "splittermine",
+   "pos": "noun",
+   "text": "mina odłamkowa (wojsk.)"
+  },
+  {
+   "word": "verschandeln",
+   "pos": "noun",
+   "text": "szpecenie, oszpecanie (pot.)"
+  },
+  {
+   "word": "versengen",
+   "pos": "noun",
+   "text": "przypalanie, osmalanie"
+  },
+  {
+   "word": "rosenkrieg",
+   "pos": "name",
+   "text": "Wojna Dwóch Róż (hist.)"
+  },
+  {
+   "word": "rosenkrieg",
+   "pos": "noun",
+   "text": "zażarta wojna rozwodowa, burzliwe rozstanie"
+  },
+  {
+   "word": "verfressen",
+   "pos": "verb",
+   "text": "przejadać / przejeść (pieniądze) (pot.)"
+  },
+  {
+   "word": "teeren",
+   "pos": "noun",
+   "text": "smołowanie"
+  },
+  {
+   "word": "durchlüften",
+   "pos": "noun",
+   "text": "przewietrzanie, wietrzenie; napowietrzanie"
+  },
+  {
+   "word": "vorgeheizt",
+   "pos": "adj",
+   "text": "wstępnie nagrzany (np. o piekarniku)"
+  },
+  {
+   "word": "überfischen",
+   "pos": "verb",
+   "text": "przeławiać / przełowić (łowisko), nadmiernie odławiać"
+  },
+  {
+   "word": "überfischt",
+   "pos": "adj",
+   "text": "przełowiony, nadmiernie eksploatowany (o łowisku)"
+  },
+  {
+   "word": "verjubeln",
+   "pos": "noun",
+   "text": "przepuszczanie, trwonienie (pieniędzy) (pot.)"
+  },
+  {
+   "word": "zerknittern",
+   "pos": "noun",
+   "text": "mięcie, gniecenie"
+  },
+  {
+   "word": "verschwendet",
+   "pos": "adj",
+   "text": "zmarnowany, roztrwoniony"
+  },
+  {
+   "word": "vergeudet",
+   "pos": "adj",
+   "text": "zmarnowany, roztrwoniony, stracony"
+  },
+  {
+   "word": "verdünnisieren",
+   "pos": "noun",
+   "text": "ulatnianie się (pot., żart.)"
+  },
+  {
+   "word": "toupieren",
+   "pos": "noun",
+   "text": "tapirowanie"
+  },
+  {
+   "word": "aalen",
+   "pos": "name",
+   "skip": "город Ален, без польской формы"
+  },
+  {
+   "word": "aalen",
+   "pos": "noun",
+   "text": "wylegiwanie się (np. na słońcu)"
+  },
+  {
+   "word": "tute",
+   "pos": "noun",
+   "text": "trąbka, klakson (pot.); torebka papierowa (przestarz.)"
+  },
+  {
+   "word": "schlurfen",
+   "pos": "noun",
+   "text": "człapanie, szuranie (nogami)"
+  },
+  {
+   "word": "blöken",
+   "pos": "noun",
+   "text": "beczenie"
+  },
+  {
+   "word": "verreißen",
+   "pos": "noun",
+   "text": "miażdżąca krytyka, zjechanie (pot.); szarpnięcie (kierownicą)"
+  },
+  {
+   "word": "verkrümeln",
+   "pos": "noun",
+   "text": "kruszenie; ulatnianie się (pot.)"
+  },
+  {
+   "word": "heinz",
+   "pos": "name",
+   "skip": "личное имя без польской формы"
+  },
+  {
+   "word": "heinz",
+   "pos": "noun",
+   "text": "ściągacz do butów (reg.); ostrewka, kozioł do suszenia siana (reg.)"
+  },
+  {
+   "word": "desgleichen",
+   "pos": "pron",
+   "text": "coś podobnego, tego rodzaju (przestarz.)"
+  },
+  {
+   "word": "gesell",
+   "pos": "noun",
+   "text": "czeladnik; towarzysz, kompan (przestarz., poet.)"
+  },
+  {
+   "word": "gesell",
+   "pos": "name",
+   "skip": "фамилия (Сильвио Гезелль), без польской формы"
+  },
+  {
+   "word": "bedeutungsvoll",
+   "pos": "adv",
+   "text": "znacząco, wymownie"
+  },
+  {
+   "word": "einvernehmlich",
+   "pos": "adv",
+   "text": "polubownie, za obopólną zgodą"
+  },
+  {
+   "word": "emigrieren",
+   "pos": "noun",
+   "text": "emigrowanie, emigracja"
+  },
+  {
+   "word": "vieldeutig",
+   "pos": "adj",
+   "text": "wieloznaczny, dwuznaczny"
+  },
+  {
+   "word": "vieldeutig",
+   "pos": "adv",
+   "text": "wieloznacznie, dwuznacznie"
+  },
+  {
+   "word": "entkleiden",
+   "pos": "noun",
+   "text": "rozbieranie (się); pozbawianie (czegoś)"
+  },
+  {
+   "word": "bürden",
+   "pos": "name",
+   "skip": "городок в Люксембурге, без польской формы"
+  },
+  {
+   "word": "löten",
+   "pos": "noun",
+   "text": "lutowanie"
+  },
+  {
+   "word": "verschlüsselt",
+   "pos": "adj",
+   "text": "zaszyfrowany, szyfrowany"
+  },
+  {
+   "word": "verdünnen",
+   "pos": "noun",
+   "text": "rozcieńczanie"
+  },
+  {
+   "word": "beschleunigt",
+   "pos": "adj",
+   "text": "przyspieszony"
+  },
+  {
+   "word": "töpfern",
+   "pos": "noun",
+   "text": "garncarstwo, lepienie z gliny"
+  },
+  {
+   "word": "töpfern",
+   "pos": "verb",
+   "text": "lepić / ulepić (z gliny), zajmować się garncarstwem"
+  },
+  {
+   "word": "kolossal",
+   "pos": "adv",
+   "text": "ogromnie, strasznie, niesamowicie (pot.)"
+  },
+  {
+   "word": "verhindert",
+   "pos": "adj",
+   "text": "zajęty, niedysponowany, nieobecny (z powodu przeszkody)"
+  },
+  {
+   "word": "flößen",
+   "pos": "noun",
+   "text": "spławianie (drewna); spływ tratwą"
+  },
+  {
+   "word": "ereifern",
+   "pos": "noun",
+   "text": "unoszenie się, zapalanie się (w gniewie, w sporze)"
+  },
+  {
+   "word": "rums",
+   "pos": "noun",
+   "text": "łup, łomot, huk (pot.)"
+  },
+  {
+   "word": "spachteln",
+   "pos": "verb",
+   "text": "szpachlować / zaszpachlować; wcinać, pałaszować (pot.)"
+  },
+  {
+   "word": "trällern",
+   "pos": "noun",
+   "text": "podśpiewywanie, nucenie"
+  },
+  {
+   "word": "rotzen",
+   "pos": "noun",
+   "skip": "ошибка разбора: «plural of Rotz» оформлено как лемма rotzen; Rotz уже есть в окне"
+  },
+  {
+   "word": "rotze",
+   "pos": "noun",
+   "text": "smarki (pot.); plwocina, ślina (pejor.)"
+  },
+  {
+   "word": "knicksen",
+   "pos": "verb",
+   "text": "dygać / dygnąć"
+  },
+  {
+   "word": "thematisieren",
+   "pos": "noun",
+   "text": "poruszanie tematu, podejmowanie (tematu)"
+  },
+  {
+   "word": "bedingen",
+   "pos": "noun",
+   "text": "powodowanie, warunkowanie"
+  },
+  {
+   "word": "enthalten",
+   "pos": "adj",
+   "text": "zawarty"
+  },
+  {
+   "word": "stattfindend",
+   "pos": "adj",
+   "text": "odbywający się, mający miejsce"
+  },
+  {
+   "word": "aufgenommen",
+   "pos": "adj",
+   "text": "nagrany; przyjęty, włączony"
+  },
+  {
+   "word": "daimler",
+   "pos": "name",
+   "skip": "фамилия без польской формы"
+  },
+  {
+   "word": "daimler",
+   "pos": "noun",
+   "text": "Daimler (koncern Daimler-Benz); mercedes (samochód) (pot.)"
+  },
+  {
+   "word": "mining",
+   "pos": "name",
+   "skip": "австрийская община без польской формы"
+  },
+  {
+   "word": "mining",
+   "pos": "noun",
+   "text": "kopanie (kryptowalut)"
+  },
+  {
+   "word": "betrieben",
+   "pos": "adj",
+   "text": "prowadzony (np. przedsiębiorstwo), eksploatowany; napędzany, zasilany (czymś)"
+  },
+  {
+   "word": "schwaben",
+   "pos": "name",
+   "text": "Szwabia (kraina historyczna w Niemczech); Szwabia (rejencja w Bawarii)"
+  },
+  {
+   "word": "induziert",
+   "pos": "adj",
+   "text": "indukowany, wywołany"
+  },
+  {
+   "word": "staatsangehöriger",
+   "pos": "noun",
+   "text": "obywatel (państwa)"
+  },
+  {
+   "word": "gefördert",
+   "pos": "adj",
+   "text": "wspierany, dofinansowany, finansowany; wydobywany (o surowcach)"
+  },
+  {
+   "word": "trias",
+   "pos": "name",
+   "text": "trias (okres geologiczny)"
+  },
+  {
+   "word": "unterbleiben",
+   "pos": "noun",
+   "text": "niedojście do skutku, zaniechanie (czegoś)"
+  },
+  {
+   "word": "aufgebaut",
+   "pos": "adj",
+   "text": "zbudowany; rozstawiony, złożony"
+  },
+  {
+   "word": "gehörend",
+   "pos": "adj",
+   "text": "należący (do czegoś)"
+  },
+  {
+   "word": "entlehnt",
+   "pos": "adj",
+   "text": "zapożyczony"
+  },
+  {
+   "word": "maas",
+   "pos": "name",
+   "text": "Moza (rzeka)"
+  },
+  {
+   "word": "maas",
+   "pos": "noun",
+   "text": "miara; kufel piwa (litrowy) (przestarz.)"
+  },
+  {
+   "word": "beschritten",
+   "pos": "adj",
+   "text": "obrany, wybrany (o drodze)"
+  },
+  {
+   "word": "gehäuft",
+   "pos": "adj",
+   "text": "nagromadzony, wzmożony, częsty; czubaty (o łyżce)"
+  },
+  {
+   "word": "übertragend",
+   "pos": "adj",
+   "text": "przenoszący, przekazujący; cedujący (uprawnienia)"
+  },
+  {
+   "word": "tagesschau",
+   "pos": "name",
+   "skip": "название передачи без польской формы"
+  },
+  {
+   "word": "tagesschau",
+   "pos": "noun",
+   "text": "dziennik telewizyjny, wiadomości (telewizyjne)"
+  },
+  {
+   "word": "fallweise",
+   "pos": "adv",
+   "text": "w zależności od przypadku, od przypadku do przypadku; czasami (austr.)"
+  },
+  {
+   "word": "fallweise",
+   "pos": "adj",
+   "text": "zależny od przypadku, indywidualny"
+  },
+  {
+   "word": "zusammenführen",
+   "pos": "noun",
+   "text": "łączenie, scalanie"
+  },
+  {
+   "word": "beziffert",
+   "pos": "adj",
+   "text": "określony liczbowo, oszacowany; ponumerowany"
+  },
+  {
+   "word": "parteivorsitzende",
+   "pos": "noun",
+   "text": "przewodnicząca partii"
+  },
+  {
+   "word": "verfestigen",
+   "pos": "noun",
+   "text": "umacnianie, utrwalanie; utwardzanie"
+  },
+  {
+   "word": "wertend",
+   "pos": "adj",
+   "text": "wartościujący, oceniający"
+  },
+  {
+   "word": "verrechnen",
+   "pos": "noun",
+   "text": "rozliczanie, zaliczanie (na poczet); pomylenie się w rachunkach"
+  },
+  {
+   "word": "beanstanden",
+   "pos": "noun",
+   "text": "kwestionowanie, reklamowanie"
+  },
+  {
+   "word": "verfälschen",
+   "pos": "noun",
+   "text": "fałszowanie, przekłamywanie"
+  },
+  {
+   "word": "veranschlagen",
+   "pos": "noun",
+   "text": "szacowanie, kosztorysowanie"
+  },
+  {
+   "word": "entkoppeln",
+   "pos": "verb",
+   "text": "rozłączać / rozłączyć, odsprzęgać / odsprzęgnąć; uniezależniać / uniezależnić (od czegoś)"
+  },
+  {
+   "word": "entkoppelt",
+   "pos": "adj",
+   "text": "rozłączony, odsprzężony; niezależny (od czegoś)"
+  },
+  {
+   "word": "weiterverarbeiten",
+   "pos": "verb",
+   "text": "przetwarzać / przetworzyć (dalej)"
+  },
+  {
+   "word": "kargen",
+   "pos": "verb",
+   "text": "skąpić (czegoś) (przestarz.)"
+  },
+  {
+   "word": "verinnerlichen",
+   "pos": "noun",
+   "text": "przyswajanie, internalizacja"
+  },
+  {
+   "word": "schädigend",
+   "pos": "adj",
+   "text": "szkodliwy, szkodzący"
+  },
+  {
+   "word": "nokia",
+   "pos": "name",
+   "text": "Nokia (firma); Nokia (miasto w Finlandii)"
+  },
+  {
+   "word": "nokia",
+   "pos": "noun",
+   "text": "nokia (telefon tej firmy) (pot.)"
+  },
+  {
+   "word": "ernüchternd",
+   "pos": "adj",
+   "text": "otrzeźwiający, rozczarowujący"
+  },
+  {
+   "word": "variierend",
+   "pos": "adj",
+   "text": "zmienny, różny, wahający się"
+  },
+  {
+   "word": "widerstreben",
+   "pos": "noun",
+   "text": "niechęć, opór"
+  },
+  {
+   "word": "motorola",
+   "pos": "name",
+   "text": "Motorola (firma)"
+  },
+  {
+   "word": "motorola",
+   "pos": "noun",
+   "text": "motorola (telefon tej firmy) (pot.)"
+  },
+  {
+   "word": "erzeugend",
+   "pos": "adj",
+   "text": "wytwarzający, wywołujący, produkujący"
+  },
+  {
+   "word": "verschoben",
+   "pos": "adj",
+   "text": "przełożony (na inny termin); przesunięty"
+  },
+  {
+   "word": "vermelden",
+   "pos": "verb",
+   "text": "ogłaszać / ogłosić, informować / poinformować, donosić / donieść"
+  },
+  {
+   "word": "vermelden",
+   "pos": "noun",
+   "text": "ogłaszanie, informowanie"
+  },
+  {
+   "word": "vorgezogen",
+   "pos": "adj",
+   "text": "przyspieszony, wcześniejszy (np. wybory)"
+  },
+  {
+   "word": "gestaltetes",
+   "pos": "noun",
+   "text": "to, co ukształtowane, zaprojektowane"
+  },
+  {
+   "word": "komprimiert",
+   "pos": "adj",
+   "text": "skompresowany, sprężony; skondensowany, zwięzły"
+  },
+  {
+   "word": "angreifend",
+   "pos": "adj",
+   "text": "atakujący, napadający"
+  },
+  {
+   "word": "therapieren",
+   "pos": "noun",
+   "text": "leczenie, terapia"
+  },
+  {
+   "word": "genormt",
+   "pos": "adj",
+   "text": "znormalizowany, znormowany, standardowy"
+  },
+  {
+   "word": "erküren",
+   "pos": "verb",
+   "text": "obierać / obrać, wybierać / wybrać (książk.)"
+  },
+  {
+   "word": "gleichschalten",
+   "pos": "verb",
+   "text": "synchronizować / zsynchronizować, ujednolicać / ujednolicić; podporządkowywać / podporządkować (ideologicznie) (hist.)"
+  },
+  {
+   "word": "gleichgeschaltet",
+   "pos": "adj",
+   "text": "zsynchronizowany, ujednolicony; podporządkowany ideologicznie (przen.)"
+  },
+  {
+   "word": "ausgerüstet",
+   "pos": "adj",
+   "text": "wyposażony"
+  },
+  {
+   "word": "teilnahmslos",
+   "pos": "adv",
+   "text": "obojętnie, apatycznie"
+  },
+  {
+   "word": "diffamieren",
+   "pos": "noun",
+   "text": "zniesławianie, oczernianie"
+  },
+  {
+   "word": "vermehrt",
+   "pos": "adj",
+   "text": "zwiększony, wzmożony; dodatkowy"
+  },
+  {
+   "word": "attika",
+   "pos": "name",
+   "text": "Attyka (kraina w Grecji)"
+  },
+  {
+   "word": "beglaubigen",
+   "pos": "noun",
+   "text": "uwierzytelnianie, poświadczanie"
+  },
+  {
+   "word": "gehöfte",
+   "pos": "noun",
+   "text": "gospodarstwo, zagroda (przestarz.)"
+  },
+  {
+   "word": "mutmaßen",
+   "pos": "noun",
+   "text": "domniemywanie, snucie przypuszczeń"
+  },
+  {
+   "word": "wiedergewonnen",
+   "pos": "adj",
+   "text": "odzyskany"
+  },
+  {
+   "word": "angeheftet",
+   "pos": "adj",
+   "text": "przypięty, przyczepiony"
+  },
+  {
+   "word": "vervielfachen",
+   "pos": "noun",
+   "text": "zwielokrotnianie, mnożenie"
+  },
+  {
+   "word": "dienend",
+   "pos": "adj",
+   "text": "służący; pomocniczy"
+  },
+  {
+   "word": "bezeichnet",
+   "pos": "adj",
+   "text": "oznaczony, nazwany, określony"
+  },
+  {
+   "word": "angehängt",
+   "pos": "adj",
+   "text": "dołączony, załączony, doczepiony"
+  },
+  {
+   "word": "verpuffen",
+   "pos": "noun",
+   "text": "wybuchowe spalanie się (z hukiem); spełznięcie na niczym"
+  },
+  {
+   "word": "verflüssigen",
+   "pos": "noun",
+   "text": "skraplanie, upłynnianie"
+  },
+  {
+   "word": "vernachlässigt",
+   "pos": "adj",
+   "text": "zaniedbany"
+  },
+  {
+   "word": "angetrieben",
+   "pos": "adj",
+   "text": "napędzany, poruszany"
+  },
+  {
+   "word": "überkreuzen",
+   "pos": "noun",
+   "text": "krzyżowanie (się), przecinanie się"
+  },
+  {
+   "word": "verwässern",
+   "pos": "noun",
+   "text": "rozwadnianie"
+  },
+  {
+   "word": "verhärten",
+   "pos": "noun",
+   "text": "utwardzanie, twardnienie"
+  },
+  {
+   "word": "verschmerzen",
+   "pos": "verb",
+   "text": "przebolewać / przeboleć, odżałować"
+  },
+  {
+   "word": "verschmerzen",
+   "pos": "noun",
+   "text": "przebolenie, odżałowanie"
+  },
+  {
+   "word": "verkauft",
+   "pos": "adj",
+   "text": "sprzedany"
+  },
+  {
+   "word": "christkind",
+   "pos": "name",
+   "text": "Dzieciątko Jezus; Dzieciątko (przynoszące prezenty na Boże Narodzenie)"
+  },
+  {
+   "word": "esch",
+   "pos": "noun",
+   "text": "pole, pastwisko, działka (przestarz., reg.)"
+  },
+  {
+   "word": "eschen",
+   "pos": "name",
+   "skip": "община в Лихтенштейне / деревня в Лотарингии без польской формы"
+  },
+  {
+   "word": "eschen",
+   "pos": "adj",
+   "text": "jesionowy"
+  },
+  {
+   "word": "belichten",
+   "pos": "noun",
+   "text": "naświetlanie; naświetlenie, ekspozycja (fot.)"
+  },
+  {
+   "word": "wochentags",
+   "pos": "adv",
+   "text": "w dni powszednie, w dni robocze"
+  },
+  {
+   "word": "verteufeln",
+   "pos": "noun",
+   "text": "demonizowanie, potępianie"
+  },
+  {
+   "word": "vertrösten",
+   "pos": "noun",
+   "text": "zbywanie obietnicami, odkładanie na później"
+  },
+  {
+   "word": "unstet",
+   "pos": "adv",
+   "text": "niespokojnie, chwiejnie, bez wytchnienia"
+  },
+  {
+   "word": "elektrisiert",
+   "pos": "adj",
+   "text": "naelektryzowany; zelektryzowany (przen.)"
+  },
+  {
+   "word": "großschreiben",
+   "pos": "verb",
+   "text": "pisać / napisać wielką literą; przywiązywać wielką wagę (do czegoś) (przen.)"
+  },
+  {
+   "word": "großgeschrieben",
+   "pos": "adj",
+   "text": "pisany wielką literą"
+  },
+  {
+   "word": "leidtragender",
+   "pos": "noun",
+   "text": "poszkodowany, ofiara (czegoś); żałobnik"
+  },
+  {
+   "word": "leidtragende",
+   "pos": "noun",
+   "text": "poszkodowana, ofiara (czegoś); żałobniczka"
+  },
+  {
+   "word": "umgerüstet",
+   "pos": "adj",
+   "text": "przezbrojony, przestawiony (na coś), zmodernizowany"
+  },
+  {
+   "word": "abgesichert",
+   "pos": "adj",
+   "text": "zabezpieczony"
+  },
+  {
+   "word": "serpentin",
+   "pos": "noun",
+   "text": "serpentyn (minerał)"
+  },
+  {
+   "word": "umgepolt",
+   "pos": "adj",
+   "text": "o odwróconej biegunowości"
+  },
+  {
+   "word": "übereignen",
+   "pos": "noun",
+   "text": "przeniesienie własności (prawn.)"
+  },
+  {
+   "word": "verwaschen",
+   "pos": "verb",
+   "text": "spierać / sprać, rozmywać / rozmyć (rzad.)"
+  },
+  {
+   "word": "verwaschen",
+   "pos": "adj",
+   "text": "sprany, wyblakły; niewyraźny, rozmyty; bełkotliwy (o mowie)"
+  },
+  {
+   "word": "nock",
+   "pos": "noun",
+   "text": "nok (koniec rei) (żegl.); skrzydło mostka (żegl.)"
+  },
+  {
+   "word": "nocke",
+   "pos": "noun",
+   "text": "kluska, gnocchi (austr.); głupia, zarozumiała kobieta (pot., pejor., austr.); nasadka (strzały)"
+  },
+  {
+   "word": "klötze",
+   "pos": "name",
+   "skip": "город в Саксонии-Анхальт без польской формы"
+  },
+  {
+   "word": "ermordet",
+   "pos": "adj",
+   "text": "zamordowany"
+  },
+  {
+   "word": "beweinen",
+   "pos": "noun",
+   "text": "opłakiwanie"
+  },
+  {
+   "word": "verstaatlichen",
+   "pos": "noun",
+   "text": "upaństwowienie, nacjonalizacja"
+  },
+  {
+   "word": "schriftgelehrter",
+   "pos": "noun",
+   "text": "uczony w Piśmie (bibl.)"
+  },
+  {
+   "word": "schriftgelehrte",
+   "pos": "noun",
+   "text": "uczona w Piśmie (bibl.)"
+  },
+  {
+   "word": "achtens",
+   "pos": "adv",
+   "text": "po ósme"
+  },
+  {
+   "word": "gurten",
+   "pos": "name",
+   "skip": "австрийская община без польской формы"
+  },
+  {
+   "word": "polarisiert",
+   "pos": "adj",
+   "text": "spolaryzowany"
+  },
+  {
+   "word": "absorbierend",
+   "pos": "adj",
+   "text": "pochłaniający, absorbujący"
+  },
+  {
+   "word": "stirne",
+   "pos": "noun",
+   "text": "czoło (przestarz.)"
+  },
+  {
+   "word": "spitzbub",
+   "pos": "noun",
+   "text": "łobuz, łotrzyk, urwis (reg.); ciastko przekładane dżemem (austr., szwajc.)"
+  },
+  {
+   "word": "sternenbanner",
+   "pos": "name",
+   "text": "flaga Stanów Zjednoczonych, gwiaździsty sztandar"
+  },
+  {
+   "word": "sternenbanner",
+   "pos": "noun",
+   "text": "flaga z gwiazdami, gwiaździsty sztandar"
+  },
+  {
+   "word": "watten",
+   "pos": "noun",
+   "text": "watten (gra karciana popularna w Bawarii i Austrii)"
+  },
+  {
+   "word": "verscherzen",
+   "pos": "noun",
+   "text": "zaprzepaszczenie (przez lekkomyślność)"
+  },
+  {
+   "word": "beäugen",
+   "pos": "noun",
+   "text": "przyglądanie się (podejrzliwie), lustrowanie"
+  },
+  {
+   "word": "zerreden",
+   "pos": "noun",
+   "text": "zagadywanie (sprawy), roztrząsanie bez końca"
+  },
+  {
+   "word": "umringen",
+   "pos": "noun",
+   "text": "otaczanie, obstępowanie"
+  },
+  {
+   "word": "erleuchtet",
+   "pos": "adj",
+   "text": "oświetlony, rozświetlony; oświecony"
+  },
+  {
+   "word": "porsch",
+   "pos": "noun",
+   "text": "bagno zwyczajne, woskownica (rośliny) (przestarz.)"
+  },
+  {
+   "word": "verblichen",
+   "pos": "adj",
+   "text": "wyblakły, spłowiały; zmarły (podn.)"
+  },
+  {
+   "word": "schwärzen",
+   "pos": "noun",
+   "text": "czernienie, zaczernianie"
+  },
+  {
+   "word": "säugen",
+   "pos": "noun",
+   "text": "karmienie (piersią, mlekiem matki)"
+  },
+  {
+   "word": "indoktrinieren",
+   "pos": "noun",
+   "text": "indoktrynowanie, indoktrynacja"
+  },
+  {
+   "word": "betreuter",
+   "pos": "noun",
+   "text": "podopieczny"
+  },
+  {
+   "word": "betreute",
+   "pos": "noun",
+   "text": "podopieczna"
+  },
+  {
+   "word": "verteidigend",
+   "pos": "adj",
+   "text": "broniący (się), obronny"
+  },
+  {
+   "word": "vermenschlichen",
+   "pos": "noun",
+   "text": "uczłowieczanie, antropomorfizacja"
+  },
+  {
+   "word": "säugen",
+   "pos": "verb",
+   "text": "karmić piersią, karmić (młode)"
   }
  ]
 }
