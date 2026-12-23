@@ -7571,17 +7571,25 @@ function apostropheText(text) {
       // Is the word at k a clear finite form (every reading finite / imperative, no own non-verb card)?
       const clearFinite = k => { const rows = verbAnalyses.get(norm(tokens[k][0])) || [];
         return /^\p{Ll}/u.test(tokens[k][0]) && rows.some(r => r.kind === "finite") && rows.every(r => ["finite","imperative"].includes(r.kind)) && !(forms.get(norm(tokens[k][0])) || []).some(e => e.type !== "Verb" && e.type !== "Nomen") && !(modifiers.get(norm(tokens[k][0])) || []).length; };
+      // Is the word at k a clear imperative (every reading an imperative, no own non-verb card)? Lower-case, or capital only at the start of
+      // the sentence with no noun card of that spelling — a capital inside it is a noun: eine gute Weile, not weilen.
+      // (no und / oder between the imperative and the word: Komm und halt die Tür auf — halt opens a verb of its own; reviewer 23.12)
+      const imperativeHeadOf = (k, i) => clearImperative(k) && !tokens.slice(Math.min(k,i)+1, Math.max(k,i)).some(t => /^(?:und|oder)$/iu.test(t[0]));
+      const clearImperative = k => { const rows = verbAnalyses.get(norm(tokens[k][0])) || [];
+        return rows.length > 0 && rows.every(r => r.kind === "imperative") && !nonVerbOwn(k) && (/^\p{Ll}/u.test(tokens[k][0]) ||
+          clauseInitial(sentence, tokens[k].index) && !(forms.get(norm(tokens[k][0])) || []).some(e => e.type === "Nomen")); };
       // Is the lowercase word at i an own non-verb word while another clear finite form stands in its part?
       const secondFiniteHomograph = (i, from, to) => /^\p{Ll}/u.test(tokens[i][0]) && nonVerbOwn(i) &&
-        tokens.some((t,k) => k >= from && k <= to && k !== i && clearFinite(k));
+        tokens.some((t,k) => k >= from && k <= to && k !== i && (clearFinite(k) || imperativeHeadOf(k, i)));
       // Is the word at i a second verb of the part between the stem and the particle, so the bracket stops there (the guards above: possessive,
       // attributive, adverbial participle, capital noun, ellipsis stub …)?
       const competingVerb = (i, head, crossedComma = false) => {
         // (the stub before und / oder is no second verb of the part — stiegen sang- und klanglos ab → absteigen)
         if (context.separableNominalOffsets?.has(tokens[i].index) || ellipsisFirstPart(sentence,tokens,i)) return false;
         const entries = forms.get(norm(tokens[i][0])) || [];
-        // (one finite verb per part: not a second verb beside a clear finite head)
-        if (head !== undefined && !crossedComma && /^\p{Ll}/u.test(tokens[i][0]) && nonVerbOwn(i) && clearFinite(head)) return false;
+        // (one finite verb per part: not a second verb beside a clear finite head — or a clear imperative one: Dann gib es ihr halt zurück, halt
+        // the particle; advisor 23.12)
+        if (head !== undefined && !crossedComma && /^\p{Ll}/u.test(tokens[i][0]) && nonVerbOwn(i) && (clearFinite(head) || imperativeHeadOf(head, i))) return false;
         // sein before a noun or an adjective is the possessive (breitete sein Tuch aus); only in the first pass — across a comma it may be
         // another clause's verb.
         if (!secondary && !crossedComma && possessiveSein(i)) return false;
@@ -7793,6 +7801,12 @@ function apostropheText(text) {
           ["und","oder"].includes(next) && prepositions.has(after)) return true;
         for (let k = i+1; k < j; k++) if ((basePreposition(tokens[k][0]) === "zu" && !isContraction(tokens[k][0]) ? [] : CIRCUMPOSITION_ENDS[basePreposition(tokens[k][0])] || []).includes(p)) return true;
         return false; };
+      // (und / oder at k and right after it a lower-case verb word — a finite or imperative form, or a stem of a separable pair — with nothing
+      // else of its own but a noun of that spelling: Sitz und pass auf, Pass auf und warte; not und ab, und nach vorn)
+      const verbAfterAndOr = k => k > 0 && k+1 < tokens.length && /^(?:und|oder)$/u.test(norm(tokens[k][0])) && /^\s+$/u.test(gap(k,k+1)) &&
+        /^\p{Ll}/u.test(tokens[k+1][0]) && ((verbAnalyses.get(norm(tokens[k+1][0])) || []).some(r => ["imperative","finite"].includes(r.kind)) ||
+          imperativeSeparated.has(norm(tokens[k+1][0])) || separatedForms.has(norm(tokens[k+1][0]))) &&
+        (forms.get(norm(tokens[k+1][0])) || []).every(e => ["Verb","Nomen"].includes(e.type));
       // Do und / oder and an adverb follow token j?
       const AND_OR_NEXT_ADVERB = j => ["und","oder"].includes(norm(tokens[j+1]?.[0] ?? "")) && (forms.get(norm(tokens[j+2]?.[0] ?? "")) || []).some(e => e.type === "Adverb");
       const L39_OWN_ADVERB_PARTICLES = new Set(["wieder","zu"]);
@@ -7943,6 +7957,9 @@ function apostropheText(text) {
         let crossedReal = secondary, listCrossed = false, joined = -1;
         for (let j = i+1; j < tokens.length; j++) {
           if (insertionEnd.has(j-1)) { joined = j = insertionEnd.get(j-1); continue; }
+          // (und / oder and a lower-case verb word open a predicate of their own: a particle after it is that verb's — Sitz und pass auf:
+          // aufpassen, not aufsitzen; advisor 23.12)
+          if (j > i+1 && verbAfterAndOr(j-1)) break;
           { const e = j-1 !== joined ? participleInsertionEnd(j-1) : -1; if (e > 0) { joined = j = e; continue; } }
           if (stops(j-1,j)) break;
           // (a comma only — a dash insertion stays crossed: Er kommt – endlich – an)
@@ -8139,9 +8156,10 @@ function apostropheText(text) {
               !/(?:^|[^\p{L}])zu\s+\p{Ll}+(?:en|ern|eln)(?![\p{L}])/u.test(sentence.slice(tokens[i].index)) &&
               ownReflexiveOf(norm(pair.entry?.word ?? "").slice(pair.prefix.length))) &&
             // (a derived imperative that is also an own noun right before the particle — Blick zurück., Fall ab. — is a heading, unless an
-            // exclamation mark, a comma or a closing quote follows: Spiel mit!, Pass auf, Junge., »Pass auf«, sagte er)
+            // exclamation mark, a comma or a closing quote follows: Spiel mit!, Pass auf, Junge., »Pass auf«, sagte er; nor when und / oder and a
+            // lower-case verb word follow — a row of imperatives: Pass auf und warte!; Blick zurück und nach vorn stays a heading; advisor 23.12)
             !(pair.imperative && j === i+1 && /^\p{Lu}/u.test(tokens[i][0]) && (forms.get(norm(tokens[i][0])) || []).some(e => e.type === "Nomen") &&
-              !/^\s*[!,»«"“”„']/u.test(sentence.slice(tokens[j].index + tokens[j][0].length)))) : [];
+              !/^\s*[!,»«"“”„']/u.test(sentence.slice(tokens[j].index + tokens[j][0].length)) && !verbAfterAndOr(j+1))) : [];
           // (advisor 4.12, п. 18) A last particle that closes a double preposition — in … hinein, aus … hinaus, nach … hin — and another
           // particle of the verb earlier in the part that opens no group of its own (lief davon in den Wald hinein: davonlaufen or
           // hineinlaufen; lief weg aus der Stadt hinaus): both are possible by the form — a window of both. The earlier one stands right before
@@ -37075,7 +37093,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (at > 0 && (!GAP_SENTENCE_OPEN_BRACKET_DASHES_ELLIPSIS_QUOTES_ALL.test(before) || /,/u.test(before) && !/,\s*[»„“"‚‹']\s*$/u.test(before))) return null;
       if ([at, at + 1].some(k => /[^\s]/u.test(tokenGap(sentence, tokens, k, k + 1)))) return null;
       const second = tokens[at + 2][0];
-      if (!/^\p{Ll}/u.test(second) || (forms.get(norm(second)) || []).some(e => e.type !== "Verb")) return null;
+      // (a noun of that spelling does not count — a lower-case word: Sitz und pass auf!)
+      if (!/^\p{Ll}/u.test(second) || (forms.get(norm(second)) || []).some(e => !["Verb", "Nomen"].includes(e.type))) return null;
       const imperatives = async w => (await tokenAnalyses(w, undefined, 'imperativeBeforeVerb')).filter(a => a.kind === "imperative");
       // (a pronoun right after it stops the row only as the subject of a finite reading of that word — Gebt und nehmt ihr?; after an
       // imperative alone it is an object or the imperative's own du: Sitz und gib ihr das Buch!, Sitz und gib du ihm das Buch!; advisor 23.12)
