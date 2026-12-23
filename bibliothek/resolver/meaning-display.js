@@ -1516,6 +1516,9 @@
         const dictionaryForm = usage.kind === 'participle-II' ? String(candidate.item?.perfect_form || '').trim().split(/\s+/u).pop()
           : usage.kind === 'participle-I' && /n$/u.test(verbBase) ? `${verbBase}d` : '';
         headingText = dictionaryForm && String(usage.form || '').toLowerCase().startsWith(dictionaryForm.toLowerCase()) ? dictionaryForm : usage.form; type = participle;
+        // (a row of the window / «Other meanings»: the verb's lemma — einlassen, sich einlassen — so that the verbs of one participle differ;
+        // the selected card keeps the participle; advisor 23.12, design chat agreed)
+        if (options.row) headingText = String(candidate.lemma || headingText);
         // (English inside a line always with the mark; the frame «От X —» in the language shown — any language shown,
         // EN unchanged: there the meaning is of the language shown)
         const other = meaning && meaning.language && meaning.language !== language;

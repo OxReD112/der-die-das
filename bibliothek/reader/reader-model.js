@@ -220,7 +220,7 @@
     // the variants («Другие значения»): each a small card, as it would read once chosen (reference, section 2)
     const displayed = wholeOfSplits ? [] : D.alternatives(resolution, candidate, cardLang).filter(row => !showPronounSummary || !isPronoun(row.candidate));
     const choices = displayed.map(({ candidate: c, text, language, segments }) => {
-      const card = D.card(resolution, c, { word, language: cardLang, lookup: findEntry, confirmed: true });
+      const card = D.card(resolution, c, { word, language: cardLang, lookup: findEntry, confirmed: true, row: true });
       // (Ч4, advisor 17.11) an English row: «английский: » (ru), the pack's mark «English: » (a pack language) — as the card
       const englishRow = language === "en" ? lang === "ru" ? "английский: " : cardLang !== lang ? D.englishMark?.(cardLang) || "" : "" : "";
       // G57: more meanings are only named here («ещё N значений», not a button) — the number the chosen card shows

@@ -36965,6 +36965,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const imperativeRow = await imperativeRowAfterUnd(word, context, result);
       if (imperativeRow) return imperativeRow;
       const nouns = candidates.filter(c => canonicalPos(c.pos) === "Nomen");
+      // (a noun selected before the pair — Tanz und Mama singt: the window of A1 as well, before rowStartNoun drops the verb; advisor 23.12)
+      if (result.selected && canonicalPos(result.selected.pos) === "Nomen" && candidates.some(isVerb)) {
+        const window = await nounBeforePairWindow(word, context, result);
+        if (window) return window;
+      }
       // (only a verb reading is replaced: the verb selected, or a choice with a verb — So ist das Leben keeps so)
       if (!nouns.length || !(result.selected ? isVerb(result.selected) : candidates.some(isVerb))) return result;
       const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence,'imperativeBeforeVerb');
@@ -37003,7 +37008,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // pronoun right after it — Y alone may be its subject (Warte und Papa holt dich ab); a plural verb (Warte und Turm stehen) or a
     // pronoun subject after it (Sitz und Stimme hat er) — X belongs to the pair.
     async function singularVerbAfterPair(sentence, tokens, at) {
-      const v = at + 3;
+      // (Y may be two or three capitals in a row with nothing between: Onkel Paul, Frau Müller — not past a point: Frau Dr. Müller)
+      let v = at + 3;
+      while (v < tokens.length && v <= at + 4 && /^\p{Lu}/u.test(tokens[v][0]) && !/[^\s]/u.test(tokenGap(sentence, tokens, v - 1, v))) v++;
       if (v >= tokens.length || /[^\s]/u.test(tokenGap(sentence, tokens, v - 1, v)) || /^\p{Lu}/u.test(tokens[v][0])) return false;
       // (a lower-case form: a noun of that spelling does not count — Warte und Papa macht das)
       if ((forms.get(norm(tokens[v][0])) || []).some(e => !["Verb", "Nomen"].includes(e.type))) return false;
@@ -37013,6 +37020,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return !(tokens[v + 1] && SUBJECT_ONLY_PRONOUN.test(norm(tokens[v + 1][0])) && !/[^\s]/u.test(tokenGap(sentence, tokens, v, v + 1)));
     }
     const SUBJECT_ONLY_PRONOUN = /^(?:ich|du|er|wir)$/u;
+    // A capital opening its part, the noun selected, an imperative of the singular of its own, und / oder, a capital Y and a finite verb of
+    // the singular right after Y: the window of A1 (helper of imperativeBeforeVerb), or null.
+    async function nounBeforePairWindow(word, context, result) {
+      if (!/\p{Ll}/u.test(String(word))) return null;
+      const sentence = String(context.sentence || ""), tokens = sharedTokens(sentence, 'imperativeBeforeVerb');
+      const at = clickedTokenIndex(tokens, context.tokenOffset, word);
+      if (at < 0 || at + 3 >= tokens.length || !["und", "oder"].includes(norm(tokens[at + 1][0])) || !/^\p{Lu}/u.test(tokens[at + 2][0])) return null;
+      if (at > 0 && !GAP_SENTENCE_OPEN_BRACKET_DASHES_ELLIPSIS_QUOTES_ALL.test(tokenGap(sentence, tokens, at - 1, at))) return null;
+      if ([at, at + 1].some(k => /[^\s]/u.test(tokenGap(sentence, tokens, k, k + 1)))) return null;
+      const kinds = (await tokenAnalyses(word, undefined, 'imperativeBeforeVerb')).map(a => a.kind);
+      if (!kinds.includes("imperative") || kinds.some(k => k === "participle" || k === "infinitive")) return null;
+      if (!await singularVerbAfterPair(sentence, tokens, at)) return null;
+      return {...result, selected:null, preferred:null, status:"ambiguous", evidence:"imperative-or-pair-before-singular-verb"};
+    }
     // A row of two imperatives: a word in capitals opening its part, an imperative of its own, und / oder and a lower-case word read
     // only as a verb with an imperative, no subject pronoun after it (Sitz und warte!, Halt und warte!, Lauf und hol Hilfe!) — the
     // imperative of the first word. null — not this row.
@@ -37023,12 +37044,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const at = clickedTokenIndex(tokens, context.tokenOffset, word);
       if (at < 0 || at + 2 >= tokens.length || !["und","oder"].includes(norm(tokens[at + 1][0]))) return null;
       // (the start of a sentence, a colon or a quote mark — not a comma: Er bestellt Kaffee, Rauch und lacht; reviewer 22.12)
-      if (at > 0 && (!GAP_SENTENCE_OPEN_BRACKET_DASHES_ELLIPSIS_QUOTES_ALL.test(tokenGap(sentence, tokens, at - 1, at)) || /,/u.test(tokenGap(sentence, tokens, at - 1, at)))) return null;
+      // (a comma with an opening quote after it opens a part too: Er sagte, »Sitz und warte!« / „Sitz und warte!“; advisor 23.12)
+      const before = at > 0 ? tokenGap(sentence, tokens, at - 1, at) : "";
+      if (at > 0 && (!GAP_SENTENCE_OPEN_BRACKET_DASHES_ELLIPSIS_QUOTES_ALL.test(before) || /,/u.test(before) && !/,\s*[»„“"‚‹']\s*$/u.test(before))) return null;
       if ([at, at + 1].some(k => /[^\s]/u.test(tokenGap(sentence, tokens, k, k + 1)))) return null;
       const second = tokens[at + 2][0];
       if (!/^\p{Ll}/u.test(second) || (forms.get(norm(second)) || []).some(e => e.type !== "Verb")) return null;
-      if (tokens[at + 3] && PRONOUN_PERSONS[norm(tokens[at + 3][0])] && !/[^\s]/u.test(tokenGap(sentence, tokens, at + 2, at + 3))) return null;
       const imperatives = async w => (await tokenAnalyses(w, undefined, 'imperativeBeforeVerb')).filter(a => a.kind === "imperative");
+      // (a pronoun right after it stops the row only as the subject of a finite reading of that word — Gebt und nehmt ihr?; after an
+      // imperative alone it is an object or the imperative's own du: Sitz und gib ihr das Buch!, Sitz und gib du ihm das Buch!; advisor 23.12)
+      const pronoun = tokens[at + 3] && !/[^\s]/u.test(tokenGap(sentence, tokens, at + 2, at + 3)) ? PRONOUN_PERSONS[norm(tokens[at + 3][0])] : null;
+      if (pronoun) { const finite = new Set((await tokenAnalyses(second, undefined, 'imperativeBeforeVerb')).filter(a => a.kind === "finite").map(a => a.person));
+        if (pronoun.some(p => finite.has(p))) return null; }
       if (!(await imperatives(second)).length) return null;
       // (the verb whose imperative the word is — one only: Rast is rasten and rasen — no choice here; reviewer 22.12)
       const bases = new Set((await imperatives(word)).map(a => norm(a.base || "")));
