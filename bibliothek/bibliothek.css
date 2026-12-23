@@ -2672,6 +2672,11 @@ body.library-screen .data-sources button:active:not(:disabled) {
   color: var(--text);
   font-weight: 600;
 }
+/* 23.12 (native chat; Alena): in the light theme the chosen one almost melted into the track — a white raised key, as iOS */
+[data-theme="light"] .text-segments button[aria-pressed="true"] {
+  background: var(--window-card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 1px 6px rgba(0, 0, 0, 0.06);
+}
 .text-segments svg {
   width: 20px;
   height: 20px;
