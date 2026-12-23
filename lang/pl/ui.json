@@ -1765,9 +1765,9 @@
   "pl": "Postępy są zapisywane tylko na tym urządzeniu. Jeśli usuniesz aplikację, postępy znikną. Przy przejściu na nowego iPhone'a wrócą razem z kopią zapasową telefonu (iCloud), jeśli jest włączona."
  },
  {
-  "en": "To bring your progress to another device, like an iPad, make a backup. It's a small file you can open there with Wiederherstellen.",
-  "ru": "Чтобы перенести прогресс на другое устройство, например на iPad, сделай бэкап. Это небольшой файл, его можно открыть там через Wiederherstellen.",
-  "pl": "Aby przenieść postępy na inne urządzenie, na przykład na iPada, zrób kopię zapasową. To mały plik, który można tam otworzyć za pomocą Wiederherstellen."
+  "en": "To bring your progress and your books to another device of yours, like an iPad, make a backup. The file is just for you: open it there with Wiederherstellen.",
+  "ru": "Чтобы перенести прогресс и свои книги на другое своё устройство, например на iPad, сделай бэкап. Это файл для тебя: открой его там через Wiederherstellen.",
+  "pl": "Aby przenieść postępy i swoje książki na inne urządzenie, na przykład na iPada, zrób kopię zapasową. To plik tylko dla ciebie: otwórz go tam za pomocą Wiederherstellen."
  },
  {
   "en": "Notifications are turned off in iPhone Settings.",

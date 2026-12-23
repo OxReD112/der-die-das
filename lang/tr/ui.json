@@ -1780,9 +1780,9 @@
   "tr": "İlerlemen yalnızca bu cihazda saklanır. Uygulamayı silersen ilerlemen de silinir. iPhone yedeklemen (iCloud) açıksa ilerlemen her şeyle birlikte yeni iPhone'a taşınır."
  },
  {
-  "en": "To bring your progress to another device, like an iPad, make a backup. It's a small file you can open there with Wiederherstellen.",
-  "ru": "Чтобы перенести прогресс на другое устройство, например на iPad, сделай бэкап. Это небольшой файл, его можно открыть там через Wiederherstellen.",
-  "tr": "İlerlemeni iPad gibi başka bir cihaza taşımak için yedek al. Bu küçük bir dosyadır; orada Wiederherstellen ile açabilirsin."
+  "en": "To bring your progress and your books to another device of yours, like an iPad, make a backup. The file is just for you: open it there with Wiederherstellen.",
+  "ru": "Чтобы перенести прогресс и свои книги на другое своё устройство, например на iPad, сделай бэкап. Это файл для тебя: открой его там через Wiederherstellen.",
+  "tr": "İlerlemeni ve kitaplarını iPad gibi başka bir cihazına taşımak için yedek al. Bu dosya yalnızca senin için: orada Wiederherstellen ile aç."
  },
  {
   "en": "Notifications are turned off in iPhone Settings.",
