@@ -662,9 +662,20 @@
     perfect:{ru:'Вспомогательный глагол (Perfekt)', en:'Auxiliary verb (perfect)'},
     passive:{ru:'Вспомогательный глагол (пассив / Futur)', en:'Auxiliary verb (passive / future)'}
   };
-  const POS_DE = {article:'Artikel', preposition:'Präposition', prep:'Präposition', numeral:'Zahlwort', num:'Zahlwort',
-    particle:'Partikel', intj:'Interjektion', postp:'Postposition', contraction:'Präposition + Artikel', character:'Zeichen',
-    symbol:'Symbol', det:'Artikel', name:'Nomen', noun:'Nomen', verb:'Verb', adj:'Adjektiv', adv:'Adverb', pron:'Pronomen', conj:'Konjunktion'};
+  // (advisor 23.12) The one table of German names of a part-of-speech key — of Wiktionary's data, of the resolver and of our
+  // cards. The popup's grammar line (partOfSpeech) and «Meine Wörter» (reader/vocabulary-model.js, posName) both read it; no copy
+  // elsewhere. A key not in it is shown nowhere (posName → null; the English key never) — dev/bibliothek/tests/regression/
+  // pos-names-qa.cjs fails when Wiktionary's data or the resolver has a key without a name here.
+  const POS_DE = Object.freeze({article:'Artikel', art:'Artikel', det:'Artikel', preposition:'Präposition', prep:'Präposition',
+    numeral:'Zahlwort', num:'Zahlwort', particle:'Partikel', intj:'Interjektion', interj:'Interjektion', postp:'Postposition',
+    contraction:'Präposition + Artikel', 'superlative-construction':'Adjektiv · Superlativ', character:'Zeichen', symbol:'Symbol',
+    name:'Name', noun:'Nomen', verb:'Verb', adj:'Adjektiv', adv:'Adverb', pron:'Pronomen', conj:'Konjunktion',
+    expression:'Ausdruck', expr:'Ausdruck', phrase:'Ausdruck', proverb:'Sprichwort', prep_phrase:'Präpositionale Wendung',
+    suffix:'Suffix', prefix:'Präfix', infix:'Infix', circumfix:'Zirkumfix', interfix:'Fugenelement', circumpos:'Zirkumposition',
+    punct:'Satzzeichen', letter:'Buchstabe', abbreviation:'Abkürzung', reduplication:'Reduplikation', fragment:'Wortteil'});
+  // a data key («phrase», «prep_phrase», «superlative-construction») — never shown as it is; a label («Indefinitpronomen») is
+  const isKey = value => /^[a-z][a-z_-]*$/u.test(String(value || ''));
+  const posName = key => Object.hasOwn(POS_DE, key) ? POS_DE[key] : null;
   // Own Pronomen cards by number (german-pronouns.json); other sources keep "Pronomen".
   function pronounType(id) {
     const n = Number(String(id || '').split('-')[1]);
@@ -705,7 +716,7 @@
       if (id === 'article-002' || lemma === 'ein') return 'Unbestimmter Artikel';
       if (id === 'article-003' || lemma === 'kein') return 'Negationsartikel';
     }
-    return POS_DE[label] || POS_DE[candidate.pos] || label || '';
+    return posName(label) || posName(candidate.pos) || (isKey(label) ? '' : label || '');
   }
   // A construction is shown as established only when it is not tentative.
   function constructionMarks(candidate, confirmed = false, language = 'en') {
@@ -1480,7 +1491,7 @@
     } else if (explanation?.kind === 'contraction') {
       const parts = String(explanation.expansion || '').split(/\s+/u).filter(Boolean);
       headingText = `${candidate.lemma} = ${parts.join(' + ')}`;
-      type = 'Präposition + Artikel'; marks = [];
+      type = POS_DE.contraction; marks = [];
       helpEntry = lookup({id:explanation.componentId, word:explanation.componentLemma, type:'preposition'});
     }
     if (pos(candidate) === 'article') headingText = word;
@@ -1654,13 +1665,13 @@
     }
     // (a single letter with a dot — an initial or a short form, «Abkürzung» without a translation)
     if (candidate.source === 'fallback' && candidate.pos === 'abbreviation') {
-      return {heading:headingText, grammar:'Abkürzung', text:'', textLanguage:language, missing:false, derived:false, note:'', more:0,
+      return {heading:headingText, grammar:POS_DE.abbreviation, text:'', textLanguage:language, missing:false, derived:false, note:'', more:0,
         spans:k.spans || null, helpEntry:null};
     }
     // (Alena 20.12, «Перевод у имён») a name shows a translation of the name from the dictionary of the interface language only (nameTranslation)
     if (candidate.source === 'fallback' && candidate.pos === 'name' && !usage && !contraction) {
       const {texts, notes} = nameTranslation(candidate, language);
-      return {heading:headingText, grammar:'Name', text:texts.join('; '), textLanguage:language, missing:false, derived:false, note:notes.join('; '), more:0,
+      return {heading:headingText, grammar:POS_DE.name, text:texts.join('; '), textLanguage:language, missing:false, derived:false, note:notes.join('; '), more:0,
         spans:k.spans || null, helpEntry:null};
     }
     const derived = !!text;
@@ -1893,6 +1904,6 @@
   const text = (table, language) => say(table, textLanguage(language));
   // the mark before an English text in this popup language («английский: », the pack's line, «English: » or nothing) — the pronoun summary
   const englishMark = language => englishPrefix(textLanguage(language));
-  window.BibliothekMeaningDisplay = Object.freeze({phrase, text, englishMark, formationText, formationLines, groups, alternatives, pos, heading, brief, compact, formComment, nounPhraseComment, labelSegments,
+  window.BibliothekMeaningDisplay = Object.freeze({phrase, text, englishMark, posName, formationText, formationLines, groups, alternatives, pos, heading, brief, compact, formComment, nounPhraseComment, labelSegments,
     card, partOfSpeech, pronounType, contractionHeading, NO_TRANSLATION, wholeCard, participleName});
 })();

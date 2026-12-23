@@ -1,7 +1,7 @@
 /* Bibliothek · «Meine Wörter» of a book without a page (22.12.2026, design chat; the native chat's task, stage 6 part 6).
    The list (rows, counts, the selection line, the text to copy) and the mint marks in the text: what vocabulary-panel.js
    and vocabulary-highlights.js showed, now as data. They only draw it; the app runs this file as it is.
-   Needs BibliothekVocabularyList (scoped), BibliothekVocabularyActions (display, availability, copyText) and
+   Needs BibliothekVocabularyList (scoped), BibliothekVocabularyActions (display, availability, copyText), BibliothekMeaningDisplay (posName) and
    BibliothekVocabulary.identity (resolver/vocabulary-storage.js). Nothing of the page.
 
    API (window.BibliothekVocabularyModel):
@@ -43,14 +43,12 @@
   const norm = value => String(value || "").normalize("NFC").trim().toLowerCase();
   // 08.11 (Alena): no record numbers and no English in the list — a word without a learning card only says so.
   const NO_CARD = "ohne Lernkarte", UNKNOWN = "Bedeutung noch unbekannt";
-  const PARTS = { adj: "Adjektiv", adv: "Adverb", noun: "Nomen", verb: "Verb", conj: "Konjunktion", pron: "Pronomen",
-    prep: "Präposition", preposition: "Präposition", article: "Artikel", art: "Artikel", num: "Zahlwort", numeral: "Zahlwort",
-    particle: "Partikel", expression: "Ausdruck", expr: "Ausdruck", interj: "Interjektion",
-    // 23.12 (Alena): a word only Wiktionary knows — the popup's grammar line (resolver/meaning-display.js POS_DE, the popup's
-    // «Name», «Adjektiv · Superlativ»), not the data's English key
-    intj: "Interjektion", name: "Name", contraction: "Präposition + Artikel", "superlative-construction": "Adjektiv · Superlativ",
-    character: "Zeichen", symbol: "Symbol", det: "Artikel", postp: "Postposition" };
-  const partOfSpeech = pos => PARTS[pos] || PARTS[String(pos || "").toLowerCase()] || pos;
+  // the part of speech in German: the one table of the popup (resolver/meaning-display.js posName, advisor 23.12); a German label
+  // of our cards («Nomen», «Pronomen») as it is; a key the table does not name — nothing (the English key never)
+  const partOfSpeech = pos => {
+    const name = root.BibliothekMeaningDisplay?.posName, key = String(pos || "");
+    return name?.(key) || name?.(key.toLowerCase()) || (/^[a-z][a-z_-]*$/u.test(key) ? "" : key);
+  };
   const meaningOf = (record, lang) => lang === "ru" ? record.translation.ru || record.translation.en : record.translation.en || record.translation.ru;
   const available = (record, resolver) => actions().availability(record, resolver).available;
   // 23.12 (native chat via the tests chat): in a pack language the meaning is the popup's — the mark taken as a candidate (its card,
