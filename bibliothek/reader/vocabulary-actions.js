@@ -9,9 +9,10 @@
     const article=item?.article || (/^(?:der|die|das)$/u.test(record.article || '') ? record.article : '');
     return `${article ? article+' ' : ''}${noun ? base.charAt(0).toLocaleUpperCase('de-DE')+base.slice(1) : base}`;
   }
-  function copyText(records,resolver,lang,title) {
+  // meanings: in a pack language the popup's meanings (vocabulary-model.js packMeanings: key → {text}), null otherwise
+  function copyText(records,resolver,lang,title,meanings=null) {
     const lines = [title,'',...records.map(record=>{
-      const meaning=lang==='ru'?record.translation.ru || record.translation.en:record.translation.en || record.translation.ru;
+      const meaning=meanings ? meanings.get(record.key)?.text || '' : lang==='ru'?record.translation.ru || record.translation.en:record.translation.en || record.translation.ru;
       return `${display(record,resolver)}${meaning ? ' — '+meaning : ''}`;
     })];
     if(records.some(r=>r.source==='fallback'))lines.push('', 'Fallback translations: Wiktionary contributors · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/');

@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   // 22.12.2026: what the list shows — vocabulary-model.js (no page); here it is drawn
   const model = () => window.BibliothekVocabularyModel;
-  function create({ getBook, getRange, getResolver, withCardDetails, renderCard, goTo, language, onChanged }) {
+  function create({ getBook, getRange, getResolver, withCardDetails, renderCard, goTo, language, cardLanguage, entryOf, onChanged }) {
     const dialog = $("vocabulary-dialog"),
       list = $("vocabulary-list"),
       selected = new Set();
@@ -13,7 +13,8 @@
       trigger = null,
       navigating = false,
       busy = false,
-      currentResolver = null;
+      currentResolver = null,
+      meanings = null;   // (23.12) the meanings in a pack language — vocabulary-model.js packMeanings; null for en / ru
     const text = (tag, cls, value) => {
       const element = document.createElement(tag);
       element.className = cls;
@@ -64,6 +65,7 @@
       selected.clear();
       entries = [];
       currentResolver = null;
+      meanings = null;
       list.replaceChildren();
       list.scrollTop = 0;
       selection();
@@ -109,10 +111,15 @@
         // (08.11.2026: the cards with their examples — the light dictionary of the reader has none; bibliothek.js)
         const detailed = withCardDetails ? await withCardDetails(resolver, entries) : resolver;
         if (request !== run || !dialog.open) return;
+        // 23.12: in a pack language the meanings as the popup shows them (and the pack's phrases read before a second screen) —
+        // from the reader's light cards, as the popup (a pack text is checked against the print of the card it was made from)
+        const packed = await model().packMeanings(entries, resolver, cardLanguage?.(), entryOf);
+        if (request !== run || !dialog.open) return;
+        meanings = packed;
         currentResolver = detailed;
         selection();
 
-        for (const { record, word, info, meaning } of model().rows(entries, range, detailed, language())) {
+        for (const { record, word, info, meaning, meaningLang } of model().rows(entries, range, detailed, language(), meanings)) {
           // 08.11 (Alena): a row is the word, its part of speech and its meaning; the round mark chooses it, a tap
           // anywhere else opens its dictionary card on the second screen («Im Text zeigen» is there now).
           const row = text("section", "vocabulary-row", ""),
@@ -135,7 +142,9 @@
           heading.append(label, opener);
           row.append(heading);
           row.append(text("p", "vocabulary-availability", info));
-          row.append(text("p", "", meaning));
+          const shown = text("p", "", meaning);
+          if (meaningLang) shown.lang = meaningLang;
+          row.append(shown);
           const arrow = text("span", "ui-chev ui-chev-lone vocabulary-row-arrow", "");
           arrow.setAttribute("aria-hidden", "true");
           row.append(arrow);
@@ -163,7 +172,7 @@
       detailRecord = record;
       detailTrigger = from;
       const card = $("vocabulary-detail-card"),
-        shown = model().detail(record, currentResolver, language());
+        shown = model().detail(record, currentResolver, language(), meanings);
       card.replaceChildren();
       card.removeAttribute("lang");   // (Ч6б: the card's language is set by renderCard, for a pack language)
       if (shown.item && renderCard) renderCard(shown.item, card, shown.form);
@@ -178,7 +187,7 @@
         card.append(
           head,
           ...(shown.pos ? [text("p", "dictionary-pos", shown.pos)] : []),
-          text("p", "dictionary-translation", shown.meaning)
+          Object.assign(text("p", "dictionary-translation", shown.meaning), shown.meaningLang ? { lang: shown.meaningLang } : {})
         );
       }
       $("vocabulary-detail-scroll").scrollTop = 0;
@@ -307,7 +316,7 @@
     }
     $("vocabulary-copy").addEventListener("click", async () => {
       if (busy || !currentResolver || !selected.size) return;
-      const value = model().copy(entries, selected, currentResolver, language(), getBook(), $("vocabulary-subtitle").textContent);
+      const value = model().copy(entries, selected, currentResolver, language(), getBook(), $("vocabulary-subtitle").textContent, meanings);
       busy = true;
       selection();
       try {

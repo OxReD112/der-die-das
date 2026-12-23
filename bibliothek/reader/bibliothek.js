@@ -233,6 +233,8 @@
   }
   const vocabularyPanel = window.BibliothekVocabularyPanel.create({
     getBook:() => currentBook, getRange:vocabularyRange, language:locale,
+    // (23.12) the meanings of a pack language as the popup shows them: its language and the reader's own cards
+    cardLanguage:popupLanguage, entryOf:findEntry,
     onChanged:() => { refreshHighlights(); return vocabularyPanel.updateCount(); },
     getResolver:async () => { try { await loadDictionary(); return lemmaResolver; } catch (_) { return window.BibliothekLemmaResolver.create([], window.DeutschFallbackDictionary); } },
     // (08.11.2026: the learning cards need the examples — the details of the listed cards are read first)
