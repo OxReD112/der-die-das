@@ -29169,7 +29169,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const spaced = (x, y) => /^\s+$/u.test(tokenGap(sentence, tokens, x, y));
         // (a group of its own right after g: no determiner or one not in the Genitiv, adjectives (not a conjunction of our cards: Originalton
         // oder Untertitel), a capital noun — not a name; a group of time between is passed over: den Menschen jeden Tag Hoffnung)
-        const groupAfter = g => { if (g + 1 > b || !inPart(g + 1) || !spaced(g, g + 1)) return false; let j = g + 1;
+        // (a relative or subordinate part inserted between commas right after the group is its attribute — passed over: dass es Peter, der
+        // lacht, Geld gibt; the shared insertedClauseOpenerAt; reviewer 23.12, EXPR_OPEN 77)
+        const pastInserted = g => { if (!(g + 1 <= b && /^\s*,\s*$/u.test(tokenGap(sentence, tokens, g, g + 1)) && insertedClauseOpenerAt(sentence, tokens, g + 1))) return g;
+          let e = g + 1; while (e + 1 <= b && clause[e + 1] === clause[g + 1]) e++;
+          return e + 1 <= b && /^\s*,\s*$/u.test(tokenGap(sentence, tokens, e, e + 1)) ? e : g; };
+        const groupAfter = (g, afterInserted = false) => { const h = pastInserted(g); if (h !== g) return groupAfter(h, true);
+          if (g + 1 > b || !inPart(g + 1) || !afterInserted && !spaced(g, g + 1)) return false; let j = g + 1;
           if (j <= b && inPart(j) && determinerFeatures(tokens[j][0]) && !determinerFeatures(tokens[j][0]).some(f => f.case === "genitive")) j++;
           while (j <= b && inPart(j) && /^\p{Ll}/u.test(tokens[j][0]) && /(?:e|en|er|es|em)$/u.test(keys[j]) && !determinerFeatures(tokens[j][0]) &&
             !isPreposition(j) && !(forms.get(keys[j]) || []).some(e => e.type === "Konjunktion") && !verbRowsAt(tokens, j).some(r => r.kind === "finite")) j++;
@@ -30487,8 +30493,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // (`list_commas: "no_finite"` — EXPR_OPEN 70, advisor 21.12, 009 es gibt: only when the parts do stand in different parts of the
             // sentence, the commas between are a list — no person form of a verb between the parts: Weil es dort Musik, Essen und Stände gibt;
             // not Weil es regnet, gibt er auf; within one part the verbs of the chain may stand between: Es soll dort Krawalle gegeben haben)
-            if (m.list_commas === "no_finite" && clause[flat[0]] !== clause[flat.at(-1)]) for (let k = flat[0] + 1; k < flat.at(-1); k++)
-              if (!flat.includes(k) && personalHere(k)) return;
+            // (an inserted part between two commas, opened by a relative word, a subordinator or wo / wie / was / wer — the shared
+            // insertedClauseOpenerAt — is passed over with its own verb: dass es Leute, die lachen, gibt; dass es, wie du weißt, Leute gibt;
+            // EXPR_OPEN 77, advisor 23.12)
+            if (m.list_commas === "no_finite" && clause[flat[0]] !== clause[flat.at(-1)]) {
+              const insertedPart = k => { let a = k, b = k;
+                while (a - 1 > flat[0] && clause[a - 1] === clause[k]) a--;
+                while (b + 1 < flat.at(-1) && clause[b + 1] === clause[k]) b++;
+                return clause[k] !== clause[flat[0]] && clause[k] !== clause[flat.at(-1)] && insertedClauseOpenerAt(sentence, tokens, a) &&
+                  /^\s*,\s*$/u.test(tokenGap(sentence, tokens, a - 1, a)) && /^\s*,\s*$/u.test(tokenGap(sentence, tokens, b, b + 1)); };
+              for (let k = flat[0] + 1; k < flat.at(-1); k++)
+                if (!flat.includes(k) && !insertedPart(k) && personalHere(k)) return;
+            }
             // `no_finite_after: true` — no person form of a verb after the last part up to the
             // end of its part of the sentence by the resolver's shared finitePlace (up to the next , ; : . ! ? – —, quotes and
             // brackets do not end it): ob … oder as an enumeration has no verb of its own (Ob jung oder alt – alle machen mit), an indirect
