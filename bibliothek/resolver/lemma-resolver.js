@@ -3667,20 +3667,26 @@ function apostropheText(text) {
     // with no preposition between and no group after it (von Anfang an mehr Geld; not von ihm an den Chef, an langen Abenden)? The word closing
     // the part is left out: it may be the verb's particle — lenkten ihn von seinem Elend ab, weist auf die Burg hin. Not bare zu. Up to
     // token end, the part's last.
-    const circumpositionOpenerAt = (tokens, p, end) => {
+    const circumpositionOpenerAt = (sentence, tokens, p, end) => {
       const w = norm(tokens[p][0]), base = basePreposition(w);
       const ends = base === "zu" && !isContraction(w) ? [] : CIRCUMPOSITION_ENDS[base] || [];
       for (let k = p + 2; k <= Math.min(p + 4, end - 1); k++) {
         const key = norm(tokens[k][0]), next = tokens[k+1];
         // (a group after the end word — a determiner, a capital, a declined adjective before its noun, a personal pronoun: an jedem Abend,
         // an langen Abenden, an ihn — makes it a preposition; a finite verb after it does not: Von Kindheit an träumte er; reviewer 23.12)
+        // (a frame opening its clause is its first field: the word after it is the finite verb — Von Kindheit an träumten Kinder von Reisen;
+        // advisor 23.12)
         const group = next && k + 1 <= end && (DETERMINER_WORD.test(norm(next[0])) || /^\p{Lu}/u.test(next[0]) || !!objectCase[norm(next[0])] ||
-          LOWERCASE_DECLINED_WORD.test(next[0]) && /^\p{Lu}/u.test(tokens[k+2]?.[0] ?? ""));
+          LOWERCASE_DECLINED_WORD.test(next[0]) && /^\p{Lu}/u.test(tokens[k+2]?.[0] ?? "") && !clauseInitial(sentence, tokens[p].index));
         if (ends.includes(key) && !group) return true;
         if (prepositions.has(basePreposition(key))) return false;
       }
       return false;
     };
+    // Is token k the end of a circumposition that opens its clause (Von Kindheit an | träumten …, Von hier aus | sahen …)? Then the word
+    // after it is the finite verb of the clause, no attribute after a preposition (advisor 23.12).
+    const clauseFrameEndAt = (sentence, tokens, k) => [k-2, k-3, k-4].some(j => j >= 0 &&
+      (CIRCUMPOSITION_ENDS[basePreposition(norm(tokens[j][0]))] || []).includes(norm(tokens[k][0])) && clauseInitial(sentence, tokens[j].index));
     // A contraction with dem (am, im, zum, vom, beim, hinterm …): a masculine / neuter dative singular determiner inside.
     const isDemContraction = form => contractionArticle(form) === "dem";
     // A contraction with the dative (the dem ones and zur).
@@ -8225,6 +8231,14 @@ function apostropheText(text) {
           const vonPronounAus = pair => closes && norm(tokens[j][0]) === "aus" && j-2 > i && norm(tokens[j-2][0]) === "von" &&
             /^(?:mir|dir|uns|euch|ihm|ihr|ihnen|sich)$/u.test(norm(tokens[j-1][0])) && /^\s+$/u.test(gap(j-2,j-1)) && /^\s+$/u.test(gap(j-1,j)) &&
             governedNachfeldParticle([pair.prefix, "von"], 0, pair.prefix, pair.entry);
+          // (an / auf closing the part right after von + one capitalised word or a number — von Anfang an, von Montag an, von 1990 an: the end of
+          // the frame or the verb's particle by form, a window; not a von-group of the noun before it — eine Vielzahl von Patenten an, der Hafen
+          // von Ancona an; not von + an adverb — fing von neuem an; advisor 23.12)
+          const capitalised = k => /^[\p{Lu}\d]/u.test(tokens[k][0]) && !clauseInitial(sentence, tokens[k].index);
+          const vonFrameEnd = closes && ["an","auf"].includes(norm(tokens[j][0])) && j-2 > i && norm(tokens[j-2][0]) === "von" &&
+            capitalised(j-1) && !capitalised(j-3) && /^\s+$/u.test(gap(j-2,j-1)) && /^\s+$/u.test(gap(j-1,j)) &&
+            // (not von + a capitalised declined form of our adjective — von Neuem, von Weitem: an adverbial, the an is the particle; reviewer 23.12)
+            !(/em$/u.test(norm(tokens[j-1][0])) && ownAdjectiveForm(norm(tokens[j-1][0])));
           let doubleWindow = null;
           if (pairs.length && !crossed) {
             const k = closesDouble(i, j) ? indexRange(i+1, j-1).find(k => opensNoGroup(k) && closesDouble(k, j)) : undefined;
@@ -8250,7 +8264,7 @@ function apostropheText(text) {
                 // (a particle that may be a postposition / the end of «von mir aus» — the window of the plain verb and the pair, marked so the
                 // expression of the plain verb keeps that window too: Er hält den Mund meiner Meinung nach; links 19.12)
                 // (only when the plain verb is ours — no ahmen: nachahmen alone, advisor 20.12)
-                ...(dativeGroupBeforeNach() && plainVerbOfPair(pair) || vonPronounAus(pair) ? {confidence:"tentative", tentativeBy:"postposition"} : {}),
+                ...(dativeGroupBeforeNach() && plainVerbOfPair(pair) || vonPronounAus(pair) || vonFrameEnd ? {confidence:"tentative", tentativeBy:"postposition"} : {}),
                 // (the particle before a prepositional Nachfeld — by nachfeldRestFits or as a directional particle, zog sich zurück in sein Zimmer — is
                 // marked for the reflexive search, which links it like a final particle)
                 ...(nachfeldParticle || trailingOther && prepositions.has(norm(tokens[j+1]?.[0] ?? "")) ? {nachfeld:true} : {})}});
@@ -9079,7 +9093,9 @@ function apostropheText(text) {
         if(nominal.has(t.index) || !declinedBeforeCapital(sentence,scoped,i) || !plainGap(i-1,i)) continue;
         if(!separatedForms.has(key) && !(forms.get(key)||[]).some(e=>e.type==='Verb')) continue;
         const previous=norm(scoped[i-1][0]);
-        const afterPreposition=prepositions.has(basePreposition(previous)) || !!contractionPrepositionOf(previous);
+        // (not the end of a circumposition opening the clause — Von Kindheit an träumten Kinder: the finite verb after the first field;
+        // advisor 23.12)
+        const afterPreposition=(prepositions.has(basePreposition(previous)) || !!contractionPrepositionOf(previous)) && !clauseFrameEndAt(sentence,scoped,i-1);
         // (only a determiner that cannot be a subject — den, dem, des, -em / -en / -es: sah sie mit den feuchten Augen an; a nominative one
         // may be a pronoun subject before its verb — Er sagt jeder probierte Kleider an, Sie alle leeren Eimer aus; a determiner right after
         // und / oder / aber … opens its part: Und die feuchten die Tücher an)
@@ -18595,7 +18611,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // kühlen Gläser aus — advisor 23.12)
       const attribute = k => k > 0 && declinedBeforeCapital(sentence,tokens,k) &&
         (DETERMINER_WORD.test(norm(tokens[k-1][0])) || prepositions.has(basePreposition(norm(tokens[k-1][0]))));
-      for (let k = start; k <= end; k++) if (k !== i && finiteFormAt(sentence,tokens,k) && !attribute(k)) return false;
+      // (a finite verb joined to the word by und / oder right after it — Sie leeren und spülen die Eimer — is its partner, no other verb of the
+      // part; not one before a noun, an attribute: Die leeren und kühlen Gläser; advisor 23.12)
+      const partner = k => k === i+2 && ["und","oder"].includes(norm(tokens[i+1][0])) && !declinedBeforeCapital(sentence,tokens,k);
+      for (let k = start; k <= end; k++) if (k !== i && finiteFormAt(sentence,tokens,k) && !attribute(k) && !partner(k)) return false;
       const next = tokens[i+1];
       const nounAfter = !!next && i+1 <= end && (/^\p{Lu}/u.test(next[0]) || LOWERCASE_DECLINED_WORD.test(next[0]) && !DETERMINER_WORD.test(norm(next[0])) &&
         /^\p{Lu}/u.test(tokens[i+2]?.[0] ?? ""));
@@ -20756,6 +20775,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // finite verb of the part as well (… sei man trotz der Krisen gut … gekommen — trotz the preposition, as when sei was the imperative only)
       const konj1Sein = i => /^[a-zäöüß]/u.test(tokens[i][0]) || i === 0 ? (verbAnalyses.get(norm(tokens[i][0])) || []).some(r => r.konj1Sein) && !matches(i).some(e => e.type !== "Verb") : false;
       const otherFinite = clauseIndices.some(i => i !== index && (certainFinite(i) || imperativeOnly(i) || konj1Sein(i)));
+      // (a lowercase word right after this one that may be a finite verb — Die leeren gefallen mir: this word is no verb of its own)
+      const finiteAfter = index < end && /^\p{Ll}/u.test(tokens[index+1][0]) && matches(index+1).some(e => e.type === "Verb" && finite(e,index+1));
       // Verb readings that may still be finite here; with another certain finite
       // verb only a spelling equal to the infinitive remains (lassen, meinen).
       const verbReadings = otherFinite ? verbs.filter(c => norm(c.lemma) === norm(word) || c.item && phraseFirst(c.item) && norm(c.lemma).split(/\s+/u).at(-1) === norm(word)) : verbs;
@@ -20763,7 +20784,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const nounFacts = i => tokens[i] ? clauseNounFacts.get(clauseNounKey(sentence,tokens[i])) : undefined;
       return {word,sentence,tokens,index,start,end,matches,nounFacts,candidates,inflections,unchanged,verbs,nouns,finite,
         candidateFinite,choose,startsUtterance,nounCapitalisation,adjectives,adverbs,clauseVerbs,clauseIndices,adjective,
-        adjectiveAdverbPair,participles,auxiliaryVerbs,otherFinite,verbReadings};
+        adjectiveAdverbPair,participles,auxiliaryVerbs,otherFinite,finiteAfter,verbReadings};
     }
     const grammarProducers = {
       // attributive-agreement: an attributive word agrees with its noun group (nominalRank) — der alte Mann: alt the adjective; no noun group
@@ -21429,6 +21450,31 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // in a clause without another finite verb, is that verb (die waren,
           // die kleinen bekommen); der laden (no agreement) stays a noun.
           const persons = {der:["er/sie/es"],das:["er/sie/es"],die:["er/sie/es","sie"]}[rawDeterminer] || [];
+          // In a text that capitalises its nouns, a lowercase declined form of our own adjective is that adjective without its noun (Ich nehme
+          // die leeren), not a noun of the same letters (Leere); with no other finite verb, a finite form agreeing with the determiner may be
+          // the verb (Die leeren. — leer or leeren): the window of the two (advisor 23.12)
+          // (a text that capitalises: a noun capitalised inside the sentence, or the sentence starting with a capital — Die leeren. —, not ein
+          // gutes essen in a text without capitals)
+          // (not a word with an own card of another class written so — die leider auch, einem leider lückenhaften: the adverb)
+          const ownOtherCard = f.candidates.some(c => c.source === "main" && !["Adjektiv","Nomen"].includes(canonicalPos(c.pos)) && norm(c.lemma) === norm(word));
+          // (nor before a subject pronoun — Die kühle sie lieber, Den heißen sie Peter: the verb, as before)
+          const subjectAfter = index < f.end && !!PRONOUN_PERSONS[norm(tokens[index+1][0])];
+          // (the card's own stem + an ending, and no other adjective of ours of the form by its stem without a final -e — zur rechten: recht
+          // and rechte, the window of the old path; Mac 23.12)
+          const formOf = (a, stem) => ADJECTIVE_ENDINGS.includes(norm(word).startsWith(stem) ? norm(word).slice(stem.length) : null);
+          const ownAdjectives = f.adjectives.filter(a => a.source === "main");
+          const ownAttributes = !ownOtherCard && !subjectAfter && (f.nounCapitalisation || /^\p{Lu}/u.test(tokens[0]?.[0] ?? "")) &&
+            new Set(ownAdjectives.filter(a => formOf(a, norm(a.lemma).replace(/e$/u,""))).map(a => norm(a.lemma))).size === 1 ?
+            ownAdjectives.filter(a => formOf(a, norm(a.lemma))) : [];
+          // (the infinitive form is the present plural of every verb but sein — die leeren —, also for a verb without imported finite rows;
+          // with such a verb the window stays, exact-form does not pick our adjective: Ich weiß nicht, was die leeren; reviewer 15.12)
+          // (nor after a coordinated left-out noun before it — die vollen und die leeren: the twin of the attribute before und / oder)
+          const coordinatedAttribute = index-4 >= 0 && /^[\p{L}\s]*$/u.test(f.sentence.slice(tokens[index-4].index, tokens[index].index)) && ["und","oder"].includes(norm(tokens[index-2][0])) &&
+            determiners.has(norm(tokens[index-4][0])) && /^[a-zäöüß]/u.test(tokens[index-3][0]) && f.adjective(index-3);
+          const agreeingVerbs = f.otherFinite || f.finiteAfter || coordinatedAttribute ? [] : f.verbs.filter(c => persons.some(person => f.candidateFinite(c,person)) ||
+            persons.includes("sie") && norm(c.lemma) === norm(word) && norm(word) !== "sein");
+          if (ownAttributes.length) return f.choose([...ownAttributes,...agreeingVerbs],
+            agreeingVerbs.length ? "elliptic-adjective-or-verb-window" : "noun-after-determiner");
           if (!f.otherFinite && f.verbs.some(c => persons.some(person => f.candidateFinite(c,person)))) return undefined;
         }
         // die, der, den and inflected determiners in -e/-en/-er (meine, diesen)
@@ -24783,7 +24829,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           'name-homograph':{candidate:nameHomograph,evidence:nameHomograph ? 'name-homograph' : null},
           // an adjective card whose participle is by default the verb or the choice does not win by its exact
           // spelling next to its verb (der davon aufgeweckt ward — the passive is not recognised with ward): the choice.
-          'exact-form':{candidate:exclamationOwn ? exclamationOwn : !competingLexeme && !["participle-sein-adjective-window","werden-future-or-become-window"].includes(grammatical.evidence) && !(exactChoice?.source === "main" && ["verb","choice"].includes(exactChoice.item?.participle_default) &&
+          'exact-form':{candidate:exclamationOwn ? exclamationOwn : !competingLexeme && !["participle-sein-adjective-window","werden-future-or-become-window","elliptic-adjective-or-verb-window"].includes(grammatical.evidence) && !(exactChoice?.source === "main" && ["verb","choice"].includes(exactChoice.item?.participle_default) &&
             candidates.some(c => canonicalPos(c.pos) === "Verb" && norm(c.lemma).replace(/^sich\s+/u,"") === norm(exactChoice.item.participle_of || "").replace(/^sich\s+/u,""))) ? exactChoice : null}
         },
         choiceBlocks:[
@@ -25973,7 +26019,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const alsPair = norm(tokens[p][0]) === 'als' && pairs(verbBase,'als').some(r => r[2] === 'Akkusativ');
         // (a preposition opening a circumposition of its part — von Anfang an, von hier aus — is the frame's, not the verb's: Er fordert von
         // Anfang an von ihr mehr Geld pairs the second von; advisor 22.12, п. 4а)
-        if (circumpositionOpenerAt(tokens, p, clause.end)) continue;
+        if (circumpositionOpenerAt(clause.sentence, tokens, p, clause.end)) continue;
         if (p === v || zuParticle(p) || adverbialForm(p) || partitiveVon(p) || comingParticiple(v, verbBase) || !pairs(verbBase,prepositionAt(p),v,p).length || !(prepositions.has(norm(tokens[p][0])) || contractionCaseOf(norm(tokens[p][0])) || alsPair)) continue;
         // (the detached particle closing the part is the verb's, no preposition — passt auf das Kind auf)
         if (p === clause.end && detachedParticleAt(v) === norm(tokens[p][0]) && verbBasesAt(v).some(b => b.startsWith(norm(tokens[p][0])) && vpRows(list, b).length > 0)) continue;
@@ -26164,7 +26210,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (the verb's own infinitive particle zu right before it is no preposition — sich zum Marktführer zu entwickeln, advisor 2.12)
         // (a circumposition's preposition is not counted — von Anfang an … von ihr: circumpositionOpenerAt)
         const same = indices.filter(i => prepositionAt(i) === prepositionAt(p) && (i === p || !adverbialForm(i) && !mannerGroupAt(clause.sentence, tokens, clause, i, nounClasses) &&
-          !circumpositionOpenerAt(tokens, i, clause.end)) && !(i === v - 1 && i !== p && norm(tokens[i][0]) === 'zu') && !(i === clause.end && i !== p && detachedParticleAt(v) === norm(tokens[i][0]) && verbBase.startsWith(norm(tokens[i][0]))));
+          !circumpositionOpenerAt(clause.sentence, tokens, i, clause.end)) && !(i === v - 1 && i !== p && norm(tokens[i][0]) === 'zu') && !(i === clause.end && i !== p && detachedParticleAt(v) === norm(tokens[i][0]) && verbBase.startsWith(norm(tokens[i][0]))));
         // (advisor 6.12, п. 5: one group to each owner — when the case does not decide, the group right after a noun with its own pair on the
         // preposition is the noun's, the other the verb's: Er dachte an die Erinnerung an seine Mutter — denken an, Erinnerung an; the noun's
         // own group right after it stays its own; a group after und / oder with the same case is one with the group before it: Er hielt an dem
@@ -26333,7 +26379,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // that determiner or after the noun is another's (die Anzahl von Lernenden in den verlangten Berufen)
         if (/^\p{Ll}+(?:e|en|er|es|em)$/u.test(tokens[v][0]) && indices.includes(v+1) && /^\p{Lu}/u.test(tokens[v+1][0])) {
           let k = v-1; while (k >= 0 && /^\p{Ll}+(?:e|en|er|es|em)$/u.test(tokens[k][0]) && !DETERMINER_WORD.test(norm(tokens[k][0]))) k--;
-          if (k >= 0 && indices.includes(k) && (DETERMINER_WORD.test(norm(tokens[k][0])) || PREPOSITION_TOKEN.test(norm(tokens[k][0]))) && (p > v || p < k)) return null;
+          // (not the end of a frame opening the clause — Von Kindheit an träumten Kinder von Reisen: träumten is its finite verb)
+          if (k >= 0 && indices.includes(k) && (DETERMINER_WORD.test(norm(tokens[k][0])) || PREPOSITION_TOKEN.test(norm(tokens[k][0])) && !clauseFrameEndAt(clause.sentence, tokens, k)) && (p > v || p < k)) return null;
         }
         // a phrase inside the attribute frame of another word — gegen eine mit Blumen verzierte Haube getauscht: mit Blumen is verzierte's
         // (attributeFrameDeterminer: the determiner, the group, the declined form before its noun) — is no pair of a verb outside the frame;
