@@ -899,7 +899,11 @@
       case 'sein-zu': return own === 'zu' ? {marks:[], role:'infinitiveParticle', spans} : {marks:[`${k.tense ? k.tense + ' · ' : ''}${isMain ? 'sein + zu' : `sein + zu mit ${name}`}`], role:null, spans};
       // kommen + Partizip II of motion — kam angerannt «прибежал»: the tense on kommen as in a
       // simple group, «kommen + Partizip II» on the participle
-      case 'kommen-participle': return {marks:[`${k.tense ? k.tense + ' · ' : ''}${isMain ? 'kommen + Partizip II' : `kommen + Partizip II mit ${name}`}`], role:null, spans};
+      // (bleiben + Partizip II — blieb erhalten: the same line with bleiben; advisor 23.12)
+      case 'kommen-participle': case 'bleiben-participle': {
+        const head = k.id.split('-')[0];
+        return {marks:[`${k.tense ? k.tense + ' · ' : ''}${isMain ? `${head} + Partizip II` : `${head} + Partizip II mit ${name}`}`], role:null, spans};
+      }
       // a modal without an infinitive + a direction: wollte heim «Präteritum / Konjunktiv II ·
       // глагол движения опущен»
       case 'modal-direction': return {marks:[`${k.tense ? k.tense + ' · ' : ''}${L(language, 'глагол движения опущен', 'verb of motion left out')}`], role:null, spans};

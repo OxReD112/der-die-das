@@ -3663,6 +3663,24 @@ function apostropheText(text) {
     const basePreposition = form => contractionPrepositionOf(form) || norm(form);
     // Is the word a contraction (am, zum, ins, durchs …)?
     const isContraction = form => !!contractionArticle(form);
+    // Does the preposition at token p open a circumposition closed within its part — a word of CIRCUMPOSITION_ENDS one to three words later,
+    // with no preposition between and no group after it (von Anfang an mehr Geld; not von ihm an den Chef, an langen Abenden)? The word closing
+    // the part is left out: it may be the verb's particle — lenkten ihn von seinem Elend ab, weist auf die Burg hin. Not bare zu. Up to
+    // token end, the part's last.
+    const circumpositionOpenerAt = (tokens, p, end) => {
+      const w = norm(tokens[p][0]), base = basePreposition(w);
+      const ends = base === "zu" && !isContraction(w) ? [] : CIRCUMPOSITION_ENDS[base] || [];
+      for (let k = p + 2; k <= Math.min(p + 4, end - 1); k++) {
+        const key = norm(tokens[k][0]), next = tokens[k+1];
+        // (a group after the end word — a determiner, a capital, a declined adjective before its noun, a personal pronoun: an jedem Abend,
+        // an langen Abenden, an ihn — makes it a preposition; a finite verb after it does not: Von Kindheit an träumte er; reviewer 23.12)
+        const group = next && k + 1 <= end && (DETERMINER_WORD.test(norm(next[0])) || /^\p{Lu}/u.test(next[0]) || !!objectCase[norm(next[0])] ||
+          LOWERCASE_DECLINED_WORD.test(next[0]) && /^\p{Lu}/u.test(tokens[k+2]?.[0] ?? ""));
+        if (ends.includes(key) && !group) return true;
+        if (prepositions.has(basePreposition(key))) return false;
+      }
+      return false;
+    };
     // A contraction with dem (am, im, zum, vom, beim, hinterm …): a masculine / neuter dative singular determiner inside.
     const isDemContraction = form => contractionArticle(form) === "dem";
     // A contraction with the dative (the dem ones and zur).
@@ -12533,6 +12551,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       {id:'external-passive',produce:(word,context) => externalPassiveGroup(word,context),nounGroups:true},
       {id:'external-modal',produce:(word,context) => externalModalGroup(word,context),nounGroups:true},
       {id:'kommen-participle',produce:(word,context) => kommenParticipleGroup(word,context),nounGroups:true},
+      {id:'bleiben-participle',produce:(word,context) => bleibenParticipleGroup(word,context),nounGroups:true},
       {id:'modal-direction',produce:(word,context,candidates) => modalDirectionGroup(word,context,candidates)},
       {id:'zu-infinitive',produce:(word,context) => zuInfinitiveGroup(word,context)},
       {id:'coordinated',produce:(word,context,candidates) => coordinatedGroup(word,context,candidates)},
@@ -15501,6 +15520,46 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return {id:"kommen-participle",lemma,...(tense ? {tense} : {}),roles:[head.e,...[role].flat()],
         note:{en:"kommen + Partizip II · the manner of coming (kam angerannt — came running)",ru:"kommen + Partizip II · способ движения (kam angerannt — прибежал)"},
         spans:[head.i,tail].sort((a,b)=>a-b).map(clause.span)};
+    }
+    // bleiben + Partizip II in one part — Der Text blieb erhalten, …, dass der Text erhalten bliebe, Er blieb verschont, Das Haus ist erhalten
+    // geblieben: the group «bleiben + Partizip II mit X» (advisor 23.12). The participle: of an own card (its perfect form) or the only lemma
+    // the external dictionary gives the form; not with an own or external adjective card of the form (Die Tür blieb geschlossen, Er blieb
+    // unverletzt), not as an attribute before a noun (Die erhaltenen Briefe blieben), not an infinitive (Er blieb stehen). A sein of the
+    // clause belongs to geblieben (ist … geblieben — «Perfekt»); any other verb of the part — no group.
+    async function bleibenParticipleGroup(word, context) {
+      const clause = verbalClause(word,context,'bleibenParticipleGroup',clauseBoundaries.verbGroup);
+      if (!clause) return null;
+      const {tokens,selected,start,end,indices} = clause, matches = clause.verbs;
+      const finite = (e,i) => ["Präsens","Präteritum","Konjunktiv II"].find(t => clause.finiteIn(e,i,t)) || null;
+      const heads = indices.flatMap(i => matches(i).filter(e => e.word === "bleiben" && (finite(e,i) || clause.participleOf(e,i))).map(e => ({i,e})));
+      if (heads.length !== 1) return null;
+      const head = heads[0];
+      // (geblieben with a finite sein — the Perfekt of bleiben)
+      const sein = finite(head.e,head.i) ? -1 : indices.find(i => i !== head.i && matches(i).some(e => e.word === "sein" && finite(e,i))) ?? -1;
+      if (!finite(head.e,head.i) && sein < 0) return null;
+      // the participle: one lowercase word of the part, a participle by our card or by the external dictionary
+      const participleAt = async i => {
+        const form = tokens[i][0];
+        if (i === head.i || i === sein || !/^\p{Ll}/u.test(form) || declinedBeforeCapital(clause.sentence,tokens,i)) return null;
+        if ((forms.get(norm(form)) || []).some(e => e.type !== "Verb") || participleAdjectiveCard(form)) return null;
+        const own = matches(i).filter(e => e.type === "Verb" && clause.participleOf(e,i));
+        if (own.length) return new Set(own.map(e => norm(e.word))).size === 1 ? own[0].word : null;
+        if (matches(i).length) return null;
+        let facts = [];
+        try { facts = await lexicalLookup(form,'bleibenParticipleGroup'); } catch (_) { return null; }
+        if (facts.some(g => !g.kind && !g.unresolved && canonicalPos(g.pos) === "Adjektiv" && norm(g.word) === norm(form))) return null;
+        const lemmas = await externalParticipleLemmas(form,facts,'externalParticipleLemmas');
+        return lemmas.size === 1 ? [...lemmas][0] : null;
+      };
+      const found = [];
+      for (const i of indices) { const lemma = await participleAt(i); if (lemma) found.push({i,lemma}); }
+      if (found.length !== 1) return null;
+      const [{i:tail,lemma}] = found;
+      if (![head.i,tail,sein].includes(selected)) return null;
+      if (indices.some(i => ![head.i,tail,sein].includes(i) && clause.competing(i) && !clause.nounToken(i))) return null;
+      const tense = sein >= 0 ? "Perfekt" : ["Präteritum","Konjunktiv II"].find(t => clause.finiteIn(head.e,head.i,t) && !clause.finiteIn(head.e,head.i,"Präsens")) || null;
+      return {id:"bleiben-participle",lemma,...(tense ? {tense} : {}),roles:[head.e,{word:lemma,type:"Verb"}],
+        spans:[head.i,tail,...(sein >= 0 ? [sein] : [])].sort((a,b)=>a-b).map(clause.span)};
     }
     // A modal without an
     // infinitive and with a direction — the verb of motion is left out: wollte heim, Die Kinder müssen fort, wollte er auf den Tisch, Wir
@@ -18532,7 +18591,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // (without a particle the part between marks — und / oder do not cut it: Die leeren und kühlen Gläser stehen dort has stehen; with the
       // particle closing it, und + a finite verb starts another part: Sie leeren die Eimer aus und gehen — reviewer 22.12)
       const {start, end} = partSpanAt(sentence,tokens,i,particleEnd ? FINITE_ALONE_PART : ONLY_FINITE_SLOT_PART);
-      for (let k = start; k <= end; k++) if (k !== i && finiteFormAt(sentence,tokens,k)) return false;
+      // (a declined word right after a determiner or a preposition and before a noun is an attribute, not a finite verb: Sie leeren die
+      // kühlen Gläser aus — advisor 23.12)
+      const attribute = k => k > 0 && declinedBeforeCapital(sentence,tokens,k) &&
+        (DETERMINER_WORD.test(norm(tokens[k-1][0])) || prepositions.has(basePreposition(norm(tokens[k-1][0]))));
+      for (let k = start; k <= end; k++) if (k !== i && finiteFormAt(sentence,tokens,k) && !attribute(k)) return false;
       const next = tokens[i+1];
       const nounAfter = !!next && i+1 <= end && (/^\p{Lu}/u.test(next[0]) || LOWERCASE_DECLINED_WORD.test(next[0]) && !DETERMINER_WORD.test(norm(next[0])) &&
         /^\p{Lu}/u.test(tokens[i+2]?.[0] ?? ""));
@@ -25896,6 +25959,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (p !== v && bisGroupAt(p)) { const rows = bisPairs(verbBase, v, p); if (rows.length) { if (bisGroupHolds(p, v)) links.push({v,p,verbBase,rows,bis:true}); continue; } }
         // (als only for the «regard as» rows — ansehen als + Akkusativ; arbeiten als stays as it was)
         const alsPair = norm(tokens[p][0]) === 'als' && pairs(verbBase,'als').some(r => r[2] === 'Akkusativ');
+        // (a preposition opening a circumposition of its part — von Anfang an, von hier aus — is the frame's, not the verb's: Er fordert von
+        // Anfang an von ihr mehr Geld pairs the second von; advisor 22.12, п. 4а)
+        if (circumpositionOpenerAt(tokens, p, clause.end)) continue;
         if (p === v || zuParticle(p) || adverbialForm(p) || partitiveVon(p) || comingParticiple(v, verbBase) || !pairs(verbBase,prepositionAt(p),v,p).length || !(prepositions.has(norm(tokens[p][0])) || contractionCaseOf(norm(tokens[p][0])) || alsPair)) continue;
         // (the detached particle closing the part is the verb's, no preposition — passt auf das Kind auf)
         if (p === clause.end && detachedParticleAt(v) === norm(tokens[p][0]) && verbBasesAt(v).some(b => b.startsWith(norm(tokens[p][0])) && vpRows(list, b).length > 0)) continue;
@@ -26084,7 +26150,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (the preposition twice in the part — the link goes to the one whose shown case agrees with the pair, when every other one
         // shows another case: Er wartete auf dem Bahnsteig auf den Zug / auf dich; mit dem Mann mit dem Hut — no link)
         // (the verb's own infinitive particle zu right before it is no preposition — sich zum Marktführer zu entwickeln, advisor 2.12)
-        const same = indices.filter(i => prepositionAt(i) === prepositionAt(p) && (i === p || !adverbialForm(i) && !mannerGroupAt(clause.sentence, tokens, clause, i, nounClasses)) && !(i === v - 1 && i !== p && norm(tokens[i][0]) === 'zu') && !(i === clause.end && i !== p && detachedParticleAt(v) === norm(tokens[i][0]) && verbBase.startsWith(norm(tokens[i][0]))));
+        // (a circumposition's preposition is not counted — von Anfang an … von ihr: circumpositionOpenerAt)
+        const same = indices.filter(i => prepositionAt(i) === prepositionAt(p) && (i === p || !adverbialForm(i) && !mannerGroupAt(clause.sentence, tokens, clause, i, nounClasses) &&
+          !circumpositionOpenerAt(tokens, i, clause.end)) && !(i === v - 1 && i !== p && norm(tokens[i][0]) === 'zu') && !(i === clause.end && i !== p && detachedParticleAt(v) === norm(tokens[i][0]) && verbBase.startsWith(norm(tokens[i][0]))));
         // (advisor 6.12, п. 5: one group to each owner — when the case does not decide, the group right after a noun with its own pair on the
         // preposition is the noun's, the other the verb's: Er dachte an die Erinnerung an seine Mutter — denken an, Erinnerung an; the noun's
         // own group right after it stays its own; a group after und / oder with the same case is one with the group before it: Er hielt an dem
@@ -33009,7 +33077,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // an adjective, a noun) or two different chains keeps no chain.
     const VERB_CHAIN_CONSTRUCTIONS = new Set(["modal-group","perfect-group","modal-future","modal-passive","modal-perfect","modal-zu","modal-direction",
       "werden-future-or-passive","werden-future-or-become","werden-future-passive","werden-future-perfect","werden-conditional-perfect","werden-passive","werden-passive-perfect","future-perfect",
-      "external-modal","external-passive","external-perfect","lassen","lassen-infinitive","kommen-participle","perception-infinitive","zu-chain","verb-group"]);
+      "external-modal","external-passive","external-perfect","lassen","lassen-infinitive","kommen-participle","bleiben-participle","perception-infinitive","zu-chain","verb-group"]);
     // A window the verb chain of the part decides (the card of the chain's verb).
     function windowChain(word, context, result) {
       if (!result || result.selected || !(result.candidates || []).length) return result;
