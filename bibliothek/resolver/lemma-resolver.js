@@ -24154,6 +24154,32 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       return keepDecision(result,{...result,candidates:[pick,...result.candidates.filter(c => c !== pick)],selected:pick,preferred:pick,status:'resolved',
         evidence:'rare-plural-second'},{outcome:'selected',rule:'rare-plural-second',reason:`${pick.lemma} / ${rare[0].lemma}`});
     }
+    // (Alena 24.12) a lemma of the outside dictionary only, every meaning of it marked archaic / obsolete / rare / regional there (or a form
+    // note obsolete / archaic: das «dass», pistol), beside our card in a window of the same form, is no choice of the window: it goes to the
+    // other meanings. One reading left — that card, the rare lemma under it (behend → behände, Günstige Preise → der Preis); more left — the
+    // window of them, without it. Only with our card in the window (Pistolen: pistol / pistole of the outside dictionary alone stay as
+    // before). Run once on the final result, after every form step has left the window open (reviewer 24.12).
+    const RARE_OUTSIDE_LABELS = new Set(["archaic","obsolete","rare","regional"]);
+    const bareLemma = c => norm(String(c.lemma || "")).replace(/^sich\s+/u, "");
+    function rareOutsideLemma(c, ownLemmas) {
+      if (c.source !== 'fallback' || ownLemmas.has(bareLemma(c))) return false;
+      if (["obsolete","archaic"].includes(c.formOf?.kind)) return true;
+      const labels = c.meaningLabels?.en || {}, meanings = c.meanings || [];
+      return meanings.length > 0 && meanings.every(m => (labels[m] || []).some(l => RARE_OUTSIDE_LABELS.has(l)));
+    }
+    function rareOutsideOther(result) {
+      const list = result?.candidates || [];
+      if (!result || result.status !== 'ambiguous' || result.selected || list.length < 2) return result;
+      const own = list.filter(c => c.source === 'main');
+      if (!own.length) return result;
+      const ownLemmas = new Set(own.map(bareLemma));
+      const rare = list.filter(c => rareOutsideLemma(c, ownLemmas));
+      if (!rare.length) return result;
+      const rest = list.filter(c => !rare.includes(c));
+      if (rest.length === 1) return keepDecision(result,{...result,candidates:[rest[0],...rare],selected:rest[0],preferred:rest[0],status:'resolved',
+        evidence:'rare-outside-other'},{outcome:'selected',rule:'rare-outside-other',reason:rare.map(c => c.lemma).join(' / ')});
+      return keepDecision(result,{...result,candidates:rest},{outcome:'needs-choice',rule:'rare-outside-other'});
+    }
     function pluralOverBareRecord(word, context, result) {
       const list = result?.candidates || [];
       if (!result || result.status !== 'ambiguous' || list.length < 2) return result;
@@ -34428,7 +34454,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const one=others.length===1?others[0]:null;
         return keepDecision(r,{...r,candidates:others,selected:one,preferred:one,status:one?'resolved':others.length?'ambiguous':'unresolved',evidence:'capital-only-verb-form'},
           {outcome:one?'selected':'needs-choice',rule:null});};
-      const pending=hyphenEllipsis(word,context).then(e=>e?ellipsis(e):pipeline(word,context)).then(capitalVerb).then(capsRun).then(capitalOnlyVerb);
+      const pending=hyphenEllipsis(word,context).then(e=>e?ellipsis(e):pipeline(word,context)).then(capitalVerb).then(capsRun).then(capitalOnlyVerb).then(rareOutsideOther);
       // a word nothing found — or only the window of its splits (word-formation-ways): the enrichment may find its whole Russian record
       // (Russian interface only)
       const wholeRu=async result=>{try{const T=typeof window!=='undefined'&&window.BibliothekRussianTranslations;
