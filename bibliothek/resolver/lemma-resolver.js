@@ -28145,10 +28145,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // ge (übergegangen; übergeben stays).
     const DOUBLE_PARTICLES = new Set(["über","um","durch","unter","hinter","wider","wieder","voll"]);
     // Does this joined form show a separable verb (particle + rest of the lemma)? An always-separable particle — yes; a particle that also
-    // makes inseparable verbs — only a participle with ge right after it (durchgestrichen; a ge-stem needs a second ge: übergegangen).
+    // makes inseparable verbs — only a participle with ge or a zu-infinitive with zu right after it (durchgestrichen, durchzublättern; a
+    // ge- / zu-stem needs a second ge / zu: übergegangen, überzuzuckern).
     function joinedSeparable(particle, form, lemmaRest) {
       if (!DOUBLE_PARTICLES.has(particle)) return true;
       const rest = form.startsWith(particle) ? form.slice(particle.length) : "";
+      // (zu right after the particle is the split too — durchzublättern, unterzubringen; an inseparable verb writes zu apart: zu
+      // durchschwimmen; a stem that itself begins with zu needs a second zu: überzuzuckern; tests chat 22.12, advisor 24.12)
+      if (rest.startsWith("zu") && (!lemmaRest.startsWith("zu") || rest.startsWith("zuzu"))) return true;
       return rest.startsWith("ge") && (!lemmaRest.startsWith("ge") || rest.startsWith("gege"));
     }
     // inside a verb group (durfte … aufwecken, ward aufgetan, wäre aufgegangen) the
