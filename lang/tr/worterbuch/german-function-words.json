@@ -20,13 +20,6 @@
   "_src": "a794ab08",
   "_src_reader": "97f897f1"
  },
- "function-004": {
-  "translation_tr": "son; geçen",
-  "example_tr": "Bu son otobüs.",
-  "usage_note_tr": "Zaman için — “geçen”: letzte Woche — geçen hafta, letztes Jahr — geçen yıl. Geriye kalan son şey: mein letztes Geld — son param. Eksiz biçimi yoktur: her zaman letzte, letzter …",
-  "_src": "a41b2867",
-  "_src_reader": "4c327757"
- },
  "function-005": {
   "translation_tr": "ah!, of!; (ach so) ha, demek öyle",
   "example_tr": "Ah, ne güzel!",

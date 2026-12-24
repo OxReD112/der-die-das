@@ -816,8 +816,8 @@
     "word": "letzte",
     "translation_ru": "последний; прошлый",
     "translation_en": "last; previous",
-    "usage_note_ru": "Обычно перед существительным: der letzte Bus, letzte Woche.",
-    "usage_note_en": "Usually before a noun: der letzte Bus, letzte Woche.",
+    "usage_note_ru": "О времени — «прошлый»: letzte Woche — на прошлой неделе, letztes Jahr — в прошлом году. Последний оставшийся: mein letztes Geld — мои последние деньги. Формы без окончания нет: всегда letzte, letzter …",
+    "usage_note_en": "With time expressions — last: letzte Woche — last week, letztes Jahr — last year. Remaining: mein letztes Geld — the last of my money. There is no form without an ending: always letzte, letzter …",
     "example_de": "Letzte Woche hatten wir viel Arbeit.",
     "example_ru": "На прошлой неделе у нас было много работы.",
     "example_en": "Last week we had a lot of work.",
@@ -828,6 +828,9 @@
       "letztes",
       "letzten",
       "letztem"
+    ],
+    "alias_ids": [
+      "function-004"
     ]
   },
   {

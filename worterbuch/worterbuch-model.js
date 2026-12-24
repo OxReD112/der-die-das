@@ -95,13 +95,13 @@
   const FILES = Object.freeze([
     { file: "german-nouns.json", version: "202612231449-wn-z396-split-bad23-data-1", type: "noun" },
     { file: "german-verbs.json", version: "202612231251-wn-z397-note-meanings-1", type: "verb" },
-    { file: "german-adjectives.json", version: "202612231621-wn-z402-verkehrt-halt-1", type: "adjective" },
+    { file: "german-adjectives.json", version: "202612241542-wn-z406-letzte-alias-1", type: "adjective" },
     { file: "german-adverbs.json", version: "202612231621-wn-z403-aber-partikel-1", type: "adverb" },
     { file: "german-conjunctions.json", version: "202612221921-wn-z393-uk-review-fixes-1", type: "conjunction" },
     { file: "german-pronouns.json", version: "202612231251-wn-z395-lang-review-fixes-1", type: "pronoun" },
     { file: "german-prepositions.json", version: "20261206-zzzzzz-z317b-als-2", type: "preposition" },
     // function words: each card keeps its own type (particle, adverb …); those for the book reader only are worterbuch_hidden
-    { file: "german-function-words.json", version: "20261126-wn-x246-function-hidden-2", type: null },
+    { file: "german-function-words.json", version: "202612241542-wn-z406-letzte-alias-1", type: null },
     { file: "german-adjective-adverbs.json", version: "202612231251-wn-z395-lang-review-fixes-1", type: "adjective" },
     // E1 (22.10.2026, user): expression cards (vor sich hin) are shown here too; a missing file is no expressions.
     { file: "german-expressions.json", version: "202612240300-expr-p87", type: "expression", optional: true }
