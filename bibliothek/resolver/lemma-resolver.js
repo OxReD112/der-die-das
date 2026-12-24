@@ -5159,8 +5159,15 @@ function apostropheText(text) {
             // Leben und schließ dich mir an, brauch's nur recht wohl und trau dir nicht zuviel)
             Array.from({length:previous.end-previous.start+1},(_,k)=>previous.start+k).some(i=>analyses[i].some(r=>r.kind==='finite'&&r.person&&
               subjects(previous,r.person,false).some(x=>x.index!==null&&['ich','er','sie','wir'].includes(words[x.index]))));
+          // (the next imperative of a row — past und / oder, a lower-case word with an imperative reading — owns what follows it: an
+          // imperative before it takes neither a particle nor a reflexive pronoun after it — Sitz still und halt dich fest!: festhalten and
+          // dich are halt's; advisor 24.12)
+          const rowNext=Array.from({length:Math.max(0,clause.end-v)},(_,k)=>v+1+k).find(k=>(words[k]==='und'||words[k]==='oder')&&k+1<=clause.end&&
+            /^\p{Ll}/u.test(tokens[k+1][0])&&analyses[k+1].some(r=>r.kind==='imperative'));
+          const pastRow=rowNext!==undefined&&!Array.from({length:rowNext-v-1},(_,k)=>v+1+k).some(k=>reflexivePronouns.has(words[k]));
           for(const a of rows) {
             if(a.kind==='imperative'&&sharedSubject)continue;
+            if(a.kind==='imperative'&&pastRow)continue;
             // A weak -te form is Präteritum and Konjunktiv II at once; the reflexive group takes Präteritum.
             if(a.kind==='finite'&&a.tense==='Konjunktiv II'&&rows.some(r=>r.kind==='finite'&&r.tense==='Präteritum'&&r.base===a.base&&r.person===a.person))continue;
             // Copulas/auxiliaries alone do not establish a lexical reflexive verb.
@@ -21139,7 +21146,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         if (!f.nouns.length || !f.verbs.length || !/^[A-ZÄÖÜ]/u.test(f.word) || !f.startsUtterance) return undefined;
         const {tokens,index,end,sentence,word} = f;
         const next = norm(tokens[index+1]?.[0]);
-        const closing = sentence.slice(tokens[end].index+tokens[end][0].length).match(/^[\s«»“”"'‘’)]*([!?])/u);
+        // (a part closed by und / oder and a second imperative, the utterance ending in ! — a lower-case verb word with nothing else of its
+        // own (a verb form has no entry of its own: hör), or a word with a particle card and a pronoun right after it — a determiner is no
+        // proof: Ruhe da hinten und bitte keine Fragen! —: Sitz still und warte!, Sitz still und halt dich fest!; not Ende gut
+        // und alles gut!, Feuer frei und los!; advisor 24.12, reviewer)
+        const second = end + 2, secondEntries = second < tokens.length ? f.matches(second) : [];
+        const secondImperative = second < tokens.length && /^(?:und|oder)$/u.test(norm(tokens[end+1][0])) && /^\p{Ll}/u.test(tokens[second][0]) &&
+          (secondEntries.length === 0 || secondEntries.some(e => e.type === "Verb")) && (secondEntries.every(e => ["Verb", "Nomen"].includes(e.type)) ||
+            /^(?:mich|dich|sich|uns|euch|ihn|es|sie|mir|dir|ihm|ihr)$/u.test(norm(tokens[second+1]?.[0] ?? "")));
+        const closing = sentence.slice(tokens[end].index+tokens[end][0].length).match(/^[\s«»“”"'‘’)]*([!?])/u) ||
+          secondImperative && sentence.slice(tokens[end].index+tokens[end][0].length).match(/^\s+(?:und|oder)\s+\p{Ll}[^.?!;:]*(!)/u);
         const pronounNext = index < end && ["du","ihr","sie","wir","er","es","man"].includes(next);
         // Is the word an imperative of the candidate?
         const imperative = c => (verbAnalyses.get(norm(word)) || []).some(a => a.kind === "imperative" && a.entry?.id === c.dictionaryId);
@@ -37188,10 +37204,20 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // pronoun right after it — Y alone may be its subject (Warte und Papa holt dich ab); a plural verb (Warte und Turm stehen) or a
     // pronoun subject after it (Sitz und Stimme hat er) — X belongs to the pair.
     async function singularVerbAfterPair(sentence, tokens, at) {
-      // (Y may be two or three capitals in a row with nothing between: Onkel Paul, Frau Müller — not past a point: Frau Dr. Müller)
-      let v = at + 3;
-      while (v < tokens.length && v <= at + 4 && /^\p{Lu}/u.test(tokens[v][0]) && !/[^\s]/u.test(tokenGap(sentence, tokens, v - 1, v))) v++;
-      if (v >= tokens.length || /[^\s]/u.test(tokenGap(sentence, tokens, v - 1, v)) || /^\p{Lu}/u.test(tokens[v][0])) return false;
+      // (Y may be two or three capitals in a row with nothing between: Onkel Paul, Frau Müller; a title abbreviation with its point is a
+      // word of the name — Frau Dr. Müller, Herr Prof. Schmidt —, and so is a lower-case abbreviation with its point right after it:
+      // Frau Dr. med. Müller; advisor 24.12)
+      let v = at + 2, words = 0;
+      // (titleAt: a title abbreviation with its point, or a lower-case abbreviation with its point after one — Dr. rer. nat.)
+      const titleAt = k => k + 1 < tokens.length && /^\.\s+$/u.test(tokenGap(sentence, tokens, k, k + 1)) && (NAME_TITLE_ABBREVIATIONS.has(norm(tokens[k][0])) ||
+        /^\p{Ll}/u.test(tokens[k][0]) && k >= 1 && titleAt(k - 1));
+      const joined = k => !/[^\s]/u.test(tokenGap(sentence, tokens, k - 1, k)) || titleAt(k - 1);
+      while (v + 1 < tokens.length && (titleAt(v) || /^\p{Lu}/u.test(tokens[v][0]) && words < 3) && joined(v + 1)) {
+        if (!titleAt(v)) words++;
+        v++;
+        if (!titleAt(v) && !/^\p{Lu}/u.test(tokens[v][0])) break;
+      }
+      if (v >= tokens.length || v === at + 2 || !joined(v) || /^\.\s+$/u.test(tokenGap(sentence, tokens, v - 1, v)) || /^\p{Lu}/u.test(tokens[v][0])) return false;
       // (a lower-case form: a noun of that spelling does not count — Warte und Papa macht das)
       if ((forms.get(norm(tokens[v][0])) || []).some(e => !["Verb", "Nomen"].includes(e.type))) return false;
       const persons = new Set((await tokenAnalyses(tokens[v][0], undefined, 'imperativeBeforeVerb')).filter(a => a.kind === "finite").map(a => a.person));
@@ -37229,8 +37255,21 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (at > 0 && (!GAP_SENTENCE_OPEN_BRACKET_DASHES_ELLIPSIS_QUOTES_ALL.test(before) || /,/u.test(before) && !/,\s*[»„“"‚‹']\s*$/u.test(before))) return null;
       if ([at, at + 1].some(k => /[^\s]/u.test(tokenGap(sentence, tokens, k, k + 1)))) return null;
       const second = tokens[at + 2][0];
-      // (a noun of that spelling does not count — a lower-case word: Sitz und pass auf!)
-      if (!/^\p{Ll}/u.test(second) || (forms.get(norm(second)) || []).some(e => !["Verb", "Nomen"].includes(e.type))) return null;
+      // (a noun of that spelling does not count — a lower-case word: Sitz und pass auf!; nor a particle or adverb card: a modal particle
+      // does not open the part after und — Sitz und halt still! —, unless a finite verb follows it there: Komm und schon bist du da; advisor 24.12)
+      if (!/^\p{Ll}/u.test(second)) return null;
+      // (a word with a particle or adverb card of its own is the verb only with a sign of form: a pronoun right after it, or the part closed
+      // by a particle that makes a verb with it — halt … still: stillhalten; not Ruhe und bitte keine Fragen!, Platz und bitte leise!; reviewer 24.12)
+      if ((forms.get(norm(second)) || []).some(e => !["Verb", "Nomen"].includes(e.type))) {
+        const after = tokens[at + 3];
+        const pronounAfter = after && /^(?:mich|dich|sich|uns|euch|ihn|es|sie|mir|dir|ihm|ihr)$/u.test(norm(after[0]));
+        let last = at + 2;
+        while (last + 1 < tokens.length && !/[.!?;:,]/u.test(tokenGap(sentence, tokens, last, last + 1))) last++;
+        const particleVerb = last > at + 2 && /^\p{Ll}/u.test(tokens[last][0]) &&
+          (await tokenAnalyses(second, undefined, 'imperativeBeforeVerb')).some(a => a.kind === "imperative" && a.base &&
+            (forms.get(norm(tokens[last][0]) + norm(a.base)) || []).some(e => e.type === "Verb"));
+        if (!pronounAfter && !particleVerb) return null;
+      }
       const imperatives = async w => (await tokenAnalyses(w, undefined, 'imperativeBeforeVerb')).filter(a => a.kind === "imperative");
       // (a pronoun right after it stops the row only as the subject of a finite reading of that word — Gebt und nehmt ihr?; after an
       // imperative alone it is an object or the imperative's own du: Sitz und gib ihr das Buch!, Sitz und gib du ihm das Buch!; advisor 23.12)
