@@ -214,7 +214,7 @@ window.VV_TABLE = {
         means: { en: "the result of an action: how the thing is now (was then)", ru: "результат действия: какая вещь сейчас (была тогда)" },
         ex: "Die Tür *ist* schon _geschlossen_.",
         also: {
-          label: { en: "Compare", ru: "Сравните" },
+          label: { en: "Compare", ru: "Сравни" },
           en: "Being done right now → werden: *Die Tür wird gerade geschlossen.*",
           ru: "Делают прямо сейчас → werden: *Die Tür wird gerade geschlossen.*"
         }
@@ -284,7 +284,7 @@ window.VV_TABLE = {
         ex: "Ich *habe* _Angst_.",
         perfekt: { pattern: "haben + gehabt", ex: "Ich habe Angst *gehabt*." },
         also: {
-          label: { en: "Compare", ru: "Сравните" },
+          label: { en: "Compare", ru: "Сравни" },
           en: "When the feeling starts → bekommen: *Ich bekomme Angst.*",
           ru: "Когда чувство только появляется → bekommen: *Ich bekomme Angst.*"
         }
@@ -318,7 +318,7 @@ window.VV_TABLE = {
         blocks: [["bekommen", "verb"], [T.thing, "part"]],
         means: { en: "get, receive", ru: "получать" },
         ex: "Ich *bekomme* _einen Kaffee_, bitte.",
-        perfekt: { pattern: "haben + bekommen (no ge-)", ex: "Ich habe einen Brief *bekommen*." }
+        perfekt: { pattern: "haben + bekommen", ex: "Ich habe einen Brief *bekommen*." }
       },
       {
         tag: { en: "start to feel", ru: "начать чувствовать" },
@@ -328,7 +328,7 @@ window.VV_TABLE = {
         means: { en: "a feeling starts", ru: "чувство появляется" },
         ex: "Im Dunkeln *bekomme* ich _Angst_.",
         also: {
-          label: { en: "Compare", ru: "Сравните" },
+          label: { en: "Compare", ru: "Сравни" },
           en: "Already there → haben: *Ich habe Angst.*",
           ru: "Чувство уже есть → haben: *Ich habe Angst.*"
         }

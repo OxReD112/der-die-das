@@ -414,7 +414,7 @@ window.VV_FORMS = {
   },
   lassen: {
     lasse: "Präsens (ich)", lässt: "Präsens (du, er, sie, es)", lasst: "Imperativ (ihr) · Präsens (ihr)", lassen: "Infinitiv · Präsens (wir, sie)",
-    ließ: "Präteritum (ich, er)", ließt: "Präteritum (ihr)", ließen: "Präteritum (wir, sie)", gelassen: "Partizip II",
+    ließ: "Präteritum (ich, er)", ließest: "Präteritum (du)", ließt: "Präteritum (ihr)", ließen: "Präteritum (wir, sie)", gelassen: "Partizip II",
     lass: "Imperativ (du)", ließe: "Konjunktiv II"
   },
   sein: {
@@ -568,7 +568,7 @@ window.VV_USE_PAIRS = {
     "bekommen>haben": { only: ["catch"], lines: [L.angstBek, L.angstHab] },
     "lassen>bekommen": { only: ["haveDone"], lines: [L.lassArr, L.bekGet] },
     "bekommen>lassen": { only: ["getDone"], lines: [L.bekGet, L.lassArr] },
-    "lassen>haben": { only: ["haveDone"], lines: [{ en: "*have* something done = **lassen**, not haben", ru: "англ. *have* something done = **lassen**, не haben" }] },
+    "lassen>haben": { only: ["haveDone"], lines: [{ en: "*have* something done = **lassen**, not haben", ru: "попросить кого-то сделать за тебя = **lassen**, не haben" }] },
     "sein>haben": [
       { only: ["pastHelper"], lines: [L.seinPerf, L.habenPerf] },
       { only: ["canBeDone"], lines: [L.seinZuCan, L.habenZuMust] }

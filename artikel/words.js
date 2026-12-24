@@ -4690,8 +4690,8 @@ window.WORDS = [
       "en": "-AGE ENDING"
     },
     "explanation": {
-      "ru": "Слова на -age (французские, читается «-аж») — женского рода.",
-      "en": "Nouns ending in -age (French, pronounced \"-ahzh\") are feminine."
+      "ru": "Слова на -age (французские, читается «-аже») — женского рода.",
+      "en": "Nouns ending in -age (French, pronounced \"-ahzhuh\") are feminine."
     },
     "examples": [
       "die Garage",
@@ -4717,8 +4717,8 @@ window.WORDS = [
       "en": "-AGE ENDING"
     },
     "explanation": {
-      "ru": "Слова на -age (французские, читается «-аж») — женского рода.",
-      "en": "Nouns ending in -age (French, pronounced \"-ahzh\") are feminine."
+      "ru": "Слова на -age (французские, читается «-аже») — женского рода.",
+      "en": "Nouns ending in -age (French, pronounced \"-ahzhuh\") are feminine."
     },
     "examples": [
       "die Garage",
@@ -4744,8 +4744,8 @@ window.WORDS = [
       "en": "-AGE ENDING"
     },
     "explanation": {
-      "ru": "Слова на -age (французские, читается «-аж») — женского рода.",
-      "en": "Nouns ending in -age (French, pronounced \"-ahzh\") are feminine."
+      "ru": "Слова на -age (французские, читается «-аже») — женского рода.",
+      "en": "Nouns ending in -age (French, pronounced \"-ahzhuh\") are feminine."
     },
     "examples": [
       "die Garage",
@@ -4771,8 +4771,8 @@ window.WORDS = [
       "en": "-AGE ENDING"
     },
     "explanation": {
-      "ru": "Слова на -age (французские, читается «-аж») — женского рода.",
-      "en": "Nouns ending in -age (French, pronounced \"-ahzh\") are feminine."
+      "ru": "Слова на -age (французские, читается «-аже») — женского рода.",
+      "en": "Nouns ending in -age (French, pronounced \"-ahzhuh\") are feminine."
     },
     "examples": [
       "die Garage",
@@ -4798,8 +4798,8 @@ window.WORDS = [
       "en": "-AGE ENDING"
     },
     "explanation": {
-      "ru": "Слова на -age (французские, читается «-аж») — женского рода.",
-      "en": "Nouns ending in -age (French, pronounced \"-ahzh\") are feminine."
+      "ru": "Слова на -age (французские, читается «-аже») — женского рода.",
+      "en": "Nouns ending in -age (French, pronounced \"-ahzhuh\") are feminine."
     },
     "examples": [
       "die Garage",
