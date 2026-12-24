@@ -19750,6 +19750,19 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (/^(?:dessen|deren)$/u.test(next || "") && !(group.readings && group.det !== null &&
           agreeingFeatures(determinerFeatures(tokens[group.det][0],{genitiveRelative:true}) || [],group,governed).length))
         group = await nounGroupAfter(sentence,tokens,index,{determiner:true,consumer:'prepositionChoice'});
+      // (no noun group read after the preposition — a head our data do not know (aus dem N - Ethylcarbazol, in die US - Charts), an old
+      // dative (aus dem Jahre), a quantifier (aus allen Kräften zu schreien) — but a determiner word in a case of the preposition right after
+      // it and a capital word one or two words later, all joined, not an adjective of ours as a noun (mit der Kranke, aus der Neue), no
+      // finite verb right after that word (Der Alte stieg aus der Neue stieg ein), no verb of the sentence pairing the preposition and no
+      // conjunction card: the preposition before its own group; advisor 24.12)
+      const headAt = [index+2,index+3].find(k => tokens[k] && /^\p{Lu}/u.test(tokens[k][0]) && joinedTokens(sentence,tokens,index+1,k));
+      const determinerGroupAhead = !(group.readings && group.det !== null) && next && DETERMINER_WORD.test(next) &&
+        joinedTokens(sentence,tokens,index,index+1) && headAt !== undefined &&
+        (determinerFeatures(tokens[index+1][0]) || []).some(f => governed.has(f.case)) &&
+        !(forms.get(norm(tokens[headAt][0])) || []).some(e => e.type === "Adjektiv") &&
+        !(tokens[headAt+1] && joinedTokens(sentence,tokens,headAt,headAt+1) && /^\p{Ll}/u.test(tokens[headAt+1][0]) && finiteVerbToken(tokens[headAt+1])) &&
+        !separated.some(pair => pair.construction?.spans?.some(span => span.start === tokens[index].index));
+      if (determinerGroupAhead && !conjunctions.length) return {...prep,evidence:'preposition-before-determiner-group'};
       let caseMismatch = false;
       if (group.readings && group.det !== null) {
         const features = determinerFeatures(tokens[group.det][0],{genitiveRelative:true}) || [];
