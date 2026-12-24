@@ -355,11 +355,15 @@
       const plain = String(f.lemma || ""), surface = String(last?.surface || "");
       const word = f.number === "plural" && last?.lemma && surface && plain.toLowerCase().endsWith(surface.toLowerCase())
         ? plain.slice(0, plain.length - surface.length) + String(last.lemma).toLowerCase() : plain;
-      try {
-        if (!word || !["noun","adj","verb"].includes(pos) || !(await hasWhole(word,"ru"))) return null;
-        const result = plainMeanings(await lookup(word,pos));
-        return result ? {word,pos:f.pos,meanings:result.meanings,result} : null;
-      } catch (_) { return null; }
+      // (a last part declined like an adjective: the record of the base in -e or of its strong form in -er — Tabellenletzter)
+      for (const spelling of f.adjectivalHead && word ? [word, word + "r"] : [word]) {
+        try {
+          if (!spelling || !["noun","adj","verb"].includes(pos) || !(await hasWhole(spelling,"ru"))) continue;
+          const result = plainMeanings(await lookup(spelling,pos));
+          if (result) return {word:spelling,pos:f.pos,meanings:result.meanings,result};
+        } catch (_) { /* the next spelling */ }
+      }
+      return null;
     };
     // the window of a word's splits (Volksfest + Platz / Volk(s) + Festplatz; evidence word-formation-ways): the choice of the splits is the
     // same in every language — the Russian interface only shows the whole Russian record of the word, when there is one (Festspielhaus

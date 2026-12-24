@@ -1640,6 +1640,19 @@ function apostropheText(text) {
       await warm(headSpellings(s, noun, min));
       if (noun) {
         let rs = (await readings(s, ['Nomen'])).filter(r => !r.gerund);
+        // A noun declined like an adjective as the last part, a masculine and feminine pair (der Reichstagsabgeordnete, ein
+        // Reichstagsabgeordneter, dem Aufsichtsbeamten — dict.adjectivalPairBase of the base in -e): named by its base, its ending for the
+        // determiner to give the gender and number. Only when every noun reading of the spelling is of that word (Gasarmen — Arme of Arm
+        // keeps its noun), and after a dative determiner only in -en (auf dem Klostergute: the old dative of das Gut, not der Gute).
+        const adjectivalEnding = /^(\p{L}{3,}?)(e|en|er|em)$/u.exec(s);
+        if (adjectivalEnding && dict.adjectivalPairBase && (!dative || adjectivalEnding[2] === 'en')) {
+          const stem = adjectivalEnding[1], base = stem + 'e';
+          if (rs.every(r => norm(r.lemma) === base || norm(r.lemma) === base + 'r') && await dict.adjectivalPairBase(base)) {
+            const [r] = await withRu([...await readings(base, ['Nomen']), ...await readings(base + 'r', ['Nomen'])].filter(x => !x.gerund).sort(ownFirst));
+            // (the part named by its base in -e: Abgeordnete, not the external dictionary's Abgeordneter)
+            if (r) return [{...r, lemma:base.charAt(0).toUpperCase() + base.slice(1), form:false, number:null, adjectivalHead:{stem, ending:adjectivalEnding[2]}}];
+          }
+        }
         // the dative plural in -n of a plural in -e / -er / -el (Silberringen — Ringe, den Gebieten — Gebiete; not after -n)
         if (!rs.length && /[^n]n$/u.test(s)) rs = (await readings(s.slice(0, -1), ['Nomen'])).filter(r => !r.gerund && r.form && r.number === 'plural').map(r => ({...r, dativePlural: true}));
         // A nominalized infinitive as the last part (das Treppensteigen, Kartoffelschälen = Kartoffel + schälen), its gender das, by
@@ -1998,7 +2011,7 @@ function apostropheText(text) {
         // (not a bound part, a numeral, a half-suffix, a place before -er: Kreuzburg + -er)
         if (p.bound || p.half || p.numeral || p.pos === 'Name') continue;
         // (a last part declined like an adjective keeps its reading: Bündnis + Grüne, Kolonial + Beamte)
-        if (last && dict.adjectivalNoun && await dict.adjectivalNoun(norm(p.lemma))) continue;
+        if (last && (p.adjectivalHead || dict.adjectivalNoun && await dict.adjectivalNoun(norm(p.lemma)))) continue;
         const rs = last ? heads : await modifier(piece, k ? 4 : 3, !k && !!ctx.closedFirst);
         if (nameHeads?.has(headLemma) && k === n - 2) {
           let name = null;
@@ -6610,6 +6623,21 @@ function apostropheText(text) {
           const row = groups.flatMap(g => g.inflections || []).find(i => i.pos === "verb" && norm(String(i.form || "")) === s && (i.tags || []).includes("participle") && (i.tags || []).includes("present"));
           return row ? String(row.lemma) : null;
         },
+        // a base in -e of a noun declined like an adjective as a masculine and feminine pair (der / die Abgeordnete — ein Abgeordneter):
+        // our card with the mixed declension or the external dictionary's adjectival noun of its strong masculine in -er; not with a noun of
+        // the base or of its form in -er declined otherwise — our card (die Weise, das Alter), a neuter card (das Deutsche), an ordinary noun
+        // of the external dictionary (die Taube «голубь», der Gläubiger «кредитор») — nor a feminine alone (die Konstante: no noun Konstanter)
+        adjectivalPairBase:async base => {
+          const own = (lemmas.get(base) || []).filter(e => e.type === "Nomen" && e.article), strong = base + "r";
+          if (own.some(e => e.article === "das" || !declinedAsAdjective(e))) return false;
+          if ((lemmas.get(strong) || []).some(e => e.type === "Nomen" && e.article)) return false;
+          try {
+            const nounGroups = async w => ((await fallback.lookupFacts(w)).groups || []).filter(g => g.pos === "noun" && !g.kind && norm(String(g.word || "")) === w);
+            const [ofBase, ofStrong] = [await nounGroups(base), await nounGroups(strong)];
+            if ([...ofBase, ...ofStrong].some(g => !g.noun?.adjectival || g.noun.plainToo)) return false;
+            return own.some(e => declinedAsAdjective(e,{mixedOnly:true})) || ofStrong.length > 0;
+          } catch (_) { return false; }
+        },
         // a noun declined like an adjective (der Beamte, der Grüne): our card (declinedAsAdjective) or a record of the external dictionary
         adjectivalNoun:async s => {
           if ((lemmas.get(s) || []).some(e => e.type === "Nomen" && declinedAsAdjective(e,{mixedOnly:true}))) return true;
@@ -7032,7 +7060,20 @@ function apostropheText(text) {
       let formation, lemma, gender = null, number = null, twinOther = null;
       if (found.compound) {
         const parts = found.compound.parts, head = parts.at(-1), at = found.compound.at.at(-1);
-        if (noun) {
+        if (noun && head.adjectivalHead) {
+          // a head declined like an adjective: the determiner and the ending give the gender and number (adjectivalNoun), its base in -e
+          const g = adjectivalNoun(ctx, head.adjectivalHead.ending);
+          // our cards of its masculine and feminine (der / die Vorsitzende): the one of the gender the determiner gives, else both named
+          const cards = (lemmas.get(norm(head.lemma)) || []).filter(e => e.type === "Nomen" && e.article && norm(e.word) === norm(head.lemma));
+          const ofGender = cards.filter(e => e.article === g.gender);
+          if (ofGender.length === 1) cardOfPart(head, ofGender[0]);
+          else if (cards.length > 1) nameTwins(head, cards);
+          else if (cards.length === 1) cardOfPart(head, cards[0]);
+          head.surface = head.adjectivalHead.stem + 'e';
+          lemma = capitalise(w.slice(0,at) + head.surface);
+          number = g.number;
+          gender = g.gender || "der/die";
+        } else if (noun) {
           // The head's gender only when it is one (die Heide / der Heide, das / die Steuer: no card).
           const ownGenders = head.infinitiveNoun ? new Set(["das"]) : new Set((lemmas.get(norm(head.lemma)) || []).filter(e => e.type === "Nomen" && e.article).map(e => e.article));
           // An own card decides alone (das Foto, der Laden); without one, an external record of two genders gives no card.
@@ -7130,7 +7171,7 @@ function apostropheText(text) {
           const twins = p.source === "main" && p.pos === "Nomen" && !p.stem ? firstPartTwins(p, written) : null;
           if (twins) twins.length === 1 ? cardOfPart(p, twins[0]) : nameTwins(p, twins);
         }
-        formation = {kind:"compound",parts:parts.map(part),half:(!noun || found.compound.maybeName) && head.half ? head.text : null,...(found.compound.maybeName ? {maybeName:true} : {}),...(found.compound.noSign ? {noSign:true} : {}),
+        formation = {kind:"compound",parts:parts.map(part),...(head.adjectivalHead && noun ? {adjectivalHead:true} : {}),half:(!noun || found.compound.maybeName) && head.half ? head.text : null,...(found.compound.maybeName ? {maybeName:true} : {}),...(found.compound.noSign ? {noSign:true} : {}),
           ...(found.compound.englishOnly ? {englishOnly:true} : {})};
         // «maybe a name»: no article of its own (a place or a person — not «das Dorf» of the sentence)
         // (a contraction as the only sign must agree with the gender of the last part: zur Rosenwald (zu der, Wald is der) is no common noun —

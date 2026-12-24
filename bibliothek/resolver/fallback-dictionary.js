@@ -516,6 +516,8 @@
     }));
     const adjectival = decls.some(d => d.split("|").slice(0, 4).some(cell => { const alts = cell.split("/").map(a => a.replace(/^\d+/u, ""));
       return alts.length > 1 && alts.some(a => /[rm]$/u.test(a)) && alts.some(a => /n$/u.test(a)); }));
+    // (a table of an ordinary noun beside it — one record of two words: Gläubiger «believer» declined like an adjective, «creditor» not)
+    const plainToo = adjectival && decls.some(d => d.split("|").length === 8 && !d.split("|").slice(0, 4).some(cell => cell.split("/").length > 1));
     const marked = meaningGenders.filter(Boolean);
     let gender = null;
     if (marked.length) { const kinds = new Set(marked); gender = kinds.size === 1 && /^[mfn]$/u.test(marked[0]) ? marked[0] : null; }
@@ -527,7 +529,7 @@
     const article = !adjectival && !closed && !nominalized && lower.length > 2 && gender ? {m:"der",f:"die",n:"das"}[gender] : null;
     // (adjectival: a noun declined like an adjective — der Beamte, ein Beamter — whose article the determiner gives)
     return article || singular.size || plural.size ? {article, singular:[...singular], plural:[...plural], ...(Object.keys(cases).length ? {cases} : {}),
-      ...(adjectival ? {adjectival:true} : {})} : null;
+      ...(adjectival ? {adjectival:true} : {}), ...(plainToo ? {plainToo:true} : {})} : null;
   }
   // Evidence belongs to the clicked spelling, not to permanent dictionary cards.
   function noteReferencesLemma(note,lemma) {
