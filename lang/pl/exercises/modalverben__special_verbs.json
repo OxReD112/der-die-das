@@ -1140,9 +1140,9 @@
   ]
  },
  {
-  "en": "dürftest — 'probably (not) allowed' (an assumption).",
-  "ru": "dürftest — «скорее всего, (не) разрешено» (предположение).",
-  "pl": "dürftest — „najprawdopodobniej (nie) wolno” (przypuszczenie).",
+  "en": "dürftest — hypothetical: 'would (not) be allowed'.",
+  "ru": "dürftest — условно: «было бы (не) разрешено».",
+  "pl": "dürftest — warunkowo: „(nie) byłoby wolno”.",
   "at": [
    "f2fd2832"
   ]
@@ -1172,9 +1172,9 @@
   ]
  },
  {
-  "en": "dürfte — 'probably (not) allowed' (an assumption).",
-  "ru": "dürfte — «скорее всего, (не) разрешено» (предположение).",
-  "pl": "dürfte — „najprawdopodobniej (nie) wolno” (przypuszczenie).",
+  "en": "dürfte — hypothetical: 'would (not) be allowed'.",
+  "ru": "dürfte — условно: «было бы (не) разрешено».",
+  "pl": "dürfte — warunkowo: „(nie) byłoby wolno”.",
   "at": [
    "04f2d477",
    "72b61039"
@@ -1250,9 +1250,9 @@
   ]
  },
  {
-  "en": "dürften — 'probably (not) allowed' (an assumption).",
-  "ru": "dürften — «скорее всего, (не) разрешено» (предположение).",
-  "pl": "dürften — „najprawdopodobniej (nie) wolno” (przypuszczenie).",
+  "en": "dürften — hypothetical: 'would (not) be allowed'.",
+  "ru": "dürften — условно: «было бы (не) разрешено».",
+  "pl": "dürften — warunkowo: „(nie) byłoby wolno”.",
   "at": [
    "efe7c008"
   ]
@@ -1506,9 +1506,9 @@
   ]
  },
  {
-  "en": "dürfte — 'you're probably not allowed to' (an assumption).",
-  "ru": "dürfte — «скорее всего, здесь нельзя» (предположение).",
-  "pl": "dürfte — „najprawdopodobniej tu nie wolno” (przypuszczenie).",
+  "en": "dürfte — hypothetical: 'you wouldn't be allowed to here'.",
+  "ru": "dürfte — условно: «здесь было бы нельзя».",
+  "pl": "dürfte — warunkowo: „tu nie byłoby wolno”.",
   "at": [
    "4856aead"
   ]

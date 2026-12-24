@@ -2,7 +2,7 @@
  "lang": "tr",
  "name": "Türkçe",
  "format_version": 1,
- "version": "86812c7ff7fa",
+ "version": "ebe3cbb1e727",
  "source_commit": "dc73eb0623e4b3efa638752fb2ec583a55f492a2",
  "exercise_files": {
   "partikeln__sentences": {
@@ -13,8 +13,8 @@
     "PARTIKELN_SENTENCES"
    ],
    "de": "поле sentence записи-предка с «___»: в particles.<частица>.… — с подставленной частицей (как записан ключ: DOCH — ударное); в tasks[i] — с accept[0] (+ остальные accept в «  [+ …]»); в base.… — без пропуска; подписи PARTIKELN_FUNCTIONS — пусто",
-   "pairs": 1794,
-   "done": 1794
+   "pairs": 1795,
+   "done": 1795
   },
   "artikel__words": {
    "source": "deutsch-home/Artikel/words.js",
@@ -166,8 +166,8 @@
  },
  "files": {
   "exercises/partikeln__sentences.json": {
-   "items": 1794,
-   "done": 1794
+   "items": 1795,
+   "done": 1795
   },
   "exercises/artikel__words.json": {
    "items": 415,

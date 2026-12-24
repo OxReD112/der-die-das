@@ -1863,9 +1863,9 @@
   ]
  },
  {
-  "en": "'Just don't touch it' is too relaxed for danger; einfach might be heard as 'simple'.",
-  "ru": "«Просто не трогай» звучит слишком спокойно для опасности; einfach здесь звучит как «простой».",
-  "pl": "„Po prostu nie dotykaj” brzmi zbyt spokojnie jak na niebezpieczeństwo; einfach brzmi tu jak „prosty”.",
+  "en": "'Just don't touch it' is too relaxed for danger.",
+  "ru": "«Просто не трогай» звучит слишком спокойно для опасности.",
+  "pl": "„Po prostu nie dotykaj” brzmi zbyt spokojnie jak na niebezpieczeństwo.",
   "at": [
    "25d4a0c9"
   ]
@@ -2455,9 +2455,9 @@
   ]
  },
  {
-  "en": "halt ('well then') works only with dann: Dann probier halt die Suppe, wenn du keinen Salat willst.",
-  "ru": "halt («ну раз так») возможно только с dann: Dann probier halt die Suppe, wenn du keinen Salat willst.",
-  "pl": "halt („no to skoro tak”) możliwe tylko z dann: Dann probier halt die Suppe, wenn du keinen Salat willst.",
+  "en": "halt ('well then') needs something to give in to: Dann probier halt die Suppe, wenn du keinen Salat willst.",
+  "ru": "halt («ну раз так») нужен повод, с которым соглашаешься: Dann probier halt die Suppe, wenn du keinen Salat willst.",
+  "pl": "halt („no to skoro tak”) wymaga okoliczności, której ustępujesz: Dann probier halt die Suppe, wenn du keinen Salat willst.",
   "at": [
    "87828488"
   ]
@@ -4447,9 +4447,9 @@
   ]
  },
  {
-  "en": "eh ('anyway') is used in statements (Ich hab eh keine Zeit); it doesn't work in a question.",
-  "ru": "eh («всё равно, так и так») употребляют в утверждениях («Ich hab eh keine Zeit»); в вопросе оно не работает.",
-  "pl": "eh („i tak, tak czy owak”) używa się w zdaniach oznajmujących („Ich hab eh keine Zeit”); w pytaniu nie działa.",
+  "en": "eh ('anyway') is used in statements (Ich hab eh keine Zeit); it doesn't work in a question with a question word.",
+  "ru": "eh («всё равно, так и так») употребляют в утверждениях («Ich hab eh keine Zeit»); в вопросе с вопросительным словом оно не работает.",
+  "pl": "eh („i tak, tak czy owak”) używa się w zdaniach oznajmujących („Ich hab eh keine Zeit”); w pytaniu ze słowem pytającym nie działa.",
   "at": [
    "06cbc8db",
    "0844d273",
@@ -4478,6 +4478,26 @@
    "de7ce01f",
    "e533ba08",
    "f18839ef",
+   "f6d566cf",
+   "fb62e4f2"
+  ]
+ },
+ {
+  "en": "eh ('anyway') is used in statements (Ich hab eh keine Zeit); it doesn't fit this question.",
+  "ru": "eh («всё равно, так и так») употребляют в утверждениях («Ich hab eh keine Zeit»); в этом вопросе оно не подходит.",
+  "pl": "eh („i tak, tak czy owak”) używa się w zdaniach oznajmujących („Ich hab eh keine Zeit”); w tym pytaniu nie pasuje.",
+  "at": [
+   "06cbc8db",
+   "0c05507a",
+   "11f350b4",
+   "247fd1cb",
+   "61ae8075",
+   "77f4f9cd",
+   "7d32fce8",
+   "8e05eba6",
+   "abfffebc",
+   "c4c82b7e",
+   "dc487f65",
    "f6d566cf",
    "fb62e4f2"
   ]
@@ -5123,9 +5143,9 @@
   ]
  },
  {
-  "en": "einfach goes after nicht: 'Warum rufst du sie nicht einfach an?' ('why not just call her?'). Before nicht the meaning breaks.",
-  "ru": "einfach ставят после nicht: Warum rufst du sie nicht einfach an? (= почему бы просто не позвонить). Перед nicht смысл ломается.",
-  "pl": "einfach stawia się po nicht: Warum rufst du sie nicht einfach an? (= czemu po prostu nie zadzwonisz?). Przed nicht sens się psuje.",
+  "en": "einfach goes after nicht: 'Warum rufst du sie nicht einfach an?' ('why not just call her?'). Before nicht the meaning changes: 'why do you simply not call her?'.",
+  "ru": "einfach ставят после nicht: Warum rufst du sie nicht einfach an? (= почему бы просто не позвонить). Перед nicht получается другой смысл: «почему ты ей просто не звонишь?».",
+  "pl": "einfach stawia się po nicht: Warum rufst du sie nicht einfach an? (= czemu po prostu nie zadzwonisz?). Przed nicht sens jest inny: „czemu po prostu do niej nie dzwonisz?”.",
   "at": [
    "0aac9218"
   ]
@@ -7209,9 +7229,9 @@
   ]
  },
  {
-  "en": "eigentlich — an aside: you've been meaning to ask, looking at his T-shirt.",
-  "ru": "eigentlich — вопрос между делом: давно хотел спросить, глядя на его футболку.",
-  "pl": "eigentlich — pytanie mimochodem: od dawna chciałeś zapytać, patrząc na jego koszulkę.",
+  "en": "eigentlich — an aside: you've only just noticed his T-shirt.",
+  "ru": "eigentlich — вопрос между делом: футболка бросилась в глаза только сейчас.",
+  "pl": "eigentlich — pytanie mimochodem: koszulka rzuciła ci się w oczy dopiero teraz.",
   "at": [
    "9e27f224"
   ]
@@ -9432,9 +9452,9 @@
   ]
  },
  {
-  "en": "eigentlich corrects: 'actually he's ill (though you thought he was on holiday / though he came in)'.",
-  "ru": "eigentlich поправляет: «на самом деле он болен (хотя ты думал, что в отпуске / хотя он пришёл)».",
-  "pl": "eigentlich poprawia: „tak naprawdę jest chory (choć myślałeś, że jest na urlopie / choć przyszedł)”.",
+  "en": "eigentlich corrects: 'actually he's ill, not on holiday'.",
+  "ru": "eigentlich поправляет: «на самом деле он болен, а не в отпуске».",
+  "pl": "eigentlich poprawia: „tak naprawdę jest chory, a nie na urlopie”.",
   "at": [
    "26f0b912"
   ]
@@ -11272,9 +11292,9 @@
   ]
  },
  {
-  "en": "ja — 'as we both know': he admitted this morning he'd forgotten.",
-  "ru": "ja — «как мы оба знаем»: он сам утром признался, что забыл.",
-  "pl": "ja — „jak dobrze wiemy”: sam rano przyznał, że zapomniał.",
+  "en": "ja — 'as we both know': he said this morning he didn't know about the meeting.",
+  "ru": "ja — «как мы оба знаем»: он сам утром сказал, что не знает о встрече.",
+  "pl": "ja — „jak dobrze wiemy”: sam rano powiedział, że nie wie o spotkaniu.",
   "at": [
    "55d3f675"
   ]
@@ -11768,9 +11788,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Das ist mal teuer' would mean 'for once it's expensive'.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Das ist mal teuer» = «на этот раз дорого».",
-  "pl": "Wykrzyknikowe mal — tylko z rzeczownikiem (Das ist mal eine gute Idee!); „Das ist mal teuer” = „tym razem drogie”.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Das ist mal teuer' would mean 'for once it's expensive'.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Das ist mal teuer» = «на этот раз дорого».",
+  "pl": "Wykrzyknikowe mal — zwykle z rzeczownikiem (Das ist mal eine gute Idee!); „Das ist mal teuer” = „tym razem drogie”.",
   "at": [
    "a5342c74"
   ]
@@ -12022,9 +12042,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Du bist mal groß geworden' makes no sense.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Du bist mal groß geworden» бессмысленно.",
-  "pl": "Wykrzyknikowe mal — tylko z rzeczownikiem (Das ist mal eine gute Idee!); „Du bist mal groß geworden” nie ma sensu.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Du bist mal groß geworden' makes no sense.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Du bist mal groß geworden» бессмысленно.",
+  "pl": "Wykrzyknikowe mal — zwykle z rzeczownikiem (Das ist mal eine gute Idee!); „Du bist mal groß geworden” nie ma sensu.",
   "at": [
    "c06ea7a0"
   ]
@@ -12190,9 +12210,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Das schmeckt mal gut' = 'for once it tastes good', a dig at the cook.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Das schmeckt mal gut» = «на этот раз вкусно» — укол повару.",
-  "pl": "Wykrzyknikowe mal — tylko z rzeczownikiem (Das ist mal eine gute Idee!); „Das schmeckt mal gut” = „tym razem smaczne” — przytyk pod adresem kucharza.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Das schmeckt mal gut' = 'for once it tastes good', a dig at the cook.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Das schmeckt mal gut» = «на этот раз вкусно» — укол повару.",
+  "pl": "Wykrzyknikowe mal — zwykle z rzeczownikiem (Das ist mal eine gute Idee!); „Das schmeckt mal gut” = „tym razem smaczne” — przytyk pod adresem kucharza.",
   "at": [
    "44fce20d"
   ]
@@ -12710,9 +12730,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Hier ist es mal schön' = 'for once it's nice here'.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Hier ist es mal schön» = «здесь на этот раз красиво».",
-  "pl": "Wykrzyknikowe mal — tylko z rzeczownikiem (Das ist mal eine gute Idee!); „Hier ist es mal schön” = „tym razem jest tu pięknie”.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Hier ist es mal schön' = 'for once it's nice here'.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Hier ist es mal schön» = «здесь на этот раз красиво».",
+  "pl": "Wykrzyknikowe mal — zwykle z rzeczownikiem (Das ist mal eine gute Idee!); „Hier ist es mal schön” = „tym razem jest tu pięknie”.",
   "at": [
    "a926e6df"
   ]
@@ -12854,9 +12874,9 @@
   ]
  },
  {
-  "en": "Stressed DOCH contradicts whoever said 'it's boring there': it IS beautiful!",
-  "ru": "Ударное DOCH возражает тому, кто говорил «там скучно»: а вот красиво!",
-  "pl": "Akcentowane DOCH sprzeciwia się komuś, kto mówił „tam jest nudno”: a jednak pięknie!",
+  "en": "Stressed DOCH contradicts whoever said 'it's boring here': it IS beautiful!",
+  "ru": "Ударное DOCH возражает тому, кто говорил «здесь скучно»: а вот красиво!",
+  "pl": "Akcentowane DOCH sprzeciwia się komuś, kto mówił „tu jest nudno”: a jednak pięknie!",
   "at": [
    "5d5660bd"
   ]
@@ -13086,9 +13106,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Du hast mal viele Bücher' hints at 'you once had…' — clumsy.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Du hast mal viele Bücher» намекает на «когда-то» — неуклюже.",
-  "pl": "Wykrzyknikowe mal — tylko z rzeczownikiem (Das ist mal eine gute Idee!); „Du hast mal viele Bücher” sugeruje „kiedyś” — niezgrabnie.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Du hast mal viele Bücher' hints at 'you once had…' — clumsy.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Du hast mal viele Bücher» намекает на «когда-то» — неуклюже.",
+  "pl": "Wykrzyknikowe mal — zwykle z rzeczownikiem (Das ist mal eine gute Idee!); „Du hast mal viele Bücher” sugeruje „kiedyś” — niezgrabnie.",
   "at": [
    "f80dcdb7"
   ]
@@ -13302,9 +13322,9 @@
   ]
  },
  {
-  "en": "halt explains without drama: 'you just got lucky, that's all' — e.g. when your friend claims he planned it.",
-  "ru": "halt объясняет без драмы: «ну повезло, бывает» — например, когда друг хвастается, будто всё рассчитал.",
-  "pl": "halt wyjaśnia bez dramatu: „no miałeś szczęście, zdarza się” — np. gdy przyjaciel się chwali, że wszystko zaplanował.",
+  "en": "halt explains without drama: 'you just got lucky, that's all' — e.g. when your friend wonders how he made it at all.",
+  "ru": "halt объясняет без драмы: «ну повезло, бывает» — например, когда друг удивляется, как он вообще успел.",
+  "pl": "halt wyjaśnia bez dramatu: „no miałeś szczęście, zdarza się” — np. gdy przyjaciel się dziwi, jak w ogóle zdążył.",
   "at": [
    "25fc1f6f"
   ]
@@ -14322,9 +14342,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Das ist mal zu viel' = 'for once too much' — clumsy.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Das ist mal zu viel» = «на этот раз слишком» — неуклюже.",
-  "pl": "Wykrzyknikowe mal — tylko z rzeczownikiem (Das ist mal eine gute Idee!); „Das ist mal zu viel” = „tym razem za dużo” — niezgrabnie.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Das ist mal zu viel' = 'for once too much' — clumsy.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Das ist mal zu viel» = «на этот раз слишком» — неуклюже.",
+  "pl": "Wykrzyknikowe mal — zwykle z rzeczownikiem (Das ist mal eine gute Idee!); „Das ist mal zu viel” = „tym razem za dużo” — niezgrabnie.",
   "at": [
    "4861a31e"
   ]
@@ -14498,9 +14518,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Hier ist es mal laut' = 'for once it's loud here'.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Hier ist es mal laut» = «здесь на этот раз шумно».",
-  "pl": "Wykrzyknikowe mal — tylko z rzeczownikiem (Das ist mal eine gute Idee!); „Hier ist es mal laut” = „tym razem jest tu głośno”.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Hier ist es mal laut' = 'for once it's loud here'.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Hier ist es mal laut» = «здесь на этот раз шумно».",
+  "pl": "Wykrzyknikowe mal — zwykle z rzeczownikiem (Das ist mal eine gute Idee!); „Hier ist es mal laut” = „tym razem jest tu głośno”.",
   "at": [
    "b9210cc5"
   ]
@@ -14658,9 +14678,9 @@
   ]
  },
  {
-  "en": "Stressed DOCH contradicts whoever said 'it's quiet there': 'it IS loud!'.",
-  "ru": "Ударное DOCH возражает тому, кто говорил «там тихо»: «нет, всё-таки шумно!».",
-  "pl": "Akcentowane DOCH sprzeciwia się komuś, kto mówił „tam jest cicho”: „nie, jednak głośno!”.",
+  "en": "Stressed DOCH contradicts whoever said 'it's quiet here': 'it IS loud!'.",
+  "ru": "Ударное DOCH возражает тому, кто говорил «здесь тихо»: «нет, всё-таки шумно!».",
+  "pl": "Akcentowane DOCH sprzeciwia się komuś, kto mówił „tu jest cicho”: „nie, jednak głośno!”.",
   "at": [
    "2e114fe7"
   ]

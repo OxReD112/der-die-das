@@ -1839,9 +1839,9 @@
   ]
  },
  {
-  "en": "'Just don't touch it' is too relaxed for danger; einfach might be heard as 'simple'.",
-  "ru": "«Просто не трогай» звучит слишком спокойно для опасности; einfach здесь звучит как «простой».",
-  "tr": "“Sadece dokunma” tehlike için fazla sakin gelir; einfach burada “basit” diye de anlaşılabilir.",
+  "en": "'Just don't touch it' is too relaxed for danger.",
+  "ru": "«Просто не трогай» звучит слишком спокойно для опасности.",
+  "tr": "“Sadece dokunma” tehlike için fazla sakin gelir.",
   "at": [
    "25d4a0c9"
   ]
@@ -2431,9 +2431,9 @@
   ]
  },
  {
-  "en": "halt ('well then') works only with dann: Dann probier halt die Suppe, wenn du keinen Salat willst.",
-  "ru": "halt («ну раз так») возможно только с dann: Dann probier halt die Suppe, wenn du keinen Salat willst.",
-  "tr": "halt (“madem öyle”) yalnızca dann ile olur: Dann probier halt die Suppe, wenn du keinen Salat willst.",
+  "en": "halt ('well then') needs something to give in to: Dann probier halt die Suppe, wenn du keinen Salat willst.",
+  "ru": "halt («ну раз так») нужен повод, с которым соглашаешься: Dann probier halt die Suppe, wenn du keinen Salat willst.",
+  "tr": "halt (“madem öyle”) kabullendiğin bir gerekçe ister: Dann probier halt die Suppe, wenn du keinen Salat willst.",
   "at": [
    "87828488"
   ]
@@ -4391,37 +4391,44 @@
   ]
  },
  {
-  "en": "eh ('anyway') is used in statements (Ich hab eh keine Zeit); it doesn't work in a question.",
-  "ru": "eh («всё равно, так и так») употребляют в утверждениях («Ich hab eh keine Zeit»); в вопросе оно не работает.",
-  "tr": "eh (“nasılsa, öyle ya da böyle”) ifade cümlelerinde kullanılır (“Ich hab eh keine Zeit”); soruda işe yaramaz.",
+  "en": "eh ('anyway') is used in statements (Ich hab eh keine Zeit); it doesn't work in a question with a question word.",
+  "ru": "eh («всё равно, так и так») употребляют в утверждениях («Ich hab eh keine Zeit»); в вопросе с вопросительным словом оно не работает.",
+  "tr": "eh (“nasılsa, öyle ya da böyle”) ifade cümlelerinde kullanılır (“Ich hab eh keine Zeit”); soru kelimesiyle kurulan bir soruda işe yaramaz.",
   "at": [
-   "06cbc8db",
    "0844d273",
-   "0c05507a",
-   "11f350b4",
    "14f656b7",
-   "247fd1cb",
    "274853e2",
    "3c8411df",
    "3cdb92b5",
    "520d8cae",
    "528dc5c5",
-   "61ae8075",
-   "77f4f9cd",
    "7bf8ea77",
-   "7d32fce8",
    "83db6174",
-   "8e05eba6",
    "93471c63",
-   "abfffebc",
    "afb4ffff",
-   "c4c82b7e",
    "d0d4eb74",
    "d163e5e7",
-   "dc487f65",
    "de7ce01f",
    "e533ba08",
-   "f18839ef",
+   "f18839ef"
+  ]
+ },
+ {
+  "en": "eh ('anyway') is used in statements (Ich hab eh keine Zeit); it doesn't fit this question.",
+  "ru": "eh («всё равно, так и так») употребляют в утверждениях («Ich hab eh keine Zeit»); в этом вопросе оно не подходит.",
+  "tr": "eh (“nasılsa, öyle ya da böyle”) ifade cümlelerinde kullanılır (“Ich hab eh keine Zeit”); bu soruya uymaz.",
+  "at": [
+   "06cbc8db",
+   "0c05507a",
+   "11f350b4",
+   "247fd1cb",
+   "61ae8075",
+   "77f4f9cd",
+   "7d32fce8",
+   "8e05eba6",
+   "abfffebc",
+   "c4c82b7e",
+   "dc487f65",
    "f6d566cf",
    "fb62e4f2"
   ]
@@ -5035,9 +5042,9 @@
   ]
  },
  {
-  "en": "einfach goes after nicht: 'Warum rufst du sie nicht einfach an?' ('why not just call her?'). Before nicht the meaning breaks.",
-  "ru": "einfach ставят после nicht: Warum rufst du sie nicht einfach an? (= почему бы просто не позвонить). Перед nicht смысл ломается.",
-  "tr": "einfach nicht kelimesinden sonra gelir: Warum rufst du sie nicht einfach an? (= neden kalkıp aramıyorsun). nicht kelimesinden önce anlam bozulur.",
+  "en": "einfach goes after nicht: 'Warum rufst du sie nicht einfach an?' ('why not just call her?'). Before nicht the meaning changes: 'why do you simply not call her?'.",
+  "ru": "einfach ставят после nicht: Warum rufst du sie nicht einfach an? (= почему бы просто не позвонить). Перед nicht получается другой смысл: «почему ты ей просто не звонишь?».",
+  "tr": "einfach nicht kelimesinden sonra gelir: Warum rufst du sie nicht einfach an? (= neden kalkıp aramıyorsun). nicht kelimesinden önce gelirse anlam değişir: “neden onu bir türlü aramıyorsun?”.",
   "at": [
    "0aac9218"
   ]
@@ -7081,9 +7088,9 @@
   ]
  },
  {
-  "en": "eigentlich — an aside: you've been meaning to ask, looking at his T-shirt.",
-  "ru": "eigentlich — вопрос между делом: давно хотел спросить, глядя на его футболку.",
-  "tr": "eigentlich laf arasındadır: tişörtüne bakıp uzun zamandır sormak istiyordun.",
+  "en": "eigentlich — an aside: you've only just noticed his T-shirt.",
+  "ru": "eigentlich — вопрос между делом: футболка бросилась в глаза только сейчас.",
+  "tr": "eigentlich laf arasındadır: tişörtü ancak şimdi gözüne çarptı.",
   "at": [
    "9e27f224"
   ]
@@ -9296,9 +9303,9 @@
   ]
  },
  {
-  "en": "eigentlich corrects: 'actually he's ill (though you thought he was on holiday / though he came in)'.",
-  "ru": "eigentlich поправляет: «на самом деле он болен (хотя ты думал, что в отпуске / хотя он пришёл)».",
-  "tr": "eigentlich düzeltir: “gerçekte hasta (sen tatilde sanıyordun / gelmiş olsa da)”.",
+  "en": "eigentlich corrects: 'actually he's ill, not on holiday'.",
+  "ru": "eigentlich поправляет: «на самом деле он болен, а не в отпуске».",
+  "tr": "eigentlich düzeltir: “aslında hasta, tatilde değil”.",
   "at": [
    "26f0b912"
   ]
@@ -11176,9 +11183,9 @@
   ]
  },
  {
-  "en": "ja — 'as we both know': he admitted this morning he'd forgotten.",
-  "ru": "ja — «как мы оба знаем»: он сам утром признался, что забыл.",
-  "tr": "ja — “ikimizin de bildiği gibi”: sabah unuttuğunu kendisi söyledi.",
+  "en": "ja — 'as we both know': he said this morning he didn't know about the meeting.",
+  "ru": "ja — «как мы оба знаем»: он сам утром сказал, что не знает о встрече.",
+  "tr": "ja — “ikimizin de bildiği gibi”: sabah toplantıdan haberi olmadığını kendisi söyledi.",
   "at": [
    "55d3f675"
   ]
@@ -11672,9 +11679,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Das ist mal teuer' would mean 'for once it's expensive'.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Das ist mal teuer» = «на этот раз дорого».",
-  "tr": "Ünlem bildiren mal yalnızca isimle olur (Das ist mal eine gute Idee!); “Das ist mal teuer” = “bu sefer pahalı”.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Das ist mal teuer' would mean 'for once it's expensive'.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Das ist mal teuer» = «на этот раз дорого».",
+  "tr": "Ünlem bildiren mal genellikle isimle kullanılır (Das ist mal eine gute Idee!); “Das ist mal teuer” = “bu sefer pahalı”.",
   "at": [
    "a5342c74"
   ]
@@ -11942,9 +11949,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Du bist mal groß geworden' makes no sense.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Du bist mal groß geworden» бессмысленно.",
-  "tr": "Ünlem bildiren mal yalnızca isimle olur (Das ist mal eine gute Idee!); “Du bist mal groß geworden” anlamsızdır.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Du bist mal groß geworden' makes no sense.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Du bist mal groß geworden» бессмысленно.",
+  "tr": "Ünlem bildiren mal genellikle isimle kullanılır (Das ist mal eine gute Idee!); “Du bist mal groß geworden” anlamsızdır.",
   "at": [
    "c06ea7a0"
   ]
@@ -12110,9 +12117,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Das schmeckt mal gut' = 'for once it tastes good', a dig at the cook.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Das schmeckt mal gut» = «на этот раз вкусно» — укол повару.",
-  "tr": "Ünlem bildiren mal yalnızca isimle olur (Das ist mal eine gute Idee!); “Das schmeckt mal gut” = “bu sefer lezzetli” — aşçıya bir iğneleme.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Das schmeckt mal gut' = 'for once it tastes good', a dig at the cook.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Das schmeckt mal gut» = «на этот раз вкусно» — укол повару.",
+  "tr": "Ünlem bildiren mal genellikle isimle kullanılır (Das ist mal eine gute Idee!); “Das schmeckt mal gut” = “bu sefer lezzetli” — aşçıya bir iğneleme.",
   "at": [
    "44fce20d"
   ]
@@ -12638,9 +12645,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Hier ist es mal schön' = 'for once it's nice here'.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Hier ist es mal schön» = «здесь на этот раз красиво».",
-  "tr": "Ünlem bildiren mal yalnızca isimle olur (Das ist mal eine gute Idee!); “Hier ist es mal schön” = “burası bu sefer güzel”.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Hier ist es mal schön' = 'for once it's nice here'.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Hier ist es mal schön» = «здесь на этот раз красиво».",
+  "tr": "Ünlem bildiren mal genellikle isimle kullanılır (Das ist mal eine gute Idee!); “Hier ist es mal schön” = “burası bu sefer güzel”.",
   "at": [
    "a926e6df"
   ]
@@ -12790,9 +12797,9 @@
   ]
  },
  {
-  "en": "Stressed DOCH contradicts whoever said 'it's boring there': it IS beautiful!",
-  "ru": "Ударное DOCH возражает тому, кто говорил «там скучно»: а вот красиво!",
-  "tr": "Vurgulu DOCH “orası sıkıcı” diyene itiraz eder: “yok canım, güzel!”.",
+  "en": "Stressed DOCH contradicts whoever said 'it's boring here': it IS beautiful!",
+  "ru": "Ударное DOCH возражает тому, кто говорил «здесь скучно»: а вот красиво!",
+  "tr": "Vurgulu DOCH “burası sıkıcı” diyene itiraz eder: “yok canım, güzel!”.",
   "at": [
    "5d5660bd"
   ]
@@ -13038,9 +13045,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Du hast mal viele Bücher' hints at 'you once had…' — clumsy.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Du hast mal viele Bücher» намекает на «когда-то» — неуклюже.",
-  "tr": "Ünlem bildiren mal yalnızca isimle olur (Das ist mal eine gute Idee!); “Du hast mal viele Bücher” “bir zamanlar” anlamını çağrıştırır — kulağa beceriksiz gelir.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Du hast mal viele Bücher' hints at 'you once had…' — clumsy.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Du hast mal viele Bücher» намекает на «когда-то» — неуклюже.",
+  "tr": "Ünlem bildiren mal genellikle isimle kullanılır (Das ist mal eine gute Idee!); “Du hast mal viele Bücher” “bir zamanlar” anlamını çağrıştırır — kulağa beceriksiz gelir.",
   "at": [
    "f80dcdb7"
   ]
@@ -13254,9 +13261,9 @@
   ]
  },
  {
-  "en": "halt explains without drama: 'you just got lucky, that's all' — e.g. when your friend claims he planned it.",
-  "ru": "halt объясняет без драмы: «ну повезло, бывает» — например, когда друг хвастается, будто всё рассчитал.",
-  "tr": "halt dramsız açıklar: “şanslıydın, olur böyle” — örneğin arkadaşın her şeyi hesapladığını söyleyerek övündüğünde.",
+  "en": "halt explains without drama: 'you just got lucky, that's all' — e.g. when your friend wonders how he made it at all.",
+  "ru": "halt объясняет без драмы: «ну повезло, бывает» — например, когда друг удивляется, как он вообще успел.",
+  "tr": "halt dramsız açıklar: “şanslıydın, olur böyle” — örneğin arkadaşın nasıl olup da yetişebildiğine şaşırdığında.",
   "at": [
    "25fc1f6f"
   ]
@@ -14290,9 +14297,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Das ist mal zu viel' = 'for once too much' — clumsy.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Das ist mal zu viel» = «на этот раз слишком» — неуклюже.",
-  "tr": "Ünlem bildiren mal yalnızca isimle olur (Das ist mal eine gute Idee!); “Das ist mal zu viel” = “bu sefer fazla” — kulağa beceriksiz gelir.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Das ist mal zu viel' = 'for once too much' — clumsy.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Das ist mal zu viel» = «на этот раз слишком» — неуклюже.",
+  "tr": "Ünlem bildiren mal genellikle isimle kullanılır (Das ist mal eine gute Idee!); “Das ist mal zu viel” = “bu sefer fazla” — kulağa beceriksiz gelir.",
   "at": [
    "4861a31e"
   ]
@@ -14474,9 +14481,9 @@
   ]
  },
  {
-  "en": "Exclamatory mal only goes with a noun (Das ist mal eine gute Idee!); 'Hier ist es mal laut' = 'for once it's loud here'.",
-  "ru": "Восклицательное mal — только с существительным (Das ist mal eine gute Idee!); «Hier ist es mal laut» = «здесь на этот раз шумно».",
-  "tr": "Ünlem bildiren mal yalnızca isimle olur (Das ist mal eine gute Idee!); “Hier ist es mal laut” = “burası bu sefer gürültülü”.",
+  "en": "Exclamatory mal usually goes with a noun (Das ist mal eine gute Idee!); 'Hier ist es mal laut' = 'for once it's loud here'.",
+  "ru": "Восклицательное mal — обычно с существительным (Das ist mal eine gute Idee!); «Hier ist es mal laut» = «здесь на этот раз шумно».",
+  "tr": "Ünlem bildiren mal genellikle isimle kullanılır (Das ist mal eine gute Idee!); “Hier ist es mal laut” = “burası bu sefer gürültülü”.",
   "at": [
    "b9210cc5"
   ]
@@ -14642,8 +14649,8 @@
   ]
  },
  {
-  "en": "Stressed DOCH contradicts whoever said 'it's quiet there': 'it IS loud!'.",
-  "ru": "Ударное DOCH возражает тому, кто говорил «там тихо»: «нет, всё-таки шумно!».",
+  "en": "Stressed DOCH contradicts whoever said 'it's quiet here': 'it IS loud!'.",
+  "ru": "Ударное DOCH возражает тому, кто говорил «здесь тихо»: «нет, всё-таки шумно!».",
   "tr": "Vurgulu DOCH “burası sessiz” diyene itiraz eder: “hayır, gürültülü!”.",
   "at": [
    "2e114fe7"
