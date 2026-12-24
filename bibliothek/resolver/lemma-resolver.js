@@ -33986,8 +33986,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (k < 0) return result;
       // Is token i a lower-case word of this ending with an adjective reading (a modifier row of ours — an adjective or a declined participle,
     // stinkenden — or an adjective card)?
+      // (the last member, right before the capital word, needs no reading of ours: its place shows the attribute — einen durchdringenden,
+      // jämmerlichen Schrei; advisor 24.12)
       const member = i => !!tokens[i] && /^\p{Ll}/u.test(tokens[i][0]) && norm(tokens[i][0]).endsWith(ending) &&
-        ((modifiers.get(norm(tokens[i][0])) || []).some(r => r.kind === "adjective" || String(r.kind || "").startsWith("participle-")) || (forms.get(norm(tokens[i][0])) || []).some(e => e.type === "Adjektiv"));
+        ((modifiers.get(norm(tokens[i][0])) || []).some(r => r.kind === "adjective" || String(r.kind || "").startsWith("participle-")) || (forms.get(norm(tokens[i][0])) || []).some(e => e.type === "Adjektiv") ||
+         i > k && capitalAfter(i) && !DETERMINER_WORD.test(norm(tokens[i][0])) && !(verbAnalyses.get(norm(tokens[i][0])) || []).length);
       // The member joined to the one at i after it (a comma, und, oder), -1 without one.
       const after = i => { if (!tokens[i+1]) return -1; if (/^(?:und|oder)$/u.test(norm(tokens[i+1][0])) && joinedTokens(sentence,tokens,i,i+1)) return joinedTokens(sentence,tokens,i+1,i+2) ? i + 2 : -1;
         return /^\s*,\s*$/u.test(tokenGap(sentence,tokens,i,i+1)) ? i + 1 : -1; };
@@ -33995,7 +33998,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const choose = evidence => { const pick = adjectives.find(c => c.source === "main") || adjectives[0];
         return {...result, candidates:[pick, ...(result.candidates || []).filter(c => c !== pick)], selected:pick, preferred:pick, status:"resolved", evidence}; };
       const determinerAt = i => i >= 0 && !!determinerFeatures(tokens[i][0]);
-      const noun = i => !!tokens[i] && /^\p{Lu}/u.test(tokens[i][0]) && tokens[i][0] !== "Sie" && (forms.get(norm(tokens[i][0])) || []).some(e => e.type === "Nomen");
+      // (a capital word inside the clause is the noun also when only the outside dictionary has it — das weiche, dichte Fell — when the word
+      // has no card chosen but a verb or a window: a closed-class card stays — seine erste und einzige Champ-Car-Meisterschaft; advisor 24.12)
+      const outsideNounOk = !result.selected || canonicalPos(result.selected.pos) === "Verb";
+      const noun = i => !!tokens[i] && /^\p{Lu}/u.test(tokens[i][0]) && tokens[i][0] !== "Sie" && ((forms.get(norm(tokens[i][0])) || []).some(e => e.type === "Nomen") ||
+        outsideNounOk && i > 0 && !/[.!?:;«»"“”]\s*$/u.test(tokenGap(sentence,tokens,i-1,i)));
       const capitalAfter = i => !!tokens[i+1] && joinedTokens(sentence,tokens,i,i+1) && /^\p{Lu}/u.test(tokens[i+1][0]);
       // (the elided noun: die starre — not a d-word opening a relative clause after a comma, nor a word that is a finite verb of a plural
       // person: Kinder, die starren, …; Getränke, die kühlen — reviewer 15.12)
