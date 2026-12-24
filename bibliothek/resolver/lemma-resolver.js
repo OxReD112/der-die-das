@@ -4284,8 +4284,7 @@ function apostropheText(text) {
       // One finite verb per part: a lowercase word with an own non-verb card loses its finite reading when its part (punctuation, coordinator /
       // subordinator) has a clear finite form.
       { const STOP={at: k => CLAUSE_COORDINATOR_WORD.test(words[k]) || opensSubordinatePartAt(sentence,tokens,k)};
-        // Has the word an own card other than a verb (an adjective only when it is the lemma itself)?
-        const nonVerbOwn = k => (forms.get(words[k]) || []).some(e => e.type !== "Verb" && !(e.type === "Adjektiv" && norm(e.word) !== words[k]));
+        const nonVerbOwn = k => ownCardBesidesVerb(words[k]);
         // Is token k a clear finite verb (lower case, only finite / imperative readings, no other own card)?
         const clearFinite = k => /^\p{Ll}/u.test(tokens[k][0]) && analyses[k].length > 0 && analyses[k].some(r => r.kind === "finite") && analyses[k].every(r => ["finite","imperative"].includes(r.kind)) && !(forms.get(words[k]) || []).some(e => e.type !== "Verb" && e.type !== "Nomen") && !(modifiers.get(words[k]) || []).length;
         // Does a part end after token k (a sentence sign, bracket, dash, ellipsis, quote, or a word of STOP)?
@@ -18374,12 +18373,18 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     function partStartAt(sentence, tokens, at, rule) { while (!partBreakBefore(sentence,tokens,at,rule)) at--; return at; }
     // The last token of the part of token at.
     function partEndAt(sentence, tokens, at, rule) { while (!partBreakBefore(sentence,tokens,at+1,rule)) at++; return at; }
+    // Has the word an own card other than a verb (an adjective only when it is the lemma itself, not a declined form of it)?
+    function ownCardBesidesVerb(word) {
+      return (forms.get(word) || []).some(e => e.type !== "Verb" && !(e.type === "Adjektiv" && norm(e.word) !== word));
+    }
     // Has the part of token i a finite verb before i-1 — a finite form, or a lowercase word in the second place after a personal pronoun
     // with verb readings only (also one our data do not know: Er ladete die weisen Frauen dazu ein)? (attribute-any-determiner, advisor 23.12)
+    // (a declined form of an adjective of ours does not count: no attribute follows a personal pronoun — Sie leeren alle kühlen Gläser aus;
+    // advisor 24.12)
     function finiteBeforeInPart(sentence, tokens, i) {
       const partStart = partSpanAt(sentence,tokens,i,FINITE_ALONE_PART).start;
       const secondPlaceVerb = k => k === partStart+1 && /^(?:ich|du|er|sie|es|wir|ihr|man)$/u.test(norm(tokens[partStart][0])) && /^\p{Ll}/u.test(tokens[k][0]) &&
-        !(forms.get(norm(tokens[k][0])) || []).some(e => e.type !== 'Verb');
+        !ownCardBesidesVerb(norm(tokens[k][0]));
       return indexRange(partStart,i-2).some(k => finiteFormAt(sentence,tokens,k) || secondPlaceVerb(k));
     }
     // The part around token at: {start, end, opener} — start is its first token, the word that opens it too (opener: also after a mark or
