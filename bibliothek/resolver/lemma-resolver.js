@@ -22631,11 +22631,16 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     function mayBeDeterminerWord(w) {
       const key = norm(w);
       if (determinerFeatures(key) || indefiniteQuantity?.has(key)) return true;
-      return (forms.get(key) || []).some(e => e.type === "Pronomen" && (Array.isArray(e.forms) ? e.forms : []).some(t => {
+      return strongPluralTables(key).length > 0;
+    }
+    // The plural tables of our pronoun cards of the word declined with the strong endings of a determiner — Nominativ -e, Dativ -en,
+    // Genitiv -er of one stem (viele, einige, alle, beide): {n, d, g} the first form of each. Shared: mayBeDeterminerWord and the Dativ seen
+    // by form in objectOfCaseInPart (vielen / allen / beiden Menschen; EXPR_OPEN 87).
+    function strongPluralTables(key) {
+      return (forms.get(key) || []).filter(e => e.type === "Pronomen").flatMap(e => (Array.isArray(e.forms) ? e.forms : []).map(t => {
         const first = c => String((t?.rows?.[c] || [])[0] || "").split(/\s*\/\s*/u)[0];
-        const n = first("Nominativ"), d = first("Dativ"), g = first("Genitiv");
-        return /e$/u.test(n) && d === n + "n" && g === n + "r";
-      }));
+        return {n:first("Nominativ"), d:first("Dativ"), g:first("Genitiv")};
+      })).filter(({n, d, g}) => /e$/u.test(n) && d === n + "n" && g === n + "r");
     }
     // The numbers of a noun spelling by our cards — the headword: singular; a form of its plural: plural; a plural_only card (Leute,
     // Eltern, Kosten): plural only (its headword is its plural); dativeToo — the Dativ plural too: the plural with -n when it ends in neither
@@ -25399,6 +25404,22 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     //   pair that is not reflexive itself — reflexivePair false: Er
     //   setzt sich auf den Stuhl, Setz dich … is no setzen auf «делать ставку»; the own sich of a reflexive pair (sich verlassen auf, sich
     //   freuen auf) is no object (advisor 6.12, batch 303).
+    // A noun group at the noun i that shows the Dativ by its form (EXPR_OPEN 87, advisor 22.12) — free: the token indices it may use:
+    // - its own determiner shows only the Dativ or the Genitiv with our noun card (der / meiner / einer Mutter, den Kindern — the shared
+    //   determinerCasesOf), not a Genitiv attribute right after a noun (die Sorge der Mutter);
+    // - a word of quantity in its Dativ plural form with no determiner before it (vielen / allen / beiden Menschen — the shared
+    //   strongPluralTables) before a plural of our card.
+    function dativeGroupShownAt(tokens, i, free) {
+      if (!/^\p{Lu}/u.test(tokens[i][0]) || !(forms.get(norm(tokens[i][0])) || []).some(e => e.type === "Nomen")) return false;
+      let s = i; while (s - 1 >= 0 && free.includes(s - 1) && /^\p{Ll}/u.test(tokens[s-1][0]) && i - s < 4) s--;
+      const before = s - 1;
+      if (free.includes(before) && /^\p{Lu}/u.test(tokens[before][0]) && (forms.get(norm(tokens[before][0])) || []).some(e => e.type === "Nomen")) return false;
+      const cases = determinerCasesOf(tokens, i, j => free.includes(j));
+      if (cases.size) return cases.has("dative") && [...cases].every(c => c === "dative" || c === "genitive");
+      const q = norm(tokens[i-1]?.[0] ?? "");
+      return free.includes(i - 1) && !determinerFeatures(tokens[i-2]?.[0] ?? "") && cardNounNumbers(norm(tokens[i][0])).has("plural") &&
+        strongPluralTables(q).some(t => t.d === q);
+    }
     function objectOfCaseInPart(sentence, tokens, at, kase, span, verbBase = "", state = true, reflexivePair = false) {
       if (!span.length) return false;
       const inPrep = prepositionGroupWords(tokens, Math.min(...span), Math.max(...span));
@@ -25406,6 +25427,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const free = span.filter(i => !inPrep.has(i) && pronominalPreposition(tokens[i][0]) === null);
       const verbWord = i => /^\p{Ll}/u.test(tokens[i][0]) && verbRowsAt(tokens,i).length > 0;
       if (free.some(i => objectCaseShownAt(tokens, i) === kase)) return true;
+      if (kase === "Dativ") return free.some(i => dativeGroupShownAt(tokens, i, free));
       if (kase !== "Akkusativ") return false;
       // (reflexive only with its own subject — sich; uns with wir, euch with ihr, mich with ich, dich with du or an imperative: Das Geld
       // reicht uns für … is a dative, the pair stays)
@@ -30896,7 +30918,17 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
               return span.some(k => !inPrep.has(k) && keyIn(k, [].concat(m.dative_in_part.words || [])) &&
                   !(keys[k] === "ihr" && k + 1 < tokens.length && /^\p{Lu}/u.test(tokens[k+1][0]))) ||
                 span.length > 0 && objectOfCaseInPart(sentence, tokens, flat[0], "Dativ", span); })();
-            if (m.dative_in_part && !dativeInPart && m.dative_in_part.else === "no") return;
+            // (else "no", and a bare name in the part — its case not seen by form — beside another word that may be the subject of the part: a
+            // pronoun of the Nominativ (the shared NOMINATIVE_PRONOUN_WORD) or a noun of our card; the name may be the Dativ: the window, not «no» (advisor 23.12, EXPR_OPEN 87 (б):
+            // Das liegt Maria / Peter und Anna am Herzen — a window; Maria liegt am Herzen — the name is the subject: no)
+            const nameMayBeDative = m.dative_in_part && !dativeInPart && m.dative_in_part.else === "no" && (() => { const c = clause[flat[0]];
+              const part = []; for (let k = 0; k < tokens.length; k++) if (clause[k] === c && !flat.includes(k)) part.push(k);
+              const inPrep = part.length ? prepositionGroupWords(tokens, Math.min(...part), Math.max(...part)) : new Set();
+              const names = part.filter(k => !inPrep.has(k) && bareNameAt(k));
+              return names.length > 0 && part.some(k => !inPrep.has(k) && !names.includes(k) &&
+                (NOMINATIVE_PRONOUN_WORD.test(keys[k]) ||
+                 /^\p{Lu}/u.test(tokens[k][0]) && (forms.get(keys[k]) || []).some(e => e.type === "Nomen"))); })();
+            if (m.dative_in_part && !dativeInPart && m.dative_in_part.else === "no" && !nameMayBeDative) return;
             // `separable_window: true` (advisor and Alena 22.12, EXPR_OPEN 88; 580 von … an) — a window «the separable verb / the expression» when
             // the code of separable verbs makes a separable verb of a part — a verb with the particle in our index or the external one (Ich arbeite
             // von Montag an — anarbeiten or «с понедельника»; Er fängt von vorn an); a verb with no such variant keeps the expression (Sie kennt ihn
