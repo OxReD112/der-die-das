@@ -2763,8 +2763,10 @@ function apostropheText(text) {
     // The prepositions a da(r)- / wo(r)- form stands for in these complements — those of every pattern («an / bei + Dativ» → an, bei;
     // «nach + Dativ / in + Akkusativ» → nach, in), not of an element marked no_da_form: a direction «куда», whose «туда» is dahin /
     // dorthin, not danach, darin (ziehen nach / in, auswandern; advisor 29.11).
-    const daFormPrepositions = complements => complementFacts(complements || []).filter(f => !f.noDaForm)
-      .flatMap(f => f.pattern.split(/\s*\/\s*/u).map(alt => norm(alt.trim().split(/\s*\+\s*|\s+/u)[0]))).filter(Boolean);
+    const factPrepositions = facts => facts.flatMap(f => f.pattern.split(/\s*\/\s*/u).map(alt => norm(alt.trim().split(/\s*\+\s*|\s+/u)[0]))).filter(Boolean);
+    const daFormPrepositions = complements => factPrepositions(complementFacts(complements || []).filter(f => !f.noDaForm));
+    // The prepositions of all patterns of these complements (a pair of the verb on that preposition; EXPR_OPEN 94).
+    const complementPrepositions = complements => factPrepositions(complementFacts(complements || []));
     // The light records of the dictionary supplement (worterbuch/german-light.json: id, word, pos — the external dictionary's parts of
     // speech, gender?, plural?, forms?, translation_en, translation_ru?, auxiliary?, complements?, reflexive?, separable_prefix?). They are
     // not cards: (1) our card stays above everything (a record never takes part in our cards' readings); (2) a record with the same «word +
@@ -31041,6 +31043,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             // nahm das Geschenk von ihr an — annehmen).
             const separableChoice = m.separable_window && separablePart;
             if (separableChoice && flat.length === 2 && flat[1] === flat[0] + 2 && PERSONAL_PRONOUN_WORD.test(keys[flat[0] + 1])) return;
+            // (the separable verb has its own pair on the first part of the expression — ausgehen von: Wir gehen von einer Lösung aus — its pair
+            // keeps the group, no expression and no window (EXPR_OPEN 94, 584 von … aus; the regressions of the pair ausgehen von 24.12))
+            const firstPreposition = contractionPrepositionOf(keys[flat[0]]) || keys[flat[0]];
+            if (separableChoice && flat.some(k => /^\p{Ll}/u.test(tokens[k][0]) && separableCandidates(tokens[k][0], {sentence, tokenOffset:tokens[k].index})
+              .some(c => (forms.get(norm(c?.lemma || "").replace(/^sich\s+/u, "")) || []).some(e => e.type === "Verb" &&
+                complementPrepositions(e.complements).includes(firstPreposition))))) return;
             const positionChoice = m.choice_unless_opening_or_after && !opensPart(flat[0]) && !pieceEarlier(m.choice_unless_opening_or_after) ||
               m.choice_before_mark && /^\s*[,;:.!?–—]/u.test(after) || nounChoice || nextChoice ||
               !!m.choice_unless_dative && !datives || !!m.dative_in_part && !dativeInPart || separableChoice || saysAfter === "window";
@@ -34508,8 +34516,31 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // A time phrase that opens the clause (Bald darauf kam er, Und gleich darauf …,
       // Ein paar Tage darauf …) decides on its own; inside the clause the time word may modify the verb (Er wies kurz darauf
       // hin, Ich möchte kurz darauf eingehen), so any verb of the clause that governs auf keeps «на это».
-      const aufCard = e => daFormPrepositions(e?.complements).includes("auf");
       const clauseWords = new Set(tokens.slice(begin,end).map(t => norm(t[0])));
+      // (a card governs auf only when it fits the part (EXPR_OPEN 29, advisor 24.12): a reflexive card (sich verlassen / stürzen auf) only with
+      // a reflexive pronoun in the part (Akkusativ or Dativ, the shared REFLEXIVE_PERSONS) — Er verließ die Band kurz darauf is verlassen; the simple verb not when the particle of its separable
+      // verb ends the part (the shared separableCandidates) — legte im Jahr darauf … ab is ablegen, not legen auf)
+      const reflexiveHere = tokens.slice(begin,end).some((t,i) => begin+i !== at && Object.hasOwn(REFLEXIVE_PERSONS, norm(t[0])));
+      const aufCard = e => daFormPrepositions(e?.complements).includes("auf") &&
+        (!/^sich\s/u.test(norm(e?.infinitive || e?.word || "")) || reflexiveHere);
+      const lastWord = end - 1 > at && /^\p{Ll}/u.test(tokens[end-1][0]) ? norm(tokens[end-1][0]) : "";
+      // (the separable verb is looked up by its infinitive in our cards and light records: it governs auf by its own complements; with no
+      // complements recorded the simple verb is kept — the old order is safer than a wrong «после этого» (reviewer 24.12: zielte … ab —
+      // abzielen auf, light record))
+      const separableSeen = new Map();
+      const separableAt = k => { if (!lastWord || k === end - 1) return null; if (separableSeen.has(k)) return separableSeen.get(k);
+        const lemmas = separableCandidates(tokens[k][0], {sentence, tokenOffset:tokens[k].index})
+          .map(c => norm(c?.lemma || "").replace(/^sich\s+/u, "")).filter(l => l.startsWith(lastWord));
+        const entries = lemmas.flatMap(l => (forms.get(l) || []).filter(e => e.type === "Verb"));
+        const sep = lemmas.length ? {entries, known:entries.some(e => Array.isArray(e?.complements) && e.complements.length)} : null;
+        separableSeen.set(k, sep); return sep; };
+      const simpleVerbAt = k => { const sep = separableAt(k); return !sep || !sep.known && !sep.entries.some(aufCard); };
+      // (the separable verb is checked like the simple one: governing — the weak verbs aside (kam kurz darauf zurück is the time) — in
+      // governsAuf, aufCard in dataGoverns; reviewer 24.12)
+      const separableGoverns = (k, check) => !!separableAt(k)?.entries.some(check);
+      // (another auf group in the part takes the place of auf: Er wartete kurz darauf auf sie — darauf is the time; auf closing the part is
+      // the particle of a separable verb, no group: Er passte kurz darauf auf — aufpassen auf)
+      const aufTaken = tokens.slice(begin,end).some((t,i) => begin+i !== at && begin+i < end - 1 && /^aufs?$/u.test(norm(t[0])));
       const LEAD = {test:w => isDemContraction(w) || /^(?:schon|erst|noch|auch|jedoch|zeit|kurze|und|oder|aber|doch|da|so|dann|nun|als|wie|denn|bald|gleich|kurz|wenig|alsbald|sogleich|tags|nicht|lange|ein|eine|einen|einem|paar|einige|wenige|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|\d+|tage|tagen|jahre|wochen|monate|stunden|minuten|augenblicke?|augenblick|morgen|abend|nacht|tag|woche|jahr)$/u.test(w)};
       const opensTime = tokens.slice(begin,at).every(t => LEAD.test(norm(t[0])));
       // Verbs whose auf is a side meaning of the card (kam kurz darauf zurück, trank gleich darauf, gab kurz darauf auf;
@@ -34518,9 +34549,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // Does a verb of the part govern auf (its pair), so darauf is no time adverb?
       const governing = e => aufCard(e) && !(WEAK.test(norm(e?.infinitive || e?.word || "").replace(/^sich\s+/u,"")) &&
         !(norm(e?.infinitive || e?.word || "") === "ankommen" && clauseWords.has("es")));
-      const governsAuf = !opensTime && tokens.slice(begin,end).some((t,i) => begin+i !== at && (
-        (forms.get(norm(t[0])) || []).some(e => e.type === "Verb" && governing(e)) ||
-        (verbAnalyses.get(norm(t[0])) || []).some(a => governing(a.entry) && (!a.detached || clauseWords.has(norm(a.prefix || ""))))));
+      const governsAuf = !opensTime && !aufTaken && tokens.slice(begin,end).some((t,i) => begin+i !== at && (
+        separableGoverns(begin+i, governing) || simpleVerbAt(begin+i) && (forms.get(norm(t[0])) || []).some(e => e.type === "Verb" && governing(e)) ||
+        (verbAnalyses.get(norm(t[0])) || []).some(a => governing(a.entry) && (a.detached ? clauseWords.has(norm(a.prefix || "")) : simpleVerbAt(begin+i)))));
       // Only a time word right before darauf (a sentence-initial «Darauf + verb» is mostly «на это» —
       // Darauf kommt es an, Darauf bin ich stolz — and stays as the card has it). A time noun with a count only when it
       // opens the clause (Ein paar Tage darauf hub …, Am Morgen darauf …), not a duration (zehn Jahre darauf hingearbeitet).
@@ -34542,8 +34573,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const sign = at > 0 && !GAP_SENTENCE_BRACKETS_DASHES_ELLIPSIS_QUOTES_ALL.test(gap) && (TIME_WORD.test(before) || before === "lange" && prev2 === "nicht" ||
         TIME_NOUN.test(before) && TIME_COUNT.test(prev2) && opensClause) || timeAnywhere || following;
       const dataGoverns = tokens.slice(begin,end).some((t,i) => begin+i !== at && (
-        (forms.get(norm(t[0])) || []).some(e => e.type === "Verb" && aufCard(e)) ||
-        (verbAnalyses.get(norm(t[0])) || []).some(a => aufCard(a.entry) && (!a.detached || clauseWords.has(norm(a.prefix || ""))))));
+        separableGoverns(begin+i, aufCard) || simpleVerbAt(begin+i) && (forms.get(norm(t[0])) || []).some(e => e.type === "Verb" && aufCard(e)) ||
+        (verbAnalyses.get(norm(t[0])) || []).some(a => aufCard(a.entry) && (a.detached ? clauseWords.has(norm(a.prefix || "")) : simpleVerbAt(begin+i)))));
       const verbSign = !sign && verbFirst && !dataGoverns && !fallbackGoverns;
       if (!(sign || verbSign) || sign && governsAuf) return result;
       const selected = {...c, senseFirst:index, senseFirstEn:Math.max(marked.en, 0), senseEvidence:"temporal-sign", senseMark:marked.mark};

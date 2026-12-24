@@ -88948,5 +88948,75 @@
         "Es ist dabeigeblieben."
       ]
     }
+  },
+  {
+    "id": "expression-584",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "von … aus",
+    "translation_ru": "от, из, с (откуда-либо: точка отсчёта); с (какой-либо точки зрения)",
+    "translation_en": "from (a starting point); from (a point of view)",
+    "example_de": "Von dort aus sind es nur noch zehn Minuten zu Fuß.",
+    "example_ru": "Оттуда всего десять минут пешком.",
+    "example_en": "From there it's only a ten-minute walk.",
+    "notes_ru": [
+      "aus здесь стоит после группы и показывает точку отсчёта: von hier aus — отсюда, von dort aus — оттуда, von Berlin aus — из Берлина (отправляясь из Берлина), vom Fenster aus — из окна (глядя из окна), von zu Hause aus — из дома. Переносно: von meinem Standpunkt aus — с моей точки зрения.",
+      "Отдельные выражения: von mir aus — по мне, ладно; von Hause aus — по происхождению, по образованию. Не путать: ausgehen von — исходить из (Wir gehen von einem Erfolg aus), aus — отделяемая приставка глагола; von … an — начиная с (времени)."
+    ],
+    "notes_en": [
+      "Here aus follows the group and marks the starting point: von hier aus — from here, von dort aus — from there, von Berlin aus — from Berlin (setting out from Berlin), vom Fenster aus — from the window (looking out of it), von zu Hause aus — from home. Figuratively: von meinem Standpunkt aus — from my point of view.",
+      "Separate expressions: von mir aus — fine by me; von Hause aus — by origin, by training. Not to be confused with: ausgehen von — to assume (Wir gehen von einem Erfolg aus), where aus is the separable particle of the verb; von … an — from (a time) on."
+    ],
+    "related_ids": [
+      "preposition-006",
+      "expression-580",
+      "expression-144",
+      "expression-145"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/von_aus_ab_durch_per_seitens",
+    "source": "Duden, von (Präposition) 1: «in der Verbindung von … aus: von Mannheim aus fährt man über die B 38; von diesem Fenster aus hat man einen tollen Blick; <in übertragener Bedeutung:> von ihrem Standpunkt aus betrachtet»; Duden, hier: «von hier aus».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "von",
+              "Von",
+              "vom",
+              "Vom"
+            ]
+          },
+          {
+            "form": "aus",
+            "not_next_group": true
+          }
+        ],
+        "order": "fixed",
+        "scope": "clause",
+        "anchor": 1,
+        "separable_window": true,
+        "choice_before_noun": true,
+        "one_group_between": true
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Von dort aus sind es nur noch zehn Minuten zu Fuß.",
+        "Vom Fenster aus sah sie den Garten.",
+        "Das Land wurde von Sempach aus verwaltet."
+      ],
+      "negative": [
+        "Er nahm das Buch von mir aus dem Regal.",
+        "Er ist von Hause aus Lehrer.",
+        "Wir gehen von einem Erfolg aus."
+      ],
+      "window": [
+        {
+          "text": "Er schaut von oben aus.",
+          "note_ru": "по форме не отличить: ausschauen «выглядывать» или von oben aus «сверху» — окно, как у 580 (советник 24.12); у ausgehen von своя пара на von — она и решает, без выражения"
+        }
+      ]
+    }
   }
 ]
