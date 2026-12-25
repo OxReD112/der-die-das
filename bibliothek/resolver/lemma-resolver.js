@@ -17305,6 +17305,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const dativePlural = !!c.item && !plurals.includes(s) && plurals.some(p => !/[ns]$/u.test(p) && p + "n" === s);
         if (plural) readings.push({number:"plural",gender:null,cases:dativePlural && !singular ? new Set(["dative"]) : singular || ownPlural ? new Set() : cases,noDative});
         if (singular) for (const gender of genders.length ? genders : [null]) readings.push({number:"singular",gender,cases:plural ? new Set() : singularCases});
+        // (the old dative singular in -e of a masculine / neuter noun — dem Tische, in dem Augenblicke, aus dem Jahre: the dative only, so
+        // only a dative determiner agrees with it; our card or the outside one; advisor 25.12)
+        // (not when the form is the plural of another noun of the word — zwei Packe: der Pack's plural, not the dative of das Pack, our card
+        // with no plural)
+        const pluralOfOther = morph.candidates.some(o => o !== c && canonicalPos(o.pos) === "Nomen" &&
+          String(o.item?.plural || "").split(/\s*,\s*/u).map(norm).includes(s)) ||
+          noPlural && rows.some(a => a.number === "plural");
+        if (!c.item?.plural_only && s === word + "e" && !/e$/u.test(word) && !pluralOfOther)
+          for (const gender of genders.filter(g => g === "masculine" || g === "neuter")) readings.push({number:"singular",gender,cases:new Set(["dative"])});
       }
       // (a capital word whose only candidates are joined forms of the separable index — Vortrieb = vor + trieb — is an
       // unknown noun in a noun group the index kept noun spellings)
