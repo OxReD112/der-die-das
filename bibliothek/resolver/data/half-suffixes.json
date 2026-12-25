@@ -9,6 +9,9 @@
     "arm": {"head": true, "ru": "-arm: бедный …", "en": "-arm: low in …"},
     "artig": {"head": true, "ru": "-artig: похожий на …", "en": "-artig: …-like"},
     "fähig": {"head": true, "ru": "-fähig: способный к …", "en": "-fähig: capable of …"},
+    "förmig": {"head": true, "ru": "-förmig: в форме …", "en": "-förmig: …-shaped"},
+    "haltig": {"head": true, "ru": "-haltig: содержащий …", "en": "-haltig: containing …"},
+    "sprachig": {"head": true, "ru": "-sprachig: -язычный", "en": "-sprachig: …-speaking"},
     "er": {"ru": "-er: житель / прилагательное от названия места", "en": "-er: inhabitant / adjective of the place"},
     "ig": {"ru": "-ig: с …", "en": "-ig: with …"}
   }
