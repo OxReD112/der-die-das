@@ -958,16 +958,10 @@
   }
   // A word no dictionary knows, explained by its parts (resolver word formation).
   // Compound: «die Bauchhöhe = Bauch + Höhe» · «Nomen · Kompositum» · «Bauch — живот · Höhe — высота»; linking letters in
-  // brackets (Eule(n)); a half-suffix gives a fixed explanation (-frei: без …). Derived word: «Nomen · aus Verb einbiegen» ·
+  // brackets (Eule(n)); a half-suffix gives a fixed explanation (-frei: без …; it comes with the formation: halfGloss,
+  // resolver/data/half-suffixes.json). Derived word: «Nomen · aus Verb einbiegen» ·
   // «Возможно, от einbiegen — …» (the link is seen in the spelling only); -erei / -ig / -lich / -bar / un- with their
   // explanation in the order of the word (un- before the base, a suffix after it). A part without a Russian meaning keeps its English one, marked (only derived words).
-  const HALF_SUFFIX = {frei:['-frei: без …','-frei: -free'],los:['-los: без …','-los: -less'],voll:['-voll: полный …','-voll: -ful'],
-    reich:['-reich: богатый …','-reich: rich in …'],arm:['-arm: бедный …','-arm: low in …'],artig:['-artig: похожий на …','-artig: …-like'],
-    fähig:['-fähig: способный к …','-fähig: capable of …'],
-    // Offenburger, Schaffhauser: the inhabitant or the adjective of the place
-    er:['-er: житель / прилагательное от названия места','-er: inhabitant / adjective of the place'],
-    // drei + Geschoss + -ig
-    ig:['-ig: с …','-ig: with …']};
   const FORMATION_TEXT = {
     erei:{Verb:['-erei: занятие (часто надоевшее)','-erei: activity (often tiresome)'],Nomen:['-erei: место для …','-erei: place for …']},
     ig:['-ig: с … / похожий на …','-ig: with … / like …'], lich:['-lich: с … / похожий на …','-lich: with … / like …'],
@@ -1109,7 +1103,7 @@
       const parts = f.half ? f.parts.slice(0, -1) : f.parts;
       // the lines follow the parts of the word, as the heading (eulenfrei = Eule(n) + frei: Eule — …, then -frei)
       // (a part with two readings — a noun and a verb stem, Fließ- / fließen: both lines, the form does not choose)
-      return [...parts.flatMap(p => readings(p).map(r => gloss(r))), ...(f.half ? [fixed(L(language, ...HALF_SUFFIX[f.half]), ...HALF_SUFFIX[f.half])] : [])];
+      return [...parts.flatMap(p => readings(p).map(r => gloss(r))), ...(f.half && f.halfGloss ? [fixed(L(language, f.halfGloss.ru, f.halfGloss.en), f.halfGloss.ru, f.halfGloss.en)] : [])];
     }
     const b = f.base;
     if (f.prefix === 'un') return [fixed(L(language, ...FORMATION_TEXT.un), ...FORMATION_TEXT.un), gloss(b)];

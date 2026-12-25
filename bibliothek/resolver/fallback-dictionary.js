@@ -197,6 +197,17 @@
     }).catch(e=>{nameHeadsPromise=null;throw e;});
     return nameHeadsPromise;
   }
+  // The half-suffixes (data/half-suffixes.json: frei, los … — a fixed explanation instead of a meaning) as a Map of the lowercase part →
+  // {head, ru, en}; a failed load is not kept, the resolver then reads no half-suffix.
+  const halfSuffixesUrl=new URL('data/half-suffixes.json?v=202612251630-split-half-suffix-data',document.currentScript.src);
+  let halfSuffixesPromise=null;
+  function halfSuffixes() {
+    if(!halfSuffixesPromise)halfSuffixesPromise=dataFetch(halfSuffixesUrl).then(r=>{if(!r.ok)throw Error('Half-suffixes unavailable');return r.json();}).then(d=>{
+      if(d.format_version!==1||!d.suffixes||typeof d.suffixes!=='object')throw Error('Invalid half-suffixes');
+      return new Map(Object.entries(d.suffixes).map(([k,v])=>[k.normalize('NFC').toLowerCase(),{head:v.head===true,ru:String(v.ru||''),en:String(v.en||'')}]));
+    }).catch(e=>{halfSuffixesPromise=null;throw e;});
+    return halfSuffixesPromise;
+  }
   // Two grammatical classes of nouns — time and measure — complete by grammar, not by corpus
   // (data/noun-classes.json, dev/bibliothek/scripts/build-noun-classes.py): {time: Set, timeUnit: Set, timePoint: Set, period: Set, measure: Set, manner: Set}
   // of lowercase spellings (+ timeCompoundHead: the last parts of a time compound; timeSpan: unit, part_of_day, season, period — a span of
@@ -1181,5 +1192,5 @@
   function warmLargeData() {
     wordParts().catch(() => {}); mayBeVerb("");
   }
-  window.DeutschFallbackDictionary = {variantOf,inflectionOnlyVerbGroups,warmData,warmLargeData,nounClasses,compoundIndex,nameHeads,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,pointerKinds,diminutiveBase,feminineBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
+  window.DeutschFallbackDictionary = {variantOf,inflectionOnlyVerbGroups,warmData,warmLargeData,nounClasses,compoundIndex,nameHeads,halfSuffixes,superlativeClasses,strongEnPlural,mayBeVerbForm,wordParts,hasRecord,pointerKinds,diminutiveBase,feminineBase,formOfLink,meaningsOf,nounGender,nameReadingOrder,lookupFacts,warm,perfectAuxiliaries,verbPrepositions,wordClasses,wordClassPolarity,separableFormEvidence,auxiliaryInflections,lookup,lookupEntry,separableEntries,mayBeVerb,spellingTranslation,superlativeEntries};
 })();

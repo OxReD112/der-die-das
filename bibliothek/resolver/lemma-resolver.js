@@ -1422,12 +1422,12 @@ function apostropheText(text) {
   //   dict.boundFirst(spelling) -> Promise<the dict.prefix record> | null  a light record «spelling-» with bound_first (rück-, miss-):
   //                                the part always and first
   //   ctx: {det, defDirect, otherDet, adj, contraction, prep, title, nextNoun, pluralDet, singularDet} (resolver: wordFormationContext)
-  function createWordFormation(dict) {
+  //   HALF: the half-suffixes that are adjective heads (frei, los …: data/half-suffixes.json, head) — a Set
+  function createWordFormation(dict, HALF) {
     const LINKS = ['', 's', 'es', 'n', 'en', 'e', 'ens', 'ns'];
     // Does the linking element fit the end of the first part a? -n- only after -e, -el, -er (Sonne(n)-, Bauer(n)-, Oper(n)-), -ns- only
     // after -e (Name(ns)-, Wille(ns)-): Haus(n) + Amen, Klei(ns) + Trolle are no splits.
     const linkFits = (a, link) => link === 'n' ? /(?:e|el|er)$/u.test(a) : link === 'ns' ? /e$/u.test(a) : true;
-    const HALF = new Set(['frei', 'los', 'voll', 'reich', 'arm', 'artig', 'fähig']);
     const ADJ_END = ['', 'e', 'en', 'em', 'er', 'es'];
     // Suffixes and endings that are no words of their own (never a head); toponym heads; -weise (adverbs).
     const BAD_HEADS = new Set(['heit', 'keit', 'ung', 'ungen', 'schaft', 'nis', 'tum', 'lich', 'chen', 'lein', 'erei', 'ling', 'isch', 'bar', 'sam',
@@ -2530,7 +2530,7 @@ function apostropheText(text) {
     }
     // a first part known only as a verb stem or a noun without its -e (the stub of «X- und Y»: Brat- und Pellkartoffeln)
     const stemOrDroppedE = async a => (await stemVerbReadings(a)).length > 0 || (await droppedEReadings(a)).length > 0;
-    return {analyse, compoundWays, splitId, HALF, stemOrDroppedE};
+    return {analyse, compoundWays, splitId, stemOrDroppedE};
   }
   // create() — the resolver over our cards (entries), the external dictionary (fallback) and the light records. Everything below up to the
   // end of create shares its data and caches; it returns {resolve: resolvePublic, …}. Areas in order: the form index and token morphology,
@@ -6437,7 +6437,7 @@ function apostropheText(text) {
       "herüber herum herunter hervor hin hinab hinauf hinaus hinein hinter hinüber hinunter los mit nach nieder ober unter über um vor " +
       "voran voraus vorbei vorüber weg weiter wider wieder zu zurück zusammen neben zwischen").split(" "));
     const wordFormationReadings = new Map();
-    let wordFormationCore = null, wordFormationParts = null, wordFormationDict = null;
+    let wordFormationCore = null, wordFormationParts = null, wordFormationDict = null, halfSuffixes = null;
     // A part whose outside record is only «agent noun of V» (Putzer: «agent noun of putzen») and has no Russian meaning takes the Russian of
     // our own verb V: «тот, кто …: от putzen «чистить»» (Bartputzer). The sign is the record's own gloss.
     // The English of such a part in the same shape: «one who …: from putzen “to clean”», then its other senses.
@@ -6653,6 +6653,8 @@ function apostropheText(text) {
         // the compound index of the external dictionary and the last parts before which a name is read (null when not loaded)
         compoundIndex:() => fallback.compoundIndex ? fallback.compoundIndex().catch(() => null) : Promise.resolve(null),
         nameHeads:() => fallback.nameHeads ? fallback.nameHeads().catch(() => null) : Promise.resolve(null),
+        // the half-suffixes with their explanations (null when not loaded: no word formation then, as without its parts)
+        halfSuffixes:() => fallback.halfSuffixes ? fallback.halfSuffixes().catch(() => null) : Promise.resolve(null),
         // (19.12, batch 369) a light record «spelling-» with bound_first: the part, always and first (no free word of the same meaning)
         // (null at once when there is no such record — no wait for every part; modifier awaits only a record)
         boundFirst:s => lightRecord(s + "-", "prefix")?.bound_first === true ? prefixRecord(s) : null,
@@ -6862,7 +6864,8 @@ function apostropheText(text) {
           spelling === spelling.toUpperCase() || !fallback?.wordParts) return null;
       try { wordFormationParts = await fallback.wordParts(); } catch (_) { return null; }
       wordFormationDict ||= wordFormationDictionary();
-      wordFormationCore ||= createWordFormation(wordFormationDict);
+      if (!(halfSuffixes ||= await wordFormationDict.halfSuffixes())) return null;
+      wordFormationCore ||= createWordFormation(wordFormationDict, new Set([...halfSuffixes].filter(([, v]) => v.head).map(([k]) => k)));
       // A part of a hyphenated word (Beinklammer-Fluch) keeps the hyphen rule (resolveHyphenated): its article is the whole word's.
       const around = String(context.sentence || "");
       // the last part of a hyphenated word (Ukraine-Flüchtlingshilfe, Ex-Konzernchef, CO₂-Preisanreiz) is split as a word of its own: its
@@ -7173,7 +7176,8 @@ function apostropheText(text) {
           const twins = p.source === "main" && p.pos === "Nomen" && !p.stem ? firstPartTwins(p, written) : null;
           if (twins) twins.length === 1 ? cardOfPart(p, twins[0]) : nameTwins(p, twins);
         }
-        formation = {kind:"compound",parts:parts.map(part),...(head.adjectivalHead && noun ? {adjectivalHead:true} : {}),half:(!noun || found.compound.maybeName) && head.half ? head.text : null,...(found.compound.maybeName ? {maybeName:true} : {}),...(found.compound.noSign ? {noSign:true} : {}),
+        const halfPart = (!noun || found.compound.maybeName) && head.half ? head.text : null;
+        formation = {kind:"compound",parts:parts.map(part),...(head.adjectivalHead && noun ? {adjectivalHead:true} : {}),half:halfPart,...(halfPart ? {halfGloss:halfSuffixes.get(halfPart)} : {}),...(found.compound.maybeName ? {maybeName:true} : {}),...(found.compound.noSign ? {noSign:true} : {}),
           ...(found.compound.englishOnly ? {englishOnly:true} : {})};
         // «maybe a name»: no article of its own (a place or a person — not «das Dorf» of the sentence)
         // (a contraction as the only sign must agree with the gender of the last part: zur Rosenwald (zu der, Wald is der) is no common noun —
@@ -33004,7 +33008,8 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (/^\p{Lu}/u.test(stub) !== capital && !(capital === false && clauseInitial(sentence, start))) return null;
       try { wordFormationParts = await fallback.wordParts(); } catch (_) { return null; }
       wordFormationDict ||= wordFormationDictionary();
-      wordFormationCore ||= createWordFormation(wordFormationDict);
+      if (!(halfSuffixes ||= await wordFormationDict.halfSuffixes())) return null;
+      wordFormationCore ||= createWordFormation(wordFormationDict, new Set([...halfSuffixes].filter(([, v]) => v.head).map(([k]) => k)));
       const n = norm(next);
       // Is the spelling a known word (a card, a form, a verb analysis or a word formation)?
       const word_ = async x => lemmas.has(x) || forms.has(x) || verbAnalyses.has(x) || (await wordFormationDict.readings(x)).length > 0;

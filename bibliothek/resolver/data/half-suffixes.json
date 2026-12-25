@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "about": "Half-suffixes: the last part of a word with a fixed explanation instead of a meaning (eulenfrei = Eule(n) + -frei: без …). head — an adjective head of a compound (frei, los …); without it the part comes from its own rule only: -er of a place (Offenburger, Schaffhauser: the inhabitant or the adjective of the place), -ig after a numeral and a noun (drei + Geschoss + -ig). ru / en — the explanation; a language pack translates it by these texts (lang/<language>/reader.json).",
+  "suffixes": {
+    "frei": {"head": true, "ru": "-frei: без …", "en": "-frei: -free"},
+    "los": {"head": true, "ru": "-los: без …", "en": "-los: -less"},
+    "voll": {"head": true, "ru": "-voll: полный …", "en": "-voll: -ful"},
+    "reich": {"head": true, "ru": "-reich: богатый …", "en": "-reich: rich in …"},
+    "arm": {"head": true, "ru": "-arm: бедный …", "en": "-arm: low in …"},
+    "artig": {"head": true, "ru": "-artig: похожий на …", "en": "-artig: …-like"},
+    "fähig": {"head": true, "ru": "-fähig: способный к …", "en": "-fähig: capable of …"},
+    "er": {"ru": "-er: житель / прилагательное от названия места", "en": "-er: inhabitant / adjective of the place"},
+    "ig": {"ru": "-ig: с …", "en": "-ig: with …"}
+  }
+}
