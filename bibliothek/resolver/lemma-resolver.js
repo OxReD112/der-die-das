@@ -30546,6 +30546,11 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
             }
             if (!flat.includes(index) || !chosen[m.anchor]) return;
             if (m.scope === "adjacent" && flat.some((t,k) => k && t !== flat[k-1]+1)) return;
+            // (parts joined by a hyphen belong to one hyphenated word, not to the phrase: die De-facto-Anerkennung is no «de facto»;
+            // EXPR_OPEN 81, advisor 25.12) — unless the record writes that part after a hyphen: `after_hyphen: true` (388 zum x-ten Mal)
+            // (the part of a token by chosen — a part of several words or a missing optional part keeps the parts in step; reviewer 25.12)
+            if (m.scope === "adjacent" && flat.some((t,k) => k && !m.parts[chosen.findIndex(o => o && o.includes(t))]?.after_hyphen &&
+              /^[-‐‑]$/u.test(tokenGap(sentence, tokens, flat[k-1], t)))) return;
             // another occurrence of a part between it and the next part — the nearer one is the
             // partner (dem einen Riesen einen Stein nach dem andern: only the second einen belongs to nach dem andern).
             if (chosen.some((o,p) => o && (() => { const next = chosen.slice(p+1).find(Boolean);

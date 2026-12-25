@@ -61810,7 +61810,8 @@
           {
             "form": [
               "ten"
-            ]
+            ],
+            "after_hyphen": true
           },
           {
             "form": [
@@ -89016,6 +89017,249 @@
           "text": "Er schaut von oben aus.",
           "note_ru": "по форме не отличить: ausschauen «выглядывать» или von oben aus «сверху» — окно, как у 580 (советник 24.12); у ausgehen von своя пара на von — она и решает, без выражения"
         }
+      ]
+    }
+  },
+  {
+    "id": "expression-585",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "de facto",
+    "translation_ru": "фактически, на деле",
+    "translation_en": "de facto, in fact, in practice",
+    "example_de": "Die Regierung hat de facto keine Macht mehr.",
+    "example_ru": "Правительство фактически больше не имеет власти.",
+    "example_en": "The government de facto has no power any more.",
+    "notes_ru": [
+      "Книжн. Противоположность — de jure (юридически, по закону): nicht nur de jure, sondern auch de facto. Пишется раздельно; в составе слова через дефис: die De-facto-Anerkennung."
+    ],
+    "notes_en": [
+      "Formal. The opposite is de jure (legally): nicht nur de jure, sondern auch de facto. Written as two words; inside a compound with hyphens: die De-facto-Anerkennung."
+    ],
+    "related_ids": [],
+    "source_url": "https://www.duden.de/rechtschreibung/de_facto",
+    "source": "Duden, de facto: «tatsächlich, nach Lage der Dinge, dem Verhalten nach»; Antonym de jure.",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "de",
+              "De"
+            ]
+          },
+          {
+            "form": "facto"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Die Region stand de facto unter der Verwaltung.",
+        "De facto ist er der Chef."
+      ],
+      "negative": [
+        "Die De-facto-Anerkennung kam spät."
+      ]
+    }
+  },
+  {
+    "id": "expression-586",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "a priori",
+    "translation_ru": "заранее, изначально, априори; (филос.) независимо от опыта",
+    "translation_en": "from the outset, in principle, a priori; (philosophy) independent of experience",
+    "example_de": "Man kann diese Lösung nicht a priori ausschließen.",
+    "example_ru": "Это решение нельзя исключать заранее.",
+    "example_en": "You can't rule out this solution a priori.",
+    "notes_ru": [
+      "Книжн. a здесь — латинский предлог «от», а не буква a. Противоположность — a posteriori (на основе опыта, задним числом). Существительное: das Apriori."
+    ],
+    "notes_en": [
+      "Formal. Here a is the Latin preposition «from», not the letter a. The opposite is a posteriori (from experience, after the fact). Noun: das Apriori."
+    ],
+    "related_ids": [],
+    "source_url": "https://www.duden.de/rechtschreibung/a_priori",
+    "source": "Duden, a priori: 1 (Philosophie) «von der Erfahrung oder Wahrnehmung unabhängig»; 2 (bildungssprachlich) «von vornherein; grundsätzlich; ohne weitere Beweise».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "a",
+              "A"
+            ]
+          },
+          {
+            "form": "priori"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Das kann man a priori nicht wissen.",
+        "A priori ist das falsch."
+      ],
+      "negative": [
+        "Das Apriori ist ein Begriff der Philosophie."
+      ]
+    }
+  },
+  {
+    "id": "expression-587",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "et cetera",
+    "translation_ru": "и так далее, и прочее",
+    "translation_en": "et cetera, and so on",
+    "example_de": "Wir brauchen Mehl, Zucker, Eier et cetera.",
+    "example_ru": "Нам нужны мука, сахар, яйца и так далее.",
+    "example_en": "We need flour, sugar, eggs et cetera.",
+    "notes_ru": [
+      "Чаще пишут сокращение etc. (отдельная карточка), по-немецки обычнее usw. Шутливо: et cetera pp. — и так далее, и тому подобное."
+    ],
+    "notes_en": [
+      "The abbreviation etc. (a card of its own) is more common in writing; in German usw. is more usual. Jocular: et cetera pp. — and so on and so forth."
+    ],
+    "related_ids": [
+      "function-020"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/et_cetera",
+    "source": "Duden, et cetera: «und so weiter», Abkürzung etc.",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "et",
+              "Et"
+            ]
+          },
+          {
+            "form": "cetera"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Wir brauchen Äpfel, Birnen et cetera."
+      ],
+      "negative": [
+        "Wir brauchen Äpfel, Birnen etc."
+      ]
+    }
+  },
+  {
+    "id": "expression-588",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "in spe",
+    "translation_ru": "будущий (о родстве, должности)",
+    "translation_en": "future, to-be (of a relationship or position)",
+    "example_de": "Er stellte uns seine Schwiegertochter in spe vor.",
+    "example_ru": "Он познакомил нас со своей будущей невесткой.",
+    "example_en": "He introduced us to his future daughter-in-law.",
+    "notes_ru": [
+      "Всегда после существительного: der Bürgermeister in spe — будущий бургомистр. Лат. spes — надежда."
+    ],
+    "notes_en": [
+      "Always after the noun: der Bürgermeister in spe — the mayor-to-be. Latin spes — hope."
+    ],
+    "related_ids": [
+      "preposition-020"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/in_spe",
+    "source": "Duden, in spe: «(in Bezug auf eine bestimmte verwandtschaftliche oder berufliche Stellung …) zukünftig, künftig (immer nachgestellt)».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "in"
+            ]
+          },
+          {
+            "form": "spe"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Er ist ihr Schwiegersohn in spe."
+      ],
+      "negative": [
+        "Er ist in Berlin."
+      ]
+    }
+  },
+  {
+    "id": "expression-589",
+    "type": "Ausdruck",
+    "group": "fixed_expression",
+    "word": "per definitionem",
+    "translation_ru": "по определению",
+    "translation_en": "by definition",
+    "example_de": "Ein Quadrat hat per definitionem vier gleich lange Seiten.",
+    "example_ru": "У квадрата по определению четыре равные стороны.",
+    "example_en": "A square by definition has four sides of equal length.",
+    "notes_ru": [
+      "Книжн. Обычнее: definitionsgemäß."
+    ],
+    "notes_en": [
+      "Formal. More usual: definitionsgemäß."
+    ],
+    "related_ids": [
+      "preposition-036"
+    ],
+    "source_url": "https://www.duden.de/rechtschreibung/per_definitionem",
+    "source": "Duden, per definitionem (bildungssprachlich): «aufgrund der Definition (des Begriffs), des Begriffsinhalts; erklärtermaßen».",
+    "wortschatz_excluded": true,
+    "match": [
+      {
+        "parts": [
+          {
+            "form": [
+              "per",
+              "Per"
+            ]
+          },
+          {
+            "form": "definitionem"
+          }
+        ],
+        "order": "fixed",
+        "scope": "adjacent",
+        "anchor": 1
+      }
+    ],
+    "tests": {
+      "positive": [
+        "Das ist per definitionem falsch.",
+        "Per definitionem ist das kein Vertrag."
+      ],
+      "negative": [
+        "Er schickt es per Post."
       ]
     }
   }
