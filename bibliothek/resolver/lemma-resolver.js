@@ -24166,29 +24166,37 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         evidence:'rare-plural-second'},{outcome:'selected',rule:'rare-plural-second',reason:`${pick.lemma} / ${rare[0].lemma}`});
     }
     // (Alena 24.12) a lemma of the outside dictionary only, every meaning of it marked archaic / obsolete / rare / regional there (or a form
-    // note obsolete / archaic: das «dass», pistol), beside our card in a window of the same form, is no choice of the window: it goes to the
-    // other meanings. One reading left — that card, the rare lemma under it (behend → behände, Günstige Preise → der Preis); more left — the
-    // window of them, without it. Only with our card in the window (Pistolen: pistol / pistole of the outside dictionary alone stay as
-    // before). Run once on the final result, after every form step has left the window open (reviewer 24.12).
+    // note obsolete / archaic: das «dass», pistol), and no other reading of the window of the same lemma, is no choice of the window. Beside
+    // our card it goes to the other meanings: one reading left — that card, the rare lemma under it (behend → behände, Günstige Preise → der
+    // Preis); more left — the window of them, without it; the twin pronoun cards of one word (das · der Pronomen ×2), which the reader shows as one pronoun
+    // card — as before: the rare lemma stays with them, under that card (Alena 25.12). With no card of ours
+    // (Alena 25.12) the window only gets shorter: two readings or more left — the window of them; one left — the window as before (riß, Nu,
+    // Pistolen). Run once on the final result, after every form step has left the window open (reviewer 24.12).
     const RARE_OUTSIDE_LABELS = new Set(["archaic","obsolete","rare","regional"]);
     const bareLemma = c => norm(String(c.lemma || "")).replace(/^sich\s+/u, "");
-    function rareOutsideLemma(c, ownLemmas) {
-      if (c.source !== 'fallback' || ownLemmas.has(bareLemma(c))) return false;
+    function rareOutsideLabels(c) {
+      if (c.source !== 'fallback') return false;
       if (["obsolete","archaic"].includes(c.formOf?.kind)) return true;
-      const labels = c.meaningLabels?.en || {}, meanings = c.meanings || [];
-      return meanings.length > 0 && meanings.every(m => (labels[m] || []).some(l => RARE_OUTSIDE_LABELS.has(l)));
+      // (a meaning of two genders — floß «raft», n:m — carries the label of one of them: der Floß is obsolete, das Floß is not; such a label
+      // says nothing of the meaning; reviewer 25.12)
+      const labels = c.meaningLabels?.en || {}, meanings = c.meanings || [], genders = c.meaningGenders || {};
+      return meanings.length > 0 && meanings.every(m => !String(genders[m] || "").includes(":") && (labels[m] || []).some(l => RARE_OUTSIDE_LABELS.has(l)));
     }
     function rareOutsideOther(result) {
       const list = result?.candidates || [];
       if (!result || result.status !== 'ambiguous' || result.selected || list.length < 2) return result;
-      const own = list.filter(c => c.source === 'main');
-      if (!own.length) return result;
-      const ownLemmas = new Set(own.map(bareLemma));
-      const rare = list.filter(c => rareOutsideLemma(c, ownLemmas));
+      // (beside our card: not a lemma of our cards; with none: not the lemma of another reading of the window — nu · adv / nu · noun)
+      const own = list.filter(c => c.source === 'main'), marked = list.filter(rareOutsideLabels);
+      const rare = marked.filter(c => own.length ? !own.some(o => bareLemma(o) === bareLemma(c)) :
+        !list.some(o => !marked.includes(o) && bareLemma(o) === bareLemma(c)));
       if (!rare.length) return result;
       const rest = list.filter(c => !rare.includes(c));
+      if (!own.length) return rest.length < 2 ? result :
+        keepDecision(result,{...result,candidates:rest},{outcome:'needs-choice',rule:'rare-outside-shorter'});
       if (rest.length === 1) return keepDecision(result,{...result,candidates:[rest[0],...rare],selected:rest[0],preferred:rest[0],status:'resolved',
         evidence:'rare-outside-other'},{outcome:'selected',rule:'rare-outside-other',reason:rare.map(c => c.lemma).join(' / ')});
+      // (twin pronoun cards of ours — das · der Pronomen ×2 — which the reader shows as one pronoun card: the rare lemma stays with them)
+      if (rest.every(c => c.source === 'main' && canonicalPos(c.pos) === 'Pronomen') && new Set(rest.map(bareLemma)).size === 1) return result;
       return keepDecision(result,{...result,candidates:rest},{outcome:'needs-choice',rule:'rare-outside-other'});
     }
     function pluralOverBareRecord(word, context, result) {
