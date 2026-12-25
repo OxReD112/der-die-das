@@ -22732,6 +22732,14 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     // Eltern, Kosten): plural only (its headword is its plural); dativeToo — the Dativ plural too: the plural with -n when it ends in neither
     // -n nor -s (Kindern, Leuten — as nounNumberGender; reviewer 21.12), not for a Nominativ. Shared: subjectNumberAt and the expressions
     // (EXPR_OPEN 69, advisor 21.12).
+    // Is spelling w of noun candidate c a plural form only — no singular reading in its external table (Fußballspielen of Fußballspiel) or by
+    // our cards (cardNounNumbers: their headword and plural only, so the oblique singular of a weak noun — Kunden, Herzen — counts as a
+    // plural here)?
+    function pluralOnlyForm(c, w) {
+      if (c.source === "main") { const n = cardNounNumbers(w); return n.has("plural") && !n.has("singular"); }
+      const rows = Object.values(c.nounCases || {}).map(g => g?.[w]).filter(Boolean);
+      return rows.length > 0 && rows.every(r => !(r.singular || []).length && (r.plural || []).length > 0);
+    }
     function cardNounNumbers(w, {dativeToo = true} = {}) {
       const cards = (forms.get(w) || []).filter(e => e.type === "Nomen");
       return new Set(cards.flatMap(e => {
@@ -25281,6 +25289,25 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const agreement = await adjectivalNounAgreement(word,context,resolution.candidates);
         if (agreement && selection.fill(resolution,'adjectival-noun-agreement',agreement.candidate,agreement.evidence) && agreement.pair)
           resolution.adjectivalPair = {masculine:agreement.candidate.dictionaryId,feminine:agreement.pair.dictionaryId};
+      }
+      // A form the dictionaries know only as a plural of a whole word (Fußballspielen — the dative plural of das Fußballspiel) after a sure
+      // sign of a neuter singular before it (beim, zum, im, ins right before it; kein, mein, dein, an attribute between or not — as for the
+      // head of a split, numberOpenOf) is no plural: the nominalized infinitive its parts read — one card, no second reading — when it cuts
+      // where the whole word does, its last part that word's last part with the plural's ending (das Fußballspielen = Fußball + Spielen as
+      // Fußball + Spiel; not Kind + Erspielen for Kind(er) + Spiel, not a noun head: im Schubladen — Schub + Laden «shop»); else as it was.
+      const lemmaOfPlural = norm(resolution.candidates[0]?.lemma || "");
+      if (lemmaOfPlural && !resolution.selected?.formation && /^\p{Lu}/u.test(word) && norm(word).startsWith(lemmaOfPlural) &&
+          resolution.candidates.every(c => canonicalPos(c.pos) === "Nomen" && norm(c.lemma || "") === lemmaOfPlural && pluralOnlyForm(c,norm(word)))) {
+        let sure = false;
+        try { const c = wordFormationContext(word,context); sure = !!c && (c.det || c.contraction) && !numberOpenOf(c) && NEUTER_DET.test(c.detForm || ""); } catch (_) { /* optional */ }
+        const formed = sure ? await wordFormationCandidate(word,context,{ignoreRecord:true}).catch(() => null) : null;
+        // (the whole word is read without the signs before the tapped form: its last part alone is compared)
+        const whole = formed ? await wordFormationCandidate(lemmaOfPlural.charAt(0).toUpperCase() + lemmaOfPlural.slice(1),context,{ignoreRecord:true}).catch(() => null) : null;
+        const lastOf = c => { const p = c?.formation?.kind === "compound" ? c.formation.parts.at(-1) : null; return p ? norm(p.surface || p.text) : null; };
+        if (formed?.formation?.kind === "compound" && formed.formation.parts.at(-1).pos === "Verb" && !formed.formation.maybeName && canonicalPos(formed.pos) === "Nomen" &&
+            !formed.oldSpellingOther && !formed.twinOther &&
+            lastOf(whole) && lastOf(formed) === lastOf(whole) + norm(word).slice(lemmaOfPlural.length))
+          selection.override(resolution,'word-formation',{selected:formed,candidates:[formed],evidence:'word-formation-singular-sign'});
       }
       // only when no dictionary knows the word at all — no card, no external record or form note.
       // (Alena 20.12, advisor 20.12) a word with only an external record of a name / surname (Hartmut, Wolfgang, Neubauer «a surname») is the
