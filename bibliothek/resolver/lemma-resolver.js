@@ -24211,6 +24211,26 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       if (rest.every(c => c.source === 'main' && canonicalPos(c.pos) === 'Pronomen') && new Set(rest.map(bareLemma)).size === 1) return result;
       return keepDecision(result,{...result,candidates:rest},{outcome:'needs-choice',rule:'rare-outside-other'});
     }
+    // (advisor 24.12) A lower-case word inside a sentence of ordinary spelling is no word written with a capital only: such a lemma (our noun,
+    // a name) leaves the window — two readings or more left, the window of them (die Tür halten: halten ×2, not der Halt; Das ist mir recht;
+    // Das ist verboten); one left or none — the window as before (dein verlobter Bräutigam). Not at the start of a sentence or a quote, not in
+    // a text in capitals or in lower case only, not an expression of ours (Spaß machen). The price: a noun its author wrote in lower case
+    // (hatte bestand) loses its reading (advisor 25.12). Run once on the final result, after rareOutsideOther — not before: a window it
+    // shortens could then become a card there (reviewer 25.12).
+    function lowerCaseWindow(word, context, result) {
+      const list = result?.candidates || [];
+      if (!result || result.status !== 'ambiguous' || result.selected || list.length < 3 || !/^\p{Ll}/u.test(String(word))) return result;
+      if (!Number.isInteger(context?.tokenOffset)) return result;
+      const sentence = String(context.sentence || "");
+      if (clauseInitial(sentence, context.tokenOffset)) return result;
+      const letters = sentence.replace(/[^\p{L}]/gu, "");
+      if (!/\p{Lu}/u.test(letters) || !/\p{Ll}/u.test(letters) || letters === letters.toUpperCase()) return result;
+      // (not a pronoun: Sie / Ihr are cards of the same words — ich sehe sie; reviewer 25.12)
+      const capital = list.filter(c => /^\p{Lu}/u.test(String(c.lemma || "")) && !['Ausdruck','Pronomen'].includes(canonicalPos(c.pos)) && !c.construction);
+      const rest = list.filter(c => !capital.includes(c));
+      if (!capital.length || rest.length < 2) return result;
+      return keepDecision(result,{...result,candidates:rest},{outcome:'needs-choice',rule:'lower-case-window'});
+    }
     function pluralOverBareRecord(word, context, result) {
       const list = result?.candidates || [];
       if (!result || result.status !== 'ambiguous' || list.length < 2) return result;
@@ -34523,7 +34543,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         const one=others.length===1?others[0]:null;
         return keepDecision(r,{...r,candidates:others,selected:one,preferred:one,status:one?'resolved':others.length?'ambiguous':'unresolved',evidence:'capital-only-verb-form'},
           {outcome:one?'selected':'needs-choice',rule:null});};
-      const pending=hyphenEllipsis(word,context).then(e=>e?ellipsis(e):pipeline(word,context)).then(capitalVerb).then(capsRun).then(capitalOnlyVerb).then(rareOutsideOther);
+      const pending=hyphenEllipsis(word,context).then(e=>e?ellipsis(e):pipeline(word,context)).then(capitalVerb).then(capsRun).then(capitalOnlyVerb).then(rareOutsideOther).then(r=>lowerCaseWindow(word,context,r));
       // a word nothing found — or only the window of its splits (word-formation-ways): the enrichment may find its whole Russian record
       // (Russian interface only)
       const wholeRu=async result=>{try{const T=typeof window!=='undefined'&&window.BibliothekRussianTranslations;
