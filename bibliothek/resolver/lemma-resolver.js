@@ -10559,6 +10559,12 @@ function apostropheText(text) {
         // the zu-infinitive is the adjective's, no sein + zu group; zu + an adjective right before it stays (Das ist zu schwer zu verstehen)
         const infinitiveStart = marker !== null ? marker : tail;
         if (lexical.word === "sein" && indices.some(i => i > head.i && i + 2 < infinitiveStart && norm(tokens[i][0]) === "zu" && adjectiveFormAt(clause.sentence, tokens, i+1))) continue;
+        // (degree genug right before the zu-infinitive, after an adjective or a noun, governs it — Er ist alt genug zu wissen, war Manns genug zu
+        // gehen «достаточно …, чтобы»: no sein + zu group, sein «быть», as bereit zu gehen; genug after the verb or an adverb is the
+        // infinitive's object — Hier ist genug zu essen, Es ist genug zu tun — and stays; advisor 26.12)
+        const degree = infinitiveStart - 2;
+        if (lexical.word === "sein" && degree >= start && degree !== head.i && norm(tokens[degree+1][0]) === "genug" &&
+            (matches(degree).some(e => e.type === "Adjektiv") || /^\p{Lu}/u.test(tokens[degree][0]) && degree !== start)) continue;
         const linked = [head.i,tail,...(marker !== null ? [marker] : []),...(participleIndex !== null ? [participleIndex] : [])];
         if (!linked.includes(selected)) continue;
         const other = indices.filter(i=>!linked.includes(i));
