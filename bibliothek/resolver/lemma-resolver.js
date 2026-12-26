@@ -16997,6 +16997,13 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           // (sie only: a lowercase word later in the part that may be finite is the verb — dass die leeren sie stören: leer)
           if(!persons[norm(tokens[subject][0])])for(let k=index+2;k<tokens.length&&joinedTokens(sentence,tokens,k-1,k);k++)
             if(/^\p{Ll}/u.test(tokens[k][0])&&(await tokenAnalyses(tokens[k][0], undefined, 'sharedRoleRank')).some(a=>a.kind==='finite'))return finite=[];
+          // (wir / ihr + a word with an adjective card + a noun, and right after the noun a finite verb of that person — Wir kühlen Köpfe
+          // bleiben ruhig, Wir jungen Leute tanzen —: the word is the noun's attribute; with no such verb it stays the verb — Wir lieben
+          // Kinder, Wir kühlen Köpfe und bleiben ruhig; advisor 26.12)
+          const pronoun=norm(tokens[subject][0]);
+          if(subject===index-1&&/^(?:wir|ihr)$/u.test(pronoun)&&candidates.some(c=>canonicalPos(c.pos)==='Adjektiv')&&/^\p{Lu}/u.test(tokens[index+1]?.[0]??'')&&
+            tokens[index+2]&&joinedTokens(sentence,tokens,index,index+1)&&joinedTokens(sentence,tokens,index+1,index+2)&&/^\p{Ll}/u.test(tokens[index+2][0])&&
+            (await tokenAnalyses(tokens[index+2][0], undefined, 'sharedRoleRank')).some(a=>a.kind==='finite'&&a.person===pronoun))return finite=[];
           return finite=candidates.filter(c=>canonicalPos(c.pos)==='Verb'&&rows.some(a=>a.kind==='finite'&&
             personsAt(subject).includes(a.person)&&norm(a.base)===norm(c.lemma).replace(/^sich\s+/u,'')&&
             !(shortHeld&&a.person==='ich')));
