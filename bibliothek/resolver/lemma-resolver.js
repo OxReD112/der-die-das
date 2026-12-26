@@ -22782,7 +22782,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       };
       // the group: one determiner first (the first word of the part may be capital: Die Mangeln …), then lowercase adjectives only — two
       // determiners make the first a pronoun (einer der Zwillinge, die seinem Ranzen …)
+      // (a Saxon genitive in the place of the determiner — Dudleys Bande hatte …, Peters Hund bellt (the shared saxonGenitiveAt), not a
+      // word of no subject's part of speech: Abends, Anfangs; EXPR_OPEN 96, advisor 25.12)
       const attribute = (k, at) => k === at && (/^\p{Ll}/u.test(tokens[k][0]) || k === start) && DETERMINER_WORD.test(low(k)) ||
+        k === at && saxonGenitiveAt(sentence, tokens, k) && !(forms.get(low(k)) || []).some(e => NO_SUBJECT_WORD_TYPES.has(e.type)) ||
         /^\p{Ll}/u.test(tokens[k][0]) && !DETERMINER_WORD.test(low(k)) && (forms.get(low(k)) || []).some(e => e.type === "Adjektiv");
       // (a part after a comma may open with a relative pronoun or leave its subject out — …, die seinem Ranzen verliehen war; …, stieß seinen
       // Gesellen an: none; a verb first only in a question — the part ends with «?»: …, schnitt Weiden und …; schickt rote Funken aus)
@@ -22832,14 +22835,21 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       let first, verb, after = false;
       if (opener >= 0) {
         // (the finite verb closes the part; the group of the word — a determiner, then adjectives — after the opener)
-        if (!/^\p{Ll}/u.test(tokens[end][0]) || !verbNumber(end) || end === index) return null;
+        // (a zu-infinitive put after the finite verb at the end — …, dass die Decken anfingen zu glänzen: the finite verb before «zu»;
+        // EXPR_OPEN 96 (б), advisor 25.12)
+        const closing = end - 2 > index && low(end-1) === "zu" && spaced(end-2,end-1) && /^\p{Ll}/u.test(tokens[end-2][0]) &&
+          (verbAnalyses.get(low(end-2)) || []).some(r => r.kind === "finite") && (verbAnalyses.get(low(end)) || []).some(r => r.kind === "infinitive") ? end - 2 : end;
+        if (!/^\p{Ll}/u.test(tokens[closing][0]) || !verbNumber(closing) || closing === index) return null;
         // (only a surely finite verb closes it: not a form that is a participle too — als Verbündete appelliert —, not a zu-infinitive —
         // , die Regierung zu kontrollieren)
-        if ((verbAnalyses.get(low(end)) || []).some(r => r.kind === "participle") || end > start && low(end-1) === "zu") return null;
+        if ((verbAnalyses.get(low(closing)) || []).some(r => r.kind === "participle") || closing === end && end > start && low(end-1) === "zu") return null;
         let g = index;
         while (g - 1 > opener && spaced(g-1,g) && /^\p{Ll}/u.test(tokens[g-1][0]) && !DETERMINER_WORD.test(low(g-1)) && (forms.get(low(g-1)) || []).some(e => e.type === "Adjektiv")) g--;
         if (g - 1 > opener && spaced(g-1,g) && /^\p{Ll}/u.test(tokens[g-1][0]) && DETERMINER_WORD.test(low(g-1)) && determinerFeatures(tokens[g-1][0])) g--;
-        first = g; verb = end; after = true;
+        // (or a Saxon genitive in its place — dass Dudleys Bande … jagte; as attribute below; EXPR_OPEN 96, advisor 25.12)
+        else if (g - 1 > opener && (spaced(g-1,g) || /^['’]\s+$/u.test(tokenGap(sentence,tokens,g-1,g))) && saxonGenitiveAt(sentence, tokens, g-1) &&
+          !(forms.get(low(g-1)) || []).some(e => NO_SUBJECT_WORD_TYPES.has(e.type))) g--;
+        first = g; verb = closing; after = true;
         // (a relative word right before a noun it agrees with may be its article — , die Regierung zu …: none)
         if (RELATIVE_WORDS.has(low(opener)) && /^\p{Lu}/u.test(tokens[opener+1]?.[0] ?? "") && determinerCasesOf(tokens, opener + 1, j => j >= opener).size) return null;
         if (RELATIVE_WORDS.has(low(opener))) {
@@ -22895,7 +22905,9 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
           DETERMINER_WORD.test(low(k)) || pronounLike(k, {beforeNounToo:true}) || !(forms.get(low(k)) || []).length || prepositions.has(low(k)) || contractionArticle(low(k)) || !spaced(k,k+1)) return null;
         first = g; verb = v; after = true;
       }
-      if (!row) for (let k = first; k < index; k++) if (!attribute(k,first) || !spaced(k,k+1)) return null;
+      // (Hans' Bande: the apostrophe of the Saxon genitive between it and its noun)
+      if (!row) for (let k = first; k < index; k++) if (!attribute(k,first) || !spaced(k,k+1) &&
+        !(k === first && /^['’]\s+$/u.test(tokenGap(sentence,tokens,k,k+1)) && saxonGenitiveAt(sentence, tokens, k))) return null;
       if (verb === start && !spaced(start,first)) return null;
       const number = verbNumber(verb);
       if (!number) return null;

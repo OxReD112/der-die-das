@@ -9456,5 +9456,19 @@
   "pos": "adj",
   "translation_ru": "(разг.) жуткий, страшный; противный, мерзкий",
   "translation_en": "(colloquial) creepy, gruesome; awful, horrible"
+ },
+ {
+  "id": "light-0696",
+  "word": "unförmig",
+  "pos": "adj",
+  "forms": [
+   "unförmige",
+   "unförmigen",
+   "unförmiger",
+   "unförmiges",
+   "unförmigem"
+  ],
+  "translation_ru": "бесформенный, нескладный, неуклюжий, громоздкий",
+  "translation_en": "shapeless, misshapen, bulky, clumsy"
  }
 ]

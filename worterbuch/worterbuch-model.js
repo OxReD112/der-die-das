@@ -93,7 +93,7 @@
 
   // The data files; a new batch of cards changes the version here (and this file's ?v= in index.html).
   const FILES = Object.freeze([
-    { file: "german-nouns.json", version: "202612231449-wn-z396-split-bad23-data-1", type: "noun" },
+    { file: "german-nouns.json", version: "202612252231-wn-z411-speise-1", type: "noun" },
     { file: "german-verbs.json", version: "202612231251-wn-z397-note-meanings-1", type: "verb" },
     { file: "german-adjectives.json", version: "202612241542-wn-z406-letzte-alias-1", type: "adjective" },
     { file: "german-adverbs.json", version: "202612231621-wn-z403-aber-partikel-1", type: "adverb" },
@@ -104,7 +104,7 @@
     { file: "german-function-words.json", version: "202612241542-wn-z406-letzte-alias-1", type: null },
     { file: "german-adjective-adverbs.json", version: "202612231251-wn-z395-lang-review-fixes-1", type: "adjective" },
     // E1 (22.10.2026, user): expression cards (vor sich hin) are shown here too; a missing file is no expressions.
-    { file: "german-expressions.json", version: "202612251600-expr-p81", type: "expression", optional: true }
+    { file: "german-expressions.json", version: "202612252245-expr-p96", type: "expression", optional: true }
   ].map(Object.freeze));
 
   const ORDER = ["german-nouns.json", "german-verbs.json", "german-adjectives.json", "german-adverbs.json", "german-adjective-adverbs.json", "german-conjunctions.json", "german-pronouns.json", "german-prepositions.json", "german-function-words.json", "german-expressions.json"];

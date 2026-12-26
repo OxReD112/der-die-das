@@ -72876,5 +72876,21 @@
     "note_en": "Do not confuse with das Schild — sign, plate, plural Schilder.",
     "source_url": "https://www.duden.de/rechtschreibung/Schild_Schutzwaffe",
     "source": "Duden: Schild, der — 1 «eine Schutzwaffe darstellender … flächiger Gegenstand»; 3 «schildförmiger, länglicher Schirm an der Vorderseite von Mützen»."
+  },
+  {
+    "id": "noun-5404",
+    "word": "Speise",
+    "article": "die",
+    "plural": "Speisen",
+    "translation_ru": "блюдо, кушанье; (высок.) пища, еда; (сев.-нем.) сладкое блюдо, пудинг",
+    "translation_en": "dish, prepared food; (elevated) food, nourishment; (northern German) dessert, pudding",
+    "example_de": "In diesem Restaurant gibt es warme und kalte Speisen.",
+    "example_cloze": "In diesem Restaurant gibt es warme und kalte {{c1::Speisen}}.",
+    "example_ru": "В этом ресторане есть горячие и холодные блюда.",
+    "example_en": "This restaurant serves hot and cold dishes.",
+    "note_ru": "Speis und Trank (высок.) — еда и питьё. Чаще во мн. ч.: Speisen und Getränke. Глагол speisen — (высок.) есть, обедать: Sie speisten im Hotel.",
+    "note_en": "Speis und Trank (elevated) — food and drink. Mostly in the plural: Speisen und Getränke. The verb speisen — (elevated) to dine: Sie speisten im Hotel.",
+    "source_url": "https://www.duden.de/rechtschreibung/Speise",
+    "source": "Duden: Speise, die; Plural die Speisen — 1 «zubereitete Nahrung als einzelnes Essen; Gericht»; 2 (gehoben) «feste Nahrung»; 3 (besonders norddeutsch) «Süßspeise, Pudding»."
   }
 ]
