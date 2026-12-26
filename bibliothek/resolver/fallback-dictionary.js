@@ -662,6 +662,8 @@
     }
     return mappings;
   }
+  // A form note that names a case (genitive of wir, dative of ich).
+  const CASE_FORM_NOTE = /\b(?:nominative|accusative|dative|genitive)\b/iu;
   // asLemma: the word is the lemma a form link named (geführt → führen). It is read as that
   // headword: when it has its own meanings in the linked part of speech, its own form links are not followed again — führen is
   // also the Konjunktiv II of fahren, and that reading belongs to the spelling führen, not to geführt / führt / führten.
@@ -674,7 +676,11 @@
     // (only for verbs: a noun / adjective lemma keeps its links — Beteiligten → beteiligter, Alliierten — there the further link
     // keeps the masculine card next to the feminine one)
     const headword = !!asLemma && asLemma.has("verb") && direct.some(group => group.meanings.length && group.pos === "verb");
-    const mappings = headword ? [] : formMappings(word,data,direct);
+    // (a pronoun reached by a form link is that headword too: its own link as a case form of another pronoun is not followed — unserm →
+    // unser, and unser is also the genitive of wir, but a case form does not decline further: unserm is no form of wir; advisor 26.12)
+    const pronounCaseLink = row => !!asLemma && asLemma.has("pron") && direct.some(group => group.pos === "pron" &&
+      group.formNotes.some(note => CASE_FORM_NOTE.test(note) && note.toLowerCase().includes(` of ${String(row[1]).toLowerCase()}`)));
+    const mappings = headword ? [] : formMappings(word,data,direct).filter(row => !pronounCaseLink(row));
     const positions = new Set(direct.filter(group => group.formNotes.length).map(group => group.pos));
     structuredPositions(word,data,mappings,positions);
     const mapped = (await Promise.all([...new Set(mappings.map(row => row[1]))].map(lemma => lexicalGroups(lemma,next,positions.size ? positions : null)))).flat();

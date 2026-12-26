@@ -98,7 +98,7 @@
     { file: "german-adjectives.json", version: "202612241542-wn-z406-letzte-alias-1", type: "adjective" },
     { file: "german-adverbs.json", version: "202612231621-wn-z403-aber-partikel-1", type: "adverb" },
     { file: "german-conjunctions.json", version: "202612221921-wn-z393-uk-review-fixes-1", type: "conjunction" },
-    { file: "german-pronouns.json", version: "202612231251-wn-z395-lang-review-fixes-1", type: "pronoun" },
+    { file: "german-pronouns.json", version: "202612260924-wn-z412-unser-contracted-1", type: "pronoun" },
     { file: "german-prepositions.json", version: "20261206-zzzzzz-z317b-als-2", type: "preposition" },
     // function words: each card keeps its own type (particle, adverb …); those for the book reader only are worterbuch_hidden
     { file: "german-function-words.json", version: "202612241542-wn-z406-letzte-alias-1", type: null },
