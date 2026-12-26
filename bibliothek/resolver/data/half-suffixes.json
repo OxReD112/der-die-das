@@ -12,6 +12,7 @@
     "förmig": {"head": true, "ru": "-förmig: в форме …", "en": "-förmig: …-shaped"},
     "haltig": {"head": true, "ru": "-haltig: содержащий …", "en": "-haltig: containing …"},
     "sprachig": {"head": true, "ru": "-sprachig: -язычный", "en": "-sprachig: …-speaking"},
+    "seitig": {"head": true, "ru": "-seitig: с … стороны; в … страниц / сторон", "en": "-seitig: on the … side; …-sided / … pages long"},
     "er": {"ru": "-er: житель / прилагательное от названия места", "en": "-er: inhabitant / adjective of the place"},
     "ig": {"ru": "-ig: с …", "en": "-ig: with …"}
   }

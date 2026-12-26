@@ -199,7 +199,7 @@
   }
   // The half-suffixes (data/half-suffixes.json: frei, los … — a fixed explanation instead of a meaning) as a Map of the lowercase part →
   // {head, ru, en}; a failed load is not kept, the resolver then reads no half-suffix.
-  const halfSuffixesUrl=new URL('data/half-suffixes.json?v=202612251930-split-half-suffix-list',document.currentScript.src);
+  const halfSuffixesUrl=new URL('data/half-suffixes.json?v=202612252040-split-half-suffix-seitig',document.currentScript.src);
   let halfSuffixesPromise=null;
   function halfSuffixes() {
     if(!halfSuffixesPromise)halfSuffixesPromise=dataFetch(halfSuffixesUrl).then(r=>{if(!r.ok)throw Error('Half-suffixes unavailable');return r.json();}).then(d=>{

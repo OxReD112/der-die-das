@@ -6790,6 +6790,8 @@ function apostropheText(text) {
         det:!!detToken, adj, defDirect:!!p1 && definite && detToken === p1, dieDirect:!!p1 && d === "die" && detToken === p1, otherDet:!!detToken && !definite,
         contraction:!!p1 && !!contractionArticle(p1), prep:!!p1 && (lemmas.get(norm(p1)) || []).some(e => e.type === "preposition"),
         title:!!p1 && WORD_FORMATION_TITLES.has(norm(p1)),
+        // the determiner right before the word right after a preposition (mit dem …, von jedem …: an article or a pronoun, «с ним»)
+        prepDet:!!detToken && detToken === p1 && !!p2 && prepositions.has(norm(p2)),
         numberBefore:!!p1 && /^(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|\p{L}+zehn|\p{L}*zig|hundert|tausend|paar|\d+)$/u.test(norm(p1)),
         pluralDet:/^(?:die|diese|jene|keine|alle|beide|viele|einige|mehrere|manche|solche|welche|meine|deine|seine|ihre|unsere|eure)$/u.test(d),
         singularDet:/^(?:das|dem|des|ein|eine|einem|einen|eines|einer|(?:kein|mein|dein|sein|ihr|unser|euer|eur|dies|jen|jed|welch|manch|solch)(?:em|es))$/u.test(d),
@@ -25330,20 +25332,30 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       // sign of a neuter singular before it (beim, zum, im, ins right before it; kein, mein, dein, an attribute between or not — as for the
       // head of a split, numberOpenOf) is no plural: the nominalized infinitive its parts read — one card, no second reading — when it cuts
       // where the whole word does, its last part that word's last part with the plural's ending (das Fußballspielen = Fußball + Spielen as
-      // Fußball + Spiel; not Kind + Erspielen for Kind(er) + Spiel, not a noun head: im Schubladen — Schub + Laden «shop»); else as it was.
+      // Fußball + Spiel; not Kind + Erspielen for Kind(er) + Spiel, not a noun head: im Schubladen — Schub + Laden «shop»). Where the number
+      // is open (mit dem …, Fußballspielen macht Spaß — below) the window of the plural and that infinitive; else as it was.
       const lemmaOfPlural = norm(resolution.candidates[0]?.lemma || "");
       if (lemmaOfPlural && !resolution.selected?.formation && /^\p{Lu}/u.test(word) && norm(word).startsWith(lemmaOfPlural) &&
           resolution.candidates.every(c => canonicalPos(c.pos) === "Nomen" && norm(c.lemma || "") === lemmaOfPlural && pluralOnlyForm(c,norm(word)))) {
-        let sure = false;
-        try { const c = wordFormationContext(word,context); sure = !!c && (c.det || c.contraction) && !numberOpenOf(c) && NEUTER_DET.test(c.detForm || ""); } catch (_) { /* optional */ }
-        const formed = sure ? await wordFormationCandidate(word,context,{ignoreRecord:true}).catch(() => null) : null;
+        // (open — the window of the plural and the infinitive, as for a split: no determiner, the word opening its part and a verb of the
+        // singular only after it — Fußballspielen macht Spaß, as Kindern macht das Spaß; or dem, diesem, jenem, jedem right after a
+        // preposition — mit dem Fußballspielen, and mit dem = «с ним»: Ich habe mit dem Eiskugeln geteilt; von jedem Eiskugeln bekommen)
+        let sure = false, open = false;
+        try {
+          const c = wordFormationContext(word,context);
+          sure = !!c && (c.det || c.contraction) && !numberOpenOf(c) && NEUTER_DET.test(c.detForm || "");
+          open = !!c && (!c.det && !c.contraction && !!c.singularVerbAfter || !!c.prepDet && /^(?:dem|diesem|jenem|jedem)$/u.test(c.detForm || ""));
+        } catch (_) { /* optional */ }
+        const read = sure || open ? await wordFormationCandidate(word,context,{ignoreRecord:true,ways:open}).catch(() => null) : null;
+        const formed = [read, ...(read?.splitOthers || [])].find(x => x?.formation?.kind === "compound" && x.formation.parts.at(-1).pos === "Verb") || null;
         // (the whole word is read without the signs before the tapped form: its last part alone is compared)
         const whole = formed ? await wordFormationCandidate(lemmaOfPlural.charAt(0).toUpperCase() + lemmaOfPlural.slice(1),context,{ignoreRecord:true}).catch(() => null) : null;
         const lastOf = c => { const p = c?.formation?.kind === "compound" ? c.formation.parts.at(-1) : null; return p ? norm(p.surface || p.text) : null; };
         if (formed?.formation?.kind === "compound" && formed.formation.parts.at(-1).pos === "Verb" && !formed.formation.maybeName && canonicalPos(formed.pos) === "Nomen" &&
             !formed.oldSpellingOther && !formed.twinOther &&
             lastOf(whole) && lastOf(formed) === lastOf(whole) + norm(word).slice(lemmaOfPlural.length))
-          selection.override(resolution,'word-formation',{selected:formed,candidates:[formed],evidence:'word-formation-singular-sign'});
+          selection.override(resolution,'word-formation',sure ? {selected:formed,candidates:[formed],evidence:'word-formation-singular-sign'} :
+            {selected:null,preferred:null,status:'ambiguous',candidates:[...resolution.candidates,{...formed,splitOthers:undefined}],evidence:'word-formation-number-open'});
       }
       // only when no dictionary knows the word at all — no card, no external record or form note.
       // (Alena 20.12, advisor 20.12) a word with only an external record of a name / surname (Hartmut, Wolfgang, Neubauer «a surname») is the
