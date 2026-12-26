@@ -17364,6 +17364,12 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       return {rows,own:nouns.some(c => c.source === "main" && !!c.item),morph};
     }
+    // Does the external dictionary give the form a weak declension as a determiner / pronoun? Its form note (groupsFor in
+    // fallback-dictionary.js: the sense lines of «inflection of X:» that are grammar words only) has a line opening with «weak» — beiden:
+    // «inflection of beide: / strong dative plural / weak all-case plural»; solchen, selben, einen the same way.
+    function weakDeclinedDeterminer(morph) {
+      return (morph.groups || []).some(g => g.kind === "form-note" && ["det","pron"].includes(g.pos) && (g.meanings || []).some(m => /^weak\b/iu.test(String(m).trim())));
+    }
     // Endings a modifier token can show; invariant tokens (degree adverbs,
     // numbers) are allowed between determiner and head without an ending.
     async function modifierEndings(token, consumer) {
@@ -17376,6 +17382,10 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const endings = new Set([...morph.analyses.filter(a => a.ending && /^(?:adjective|comparative|superlative|participle-I|participle-II|participle-declined)$/u.test(a.kind)).map(a => a.ending),
         ...morph.analyses.filter(a => a.kind === "inflection" && canonicalPos(a.pos) === "Adjektiv").map(a => norm(a.form).match(ADJECTIVE_ENDING_AT_END)?.[0]).filter(Boolean)]);
       if (endings.size) return {endings};
+      // (a determiner / pronoun the external dictionary declines weak: after an article it is a declined modifier like an adjective — die
+      // beiden Wanderer; the agreement with the article and the noun is checked as for any modifier)
+      const weakEnding = weakDeclinedDeterminer(morph) && norm(surface).match(ADJECTIVE_ENDING_AT_END)?.[0];
+      if (weakEnding) return {endings:new Set([weakEnding])};
       if (morph.candidates.some(c => canonicalPos(c.pos) === "num")) return {invariant:true};
       // Uninflected base forms: an adjective may stand undeclined before the
       // head (ein super Erlebnis, ein paar Tage); an adverb only grades a
@@ -17409,12 +17419,30 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
     const FRAME_REASONS = new Set(["modifier-unproven","adverb-without-modifier"]);
     // The noun group after det when an attribute frame (a prepositional group, a figure + unit) stands between them, or null.
     async function framedNounGroup(sentence, tokens, det, consumer) {
+      // (a preposition right after the determiner — white space only, not zu — : the word after it opens the preposition's own group;
+      // when that word is a determiner, not a personal pronoun, the group runs up to its first noun — keine von allen schönen Blumen:
+      // allen schönen Blumen is the group of von, no attribute of the frame stands before that noun; die von ihr erwartete Wirkung, eines
+      // nach hinten verschobenen Ladenschlusses — the group of the preposition is ihr, hinten, and the frame's attribute follows)
+      const prep = det + 1;
+      let ownGroupEnd = -1;
+      if (tokens[prep+1] && prepositions.has(norm(tokens[prep][0])) && norm(tokens[prep][0]) !== 'zu' && /^\s+$/u.test(tokenGap(sentence,tokens,prep,prep+1))) {
+        ownGroupEnd = prep + 1;
+        const opener = norm(tokens[prep+1][0]);
+        if (DETERMINER_WORD.test(opener) && !PERSONAL_PRONOUN_WORD.test(opener))
+          while (tokens[ownGroupEnd+1] && !/^\p{Lu}/u.test(tokens[ownGroupEnd][0])) ownGroupEnd++;
+      }
       for (let j = det + 2; j < tokens.length - 1 && j <= det + 12; j++) {
         if (!/^\p{Ll}/u.test(tokens[j][0]) || !LOWERCASE_DECLINED_WORD.test(tokens[j][0]) || !/^\p{Lu}/u.test(tokens[j+1][0])) continue;
         // (frames without a figure too — den heute durch soziale Probleme bekannten Kiez)
         // (an inner group of the frame — durch soziale Probleme, durch einen Unfall — does not end the search: its article is no attribute,
         // and a noun followed by one more declined attribute is inner too: die durch astronomische Beobachtung gewonnene mittlere …)
         if (ATTRIBUTE_FRAME_DETERMINER.test(norm(tokens[j][0]))) continue;
+        // (the preposition's own group, ownGroupEnd above, is no attribute of the frame — keine von beiden Frauen, eines von sieben
+        // Municipios, keine von allen schönen Blumen: Frauen is the noun of von; as in the narrow walk of attributeFrameDeterminer. Not a
+        // figure between them — der um 1515 entstandenen Messe —, not zu, a degree adverb or the gerundive's mark as often as a preposition
+        // — an den zu kurzen Zeiten, für die zu behandelnde Krankheit —, and not a preposition further on, which may be an adverb or a
+        // conjunction between attributes — eine entsprechend hohe Anzahl, von der subalpinen bis alpinen Höhenstufe)
+        if (j <= ownGroupEnd) continue;
         let k = j + 2;
         while (tokens[k] && /^\p{Ll}/u.test(tokens[k][0]) && LOWERCASE_DECLINED_WORD.test(tokens[k][0]) && !ATTRIBUTE_FRAME_DETERMINER.test(norm(tokens[k][0])) &&
                /^[ \t]+$/u.test(tokenGap(sentence,tokens,k-1,k))) k++;
@@ -17612,6 +17640,26 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       }
       return false;
     }
+    // A sentence opening with der / die / das + a group whose attributes all end in -en + its noun, then a part that closes with a finite
+    // verb right before a comma, and a finite verb after it (Die beiden Frauen helfen, sind gut; Die beiden Frauen oft helfen, …; Die beiden
+    // Frauen geholfen haben, …): the group may be a bare dative plural — the -en of a strong dative plural is the -en of the weak ending —
+    // inside a free relative clause opened by the pronoun («those who help both women»), or the article's group before its verb. The form
+    // does not decide: true — the window stays (so also before a series of verbs: Die beiden Frauen kamen, sahen und siegten). Not without an
+    // attribute (Der Vater erschrak, kam …: no bare dative), nor a noun with no dative plural form (Lehrer — Lehrern), nor a part that closes
+    // in another word (Die beiden Frauen lachten laut, …) or in a participle / Partizip I (Die Informationen sollten, gespeist …).
+    function freeRelativeDativeGroup(sentence, tokens, index, group) {
+      if (index > 0 && !clauseInitial(sentence,tokens[index].index)) return false;
+      const attributes = (group.modifiers || []).filter(m => !m.invariant);
+      if (!attributes.length || !attributes.every(m => /en$/u.test(norm(tokens[m.index][0])))) return false;
+      // (the noun a dative plural too — Frauen; not Lehrer, whose dative is Lehrern: Die beiden Lehrer haben, … is the article)
+      if (!(group.readings || []).some(r => r.number !== "singular" && !r.noDative && (!r.cases?.size || r.cases.has("dative")))) return false;
+      // (the last word before the first mark after the noun)
+      let last = group.head + 1;
+      if (!tokens[last] || !/^\s+$/u.test(tokenGap(sentence,tokens,group.head,last))) return false;
+      while (tokens[last+1] && /^\s+$/u.test(tokenGap(sentence,tokens,last,last+1))) last++;
+      return !!tokens[last+1] && /^\s*,\s*$/u.test(tokenGap(sentence,tokens,last,last+1)) &&
+        finiteFormAt(sentence,tokens,last) && /^\p{Ll}/u.test(tokens[last][0]) && /^\p{Ll}/u.test(tokens[last+1][0]) && finiteFormAt(sentence,tokens,last+1);
+    }
     // The article card of the tapped der / die / das … when a noun group with it follows.
     async function articleInNounGroup(word, context, candidates) {
       if (!Number.isInteger(context?.tokenOffset)) return null;
@@ -17651,6 +17699,7 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
       const governed = previous ? governedCases(previous) : null;
       const agreeing = agreeingFeatures(features,group,governed);
       observe('noun-agreement',{consumer:'articleInNounGroup',head:tokens[group.head]?.tokenId,agreeing:agreeing.length});
+      if (agreeing.length && freeRelativeDativeGroup(sentence,tokens,index,group)) return null;
       // (a parsed group that does not agree is a pronoun sign: stays a choice)
       return agreeing.length ? {candidate:articles[0],evidence:"article-noun-group-agreement",features:agreeing} : null;
     }
