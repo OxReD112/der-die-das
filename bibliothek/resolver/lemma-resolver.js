@@ -6509,7 +6509,9 @@ function apostropheText(text) {
             if (!P[g.pos]) continue;
             if (g.kind === "form-note") {
               for (const i of g.inflections || []) if (norm(i.form) === s) rows.push({pos:P[i.pos] || P[g.pos],lemma:i.lemma,source:"fallback",form:true,
-                number:(i.tags || []).includes("plural") && !(i.tags || []).includes("singular") ? "plural" : null});
+                number:(i.tags || []).includes("plural") && !(i.tags || []).includes("singular") ? "plural" : null,
+                // (a row with a case and no plural is a singular form: [Piraten, Pirat, accusative])
+                singular:!(i.tags || []).includes("plural") ? (i.tags || []).filter(t => ["nominative","accusative","dative","genitive"].includes(t)) : null});
               continue;
             }
             if (g.unresolved || !g.meanings?.length) continue;
@@ -6553,6 +6555,14 @@ function apostropheText(text) {
         for (const r of rows) if (r.form && singularToo.has(r.pos + "|" + norm(r.lemma))) r.singularToo = true;
         // fasern: the record linked to faser and the form note «plural of Faser» are one reading — plural.
         for (const r of rows) if (r.form && !r.number && rows.some(o => o.number === "plural" && o.pos === r.pos && norm(o.lemma) === norm(r.lemma))) r.number = "plural";
+        // (the cases in which the export gives a plural form as a singular too — Piraten «genitive of Pirat» beside «plural of Pirat»: a weak
+        // noun, after a determiner that is not plural the singular as before — den Luftpiraten; die Luftpiraten, Pfefferminzbonbons — the
+        // plural (wordFormationCandidate: weak))
+        for (const r of rows) {
+          if (!r.form || r.number !== "plural" || r.declPlural) continue;
+          const cases = rows.filter(o => o.singular?.length && o.pos === r.pos && norm(o.lemma) === norm(r.lemma)).flatMap(o => o.singular);
+          if (cases.length) r.singularCases = new Set(cases);
+        }
         // (a plural the record lists as a form — Loggien «plural of Loggia» — is an ordinary plural, a first part too)
         for (const r of rows) if (r.declPlural && rows.some(o => o !== r && o.number === "plural" && !o.declPlural && o.pos === r.pos && norm(o.lemma) === norm(r.lemma))) delete r.declPlural;
         if (failed) return rows;
@@ -7136,8 +7146,10 @@ function apostropheText(text) {
           // A weak noun after a determiner (den Prinzen, dem Jungen) is plural only when the determiner is plural (die Prinzen);
           // without one it stays plural (mit Goldbuchstaben); after a singular determiner a plural-looking form is singular.
           const ownPlurals = head.entry?.plural && head.entry.plural !== "—" ? head.entry.plural.split(/\s*,\s*/u).map(norm) : [];
+          // (with no card of ours: a base in -e + n — Junge, Jungen —, or a form in -(e)n the export also gives as a case of the singular —
+          // Piraten «genitive of Pirat» beside «plural of Pirat», readFresh: singularCases)
           const weak = headGender === "der" && (ownPlurals.length ? ownPlurals.includes(surface) && (surface === base + "n" || surface === base + "en") :
-            /e$/u.test(base) && surface === base + "n");
+            /e$/u.test(base) && surface === base + "n" || !!head.singularCases && (surface === base + "en" || surface === base + "n"));
           number = head.number === "plural" || head.entry?.plural_only ? "plural" : null;
           // (der before a weak plural is its genitive plural — einer der wichtigsten Produktionsfaktoren; der Soldat is the nominative)
           // (a contraction — im / am / vom / zum / beim = dem — is a singular determiner too: im Tagespropheten)
@@ -17322,7 +17334,15 @@ const ELLIPTIC_DETERMINER = /^(?:kein|keine|keinen|keinem|keiner|keines|eine|ein
         // (our plural with its dative -n — Tore → Toren, Kinder → Kindern — is the dative plural only: die Toren is no form of das Tor;
         // advisor 13.12)
         const dativePlural = !!c.item && !plurals.includes(s) && plurals.some(p => !/[ns]$/u.test(p) && p + "n" === s);
-        if (plural) readings.push({number:"plural",gender:null,cases:dativePlural && !singular ? new Set(["dative"]) : singular || ownPlural ? new Set() : cases,noDative});
+        // (the cases of the plural from the export's plural rows when it has them — Waggons: «plural of Waggon» (no case) beside the row
+        // [Waggons, Waggon, genitive] of the singular's genitive: the plural takes every case, not the genitive of a row with no number;
+        // a plural row with no case tag — every case)
+        // (not when two nouns of the word share the lemma's rows — das Lob «praise» and der Lob «lob»: trotz allen Lobs keeps the window)
+        const pluralRows = rows.filter(a => a.number === "plural");
+        const sharedRows = morph.candidates.filter(o => canonicalPos(o.pos) === "Nomen" && norm(o.lemma) === norm(c.lemma)).length > 1;
+        const pluralCases = !pluralRows.length || sharedRows ? cases : pluralRows.some(a => !(a.tags || []).some(t => caseTags.has(t))) ? new Set() :
+          new Set(pluralRows.flatMap(a => a.tags || []).filter(t => caseTags.has(t)));
+        if (plural) readings.push({number:"plural",gender:null,cases:dativePlural && !singular ? new Set(["dative"]) : singular || ownPlural ? new Set() : pluralCases,noDative});
         if (singular) for (const gender of genders.length ? genders : [null]) readings.push({number:"singular",gender,cases:plural ? new Set() : singularCases});
         // (the old dative singular in -e of a masculine / neuter noun — dem Tische, in dem Augenblicke, aus dem Jahre: the dative only, so
         // only a dative determiner agrees with it; our card or the outside one; advisor 25.12)

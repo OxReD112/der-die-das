@@ -413,17 +413,29 @@
     const ordered = [...(data?.senses || [])].sort((a, b) => (a[4] ?? 0) - (b[4] ?? 0) || a[0] - b[0]);
     return [...new Set(ordered.map(row => row[3]))];
   }
-  // The lemma named by a grammatical reference («plural of Haus», «past participle of gehen»), or null.
-  function referenceLemma(value) {
-    const match = /^(.*?) of ([\p{L}\p{M}]+(?:[- ][\p{L}\p{M}]+)*):?$/iu.exec(value.trim());
+  // The lemma named by a grammatical reference («plural of Haus», «past participle of gehen»), or null. Besides «inflection of X» and two
+  // and more grammar words before the lemma, the export writes it five more ways, read the same (probe of the dictionary chat 24.12,
+  // claude/DATA_KAIKKI_FORM_ONLY_PROBE_2026-12-24_RU.md): one grammar word before «of» — «plural of Theismus», «genitive of Buchenland»;
+  // a gloss after the lemma of a verb form — «past participle of verhexen: bewitched», «past participle of einschmelzen - melted down»,
+  // «… of essen; former spelling of isst»; «Inflected form of sauer»; «zu-infinitive of»; «perfect participle of».
+  const REFERENCE_GRAMMAR = new Set(["strong","weak","mixed","nominative","accusative","genitive","dative","masculine","feminine","neuter","singular","plural","all","case","gender","comparative","superlative","degree","first","second","third","person","present","past","perfect","preterite","participle","imperative","indicative","subjunctive","i","ii","dependent","independent","subordinate","clause","infinitive","zu","positive","definite","indefinite"]);
+  // (a word that names a form, not only a gender or a declension: «feminine of X» is no form reference)
+  const REFERENCE_FORM_WORD = /\b(?:singular|plural|participle|imperative|infinitive|degree|nominative|accusative|dative|genitive|comparative|superlative)\b/u;
+  const REFERENCE_VERB_FORM = /\b(?:participle|infinitive|imperative|present|preterite|subjunctive|person)\b/u;
+  // A grammatical reference read apart: {lemma, plain} — plain: the form the reader has read since before the five further spellings
+  // («inflection of X», two and more grammar words, nothing after the lemma); null — no reference. (A gloss after the lemma only at a verb
+  // form: at a degree or a case it is the record's own meaning — meist «superlative degree of viel (“much; many”); most» is the meaning of
+  // the adjective meist, the lemma of meisten.)
+  function parseReference(value) {
+    const match = /^(.*?) of ([\p{L}\p{M}]+(?:[- ][\p{L}\p{M}]+)*)(:?$|:\s|\s+-\s|;\s|\s*\(“)/iu.exec(value.trim());
     if (!match) return null;
-    const prefix = match[1].toLowerCase();
-    const grammar = new Set(["strong","weak","mixed","nominative","accusative","genitive","dative","masculine","feminine","neuter","singular","plural","all","case","gender","comparative","superlative","degree","first","second","third","person","present","past","preterite","participle","imperative","indicative","subjunctive","i","ii","dependent","independent","subordinate","clause","infinitive","positive","definite","indefinite"]);
-    const tokens = prefix.split(/[\s/-]+/u).filter(Boolean);
-    if (prefix !== "inflection" && !(tokens.length >= 2 && tokens.every(token => grammar.has(token)) &&
-      /\b(?:singular|plural|participle|imperative|infinitive|degree)\b/u.test(prefix))) return null;
-    return match[2].normalize("NFC").toLowerCase();
+    const prefix = match[1].toLowerCase(), tokens = prefix.split(/[\s/-]+/u).filter(Boolean), tail = !!match[3] && match[3] !== ":";
+    if (tail && !REFERENCE_VERB_FORM.test(prefix)) return null;
+    const inflection = prefix === "inflection" || prefix === "inflected form";
+    if (!inflection && !(tokens.every(token => REFERENCE_GRAMMAR.has(token)) && REFERENCE_FORM_WORD.test(prefix))) return null;
+    return {lemma:match[2].normalize("NFC").toLowerCase(), plain:!tail && (prefix === "inflection" || !inflection && tokens.length >= 2)};
   }
+  function referenceLemma(value) { return parseReference(value)?.lemma || null; }
   // The lexical groups of a record by part of speech: meanings, labels, genders, reflexive and transitivity marks, spellings.
   function groupsFor(word, data) {
     observe('groups-build', {word});
@@ -454,10 +466,12 @@
         value.toLowerCase().includes(` of ${lemma.toLowerCase()}`) &&
         /\b(?:present|past|preterite|participle|imperative|singular|plural|dative|accusative|genitive|nominative|infinitive|comparative|superlative)\b/iu.test(value));
       const hasReference = values.some(reference);
-      const grammarTokens = new Set(["first","second","third","person","singular","plural","present","past","preterite","perfect","imperfect","imperative","indicative","subjunctive","participle","nominative","accusative","dative","genitive","infinitive","positive","comparative","superlative","masculine","feminine","neuter","definite","indefinite","weak","strong","mixed","all","case","gender","dependent","independent","subordinate","clause","zu"]);
+      // (and the words a continuation line adds to its grammar: the voice — «first-person singular indicative active», a register —
+      // «colloquial first-person singular present» (glaub), «dated dative singular», «plural in every case» (Peaks))
+      const grammarTokens = new Set(["first","second","third","person","singular","plural","present","past","preterite","perfect","imperfect","imperative","indicative","subjunctive","participle","nominative","accusative","dative","genitive","infinitive","positive","comparative","superlative","masculine","feminine","neuter","definite","indefinite","weak","strong","mixed","all","case","gender","dependent","independent","subordinate","clause","zu","active","passive","colloquial","dated"]);
       // Is a meaning text only a continuation of grammar words («first-person singular», «strong declension») after a reference?
       const continuation = value => {
-        const tokens = value.toLowerCase().replace(/\bsubjunctive\s+(?:ii|i)\b/gu, "subjunctive").split(/[\s,;:/().-]+/u).filter(Boolean);
+        const tokens = value.toLowerCase().replace(/\bsubjunctive\s+(?:ii|i)\b/gu, "subjunctive").replace(/\bin every case\b/gu, "all case").split(/[\s,;:/().-]+/u).filter(Boolean);
         const declensionNote = /^(?:weak|strong|mixed)(?:[\s/-]|$)/iu.test(value.trim()) && tokens.length > 1;
         return (hasReference || declensionNote) && tokens.length > 0 && tokens.every(token => token === "degree" || grammarTokens.has(token));
       };
@@ -861,7 +875,18 @@
         return mapped.filter(group => (!describedPositions.size || describedPositions.has(group.pos)) &&
           !(typeof group.written === "string" && [group.written,...(group.spellings || [])].every(sp => /^\p{Lu}{2,}$/u.test(sp)) && !/\p{Lu}/u.test(String(word).normalize("NFC").trim().slice(1))));
       }))).flat();
-      const usable = [...groups,...direct].filter(group => group.meanings.length);
+      // (nothing reached, no meaning of its own and no record of any lemma referred to — Durchgangsstraßen «plural of Durchgangsstraße», and
+      // the export has no Durchgangsstraße (brachte «… preterite of bringen» with no form rows reaches bringen otherwise):
+      // the references in a further spelling are the record's text, as before; advisor 26.12. Not a plain reference — verarztet «past
+      // participle of verarzten» reaches our light record of the verb through it)
+      const orphanGroup = async group => {
+        if (!group.formNotes.length || group.formNotes.some(note => parseReference(note)?.plain)) return false;
+        const lemmas = [...new Set(group.formNotes.map(referenceLemma).filter(Boolean))];
+        return lemmas.length > 0 && !(await Promise.all(lemmas.map(lemma => record(lemma)))).some(Boolean);
+      };
+      const orphan = !groups.length && !direct.some(group => group.meanings.length) ?
+        (await Promise.all(direct.map(async group => (await orphanGroup(group)) ? {...group,meanings:[...group.formNotes]} : null))).filter(Boolean) : [];
+      const usable = [...groups,...direct,...orphan].filter(group => group.meanings.length);
       const notes = [...direct.filter(group => group.formNotes.length).map(group => ({
         kind:"form-note",word:candidate,pos:group.pos,meanings:group.formNotes,
         lemmas:[...new Set(mappings.map(row => row[1]))],
